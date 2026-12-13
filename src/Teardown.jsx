@@ -30,7 +30,7 @@ const seg = (f, a, b) => clamp01((f - a) / (b - a));
 const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const openAt = (f) => inOut(seg(f, 120, 320));
-const explodeAt = (f) => openAt(f);
+const explodeAt = (f) => openAt(f) * (1 - inOut(seg(f, 1080, 1170)));
 
 // ---------- camera ----------
 
@@ -45,8 +45,8 @@ const CAM = [
   { f: 810, p: [-4.6, 6.8, 10.5], t: [0, 2.8, 0], fov: 32 },
   { f: 920, p: [2.8, 7.4, 12.4], t: [0.3, 3.4, 0], fov: 34 },
   { f: 1040, p: [3.2, 7.4, 12.8], t: [0, 3.2, 0], fov: 34 },
-  { f: 1130, p: [2.4, 7.8, 13.6], t: [0, 3.2, 0], fov: 34 },
-  { f: 1200, p: [1.8, 7.9, 13.9], t: [0, 3.2, 0], fov: 34 },
+  { f: 1130, p: [1.7, 5.5, 10.2], t: [0, 2.7, 0], fov: 34 },
+  { f: 1200, p: [0.7, 5.0, 9.6], t: [0, 2.1, 0], fov: 44 },
 ];
 
 const camAt = (frame) => {
@@ -66,13 +66,13 @@ const camAt = (frame) => {
 // ---------- layer stack ----------
 
 const LAYERS = [
-  { id: 'shell', no: '01', name: 'VỎ MÁY', spec: 'một khối · mặt lưng' },
-  { id: 'screen', no: '02', name: 'MÀN HÌNH', spec: 'đang nghe · 2,0 s' },
-  { id: 'audio', no: '03', name: 'ÂM THANH', spec: '1 kênh · lấy mẫu' },
-  { id: 'spectro', no: '04', name: 'PHỔ', spec: '46 × 28 ô' },
-  { id: 'peaks', no: '05', name: 'ĐỈNH', spec: '22 đỉnh / 2 s' },
-  { id: 'hash', no: '06', name: 'HASH', spec: '≈ 800 / bài' },
-  { id: 'db', no: '07', name: 'DATABASE', spec: '1 trong hàng triệu' },
+  { id: 'shell', no: '01', name: 'VỎ MÁY', spec: 'mô hình khái niệm' },
+  { id: 'screen', no: '02', name: 'MÀN HÌNH', spec: 'đang nhận tín hiệu' },
+  { id: 'audio', no: '03', name: 'ÂM THANH', spec: 'dạng sóng đã lấy mẫu' },
+  { id: 'spectro', no: '04', name: 'PHỔ', spec: 'thời gian × tần số' },
+  { id: 'peaks', no: '05', name: 'ĐỈNH', spec: 'các đỉnh nổi bật' },
+  { id: 'hash', no: '06', name: 'HASH', spec: 'cặp tần số · Δt' },
+  { id: 'db', no: '07', name: 'DATABASE', spec: 'đối chiếu vân tay' },
 ];
 
 const CLOSED_Y = [2.21, 2.14, 2.07, 2.0, 1.93, 1.86, 1.79];
@@ -476,7 +476,7 @@ const SUBTITLES = [
   { from: 464, to: 596, text: 'Lớp đáy: phổ tần số — ngang thời gian, dọc tần số.' },
   { from: 608, to: 726, text: 'Lớp trên: chỉ giữ những đỉnh mạnh nhất.' },
   { from: 738, to: 862, text: 'Ghép cặp đỉnh thành mã hash.' },
-  { from: 874, to: 990, text: 'Tra hàng triệu hash, khớp đúng độ lệch thời gian.' },
+  { from: 874, to: 990, text: 'Tra trong kho bài hát, khớp cùng độ lệch thời gian.' },
   { from: 1002, to: 1104, text: 'Hát lại đúng bài: vân tay khác, 0 khớp.' },
   { from: 1116, to: 1192, text: 'Nó khớp hình dạng phổ, không khớp giai điệu.' },
 ];
@@ -525,10 +525,7 @@ const Overlay = ({ f, cam, ys }) => {
     return c;
   }, [cam.p[0], cam.p[1], cam.p[2], cam.t[0], cam.t[1], cam.t[2], cam.fov]);
 
-  const labelsOn = Math.max(
-    Math.min(inOut(seg(f, 336, 386)), 1 - inOut(seg(f, 452, 500))),
-    inOut(seg(f, 1058, 1104))
-  );
+  const labelsOn = Math.min(inOut(seg(f, 336, 386)), 1 - inOut(seg(f, 452, 500)));
   let prevY = 214;
   const labels = LAYERS.map((layer, i) => {
     const anchor = project(camera, [1.5, ys[i], 0.95], 1080, 1920);
@@ -597,7 +594,7 @@ const Overlay = ({ f, cam, ys }) => {
               marginTop: 8,
             }}
           >
-            MỔ XẺ MỘT VÂN TAY ÂM THANH
+            MÔ HÌNH KHÁI NIỆM · MỔ XẺ VÂN TAY ÂM THANH
           </div>
         </div>
       )}
