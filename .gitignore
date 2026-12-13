@@ -1,0 +1,7 @@
+node_modules/
+out/frames/
+out/*-frames/
+out/*.png
+out/*.log
+public/sim.json
+shotcraft/_lib/

@@ -1,0 +1,29 @@
+{
+  "name": "opuscraft",
+  "version": "0.1.0",
+  "description": "Bake Rapier -> play back in three.js -> cut on a Remotion timeline -> grade in ffmpeg. One deterministic code-rendered video pipeline.",
+  "scripts": {
+    "bake": "node bake.mjs",
+    "render": "remotion render src/index.js Opuscraft out/frames --sequence --image-format=jpeg --jpeg-quality=94 --concurrency=2 --bundle-cache=false",
+    "grade": "./grade.sh",
+    "all": "./make.sh",
+    "studio": "remotion studio src/index.js",
+    "shot:pick": "node tools/pick-shot.mjs",
+    "shot:build": "node tools/build-shot-library.mjs",
+    "shot:style": "node tools/pick-style.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.187.0"
+  }
+}

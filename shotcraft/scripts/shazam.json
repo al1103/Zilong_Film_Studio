@@ -1,0 +1,68 @@
+{
+  "name": "shazam",
+  "brief": {
+    "subject": "data",
+    "archetype": "explainer",
+    "rhythm": "vo",
+    "shot": 4.5,
+    "energy": "mid"
+  },
+  "beats": [
+    {
+      "id": "01-hook",
+      "title": "Hai giây giữa quán ồn",
+      "focus": ["âm thanh", "quán", "điện thoại"],
+      "categories": ["opening", "effects", "interaction"],
+      "energy": "high"
+    },
+    {
+      "id": "02-tai-nguoi",
+      "title": "Tai nghe giai điệu, máy thì không",
+      "focus": ["âm thanh", "so sánh"],
+      "categories": ["interaction", "data"],
+      "energy": "mid"
+    },
+    {
+      "id": "03-pho",
+      "title": "Vẽ phổ tần số",
+      "focus": ["phổ", "tần số", "sóng"],
+      "categories": ["data", "interaction"],
+      "energy": "mid"
+    },
+    {
+      "id": "04-dinh",
+      "title": "Chỉ giữ các đỉnh",
+      "focus": ["đỉnh", "dữ liệu"],
+      "categories": ["data", "effects"],
+      "energy": "mid"
+    },
+    {
+      "id": "05-hash",
+      "title": "Ghép cặp đỉnh thành hash",
+      "focus": ["hash", "mã", "dữ liệu"],
+      "categories": ["typography", "data", "effects"],
+      "energy": "mid"
+    },
+    {
+      "id": "06-database",
+      "title": "Tra hàng triệu hash",
+      "focus": ["database", "tra cứu", "dữ liệu"],
+      "categories": ["ui-entrance", "data"],
+      "energy": "mid"
+    },
+    {
+      "id": "07-twist",
+      "title": "Hát lại đúng bài, 0 khớp",
+      "focus": ["giọng", "hát", "so sánh"],
+      "categories": ["interaction", "typography", "data"],
+      "energy": "high"
+    },
+    {
+      "id": "08-ket",
+      "title": "Khớp vân tay, không khớp giai điệu",
+      "focus": ["kết", "vân tay"],
+      "categories": ["outro", "typography"],
+      "energy": "calm"
+    }
+  ]
+}
