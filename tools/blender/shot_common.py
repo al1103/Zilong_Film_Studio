@@ -28,6 +28,7 @@ def parse_args(last):
     p.add_argument('--samples', type=int, default=16)
     p.add_argument('--exposure', type=float, default=0.0)
     p.add_argument('--blend', default='')
+    p.add_argument('--step', type=int, default=1, help='render every Nth frame (draft takes; the timeline blends the gaps)')
     return p.parse_args(argv)
 
 
@@ -79,6 +80,7 @@ def run(build, last, tag):
             setattr(scene.eevee, attr, scene[prop])
     first, end = (int(v) for v in args.frames.split('-'))
     scene.frame_start, scene.frame_end = first, end
+    scene.frame_step = max(1, args.step)
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)
     if args.blend:
