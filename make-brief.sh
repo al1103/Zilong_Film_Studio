@@ -66,7 +66,8 @@ for VARIANT in lemo shotcraft; do
     node tools/render-blender-scenes.mjs "$SELECTION" "$VARIANT" "$BLENDER_BIN"
     PROPS_ARGS+=("$BLENDER_MANIFEST")
   fi
-  PROPS=$(node tools/brief-props.mjs "${PROPS_ARGS[@]}")
+  PROPS="out/${NAME}-${VARIANT}-props.json"
+  node tools/brief-props.mjs "${PROPS_ARGS[@]}" > "$PROPS"
   if [ "$VARIANT" = lemo ]; then
     RENDER_STYLE=$LEMO_STYLE
     GRADE_STYLE=$LEMO_GRADE
@@ -83,6 +84,6 @@ for VARIANT in lemo shotcraft; do
   AUDIO="$AUDIO_TRACK" STYLE="$GRADE_STYLE" bash grade.sh "$FRAMES/element-%0${PAD}d.jpeg" "$OUTPUT"
 done
 
-echo "\nĐã tạo hai bản để so sánh:"
+printf "\nĐã tạo hai bản để so sánh:\n"
 echo "  out/${NAME}-lemo-${LEMO_STYLE}.mp4"
 echo "  out/${NAME}-shotcraft-${SHOTCRAFT_STYLE}.mp4"

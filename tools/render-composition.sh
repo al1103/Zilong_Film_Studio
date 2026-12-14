@@ -25,7 +25,15 @@ if [ "$COMP" = BriefVideo ]; then
     brace-expand) ;;
     *) node tools/resolve-style.mjs "$STYLE" >/dev/null ;;
   esac
-  RENDER_ARGS+=("--props=$PROPS")
+  # Large briefs overflow the argument limit, so props travel through a file.
+  if [ -f "$PROPS" ]; then
+    RENDER_ARGS+=("--props=$PROPS")
+  else
+    PROPS_FILE=$(mktemp "${TMPDIR:-/tmp}/opuscraft-props.XXXXXX.json")
+    trap 'rm -f "$PROPS_FILE"' EXIT
+    printf '%s' "$PROPS" > "$PROPS_FILE"
+    RENDER_ARGS+=("--props=$PROPS_FILE")
+  fi
 elif [ "$COMP" = Opuscraft ] || [ "$COMP" = OpuscraftGPU ]; then
   STYLE_PROPS=$(node tools/resolve-style.mjs "$STYLE")
   RENDER_ARGS+=("--props=$STYLE_PROPS")
