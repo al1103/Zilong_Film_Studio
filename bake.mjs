@@ -2,8 +2,11 @@
 // Deterministic: fixed dt, fixed seed, sequential stepping. No physics at render time.
 import RAPIER from '@dimforge/rapier3d-compat';
 import fs from 'fs';
+import { validateSim } from './src/validateSim.js';
+import { writeSim } from './tools/write-sim.mjs';
+import { SCENE_FPS, SCENE_FRAME_COUNT } from './src/sceneConfig.js';
 
-const FPS = 30, DURATION = 10, FRAMES = FPS * DURATION;
+const FPS = SCENE_FPS, DURATION = SCENE_FRAME_COUNT / SCENE_FPS, FRAMES = SCENE_FRAME_COUNT;
 const SUBSTEPS = 2;            // 60Hz physics, 30fps output
 
 // deterministic PRNG (mulberry32)
@@ -91,7 +94,8 @@ const out = {
   objects: bodies.map((b) => ({ kind: b.kind, size: r3(b.size), hue: r3(b.hue), spawn: b.spawnFrame })),
   track: frames,
 };
-fs.writeFileSync('public/sim.json', JSON.stringify(out));
+validateSim(out);
+writeSim('public/sim.json', out);
 const mb = (fs.statSync('public/sim.json').size / 1e6).toFixed(2);
 console.log(`baked ${bodies.length} bodies x ${FRAMES} frames -> public/sim.json (${mb} MB)`);
 const last = frames[FRAMES - 1].filter(Boolean);

@@ -14,8 +14,75 @@ Cần: Node 20+, ffmpeg 6+, và một bản Chrome/Chromium trên máy.
 
 ```bash
 npm install
-./make.sh            # bake -> render -> grade, ra out/opuscraft.mp4
+npm test             # kiểm tra ghi dữ liệu mô phỏng và hợp đồng JSON
+bash make.sh         # bake -> render theo style Lemo -> grade, ra out/opuscraft.mp4
 ```
+
+Chọn style Lemo-Opuscar cho phim ngang chính:
+
+```bash
+npm run style:list                         # liệt kê đủ 99 style Lemo
+STYLE=engraving bash make.sh                # bất kỳ id nào trong 99 style
+STYLE=neon-tubes npm run render             # render frame với cùng preset
+```
+
+99 style được gom vào 7 family trình bày: `flat-graphic`, `paper-hand`, `print-ink`,
+`stage-3d`, `screen-type`, `camera-real`, `toon-sprite` (xem `src/lemoFamilies.js`).
+Preset của mỗi style điều khiển palette, vật liệu, ánh sáng, nền, camera và grade alias;
+`BriefFilm` thêm treatment CSS riêng theo family (paper grain, halftone dots/frame, motif
+flat, screen grid, archive gate/mono title card, stage, toon outline). Catalog
+`tools/lemo-catalog.mjs` đọc trực tiếp 99 `STYLE.md`, lấy title/essence/native moves và
+parse palette hex ở mục `## 3. Colour logic` khi có. Grade vẫn chỉ có ba profile ffmpeg,
+nên mỗi family dùng một alias hợp lệ (`lowpoly-island`, `dark-keynote` hoặc `neon-tubes`)
+trong khi style id được giữ nguyên.
+
+Đây là adapter trình bày, **không** phải tái tạo native engine của guide. Các medium chưa
+mô phỏng gồm footage/ảnh thật, shader/post (halftone, dither, CRT, X-ray, thermal, glass,
+watercolour), stroke engine (viết/vẽ từng nét), particle/agent/field, character rig/sprite,
+và model GLTF/CAD. Hướng dẫn gốc nằm ở `shotcraft/lemo-opuscar/styles/<style>/STYLE.md`.
+
+### Tạo hai bản video từ brief kịch bản
+
+Brief dùng JSON như `shotcraft/scripts/shazam.json`, gồm `name`, `brief` và danh sách
+`beats` có `title`, `focus`, `categories`; có thể thêm `summary`, `narration` và
+`durationSeconds` cho từng beat. Beat chỉ nhận các field đã liệt kê (cùng override
+`subject/archetype/energy/rhythm/shot`); category phải thuộc bộ Shotcraft, `focus` là
+mảng chuỗi.
+
+```bash
+npm run make:brief -- shotcraft/scripts/shazam.json
+```
+
+Lệnh này chấm từng beat trên 150 style Shotcraft và 99 style Lemo, lấy
+điểm trung bình theo beat để chọn một ứng viên cao nhất từ mỗi thư viện, ghi báo cáo vào
+`out/shazam-style-selection.md`, rồi tạo hai video trong `out/`: một bản Lemo và một bản
+Shotcraft. Mỗi beat thành một cảnh chữ/đồ họa; thời lượng lấy từ `durationSeconds` hoặc
+`brief.shot` (mặc định 4,5 giây). Shotcraft là recipe cho từng shot chứ không phải plugin,
+nên bản Shotcraft dùng adapter hình ảnh gần nhất theo category/subject và báo rõ adapter
+đã ánh xạ trong báo cáo.
+
+Với Lemo, scorer so khớp concept đa ngữ (Việt–Anh–Trung) và token/phrase có trọng số
+trên `summary/use/description/label` của guide, trả `matchedTermCount` và lý do
+`khớp "..."`. Điểm thô được giữ để sort; tie-break theo semantic match, category match,
+lexical score rồi mới tới id. Nếu vẫn hoà, báo cáo ghi rõ danh sách tie thay vì trình bày
+như một winner duy nhất.
+
+Với từng winner, `src/renderMode.js` chấm điểm DOM và Three.js theo subject, category,
+family và cue không gian/chữ trong beat; hoà điểm mặc định DOM. Quyết định
+`renderMode.mode` (`dom` hoặc `3d`), điểm và lý do được ghi vào JSON/báo cáo, truyền qua
+`tools/brief-props.mjs`, và `BriefFilm` chỉ mount `ThreeCanvas` khi mode là `3d`. DOM mode
+dùng background family đầy đủ, bỏ canvas và vẫn giữ overlay chữ. Hai bản video vẫn giữ
+nguyên.
+
+`make:brief` chạy `tools/ensure-sim.mjs` trước khi render: nếu `public/sim.json` thiếu
+hoặc không qua `validateSim`, nó gọi `bake.mjs` đúng một lần rồi validate lại. Điều này
+bắt buộc kể cả ở DOM mode: `BriefFilm` import `Scene`, và Remotion/Webpack resolve JSON
+import của `Scene` lúc bundle dù runtime DOM không mount canvas (đã kiểm chứng bằng
+fixture không có `sim.json`; lazy import không cứu được bundle). `make.sh` bình thường
+vẫn tự bake ở bước 1. Theme của
+`resolveStyle`/`make.sh` lấy từ catalog (cùng palette parse với brief), riêng 3 built-in
+giữ preset đã tinh chỉnh. Hiện chưa dựng hình riêng theo mọi recipe, chưa sinh voiceover
+hoặc nhạc. Kết quả và video là file sinh local, được `.gitignore` bỏ qua.
 
 Muốn sửa rồi xem ngay trong trình duyệt:
 
@@ -38,9 +105,12 @@ src/camera.js  4 beat + rung lúc va chạm. Hàm thuần của frame, không st
 src/Scene.jsx  three.js + R3F. Mỗi frame đọc 1 dòng trong sim.json rồi set transform
 src/Film.jsx   Remotion timeline + overlay chữ (HTML/CSS đè lên canvas)
 src/Fx.jsx     Đường postprocessing in-engine — opt-in, cần GPU (mục 5)
+src/validateSim.js kiểm tra hợp đồng dữ liệu trước bake và render
+src/stylePresets.js ánh xạ style Lemo sang thuộc tính three.js/Remotion
+src/renderMode.js  chọn DOM hay Three.js cho từng brief/winner, có điểm + lý do
 
-grade.sh       ffmpeg: bloom 2 tầng, contrast, vignette, grain -> h264
-make.sh        gọi cả 3 bước
+grade.sh       ffmpeg: pass grade phụ thuộc style -> h264
+make.sh        gọi cả 3 bước; các script dùng tools/render-composition.sh
 ```
 
 Luồng dữ liệu đi **một chiều**: `frame number → transform → pixel`. Không có gì tích lũy

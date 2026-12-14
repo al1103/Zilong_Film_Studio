@@ -3,16 +3,9 @@
 set -e
 cd "$(dirname "$0")"
 
-CHROME=${CHROME:-$(command -v google-chrome-stable || command -v google-chrome || command -v chromium || true)}
-BROWSER_FLAG=""
-[ -n "$CHROME" ] && BROWSER_FLAG="--browser-executable=$CHROME"
-
 echo "[1/2] render frame -> out/cards-frames/"
 node bake.mjs
-rm -rf out/cards-frames && mkdir -p out/cards-frames
-npx remotion render src/index.js ShazamCards out/cards-frames \
-  --sequence --image-format=jpeg --jpeg-quality=94 \
-  --concurrency="${CONCURRENCY:-2}" $BROWSER_FLAG --bundle-cache=false
+bash tools/render-composition.sh ShazamCards out/cards-frames 94
 
 echo "[2/2] grade + encode -> out/shazam-cards.mp4"
 ffmpeg -y -loglevel error -framerate 30 -i out/cards-frames/element-%04d.jpeg -filter_complex "

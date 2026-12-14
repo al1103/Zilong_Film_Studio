@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+SCRIPT=${1:?Usage: bash make-brief.sh <script.json>}
+SELECTION=${2:-out/brief-style-selection.json}
+node tools/ensure-sim.mjs
+node tools/analyze-brief.mjs "$SCRIPT" "$SELECTION"
+
+mode_of() {
+  node -e '
+    const selection = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+    const choice = selection[process.argv[2]];
+    const mode = choice && choice.renderMode && choice.renderMode.mode;
+    if (mode !== "dom" && mode !== "3d") {
+      console.error(`Missing or invalid renderMode for "${process.argv[2]}"; expected dom or 3d.`);
+      process.exit(1);
+    }
+    console.log(mode);
+  ' "$SELECTION" "$1"
+}
+
+NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).scriptName)' "$SELECTION")
+DURATION=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).video.durationInFrames)' "$SELECTION")
+PAD=$(node -e 'console.log(String(Number(process.argv[1]) - 1).length)' "$DURATION")
+LEMO_STYLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).lemo.id)' "$SELECTION")
+LEMO_GRADE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).lemo.gradeStyle)' "$SELECTION")
+LEMO_MODE=$(mode_of lemo)
+SHOTCRAFT_STYLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft.id)' "$SELECTION")
+SHOTCRAFT_ADAPTER=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft.renderAdapter)' "$SELECTION")
+SHOTCRAFT_MODE=$(mode_of shotcraft)
+
+for VARIANT in lemo shotcraft; do
+  if [ "$VARIANT" = lemo ]; then
+    PICKED_STYLE=$LEMO_STYLE
+  else
+    PICKED_STYLE=$SHOTCRAFT_STYLE
+  fi
+  FRAMES="out/${NAME}-${VARIANT}-frames"
+  OUTPUT="out/${NAME}-${VARIANT}-${PICKED_STYLE}.mp4"
+  PROPS=$(node tools/brief-props.mjs "$SELECTION" "$VARIANT")
+  if [ "$VARIANT" = lemo ]; then
+    RENDER_STYLE=$LEMO_STYLE
+    GRADE_STYLE=$LEMO_GRADE
+    MODE=$LEMO_MODE
+  else
+    RENDER_STYLE=$SHOTCRAFT_ADAPTER
+    GRADE_STYLE=$SHOTCRAFT_ADAPTER
+    MODE=$SHOTCRAFT_MODE
+  fi
+
+  echo "[$VARIANT] rendering $PICKED_STYLE using $RENDER_STYLE (mode: $MODE; grade: $GRADE_STYLE)"
+  bash tools/render-composition.sh BriefVideo "$FRAMES" 94 "$RENDER_STYLE" "$PROPS"
+  STYLE="$GRADE_STYLE" bash grade.sh "$FRAMES/element-%0${PAD}d.jpeg" "$OUTPUT"
+done
+
+echo "\nĐã tạo hai bản để so sánh:"
+echo "  out/${NAME}-lemo-${LEMO_STYLE}.mp4"
+echo "  out/${NAME}-shotcraft-${SHOTCRAFT_STYLE}.mp4"

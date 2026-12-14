@@ -1,0 +1,3 @@
+export const SCENE_FPS = 30;
+export const SCENE_DURATION_SECONDS = 10;
+export const SCENE_FRAME_COUNT = SCENE_FPS * SCENE_DURATION_SECONDS;

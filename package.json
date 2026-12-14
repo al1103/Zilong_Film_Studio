@@ -4,13 +4,16 @@
   "description": "Bake Rapier -> play back in three.js -> cut on a Remotion timeline -> grade in ffmpeg. One deterministic code-rendered video pipeline.",
   "scripts": {
     "bake": "node bake.mjs",
-    "render": "remotion render src/index.js Opuscraft out/frames --sequence --image-format=jpeg --jpeg-quality=94 --concurrency=2 --bundle-cache=false",
-    "grade": "./grade.sh",
-    "all": "./make.sh",
+    "test": "node --test",
+    "render": "bash tools/render-composition.sh Opuscraft out/frames 94 ${STYLE:-lowpoly-island}",
+    "grade": "bash grade.sh",
+    "all": "bash make.sh",
+    "make:brief": "bash make-brief.sh",
     "studio": "remotion studio src/index.js",
     "shot:pick": "node tools/pick-shot.mjs",
     "shot:build": "node tools/build-shot-library.mjs",
-    "shot:style": "node tools/pick-style.mjs"
+    "shot:style": "node tools/pick-style.mjs",
+    "style:list": "node tools/resolve-style.mjs --list"
   },
   "license": "MIT",
   "type": "module",

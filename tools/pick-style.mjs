@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createShotcraftScorer } from './style-scoring.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'shotcraft/library.json'), 'utf8'));
@@ -23,109 +24,7 @@ const parseArgs = (argv) => {
   return out;
 };
 
-const FOCUS = {
-  'phổ': ['波形', '声纹', '数据'],
-  'tần số': ['波形', '曲线', '数据'],
-  'đỉnh': ['尖峰', '峰值', '高点', '标记'],
-  'sóng': ['波形', '声纹', '声音'],
-  'âm thanh': ['声音', '音频', '录音', '声纹', '波形'],
-  'giọng': ['声纹', '录音', '语音'],
-  'hát': ['语音', '录音', '声纹'],
-  'hash': ['代码', '字符', '等宽'],
-  'mã': ['代码', '字符', '数字'],
-  'dữ liệu': ['数据', '图表', '信息'],
-  'database': ['列表', '索引', '搜索'],
-  'tra cứu': ['搜索', '检索', '列表'],
-  'quán': ['声音', '场景'],
-  'ồn': ['噪声', '噪音'],
-  'điện thoại': ['手机', '界面', '设备'],
-  'so sánh': ['对比', '前后', '差异'],
-  'khác': ['对比', '差异', '变化'],
-  'vân tay': ['指纹'],
-  'kết': ['收尾', '结尾'],
-  'mở': ['开场'],
-  'vẽ': ['绘制', '线', '画'],
-  'đồ hoạ': ['图形', '图表', '图形化'],
-};
-
-const textOf = (style) =>
-  `${style.summary} ${style.use} ${style.description} ${style.label}`;
-const TEXTS = lib.styles.map(textOf);
-const DF = new Map();
-const dfOf = (kw) => {
-  if (!DF.has(kw)) {
-    DF.set(kw, Math.max(1, TEXTS.filter((t) => t.includes(kw)).length));
-  }
-  return DF.get(kw);
-};
-const keywordWeight = (kw) => Math.min(4, Math.log(1 + lib.styles.length / dfOf(kw)));
-const keywordsFor = (term) => {
-  const t = String(term).toLowerCase().trim();
-  if (!t) return [];
-  const key = Object.keys(FOCUS).find((k) => t.includes(k) || k.includes(t));
-  return key ? FOCUS[key] : [term];
-};
-
-const scoreStyle = (style, brief, terms) => {
-  let score = 0;
-  const why = [];
-  const text = textOf(style);
-
-  if (style.subjects.includes(brief.subject)) {
-    score += 2.5;
-    why.push(`chủ thể ${brief.subject}`);
-  }
-  if (style.archetypes.includes(brief.archetype)) {
-    score += 1.5;
-    why.push(`thể loại ${brief.archetype}`);
-  }
-  if (brief.categories && brief.categories.includes(style.category)) {
-    score += 3;
-    why.push(`đúng nhóm ${style.category}`);
-  }
-  if (style.energy === brief.energy) {
-    score += 1;
-    why.push(`năng lượng ${brief.energy}`);
-  }
-  if (style.rhythm.includes(brief.rhythm)) {
-    score += 0.5;
-    why.push(`nhịp ${brief.rhythm}`);
-  }
-  if (style.seconds && brief.shot >= style.seconds * 0.6 && brief.shot <= style.seconds * 1.6) {
-    score += 0.5;
-    why.push('vừa độ dài shot');
-  }
-  if (brief.vertical && style.vertical === 'reblock') {
-    score -= 1;
-    why.push('phạt 9:16');
-  }
-
-  const used = new Set();
-  const variantText = `${style.description} ${style.label}`;
-  const cardText = `${style.summary} ${style.use}`;
-  const pickKeyword = (source, term) =>
-    keywordsFor(term)
-      .filter((kw) => source.includes(kw) && !used.has(kw))
-      .map((kw) => ({ kw, w: keywordWeight(kw) }))
-      .sort((a, b) => b.w - a.w)[0];
-  let kwCount = 0;
-  for (const term of terms) {
-    if (kwCount >= 3) break;
-    let cand = pickKeyword(variantText, term);
-    let fromCard = false;
-    if (!cand) {
-      cand = pickKeyword(cardText, term);
-      fromCard = Boolean(cand);
-    }
-    if (cand) {
-      used.add(cand.kw);
-      score += fromCard ? cand.w * 0.5 : cand.w;
-      kwCount += 1;
-      why.push(`khớp "${cand.kw}"${fromCard ? ' (card)' : ''}`);
-    }
-  }
-  return { score, why };
-};
+const scoreStyle = createShotcraftScorer(lib.styles);
 
 const render = (style, score, why) =>
   `| \`${style.id}\` | ${style.card} | ${style.category} | ${score.toFixed(1)} | ${why.join(', ')} |`;

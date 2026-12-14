@@ -3,5 +3,8 @@ out/frames/
 out/*-frames/
 out/*.png
 out/*.log
+out/*.mp4
+out/*-style-selection.json
+out/*-style-selection.md
 public/sim.json
 shotcraft/_lib/

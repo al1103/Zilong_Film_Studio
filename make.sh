@@ -3,22 +3,20 @@
 set -e
 cd "$(dirname "$0")"
 
-CHROME=${CHROME:-$(command -v google-chrome-stable || command -v google-chrome || command -v chromium || true)}
-BROWSER_FLAG=""
-[ -n "$CHROME" ] && BROWSER_FLAG="--browser-executable=$CHROME"
 COMP=${COMP:-Opuscraft}
+STYLE=${STYLE:-lowpoly-island}
+
+node tools/resolve-style.mjs "$STYLE" >/dev/null
+GRADE_STYLE=$(node tools/resolve-style.mjs --grade "$STYLE")
 
 echo "[1/3] bake vật lý  ->  public/sim.json"
 node bake.mjs
 
-echo "[2/3] render frame ->  out/frames/"
-rm -rf out/frames && mkdir -p out/frames
-npx remotion render src/index.js "$COMP" out/frames \
-  --sequence --image-format=jpeg --jpeg-quality=94 \
-  --concurrency="${CONCURRENCY:-2}" $BROWSER_FLAG --bundle-cache=false
+echo "[2/3] render [$STYLE] ->  out/frames/"
+bash tools/render-composition.sh "$COMP" out/frames 94 "$STYLE"
 
 echo "[3/3] grade + encode -> out/opuscraft.mp4"
-./grade.sh
+STYLE="$GRADE_STYLE" bash grade.sh
 
 echo
 echo "xong: out/opuscraft.mp4"
