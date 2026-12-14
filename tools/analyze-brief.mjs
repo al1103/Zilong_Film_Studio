@@ -8,6 +8,7 @@ import { resolveStyle } from './resolve-style.mjs';
 import { validateTheme } from '../src/lemoThemes.js';
 import { getBriefMetadata } from '../src/briefVideoUtils.js';
 import { chooseRenderMode } from '../src/renderMode.js';
+import { isApprovedSourceUrl } from './research-brief.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [scriptPath, outputPath = 'out/brief-style-selection.json'] = process.argv.slice(2);
@@ -56,9 +57,22 @@ for (const [key, values] of Object.entries({
 }
 if (!['vo', 'beat', 'silent'].includes(brief.rhythm)) fail('Brief rhythm must be one of: vo, beat, silent.');
 
+const researchSources = Array.isArray(script.researchSources) ? script.researchSources : [];
+const sourceIds = new Set();
+for (const [index, source] of researchSources.entries()) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) fail(`Research source ${index + 1} must be an object.`);
+  if (typeof source.id !== 'string' || !source.id) fail(`Research source ${index + 1} needs a string id.`);
+  if (sourceIds.has(source.id)) fail(`Duplicate research source id "${source.id}".`);
+  if (typeof source.title !== 'string' || !source.title) fail(`Research source "${source.id}" needs a title.`);
+  if (!isApprovedSourceUrl(source.url)) fail(`Research source "${source.id}" must be an allowlisted https URL.`);
+  if (source.note !== undefined && typeof source.note !== 'string') fail(`Research source "${source.id}" note must be a string.`);
+  sourceIds.add(source.id);
+}
+
 const BEAT_FIELDS = new Set([
   'id', 'title', 'summary', 'narration', 'description', 'focus', 'categories',
   'durationSeconds', 'shotSeconds', 'subject', 'archetype', 'energy', 'rhythm', 'shot', 'vertical',
+  'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement',
 ]);
 script.beats.forEach((beat, index) => {
   const label = `Beat ${index + 1}`;
@@ -101,6 +115,16 @@ script.beats.forEach((beat, index) => {
   }
   if (beat.vertical !== undefined && typeof beat.vertical !== 'boolean') {
     fail(`${label} field "vertical" must be a boolean.`);
+  }
+  for (const key of ['researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'supplement']) {
+    if (beat[key] !== undefined && typeof beat[key] !== 'string') fail(`${label} field "${key}" must be a string.`);
+  }
+  if (beat.sourceIds !== undefined) {
+    if (!Array.isArray(beat.sourceIds) || !beat.sourceIds.every((id) => typeof id === 'string')) {
+      fail(`${label} field "sourceIds" must be an array of strings.`);
+    }
+    const unknown = beat.sourceIds.filter((id) => !sourceIds.has(id));
+    if (unknown.length) fail(`${label} references unknown research source ids: ${unknown.join(', ')}.`);
   }
 });
 

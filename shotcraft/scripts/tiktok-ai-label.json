@@ -1,0 +1,385 @@
+{
+  "name": "tiktok-ai-label",
+  "title": "TikTok nhận diện nhãn AI thế nào?",
+  "brief": {
+    "subject": "data",
+    "archetype": "explainer",
+    "rhythm": "vo",
+    "energy": "mid",
+    "shot": 3.2,
+    "format": "9:16"
+  },
+  "beats": [
+    {
+      "id": "01-tu-dong-gan-nhan",
+      "title": "Tự động gắn nhãn AI",
+      "focus": [
+        "TikTok",
+        "nhãn AI",
+        "không khai báo"
+      ],
+      "categories": [
+        "opening",
+        "data"
+      ],
+      "durationSeconds": 2.8,
+      "narration": "Bạn không khai báo,\nTikTok vẫn gắn nhãn AI.",
+      "researchQuery": "TikTok AI-generated content automatic label",
+      "sourceIds": [
+        "tiktok-help"
+      ],
+      "supplement": "TikTok Help Center nói một số nội dung AI có thể được gắn nhãn tự động khi upload kèm C2PA Content Credentials.",
+      "imageQuery": "AI generated label"
+    },
+    {
+      "id": "02-doan-anh-nhu-nguoi",
+      "title": "Đoán ảnh như con người",
+      "focus": [
+        "nhận diện ảnh",
+        "con người",
+        "đoán"
+      ],
+      "categories": [
+        "data",
+        "interaction"
+      ],
+      "durationSeconds": 2.7,
+      "narration": "Nó không nhìn ảnh rồi\nđoán như con người.",
+      "researchQuery": "AI generated image classification",
+      "researchQueryVi": "phân loại ảnh do AI tạo",
+      "sourceIds": [],
+      "supplement": "Đây là mô tả quy trình; nền tảng không suy đoán chắc chắn chỉ từ nội dung ảnh.",
+      "imageQuery": "artificial intelligence"
+    },
+    {
+      "id": "03-ba-lop-dau-vet",
+      "title": "Ba lớp dấu vết file",
+      "focus": [
+        "ba lớp",
+        "dấu vết",
+        "file"
+      ],
+      "categories": [
+        "data"
+      ],
+      "durationSeconds": 2.8,
+      "narration": "Nó kiểm tra ba lớp dấu vết\nđi cùng file.",
+      "researchQuery": "C2PA Content Credentials metadata",
+      "researchQueryVi": "C2PA Content Credentials metadata",
+      "sourceIds": [
+        "c2pa"
+      ],
+      "supplement": "Ba lớp dấu vết: metadata/C2PA, watermark vô hình và mô hình phát hiện.",
+      "imageQuery": "content credentials C2PA"
+    },
+    {
+      "id": "04-lop-mot-c2pa",
+      "title": "Lớp 1: chứng chỉ C2PA",
+      "focus": [
+        "C2PA",
+        "metadata",
+        "chứng chỉ nguồn gốc"
+      ],
+      "categories": [
+        "data",
+        "typography"
+      ],
+      "durationSeconds": 3.2,
+      "narration": "Lớp một: chứng chỉ nguồn gốc\nC2PA nằm trong metadata.",
+      "researchQuery": "C2PA Content Credentials standard provenance",
+      "researchQueryVi": "C2PA chuẩn nguồn gốc nội dung",
+      "sourceIds": [
+        "c2pa"
+      ],
+      "supplement": "C2PA là chuẩn mở ghi nguồn gốc và chỉnh sửa, không phải bộ phát hiện ảnh AI.",
+      "imageQuery": "C2PA"
+    },
+    {
+      "id": "05-cong-cu-ai-ky-metadata",
+      "title": "Công cụ AI ký metadata",
+      "focus": [
+        "công cụ AI",
+        "chữ ký",
+        "metadata"
+      ],
+      "categories": [
+        "data",
+        "interaction"
+      ],
+      "durationSeconds": 3.3,
+      "narration": "Nhiều công cụ AI ký vào đó:\ntạo bằng gì, sửa lúc nào.",
+      "researchQuery": "C2PA content credentials signing metadata",
+      "researchQueryVi": "chữ ký số metadata C2PA",
+      "sourceIds": [
+        "c2pa"
+      ],
+      "supplement": "Chữ ký số do công cụ tạo nội dung ghi vào metadata.",
+      "imageQuery": "content credentials"
+    },
+    {
+      "id": "06-doc-chu-ky-hien-nhan",
+      "title": "Đọc chữ ký, hiện nhãn",
+      "focus": [
+        "chữ ký",
+        "nhãn tự động",
+        "TikTok"
+      ],
+      "categories": [
+        "data",
+        "effects"
+      ],
+      "durationSeconds": 2.9,
+      "narration": "TikTok đọc được chữ ký,\nnhãn hiện lên tự động.",
+      "researchQuery": "TikTok AI-generated content label credentials",
+      "sourceIds": [
+        "tiktok-help",
+        "c2pa"
+      ],
+      "supplement": "Nhãn chỉ hiện khi TikTok đọc được dấu hiệu phù hợp; không phải mọi ảnh đều có.",
+      "imageQuery": "content credentials icon"
+    },
+    {
+      "id": "07-chup-man-hinh-mat-metadata",
+      "title": "Chụp màn hình mất metadata",
+      "focus": [
+        "chụp màn hình",
+        "metadata",
+        "biến mất"
+      ],
+      "categories": [
+        "data",
+        "transition"
+      ],
+      "durationSeconds": 2.9,
+      "narration": "Nhưng chụp màn hình là\nmetadata có thể biến mất.",
+      "researchQuery": "screenshot removes metadata content credentials",
+      "sourceIds": [
+        "tiktok-help",
+        "c2pa"
+      ],
+      "supplement": "Chụp màn hình có thể làm mất metadata gắn với file gốc.",
+      "imageQuery": "screenshot metadata"
+    },
+    {
+      "id": "08-lop-hai-watermark",
+      "title": "Lớp 2: watermark vô hình",
+      "focus": [
+        "watermark",
+        "pixel",
+        "vô hình"
+      ],
+      "categories": [
+        "data",
+        "effects"
+      ],
+      "durationSeconds": 3.1,
+      "narration": "Nên lớp hai là watermark vô hình\ngiấu ngay trong pixel.",
+      "researchQuery": "invisible watermark image",
+      "researchQueryVi": "watermark vô hình trong ảnh",
+      "sourceIds": [
+        "deepmind-synthid"
+      ],
+      "supplement": "SynthID là ví dụ watermark của Google, không phải bằng chứng TikTok đọc mọi watermark.",
+      "imageQuery": "digital watermark"
+    },
+    {
+      "id": "09-mat-khong-thay-may-doc-duoc",
+      "title": "Mắt không thấy, máy đọc được",
+      "focus": [
+        "watermark",
+        "mắt",
+        "máy đọc"
+      ],
+      "categories": [
+        "data",
+        "interaction"
+      ],
+      "durationSeconds": 3,
+      "narration": "Mắt bạn không thấy,\nmáy của TikTok thì đọc được.",
+      "researchQuery": "SynthID imperceptible watermark",
+      "researchQueryVi": "SynthID watermark không nhìn thấy",
+      "sourceIds": [
+        "deepmind-synthid"
+      ],
+      "supplement": "SynthID được thiết kế để không nhìn thấy bằng mắt; đây là ví dụ của Google, không phải claim về TikTok.",
+      "imageQuery": "digital watermark"
+    },
+    {
+      "id": "10-tai-xuong-dang-lai",
+      "title": "Tải xuống, đăng lại",
+      "focus": [
+        "tải xuống",
+        "đăng lại",
+        "dấu vết"
+      ],
+      "categories": [
+        "data",
+        "transition"
+      ],
+      "durationSeconds": 3,
+      "narration": "Tải xuống, đăng lại,\ndấu vết vẫn có thể còn.",
+      "researchQuery": "watermark survives download reupload",
+      "researchQueryVi": "watermark sau tải xuống đăng lại",
+      "sourceIds": [
+        "deepmind-synthid"
+      ],
+      "supplement": "Dấu vết có thể còn sau khi tải xuống/đăng lại, tùy định dạng và cách xử lý file.",
+      "imageQuery": "digital watermark"
+    },
+    {
+      "id": "11-lop-ba-mo-hinh",
+      "title": "Lớp 3: mô hình phát hiện",
+      "focus": [
+        "không dấu vết",
+        "mô hình",
+        "lớp ba"
+      ],
+      "categories": [
+        "data",
+        "effects"
+      ],
+      "durationSeconds": 2.9,
+      "narration": "Không còn dấu nào?\nLớp ba mới vào cuộc.",
+      "researchQuery": "AI generated image detection model",
+      "researchQueryVi": "mô hình phát hiện ảnh AI",
+      "sourceIds": [
+        "deepmind-synthid"
+      ],
+      "supplement": "Nguồn TikTok đang dẫn không mô tả lớp detector thứ ba này.",
+      "imageQuery": "AI generated image"
+    },
+    {
+      "id": "12-soi-tin-hieu-bat-thuong",
+      "title": "Soi tín hiệu bất thường",
+      "focus": [
+        "tín hiệu",
+        "bất thường",
+        "ảnh và tiếng"
+      ],
+      "categories": [
+        "data",
+        "effects"
+      ],
+      "durationSeconds": 3.3,
+      "narration": "Mô hình phát hiện soi tín hiệu\nbất thường trong ảnh và tiếng.",
+      "researchQuery": "AI content detection signal anomaly",
+      "researchQueryVi": "tín hiệu bất thường phát hiện AI",
+      "sourceIds": [
+        "deepmind-synthid"
+      ],
+      "supplement": "Tài liệu SynthID nói về công nghệ watermark của Google, không xác nhận bộ dò tổng quát của TikTok.",
+      "imageQuery": "AI detection"
+    },
+    {
+      "id": "13-uoc-luong-khong-tuyet-doi",
+      "title": "Ước lượng, không tuyệt đối",
+      "focus": [
+        "ước lượng",
+        "bằng chứng",
+        "tuyệt đối"
+      ],
+      "categories": [
+        "data",
+        "typography"
+      ],
+      "durationSeconds": 3.1,
+      "narration": "Nhưng đây là ước lượng,\nkhông phải bằng chứng tuyệt đối.",
+      "researchQuery": "AI generated content detection estimate",
+      "researchQueryVi": "ước lượng phát hiện nội dung AI",
+      "sourceIds": [
+        "deepmind-synthid"
+      ],
+      "supplement": "Nguồn hiện có chưa xác nhận TikTok trả điểm xác suất; đây là cảnh báo chung.",
+      "imageQuery": "artificial intelligence"
+    },
+    {
+      "id": "14-khong-nhan-khong-phai-that",
+      "title": "Không nhãn không phải ảnh thật",
+      "focus": [
+        "nhãn AI",
+        "ảnh thật",
+        "không có nghĩa"
+      ],
+      "categories": [
+        "data",
+        "outro"
+      ],
+      "durationSeconds": 3.1,
+      "narration": "Nên không có nhãn AI\nkhông có nghĩa là ảnh thật.",
+      "researchQuery": "TikTok AI label no label does not mean real",
+      "sourceIds": [
+        "tiktok-help"
+      ],
+      "supplement": "Không có nhãn không chứng minh ảnh là thật; nhãn chỉ là một tín hiệu.",
+      "imageQuery": "EU AI label"
+    },
+    {
+      "id": "15-khong-biet-ai-tao",
+      "title": "Không biết ai tạo ra",
+      "focus": [
+        "TikTok",
+        "ai tạo",
+        "hư không"
+      ],
+      "categories": [
+        "data",
+        "outro"
+      ],
+      "durationSeconds": 3.3,
+      "narration": "TikTok không biết ai tạo ra nó\ntừ hư không.",
+      "researchQuery": "TikTok AI-generated content labeling policy",
+      "sourceIds": [
+        "tiktok-help"
+      ],
+      "supplement": "Đây là mô tả tổng hợp từ tài liệu công khai, không phải claim TikTok biết tuyệt đối nguồn gốc mọi file.",
+      "imageQuery": "AI generated content"
+    },
+    {
+      "id": "16-doc-dau-vet-gan-nhan",
+      "title": "Đọc dấu vết, gắn nhãn",
+      "focus": [
+        "dấu vết file",
+        "gắn nhãn",
+        "đủ chắc"
+      ],
+      "categories": [
+        "outro",
+        "data"
+      ],
+      "durationSeconds": 3.5,
+      "narration": "Nó chỉ đọc dấu vết file mang theo —\nvà gắn nhãn khi đủ chắc.",
+      "researchQuery": "TikTok C2PA AI content label",
+      "researchQueryVi": "TikTok C2PA nhãn nội dung AI",
+      "sourceIds": [
+        "tiktok-help",
+        "c2pa"
+      ],
+      "supplement": "TikTok gắn nhãn khi tín hiệu đủ chắc; đây là mô tả tổng hợp, không phải claim cho mọi file.",
+      "imageQuery": "C2PA"
+    }
+  ],
+  "researchSources": [
+    {
+      "id": "tiktok-help",
+      "title": "AI-generated content",
+      "publisher": "TikTok Help Center",
+      "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content",
+      "note": "TikTok Help Center describes C2PA Content Credentials as one route by which some AI uploads may be labelled automatically."
+    },
+    {
+      "id": "c2pa",
+      "title": "C2PA — Coalition for Content Provenance and Authenticity",
+      "publisher": "C2PA",
+      "url": "https://c2pa.org/",
+      "note": "C2PA provides provenance records about origin and edits; it is not an image-generation detector."
+    },
+    {
+      "id": "deepmind-synthid",
+      "title": "SynthID",
+      "publisher": "Google DeepMind",
+      "url": "https://deepmind.google/models/synthid/",
+      "note": "SynthID is Google's watermark example; its published docs describe Google's detection experience, not TikTok reading every watermark."
+    }
+  ],
+  "language": "vi"
+}

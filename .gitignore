@@ -6,5 +6,8 @@ out/*.log
 out/*.mp4
 out/*-style-selection.json
 out/*-style-selection.md
+out/*-research.json
+out/*-research.md
+public/brief-assets/
 public/sim.json
 shotcraft/_lib/

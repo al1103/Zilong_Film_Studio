@@ -23,12 +23,18 @@ mode_of() {
 NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).scriptName)' "$SELECTION")
 DURATION=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).video.durationInFrames)' "$SELECTION")
 PAD=$(node -e 'console.log(String(Number(process.argv[1]) - 1).length)' "$DURATION")
+RESEARCH="out/${NAME}-research.json"
 LEMO_STYLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).lemo.id)' "$SELECTION")
 LEMO_GRADE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).lemo.gradeStyle)' "$SELECTION")
 LEMO_MODE=$(mode_of lemo)
 SHOTCRAFT_STYLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft.id)' "$SELECTION")
 SHOTCRAFT_ADAPTER=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft.renderAdapter)' "$SELECTION")
 SHOTCRAFT_MODE=$(mode_of shotcraft)
+
+if ! node tools/research-brief.mjs "$SCRIPT" "$RESEARCH"; then
+  echo "[research] failed; continuing without researched images (see warning above)." >&2
+  RESEARCH=""
+fi
 
 for VARIANT in lemo shotcraft; do
   if [ "$VARIANT" = lemo ]; then
@@ -38,7 +44,9 @@ for VARIANT in lemo shotcraft; do
   fi
   FRAMES="out/${NAME}-${VARIANT}-frames"
   OUTPUT="out/${NAME}-${VARIANT}-${PICKED_STYLE}.mp4"
-  PROPS=$(node tools/brief-props.mjs "$SELECTION" "$VARIANT")
+  PROPS_ARGS=("$SELECTION" "$VARIANT")
+  [ -z "$RESEARCH" ] || PROPS_ARGS+=("$RESEARCH")
+  PROPS=$(node tools/brief-props.mjs "${PROPS_ARGS[@]}")
   if [ "$VARIANT" = lemo ]; then
     RENDER_STYLE=$LEMO_STYLE
     GRADE_STYLE=$LEMO_GRADE

@@ -217,3 +217,38 @@ test('report discloses the generic simulation when the 3D mode wins', () => {
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test('brief analysis accepts research fields and validates source references', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'opuscraft-brief-research-fields-'));
+  try {
+    const scriptPath = path.join(directory, 'research-fields.json');
+    writeFileSync(scriptPath, JSON.stringify({
+      name: 'research-fields',
+      brief: { subject: 'data', archetype: 'explainer' },
+      researchSources: [{
+        id: 'official',
+        title: 'Official',
+        url: 'https://c2pa.org/',
+        note: 'Official source.',
+      }],
+      beats: [{
+        title: 'Research beat',
+        narration: 'One line.',
+        researchQuery: 'C2PA provenance',
+        researchQueryVi: 'C2PA nguồn gốc',
+        imageQuery: 'C2PA logo',
+        imageQueryVi: 'logo C2PA',
+        sourceIds: ['official'],
+        supplement: 'Context note.',
+      }],
+    }));
+    const result = spawnSync(
+      process.execPath,
+      [ANALYZER, scriptPath, path.join(directory, 'selection.json')],
+      { encoding: 'utf8' }
+    );
+    assert.equal(result.status, 0, result.stderr);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
