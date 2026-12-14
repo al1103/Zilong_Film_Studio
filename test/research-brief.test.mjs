@@ -288,3 +288,17 @@ test('does not reuse one Commons source across scenes', async () => {
   assert.equal(result.beats.b2.image.kind, 'generated');
   assert.equal(imageDownloads, 1);
 });
+
+test('beats without ids use the analyzer ids and never share an asset file', async () => {
+  const assets = mkdtempSync(path.join(os.tmpdir(), 'opuscraft-assets-'));
+  const fetchImpl = async () => response({});
+  const result = await runBriefResearch({
+    name: 'no-ids',
+    beats: [{ title: 'Alpha one' }, { title: 'Beta two' }, { id: 'a b', title: 'Gamma' }, { id: 'a-b', title: 'Delta' }],
+  }, { fetchImpl, assetsDirectory: assets });
+
+  assert.deepEqual(Object.keys(result.beats), ['beat-01', 'beat-02', 'a b', 'a-b']);
+  const paths = Object.values(result.beats).map((beat) => beat.image.path);
+  assert.equal(new Set(paths).size, paths.length, 'each beat must get its own asset file');
+  for (const assetPath of paths) assert.ok(existsSync(path.join(assets, assetPath)));
+});

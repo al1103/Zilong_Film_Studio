@@ -29,6 +29,12 @@ export function getContainedImageSize(imageWidth, imageHeight, maxWidth, maxHeig
   return { width: Math.floor(width), height: Math.floor(height) };
 }
 
+// One id rule for every stage (analysis, research, render) so a beat without
+// an explicit id resolves to the same key everywhere.
+export function briefBeatId(beat, index) {
+  return beat?.id || `beat-${String(index + 1).padStart(2, '0')}`;
+}
+
 export function getSceneOverlayText(beat = {}) {
   return beat.title || beat.id || beat.narration || beat.summary || beat.description || '';
 }
@@ -114,7 +120,17 @@ const scriptTerms = (script = {}) => [
   ...(Array.isArray(script.beats) ? script.beats.flatMap(beatTerms) : []),
 ].filter((item) => typeof item === 'string');
 
-const HISTORY_TERMS = ['battle', 'war', 'campaign', 'siege', 'chien dich', 'tran chien', 'cuoc chien'];
+// History cues alone are ambiguous ("marketing campaign", "price war",
+// "chiến dịch quảng cáo"), so a brief also needs a military/era context cue or
+// a pre-2000 year before it is treated as historical.
+const HISTORY_TERMS = ['battle', 'war', 'campaign', 'siege', 'chien dich', 'tran chien', 'cuoc chien', 'khang chien'];
+const HISTORY_CONTEXT_TERMS = [
+  'army', 'armies', 'troops', 'soldier', 'soldiers', 'artillery', 'infantry', 'regiment',
+  'fortress', 'fortified', 'garrison', 'invasion', 'surrender', 'occupation', 'colonial',
+  'quan doi', 'bo doi', 'quan dich', 'linh', 'phao binh', 'cu diem', 'dau hang',
+  'xam luoc', 'thuc dan', 'chien thang', 'tuong',
+];
+const PRE_2000_YEAR = /(?:^|[^0-9])1[0-9]{3}(?:[^0-9]|$)/;
 const VALLEY_SETTING_TERMS = ['dien bien phu', 'muong thanh', 'thung lung', 'valley'];
 const TERRAIN_SETTING_TERMS = [
   'mountain', 'nui', 'ridge', 'hill', 'doi', 'jungle', 'rung', 'plain', 'dong bang',
@@ -136,7 +152,8 @@ const hasAnyTerm = (source, terms) => terms.some((term) => phraseIn(source, term
 // not infer history from images, research results, or the selected style.
 export function isHistoricalBrief(script) {
   const text = normalizeText(scriptTerms(script).join(' '));
-  return hasAnyTerm(text, HISTORY_TERMS);
+  if (!hasAnyTerm(text, HISTORY_TERMS)) return false;
+  return hasAnyTerm(text, HISTORY_CONTEXT_TERMS) || PRE_2000_YEAR.test(text);
 }
 
 const detectSetting = (source) => {
@@ -172,7 +189,7 @@ export function getHistoricalScenePlan(script, beat = {}) {
     action: historical ? detectAction(beatText) : 'campaign',
     setting: historical ? detectSetting(`${scriptText} ${beatText}`) : 'generic',
     title: getSceneOverlayText(beat),
-    beatId: beat.id || `beat-${String(beatIndex + 1).padStart(2, '0')}`,
+    beatId: briefBeatId(beat, beatIndex),
     beatIndex,
     beatCount: Math.max(1, beats.length),
     disclosure: 'TÁI DỰNG 3D MINH HOẠ',

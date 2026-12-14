@@ -12,6 +12,7 @@ import {
   getBlueprintStage,
   getBraceExpandState,
   getBraceTitleFontSize,
+  briefBeatId,
   getContainedImageSize,
   getHistoricalScenePlan,
   getSceneOverlayText,
@@ -450,6 +451,43 @@ test('brief analysis accepts research fields and validates source references', (
       { encoding: 'utf8' }
     );
     assert.equal(result.status, 0, result.stderr);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('ambiguous history words alone do not make a brief historical', () => {
+  const briefs = [
+    { title: 'Summer marketing campaign', beats: [{ title: 'Launch the TikTok campaign' }, { title: 'Results after 30 days' }] },
+    { title: 'Chiến dịch quảng cáo mùa hè', beats: [{ title: 'Chiến dịch TikTok năm 2026' }] },
+    { title: 'The smartphone price war', beats: [{ title: 'Who wins the battle for buyers' }] },
+  ];
+  for (const script of briefs) {
+    assert.equal(isHistoricalBrief(script), false, script.title);
+    assert.equal(getHistoricalScenePlan(script, script.beats[0]).historical, false, script.title);
+  }
+  assert.equal(isHistoricalBrief({ beats: [{ title: 'Battle of Hastings', narration: 'In 1066 the armies met.' }] }), true);
+  assert.equal(isHistoricalBrief({ beats: [{ title: 'Chiến dịch Hồ Chí Minh', narration: 'Bộ đội tiến vào Sài Gòn.' }] }), true);
+});
+
+test('analyzer ids match research keys for beats without ids and reject duplicate ids', () => {
+  assert.equal(briefBeatId({}, 0), 'beat-01');
+  assert.equal(briefBeatId({ id: 'x' }, 4), 'x');
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'opuscraft-brief-'));
+  try {
+    const base = { name: 'ids', brief: { subject: 'data', archetype: 'explainer' } };
+    const scriptPath = path.join(directory, 'ids.json');
+    const outputPath = path.join(directory, 'selection.json');
+    writeFileSync(scriptPath, JSON.stringify({ ...base, beats: [{ title: 'Alpha' }, { title: 'Beta' }] }));
+    const ok = spawnSync(process.execPath, [ANALYZER, scriptPath, outputPath], { encoding: 'utf8' });
+    assert.equal(ok.status, 0, ok.stderr);
+    const selection = JSON.parse(readFileSync(outputPath, 'utf8'));
+    assert.deepEqual(selection.script.beats.map((beat) => beat.id), ['beat-01', 'beat-02']);
+
+    writeFileSync(scriptPath, JSON.stringify({ ...base, beats: [{ title: 'Alpha' }, { id: 'beat-01', title: 'Beta' }] }));
+    const dup = spawnSync(process.execPath, [ANALYZER, scriptPath, outputPath], { encoding: 'utf8' });
+    assert.notEqual(dup.status, 0);
+    assert.match(dup.stderr, /Duplicate beat id "beat-01"/);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
