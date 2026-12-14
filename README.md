@@ -41,6 +41,18 @@ mô phỏng gồm footage/ảnh thật, shader/post (halftone, dither, CRT, X-ra
 watercolour), stroke engine (viết/vẽ từng nét), particle/agent/field, character rig/sprite,
 và model GLTF/CAD. Hướng dẫn gốc nằm ở `shotcraft/lemo-opuscar/styles/<style>/STYLE.md`.
 
+### Chỉ cần tiêu đề
+
+```bash
+ant auth login            # hoặc export ANTHROPIC_API_KEY=...
+npm run make:title -- "Chiến dịch Điện Biên Phủ"
+```
+
+Claude viết brief (beat, lời dẫn, từ khoá tìm ảnh, ghi chú khung hình) vào
+`out/briefs/<slug>.json`, rồi `make:brief` dựng lồng tiếng, phụ đề, render và grade.
+Cuối cùng `npm run qa` chấm từng video theo `docs/output-rubric.md`; lệnh trả lỗi nếu
+tiêu chí nào dưới 8/10. Chi tiết ở `docs/title-to-video.md`.
+
 ### Tạo hai bản video từ brief kịch bản
 
 Brief dùng JSON như `shotcraft/scripts/shazam.json`, gồm `name`, `brief` và danh sách

@@ -71,7 +71,7 @@ for (const [index, source] of researchSources.entries()) {
 
 const BEAT_FIELDS = new Set([
   'id', 'title', 'summary', 'narration', 'description', 'focus', 'categories',
-  'durationSeconds', 'shotSeconds', 'subject', 'archetype', 'energy', 'rhythm', 'shot', 'vertical',
+  'durationSeconds', 'shotSeconds', 'narrationSeconds', 'subject', 'archetype', 'energy', 'rhythm', 'shot', 'vertical',
   'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement', 'visualContext',
 ]);
 script.beats.forEach((beat, index) => {
@@ -108,7 +108,7 @@ script.beats.forEach((beat, index) => {
   if (beat.rhythm !== undefined && !['vo', 'beat', 'silent'].includes(beat.rhythm)) {
     fail(`${label} field "rhythm" must be one of: vo, beat, silent.`);
   }
-  for (const key of ['shot', 'durationSeconds', 'shotSeconds']) {
+  for (const key of ['shot', 'durationSeconds', 'shotSeconds', 'narrationSeconds']) {
     if (beat[key] !== undefined && (!Number.isFinite(Number(beat[key])) || Number(beat[key]) <= 0)) {
       fail(`${label} field "${key}" must be a finite number greater than 0.`);
     }

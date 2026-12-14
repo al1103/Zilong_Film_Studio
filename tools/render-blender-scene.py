@@ -343,6 +343,17 @@ def add_blueprint_scene(plan, profile, progress, engine, samples):
     return scene
 
 
+def resolve_engine(engine):
+    """EEVEE is BLENDER_EEVEE_NEXT on Blender 4.2 to 4.x and BLENDER_EEVEE again from 5.0."""
+    available = {item.identifier for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
+    if engine in available:
+        return engine
+    for alias in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+        if engine.startswith("BLENDER_EEVEE") and alias in available:
+            return alias
+    return "CYCLES"
+
+
 def setup_scene(profile, engine, samples):
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
@@ -351,7 +362,7 @@ def setup_scene(profile, engine, samples):
             if block.users == 0:
                 datablocks.remove(block)
     scene = bpy.context.scene
-    scene.render.engine = engine
+    scene.render.engine = resolve_engine(engine)
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False

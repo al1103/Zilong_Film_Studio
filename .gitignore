@@ -12,3 +12,8 @@ public/brief-assets/
 public/brief-blender-assets/
 public/sim.json
 shotcraft/_lib/
+out/briefs/
+out/*-props.json
+out/*-selection.json
+out/*-narrated.json
+out/*-narration/

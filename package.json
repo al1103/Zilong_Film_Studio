@@ -9,6 +9,9 @@
     "grade": "bash grade.sh",
     "all": "bash make.sh",
     "make:brief": "bash make-brief.sh",
+    "make:title": "bash make-title.sh",
+    "brief:title": "node tools/title-to-brief.mjs",
+    "qa": "node tools/qa-video.mjs",
     "brief:renderer": "node tools/select-brief-renderer.mjs",
     "brief:blender": "node tools/render-blender-scenes.mjs",
     "studio": "remotion studio src/index.js",
@@ -20,6 +23,7 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@dimforge/rapier3d-compat": "^0.21.0",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",

@@ -16,6 +16,8 @@ const SOURCE_HOSTS = new Set([
   'history.state.gov',
 ]);
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const FETCH_TIMEOUT_MS = 20000;
+const timeoutSignal = () => (typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(FETCH_TIMEOUT_MS) : undefined);
 
 const stripHtml = (value) => String(value ?? '')
   .replace(/<[^>]*>/g, ' ')
@@ -259,7 +261,7 @@ const fetchJson = async (fetchImpl, url, retries = 2) => {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const response = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT } });
+      const response = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT }, signal: timeoutSignal() });
       if (response.status === 429 && attempt < retries) {
         await sleep(1200 * (attempt + 1));
         continue;
@@ -323,8 +325,10 @@ const findImage = async (beat, fileStem, fetchImpl, assetsDirectory, publicPrefi
     const imageUrl = safeUrl(candidate.thumbUrl || candidate.url, IMAGE_HOSTS);
     if (!imageUrl) continue;
     try {
-      const response = await fetchImpl(imageUrl, { headers: { 'User-Agent': USER_AGENT } });
+      const response = await fetchImpl(imageUrl, { headers: { 'User-Agent': USER_AGENT }, signal: timeoutSignal() });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const declared = Number(response.headers?.get?.('content-length'));
+      if (Number.isFinite(declared) && declared > MAX_IMAGE_BYTES) throw new Error('image exceeds size limit');
       const type = String(response.headers?.get?.('content-type') || candidate.mime).split(';')[0];
       if (!type.startsWith('image/')) throw new Error(`not an image (${type})`);
       const bytes = Buffer.from(await response.arrayBuffer());

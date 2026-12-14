@@ -5,6 +5,14 @@ cd "$(dirname "$0")"
 SCRIPT=${1:?Usage: bash make-brief.sh <script.json>}
 SELECTION=${2:-out/brief-style-selection.json}
 node tools/ensure-sim.mjs
+
+# Voice first: beats stretch to fit their narration before anything is timed.
+SCRIPT_NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).name || "brief")' "$SCRIPT")
+NARRATED="out/${SCRIPT_NAME}-narrated.json"
+NARRATION=$(node tools/narrate-brief.mjs "$SCRIPT" "$NARRATED" "out/${SCRIPT_NAME}-narration")
+AUDIO_TRACK=$(node -e 'console.log(JSON.parse(process.argv[1]).track || "")' "$NARRATION")
+SCRIPT=$NARRATED
+[ -n "$AUDIO_TRACK" ] && echo "[narrate] voice track: $AUDIO_TRACK" || echo "[narrate] no voice track; captions only"
 node tools/analyze-brief.mjs "$SCRIPT" "$SELECTION"
 
 mode_of() {
@@ -58,7 +66,8 @@ for VARIANT in lemo shotcraft; do
     node tools/render-blender-scenes.mjs "$SELECTION" "$VARIANT" "$BLENDER_BIN"
     PROPS_ARGS+=("$BLENDER_MANIFEST")
   fi
-  PROPS=$(node tools/brief-props.mjs "${PROPS_ARGS[@]}")
+  PROPS="out/${NAME}-${VARIANT}-props.json"
+  node tools/brief-props.mjs "${PROPS_ARGS[@]}" > "$PROPS"
   if [ "$VARIANT" = lemo ]; then
     RENDER_STYLE=$LEMO_STYLE
     GRADE_STYLE=$LEMO_GRADE
@@ -72,9 +81,9 @@ for VARIANT in lemo shotcraft; do
   echo "[$VARIANT] rendering $PICKED_STYLE using $RENDER_STYLE (mode: $MODE; backend: $RENDERER_BACKEND; grade: $GRADE_STYLE)"
   echo "[$VARIANT] renderer selection: $RENDERER_REASON"
   bash tools/render-composition.sh BriefVideo "$FRAMES" 94 "$RENDER_STYLE" "$PROPS"
-  STYLE="$GRADE_STYLE" bash grade.sh "$FRAMES/element-%0${PAD}d.jpeg" "$OUTPUT"
+  AUDIO="$AUDIO_TRACK" STYLE="$GRADE_STYLE" bash grade.sh "$FRAMES/element-%0${PAD}d.jpeg" "$OUTPUT"
 done
 
-echo "\nĐã tạo hai bản để so sánh:"
+printf "\nĐã tạo hai bản để so sánh:\n"
 echo "  out/${NAME}-lemo-${LEMO_STYLE}.mp4"
 echo "  out/${NAME}-shotcraft-${SHOTCRAFT_STYLE}.mp4"
