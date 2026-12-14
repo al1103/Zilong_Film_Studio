@@ -29,7 +29,14 @@ LEMO_GRADE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.
 LEMO_MODE=$(mode_of lemo)
 SHOTCRAFT_STYLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft.id)' "$SELECTION")
 SHOTCRAFT_ADAPTER=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft.renderAdapter)' "$SELECTION")
+SHOTCRAFT_GRADE=$(node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft; console.log(s.gradeStyle || s.renderAdapter)' "$SELECTION")
 SHOTCRAFT_MODE=$(mode_of shotcraft)
+BLENDER_BIN=${BLENDER_BIN:-$(command -v blender || true)}
+BACKEND_REQUEST=${BRIEF_RENDERER:-auto}
+RENDERER_JSON=$(node tools/select-brief-renderer.mjs "$SELECTION" "$BACKEND_REQUEST" "$BLENDER_BIN")
+RENDERER_BACKEND=$(node -e 'console.log(JSON.parse(process.argv[1]).backend)' "$RENDERER_JSON")
+RENDERER_REASON=$(node -e 'console.log(JSON.parse(process.argv[1]).reason)' "$RENDERER_JSON")
+node tools/record-brief-renderer.mjs "$SELECTION" "$RENDERER_BACKEND" "$RENDERER_REASON"
 
 if ! node tools/research-brief.mjs "$SCRIPT" "$RESEARCH"; then
   echo "[research] failed; continuing without researched images (see warning above)." >&2
@@ -44,8 +51,13 @@ for VARIANT in lemo shotcraft; do
   fi
   FRAMES="out/${NAME}-${VARIANT}-frames"
   OUTPUT="out/${NAME}-${VARIANT}-${PICKED_STYLE}.mp4"
-  PROPS_ARGS=("$SELECTION" "$VARIANT")
-  [ -z "$RESEARCH" ] || PROPS_ARGS+=("$RESEARCH")
+  PROPS_ARGS=("$SELECTION" "$VARIANT" "$RESEARCH" "$RENDERER_BACKEND")
+  if [ "$RENDERER_BACKEND" = blender ]; then
+    BLENDER_MANIFEST="public/brief-blender-assets/${NAME}-${VARIANT}/manifest.json"
+    echo "[$VARIANT] generating historical scene plates with Blender ($PICKED_STYLE)"
+    node tools/render-blender-scenes.mjs "$SELECTION" "$VARIANT" "$BLENDER_BIN"
+    PROPS_ARGS+=("$BLENDER_MANIFEST")
+  fi
   PROPS=$(node tools/brief-props.mjs "${PROPS_ARGS[@]}")
   if [ "$VARIANT" = lemo ]; then
     RENDER_STYLE=$LEMO_STYLE
@@ -53,11 +65,12 @@ for VARIANT in lemo shotcraft; do
     MODE=$LEMO_MODE
   else
     RENDER_STYLE=$SHOTCRAFT_ADAPTER
-    GRADE_STYLE=$SHOTCRAFT_ADAPTER
+    GRADE_STYLE=$SHOTCRAFT_GRADE
     MODE=$SHOTCRAFT_MODE
   fi
 
-  echo "[$VARIANT] rendering $PICKED_STYLE using $RENDER_STYLE (mode: $MODE; grade: $GRADE_STYLE)"
+  echo "[$VARIANT] rendering $PICKED_STYLE using $RENDER_STYLE (mode: $MODE; backend: $RENDERER_BACKEND; grade: $GRADE_STYLE)"
+  echo "[$VARIANT] renderer selection: $RENDERER_REASON"
   bash tools/render-composition.sh BriefVideo "$FRAMES" 94 "$RENDER_STYLE" "$PROPS"
   STYLE="$GRADE_STYLE" bash grade.sh "$FRAMES/element-%0${PAD}d.jpeg" "$OUTPUT"
 done

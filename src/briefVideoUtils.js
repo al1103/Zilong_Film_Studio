@@ -20,6 +20,166 @@ export function getBriefMetadata(script, fps = 30) {
   };
 }
 
+export function getContainedImageSize(imageWidth, imageHeight, maxWidth, maxHeight) {
+  const validSourceSize = Number.isFinite(imageWidth) && imageWidth > 0
+    && Number.isFinite(imageHeight) && imageHeight > 0;
+  const aspect = validSourceSize ? imageWidth / imageHeight : 16 / 9;
+  const width = Math.min(maxWidth, maxHeight * aspect);
+  const height = width / aspect;
+  return { width: Math.floor(width), height: Math.floor(height) };
+}
+
+export function getSceneOverlayText(beat = {}) {
+  return beat.title || beat.id || beat.narration || beat.summary || beat.description || '';
+}
+
+const clamp01 = (value) => Math.min(1, Math.max(0, value));
+
+export function getBlueprintStage(beatIndex, beatCount, progress = 0) {
+  const count = Math.max(1, Math.floor(Number(beatCount) || 1));
+  const index = Math.min(count - 1, Math.max(0, Math.floor(Number(beatIndex) || 0)));
+  const localProgress = clamp01(Number.isFinite(progress) ? progress : 0);
+  const stage = (index + localProgress) / count;
+  const reveal = (from, to) => clamp01((stage - from) / (to - from));
+  return {
+    stage,
+    outline: reveal(0, 0.18),
+    fortress: reveal(0.1, 0.3),
+    trenches: reveal(0.28, 0.62),
+    command: reveal(0.55, 0.76),
+    timeline: reveal(0.56, 0.78),
+    geneva: reveal(0.84, 1),
+    impact: clamp01(1 - stage / 0.16),
+  };
+}
+
+export function getBraceExpandState(localFrame, fps = 30) {
+  const safeFps = Number.isFinite(fps) && fps > 0 ? fps : 30;
+  const frame = Number.isFinite(localFrame) ? Math.max(0, localFrame) : 0;
+  const timedFrame = Math.max(0, frame - 3);
+  const t = clamp01(timedFrame / (safeFps * 0.8));
+  const spring = t === 1 ? 1 : 1 - Math.exp(-7 * t) * Math.cos(t * Math.PI * 2.4);
+  const spread = 27 * spring;
+  const left = 50 - spread;
+  const right = 50 + spread;
+  const settle = 1 - (1 - t) ** 3;
+  return {
+    t,
+    left,
+    right,
+    captionLeft: left + 0.7,
+    captionWidth: Math.max(0, right - left - 1.4),
+    tracking: -4 + settle * 5,
+    braceScale: 0.58 + Math.min(1.15, spring) * 0.42,
+    reveal: spring,
+  };
+}
+
+export function getBraceTitleFontSize(text, width, minDimension) {
+  const preferred = minDimension * 0.048;
+  const normalized = String(text ?? '').replace(/\s+/g, ' ').trim();
+  const characters = Array.from(normalized).length;
+  if (characters === 0 || preferred <= 0) return preferred;
+  const maxWidth = Math.max(1, width * 0.46);
+  return Math.min(preferred, maxWidth / (characters * 0.66));
+}
+
+const normalizeText = (value) => String(value ?? '')
+  .normalize('NFKD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/đ/g, 'd')
+  .replace(/Đ/g, 'D')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const phraseIn = (source, cue) => {
+  const normalizedCue = normalizeText(cue);
+  if (!normalizedCue) return false;
+  if (!/[a-z]/.test(normalizedCue)) return source.includes(normalizedCue);
+  const escaped = normalizedCue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`).test(source);
+};
+
+const beatTerms = (beat = {}) => [
+  beat.title, beat.id, beat.summary, beat.narration, beat.description,
+  ...(Array.isArray(beat.focus) ? beat.focus : []),
+  ...(Array.isArray(beat.categories) ? beat.categories : []),
+].filter((item) => typeof item === 'string');
+
+const scriptTerms = (script = {}) => [
+  script.title,
+  script.brief?.title, script.brief?.summary, script.brief?.description,
+  ...(Array.isArray(script.beats) ? script.beats.flatMap(beatTerms) : []),
+].filter((item) => typeof item === 'string');
+
+const HISTORY_TERMS = ['battle', 'war', 'campaign', 'siege', 'chien dich', 'tran chien', 'cuoc chien'];
+const VALLEY_SETTING_TERMS = ['dien bien phu', 'muong thanh', 'thung lung', 'valley'];
+const TERRAIN_SETTING_TERMS = [
+  'mountain', 'nui', 'ridge', 'hill', 'doi', 'jungle', 'rung', 'plain', 'dong bang',
+  'river', 'song', 'coast', 'bien', 'desert', 'sa mac', 'terrain', 'dia hinh',
+];
+const NEGOTIATION_TERMS = ['geneva', 'treaty', 'negotiation', 'dam phan', 'hoi nghi', 'hiep dinh'];
+// "thất thủ" names a command post falling, not necessarily the capture itself,
+// so it stays out of the capture cues; "bị bắt"/17:30 remain explicit captures.
+const CAPTURE_TERMS = ['captured', 'capture', '17:30', 'failed', 'defeat', 'bi bat', 'chiem duoc'];
+const COMMAND_TERMS = ['command post', 'command', 'bunker', 'so chi huy', 'chi huy', 'ham'];
+const TRENCH_TERMS = ['trench', 'trenches', 'encircle', 'encirclement', 'siege', 'dao hao', 'vong vay', 'bao vay'];
+const AIR_SUPPLY_TERMS = ['air supply', 'aerial supply', 'airdrop', 'air drop', 'tiep te duong khong'];
+const DURATION_TERMS = ['56', 'day', 'days', 'ngay', 'ngay dem'];
+const OPENING_TERMS = ['opening', '13 march', '13/3', 'mo man', 'assault', 'tan cong', 'khai hoa', 'mo dau'];
+
+const hasAnyTerm = (source, terms) => terms.some((term) => phraseIn(source, term));
+
+// Recognises an explicitly historical brief from the user's own text. It does
+// not infer history from images, research results, or the selected style.
+export function isHistoricalBrief(script) {
+  const text = normalizeText(scriptTerms(script).join(' '));
+  return hasAnyTerm(text, HISTORY_TERMS);
+}
+
+const detectSetting = (source) => {
+  if (hasAnyTerm(source, VALLEY_SETTING_TERMS)) return 'fortified-mountain-valley';
+  if (hasAnyTerm(source, TERRAIN_SETTING_TERMS)) return 'terrain';
+  return 'battlefield';
+};
+
+const detectAction = (source) => {
+  if (hasAnyTerm(source, NEGOTIATION_TERMS)) return 'negotiation';
+  if (hasAnyTerm(source, CAPTURE_TERMS)) return 'capture';
+  if (hasAnyTerm(source, COMMAND_TERMS)) return 'command-post';
+  if (hasAnyTerm(source, TRENCH_TERMS)) return 'trench-advance';
+  if (hasAnyTerm(source, AIR_SUPPLY_TERMS)) return 'air-supply';
+  if (hasAnyTerm(source, DURATION_TERMS)) return 'duration';
+  if (hasAnyTerm(source, OPENING_TERMS)) return 'opening';
+  return 'campaign';
+};
+
+// Deterministic, content-derived descriptor for the procedural historical
+// diorama. Every field comes from the brief; the renderer adds no names,
+// dates, or claims that were not supplied.
+export function getHistoricalScenePlan(script, beat = {}) {
+  const beats = Array.isArray(script?.beats) ? script.beats : [];
+  const beatIndex = Math.max(0, beats.indexOf(beat));
+  const beatText = normalizeText(beatTerms(beat).join(' '));
+  const scriptText = normalizeText(scriptTerms(script).join(' '));
+  const historical = isHistoricalBrief(script);
+  // The action comes from this beat's own fields; the setting also reads the
+  // script title so one named valley keeps a consistent terrain all film.
+  return {
+    historical,
+    action: historical ? detectAction(beatText) : 'campaign',
+    setting: historical ? detectSetting(`${scriptText} ${beatText}`) : 'generic',
+    title: getSceneOverlayText(beat),
+    beatId: beat.id || `beat-${String(beatIndex + 1).padStart(2, '0')}`,
+    beatIndex,
+    beatCount: Math.max(1, beats.length),
+    disclosure: 'TÁI DỰNG 3D MINH HOẠ',
+    visualContext: beat.visualContext || null,
+  };
+}
+
 export function findActiveBeat(script, frame, fps = 30) {
   const { beatFrames } = getBriefMetadata(script, fps);
   let start = 0;

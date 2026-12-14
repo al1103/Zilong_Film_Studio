@@ -4,7 +4,10 @@ import { ThreeCanvas } from '@remotion/three';
 import { Scene } from './Scene.jsx';
 import { SCENE_FRAME_COUNT } from './sceneConfig.js';
 import { getStylePreset } from './stylePresets.js';
-import { findActiveBeat, mapBeatFrameToSceneFrame } from './briefVideoUtils.js';
+import { findActiveBeat, getContainedImageSize, getSceneOverlayText, isHistoricalBrief, mapBeatFrameToSceneFrame } from './briefVideoUtils.js';
+import { BlueprintFilm, BraceExpandFilm } from './BriefNativeStyles.jsx';
+import { BriefHistoricalScene } from './BriefHistoricalScene.jsx';
+import { BriefBlenderFilm } from './BriefBlenderFilm.jsx';
 
 const MONO = '"Anonymous Pro", "DejaVu Sans Mono", monospace';
 const SANS = '"DM Sans", "DejaVu Sans", sans-serif';
@@ -138,17 +141,11 @@ const FamilyLayers = ({ family, theme, minDimension }) => {
   return null;
 };
 
-export const BriefFilm = ({ script, style, variant, pickedStyle, theme: themeProp, renderMode, research }) => {
+export const BriefFilm = ({ script, style, variant, pickedStyle, theme: themeProp, renderMode, research, rendererBackend, blenderScenes }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const theme = themeProp || getStylePreset(style);
-  const family = theme.family || getStylePreset(style).family || 'stage-3d';
-  const type = FAMILY_TYPE[family] || FAMILY_TYPE['stage-3d'];
-  const mode = renderMode?.mode === '3d' ? '3d' : 'dom';
-  const is3d = mode === '3d';
   const active = findActiveBeat(script, frame, fps);
   const beat = active.beat;
-  const beatSeconds = (active.end - active.start) / fps;
   const sceneFrame = mapBeatFrameToSceneFrame(
     active.localFrame,
     active.end - active.start,
@@ -160,28 +157,69 @@ export const BriefFilm = ({ script, style, variant, pickedStyle, theme: themePro
   const progress = interpolate(active.localFrame, [0, active.end - active.start], [0, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
   });
-  const title = beat.title || beat.id;
-  const body = beat.summary || beat.narration || beat.description || beat.focus?.join(' · ') || script.brief?.description || '';
+  const overlayText = getSceneOverlayText(beat);
   const beatResearch = research?.beats?.[beat.id] || null;
   const researchImage = beatResearch?.image || null;
   const isGeneratedImage = researchImage?.kind === 'generated';
-  const briefLanguage = script.brief?.language || script.language || 'vi';
-  const curatedSupplement = beatResearch?.supplement || '';
-  const verifiedContext = beatResearch?.context?.language === briefLanguage ? beatResearch.context : null;
-  const contextText = curatedSupplement || verifiedContext?.excerpt || '';
-  const contextSource = curatedSupplement ? null : verifiedContext;
-  const contextPublisher = beatResearch?.sources?.[0] || null;
-  const creditTitle = researchImage?.title
-    ?.replace(/^Generated vector illustration:\s*/i, '')
-    .replace(/^File:/i, '')
-    .replace(/\.[a-z0-9]+$/i, '')
-    .slice(0, 70);
-  const creditHost = researchImage?.sourcePage
-    ? (() => { try { return new URL(researchImage.sourcePage).hostname; } catch { return 'commons.wikimedia.org'; } })()
-    : 'commons.wikimedia.org';
+  const historical = isHistoricalBrief(script);
+
+  if (historical && rendererBackend === 'blender' && blenderScenes) {
+    return <BriefBlenderFilm script={script} blenderScenes={blenderScenes} />;
+  }
+
+  // Historical briefs get a content-driven Three.js diorama before any native
+  // DOM renderer, so photo slides and blueprint/brace templates cannot win.
+  if (historical && renderMode?.mode === '3d') {
+    return (
+      <BriefHistoricalScene
+        script={script}
+        beat={beat}
+        active={active}
+        progress={progress}
+        width={width}
+        height={height}
+      />
+    );
+  }
+
+  if (pickedStyle === 'blueprint') {
+    return (
+      <BlueprintFilm
+        script={script}
+        active={active}
+        beat={beat}
+        progress={progress}
+        enter={enter}
+        width={width}
+        height={height}
+      />
+    );
+  }
+  if (pickedStyle === 'brace-expand') {
+    return (
+      <BraceExpandFilm
+        script={script}
+        active={active}
+        progress={progress}
+        overlayText={overlayText}
+        researchImage={researchImage}
+        isGeneratedImage={isGeneratedImage}
+        width={width}
+        height={height}
+      />
+    );
+  }
+
+  const theme = themeProp || getStylePreset(style);
+  const family = theme.family || getStylePreset(style).family || 'stage-3d';
+  const type = FAMILY_TYPE[family] || FAMILY_TYPE['stage-3d'];
+  const mode = renderMode?.mode === '3d' ? '3d' : 'dom';
+  const is3d = mode === '3d';
   const minDimension = Math.min(width, height);
   const padding = Math.round(minDimension * 0.075);
-  const imageHeight = Math.round(minDimension * (height > width ? 0.3 : 0.26));
+  const imageSize = researchImage
+    ? getContainedImageSize(researchImage.width, researchImage.height, width * 0.86, minDimension * 0.48)
+    : null;
 
   return (
     <AbsoluteFill style={{
@@ -224,107 +262,63 @@ export const BriefFilm = ({ script, style, variant, pickedStyle, theme: themePro
         background: `radial-gradient(ellipse at 16% 50%, ${theme.colors.background}e8 0%, ${theme.colors.background}b3 38%, ${theme.colors.background}00 74%)`,
       }} />}
       <div style={{ position: 'absolute', inset: 0, zIndex: 3, padding, display: 'flex', flexDirection: 'column' }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 24 }}>
-          <div>
-            <div style={{ color: theme.colors.accent, fontFamily: MONO, fontSize: minDimension * 0.018, letterSpacing: 3, textTransform: 'uppercase' }}>
-              {variant} · {pickedStyle} · {family} · {mode.toUpperCase()}
-            </div>
-            <div style={{ marginTop: 12, fontFamily: type.display, fontSize: minDimension * 0.035, letterSpacing: 2, textTransform: type.transform }}>
-              {script.title || script.name}
-            </div>
+        <header style={{ display: 'flex', alignItems: 'center', gap: minDimension * 0.022 }}>
+          <div style={{ color: theme.colors.muted, fontFamily: MONO, fontSize: minDimension * 0.019, whiteSpace: 'nowrap' }}>
+            {String(active.index + 1).padStart(2, '0')}/{String(script.beats.length).padStart(2, '0')}
           </div>
-          <div style={{ color: theme.colors.muted, fontFamily: MONO, fontSize: minDimension * 0.016, textAlign: 'right' }}>
-            {String(active.index + 1).padStart(2, '0')} / {String(script.beats.length).padStart(2, '0')}
+          <div style={{ flex: 1, height: 3, background: `${theme.colors.muted}55` }}>
+            <div style={{ width: `${progress * 100}%`, height: '100%', background: theme.colors.accent }} />
           </div>
         </header>
 
         <main style={{
           flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center',
-          maxWidth: width * 0.82, opacity: enter,
+          alignItems: 'center', width: '100%', maxWidth: width * 0.86,
+          position: 'relative', top: -minDimension * 0.06, opacity: enter,
           transform: `translateY(${(1 - enter) * 28}px)`,
         }}>
-          <div style={{ width: minDimension * 0.1, height: 5, marginBottom: minDimension * 0.035, background: theme.colors.accent }} />
-          <div style={{ color: theme.colors.muted, fontFamily: MONO, fontSize: minDimension * 0.02, letterSpacing: 2, textTransform: 'uppercase' }}>
-            {beat.id || `BEAT ${active.index + 1}`}
-          </div>
           {researchImage && (
-            <div style={{ width: '100%', margin: `${minDimension * 0.03}px 0`, flexShrink: 0 }}>
+            <div style={{
+              width: '100%', flexShrink: 0,
+              display: 'flex', flexDirection: 'column', alignItems: 'center',
+            }}>
               <Img
                 src={staticFile(researchImage.path)}
                 alt={researchImage.alt || researchImage.title || 'Research image'}
                 style={{
-                  width: '100%',
-                  height: imageHeight,
-                  objectFit: isGeneratedImage ? 'contain' : 'cover',
+                  width: imageSize.width,
+                  height: imageSize.height,
+                  objectFit: 'contain',
                   display: 'block',
-                  background: isGeneratedImage ? '#f8f1e4' : 'transparent',
-                  border: family === 'flat-graphic' ? 'none' : `2px solid ${theme.colors.text}55`,
-                  borderRadius: family === 'toon-sprite' ? 10 : 2,
+                  background: '#f2eee6',
+                  border: '1px solid rgba(45, 39, 31, 0.16)',
+                  borderRadius: 8,
                 }}
               />
-              <div style={{ marginTop: 8, color: theme.colors.muted, fontFamily: MONO, fontSize: minDimension * 0.012, lineHeight: 1.3 }}>
-                <div style={{ color: theme.colors.text, opacity: 0.85 }}>{creditTitle}</div>
-                <div>
-                  {isGeneratedImage
-                    ? 'Generated by Opuscraft'
-                    : `${(researchImage.author || 'Unknown author').slice(0, 80)} · ${researchImage.license} · ${creditHost}`}
-                </div>
-              </div>
             </div>
           )}
-          <h1 style={{
-            margin: '0.28em 0', fontFamily: type.display, fontWeight: type.weight || 700,
-            fontSize: minDimension * type.scale * (researchImage ? 0.58 : 1) * (height > width ? 0.98 : 1),
-            lineHeight: type.display === MONO ? 1.1 : 0.98,
-            letterSpacing: type.tracking,
-            textTransform: type.transform,
-            textShadow: family === 'toon-sprite' ? `3px 3px 0 ${theme.colors.accent}66` : undefined,
-          }}>{title}</h1>
-          {body && <p style={{
-            maxWidth: width * 0.7, margin: 0, color: theme.colors.text,
-            fontFamily: type.body,
-            fontSize: minDimension * (researchImage ? 0.028 : 0.033), lineHeight: 1.35,
-            whiteSpace: 'pre-line',
-          }}>{body}</p>}
-          {contextText && (
+          {overlayText && (
             <div style={{
-              marginTop: minDimension * 0.025, paddingLeft: 14, maxWidth: width * 0.76,
-              borderLeft: `3px solid ${theme.colors.accent}`,
+              marginTop: minDimension * 0.04, maxWidth: width * 0.82,
+              color: theme.colors.text, fontFamily: type.display, fontWeight: type.weight || 700,
+              fontSize: minDimension * 0.062, lineHeight: 1.12, letterSpacing: type.tracking,
+              textAlign: 'center', whiteSpace: 'pre-line', textTransform: 'none',
+              display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+            }}>{overlayText}</div>
+          )}
+          {researchImage && (
+            <div style={{
+              marginTop: minDimension * 0.024, maxWidth: width * 0.82,
+              color: theme.colors.muted, fontFamily: MONO, fontSize: minDimension * 0.014,
+              lineHeight: 1.3, textAlign: 'center', whiteSpace: 'nowrap',
+              overflow: 'hidden', textOverflow: 'ellipsis',
             }}>
-              <div style={{ color: theme.colors.accent, fontFamily: MONO, fontSize: minDimension * 0.014, letterSpacing: 2 }}>
-                {curatedSupplement ? 'SOURCE NOTE' : 'SOURCE CONTEXT'}{contextSource?.language ? ` · ${contextSource.language.toUpperCase()}` : ''}
-              </div>
-              <div style={{
-                marginTop: 6, color: theme.colors.text, fontFamily: type.body,
-                fontSize: minDimension * 0.021, lineHeight: 1.3,
-                display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden',
-              }}>{contextText}</div>
-              {(contextSource || contextPublisher) && (
-                <div style={{ marginTop: 6, color: theme.colors.muted, fontFamily: MONO, fontSize: minDimension * 0.013 }}>
-                  {contextSource?.title || contextPublisher?.title}
-                  {contextPublisher ? ` · ${contextPublisher.publisher}` : ''}
-                </div>
-              )}
+              {isGeneratedImage
+                ? 'Minh hoạ: Opuscraft'
+                : `${(researchImage.author || 'Unknown author').slice(0, 54)} · ${researchImage.license} · Wikimedia`}
             </div>
           )}
-          {!!beat.focus?.length && <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: minDimension * 0.035 }}>
-            {beat.focus.slice(0, 5).map((item) => <span key={item} style={{
-              padding: '8px 13px', border: `1px solid ${theme.colors.accent}`,
-              borderRadius: family === 'flat-graphic' ? 0 : family === 'toon-sprite' ? 8 : family === 'screen-type' ? 4 : 2,
-              background: family === 'paper-hand' ? `${theme.colors.background}aa` : 'transparent',
-              color: theme.colors.accent, fontFamily: MONO, fontSize: minDimension * 0.017,
-            }}>{item}</span>)}
-          </div>}
         </main>
-
-        <footer style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24 }}>
-          <div style={{ color: theme.colors.muted, fontFamily: MONO, fontSize: minDimension * 0.015, letterSpacing: 1 }}>
-            {script.brief?.subject} · {script.brief?.archetype} · {beatSeconds.toFixed(1)}s
-          </div>
-          <div style={{ width: '36%', height: 3, background: `${theme.colors.muted}55` }}>
-            <div style={{ width: `${progress * 100}%`, height: '100%', background: theme.colors.accent }} />
-          </div>
-        </footer>
       </div>
     </AbsoluteFill>
   );

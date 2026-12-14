@@ -9,6 +9,10 @@ const SOURCE_HOSTS = new Set([
   'support.tiktok.com', 'www.tiktok.com', 'tiktok.com',
   'c2pa.org', 'www.c2pa.org', 'spec.c2pa.org',
   'contentcredentials.org', 'deepmind.google',
+  'mod.gov.vn', 'www.mod.gov.vn',
+  'qdnd.vn', 'www.qdnd.vn', 'media.qdnd.vn',
+  'govietnam.travel', 'www.govietnam.travel',
+  'history.state.gov',
 ]);
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
@@ -195,10 +199,8 @@ const motifSvg = (motif, accent) => {
 
 export const createSceneIllustration = (beat = {}) => {
   const title = String(beat.title || beat.id || 'Scene').slice(0, 90);
-  const focus = Array.isArray(beat.focus) ? beat.focus.filter((item) => typeof item === 'string').slice(0, 3) : [];
   const motif = motifFor(beat);
   const accent = ['#e4572e', '#1f6f8b', '#b23a2c', '#2f5bff'][String(beat.id || title).length % 4];
-  const labels = [title, ...focus].map((label) => String(label).slice(0, 42));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-label="${escapeXml(title)}">
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
@@ -211,13 +213,7 @@ export const createSceneIllustration = (beat = {}) => {
   <rect width="1200" height="660" fill="url(#paper)"/>
   <rect width="1200" height="660" fill="url(#dots)"/>
   <rect x="42" y="42" width="1116" height="576" rx="26" fill="#fffaf0" stroke="#1d1b18" stroke-opacity=".22"/>
-  <text x="78" y="112" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#1d1b18">${escapeXml(title)}</text>
-  <text x="80" y="146" font-family="monospace" font-size="17" letter-spacing="4" fill="${accent}">SCENE ${escapeXml(beat.id || '')} · ${motif.toUpperCase()}</text>
   ${motifSvg(motif, accent)}
-  <g font-family="monospace" font-size="16" fill="#5f574b">
-    ${labels.map((label, index) => `<text x="${80 + index * 360}" y="590">${escapeXml(label)}</text>`).join('')}
-  </g>
-  <path d="M80 558h1040" stroke="#1d1b18" stroke-opacity=".16"/>
 </svg>`;
   return { svg, title: `Generated vector illustration: ${title}`, alt: `Generated vector illustration for ${title}`, motif };
 };

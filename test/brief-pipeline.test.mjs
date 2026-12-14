@@ -6,11 +6,135 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { resolveStyle } from '../tools/resolve-style.mjs';
+import { resolveBriefRenderer } from '../tools/select-brief-renderer.mjs';
 import { validateTheme } from '../src/lemoThemes.js';
-import { mapBeatFrameToSceneFrame } from '../src/briefVideoUtils.js';
+import {
+  getBlueprintStage,
+  getBraceExpandState,
+  getBraceTitleFontSize,
+  getContainedImageSize,
+  getHistoricalScenePlan,
+  getSceneOverlayText,
+  isHistoricalBrief,
+  mapBeatFrameToSceneFrame,
+} from '../src/briefVideoUtils.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ANALYZER = path.join(ROOT, 'tools', 'analyze-brief.mjs');
+
+test('Blueprint and Shotcraft Blender profiles drive structurally different looks', () => {
+  const config = JSON.parse(readFileSync(path.join(ROOT, 'renderers', 'brief-rendering.json'), 'utf8'));
+  const profiles = config.historical.profiles;
+  const blueprint = profiles['technical-cyanotype'];
+  const cinematic = profiles['cinematic-earth'];
+
+  assert.equal(blueprint.visualLanguage, 'campaign-map');
+  assert.equal(blueprint.composition, 'orthographic-top-down');
+  assert.equal(blueprint.camera.projection, 'ORTHO');
+  assert.equal(blueprint.geometry, 'contour-lines-and-unit-symbols');
+  assert.equal(blueprint.typography.family, 'mono');
+  assert.equal(blueprint.effects.includes('grid'), true);
+  assert.equal(cinematic.visualLanguage, 'cinematic-diorama');
+  assert.equal(cinematic.composition, 'layered-low-angle');
+  assert.equal(cinematic.camera.projection, 'PERSP');
+  assert.equal(cinematic.geometry, 'sculpted-terrain-and-built-sets');
+  assert.equal(cinematic.typography.family, 'display');
+  assert.equal(cinematic.effects.includes('vignette'), true);
+  assert.notEqual(blueprint.camera.movement, cinematic.camera.movement);
+  assert.notEqual(blueprint.motion.pattern, cinematic.motion.pattern);
+});
+
+test('resolveBriefRenderer prefers Blender for historical briefs when installed', () => {
+  assert.deepEqual(resolveBriefRenderer({ isHistorical: true, blenderPath: '/opt/blender' }), {
+    backend: 'blender',
+    reason: 'Blender is installed and the brief contains historical scenes',
+  });
+});
+
+test('resolveBriefRenderer keeps Three.js for diagrams and falls back when Blender is absent', () => {
+  assert.equal(resolveBriefRenderer({ isHistorical: false, blenderPath: '/opt/blender' }).backend, 'three');
+  assert.equal(resolveBriefRenderer({ isHistorical: true, blenderPath: '' }).backend, 'three');
+});
+
+test('resolveBriefRenderer honors explicit backend requests and rejects unavailable Blender', () => {
+  assert.equal(resolveBriefRenderer({ requestedBackend: 'three', isHistorical: true, blenderPath: '/opt/blender' }).backend, 'three');
+  assert.equal(resolveBriefRenderer({ requestedBackend: 'blender', isHistorical: true, blenderPath: '/opt/blender' }).backend, 'blender');
+  assert.throws(
+    () => resolveBriefRenderer({ requestedBackend: 'blender', isHistorical: true, blenderPath: '' }),
+    /Blender was requested but no executable was found/
+  );
+  assert.throws(
+    () => resolveBriefRenderer({ requestedBackend: 'unknown', isHistorical: true, blenderPath: '' }),
+    /Expected auto, blender, or three/
+  );
+});
+
+test('getContainedImageSize fits landscape, square, and portrait assets without cropping', () => {
+  assert.deepEqual(getContainedImageSize(1200, 660, 900, 450), { width: 818, height: 450 });
+  assert.deepEqual(getContainedImageSize(960, 960, 900, 450), { width: 450, height: 450 });
+  assert.deepEqual(getContainedImageSize(600, 1200, 900, 450), { width: 225, height: 450 });
+  assert.deepEqual(getContainedImageSize(0, 0, 900, 450), { width: 800, height: 450 });
+});
+
+test('getSceneOverlayText prefers the concise beat title and falls back to the id', () => {
+  const narration = 'Lớp một: chứng chỉ nguồn gốc\nC2PA nằm trong metadata.';
+  assert.equal(
+    getSceneOverlayText({ title: 'Lớp 1: chứng chỉ C2PA', narration }),
+    'Lớp 1: chứng chỉ C2PA'
+  );
+  assert.equal(getSceneOverlayText({ id: 'lop-mot-c2pa', narration }), 'lop-mot-c2pa');
+});
+
+test('getBlueprintStage unfolds the campaign map without skipping stages', () => {
+  const start = getBlueprintStage(0, 7, 0);
+  assert.equal(start.stage, 0);
+  assert.equal(start.outline, 0);
+  assert.equal(start.impact, 1);
+
+  const middle = getBlueprintStage(3, 7, 0.5);
+  assert.ok(middle.stage > 0.4 && middle.stage < 0.6);
+  assert.equal(middle.outline, 1);
+  assert.ok(middle.trenches > 0.3 && middle.trenches < 1);
+  assert.equal(middle.command, 0);
+
+  const end = getBlueprintStage(6, 7, 1);
+  for (const key of ['outline', 'fortress', 'trenches', 'command', 'timeline', 'geneva']) {
+    assert.equal(end[key], 1, key);
+    assert.ok(start[key] >= 0 && start[key] <= 1, key);
+  }
+  assert.equal(end.impact, 0);
+});
+
+test('getBraceExpandState overshoots, clips to the inner gap, then relaxes tracking', () => {
+  const start = getBraceExpandState(0);
+  assert.equal(start.left, 50);
+  assert.equal(start.right, 50);
+  assert.equal(start.captionWidth, 0);
+
+  const rebound = getBraceExpandState(9);
+  assert.ok(rebound.left < 23, `left ${rebound.left}`);
+  assert.ok(rebound.right > 77, `right ${rebound.right}`);
+  assert.ok(rebound.captionWidth > 0);
+
+  const settled = getBraceExpandState(30);
+  assert.ok(Math.abs(settled.left - 23) < 1e-9);
+  assert.ok(Math.abs(settled.right - 77) < 1e-9);
+  assert.ok(Math.abs(settled.captionWidth - 52.6) < 1e-9);
+  assert.ok(settled.tracking > start.tracking);
+
+  const held = getBraceExpandState(70);
+  assert.deepEqual(held, settled);
+});
+
+test('getBraceTitleFontSize shrinks long titles to fit the inner gap', () => {
+  const preferred = getBraceTitleFontSize('56 ngày đêm', 1080, 1080);
+  assert.equal(preferred, 51.84);
+
+  const longTitle = 'Thung lũng Mường Thanh';
+  const fitted = getBraceTitleFontSize(longTitle, 1080, 1080);
+  assert.ok(fitted < preferred);
+  assert.ok(Array.from(longTitle).length * fitted * 0.66 <= 1080 * 0.46 + 1e-9);
+});
 
 test('mapBeatFrameToSceneFrame spans the full scene range for normal and short beats', () => {
   assert.equal(mapBeatFrameToSceneFrame(0, 90, 300), 0);
@@ -34,6 +158,49 @@ test('mapBeatFrameToSceneFrame rejects invalid frame counts', () => {
   assert.throws(() => mapBeatFrameToSceneFrame(0, 0, 300), /beatFrameCount/);
   assert.throws(() => mapBeatFrameToSceneFrame(0, 90, 0), /sceneFrameCount/);
   assert.throws(() => mapBeatFrameToSceneFrame(Number.NaN, 90, 300), /localFrame/);
+});
+
+test('historical detection and scene plan read only the supplied Dien Bien Phu brief', () => {
+  const script = JSON.parse(readFileSync(path.join(ROOT, 'shotcraft/scripts/dien-bien-phu-short.json'), 'utf8'));
+  assert.equal(isHistoricalBrief(script), true);
+
+  const plans = script.beats.map((beat) => getHistoricalScenePlan(script, beat));
+  assert.deepEqual(plans.map((plan) => plan.action), [
+    'opening', 'air-supply', 'duration', 'trench-advance', 'command-post', 'capture', 'negotiation',
+  ]);
+  for (const plan of plans) {
+    assert.equal(plan.setting, 'fortified-mountain-valley');
+    assert.equal(plan.disclosure, 'TÁI DỰNG 3D MINH HOẠ');
+    assert.equal(plan.historical, true);
+    assert.ok(plan.visualContext?.verifiedDetails.length >= 2);
+    assert.ok(plan.visualContext?.sourceIds.length >= 1);
+    assert.ok(plan.visualContext?.composition);
+    assert.ok(plan.visualContext?.action);
+    assert.ok(plan.visualContext?.camera);
+  }
+  assert.equal(plans[0].title, '13/3/1954');
+  assert.equal(plans[6].title, 'Bước ngoặt Geneva');
+  assert.deepEqual(plans[1].visualContext.props, ['đường băng đất/cỏ giản lược', 'máy bay vận tải cánh quạt không phù hiệu', 'kiện tiếp tế có dù', 'dải núi bao quanh']);
+  assert.match(plans[6].visualContext.historicalCaution, /nhiều tuần/);
+  assert.deepEqual(
+    getHistoricalScenePlan(script, script.beats[1]),
+    plans[1],
+    'the descriptor must be deterministic'
+  );
+});
+
+test('non-historical briefs stay out of the historical diorama', () => {
+  const script = {
+    name: 'c2pa',
+    title: 'Chứng chỉ nguồn gốc C2PA',
+    brief: { subject: 'data', archetype: 'explainer' },
+    beats: [{ id: 'c2pa', title: 'Lớp chứng chỉ C2PA', focus: ['metadata', 'chữ ký số'], narration: 'C2PA nằm trong metadata.' }],
+  };
+  assert.equal(isHistoricalBrief(script), false);
+  const plan = getHistoricalScenePlan(script, script.beats[0]);
+  assert.equal(plan.historical, false);
+  assert.equal(plan.action, 'campaign');
+  assert.equal(plan.setting, 'generic');
 });
 
 test('brief analysis ranks both libraries and returns a renderable winner for each', () => {
@@ -218,6 +385,31 @@ test('report discloses the generic simulation when the 3D mode wins', () => {
   }
 });
 
+test('historical briefs force the diorama even when blueprint and brace-expand win', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'opuscraft-brief-historical-'));
+  try {
+    const scriptPath = path.join(ROOT, 'shotcraft/scripts/dien-bien-phu-short.json');
+    const outputPath = path.join(directory, 'selection.json');
+    const result = spawnSync(process.execPath, [ANALYZER, scriptPath, outputPath], { encoding: 'utf8' });
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    const selection = JSON.parse(readFileSync(outputPath, 'utf8'));
+    const report = readFileSync(outputPath.replace(/\.json$/, '.md'), 'utf8');
+
+    assert.equal(selection.lemo.id, 'blueprint');
+    assert.equal(selection.shotcraft.id, 'brace-expand');
+    for (const variant of ['lemo', 'shotcraft']) {
+      assert.equal(selection[variant].renderMode.mode, '3d', `${variant} should render in 3D`);
+      assert.equal(selection[variant].sceneRenderer, 'historical-diorama');
+      assert.equal(selection[variant].nativeRenderer, false);
+    }
+    assert.match(report, /historical diorama/i);
+    assert.match(report, /schematic/i);
+    assert.doesNotMatch(report, /falling-box/i);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('brief analysis accepts research fields and validates source references', () => {
   const directory = mkdtempSync(path.join(os.tmpdir(), 'opuscraft-brief-research-fields-'));
   try {
@@ -240,6 +432,16 @@ test('brief analysis accepts research fields and validates source references', (
         imageQueryVi: 'logo C2PA',
         sourceIds: ['official'],
         supplement: 'Context note.',
+        visualContext: {
+          verifiedDetails: ['A verified detail.'],
+          composition: 'Overhead diagram.',
+          action: 'Route appears.',
+          camera: 'Pan over the map.',
+          props: ['map', 'route'],
+          avoid: ['Unverified exact coordinates.'],
+          historicalCaution: 'Illustrative only.',
+          sourceIds: ['official'],
+        },
       }],
     }));
     const result = spawnSync(

@@ -1,6 +1,6 @@
 // Pure, explainable choice between the DOM presentation layer and the
-// Three.js backdrop. Ties go to DOM so a brief never pays for 3D it does not
-// need; every input is read deterministically.
+// Three.js backdrop. Any scored scene cue prefers Three when the renderer
+// supports it; a no-cue tie falls back to DOM. Every input is deterministic.
 const THREE_SUBJECTS = new Set(['3d', 'object']);
 const DOM_SUBJECTS = new Set(['data', 'text', 'ui']);
 const DOM_FAMILIES = new Set([
@@ -131,6 +131,17 @@ export function chooseRenderMode(brief = {}, beats = [], hints = {}) {
     why.push(`DOM +${matchedDom.length}: ${matchedDom.map((cue) => `"${cue}"`).join(', ')}`);
   }
 
-  if (three === dom) why.push('hoà điểm → mặc định DOM');
-  return { mode: three > dom ? '3d' : 'dom', scores: { dom, three }, why };
+  const threeAvailable = hints.threeAvailable !== false;
+  if (!threeAvailable) {
+    why.push(hints.threeUnavailableReason || 'Three.js không khả dụng cho renderer này → giữ DOM');
+  } else if (three > 0) {
+    why.push('ưu tiên Three.js: có cue cảnh 3D và renderer khả dụng');
+  } else if (three === dom) {
+    why.push('hoà điểm → mặc định DOM');
+  }
+  return {
+    mode: threeAvailable && three > 0 ? '3d' : 'dom',
+    scores: { dom, three },
+    why,
+  };
 }

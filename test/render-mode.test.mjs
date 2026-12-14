@@ -37,6 +37,44 @@ test('text and data heavy brief chooses the DOM mode', () => {
   assert.ok(decision.why.some((reason) => /DOM/.test(reason)));
 });
 
+test('any scored 3D cue prefers Three even when the DOM score is larger', () => {
+  const brief = { subject: 'text', archetype: 'explainer', energy: 'mid', rhythm: 'vo', shot: 4.5 };
+  const beats = [{
+    title: 'Camera move over a caption',
+    focus: ['text', 'caption'],
+    categories: ['camera', 'typography', 'data'],
+  }];
+  const decision = chooseRenderMode(brief, beats, {
+    family: 'paper-hand',
+    category: 'typography',
+    subjects: ['data', 'text'],
+  });
+
+  assert.ok(decision.scores.dom > decision.scores.three);
+  assert.ok(decision.scores.three > 0);
+  assert.equal(decision.mode, '3d');
+  assert.ok(decision.why.some((reason) => /ưu tiên Three\.js/.test(reason)));
+});
+
+test('native renderers without Three support stay DOM and explain why', () => {
+  const brief = { subject: 'text', archetype: 'explainer', energy: 'mid', rhythm: 'vo', shot: 4.5 };
+  const beats = [{
+    title: 'Camera move over a caption',
+    focus: ['text', 'caption'],
+    categories: ['camera', 'typography', 'data'],
+  }];
+  const decision = chooseRenderMode(brief, beats, {
+    family: 'paper-hand',
+    category: 'typography',
+    subjects: ['data', 'text'],
+    threeAvailable: false,
+    threeUnavailableReason: 'renderer Blueprint gốc không dùng Three.js',
+  });
+
+  assert.equal(decision.mode, 'dom');
+  assert.ok(decision.why.some((reason) => /Blueprint gốc không dùng Three\.js/.test(reason)));
+});
+
 test('ties default to DOM and the decision is deterministic', () => {
   const brief = { subject: 'motion', archetype: 'story', energy: 'mid', rhythm: 'silent', shot: 4 };
   const first = chooseRenderMode(brief, [], {});
@@ -52,12 +90,16 @@ test('per-variant hints can choose different modes for the same brief', () => {
   const beats = [{ title: 'Inspect the object', categories: ['effects', 'camera'], focus: ['object'] }];
 
   const lemo = chooseRenderMode(brief, beats, { family: 'stage-3d', subjects: ['3d', 'object'] });
-  const shotcraft = chooseRenderMode(brief, beats, {
-    family: 'screen-type', category: 'typography', subjects: ['data', 'text'],
-  });
+  const shotcraft = chooseRenderMode(
+    { ...brief, subject: 'text' },
+    [{ title: 'Read the table', categories: ['data', 'typography'], focus: ['data', 'text'] }],
+    {
+      family: 'screen-type', category: 'typography', subjects: ['data', 'text'],
+    });
 
   assert.equal(lemo.mode, '3d');
   assert.equal(shotcraft.mode, 'dom');
+  assert.equal(shotcraft.scores.three, 0);
 });
 
 test('whole-word cues do not fire inside workspace or context', () => {

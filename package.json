@@ -9,6 +9,8 @@
     "grade": "bash grade.sh",
     "all": "bash make.sh",
     "make:brief": "bash make-brief.sh",
+    "brief:renderer": "node tools/select-brief-renderer.mjs",
+    "brief:blender": "node tools/render-blender-scenes.mjs",
     "studio": "remotion studio src/index.js",
     "shot:pick": "node tools/pick-shot.mjs",
     "shot:build": "node tools/build-shot-library.mjs",

@@ -6,7 +6,7 @@ import { createShotcraftScorer } from './style-scoring.mjs';
 import { buildLemoCatalog } from './lemo-catalog.mjs';
 import { resolveStyle } from './resolve-style.mjs';
 import { validateTheme } from '../src/lemoThemes.js';
-import { getBriefMetadata } from '../src/briefVideoUtils.js';
+import { getBriefMetadata, isHistoricalBrief } from '../src/briefVideoUtils.js';
 import { chooseRenderMode } from '../src/renderMode.js';
 import { isApprovedSourceUrl } from './research-brief.mjs';
 
@@ -72,7 +72,7 @@ for (const [index, source] of researchSources.entries()) {
 const BEAT_FIELDS = new Set([
   'id', 'title', 'summary', 'narration', 'description', 'focus', 'categories',
   'durationSeconds', 'shotSeconds', 'subject', 'archetype', 'energy', 'rhythm', 'shot', 'vertical',
-  'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement',
+  'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement', 'visualContext',
 ]);
 script.beats.forEach((beat, index) => {
   const label = `Beat ${index + 1}`;
@@ -126,6 +126,24 @@ script.beats.forEach((beat, index) => {
     const unknown = beat.sourceIds.filter((id) => !sourceIds.has(id));
     if (unknown.length) fail(`${label} references unknown research source ids: ${unknown.join(', ')}.`);
   }
+  if (beat.visualContext !== undefined) {
+    const context = beat.visualContext;
+    if (!context || typeof context !== 'object' || Array.isArray(context)) {
+      fail(`${label} field "visualContext" must be an object.`);
+    }
+    for (const key of ['composition', 'action', 'camera', 'historicalCaution']) {
+      if (context[key] !== undefined && typeof context[key] !== 'string') {
+        fail(`${label} visualContext.${key} must be a string.`);
+      }
+    }
+    for (const key of ['verifiedDetails', 'props', 'avoid', 'sourceIds']) {
+      if (context[key] !== undefined && (!Array.isArray(context[key]) || !context[key].every((item) => typeof item === 'string'))) {
+        fail(`${label} visualContext.${key} must be an array of strings.`);
+      }
+    }
+    const contextUnknown = (context.sourceIds || []).filter((id) => !sourceIds.has(id));
+    if (contextUnknown.length) fail(`${label} visualContext references unknown research source ids: ${contextUnknown.join(', ')}.`);
+  }
 });
 
 const beats = script.beats.map((beat, index) => {
@@ -140,6 +158,10 @@ const beats = script.beats.map((beat, index) => {
     categories: Array.isArray(beat.categories) ? beat.categories : [],
   };
 });
+
+// Historical briefs always render as a content-derived 3D diorama, even when
+// a native DOM style (Blueprint / Brace Expand) wins the semantic score.
+const historical = isHistoricalBrief({ ...script, beats });
 
 const lemoCatalog = buildLemoCatalog();
 const lemoScorer = createShotcraftScorer(lemoCatalog);
@@ -216,17 +238,32 @@ const familyForAdapter = (adapter) => {
 };
 
 const shotcraftWinner = shotcraftScores[0];
-const shotcraftAdapter = renderAdapterFor(shotcraftWinner);
-const lemoRenderMode = chooseRenderMode(brief, beats, {
+const shotcraftNative = !historical && shotcraftWinner.id === 'brace-expand';
+const shotcraftAdapter = shotcraftNative ? shotcraftWinner.id : renderAdapterFor(shotcraftWinner);
+const shotcraftGrade = shotcraftNative ? 'dark-keynote' : shotcraftAdapter;
+const lemoNative = !historical && lemoWinner.id === 'blueprint';
+const forceHistoricalThree = (decision) => historical && decision.mode !== '3d'
+  ? {
+    ...decision,
+    mode: '3d',
+    why: [...decision.why, 'cảnh lịch sử: renderer dựng diorama 3D theo nội dung brief'],
+  }
+  : decision;
+const lemoRenderMode = forceHistoricalThree(chooseRenderMode(brief, beats, {
   family: lemoWinner.family,
   subjects: lemoWinner.subjects,
   category: lemoWinner.category,
-});
-const shotcraftRenderMode = chooseRenderMode(brief, beats, {
+  threeAvailable: !lemoNative,
+  threeUnavailableReason: lemoNative ? 'renderer Blueprint gốc không dùng Three.js' : undefined,
+}));
+const shotcraftRenderMode = forceHistoricalThree(chooseRenderMode(brief, beats, {
   family: familyForAdapter(shotcraftAdapter),
   category: shotcraftWinner.category,
   subjects: shotcraftWinner.subjects,
-});
+  threeAvailable: !shotcraftNative,
+  threeUnavailableReason: shotcraftNative ? 'renderer Brace Expand gốc không dùng Three.js' : undefined,
+}));
+const sceneRenderer = historical ? 'historical-diorama' : undefined;
 
 const result = {
   scriptName: script.name,
@@ -243,6 +280,8 @@ const result = {
     palette: lemoWinner.palette,
     theme: lemoWinner.theme,
     renderMode: lemoRenderMode,
+    sceneRenderer,
+    nativeRenderer: lemoNative,
     renderable: true,
     score: lemoWinner.score,
     scoreRounded: lemoWinner.scoreRounded,
@@ -258,7 +297,10 @@ const result = {
     ...shotcraftWinner,
     candidatesScored: shotcraftScores.length,
     renderAdapter: shotcraftAdapter,
+    gradeStyle: shotcraftGrade,
+    nativeRenderer: shotcraftNative,
     renderMode: shotcraftRenderMode,
+    sceneRenderer,
   },
   top: {
     lemo: lemoScores.slice(0, 5).map(({ id, title, family, score, matchedTermCount, categoryMatchCount, why }) => ({
@@ -274,6 +316,7 @@ const result = {
 const modeDisclosure = (decision) => decision.mode === '3d'
   ? '3D: generic baked falling-box simulation + family overlay; native guide effects (footage/shaders/stroke/particles/rig) not simulated.'
   : 'DOM: family presentation layer; native guide effects (footage/shaders/stroke/particles/rig) not simulated.';
+const historicalDisclosure = 'Renderer: `historical-diorama` — a historical diorama in Three.js, assembled procedurally from the brief text (terrain, fortifications, trench line, air supply, timeline, capture marker, negotiation table). Schematic reconstruction, not archival footage or exact troop positions.';
 
 const lines = [
   `# Style selection — ${script.name}`,
@@ -284,7 +327,11 @@ const lines = [
   '',
   `**${result.lemo.id}** — ${result.lemo.title} · family \`${result.lemo.family}\` · ${result.lemo.score.toFixed(2)} points; ${result.lemo.why.join('; ') || 'base brief match'}.`,
   `Guide: \`${result.lemo.guide}\``,
-  `Presentation adapter: \`${result.lemo.family}\`; ffmpeg grade alias: \`${result.lemo.gradeStyle}\`. ${modeDisclosure(result.lemo.renderMode)}`,
+  historical
+    ? historicalDisclosure
+    : lemoNative
+    ? `Native effect: \`blueprint\` 2D schematic renderer in Remotion; no Three.js and no generic image slide. ffmpeg grade alias: \`${result.lemo.gradeStyle}\`.`
+    : `Presentation adapter: \`${result.lemo.family}\`; ffmpeg grade alias: \`${result.lemo.gradeStyle}\`. ${modeDisclosure(result.lemo.renderMode)}`,
   `Render mode: **${result.lemo.renderMode.mode.toUpperCase()}** (DOM ${result.lemo.renderMode.scores.dom} · Three ${result.lemo.renderMode.scores.three}) — ${result.lemo.renderMode.why.join('; ')}.`,
   `Semantic evidence: ${result.lemo.matchedTermCount} matched term(s), ${result.lemo.categoryMatchCount} category match(es).`,
   `Tie: ${result.lemo.tieCount === 1 ? 'none (unique score)' : `${result.lemo.tieCount} styles share the winning score (${result.lemo.tieIds.join(', ')})`}.`,
@@ -292,8 +339,12 @@ const lines = [
   '## Shotcraft winner',
   '',
   `**${result.shotcraft.id}** (${result.shotcraft.category}) — ${result.shotcraft.score.toFixed(2)} points; ${result.shotcraft.why.join('; ') || 'base brief match'}.`,
-  `Render adapter: \`${result.shotcraft.renderAdapter}\` (visual translation; recipe detail remains a Shotcraft guide, not a dedicated renderer).`,
-  `Render mode: **${result.shotcraft.renderMode.mode.toUpperCase()}** (DOM ${result.shotcraft.renderMode.scores.dom} · Three ${result.shotcraft.renderMode.scores.three}) — ${result.shotcraft.renderMode.why.join('; ')}. ${modeDisclosure(result.shotcraft.renderMode)}`,
+  shotcraftNative
+    ? `Native effect: \`brace-expand\` title reveal in Remotion; the scene still is background only. ffmpeg grade alias: \`${result.shotcraft.gradeStyle}\`.`
+    : historical
+    ? historicalDisclosure
+    : `Render adapter: \`${result.shotcraft.renderAdapter}\` (visual translation; recipe detail remains a Shotcraft guide, not a dedicated renderer).`,
+  `Render mode: **${result.shotcraft.renderMode.mode.toUpperCase()}** (DOM ${result.shotcraft.renderMode.scores.dom} · Three ${result.shotcraft.renderMode.scores.three}) — ${result.shotcraft.renderMode.why.join('; ')}. ${historical ? 'Historical diorama; generic scene simulation is not used.' : shotcraftNative ? 'Native Shotcraft effect; generic scene simulation is not used.' : modeDisclosure(result.shotcraft.renderMode)}`,
   `Source: \`${result.shotcraft.source}\``,
   '',
   '## Top candidates',

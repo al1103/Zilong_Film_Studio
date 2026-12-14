@@ -1,0 +1,225 @@
+{
+  "name": "dien-bien-phu-short",
+  "title": "Điện Biên Phủ — 56 ngày đêm",
+  "brief": {
+    "subject": "text",
+    "archetype": "story",
+    "rhythm": "silent",
+    "shot": 2.5,
+    "energy": "mid",
+    "format": "9:16",
+    "vertical": true
+  },
+  "researchSources": [
+    {
+      "id": "mod-dec-1953",
+      "title": "Quyết định mở Chiến dịch Điện Biên Phủ",
+      "url": "https://www.mod.gov.vn/vn/noi-dung/sa-qdndvn/sa-qdndvn-lstt/sa-qdndvn-lstt-cdtd/6ace39b5-6461-4752-9f74-1dca3335c957",
+      "note": "Bộ Quốc phòng: ngày 6/12/1953, quyết định mở Chiến dịch Điện Biên Phủ."
+    },
+    {
+      "id": "qdnd-campaign",
+      "title": "Chiến dịch Điện Biên Phủ (13/3–7/5/1954)",
+      "url": "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/chien-dich-dien-bien-phu-13-3-1954-7-5-1954-438238",
+      "note": "Báo Quân đội nhân dân: chiến dịch diễn ra từ 13/3 đến 7/5/1954."
+    },
+    {
+      "id": "qdnd-70",
+      "title": "Chiến thắng Điện Biên Phủ — mốc son lịch sử",
+      "url": "https://media.qdnd.vn/long-form/ky-niem-70-nam-chien-thang-dien-bien-phu-7-5-1954-7-5-2024-chien-thang-dien-bien-phu-moc-son-lich-su-59243",
+      "note": "Báo Quân đội nhân dân: hồ sơ 70 năm chiến thắng Điện Biên Phủ."
+    },
+    {
+      "id": "qdnd-command-post",
+      "title": "Sở chỉ huy De Castries ngày 7/5/1954",
+      "url": "https://media.qdnd.vn/lf/t4/bai1/index.html",
+      "note": "Báo Quân đội nhân dân: tướng De Castries và sở chỉ huy bị bắt lúc 17:30 ngày 7/5/1954."
+    },
+    {
+      "id": "mod-airfield",
+      "title": "Khống chế sân bay Mường Thanh và đường tiếp tế",
+      "url": "https://www.mod.gov.vn/vn/noi-dung/sa-qdndvn/sa-qdndvn-lstt/sa-qdndvn-lstt-hk/56a2df19-86a1-48ab-bff6-5e5a3d70558b",
+      "note": "Bộ Quốc phòng: sân bay Mường Thanh bị khống chế từ 22/4 đến ngày giải phóng; tuyến tiếp tế đường không của tập đoàn cứ điểm bị chia cắt."
+    },
+    {
+      "id": "qdnd-trenches",
+      "title": "Đào hào giao thông, tiến sâu vào sào huyệt địch",
+      "url": "https://www.qdnd.vn/quoc-phong-an-ninh/chien-thang-dien-bien-phu-moc-son-lich-su/chuyen-o-chien-truong/dao-hao-giao-thong-tien-sau-vao-sao-huyet-dich-775825",
+      "note": "Quân đội nhân dân: các đơn vị đào hào giao thông và kéo dài trận địa tiến công; sơ đồ trong video chỉ minh họa, không khẳng định tuyến hào chính xác."
+    },
+    {
+      "id": "govn-battlefield",
+      "title": "Di tích Chiến trường Điện Biên Phủ",
+      "url": "https://govietnam.travel/en/destination/dien-bien-phu-battlefield-relic-complex-en/",
+      "note": "Cổng thông tin du lịch quốc gia: các điểm di tích nằm trên cánh đồng Mường Thanh và các đồi xung quanh; mô tả Him Lam là mục tiêu ngày đầu, và hầm De Castries là kết cấu bê tông ngầm nhiều phòng còn trưng bày bản đồ, điện thoại, bàn làm việc."
+    },
+    {
+      "id": "frus-geneva-final",
+      "title": "Phiên toàn thể cuối cùng về Đông Dương tại Geneva, 21/7/1954",
+      "url": "https://history.state.gov/historicaldocuments/frus1952-54v16/d1029",
+      "note": "Foreign Relations of the United States, Office of the Historian: phiên toàn thể cuối cùng họp ngày 21/7/1954 và ghi nhận các văn kiện/nghị định đình chiến."
+    },
+    {
+      "id": "frus-geneva-armistice",
+      "title": "Điện tín về các thỏa thuận đình chiến Geneva, 21/7/1954",
+      "url": "https://history.state.gov/historicaldocuments/frus1952-54v16/d1016",
+      "note": "Foreign Relations of the United States, Office of the Historian: tài liệu đương thời về các thỏa thuận đình chiến Việt Nam và Lào tại hội nghị Geneva."
+    }
+  ],
+  "beats": [
+    {
+      "id": "01-mo-man-13-3",
+      "title": "13/3/1954",
+      "focus": ["Điện Biên Phủ", "chiến dịch", "đêm mở màn"],
+      "categories": ["opening", "typography", "camera"],
+      "durationSeconds": 2.5,
+      "narration": "Đêm 13/3/1954, chiến dịch Điện Biên Phủ mở màn.",
+      "researchQuery": "Dien Bien Phu campaign opening 13 March 1954",
+      "sourceIds": ["mod-dec-1953", "qdnd-campaign"],
+      "supplement": "Quyết định mở chiến dịch được đưa ra ngày 6/12/1953; chiến dịch mở màn đêm 13/3/1954.",
+      "imageQuery": "Dien Bien Phu 1954 battle",
+      "visualContext": {
+        "verifiedDetails": ["Chiến dịch bắt đầu đêm 13/3/1954.", "Him Lam là mục tiêu bị tiến công trong ngày đầu.", "Thung lũng Mường Thanh được bao quanh bởi các đồi và điểm di tích phân bố trên cánh đồng cùng sườn đồi."],
+        "composition": "Toàn cảnh dọc: nhiều lớp sườn đồi ôm lòng thung lũng; một cứ điểm tiền tiêu được tách rõ ở trung cảnh, không gắn tọa độ chính xác.",
+        "action": "Ánh chớp pháo xa và khói bắt đầu xuất hiện quanh cứ điểm; camera hạ từ đường viền núi xuống lòng chảo.",
+        "camera": "Dolly tiến chậm từ góc cao rộng tới cứ điểm, giữ đường chân trời thấp để dành khung hình cho thung lũng.",
+        "props": ["sườn núi nhiều lớp", "cứ điểm dã chiến có hầm và ụ đất", "đường hào tiếp cận", "ánh chớp và khói xa"],
+        "avoid": ["không gán vị trí chính xác cho Him Lam nếu không có bản đồ được xác thực", "không tạo địa danh hoặc phù hiệu không có nguồn"],
+        "historicalCaution": "Diorama minh họa, không phải bản đồ tác chiến chính xác.",
+        "sourceIds": ["qdnd-campaign", "govn-battlefield"]
+      }
+    },
+    {
+      "id": "02-thung-lung-muong-thanh",
+      "title": "Thung lũng Mường Thanh",
+      "focus": ["Mường Thanh", "tập đoàn cứ điểm", "tiếp tế đường không"],
+      "categories": ["data", "typography", "camera"],
+      "durationSeconds": 2.5,
+      "narration": "Pháp lập tập đoàn cứ điểm tại thung lũng Mường Thanh và dựa vào tiếp tế đường không.",
+      "researchQuery": "Muong Thanh valley Dien Bien Phu fortified position air supply",
+      "sourceIds": ["qdnd-campaign", "qdnd-70", "mod-airfield", "govn-battlefield"],
+      "supplement": "Tập đoàn cứ điểm Mường Thanh phụ thuộc vào tiếp tế đường không.",
+      "imageQuery": "Muong Thanh valley",
+      "visualContext": {
+        "verifiedDetails": ["Tập đoàn cứ điểm được tiếp tế bằng đường không.", "Sân bay Mường Thanh là hạ tầng then chốt; Bộ Quốc phòng ghi nhận sân bay bị khống chế từ 22/4 đến khi chiến dịch kết thúc."],
+        "composition": "Một đường băng hẹp nằm trong lòng thung lũng, các sườn núi cao chiếm hai bên; máy bay vận tải chỉ là silhouette nhỏ để nhấn sự phụ thuộc vào tiếp tế.",
+        "action": "Máy bay thời kỳ 1950 bay qua; kiện hàng dù hạ gần đường băng. Cuối shot đường băng chuyển từ hoạt động sang bị cắt đứt bằng dấu tuyến trên bản đồ.",
+        "camera": "Theo máy bay ngang khung rồi nghiêng xuống đường băng và cụm cứ điểm; không bay sát như cảnh không chiến.",
+        "props": ["đường băng đất/cỏ giản lược", "máy bay vận tải cánh quạt không phù hiệu", "kiện tiếp tế có dù", "dải núi bao quanh"],
+        "avoid": ["không tự gắn model máy bay hoặc huy hiệu quốc gia", "không thể hiện thả hàng như có thể tiếp tế tự do suốt chiến dịch"],
+        "historicalCaution": "Vị trí đường băng và đường bay dựng theo sơ đồ minh họa, không theo tỷ lệ địa hình.",
+        "sourceIds": ["mod-airfield", "qdnd-campaign"]
+      }
+    },
+    {
+      "id": "03-56-ngay-dem",
+      "title": "56 ngày đêm",
+      "focus": ["56 ngày", "13/3–7/5/1954", "chiến dịch"],
+      "categories": ["data", "typography"],
+      "durationSeconds": 2.5,
+      "narration": "Trận chiến kéo dài 56 ngày, từ 13/3 đến 7/5/1954.",
+      "researchQuery": "Dien Bien Phu 56 day siege 1954",
+      "sourceIds": ["qdnd-campaign"],
+      "supplement": "Chiến dịch kéo dài 56 ngày, từ 13/3 đến 7/5/1954.",
+      "imageQuery": "Dien Bien Phu trenches 1954",
+      "visualContext": {
+        "verifiedDetails": ["Chiến dịch diễn ra từ 13/3 đến 7/5/1954, thường được mô tả là 56 ngày đêm.", "Các cứ điểm nằm trong lòng chảo và trên những ngọn đồi xung quanh."],
+        "composition": "Diorama địa hình nhìn xiên từ trên xuống: lịch thời gian chạy sát mép khung, bên dưới là lòng chảo và các tuyến tiếp cận dần thay đổi.",
+        "action": "Ánh sáng chuyển qua các nhịp ngày/đêm; các đoạn timeline sáng dần đến mốc 7/5, còn chiến tuyến tiến gần các cứ điểm theo dạng khái quát.",
+        "camera": "Trượt dọc theo timeline rồi nâng nhẹ để lộ bản đồ địa hình, chuyển động tuyến tính và dễ đọc trong 2,5 giây.",
+        "props": ["timeline 13/3–7/5", "mặt cắt thung lũng", "các điểm cứ điểm dạng marker", "tuyến chiến hào khái quát"],
+        "avoid": ["không giả lập chính xác từng ngày hoặc vị trí quân nếu nguồn không cung cấp", "không dựng 56 cột cao bằng nhau chiếm toàn cảnh"],
+        "historicalCaution": "Timeline nén thời gian cho mục đích kể chuyện, không mô tả tiến triển mỗi ngày.",
+        "sourceIds": ["qdnd-campaign", "govn-battlefield"]
+      }
+    },
+    {
+      "id": "04-siet-chat-vong-vay",
+      "title": "Siết chặt vòng vây",
+      "focus": ["đào hào", "vòng vây", "cứ điểm"],
+      "categories": ["data", "typography", "camera"],
+      "durationSeconds": 2.5,
+      "narration": "Bộ đội Việt Nam đào hào, siết chặt vòng vây quanh cứ điểm.",
+      "researchQuery": "Dien Bien Phu trench warfare encirclement 1954",
+      "sourceIds": ["qdnd-70", "qdnd-trenches", "govn-battlefield"],
+      "supplement": "Bộ đội đào hào và siết chặt vòng vây quanh cứ điểm.",
+      "imageQuery": "Dien Bien Phu battlefield 1954",
+      "visualContext": {
+        "verifiedDetails": ["Lực lượng Việt Minh đào hào giao thông và tiếp tục kéo dài trận địa tiến công.", "Him Lam, Độc Lập, Bản Kéo là các cứ điểm được giải phóng trong giai đoạn mở đầu; không dùng chúng làm vị trí chính xác cho tuyến hào trong cảnh này."],
+        "composition": "Góc thấp bám một chiến hào ziczac có mặt cắt, ụ đất và đoạn giao nhau; cứ điểm nằm ở hậu cảnh trên nền đồi.",
+        "action": "Tuyến hào được mở dài theo địa hình từ tiền cảnh vào gần cứ điểm; một tổ công binh dạng silhouette làm rõ tỷ lệ người so với hào.",
+        "camera": "Tracking dọc chiến hào, qua một khúc ngoặt thì nâng nhẹ để bộc lộ nhiều tuyến tiếp cận và điểm phòng thủ.",
+        "props": ["hào giao thông có bờ đất", "hố cá nhân", "địa hình gồ ghề", "công cụ đào hào tối giản", "silhouette công binh"],
+        "avoid": ["không vẽ vòng tròn đồng tâm tượng trưng cho toàn bộ vây hãm", "không khẳng định sơ đồ tuyến hào là vị trí lưu trữ chính xác"],
+        "historicalCaution": "Sơ đồ chiến hào là hình dung tổng hợp, không phải sơ đồ công binh gốc.",
+        "sourceIds": ["qdnd-trenches", "qdnd-70"]
+      }
+    },
+    {
+      "id": "05-so-chi-huy-that-thu",
+      "title": "Sở chỉ huy thất thủ",
+      "focus": ["sở chỉ huy", "7/5/1954", "cứ điểm"],
+      "categories": ["data", "typography", "camera"],
+      "durationSeconds": 2.5,
+      "narration": "Ngày 7/5/1954, sở chỉ huy Pháp thất thủ.",
+      "researchQuery": "Dien Bien Phu French command post falls 7 May 1954",
+      "sourceIds": ["qdnd-command-post", "qdnd-70", "govn-battlefield"],
+      "supplement": "Sở chỉ huy Pháp thất thủ ngày 7/5/1954.",
+      "imageQuery": "French command bunker Dien Bien Phu",
+      "visualContext": {
+        "verifiedDetails": ["Hầm chỉ huy De Castries là công trình bê tông ngầm; nguồn du lịch di tích mô tả hầm dài khoảng 20 m, sâu khoảng 2 m, gồm bốn phòng.", "Di tích trưng bày bản đồ chiến trường, điện thoại và bàn làm việc."],
+        "composition": "Cutaway của hầm thấp dưới mặt đất; bốn khoang nối nhau, mặt trước mở để thấy bản đồ, bàn và điện thoại; đất phủ phía trên tạo cảm giác bị vùi lấp.",
+        "action": "Đèn bàn rung nhẹ, bụi rơi; camera đi dọc lối hầm tới phòng làm việc cuối, khói chỉ ở ngoài cửa.",
+        "camera": "Dolly thấp dọc trục hầm rồi dừng ở bản đồ treo tường và điện thoại.",
+        "props": ["kết cấu bê tông ngầm", "bốn khoang nối", "bản đồ treo tường", "điện thoại bàn dây", "bàn làm việc", "đèn nhỏ"],
+        "avoid": ["không trình bày tỷ lệ 20 m/2 m như mô hình đo đạc tuyệt đối", "không tự dựng người chỉ huy có khuôn mặt nhận diện"],
+        "historicalCaution": "Nội thất dựng theo mô tả di tích, vị trí đồ đạc bên trong chỉ mang tính minh họa.",
+        "sourceIds": ["govn-battlefield", "qdnd-command-post"]
+      }
+    },
+    {
+      "id": "06-de-castries-bi-bat",
+      "title": "17:30 ngày 7/5",
+      "focus": ["De Castries", "17:30", "bị bắt"],
+      "categories": ["data", "typography"],
+      "durationSeconds": 2.5,
+      "narration": "Tướng De Castries và sở chỉ huy bị bắt lúc 17:30.",
+      "researchQuery": "De Castries captured Dien Bien Phu 17:30 7 May 1954",
+      "sourceIds": ["qdnd-command-post", "govn-battlefield"],
+      "supplement": "Tướng De Castries và sở chỉ huy bị bắt lúc 17:30 ngày 7/5/1954.",
+      "imageQuery": "De Castries captured 1954",
+      "visualContext": {
+        "verifiedDetails": ["De Castries và sở chỉ huy bị bắt lúc 17:30 ngày 7/5/1954.", "Lá cờ chiến thắng được kéo lên trên nóc hầm chỉ huy trong ngày 7/5."],
+        "composition": "Cửa hầm và phần nóc công trình nằm ở trung tâm; người chỉ huy không nhận diện, nhóm người ở hậu cảnh chỉ là silhouette.",
+        "action": "Cửa hầm mở, silhouette tiến vào; lá cờ được kéo lên trên nóc như dấu mốc, mốc 17:30 xuất hiện sau hành động.",
+        "camera": "Tiến từ ngoài cửa vào nửa bước rồi tilt lên lá cờ; giữ chuyển động chậm, tránh kịch hóa va chạm.",
+        "props": ["cửa hầm bê tông", "lá cờ trên cột ngắn", "silhouette người không định danh", "bản đồ/điện thoại lờ mờ trong hầm"],
+        "avoid": ["không tái dựng chân dung De Castries hoặc cảnh đầu hàng cụ thể", "không gán đồng phục/đơn vị cho silhouette nếu chưa kiểm chứng"],
+        "historicalCaution": "Chỉ mô tả mốc sự kiện, không tái hiện nhân vật cụ thể.",
+        "sourceIds": ["qdnd-command-post", "govn-battlefield"]
+      }
+    },
+    {
+      "id": "07-buoc-ngoat-geneva",
+      "title": "Bước ngoặt Geneva",
+      "focus": ["Geneva", "đàm phán", "Đông Dương"],
+      "categories": ["outro", "typography", "transition"],
+      "durationSeconds": 2.5,
+      "narration": "Chiến thắng tạo bước ngoặt, mở đường cho đàm phán Geneva.",
+      "researchQuery": "Dien Bien Phu victory Geneva negotiations 1954",
+      "sourceIds": ["qdnd-70", "frus-geneva-final", "frus-geneva-armistice"],
+      "supplement": "Chiến thắng Điện Biên Phủ góp phần mở đường cho đàm phán Geneva.",
+      "imageQuery": "Geneva Accords 1954",
+      "visualContext": {
+        "verifiedDetails": ["Hội nghị về Đông Dương diễn ra trong giai đoạn 8/5–21/7/1954; phiên toàn thể cuối cùng ngày 21/7 xem xét tuyên bố và các văn kiện đình chiến.", "Điện Biên Phủ thất thủ trước khi phiên đàm phán Đông Dương bắt đầu."],
+        "composition": "Match-cut từ bản đồ chiến trường sang bàn hội nghị, tài liệu và ghế đại biểu; bảng thời gian nhỏ gợi quãng 8/5–21/7 thay vì một cuộc họp diễn ra ngay sau trận đánh.",
+        "action": "Đường chiến tuyến trên bản đồ thu lại thành nét mực trên văn kiện đình chiến; camera nâng từ bản đồ sang bàn đàm phán.",
+        "camera": "Bắt đầu top-down gần bản đồ, xoay cung nhỏ rồi nâng thành góc ngang qua bàn và tài liệu.",
+        "props": ["bàn hội nghị dài", "ghế đại biểu", "bản đồ Đông Dương giản lược", "văn kiện và bút", "dải thời gian tháng 5–7/1954"],
+        "avoid": ["không khẳng định một hiệp định duy nhất được ký ngay sau ngày 7/5", "không dựng chân dung hay gắn cờ đại diện cho đại biểu cụ thể nếu không có nguồn ảnh"],
+        "historicalCaution": "Chuyển cảnh tóm lược kết nối lịch sử; hội nghị kéo dài nhiều tuần và có nhiều văn kiện.",
+        "sourceIds": ["frus-geneva-final", "frus-geneva-armistice", "qdnd-70"]
+      }
+    }
+  ]
+}

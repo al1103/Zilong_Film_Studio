@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "historical": {
+    "preferredBackend": "blender",
+    "fallbackBackend": "three",
+    "engine": "BLENDER_EEVEE",
+    "resolution": [1080, 1920],
+    "samples": 16,
+    "styles": {
+      "blueprint": "technical-cyanotype",
+      "brace-expand": "cinematic-earth"
+    },
+    "profiles": {
+      "technical-cyanotype": {
+        "visualLanguage": "campaign-map",
+        "composition": "orthographic-top-down",
+        "geometry": "contour-lines-and-unit-symbols",
+        "materials": {
+          "model": "emissive-ink",
+          "roughness": 0.95,
+          "metallic": 0.0
+        },
+        "lighting": {
+          "setup": "even-cyanotype",
+          "keyEnergy": 1200,
+          "fillEnergy": 800,
+          "world": [0.025, 0.12, 0.18]
+        },
+        "camera": {
+          "projection": "ORTHO",
+          "movement": "map-pan",
+          "orthoScale": 22,
+          "travel": 1.1
+        },
+        "motion": {
+          "pattern": "diagram-reveal",
+          "gain": 0.012,
+          "crossfade": 0.2
+        },
+        "typography": {
+          "family": "mono",
+          "transform": "uppercase",
+          "scale": 0.056,
+          "tracking": "0.08em",
+          "alignment": "left"
+        },
+        "effects": ["grid", "route-markings", "registration-corners"]
+      },
+      "cinematic-earth": {
+        "visualLanguage": "cinematic-diorama",
+        "composition": "layered-low-angle",
+        "geometry": "sculpted-terrain-and-built-sets",
+        "materials": {
+          "model": "matte-earth-and-weathered-metal",
+          "roughness": 0.76,
+          "metallic": 0.12
+        },
+        "lighting": {
+          "setup": "directional-key-and-rim",
+          "keyEnergy": 1900,
+          "fillEnergy": 520,
+          "world": [0.055, 0.065, 0.068]
+        },
+        "camera": {
+          "projection": "PERSP",
+          "movement": "dolly-orbit",
+          "focalLength": 48,
+          "travel": 1.8
+        },
+        "motion": {
+          "pattern": "parallax-push-in",
+          "gain": 0.06,
+          "crossfade": 0.72
+        },
+        "typography": {
+          "family": "display",
+          "transform": "none",
+          "scale": 0.073,
+          "tracking": "-0.025em",
+          "alignment": "left"
+        },
+        "effects": ["vignette", "atmospheric-dust", "soft-smoke"]
+      }
+    }
+  },
+  "diagrams": {
+    "backend": "three"
+  }
+}

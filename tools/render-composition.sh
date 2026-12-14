@@ -21,7 +21,10 @@ RENDER_ARGS=(
 [ -z "$CHROME" ] || RENDER_ARGS+=("--browser-executable=$CHROME")
 if [ "$COMP" = BriefVideo ]; then
   [ -n "$PROPS" ] || { echo "BriefVideo requires serialized script props" >&2; exit 1; }
-  node tools/resolve-style.mjs "$STYLE" >/dev/null
+  case "$STYLE" in
+    brace-expand) ;;
+    *) node tools/resolve-style.mjs "$STYLE" >/dev/null ;;
+  esac
   RENDER_ARGS+=("--props=$PROPS")
 elif [ "$COMP" = Opuscraft ] || [ "$COMP" = OpuscraftGPU ]; then
   STYLE_PROPS=$(node tools/resolve-style.mjs "$STYLE")
