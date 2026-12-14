@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "doc": "docs/retention-rules.md",
+  "hook": {
+    "maxSeconds": 3,
+    "maxWords": 10,
+    "speechStartsWithinSeconds": 1
+  },
+  "beats": {
+    "reveals": [4, 6],
+    "revealSeconds": [7, 25]
+  },
+  "twist": {
+    "at": [0.6, 0.75]
+  },
+  "ending": {
+    "question": true
+  },
+  "visual": {
+    "maxSecondsWithoutChange": 5
+  },
+  "captions": {
+    "wordsPerLine": [2, 4]
+  },
+  "narration": {
+    "wordsPerMinute": [180, 200]
+  },
+  "promptRules": [
+    "Hook: the first sentence of the first beat states a paradox or a question in at most 10 words, spoken within the first 3 seconds. No greeting, no intro, no channel name, no 'in this video'.",
+    "The picture is already moving under the first word: the first beat's camera and action start at frame one.",
+    "Pick the angle a curious viewer already half-knows (a famous event, place or record) and open on the flawed or surprising side of it.",
+    "Anchor the time and the place within the first two beats (a year and a place name).",
+    "After the hook, 4 to 6 reveal beats that each raise the stakes over the last one, told as cause, escalation, climax, consequence. Each reveal runs 7 to 25 seconds.",
+    "One twist beat (a reversal or the final obstacle) lands between 60% and 75% of the way through the narration.",
+    "The last beat ends on a short punchline followed by one question to the viewer.",
+    "One stage: every shot happens on the same map or place with one continuous camera that never stops; something visible changes every 2 to 5 seconds (a zoom, a new colour fill, a label, a line drawn further, a new object).",
+    "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
+    "Sides get one flat, saturated colour each, with bold white labels.",
+    "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact."
+  ]
+}

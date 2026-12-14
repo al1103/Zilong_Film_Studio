@@ -13,6 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { narrationLanguage } from '../src/briefVideoUtils.js';
+import { BEAT_ROLES, checkBriefRetention, loadRetentionRules, promptRules } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_MODEL = 'claude-opus-5-5';
@@ -64,8 +65,9 @@ export function briefSchema(vocab = briefVocabulary()) {
         items: {
           type: 'object',
           additionalProperties: false,
-          required: ['title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
+          required: ['role', 'title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
           properties: {
+            role: { type: 'string', enum: BEAT_ROLES },
             title: text,
             narration: text,
             focus: list,
@@ -85,21 +87,29 @@ export function briefSchema(vocab = briefVocabulary()) {
   };
 }
 
-export function buildPrompt(title, { beats = 7, language } = {}) {
+export function buildPrompt(title, { beats = 7, language, rules = loadRetentionRules() } = {}) {
   const lang = language || narrationLanguage(title);
   const spoken = lang === 'vi' ? 'Vietnamese' : 'English';
+  const [minWpm, maxWpm] = rules.narration.wordsPerMinute;
+  const wpm = (minWpm + maxWpm) / 2;
+  const [minReveal, maxReveal] = rules.beats.revealSeconds;
+  const revealWords = `${Math.round((minReveal * wpm) / 60)} to ${Math.round((Math.min(maxReveal, 13) * wpm) / 60)}`;
   return [
     `Write the brief for a ${beats}-beat vertical (9:16) short video titled: "${title}".`,
     '',
-    'It plays as one continuous animated film: each beat is one shot built around a single subject and a single action, and the next shot picks up where the last one ended (same place, the camera keeps moving, or a clear cause and effect). The first beat is a hook a viewer understands within two seconds.',
+    'It plays as one continuous animated film: each beat is one shot built around a single subject and a single action, and the next shot picks up where the last one ended (same place, the camera keeps moving, or a clear cause and effect).',
+    '',
+    'Follow the house retention rules (docs/retention-rules.md):',
+    ...promptRules(rules),
     '',
     `For each beat:`,
-    `- title: the on-screen headline, at most 6 words, in ${spoken}.`,
-    `- narration: what the voice says, in ${spoken}, 12 to 28 words, one or two plain spoken sentences. Together the narration tells the whole story from start to finish.`,
+    `- role: "hook" for beat 1, "payoff" for the last beat, exactly one "twist" between ${rules.twist.at[0] * 100}% and ${rules.twist.at[1] * 100}% of the narration, and "reveal" for the rest.`,
+    `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
+    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the paradox or question; each reveal or twist is ${revealWords} words; the payoff ends with a question to the viewer. Together the narration tells the whole story from start to finish.`,
     '- focus: 2 or 3 short keywords for the beat.',
     '- categories: 1 to 3 motion categories from the allowed list; the first beat includes "opening" and the last includes "outro".',
     '- researchQuery and imageQuery: short English search phrases that find a matching Wikipedia article and a Wikimedia Commons image.',
-    '- visualContext: composition (what fills the vertical frame), action (what moves during the shot), camera (how the camera moves through the whole shot) and props (the concrete objects to build), all in English.',
+    '- visualContext: composition (what fills the vertical frame), action (what moves during the shot, with a visible change every few seconds), camera (how the camera moves through the whole shot) and props (the concrete objects to build), all in English.',
     '',
     'Only state facts that are well established. Use dates, names and numbers only where you are sure of them, and leave a detail out rather than guess. Do not cite or invent sources or URLs.',
     '',
@@ -112,6 +122,7 @@ export function toScript(title, generated) {
   const name = slugify(title);
   const beats = generated.beats.map((beat, index) => ({
     id: `${String(index + 1).padStart(2, '0')}-${slugify(beat.title).slice(0, 32)}`,
+    ...(beat.role ? { role: beat.role } : {}),
     title: beat.title.trim(),
     narration: beat.narration.trim(),
     focus: beat.focus.slice(0, 4),
@@ -182,7 +193,7 @@ export async function generateBrief(title, { client, model = DEFAULT_MODEL, beat
         lastError = `Expected about ${beats} beats, got ${generated.beats?.length ?? 0}.`;
       } else {
         const script = toScript(title, generated);
-        lastError = validateScript(script) || '';
+        lastError = validateScript(script) || checkBriefRetention(script).join('\n');
         if (!lastError) return script;
       }
     }

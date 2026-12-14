@@ -9,7 +9,7 @@ import { measureVideo, scoreMeasurements } from '../tools/qa-video.mjs';
 test('silent, dark video fails audio and brightness', () => {
   const result = scoreMeasurements({ hasAudio: false, avgLuma: 9, blackSegments: [], freezeSegments: [] });
   assert.equal(result.pass, false);
-  assert.deepEqual(result.failing.sort(), ['audio', 'brightness']);
+  assert.deepEqual(result.failing.sort(), ['audio', 'brightness', 'hook']);
   assert.equal(result.scores.audio, 1);
 });
 
@@ -49,4 +49,24 @@ test('measureVideo reads audio, luma and black runs from a real file', { skip: s
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test('hook needs the voice within a second and a moving opening', () => {
+  const base = { hasAudio: true, loudnessLufs: -14, avgLuma: 50, blackSegments: [], freezeSegments: [] };
+  assert.equal(scoreMeasurements({ ...base, speechStart: 0.3 }).scores.hook, 10);
+  assert.ok(scoreMeasurements({ ...base, speechStart: 2.5 }).scores.hook < 8);
+  assert.ok(scoreMeasurements({ ...base, speechStart: 0.2, freezeSegments: [{ start: 0, end: 2, duration: 2 }] }).scores.hook < 8);
+});
+
+test('with a brief, story and speech rate are scored', () => {
+  const beats = ['hook', 'reveal', 'reveal', 'reveal', 'twist', 'reveal', 'payoff'].map((role) => ({ role, narration: 'one two three four five six seven eight nine ten.' }));
+  beats[0].narration = 'Why did three hundred men stop an empire?';
+  beats[6].narration = 'one two three four five six seven eight. Would you stay?';
+  const words = beats.reduce((sum, beat) => sum + beat.narration.split(' ').length, 0);
+  const m = { hasAudio: true, loudnessLufs: -14, speechStart: 0.2, avgLuma: 50, blackSegments: [], freezeSegments: [], duration: (words / 190) * 60 };
+  const good = scoreMeasurements(m, { beats });
+  assert.equal(good.scores.story, 10, good.notes.story);
+  assert.equal(good.scores.speech, 10, good.notes.speech);
+  const slow = scoreMeasurements({ ...m, duration: (words / 100) * 60 }, { beats });
+  assert.ok(slow.scores.speech < 8);
 });

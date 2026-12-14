@@ -253,27 +253,40 @@ export function narratedBeatSeconds(requestedSeconds, speechSeconds, fps = 30) {
   return Math.ceil(seconds * fps - 1e-6) / fps;
 }
 
-// Splits narration into short caption chunks: sentences first, then words, so
-// each chunk stays within maxChars (one line at 4.5% of a 1080px frame).
-export function chunkCaption(text = '', maxChars = 32) {
+// Splits narration into short caption chunks: sentences first, then even
+// groups of at most maxWords words (2–4 per line, docs/retention-rules.md),
+// each within maxChars (one line at 4.5% of a 1080px frame).
+export const CAPTION_MAX_WORDS = 4;
+
+export function chunkCaption(text = '', maxChars = 32, maxWords = CAPTION_MAX_WORDS) {
   const sentences = String(text).replace(/\s+/g, ' ').trim().split(/(?<=[.!?…;:])\s+/).filter(Boolean);
   const chunks = [];
   for (const sentence of sentences) {
-    let line = '';
-    for (const word of sentence.split(' ')) {
-      if (line && (line.length + 1 + word.length) > maxChars) {
-        chunks.push(line);
-        line = word;
-      } else {
-        line = line ? `${line} ${word}` : word;
+    const words = sentence.split(' ');
+    const lines = Math.ceil(words.length / maxWords);
+    let index = 0;
+    for (let line = 0; line < lines; line += 1) {
+      const size = Math.ceil((words.length - index) / (lines - line));
+      let group = words.slice(index, index + size);
+      index += size;
+      // A group too wide for one line is split greedily by characters.
+      let current = '';
+      for (const word of group) {
+        if (current && current.length + 1 + word.length > maxChars) {
+          chunks.push(current);
+          current = word;
+        } else {
+          current = current ? `${current} ${word}` : word;
+        }
       }
+      if (current) chunks.push(current);
     }
-    if (line) chunks.push(line);
   }
   // Avoid a dangling one-word chunk when it fits on the previous one.
   for (let i = chunks.length - 1; i > 0; i -= 1) {
-    if (!chunks[i].includes(' ') && chunks[i - 1].length + 1 + chunks[i].length <= maxChars + 6) {
-      chunks[i - 1] = `${chunks[i - 1]} ${chunks[i]}`;
+    const merged = `${chunks[i - 1]} ${chunks[i]}`;
+    if (!chunks[i].includes(' ') && merged.split(' ').length <= maxWords && merged.length <= maxChars + 6) {
+      chunks[i - 1] = merged;
       chunks.splice(i, 1);
     }
   }
