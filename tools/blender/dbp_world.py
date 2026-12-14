@@ -175,7 +175,9 @@ def height(x, y, trenches=True):
     h = h * (1 - level) + 3.4 * level
     if trenches:
         t = trench_distance(x, y)
-        cut = 1.0 - smoothstep(TRENCH_HALF_W - 0.25, TRENCH_HALF_W + 0.35, t)
+        # cut a little wider than the revetment walls so no jagged terrain
+        # shows inside them when the camera is down in a trench
+        cut = 1.0 - smoothstep(TRENCH_HALF_W + 0.1, TRENCH_HALF_W + 0.8, t)
         h = h - TRENCH_DEPTH * cut
     return h
 
@@ -621,11 +623,12 @@ def build_outpost(collection):
     # revetment stakes along both trench walls, sandbags on the parapet side
     stakes = []
     for side in (-1, 1):
-        pts = _polyline_samples(APPROACH_TRENCH, 1.6) + _circle_samples(KNOLL, RING_TRENCH_R, 1.6)
+        pts = _polyline_samples(APPROACH_TRENCH, 0.9) + _circle_samples(KNOLL, RING_TRENCH_R, 1.6)
         for (px, py, nx, ny) in pts:
-            sx, sy = px + nx * side * (TRENCH_HALF_W + 0.1), py + ny * side * (TRENCH_HALF_W + 0.1)
-            stakes.append((sx, sy, h1(sx, sy, trenches=False) - 0.9))
-    stake = primitive('cylinder', collection, vertices=5, radius=0.09, depth=2.0, location=(0, 0, 0.6))
+            # posts just inside the revetment, from the trench floor to above the lip
+            sx, sy = px + nx * side * (TRENCH_HALF_W - 0.17), py + ny * side * (TRENCH_HALF_W - 0.17)
+            stakes.append((sx, sy, h1(sx, sy, trenches=False) - TRENCH_DEPTH))
+    stake = primitive('cylinder', collection, vertices=6, radius=0.06, depth=2.75, location=(0, 0, 1.0))
     with_material(stake, logs)
     bag = primitive('cube', collection, size=1.0)
     bag.scale = (0.75, 0.4, 0.28)
@@ -657,7 +660,7 @@ def build_outpost(collection):
         for level in (0.45, 1.05, 1.35):
             curve = bpy.data.curves.new(f'Wire{belt}_{level}', 'CURVE')
             curve.dimensions = '3D'
-            curve.bevel_depth = 0.035
+            curve.bevel_depth = 0.022
             spline = curve.splines.new('POLY')
             spline.points.add(len(pickets))
             for i, (px, py, pz) in enumerate(pickets + [pickets[0]]):
@@ -665,7 +668,37 @@ def build_outpost(collection):
                 spline.points[i].co = (px, py, pz + level - sag, 1)
             wire = link(bpy.data.objects.new(f'Wire{belt}_{level}', curve), collection)
             wire.data.materials.append(steel)
+        # strands crossing diagonally between neighbouring pickets
+        for phase in (0, 1):
+            pts = []
+            for i, (px, py, pz) in enumerate(pickets + [pickets[0]]):
+                pts.append((px, py, pz + (1.3 if (i + phase) % 2 else 0.25)))
+            _wire_curve(f'WireX{belt}{phase}', pts, steel, collection, 0.02)
+    # a coil of concertina wire on the ground between the two belts
+    coil, radius, pitch, loop = [], 35.75, 0.55, 0.5
+    n = int(math.tau * radius / pitch * 10)
+    for i in range(n + 1):
+        a = math.tau * i / n
+        w = math.tau * i / 10
+        rr = radius + loop * math.cos(w)
+        px, py = KNOLL[0] + rr * math.cos(a), KNOLL[1] + rr * math.sin(a)
+        coil.append((px, py, h1(px, py) + loop + 0.05 + loop * math.sin(w)))
+    _wire_curve('Concertina', coil, steel, collection, 0.015)
     return bunkers
+
+
+def _wire_curve(name, points, material, collection, depth):
+    curve = bpy.data.curves.new(name, 'CURVE')
+    curve.dimensions = '3D'
+    curve.bevel_depth = depth
+    curve.bevel_resolution = 0
+    spline = curve.splines.new('POLY')
+    spline.points.add(len(points) - 1)
+    for i, (px, py, pz) in enumerate(points):
+        spline.points[i].co = (px, py, pz, 1)
+    obj = link(bpy.data.objects.new(name, curve), collection)
+    obj.data.materials.append(material)
+    return obj
 
 
 def ribbon(name, points, profile, step, collection, material, closed=False):
@@ -688,6 +721,39 @@ def ribbon(name, points, profile, step, collection, material, closed=False):
     return mesh_object(name, verts, faces, material, collection)
 
 
+def raw_earth(name='RawEarth', color=(0.25, 0.15, 0.08)):
+    """Freshly dug earth: mottled colour, clods in the bump."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    N, L = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = N['Principled BSDF']
+    set_input(bsdf, ['Roughness'], 0.96)
+    set_input(bsdf, ['Specular IOR Level', 'Specular'], 0.1)
+    coord = N.new('ShaderNodeTexCoord')
+    noise = N.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value = 1.4
+    noise.inputs['Detail'].default_value = 8.0
+    L.new(coord.outputs['Object'], noise.inputs['Vector'])
+    ramp = N.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position = 0.35
+    ramp.color_ramp.elements[0].color = (color[0] * 0.55, color[1] * 0.55, color[2] * 0.55, 1)
+    ramp.color_ramp.elements[1].position = 0.7
+    ramp.color_ramp.elements[1].color = (color[0] * 1.15, color[1] * 1.1, color[2] * 1.05, 1)
+    L.new(noise.outputs['Fac'], ramp.inputs['Fac'])
+    L.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])
+    clods = N.new('ShaderNodeTexVoronoi')
+    clods.inputs['Scale'].default_value = 9.0
+    L.new(coord.outputs['Object'], clods.inputs['Vector'])
+    bump = N.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.8
+    bump.inputs['Distance'].default_value = 0.08
+    L.new(clods.outputs['Distance'], bump.inputs['Height'])
+    L.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    return mat
+
+
 def wattle_material():
     """Woven bamboo and branch revetment holding up a trench wall."""
     mat = bpy.data.materials.new('Wattle')
@@ -699,15 +765,24 @@ def wattle_material():
     weave = N.new('ShaderNodeTexWave')
     weave.wave_type = 'BANDS'
     weave.bands_direction = 'Z'
-    weave.inputs['Scale'].default_value = 7.0
-    weave.inputs['Distortion'].default_value = 3.0
-    weave.inputs['Detail'].default_value = 2.0
-    L.new(coord.outputs['Generated'], weave.inputs['Vector'])
+    weave.inputs['Scale'].default_value = 7.5
+    weave.inputs['Distortion'].default_value = 4.0
+    weave.inputs['Detail'].default_value = 3.0
+    weave.inputs['Detail Scale'].default_value = 2.0
+    L.new(coord.outputs['Object'], weave.inputs['Vector'])
     ramp = N.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color = (0.05, 0.035, 0.02, 1)
-    ramp.color_ramp.elements[1].color = (0.30, 0.22, 0.12, 1)
+    ramp.color_ramp.elements[0].color = (0.09, 0.065, 0.035, 1)
+    ramp.color_ramp.elements[1].color = (0.24, 0.18, 0.10, 1)
     L.new(weave.outputs['Fac'], ramp.inputs['Fac'])
-    L.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])
+    grime = N.new('ShaderNodeTexNoise')
+    grime.inputs['Scale'].default_value = 0.6
+    L.new(coord.outputs['Object'], grime.inputs['Vector'])
+    mix = N.new('ShaderNodeMixRGB')
+    mix.blend_type = 'MULTIPLY'
+    mix.inputs['Fac'].default_value = 0.7
+    L.new(ramp.outputs['Color'], mix.inputs['Color1'])
+    L.new(grime.outputs['Color'], mix.inputs['Color2'])
+    L.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
     bump = N.new('ShaderNodeBump')
     bump.inputs['Strength'].default_value = 0.6
     L.new(weave.outputs['Fac'], bump.inputs['Height'])
@@ -719,12 +794,13 @@ def build_siege_works(collection):
     """Separate meshes for the dug works: wattle walls inside the approach
     trench, spoil berms along it, and spoil berms along each siege trench
     (returned so a shot can grow them with a Build modifier)."""
-    spoil = principled('Spoil', (0.26, 0.15, 0.075), 0.95)
+    spoil = raw_earth('Spoil', (0.26, 0.15, 0.075))
     wattle = wattle_material()
     wall_w = TRENCH_HALF_W - 0.1
     floor = -TRENCH_DEPTH + 0.15
     for side in (-1, 1):
-        ribbon(f'Revetment{side:+d}', APPROACH_TRENCH, [(side * wall_w, floor), (side * wall_w, 0.25)],
+        ribbon(f'Revetment{side:+d}', APPROACH_TRENCH,
+               [(side * wall_w, floor), (side * wall_w, 0.25), (side * (wall_w + 0.5), 0.12)],
                0.8, collection, wattle)
         ribbon(f'ApproachBerm{side:+d}', APPROACH_TRENCH,
                [(side * (TRENCH_HALF_W + 0.2), 0.05), (side * (TRENCH_HALF_W + 1.0), 0.75),

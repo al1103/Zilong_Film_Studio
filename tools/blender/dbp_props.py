@@ -87,11 +87,13 @@ def soldier(collection, location, yaw, name, tool=None, seed=0):
     hand = _empty(f'{name}Hand', collection, rig['shoulderR'], (0, 0, -0.6))
     rig['hand'] = hand
     if tool == 'shovel':
-        shaft = _part('cylinder', collection, hand, wood, vertices=6, radius=0.022, depth=1.05, location=(0, 0.12, -0.1))
-        shaft.rotation_euler.x = math.radians(-70)
-        blade = _part('cube', collection, hand, steel, size=1.0, location=(0, 0.6, -0.28))
-        blade.scale = (0.2, 0.26, 0.02)
-        blade.rotation_euler.x = math.radians(-70)
+        # the shaft continues the arm, tilted a little back, so the blade
+        # points forward and down when the arms swing out in the dig cycle
+        shaft = _part('cylinder', collection, hand, wood, vertices=6, radius=0.022, depth=1.05, location=(0, -0.10, -0.38))
+        shaft.rotation_euler.x = math.radians(-15)
+        blade = _part('cube', collection, hand, steel, size=1.0, location=(0, -0.25, -0.98))
+        blade.scale = (0.2, 0.02, 0.27)
+        blade.rotation_euler.x = math.radians(-15)
     elif tool == 'rifle':
         gun = _part('cube', collection, rig['spine'], wood, size=1.0, location=(0.12, -0.15, 0.3))
         gun.scale = (0.04, 0.05, 1.05)
@@ -99,14 +101,15 @@ def soldier(collection, location, yaw, name, tool=None, seed=0):
     elif tool == 'crate':
         crate = _part('cube', collection, rig['spine'], _mat('Crate', (0.22, 0.17, 0.09)), size=1.0, location=(0, 0.22, 0.42))
         crate.scale = (0.45, 0.3, 0.28)
-        for label, angle in (('L', -75), ('R', -75)):
+        for label, angle in (('L', 75), ('R', 75)):
             rig[f'shoulder{label}'].rotation_euler.x = math.radians(angle)
     return rig
 
 
 def pose(rig, frame, spine=0.0, shoulders=(0.0, 0.0), hips=(0.0, 0.0), height=None, spine_twist=0.0):
     """Key one pose: angles in degrees (forward bend / swing is positive)."""
-    W.key(rig['spine'], 'rotation_euler', frame, (math.radians(spine), 0.0, math.radians(spine_twist)))
+    # a positive X rotation tips the head backward, so a forward bend is negative
+    W.key(rig['spine'], 'rotation_euler', frame, (-math.radians(spine), 0.0, math.radians(spine_twist)))
     for label, angle in zip(('L', 'R'), shoulders):
         W.key(rig[f'shoulder{label}'], 'rotation_euler', frame, (math.radians(angle), 0.0, 0.0))
     for label, angle in zip(('L', 'R'), hips):
@@ -136,7 +139,7 @@ def walk(rig, path, start, end, ground=None, step=2, stride=26.0, carry=False):
         rig['root'].keyframe_insert('rotation_euler', frame=f, index=2)
         phase = s / 0.75 * math.pi
         swing = stride * math.sin(phase)
-        arms = (-75.0, -75.0) if carry else (-swing * 0.8, swing * 0.8)
+        arms = (75.0, 75.0) if carry else (-swing * 0.8, swing * 0.8)
         pose(rig, f, spine=6.0, shoulders=arms, hips=(swing, -swing), height=0.94 + 0.03 * abs(math.cos(phase)))
 
 
@@ -145,8 +148,8 @@ def dig(rig, start, end, period=22, offset=0, step=2):
     for f in range(start, end + 1, step):
         t = ((f - start + offset) % period) / period
         lift = math.sin(t * math.tau)
-        pose(rig, f, spine=28 + 14 * lift, shoulders=(-35 - 30 * lift, -50 - 40 * lift),
-             hips=(18 + 6 * lift, -8), height=0.88 - 0.05 * lift, spine_twist=12 * math.sin(t * math.tau + 1.0))
+        pose(rig, f, spine=45 - 20 * lift, shoulders=(40 + 30 * lift, 55 + 40 * lift),
+             hips=(24 + 8 * lift, -10), height=0.88 - 0.05 * lift, spine_twist=12 * math.sin(t * math.tau + 1.0))
 
 
 # ------------------------------------------------------------ transport
@@ -455,7 +458,7 @@ def command_bunker(collection, center, yaw, ground_z):
     """The command bunker as the shots see it from outside: an arched steel
     roof half buried under earth and sandbags, a stepped entrance trench,
     a radio mast. Returns key positions (roof top, entrance)."""
-    earth = _mat('BunkerEarth', (0.24, 0.15, 0.08), 0.95)
+    earth = W.raw_earth('BunkerEarth', (0.24, 0.15, 0.08))
     sand = _mat('Sandbags', (0.24, 0.20, 0.13), 0.95)
     steel = corrugated_material()
     wood = _mat('Logs', (0.12, 0.08, 0.045), 0.85)
@@ -466,11 +469,12 @@ def command_bunker(collection, center, yaw, ground_z):
     roof.location.z = -1.6
     # earth heaped along both flanks up to two thirds of the arch
     for side in (-1, 1):
-        prof = [(radius * 0.98, -1.6 + 0.2), (radius + 1.2, 0.6), (radius + 4.2, 0.0), (radius + 6.0, -0.4)]
+        # earth banked up the arch to where the sandbag courses begin
+        prof = [(radius * 0.72, 1.3), (radius + 1.2, 0.9), (radius + 4.2, 0.0), (radius + 6.0, -0.4)]
         v = []
         for y in (-length / 2 - 0.5, length / 2 + 0.5):
             for (r, z) in prof:
-                v.append((side * r, y, z + (0.9 if r < radius + 1 else 0.0)))
+                v.append((side * r, y, z))
         f = [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6)]
         mound = W.mesh_object(f'BunkerFlank{side:+d}', v, [ff if side > 0 else ff[::-1] for ff in f], earth, collection)
         mound.parent = root
@@ -566,7 +570,7 @@ def build_central(collection, parked=3):
     cx, cy = W.COMMAND
     bunker = command_bunker(collection, (cx, cy), math.radians(-90), 3.4)
     rng = np.random.default_rng(21)
-    earth = _mat('BunkerEarth', (0.24, 0.15, 0.08), 0.95)
+    earth = W.raw_earth('BunkerEarth', (0.24, 0.15, 0.08))
     for k in range(9):
         a = rng.uniform(0, math.tau)
         d = rng.uniform(26, 60)

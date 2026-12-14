@@ -72,6 +72,11 @@ def run(build, last, tag):
     args = parse_args(last)
     scene = build()
     W.configure_render(args.res[0], args.res[1], FPS, args.samples, args.exposure)
+    # per-shot overrides stored on the scene by build()
+    for prop, attr in (('shutter', 'motion_blur_shutter'), ('volumetric_end', 'volumetric_end'),
+                       ('volumetric_start', 'volumetric_start'), ('gtao_distance', 'gtao_distance')):
+        if prop in scene:
+            setattr(scene.eevee, attr, scene[prop])
     first, end = (int(v) for v in args.frames.split('-'))
     scene.frame_start, scene.frame_end = first, end
     out = os.path.abspath(args.out)
