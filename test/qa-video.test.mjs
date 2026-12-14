@@ -70,3 +70,13 @@ test('with a brief, story and speech rate are scored', () => {
   const slow = scoreMeasurements({ ...m, duration: (words / 100) * 60 }, { beats });
   assert.ok(slow.scores.speech < 8);
 });
+
+test('paper styles are scored against their own brightness band', async () => {
+  const { scoreMeasurements: score, brightnessBand } = await import('../tools/qa-video.mjs');
+  const m = { hasAudio: true, loudnessLufs: -14, avgLuma: 167, blackSegments: [], freezeSegments: [] };
+  assert.deepEqual(brightnessBand('comic-history'), [120, 190]);
+  assert.ok(score(m, { style: 'comic-history' }).scores.brightness >= 9.9);
+  assert.ok(score(m, null, { style: 'comic-history' }).scores.brightness >= 9.9);
+  assert.ok(score(m).scores.brightness < 1, 'a cream page is too bright for the night styles');
+  assert.ok(score({ ...m, avgLuma: 60 }, { brief: { style: 'comic-history' } }).scores.brightness < 8);
+});

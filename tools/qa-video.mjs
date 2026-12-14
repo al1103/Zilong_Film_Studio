@@ -13,12 +13,24 @@ const RULES = loadRetentionRules();
 // The pass mark: qa.minScore in opuscraft.config.json (8), or OPUSCRAFT_QA_MIN.
 export const TARGET_SCORE = loadQualityConfig().qa.minScore;
 
+// The brightness band a video should sit in, by style (qa.brightness in
+// opuscraft.config.json). Night 3D scenes sit low; paper styles such as
+// comic-history are a cream page and sit high, so one band can't fit both.
+export function brightnessBand(style, config = loadQualityConfig()) {
+  const bands = config.qa.brightness || {};
+  return bands[style] || bands.default || [35, 90];
+}
+
+export function styleOf(script) {
+  return script?.style || script?.brief?.style || null;
+}
+
 const clampScore = (value) => Math.max(0, Math.min(10, Math.round(value * 10) / 10));
 
 // Pure scoring: takes measurements (and optionally the brief the video was
 // made from), returns a score per rubric criterion. The hook, story and
 // speech criteria come from docs/retention-rules.md.
-export function scoreMeasurements(m, script) {
+export function scoreMeasurements(m, script, options = {}) {
   const scores = {};
   const notes = {};
 
@@ -32,11 +44,13 @@ export function scoreMeasurements(m, script) {
   }
 
   const y = m.avgLuma ?? 0;
-  const brightness = y < 35 ? 10 - (35 - y) / 4 : y > 90 ? 10 - (y - 90) / 6 : 10;
+  const style = options.style || styleOf(script);
+  const [lo, hi] = options.band || brightnessBand(style);
+  const brightness = y < lo ? 10 - (lo - y) / 4 : y > hi ? 10 - (y - hi) / 6 : 10;
   const longestBlack = Math.max(0, ...(m.blackSegments || []).map((s) => s.duration));
   const blackPenalty = longestBlack > 0.5 ? Math.min(5, (longestBlack - 0.5) * 2) : 0;
   scores.brightness = clampScore(brightness - blackPenalty);
-  notes.brightness = `average luma ${y.toFixed(1)}/255; longest black run ${longestBlack.toFixed(2)}s`;
+  notes.brightness = `average luma ${y.toFixed(1)}/255 (band ${lo}-${hi}${style ? ` for ${style}` : ''}); longest black run ${longestBlack.toFixed(2)}s`;
 
   const freezes = (m.freezeSegments || []).filter((s) => s.duration >= 1.5);
   const longestFreeze = Math.max(0, ...freezes.map((s) => s.duration));
@@ -118,9 +132,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2);
   const scriptAt = args.indexOf('--script');
   const script = scriptAt === -1 ? null : JSON.parse(fs.readFileSync(args.splice(scriptAt, 2)[1], 'utf8'));
+  const styleAt = args.indexOf('--style');
+  const style = styleAt === -1 ? undefined : args.splice(styleAt, 2)[1];
   const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs [--script brief.json] <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--style name] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;
@@ -130,7 +146,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       failed = true;
       continue;
     }
-    const result = scoreMeasurements(measureVideo(file), script);
+    const result = scoreMeasurements(measureVideo(file), script, { style });
     console.log(`\n${file}: ${result.pass ? 'PASS' : `FAIL (${result.failing.join(', ')})`}`);
     for (const [key, score] of Object.entries(result.scores)) {
       console.log(`  ${score >= TARGET_SCORE ? '✓' : '✗'} ${key.padEnd(10)} ${score.toFixed(1)}/10  ${result.notes[key]}`);

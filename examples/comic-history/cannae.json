@@ -1,0 +1,1077 @@
+{
+ "name": "cannae",
+ "title": "How did the smaller army surround the bigger one at Cannae?",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "comic": {
+  "sides": {
+   "A": {
+    "name": "Rome",
+    "instrument": "horn"
+   },
+   "B": {
+    "name": "Carthage",
+    "instrument": "drum"
+   }
+  },
+  "credits": "Coastlines: Natural Earth, modern. Battlefield simplified; the exact site and the numbers are debated.",
+  "panels": [
+   {
+    "id": "med",
+    "kind": "atlas",
+    "center": [
+     8.6,
+     40.0
+    ],
+    "spanDeg": 26,
+    "owners": {},
+    "labels": [
+     [
+      "Hispania",
+      40,
+      [
+       -0.2,
+       40.2
+      ]
+     ],
+     [
+      "Africa",
+      40,
+      [
+       9.6,
+       31.0
+      ]
+     ],
+     [
+      "The Alps",
+      30,
+      [
+       8.2,
+       46.3
+      ]
+     ],
+     [
+      "Gaul",
+      36,
+      [
+       3.0,
+       46.2
+      ]
+     ],
+     [
+      "Mare Nostrum",
+      30,
+      [
+       6.0,
+       38.8
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Rome",
+      [
+       12.48,
+       41.9
+      ],
+      "above"
+     ],
+     [
+      "Carthage",
+      [
+       10.32,
+       36.85
+      ],
+      "below"
+     ],
+     [
+      "New Carthage",
+      [
+       -0.98,
+       37.6
+      ],
+      "below"
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "field",
+    "kind": "field",
+    "center": [
+     16.12,
+     41.3
+    ],
+    "spanDeg": 0.06,
+    "rivers": [
+     [
+      [
+       16.09305,
+       41.2802
+      ],
+      [
+       16.10877,
+       41.282
+      ],
+      [
+       16.12,
+       41.2784
+      ],
+      [
+       16.13258,
+       41.2808
+      ],
+      [
+       16.14695,
+       41.2772
+      ]
+     ]
+    ],
+    "roads": [
+     {
+      "path": [
+       [
+        16.12225,
+        41.333
+       ],
+       [
+        16.12449,
+        41.318
+       ],
+       [
+        16.12719,
+        41.303
+       ],
+       [
+        16.12988,
+        41.288
+       ],
+       [
+        16.13348,
+        41.267
+       ]
+      ],
+      "width": 6
+     }
+    ],
+    "ridges": [
+     {
+      "path": [
+       [
+        16.12539,
+        41.3264
+       ],
+       [
+        16.13258,
+        41.3282
+       ],
+       [
+        16.14022,
+        41.3258
+       ]
+      ],
+      "slope": "south"
+     }
+    ],
+    "villages": [
+     [
+      "Cannae",
+      [
+       16.13348,
+       41.324
+      ],
+      9
+     ]
+    ],
+    "farms": [
+     [
+      "",
+      [
+       16.10877,
+       41.3228
+      ]
+     ]
+    ],
+    "placeNames": [
+     [
+      "Cannae",
+      34,
+      [
+       16.13348,
+       41.3201
+      ]
+     ],
+     [
+      "River Aufidus",
+      30,
+      [
+       16.11371,
+       41.2841
+      ]
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "field2",
+    "copyOf": "field",
+    "dark": true
+   },
+   {
+    "id": "italy",
+    "kind": "atlas",
+    "center": [
+     14.6,
+     41.6
+    ],
+    "spanDeg": 7.5,
+    "owners": {},
+    "labels": [
+     [
+      "Italia",
+      50,
+      [
+       14.6,
+       43.0
+      ]
+     ],
+     [
+      "Mare Tyrrhenum",
+      28,
+      [
+       12.0,
+       39.9
+      ]
+     ],
+     [
+      "Mare Adriaticum",
+      26,
+      [
+       16.5,
+       42.9
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Rome",
+      [
+       12.48,
+       41.9
+      ],
+      "below"
+     ],
+     [
+      "Capua",
+      [
+       14.25,
+       41.08
+      ],
+      "below"
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   }
+  ],
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.5
+  }
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "narration": "The smaller army surrounded the bigger one. How?",
+   "camera": {
+    "panel": "med",
+    "enter": "page",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.62,
+      0.42
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "216 BC",
+     "at": 0.1
+    },
+    {
+     "do": "patch",
+     "id": "rome0",
+     "side": "A",
+     "label": "Rome",
+     "labelSize": 40,
+     "at": 0.5,
+     "poly": [
+      [
+       9.8,
+       44.2
+      ],
+      [
+       12.2,
+       44.6
+      ],
+      [
+       14.2,
+       42.8
+      ],
+      [
+       16.6,
+       41.4
+      ],
+      [
+       18.4,
+       40.2
+      ],
+      [
+       16.6,
+       38.2
+      ],
+      [
+       15.6,
+       38.0
+      ],
+      [
+       13.6,
+       41.0
+      ],
+      [
+       12.2,
+       41.7
+      ],
+      [
+       10.4,
+       43.2
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "86,000",
+     "sub": "Romans",
+     "where": [
+      11.6,
+      38.4
+     ],
+     "at": 1.4
+    },
+    {
+     "do": "number",
+     "text": "50,000",
+     "sub": "Hannibal",
+     "where": [
+      3.0,
+      34.4
+     ],
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Italy, 216 BC. Hannibal of Carthage has crossed the Alps with elephants, and he keeps beating Rome on its own soil.",
+   "say": "Italy, two sixteen B C. Hannibal of Carthage has crossed the Alps with elephants, and he keeps beating Rome on its own soil.",
+   "camera": {
+    "panel": "med",
+    "enter": "stay",
+    "zoom": [
+     1.12,
+     1.0
+    ],
+    "focus": [
+     [
+      0.62,
+      0.42
+     ],
+     [
+      0.45,
+      0.45
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "Second Punic War",
+     "at": 0.3
+    },
+    {
+     "do": "pin",
+     "text": "New Carthage",
+     "where": [
+      -0.98,
+      37.6
+     ],
+     "at": 0.0
+    },
+    {
+     "do": "route",
+     "side": "B",
+     "style": "march",
+     "at": 0.6,
+     "until": 5.0,
+     "path": [
+      [
+       -0.98,
+       37.6
+      ],
+      [
+       1.2,
+       40.0
+      ],
+      [
+       2.6,
+       42.3
+      ],
+      [
+       4.6,
+       43.8
+      ],
+      [
+       6.6,
+       45.2
+      ],
+      [
+       7.6,
+       45.0
+      ],
+      [
+       9.6,
+       44.6
+      ],
+      [
+       11.4,
+       43.4
+      ],
+      [
+       13.2,
+       42.0
+      ],
+      [
+       15.0,
+       41.6
+      ],
+      [
+       16.12,
+       41.3
+      ]
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Over the Alps",
+     "where": [
+      12.6,
+      48.2
+     ],
+     "at": 3.6
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "So Rome sends its biggest army ever to a village called Cannae: 86,000 men against Hannibal's 50,000.",
+   "say": "So Rome sends its biggest army ever to a village called Cannae: eighty six thousand men, against Hannibal's fifty thousand.",
+   "camera": {
+    "panel": "field",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.45
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "2 August",
+     "at": 0.1
+    },
+    {
+     "do": "patch",
+     "id": "romans",
+     "side": "A",
+     "label": "Romans",
+     "labelSize": 38,
+     "at": 1.0,
+     "poly": [
+      [
+       16.10832,
+       41.3171
+      ],
+      [
+       16.13168,
+       41.3171
+      ],
+      [
+       16.13168,
+       41.306
+      ],
+      [
+       16.10832,
+       41.306
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "86,000",
+     "sub": "Romans",
+     "where": [
+      16.1227,
+      41.3231
+     ],
+     "at": 1.9
+    },
+    {
+     "do": "patch",
+     "id": "punicL",
+     "side": "B",
+     "label": "Africans",
+     "labelSize": 22,
+     "at": 3.0,
+     "poly": [
+      [
+       16.10293,
+       41.3
+      ],
+      [
+       16.10922,
+       41.3
+      ],
+      [
+       16.10922,
+       41.2916
+      ],
+      [
+       16.10293,
+       41.2916
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "punicR",
+     "side": "B",
+     "label": "Africans",
+     "labelSize": 22,
+     "at": 3.0,
+     "poly": [
+      [
+       16.13078,
+       41.3
+      ],
+      [
+       16.13707,
+       41.3
+      ],
+      [
+       16.13707,
+       41.2916
+      ],
+      [
+       16.13078,
+       41.2916
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "50,000",
+     "sub": "Hannibal",
+     "where": [
+      16.12,
+      41.288
+     ],
+     "at": 3.9
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Hannibal does something strange. He puts his weakest troops in the middle, bulging out toward the Romans like a bow.",
+   "camera": {
+    "panel": "field",
+    "enter": "stay",
+    "zoom": [
+     1.08,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.45
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "band",
+     "id": "bulge",
+     "side": "B",
+     "label": "Weakest",
+     "labelSize": 26,
+     "widthKm": 0.28,
+     "at": 1.6,
+     "path": [
+      [
+       16.10967,
+       41.2958
+      ],
+      [
+       16.11225,
+       41.2981
+      ],
+      [
+       16.11483,
+       41.30004
+      ],
+      [
+       16.11742,
+       41.30134
+      ],
+      [
+       16.12,
+       41.3018
+      ],
+      [
+       16.12258,
+       41.30134
+      ],
+      [
+       16.12517,
+       41.30004
+      ],
+      [
+       16.12775,
+       41.2981
+      ],
+      [
+       16.13033,
+       41.2958
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "The Romans smash into the bulge. It bends back, and back, and back. Rome thinks it is winning.",
+   "camera": {
+    "panel": "field",
+    "enter": "stay",
+    "zoom": [
+     1.15,
+     1.2
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.52
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "arrow",
+     "side": "A",
+     "from": [
+      16.11461,
+      41.3084
+     ],
+     "to": [
+      16.11461,
+      41.3018
+     ],
+     "widthKm": 0.22,
+     "at": 0.4
+    },
+    {
+     "do": "arrow",
+     "side": "A",
+     "from": [
+      16.12539,
+      41.3084
+     ],
+     "to": [
+      16.12539,
+      41.3018
+     ],
+     "widthKm": 0.22,
+     "at": 0.8
+    },
+    {
+     "do": "tear",
+     "target": "bulge",
+     "at": 1.6,
+     "pieces": 3,
+     "dir": [
+      0,
+      1
+     ],
+     "distance": 1500,
+     "keep": 0
+    },
+    {
+     "do": "band",
+     "id": "bow",
+     "side": "B",
+     "label": "",
+     "widthKm": 0.28,
+     "at": 2.3,
+     "path": [
+      [
+       16.10967,
+       41.2958
+      ],
+      [
+       16.11225,
+       41.29304
+      ],
+      [
+       16.11483,
+       41.29071
+      ],
+      [
+       16.11742,
+       41.28915
+      ],
+      [
+       16.12,
+       41.2886
+      ],
+      [
+       16.12258,
+       41.28915
+      ],
+      [
+       16.12517,
+       41.29071
+      ],
+      [
+       16.12775,
+       41.29304
+      ],
+      [
+       16.13033,
+       41.2958
+      ]
+     ]
+    },
+    {
+     "do": "arrow",
+     "side": "A",
+     "from": [
+      16.12,
+      41.3084
+     ],
+     "to": [
+      16.12,
+      41.294
+     ],
+     "widthKm": 0.26,
+     "at": 3.0,
+     "advance": true,
+     "until": 4.2
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "narration": "It isn't. Hannibal's African veterans turn in from both sides, and his cavalry slams the door from behind.",
+   "camera": {
+    "panel": "field",
+    "enter": "stay",
+    "zoom": [
+     1.2,
+     1.0
+    ],
+    "focus": [
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.5,
+      0.45
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "arrow",
+     "side": "B",
+     "from": [
+      16.10383,
+      41.2988
+     ],
+     "to": [
+      16.11102,
+      41.3072
+     ],
+     "widthKm": 0.26,
+     "at": 0.7
+    },
+    {
+     "do": "arrow",
+     "side": "B",
+     "from": [
+      16.13617,
+      41.2988
+     ],
+     "to": [
+      16.12898,
+      41.3072
+     ],
+     "widthKm": 0.26,
+     "at": 1.1
+    },
+    {
+     "do": "route",
+     "side": "B",
+     "style": "trail",
+     "at": 2.0,
+     "until": 3.2,
+     "path": [
+      [
+       16.10023,
+       41.2928
+      ],
+      [
+       16.09933,
+       41.312
+      ],
+      [
+       16.10293,
+       41.324
+      ],
+      [
+       16.11551,
+       41.3228
+      ]
+     ]
+    },
+    {
+     "do": "band",
+     "id": "door",
+     "side": "B",
+     "label": "Cavalry",
+     "labelSize": 28,
+     "widthKm": 0.3,
+     "big": true,
+     "at": 3.6,
+     "path": [
+      [
+       16.10652,
+       41.3186
+      ],
+      [
+       16.12,
+       41.31902
+      ],
+      [
+       16.13348,
+       41.3186
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Eighty thousand men are squeezed so tight they can't swing a sword. By sunset, most of them are dead.",
+   "camera": {
+    "panel": "field2",
+    "enter": "drop",
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      0.5,
+      0.42
+     ],
+     [
+      0.5,
+      0.35
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "sunset",
+     "at": 0.1
+    },
+    {
+     "do": "cut",
+     "at": 0.6,
+     "until": 3.0,
+     "poly": [
+      [
+       16.10877,
+       41.3165
+      ],
+      [
+       16.13123,
+       41.3165
+      ],
+      [
+       16.13123,
+       41.3066
+      ],
+      [
+       16.10877,
+       41.3066
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "50,000+",
+     "sub": "Roman dead, est.",
+     "where": [
+      16.12,
+      41.312
+     ],
+     "at": 3.4
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "narration": "Armies still study this trap today. So why did Hannibal never take Rome?",
+   "camera": {
+    "panel": "italy",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.45,
+      0.45
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "216 BC",
+     "at": 0.1
+    },
+    {
+     "do": "pin",
+     "text": "Cannae",
+     "where": [
+      16.12,
+      41.3
+     ],
+     "at": 0.5
+    },
+    {
+     "do": "route",
+     "side": "B",
+     "style": "trail",
+     "at": 1.0,
+     "until": 2.6,
+     "path": [
+      [
+       16.0,
+       41.4
+      ],
+      [
+       15.0,
+       41.55
+      ],
+      [
+       14.2,
+       41.7
+      ],
+      [
+       13.6,
+       41.82
+      ]
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Never taken",
+     "where": [
+      13.4,
+      42.55
+     ],
+     "at": 2.9
+    },
+    {
+     "do": "title",
+     "text": "Cannae",
+     "sub": "2 August 216 BC",
+     "at": 3.3
+    }
+   ]
+  }
+ ]
+}

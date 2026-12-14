@@ -15,6 +15,10 @@
     "enabled": true
   },
   "qa": {
-    "minScore": 8
+    "minScore": 8,
+    "brightness": {
+      "default": [35, 90],
+      "comic-history": [120, 190]
+    }
   }
 }

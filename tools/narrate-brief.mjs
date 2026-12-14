@@ -57,8 +57,18 @@ export function probeSeconds(file) {
 }
 
 // Speech for one beat, trimmed of leading/trailing silence, as 48 kHz mono wav.
-function synthesize({ text, lang, ttsCommand, dir, stem }) {
-  const key = crypto.createHash('sha1').update(JSON.stringify([text, lang, ttsCommand])).digest('hex').slice(0, 12);
+// The built-in voice can be changed for a style: OPUSCRAFT_FLITE_VOICE (slt, rms,
+// kal, awb) and OPUSCRAFT_FLITE_TEMPO (1 = as spoken; 1.3 brings rms to ~185 wpm).
+export function fliteSettings(env = process.env) {
+  const voice = env.OPUSCRAFT_FLITE_VOICE || 'slt';
+  if (!['slt', 'rms', 'kal', 'kal16', 'awb'].includes(voice)) throw new Error(`Unknown flite voice "${voice}".`);
+  const tempo = Number(env.OPUSCRAFT_FLITE_TEMPO || 1);
+  if (!(tempo >= 0.5 && tempo <= 2)) throw new Error('OPUSCRAFT_FLITE_TEMPO must be between 0.5 and 2.');
+  return { voice, tempo };
+}
+
+function synthesize({ text, lang, ttsCommand, dir, stem, flite = fliteSettings() }) {
+  const key = crypto.createHash('sha1').update(JSON.stringify([text, lang, ttsCommand, ttsCommand ? null : flite])).digest('hex').slice(0, 12);
   const speechFile = path.join(dir, `${stem}-${key}.wav`);
   if (fs.existsSync(speechFile)) return speechFile;
   const textFile = path.join(dir, `${stem}-${key}.txt`);
@@ -76,10 +86,11 @@ function synthesize({ text, lang, ttsCommand, dir, stem }) {
     input = ['-i', rawFile];
   } else {
     if (/['\\:]/.test(textFile)) throw new Error(`Unsupported characters in audio path ${textFile}`);
-    input = ['-f', 'lavfi', '-i', `flite=textfile='${textFile}':voice=slt`];
+    input = ['-f', 'lavfi', '-i', `flite=textfile='${textFile}':voice=${flite.voice}`];
   }
   const trim = 'silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=-1:stop_threshold=-50dB:stop_duration=0.3';
-  run('ffmpeg', ['-y', '-loglevel', 'error', ...input, '-af', trim, '-ar', String(SAMPLE_RATE), '-ac', '1', speechFile]);
+  const tempo = !ttsCommand && flite.tempo !== 1 ? `,atempo=${flite.tempo}` : '';
+  run('ffmpeg', ['-y', '-loglevel', 'error', ...input, '-af', trim + tempo, '-ar', String(SAMPLE_RATE), '-ac', '1', speechFile]);
   fs.rmSync(rawFile, { force: true });
   return speechFile;
 }
@@ -108,6 +119,9 @@ export function normalizeLoudness(input, output, target = TARGET_LUFS) {
 
 export function narrateBrief(script, audioDir, { fps = 30, env = process.env, log = console.error } = {}) {
   const lines = script.beats.map((beat) => (typeof beat.narration === 'string' ? beat.narration.trim() : ''));
+  // A beat may carry `say`: the same line spelled for the voice ("eighteen fifteen"
+  // for 1815, "Bloocher" for Blücher). Captions keep `narration`.
+  const spoken = script.beats.map((beat, index) => (typeof beat.say === 'string' && beat.say.trim() ? beat.say.trim() : lines[index]));
   const enabled = loadQualityConfig({ env }).narration.enabled;
   if (!enabled || !lines.some(Boolean)) {
     return { script, track: null, reason: !enabled ? 'disabled' : 'no narration' };
@@ -124,7 +138,7 @@ export function narrateBrief(script, audioDir, { fps = 30, env = process.env, lo
   const beats = script.beats.map((beat, index) => {
     if (!lines[index]) return { ...beat };
     const stem = `beat-${String(index + 1).padStart(2, '0')}`;
-    const speechFile = synthesize({ text: lines[index], lang: language, ttsCommand, dir: audioDir, stem });
+    const speechFile = synthesize({ text: spoken[index], lang: language, ttsCommand, dir: audioDir, stem, flite: fliteSettings(env) });
     const speech = probeSeconds(speechFile);
     const requested = beat.durationSeconds ?? beat.shotSeconds ?? defaultShot;
     return {
