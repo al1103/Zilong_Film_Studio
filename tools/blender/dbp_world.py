@@ -982,39 +982,18 @@ def build_gun_pit(collection, location, heading):
 
 
 def build_soldier(collection, location, yaw, pose='stand', name='Soldier'):
-    """Simple illustrated figure: uniform, leaf-covered hat, no insignia."""
-    cloth = principled(f'{name}Cloth', (0.20, 0.22, 0.13), 0.9)
-    skin = principled(f'{name}Skin', (0.45, 0.30, 0.20), 0.7)
-    hat = principled(f'{name}Hat', (0.12, 0.17, 0.06), 0.9)
-    root = link(bpy.data.objects.new(name, None), collection)
-    root.location = location
-    root.rotation_euler.z = yaw
-    crouch = 0.55 if pose == 'kneel' else 0.0
-
-    def part(obj, mat):
-        obj.parent = root
-        with_material(obj, mat)
-        return obj
-
-    torso = part(primitive('cylinder', collection, vertices=10, radius=0.2, depth=0.62,
-                           location=(0, 0, 1.22 - crouch)), cloth)
-    torso.scale = (1.0, 0.7, 1.0)
-    part(primitive('uv_sphere', collection, segments=12, ring_count=8, radius=0.13,
-                   location=(0, 0, 1.66 - crouch)), skin)
-    part(primitive('cylinder', collection, vertices=14, radius=0.3, depth=0.04,
-                   location=(0, 0, 1.76 - crouch)), hat)
-    part(primitive('uv_sphere', collection, segments=12, ring_count=6, radius=0.17,
-                   location=(0, 0, 1.8 - crouch)), hat)
-    for s in (-1, 1):
-        leg = part(primitive('cylinder', collection, vertices=8, radius=0.085, depth=0.9,
-                             location=(s * 0.11, 0.0 if pose != 'kneel' else 0.25,
-                                       0.45 if pose != 'kneel' else 0.3)), cloth)
-        if pose == 'kneel':
-            leg.rotation_euler.x = math.radians(80 if s < 0 else 10)
-        arm = part(primitive('cylinder', collection, vertices=8, radius=0.065, depth=0.66,
-                             location=(s * 0.27, 0.15, 1.2 - crouch)), cloth)
-        arm.rotation_euler.x = math.radians(-35 if pose != 'cover' else -150)
-    return root
+    """Illustrated soldier held in one pose, built on the rigged figure in
+    dbp_figure: olive uniform, leaf-covered pith helmet, no insignia."""
+    import dbp_figure as F  # imported here: dbp_figure itself builds on this module
+    tool = {'cover': None, 'kneel': 'rifle', 'stand': 'crate'}.get(pose, None)
+    rig = F.soldier(collection, location, yaw, name, tool, seed=sum(map(ord, name)) % 97)
+    if pose == 'cover':      # crouched, hands pressed over the ears
+        F.pose(rig, 1, spine=18, shoulders=(150, 150), hips=(28, 22), elbows=(140, 140), head=-8)
+    elif pose == 'kneel':    # one knee on the ground
+        F.pose(rig, 1, spine=10, shoulders=(40, 25), hips=(88, 2), knees=(-92, -95), height=0.52, head=-5)
+    else:                    # standing by, crate held at the chest
+        F.pose(rig, 1, spine=4, shoulders=(35, 35), hips=(2, -2), elbows=(58, 58))
+    return rig['root']
 
 
 # ------------------------------------------------------- effects

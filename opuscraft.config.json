@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scenes": {
+    "backend": "auto",
+    "motion": "continuous",
+    "framesPerBeat": 90,
+    "resolution": [1080, 1920],
+    "samples": 16,
+    "figures": "rigged"
+  },
+  "grade": {
+    "targetLuma": 55
+  },
+  "narration": {
+    "enabled": true
+  },
+  "qa": {
+    "minScore": 8
+  }
+}

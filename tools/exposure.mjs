@@ -6,8 +6,9 @@
 // Usage: node tools/exposure.mjs <frames-pattern|video> [targetLuma]
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadQualityConfig } from './quality-config.mjs';
 
-export const TARGET_LUMA = 55;
+export const TARGET_LUMA = loadQualityConfig().grade.targetLuma;
 const BLACK = 16; // video black level; luma below it carries no picture
 const RANGE = 219;
 export const MAX_GAMMA = 2.4;

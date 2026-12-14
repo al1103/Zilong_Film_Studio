@@ -40,7 +40,7 @@ SHOTCRAFT_ADAPTER=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(p
 SHOTCRAFT_GRADE=$(node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).shotcraft; console.log(s.gradeStyle || s.renderAdapter)' "$SELECTION")
 SHOTCRAFT_MODE=$(mode_of shotcraft)
 BLENDER_BIN=${BLENDER_BIN:-$(command -v blender || true)}
-BACKEND_REQUEST=${BRIEF_RENDERER:-auto}
+BACKEND_REQUEST=$(node tools/quality-config.mjs scenes.backend)
 RENDERER_JSON=$(node tools/select-brief-renderer.mjs "$SELECTION" "$BACKEND_REQUEST" "$BLENDER_BIN")
 RENDERER_BACKEND=$(node -e 'console.log(JSON.parse(process.argv[1]).backend)' "$RENDERER_JSON")
 RENDERER_REASON=$(node -e 'console.log(JSON.parse(process.argv[1]).reason)' "$RENDERER_JSON")

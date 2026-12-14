@@ -37,7 +37,7 @@ export const BriefBlenderFilm = ({ script, blenderScenes }) => {
   const plate = sequence
     ? (
       <Img
-        src={staticFile(sequence.frames[sequenceFrameIndex(sequence.frames.length, localFrame, end - start, sequence.fps, fps)])}
+        src={staticFile(sequence.frames[sequenceFrameIndex(sequence.frames.length, localFrame, end - start, sequence.fps, fps, sequence.fit)])}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.92) contrast(1.06)' }}
       />
     )

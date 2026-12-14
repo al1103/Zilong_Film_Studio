@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getHistoricalScenePlan } from '../src/briefVideoUtils.js';
 import { keyStills, sequenceEntry, shotScriptFor } from '../src/blenderShots.js';
+import { loadQualityConfig } from './quality-config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'renderers/brief-rendering.json'), 'utf8'));
@@ -45,32 +46,40 @@ function runBlender(args) {
   return render.status;
 }
 
-// Shot settings: the historical resolution and samples, or BLENDER_SHOT_RES
-// (e.g. 360x640) and BLENDER_SHOT_SAMPLES for a quick preview.
-const shotResolution = (process.env.BLENDER_SHOT_RES || '').match(/^(\d+)x(\d+)$/)
-  ? process.env.BLENDER_SHOT_RES.split('x').map(Number)
-  : CONFIG.historical.resolution;
-const shotSamples = Number(process.env.BLENDER_SHOT_SAMPLES) || CONFIG.historical.samples;
+// Scene settings come from opuscraft.config.json (the defaults for every title);
+// BLENDER_SHOT_RES (e.g. 360x640), BLENDER_SHOT_SAMPLES, OPUSCRAFT_SCENE_MOTION,
+// OPUSCRAFT_SCENE_FRAMES and OPUSCRAFT_FIGURES override them for one run.
+const QUALITY = loadQualityConfig().scenes;
+const shotResolution = QUALITY.resolution;
+const shotSamples = QUALITY.samples;
+const GENERIC_FILES = [path.relative(ROOT, PYTHON_RENDERER), ...SHOTS.shared];
 
-// Render a hand-built shot into beatDir, reusing an earlier render of the same
-// shot code at the same settings.
-function renderShot(shotScript, beatDir, label) {
+// Render into a cache directory keyed by the code and settings that make the
+// frames, then copy them into beatDir. render(cacheDir) returns Blender's exit code.
+function cachedRender(files, settings, beatDir, label, render) {
   const hash = crypto.createHash('sha256');
-  for (const file of [shotScript, ...SHOTS.shared]) hash.update(file).update(fs.readFileSync(path.join(ROOT, file)));
-  hash.update(JSON.stringify({ shotResolution, shotSamples }));
+  for (const file of files) hash.update(file).update(fs.readFileSync(path.join(ROOT, file)));
+  hash.update(JSON.stringify(settings));
   const cached = path.join(CACHE_DIR, hash.digest('hex').slice(0, 20));
   const done = path.join(cached, '.complete');
   if (!fs.existsSync(done)) {
     fs.rmSync(cached, { recursive: true, force: true });
     fs.mkdirSync(cached, { recursive: true });
-    const status = runBlender([path.join(ROOT, shotScript), '--', '--out', cached,
-      '--res', String(shotResolution[0]), String(shotResolution[1]), '--samples', String(shotSamples)]);
-    if (status !== 0) throw new Error(`Blender failed for ${label} (${shotScript}) with exit code ${status}`);
+    const status = render(cached);
+    if (status !== 0) throw new Error(`Blender failed for ${label} with exit code ${status}`);
     fs.writeFileSync(done, '');
   }
   const names = fs.readdirSync(cached).filter((name) => name.endsWith('.png'));
   for (const name of names) fs.copyFileSync(path.join(cached, name), path.join(beatDir, name));
   return names;
+}
+
+// Render a hand-built shot into beatDir, reusing an earlier render of the same
+// shot code at the same settings.
+function renderShot(shotScript, beatDir, label) {
+  return cachedRender([shotScript, ...SHOTS.shared], { shotResolution, shotSamples }, beatDir, `${label} (${shotScript})`,
+    (out) => runBlender([path.join(ROOT, shotScript), '--', '--out', out,
+      '--res', String(shotResolution[0]), String(shotResolution[1]), '--samples', String(shotSamples)]));
 }
 
 try {
@@ -85,7 +94,6 @@ try {
       sequences.push(sequence);
       return keyStills(sequence.frames);
     }
-    sequences.push(null);
     const plan = getHistoricalScenePlan(script, beat);
     const payloadPath = path.join(tempDir, `beat-${index + 1}.json`);
     const payload = {
@@ -93,12 +101,25 @@ try {
       style,
       profile,
       engine: CONFIG.historical.engine,
-      samples: CONFIG.historical.samples,
-      resolution: CONFIG.historical.resolution,
-      progressSamples: [0.15, 0.5, 0.85],
+      samples: shotSamples,
+      resolution: shotResolution,
+      figures: QUALITY.figures,
     };
-    fs.writeFileSync(payloadPath, JSON.stringify(payload));
     fs.mkdirSync(beatDir, { recursive: true });
+    if (QUALITY.motion === 'continuous') {
+      // One continuous take per beat: the scene's action runs from start to end
+      // across the frames, stretched over the beat when it is played.
+      payload.frames = QUALITY.framesPerBeat;
+      fs.writeFileSync(payloadPath, JSON.stringify(payload));
+      const names = cachedRender(GENERIC_FILES, payload, beatDir, beatName,
+        (out) => runBlender([PYTHON_RENDERER, '--', payloadPath, out]));
+      const sequence = { ...sequenceEntry(`${publicDir}/${beatName}`, names, SHOTS.fps), fit: 'stretch' };
+      sequences.push(sequence);
+      return keyStills(sequence.frames);
+    }
+    sequences.push(null);
+    payload.progressSamples = [0.15, 0.5, 0.85];
+    fs.writeFileSync(payloadPath, JSON.stringify(payload));
     const status = runBlender([PYTHON_RENDERER, '--', payloadPath, beatDir]);
     if (status !== 0) throw new Error(`Blender failed for beat ${index + 1} with exit code ${status}`);
     return [0, 1, 2].map((sample) => `${publicDir}/beat-${String(index + 1).padStart(2, '0')}/sample-${String(sample).padStart(2, '0')}.png`);

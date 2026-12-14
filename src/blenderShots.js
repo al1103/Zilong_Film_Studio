@@ -1,6 +1,7 @@
 // Helpers for hand-built Blender shots: each beat of a known script can map to a
 // shot script that animates the camera and the action over the whole shot and
-// renders a frame sequence. Beats without one keep the three-still renderer.
+// renders a frame sequence. Beats without one get the generic renderer's
+// continuous take (or three stills when scenes.motion is "stills").
 
 export function shotScriptFor(shotConfig, scriptName, beatId) {
   return shotConfig?.scripts?.[scriptName]?.[beatId] || null;
@@ -21,9 +22,14 @@ export function sequenceEntry(publicBeatDir, fileNames, fps) {
 // Which rendered frame to show at `localFrame` of a beat that lasts `beatFrames`
 // video frames. A shot longer than its beat is played a little faster so the
 // whole action is seen; a shorter one plays at its own speed and holds its last
-// frame.
-export function sequenceFrameIndex(frameCount, localFrame, beatFrames, sequenceFps, videoFps) {
+// frame. fit 'stretch' (the generic continuous scenes) always spreads the whole
+// take over the whole beat, so the picture keeps moving to the beat's end.
+export function sequenceFrameIndex(frameCount, localFrame, beatFrames, sequenceFps, videoFps, fit = 'natural') {
   if (frameCount <= 1) return 0;
+  if (fit === 'stretch') {
+    const t = (localFrame / Math.max(1, beatFrames - 1)) * (frameCount - 1);
+    return Math.max(0, Math.min(frameCount - 1, Math.round(t)));
+  }
   const natural = (localFrame * sequenceFps) / videoFps;
   const naturalLength = (beatFrames * sequenceFps) / videoFps;
   const t = frameCount > naturalLength ? (localFrame / Math.max(1, beatFrames - 1)) * (frameCount - 1) : natural;

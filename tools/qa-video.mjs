@@ -5,8 +5,10 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadQualityConfig } from './quality-config.mjs';
 
-export const TARGET_SCORE = 8;
+// The pass mark: qa.minScore in opuscraft.config.json (8), or OPUSCRAFT_QA_MIN.
+export const TARGET_SCORE = loadQualityConfig().qa.minScore;
 
 const clampScore = (value) => Math.max(0, Math.min(10, Math.round(value * 10) / 10));
 
