@@ -1,0 +1,15 @@
+# Opuscraft – tiêu chí chấm video output (mục tiêu: mỗi mục ≥ 8/10)
+
+Chấm trên file .mp4 cuối cùng, xem trên điện thoại (9:16, 1080×1920) hoặc 16:9 (1280×720).
+
+| # | Tiêu chí | 8/10 nghĩa là | Cách đo tự động |
+|---|---|---|---|
+| 1 | Âm thanh & lời dẫn | Có giọng đọc theo `narration` + nhạc nền nhỏ, khớp hình; loudness −14 LUFS (±1) | ffprobe có audio stream; ffmpeg `ebur128` |
+| 2 | Chữ dễ đọc | Tiêu đề ≥ 6% chiều rộng, phụ đề ≥ 4.5%; tương phản ≥ 4.5:1; không bị hình đè | đo font trong code + kiểm tra khung hình |
+| 3 | Sáng & rõ | Độ sáng TB (Y) 35–90/255; không đoạn đen > 0.5s ngoài fade; không vật thể bị cắt mép vô lý | `signalstats`, `blackdetect` |
+| 4 | Bố cục 9:16 | Dùng ≥ 70% khung; chữ nằm trong vùng an toàn (tránh 8% trên, 20% dưới, 12% phải) | đo vị trí chữ trong code |
+| 5 | Nhịp & chuyển động | Hook trong 2s đầu; không khung đứng yên > 1.5s; mỗi beat có chuyển động | `freezedetect` |
+| 6 | Nội dung khớp chủ đề | Hình minh hoạ đúng nội dung từng beat, có thông tin ngoài tiêu đề | review người + kiểm tra research/beat |
+| 7 | Render ổn định | `make:brief` chạy hết không lỗi trên máy sạch; test pass; có smoke test render | CI + test |
+
+Chạy `node tools/qa-video.mjs out/<video>.mp4` để đo các mục 1, 3, 5 tự động; lệnh trả về lỗi khi một mục dưới 8.
