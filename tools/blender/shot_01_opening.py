@@ -44,8 +44,12 @@ def build():
     W.clear_scene()
     scene = bpy.context.scene
     world_col = W.new_collection('World')
-    W.build_valley(world_col)
+    valley = W.build_valley(world_col)
     W.build_sky_and_light(fog=FOG)
+    # the siege trenches are dug later in the campaign (shot 03)
+    W.set_trench_progress(0.0)
+    for berm in valley['berms']:
+        berm.hide_render = True
 
     action = W.new_collection('Action')
     kx, ky = W.KNOLL

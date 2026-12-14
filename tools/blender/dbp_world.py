@@ -22,6 +22,15 @@ APPROACH_TRENCH = [(-70.0, -150.0), (-48.0, -118.0), (-62.0, -92.0), (-30.0, -70
 RIVER = [(-150.0, -700.0), (-90.0, -380.0), (-120.0, -150.0), (-70.0, 60.0),
          (-110.0, 260.0), (-60.0, 520.0), (-90.0, 900.0)]
 GUN = (-20.0, -505.0)                        # howitzer pit on the south ridge
+AIRSTRIP = ((175.0, -300.0), (175.0, 210.0))   # steel-mat runway on the valley floor
+AIRSTRIP_HALF_W = 16.0
+COMMAND = (238.0, -40.0)                     # the central command bunker beside the runway
+# siege trenches dug toward the outpost from the north and the north-east;
+# the approach trench from the south (above) is the one the camera walks.
+SIEGE_TRENCHES = [
+    [(-30.0, 330.0), (-52.0, 292.0), (-20.0, 262.0), (-40.0, 228.0), (-6.0, 196.0), (-22.0, 160.0), (8.0, 128.0), (4.0, 96.0)],
+    [(150.0, 300.0), (126.0, 262.0), (140.0, 228.0), (106.0, 196.0), (112.0, 158.0), (86.0, 126.0), (78.0, 92.0)],
+]
 TRENCH_HALF_W, TRENCH_DEPTH = 1.6, 2.3
 EXTENT = 1500.0
 
@@ -88,13 +97,49 @@ INNER_TRENCHES = [[(KNOLL[0] + r * math.cos(a), KNOLL[1] + r * math.sin(a)) for 
                   for a in (-1.75, -0.65, 2.2)]
 
 
-def trench_distance(x, y):
+def trench_distance(x, y, siege=True):
     theta = np.arctan2(y - KNOLL[1], x - KNOLL[0])
     ring = np.abs(knoll_distance(x, y) - ring_radius(theta))
     best = np.minimum(ring, _seg_distance(x, y, APPROACH_TRENCH))
     for seg in INNER_TRENCHES:
         best = np.minimum(best, _seg_distance(x, y, seg))
+    if siege:
+        for seg in SIEGE_TRENCHES:
+            best = np.minimum(best, _seg_distance(x, y, seg))
     return best
+
+
+def _polyline_param(x, y, points):
+    """Distance along a polyline (0..1) of the closest point, and the distance to it."""
+    pts = np.asarray(points, dtype=np.float64)
+    seg_len = np.hypot(*(pts[1:] - pts[:-1]).T)
+    total = seg_len.sum()
+    best_d = np.full(np.shape(x), np.inf)
+    best_t = np.zeros(np.shape(x))
+    run = 0.0
+    for (ax, ay), (bx, by), length in zip(pts[:-1], pts[1:], seg_len):
+        dx, dy = bx - ax, by - ay
+        t = np.clip(((x - ax) * dx + (y - ay) * dy) / (length * length), 0.0, 1.0)
+        d = np.hypot(x - (ax + t * dx), y - (ay + t * dy))
+        closer = d < best_d
+        best_d = np.where(closer, d, best_d)
+        best_t = np.where(closer, (run + t * length) / total, best_t)
+        run += length
+    return best_t, best_d
+
+
+def trench_age(x, y):
+    """0 where a siege trench starts, 1 where it reaches the outpost wire.
+    The ring trench and the approach trench of the opening count as dug (-1)."""
+    age = np.full(np.shape(x), -1.0)
+    near = np.full(np.shape(x), np.inf)
+    t, near = _polyline_param(x, y, APPROACH_TRENCH)
+    for line in SIEGE_TRENCHES:
+        t, d = _polyline_param(x, y, line)
+        closer = d < near
+        age = np.where(closer & (d < TRENCH_HALF_W + 6.0), t, age)
+        near = np.minimum(near, d)
+    return age
 
 
 def height(x, y, trenches=True):
@@ -122,6 +167,12 @@ def height(x, y, trenches=True):
     gun_level = float(_gun_shelf_level())
     shelf = 1.0 - smoothstep(9.0, 18.0, gd)
     h = h * (1 - shelf) + gun_level * shelf
+    # the runway and the command post sit on levelled ground
+    strip = (1.0 - smoothstep(AIRSTRIP_HALF_W + 2.0, AIRSTRIP_HALF_W + 14.0, np.abs(x - AIRSTRIP[0][0])))
+    strip *= (1.0 - smoothstep(0.0, 25.0, np.maximum(AIRSTRIP[0][1] - y, y - AIRSTRIP[1][1])))
+    cmd = 1.0 - smoothstep(16.0, 34.0, np.hypot(x - COMMAND[0], y - COMMAND[1]))
+    level = np.maximum(strip, cmd)
+    h = h * (1 - level) + 3.4 * level
     if trenches:
         t = trench_distance(x, y)
         cut = 1.0 - smoothstep(TRENCH_HALF_W - 0.25, TRENCH_HALF_W + 0.35, t)
@@ -238,7 +289,7 @@ def _set_interp(owner, interpolation):
 # Grid spacing per axis: about 1 m where shots get close (the gun pit, the
 # outpost), a few metres along the camera route, coarser toward the mountains.
 X_ZONES = [(-80.0, 115.0, 0.9)]
-Y_ZONES = [(-575.0, -430.0, 0.9), (-70.0, 135.0, 0.9), (-430.0, -70.0, 2.2)]
+Y_ZONES = [(-575.0, -430.0, 0.9), (-170.0, 135.0, 0.9), (-430.0, -170.0, 2.2)]
 
 
 def axis_coords(lo, hi, zones, growth=0.035, cap=26.0):
@@ -278,14 +329,15 @@ def build_terrain(collection):
 
     x, y = X.ravel(), Y.ravel()
     disturbed = np.maximum(1.0 - smoothstep(22.0, 40.0, knoll_distance(x, y)),
-                           1.0 - smoothstep(TRENCH_HALF_W + 0.3, TRENCH_HALF_W + 5.0, trench_distance(x, y)))
+                           1.0 - smoothstep(TRENCH_HALF_W + 0.3, TRENCH_HALF_W + 5.0, trench_distance(x, y, siege=False)))
     disturbed = np.maximum(disturbed, 1.0 - smoothstep(10.0, 20.0, np.hypot(x - GUN[0], y - GUN[1])))
     r = np.sqrt((x / VALLEY_AX) ** 2 + (y / VALLEY_AY) ** 2)
     cleared = 1.0 - smoothstep(48.0, 82.0, knoll_distance(x, y))   # the hill was stripped bare
     valley = (1.0 - smoothstep(0.82, 0.98, r)) * (1.0 - cleared)
     trench = 1.0 - smoothstep(TRENCH_HALF_W - 0.6, TRENCH_HALF_W + 0.2, trench_distance(x, y))
+    age = trench_age(x, y)
     for name, values in (('disturb', disturbed), ('valley', valley), ('trench', trench),
-                         ('cleared', cleared)):
+                         ('cleared', cleared), ('age', age)):
         attr = mesh.attributes.new(name, 'FLOAT', 'POINT')
         attr.data.foreach_set('value', values.astype(np.float32))
     obj = link(bpy.data.objects.new('Terrain', mesh), collection)
@@ -355,14 +407,19 @@ def terrain_material():
     bricks.inputs['Scale'].default_value = 1.0
     bricks.inputs['Brick Width'].default_value = 14.0
     bricks.inputs['Row Height'].default_value = 9.0
-    bricks.inputs['Mortar Size'].default_value = 0.45
-    bricks.inputs['Mortar Smooth'].default_value = 0.6
+    bricks.inputs['Mortar Size'].default_value = 0.3
+    bricks.inputs['Mortar Smooth'].default_value = 0.8
     bricks.inputs['Bias'].default_value = 0.0
-    bricks.inputs['Color1'].default_value = (0.15, 0.19, 0.08, 1)
-    bricks.inputs['Color2'].default_value = (0.27, 0.25, 0.12, 1)
-    bricks.inputs['Mortar'].default_value = (0.12, 0.13, 0.07, 1)
+    bricks.inputs['Color1'].default_value = (0.11, 0.17, 0.06, 1)
+    bricks.inputs['Color2'].default_value = (0.30, 0.27, 0.12, 1)
+    bricks.inputs['Mortar'].default_value = (0.17, 0.16, 0.09, 1)
     L.new(shifted.outputs[0], bricks.inputs['Vector'])
-    paddies = mix(noise.outputs['Fac'], bricks.outputs['Color'], rgb((0.20, 0.22, 0.10)))
+    # break the plots up: stubble, standing water and grass at random
+    plots = N.new('ShaderNodeTexVoronoi')
+    plots.inputs['Scale'].default_value = 0.045
+    L.new(shifted.outputs[0], plots.inputs['Vector'])
+    flooded = mix(plots.outputs['Color'], rgb((0.20, 0.21, 0.10)), rgb((0.08, 0.10, 0.07)))
+    paddies = mix(noise.outputs['Fac'], bricks.outputs['Color'], flooded)
     valley = N.new('ShaderNodeAttribute')
     valley.attribute_name = 'valley'
     ground = mix(valley.outputs['Fac'], grass, paddies)
@@ -387,9 +444,24 @@ def terrain_material():
     churned = mix(noise.outputs['Fac'], rgb((0.17, 0.11, 0.06)), rgb((0.25, 0.17, 0.09)))
     churned = mix(crowns.outputs['Distance'], churned, rgb((0.13, 0.15, 0.06)))
     ground = mix(disturb.outputs['Fac'], ground, churned)
+    # siege trenches can be revealed over time: a trench shows where its age is
+    # below the material's TrenchProgress value (1 = every trench dug)
     trench = N.new('ShaderNodeAttribute')
     trench.attribute_name = 'trench'
-    ground = mix(trench.outputs['Fac'], ground, rgb((0.07, 0.045, 0.025)))
+    age = N.new('ShaderNodeAttribute')
+    age.attribute_name = 'age'
+    progress = N.new('ShaderNodeValue')
+    progress.name = 'TrenchProgress'
+    progress.outputs[0].default_value = 1.0
+    dug = N.new('ShaderNodeMath')
+    dug.operation = 'LESS_THAN'
+    L.new(age.outputs['Fac'], dug.inputs[0])
+    L.new(progress.outputs[0], dug.inputs[1])
+    shown = N.new('ShaderNodeMath')
+    shown.operation = 'MULTIPLY'
+    L.new(trench.outputs['Fac'], shown.inputs[0])
+    L.new(dug.outputs[0], shown.inputs[1])
+    ground = mix(shown.outputs[0], ground, rgb((0.07, 0.045, 0.025)))
     L.new(ground, bsdf.inputs['Base Color'])
 
     bump = N.new('ShaderNodeBump')
@@ -505,7 +577,9 @@ def build_forest(collection, count=14000, seed=7):
         near_gun = np.hypot(x - GUN[0], y - GUN[1])
         keep = (r > 0.86) & (r < 1.7) & (clump > 0.42) & (near_gun > 15)
         keep &= rng.random(count) < np.where(near_gun < 350, 0.9, 0.35)
-        keep |= (r < 0.8) & (clump > 0.66) & (knoll_distance(x, y) > 70) & (rng.random(count) < 0.12)
+        clear_ground = (np.abs(x - AIRSTRIP[0][0]) > AIRSTRIP_HALF_W + 40) & \
+            (np.hypot(x - COMMAND[0], y - COMMAND[1]) > 70) & (trench_distance(x, y) > 8)
+        keep |= (r < 0.8) & (clump > 0.66) & (knoll_distance(x, y) > 70) & clear_ground & (rng.random(count) < 0.12)
         for px, py in zip(x[keep], y[keep]):
             pts.append((px, py))
     pts = np.array(pts[:count])
@@ -592,6 +666,78 @@ def build_outpost(collection):
             wire = link(bpy.data.objects.new(f'Wire{belt}_{level}', curve), collection)
             wire.data.materials.append(steel)
     return bunkers
+
+
+def ribbon(name, points, profile, step, collection, material, closed=False):
+    """A mesh swept along a polyline. `profile` is a list of (side offset, height
+    above the undug ground). Faces run in order along the line, so a Build
+    modifier reveals the ribbon from its first point to its last."""
+    samples = _polyline_samples(points, step)
+    last = points[-1]
+    ax, ay = points[-2]
+    length = math.hypot(last[0] - ax, last[1] - ay)
+    samples.append((last[0], last[1], -(last[1] - ay) / length, (last[0] - ax) / length))
+    verts = []
+    for (px, py, nx, ny) in samples:
+        for off, dz in profile:
+            vx, vy = px + nx * off, py + ny * off
+            verts.append((vx, vy, h1(vx, vy, trenches=False) + dz))
+    k = len(profile)
+    faces = [(i * k + j, i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j)
+             for i in range(len(samples) - 1) for j in range(k - 1)]
+    return mesh_object(name, verts, faces, material, collection)
+
+
+def wattle_material():
+    """Woven bamboo and branch revetment holding up a trench wall."""
+    mat = bpy.data.materials.new('Wattle')
+    mat.use_nodes = True
+    N, L = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = N['Principled BSDF']
+    set_input(bsdf, ['Roughness'], 0.9)
+    coord = N.new('ShaderNodeTexCoord')
+    weave = N.new('ShaderNodeTexWave')
+    weave.wave_type = 'BANDS'
+    weave.bands_direction = 'Z'
+    weave.inputs['Scale'].default_value = 7.0
+    weave.inputs['Distortion'].default_value = 3.0
+    weave.inputs['Detail'].default_value = 2.0
+    L.new(coord.outputs['Generated'], weave.inputs['Vector'])
+    ramp = N.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = (0.05, 0.035, 0.02, 1)
+    ramp.color_ramp.elements[1].color = (0.30, 0.22, 0.12, 1)
+    L.new(weave.outputs['Fac'], ramp.inputs['Fac'])
+    L.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])
+    bump = N.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.6
+    L.new(weave.outputs['Fac'], bump.inputs['Height'])
+    L.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    return mat
+
+
+def build_siege_works(collection):
+    """Separate meshes for the dug works: wattle walls inside the approach
+    trench, spoil berms along it, and spoil berms along each siege trench
+    (returned so a shot can grow them with a Build modifier)."""
+    spoil = principled('Spoil', (0.26, 0.15, 0.075), 0.95)
+    wattle = wattle_material()
+    wall_w = TRENCH_HALF_W - 0.1
+    floor = -TRENCH_DEPTH + 0.15
+    for side in (-1, 1):
+        ribbon(f'Revetment{side:+d}', APPROACH_TRENCH, [(side * wall_w, floor), (side * wall_w, 0.25)],
+               0.8, collection, wattle)
+        ribbon(f'ApproachBerm{side:+d}', APPROACH_TRENCH,
+               [(side * (TRENCH_HALF_W + 0.2), 0.05), (side * (TRENCH_HALF_W + 1.0), 0.75),
+                (side * (TRENCH_HALF_W + 2.2), 0.45), (side * (TRENCH_HALF_W + 3.6), -0.05)],
+               1.6, collection, spoil)
+    berms = []
+    for i, line in enumerate(SIEGE_TRENCHES):
+        for side in (-1, 1):
+            berms.append(ribbon(f'SiegeBerm{i}{side:+d}', line,
+                                [(side * (TRENCH_HALF_W + 0.2), 0.05), (side * (TRENCH_HALF_W + 1.3), 0.85),
+                                 (side * (TRENCH_HALF_W + 3.2), -0.1)],
+                                1.5, collection, spoil))
+    return berms
 
 
 def _polyline_samples(points, step):
@@ -945,7 +1091,42 @@ def flash(collection, name, location, frames, energy=4.0e5, radius=2.0, color=(1
 
 
 # ------------------------------------------------------- sky, light, render
-def build_sky_and_light(sun_elevation=24.0, sun_azimuth=160.0, fog=0.00018):
+SKY_PALETTES = {
+    # horizon, low sky, zenith, lit cloud, background strength, sun colour, sun energy
+    'dusk': ((0.78, 0.46, 0.25), (0.62, 0.44, 0.38), (0.16, 0.22, 0.40), (0.95, 0.62, 0.42), 0.75, (1.0, 0.64, 0.40), 5.0),
+    'day': ((0.72, 0.70, 0.62), (0.48, 0.58, 0.70), (0.16, 0.30, 0.58), (0.95, 0.93, 0.88), 0.9, (1.0, 0.90, 0.78), 5.5),
+    'golden': ((0.92, 0.55, 0.26), (0.72, 0.52, 0.40), (0.22, 0.28, 0.46), (1.0, 0.70, 0.44), 0.8, (1.0, 0.58, 0.30), 5.5),
+    'dawn': ((0.86, 0.62, 0.50), (0.56, 0.52, 0.60), (0.14, 0.20, 0.38), (0.98, 0.76, 0.64), 0.7, (1.0, 0.70, 0.52), 4.5),
+    'night': ((0.04, 0.06, 0.12), (0.025, 0.04, 0.09), (0.008, 0.012, 0.035), (0.08, 0.09, 0.14), 0.35, (0.50, 0.62, 1.0), 0.15),
+}
+
+
+def sun_rotation(elevation, azimuth):
+    el, az = math.radians(elevation), math.radians(azimuth)
+    direction = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
+    return (-direction).to_track_quat('-Z', 'Y').to_euler()
+
+
+def set_palette(sky, name, frame=None):
+    """Apply (and optionally keyframe) a sky palette on the rig from build_sky_and_light."""
+    horizon, low, zenith, cloud, strength, sun_color, sun_energy = SKY_PALETTES[name]
+    elements = sky['ramp'].color_ramp.elements
+    for element, color in zip(sorted(elements, key=lambda e: e.position), (horizon, low, zenith)):
+        element.color = (*color, 1)
+    sky['cloud'].default_value = (*cloud, 1)
+    sky['strength'].default_value = strength
+    sky['sun'].data.color = sun_color
+    sky['sun'].data.energy = sun_energy
+    if frame is not None:
+        for element in elements:
+            element.keyframe_insert('color', frame=frame)
+        sky['cloud'].keyframe_insert('default_value', frame=frame)
+        sky['strength'].keyframe_insert('default_value', frame=frame)
+        sky['sun'].data.keyframe_insert('color', frame=frame)
+        sky['sun'].data.keyframe_insert('energy', frame=frame)
+
+
+def build_sky_and_light(sun_elevation=24.0, sun_azimuth=160.0, fog=0.00018, palette='dusk'):
     world = bpy.data.worlds.new('Dusk')
     bpy.context.scene.world = world
     world.use_nodes = True
@@ -966,6 +1147,7 @@ def build_sky_and_light(sun_elevation=24.0, sun_azimuth=160.0, fog=0.00018):
     stretch.inputs['Scale'].default_value = (1.0, 1.0, 6.0)
     L.new(coord.outputs['Generated'], stretch.inputs['Vector'])
     clouds = N.new('ShaderNodeTexNoise')
+    clouds.noise_dimensions = '4D'
     clouds.inputs['Scale'].default_value = 3.0
     clouds.inputs['Detail'].default_value = 5
     L.new(stretch.outputs[0], clouds.inputs['Vector'])
@@ -1003,13 +1185,17 @@ def build_sky_and_light(sun_elevation=24.0, sun_azimuth=160.0, fog=0.00018):
     el, az = math.radians(sun_elevation), math.radians(sun_azimuth)
     direction = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
     sun.rotation_euler = (-direction).to_track_quat('-Z', 'Y').to_euler()
+    sky = {'world': world, 'ramp': ramp, 'cloud': sky.inputs[7], 'strength': bg.inputs['Strength'], 'sun': sun,
+           'drift': clouds.inputs['W']}
+    set_palette(sky, palette)
     fill_data = bpy.data.lights.new('SkyFill', 'SUN')
     fill_data.energy = 0.25
     fill_data.color = (0.55, 0.65, 0.9)
     fill_data.use_shadow = False
     fill = link(bpy.data.objects.new('SkyFill', fill_data))
     fill.rotation_euler = (math.radians(25), 0, math.radians(30))
-    return sun
+    sky['fill'] = fill
+    return sky
 
 
 def configure_render(width, height, fps=30, samples=24, exposure=0.0):
@@ -1045,10 +1231,18 @@ def configure_render(width, height, fps=30, samples=24, exposure=0.0):
     return scene
 
 
+def set_trench_progress(value, frame=None):
+    node = bpy.data.materials['TerrainMat'].node_tree.nodes['TrenchProgress'].outputs[0]
+    node.default_value = value
+    if frame is not None:
+        node.keyframe_insert('default_value', frame=frame)
+
+
 def build_valley(collection=None):
     collection = collection or new_collection('World')
     terrain = build_terrain(collection)
     build_water(collection)
     build_forest(collection)
     bunkers = build_outpost(collection)
-    return {'terrain': terrain, 'bunkers': bunkers}
+    berms = build_siege_works(collection)
+    return {'terrain': terrain, 'bunkers': bunkers, 'berms': berms}
