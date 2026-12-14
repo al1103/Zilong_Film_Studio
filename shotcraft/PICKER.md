@@ -49,6 +49,19 @@ Cách chấm: chủ thể 2,5 · thể loại 1,5 · đúng nhóm 3 · năng lư
 
 Mỗi beat lấy top N, ghi ra `shotcraft/picks/<name>-styles.md`.
 
+## So sánh hai thư viện cho cùng kịch bản
+
+```bash
+npm run shot:dual -- --script shotcraft/scripts/shazam.json --top 3
+```
+
+Lệnh chạy picker hiện có của Craft trên đủ 150 style và scorer Lemo trên đủ 99 `STYLE.md`, sau đó ghi hai báo cáo riêng:
+
+- `shotcraft/picks/<name>-craft-styles.md`
+- `shotcraft/picks/<name>-lemo-styles.md`
+
+Có thể dùng `--format 16:9`, `--craft-out <path>` hoặc `--lemo-out <path>`. Nếu focus của beat không có trong từ điển Việt–Anh, thêm `"lemoFocus": ["frequency spectrum"]` vào beat. Thang điểm Lemo là heuristic riêng; không so trực tiếp với điểm Craft. Nó đọc phần tiêu đề, essence, suitability/native moves và ngữ pháp camera trong hướng dẫn, không thay thế việc đọc style trước khi dựng. Lệnh này **chỉ chấm và ghi kế hoạch, không render video**; mỗi style thắng cần có scene code riêng trước khi render được hai bản phim.
+
 ## Luật dựng
 
 - Style là đơn vị **một shot** (3–8s), không phải cả phim. Một phim 40–45s cần 6–8 beat, mỗi beat một style.
