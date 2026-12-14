@@ -8,6 +8,7 @@ import { findActiveBeat, getContainedImageSize, getSceneOverlayText, isHistorica
 import { BlueprintFilm, BraceExpandFilm } from './BriefNativeStyles.jsx';
 import { BriefHistoricalScene } from './BriefHistoricalScene.jsx';
 import { BriefBlenderFilm } from './BriefBlenderFilm.jsx';
+import { BriefCaptions } from './BriefCaptions.jsx';
 
 const MONO = '"Anonymous Pro", "DejaVu Sans Mono", monospace';
 const SANS = '"DM Sans", "DejaVu Sans", sans-serif';
@@ -141,7 +142,15 @@ const FamilyLayers = ({ family, theme, minDimension }) => {
   return null;
 };
 
-export const BriefFilm = ({ script, style, variant, pickedStyle, theme: themeProp, renderMode, research, rendererBackend, blenderScenes }) => {
+// Every brief look gets the same narration captions on top.
+export const BriefFilm = (props) => (
+  <AbsoluteFill>
+    <BriefFilmBody {...props} />
+    <BriefCaptions script={props.script} />
+  </AbsoluteFill>
+);
+
+const BriefFilmBody = ({ script, style, variant, pickedStyle, theme: themeProp, renderMode, research, rendererBackend, blenderScenes }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const active = findActiveBeat(script, frame, fps);

@@ -146,3 +146,13 @@ test('grade.sh muxes the narration track and the QA audio check passes', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('captions sit in the 9:16 safe zone at a legible size', async () => {
+  const { captionLayout } = await import('../src/briefVideoUtils.js');
+  const v = captionLayout(1080, 1920);
+  assert.ok(v.fontSize >= 1080 * 0.045);
+  assert.ok(v.bottom >= 1920 * 0.2);
+  assert.ok(v.right >= 1080 * 0.12);
+  const h = captionLayout(1280, 720);
+  assert.ok(h.fontSize >= 720 * 0.05 && h.bottom > 0);
+});

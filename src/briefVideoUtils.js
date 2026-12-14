@@ -307,3 +307,17 @@ export function getCaptionCues(beat = {}, beatFrames, fps = 30, maxChars = 32) {
 export function findActiveCaption(cues, localFrame) {
   return cues.find((cue) => localFrame >= cue.startFrame && localFrame < cue.endFrame) || null;
 }
+
+// Narration captions, timed by getCaptionCues. They sit in the 9:16 safe zone:
+// above the bottom 22% (platform UI), clear of the right 14% (action buttons),
+// white on a dark plate so contrast stays well above 4.5:1 on any frame.
+export function captionLayout(width, height) {
+  const vertical = height > width;
+  return {
+    fontSize: Math.round(vertical ? width * 0.05 : height * 0.055),
+    left: Math.round(width * (vertical ? 0.08 : 0.1)),
+    right: Math.round(width * (vertical ? 0.14 : 0.1)),
+    bottom: Math.round(height * (vertical ? 0.22 : 0.1)),
+  };
+}
+
