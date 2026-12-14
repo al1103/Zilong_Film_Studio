@@ -1,0 +1,16 @@
+# Từ tiêu đề đến video
+
+`npm run make:title -- "<tiêu đề>" [--beats N]` chạy ba bước:
+
+1. `tools/title-to-brief.mjs` gọi Claude (`claude-opus-5-5`, đổi bằng `OPUSCRAFT_MODEL`)
+   với structured output theo schema lấy từ `shotcraft/catalog.json` và
+   `shotcraft/library.json`. Tiêu đề tiếng Việt cho lời dẫn tiếng Việt. Brief được kiểm
+   bằng `tools/analyze-brief.mjs`; nếu bị từ chối, tool hỏi lại một lần kèm lỗi.
+   Request bật server-side fallback (`fallbacks: "default"`) để một lần từ chối an toàn
+   không làm hỏng cả lượt chạy.
+2. `make-brief.sh` dựng lồng tiếng (`docs/narration.md`), phụ đề, render hai bản và grade.
+3. `tools/qa-video.mjs` chấm hai video; lệnh thoát mã khác 0 nếu tiêu chí nào dưới 8.
+
+Thông tin đăng nhập: `ant auth login` hoặc biến `ANTHROPIC_API_KEY`. Không lưu key trong repo.
+
+Chỉ tạo brief: `npm run brief:title -- "<tiêu đề>" out/briefs/x.json`.

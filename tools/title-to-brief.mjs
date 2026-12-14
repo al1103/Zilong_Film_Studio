@@ -1,0 +1,225 @@
+#!/usr/bin/env node
+// title-to-brief.mjs — writes a full video brief (beats, narration, focus,
+// categories, research queries, shot notes) from just a title, using Claude.
+// The result is checked by tools/analyze-brief.mjs; one corrected retry is
+// asked for if the analyzer rejects it.
+//
+// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en]
+// Credentials: `ant auth login` or ANTHROPIC_API_KEY (read by the SDK; never
+// stored in the repo). OPUSCRAFT_MODEL overrides the model.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { narrationLanguage } from '../src/briefVideoUtils.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const DEFAULT_MODEL = 'claude-opus-5-5';
+
+function readJson(relative) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8'));
+}
+
+export function slugify(title) {
+  const slug = String(title)
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    .slice(0, 48).replace(/-+$/g, '');
+  return slug || 'brief';
+}
+
+export function briefVocabulary() {
+  const catalog = readJson('shotcraft/catalog.json');
+  const library = readJson('shotcraft/library.json');
+  return {
+    subjects: catalog.subjects,
+    archetypes: catalog.archetypes,
+    energies: catalog.energies,
+    categories: [...new Set(library.styles.map((style) => style.category))].sort(),
+  };
+}
+
+export function briefSchema(vocab = briefVocabulary()) {
+  const text = { type: 'string' };
+  const list = { type: 'array', items: { type: 'string' } };
+  return {
+    type: 'object',
+    additionalProperties: false,
+    required: ['brief', 'beats'],
+    properties: {
+      brief: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['subject', 'archetype', 'energy'],
+        properties: {
+          subject: { type: 'string', enum: vocab.subjects },
+          archetype: { type: 'string', enum: vocab.archetypes },
+          energy: { type: 'string', enum: vocab.energies },
+        },
+      },
+      beats: {
+        type: 'array',
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
+          properties: {
+            title: text,
+            narration: text,
+            focus: list,
+            categories: { type: 'array', items: { type: 'string', enum: vocab.categories } },
+            researchQuery: text,
+            imageQuery: text,
+            visualContext: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['composition', 'action', 'camera', 'props'],
+              properties: { composition: text, action: text, camera: text, props: list },
+            },
+          },
+        },
+      },
+    },
+  };
+}
+
+export function buildPrompt(title, { beats = 7, language } = {}) {
+  const lang = language || narrationLanguage(title);
+  const spoken = lang === 'vi' ? 'Vietnamese' : 'English';
+  return [
+    `Write the brief for a ${beats}-beat vertical (9:16) short video titled: "${title}".`,
+    '',
+    'It plays as one continuous animated film: each beat is one shot built around a single subject and a single action, and the next shot picks up where the last one ended (same place, the camera keeps moving, or a clear cause and effect). The first beat is a hook a viewer understands within two seconds.',
+    '',
+    `For each beat:`,
+    `- title: the on-screen headline, at most 6 words, in ${spoken}.`,
+    `- narration: what the voice says, in ${spoken}, 12 to 28 words, one or two plain spoken sentences. Together the narration tells the whole story from start to finish.`,
+    '- focus: 2 or 3 short keywords for the beat.',
+    '- categories: 1 to 3 motion categories from the allowed list; the first beat includes "opening" and the last includes "outro".',
+    '- researchQuery and imageQuery: short English search phrases that find a matching Wikipedia article and a Wikimedia Commons image.',
+    '- visualContext: composition (what fills the vertical frame), action (what moves during the shot), camera (how the camera moves through the whole shot) and props (the concrete objects to build), all in English.',
+    '',
+    'Only state facts that are well established. Use dates, names and numbers only where you are sure of them, and leave a detail out rather than guess. Do not cite or invent sources or URLs.',
+    '',
+    'Pick the brief subject, archetype and energy that fit the story.',
+  ].join('\n');
+}
+
+// Turns the model's JSON into a script the analyzer accepts.
+export function toScript(title, generated) {
+  const name = slugify(title);
+  const beats = generated.beats.map((beat, index) => ({
+    id: `${String(index + 1).padStart(2, '0')}-${slugify(beat.title).slice(0, 32)}`,
+    title: beat.title.trim(),
+    narration: beat.narration.trim(),
+    focus: beat.focus.slice(0, 4),
+    categories: [...new Set(beat.categories)].slice(0, 3),
+    researchQuery: beat.researchQuery,
+    imageQuery: beat.imageQuery,
+    visualContext: beat.visualContext,
+  }));
+  return {
+    name,
+    title,
+    brief: { ...generated.brief, rhythm: 'vo', shot: 4, format: '9:16', vertical: true },
+    beats,
+  };
+}
+
+export function validateScript(script) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'opuscraft-brief-'));
+  try {
+    const scriptPath = path.join(dir, 'script.json');
+    fs.writeFileSync(scriptPath, JSON.stringify(script));
+    const result = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'analyze-brief.mjs'), scriptPath, path.join(dir, 'selection.json')],
+      { encoding: 'utf8' });
+    return result.status === 0 ? null : (result.stderr || result.stdout || 'analyzer failed').trim().split('\n').slice(-6).join('\n');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function responseText(message) {
+  if (message.stop_reason === 'refusal') {
+    const why = message.stop_details?.explanation || message.stop_details?.category || 'no reason given';
+    throw new Error(`Claude declined to write this brief (${why}).`);
+  }
+  if (message.stop_reason === 'max_tokens') throw new Error('The brief was cut off at the token limit.');
+  return message.content.filter((block) => block.type === 'text').map((block) => block.text).join('');
+}
+
+export async function generateBrief(title, { client, model = DEFAULT_MODEL, beats = 7, language, log = console.error } = {}) {
+  if (!title || !String(title).trim()) throw new Error('A title is required.');
+  if (!client) {
+    const { default: Anthropic } = await import('@anthropic-ai/sdk');
+    client = new Anthropic();
+  }
+  const schema = briefSchema();
+  const prompt = buildPrompt(title, { beats, language });
+  let messages = [{ role: 'user', content: prompt }];
+  let lastError = '';
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const message = await client.beta.messages.stream({
+      model,
+      max_tokens: 32000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'high', format: { type: 'json_schema', schema } },
+      system: 'You write briefs for short, accurate explainer videos. Your output is read by a rendering pipeline.',
+      messages,
+    }).finalMessage();
+    const text = responseText(message);
+    let generated;
+    try {
+      generated = JSON.parse(text);
+    } catch {
+      lastError = 'The reply was not valid JSON.';
+    }
+    if (generated) {
+      if (!Array.isArray(generated.beats) || generated.beats.length < 3) {
+        lastError = `Expected about ${beats} beats, got ${generated.beats?.length ?? 0}.`;
+      } else {
+        const script = toScript(title, generated);
+        lastError = validateScript(script) || '';
+        if (!lastError) return script;
+      }
+    }
+    log(`[brief] attempt ${attempt} rejected: ${lastError}`);
+    // A fresh request (not a replayed assistant turn), so no thinking blocks need to be carried over.
+    messages = [{
+      role: 'user',
+      content: `${prompt}\n\nA previous attempt was rejected by the pipeline:\n${lastError}\n\nThat attempt was:\n${text.slice(0, 20000)}\n\nWrite the corrected brief.`,
+    }];
+  }
+  throw new Error(`Could not get a valid brief: ${lastError}`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const flag = (name) => {
+    const i = args.indexOf(name);
+    if (i === -1) return undefined;
+    const [, value] = args.splice(i, 2);
+    return value;
+  };
+  const beats = Number(flag('--beats') || 7);
+  const language = flag('--lang');
+  const [title, outArg] = args;
+  if (!title) {
+    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en]');
+    process.exit(1);
+  }
+  const out = outArg || path.join('out', 'briefs', `${slugify(title)}.json`);
+  generateBrief(title, { beats, language, model: process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL })
+    .then((script) => {
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, `${JSON.stringify(script, null, 2)}\n`);
+      console.log(out);
+    })
+    .catch((error) => {
+      console.error(`[brief] ${error.message}`);
+      process.exit(1);
+    });
+}
