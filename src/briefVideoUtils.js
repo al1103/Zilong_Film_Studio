@@ -229,3 +229,81 @@ export function mapBeatFrameToSceneFrame(localFrame, beatFrameCount, sceneFrameC
   const clamped = Math.min(lastBeatFrame, Math.max(0, Math.floor(localFrame)));
   return Math.round((clamped / lastBeatFrame) * lastSceneFrame);
 }
+
+// ---- Narration and captions -------------------------------------------------
+// Narration audio starts NARRATION_LEAD seconds into its beat; captions use the
+// same lead so the words on screen follow the voice.
+export const NARRATION_LEAD = 0.25;
+export const NARRATION_TAIL = 0.45;
+
+const VIETNAMESE_MARKS = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+
+export function narrationLanguage(text = '') {
+  return VIETNAMESE_MARKS.test(String(text)) ? 'vi' : 'en';
+}
+
+// Seconds a beat needs so its narration fits: lead + speech + tail, never shorter
+// than the duration the brief already asked for, rounded up to a whole frame.
+export function narratedBeatSeconds(requestedSeconds, speechSeconds, fps = 30) {
+  const requested = Number(requestedSeconds);
+  const speech = Number(speechSeconds);
+  const needed = Number.isFinite(speech) && speech > 0 ? NARRATION_LEAD + speech + NARRATION_TAIL : 0;
+  const seconds = Math.max(Number.isFinite(requested) && requested > 0 ? requested : 0, needed);
+  if (seconds <= 0) throw new Error('A beat needs a requested duration or narration audio.');
+  return Math.ceil(seconds * fps - 1e-6) / fps;
+}
+
+// Splits narration into short caption chunks: sentences first, then words, so
+// each chunk stays within maxChars (one line at 4.5% of a 1080px frame).
+export function chunkCaption(text = '', maxChars = 32) {
+  const sentences = String(text).replace(/\s+/g, ' ').trim().split(/(?<=[.!?…;:])\s+/).filter(Boolean);
+  const chunks = [];
+  for (const sentence of sentences) {
+    let line = '';
+    for (const word of sentence.split(' ')) {
+      if (line && (line.length + 1 + word.length) > maxChars) {
+        chunks.push(line);
+        line = word;
+      } else {
+        line = line ? `${line} ${word}` : word;
+      }
+    }
+    if (line) chunks.push(line);
+  }
+  // Avoid a dangling one-word chunk when it fits on the previous one.
+  for (let i = chunks.length - 1; i > 0; i -= 1) {
+    if (!chunks[i].includes(' ') && chunks[i - 1].length + 1 + chunks[i].length <= maxChars + 6) {
+      chunks[i - 1] = `${chunks[i - 1]} ${chunks[i]}`;
+      chunks.splice(i, 1);
+    }
+  }
+  return chunks;
+}
+
+// Caption cues for one beat in beat-local frames. Speech time is shared between
+// chunks by character count; without a measured speech length the cues spread
+// over the beat between the lead and the tail.
+export function getCaptionCues(beat = {}, beatFrames, fps = 30, maxChars = 32) {
+  const chunks = chunkCaption(beat.narration, maxChars);
+  if (!chunks.length || !(beatFrames > 0)) return [];
+  const start = Math.round(NARRATION_LEAD * fps);
+  const measured = Number(beat.narrationSeconds);
+  const available = Math.max(1, beatFrames - start - Math.round(NARRATION_TAIL * fps));
+  const speechFrames = Number.isFinite(measured) && measured > 0
+    ? Math.min(available, Math.round(measured * fps))
+    : available;
+  const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  let consumed = 0;
+  return chunks.map((text, index) => {
+    const from = start + Math.round((consumed / total) * speechFrames);
+    consumed += text.length;
+    const to = index === chunks.length - 1
+      ? Math.min(beatFrames, start + speechFrames + Math.round(0.2 * fps))
+      : start + Math.round((consumed / total) * speechFrames);
+    return { text, startFrame: from, endFrame: Math.max(from + 1, to) };
+  });
+}
+
+export function findActiveCaption(cues, localFrame) {
+  return cues.find((cue) => localFrame >= cue.startFrame && localFrame < cue.endFrame) || null;
+}

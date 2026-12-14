@@ -30,6 +30,13 @@ format=rgb24,split=3[base][h1][h2];
     exit 1
     ;;
 esac
-ffmpeg -y -loglevel error -framerate 30 -i "$IN" -filter_complex "$FILTER" \
-  -map "[v]" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -r 30 "$OUT"
+# AUDIO (optional): a narration track that already matches the video length,
+# e.g. from tools/narrate-brief.mjs (loudness-normalised to -14 LUFS there).
+AUDIO_ARGS=()
+if [ -n "${AUDIO:-}" ]; then
+  [ -f "$AUDIO" ] || { echo "Audio track not found: $AUDIO" >&2; exit 1; }
+  AUDIO_ARGS=(-i "$AUDIO" -map 1:a -c:a aac -b:a 192k -ar 48000 -shortest)
+fi
+ffmpeg -y -loglevel error -framerate 30 -i "$IN" "${AUDIO_ARGS[@]:0:2}" -filter_complex "$FILTER" \
+  -map "[v]" "${AUDIO_ARGS[@]:2}" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -r 30 "$OUT"
 echo "wrote $OUT"
