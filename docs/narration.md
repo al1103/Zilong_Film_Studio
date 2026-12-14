@@ -24,5 +24,8 @@ export OPUSCRAFT_TTS_CMD='["piper","--model","vi_VN-vais1000-medium.onnx","--out
 ```
 
 Without `OPUSCRAFT_TTS_CMD`, English narration uses ffmpeg's built-in `flite`
-voice (robotic, but offline). Other languages render with captions and no voice,
+voice (robotic, but offline). `OPUSCRAFT_FLITE_VOICE` (`slt`, `rms`, `kal`,
+`kal16`, `awb`) and `OPUSCRAFT_FLITE_TEMPO` (0.5–2) pick its voice and speed.
+A beat's optional `say` is read instead of `narration` (for numbers and names);
+captions keep `narration`. Other languages render with captions and no voice,
 and the QA audio check will fail. `OPUSCRAFT_TTS=off` turns narration off.

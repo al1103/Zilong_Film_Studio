@@ -6,6 +6,8 @@ set -e
 IN=${1:-out/frames/element-%03d.jpeg}
 OUT=${2:-out/opuscraft.mp4}
 STYLE=${STYLE:-lowpoly-island}
+# Paper styles are a cream page by design: never pull them toward the dark band.
+[ "$STYLE" = comic-history ] && EXPOSURE=off
 # Lift dark renders toward the rubric's brightness band (avg luma 35-90).
 # EXPOSURE=off keeps the render as it is; EXPOSURE=<gamma> forces a value.
 case "${EXPOSURE:-auto}" in
@@ -33,6 +35,10 @@ format=rgb24,${LIFT}split=3[base][h1][h2];
     noise=alls=5:allf=t+u,
     format=yuv420p[v]"
     ;;
+  comic-history)
+    # The paper texture is baked into every frame by tools/comic-history/render.py.
+    FILTER="format=rgb24,eq=contrast=1.02:saturation=1.0,format=yuv420p[v]"
+    ;;
   *)
     echo "Unsupported Lemo-Opuscar style: $STYLE" >&2
     exit 1
@@ -46,5 +52,5 @@ if [ -n "${AUDIO:-}" ]; then
   AUDIO_ARGS=(-i "$AUDIO" -map 1:a -c:a aac -b:a 192k -ar 48000 -shortest)
 fi
 ffmpeg -y -loglevel error -framerate 30 -i "$IN" "${AUDIO_ARGS[@]:0:2}" -filter_complex "$FILTER" \
-  -map "[v]" "${AUDIO_ARGS[@]:2}" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -r 30 "$OUT"
+  -map "[v]" "${AUDIO_ARGS[@]:2}" -c:v libx264 -preset ${GRADE_PRESET:-slow} -crf 20 -pix_fmt yuv420p -movflags +faststart -r 30 "$OUT"
 echo "wrote $OUT (exposure gamma $GAMMA)"

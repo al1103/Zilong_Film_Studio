@@ -56,6 +56,7 @@ export function loadQualityConfig({ env = process.env, file } = {}) {
     },
     qa: {
       minScore: Number(pick('OPUSCRAFT_QA_MIN', config.qa?.minScore ?? 8)),
+      brightness: { default: [35, 90], 'comic-history': [120, 190], ...(config.qa?.brightness || {}) },
     },
   };
 }

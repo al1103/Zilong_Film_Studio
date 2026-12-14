@@ -1,0 +1,1176 @@
+#!/usr/bin/env python3
+"""render.py — frames for a film in the Lemo-Opuscar "comic-history" style
+(shotcraft/lemo-opuscar/styles/comic-history/STYLE.md), 1080x1920, 30 fps.
+
+The film is one comic page on a table. Each panel is a printed map (an atlas
+map cut from Natural Earth, or a local "field" map drawn from the brief's roads,
+ridges, woods and villages). Land changes hands only through paper actions:
+patches slapped down, arrows, routes, a cut along the dotted line, tears,
+stamps and pins. Paper moves on twos (12 poses a second); camera and shadows
+move every frame; transitions are page moves only (push, slide, drop, whip,
+pull back).
+
+No puppets: the guide wants their part sheets from an image generator and
+forbids stand-in puppets drawn in code, so this renderer never draws characters.
+
+Usage:
+  python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--only 0,30] [--every N] [--missing]
+BRIEF is the narrated brief (beats carry durationSeconds and narrationSeconds,
+see tools/narrate-brief.mjs) with a "comic" section; docs/comic-history.md
+describes it. OUT_DIR gets frames/frame-00001.png ... and timeline.json, which
+tools/comic-history/audio.py reads.
+Needs numpy, scipy and Pillow.
+"""
+import json
+import math
+import os
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from scipy import ndimage
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FPS = 30
+W, H = 1080, 1920
+S = 1.15                                   # world px per screen px at 1:1: room for a slow push
+PW, PH = round(W * S), round(H * S)        # one panel
+NARRATION_LEAD = 0.25                      # src/briefVideoUtils.js
+
+# palette (STYLE.md §3)
+PAPER = (241, 232, 210)
+INK = (43, 34, 25)
+TABLE = (123, 106, 87)
+SEA = (166, 204, 211)
+SIDES = {'A': (110, 147, 214), 'B': (93, 102, 114), 'C': (126, 143, 106), 'D': (168, 112, 88)}
+RED = (200, 70, 58)                        # scissors handles only
+BRASS = (217, 177, 88)
+CARD = (245, 233, 196)
+FIELD = (226, 216, 182)
+BLOTS = {'mud': (139, 112, 78), 'smoke': (150, 146, 140), 'water': (140, 178, 190), 'fire': (196, 128, 70)}
+NEIGHBOURS = [(214, 196, 156), (206, 184, 140), (196, 186, 160), (200, 184, 160)]
+
+FONTS = os.path.join(HERE, 'fonts')
+SC = 'IMFeENsc28P.ttf'
+NUM_B = 'OldStandard-Bold.ttf'
+NUM_R = 'OldStandard-Regular.ttf'
+NUM_I = 'OldStandard-Italic.ttf'
+_fonts = {}
+
+
+def font(name, size, scale=S):
+    key = (name, int(size * scale))
+    if key not in _fonts:
+        _fonts[key] = ImageFont.truetype(os.path.join(FONTS, name), int(size * scale))
+    return _fonts[key]
+
+
+def lighter(c, k=0.16):
+    return tuple(int(v + (255 - v) * k) for v in c)
+
+
+def deeper(c, k=0.14):
+    return tuple(int(v * (1 - k)) for v in c)
+
+
+def side_colour(side):
+    return SIDES.get(side, SIDES['D'])
+
+
+# ------------------------------------------------------------------ paper texture
+def paper_texture(w, h, seed):
+    rng = np.random.default_rng(seed)
+    hs, ws = max(1, h // 8 + 1), max(1, w // 8 + 1)
+    mottle = ndimage.gaussian_filter(rng.standard_normal((hs, ws)), 6)
+    mottle = np.kron(mottle / (np.abs(mottle).max() + 1e-6), np.ones((8, 8)))[:h, :w]
+    grain = rng.standard_normal((h, w)) * 0.35
+    tex = 0.5 + 0.10 * mottle + 0.025 * grain
+    fib = Image.new('L', (w, h), 128)
+    d = ImageDraw.Draw(fib)
+    for _ in range(int(w * h / 900)):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        a, L = rng.uniform(0, math.tau), rng.uniform(6, 26) * S
+        pts = [(x + math.cos(a + 0.4 * math.sin(k)) * L * k / 4, y + math.sin(a + 0.4 * math.sin(k)) * L * k / 4) for k in range(5)]
+        d.line(pts, fill=int(rng.choice([150, 108])), width=1)
+    fib = (np.asarray(fib, np.float32) - 128) / 255.0 * 0.6
+    return np.clip(tex + fib, 0, 1)[..., None]
+
+
+def textured(img, seed, amount=0.55):
+    """Bake the paper texture (overlay, about 55 %) into an RGB or RGBA image."""
+    rgb, a = (img.convert('RGB'), img.split()[3]) if img.mode == 'RGBA' else (img, None)
+    b = np.asarray(rgb, np.float32) / 255.0
+    tex = paper_texture(rgb.width, rgb.height, seed)
+    o = np.where(b < 0.5, 2 * b * tex, 1 - 2 * (1 - b) * (1 - tex))
+    out = Image.fromarray(np.clip((b * (1 - amount) + o * amount) * 255, 0, 255).astype(np.uint8))
+    if a is not None:
+        out.putalpha(a)
+    return out
+
+
+# ------------------------------------------------------------------ drawing helpers
+def dashed(d, pts, dash, gap, fill, width):
+    for p0, p1 in zip(pts, pts[1:]):
+        L = math.dist(p0, p1)
+        if L < 1e-3:
+            continue
+        for k in range(int(L // (dash + gap)) + 1):
+            a0 = k * (dash + gap) / L
+            a1 = min(1, (k * (dash + gap) + dash) / L)
+            if a0 >= 1:
+                break
+            d.line([(p0[0] + (p1[0] - p0[0]) * a0, p0[1] + (p1[1] - p0[1]) * a0),
+                    (p0[0] + (p1[0] - p0[0]) * a1, p0[1] + (p1[1] - p0[1]) * a1)], fill=fill, width=width)
+
+
+def text_width(text, f, track=0.0, size=0):
+    d = ImageDraw.Draw(Image.new('L', (1, 1)))
+    return sum(d.textlength(c, font=f) for c in text) + track * size * S * max(0, len(text) - 1)
+
+
+def tracked(d, text, centre, size, face=SC, track=0.14, fill=INK, anchor='m'):
+    """Engraved small caps, tracked out, pure ink: no outline, glow or shadow."""
+    f = font(face, size)
+    total = text_width(text, f, track, size)
+    x = centre[0] - total / 2 if anchor == 'm' else centre[0]
+    for c in text:
+        d.text((x, centre[1]), c, font=f, fill=fill, anchor='lm')
+        x += d.textlength(c, font=f) + track * size * S
+    return total
+
+
+def polyline_partial(pts, u):
+    if u <= 0 or len(pts) < 2:
+        return pts[:1]
+    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
+    goal = sum(seg) * min(1, u)
+    out, acc = [pts[0]], 0
+    for (a, b), L in zip(zip(pts, pts[1:]), seg):
+        if acc + L >= goal:
+            k = (goal - acc) / L if L else 0
+            out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+            return out
+        out.append(b)
+        acc += L
+    return out
+
+
+def smooth(pts, n=6):
+    """Catmull-Rom through the points, so a route reads as drawn by hand."""
+    pts = [tuple(p) for p in pts]
+    if len(pts) < 3:
+        return pts
+    p = [pts[0]] + pts + [pts[-1]]
+    out = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        for k in range(n):
+            t = k / n
+            out.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t
+                                    + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t ** 3) for j in range(2)))
+    out.append(pts[-1])
+    return out
+
+
+def arrowhead(d, a, b, size, fill, outline=INK):
+    ang = math.atan2(b[1] - a[1], b[0] - a[0])
+    tip = (b[0] + math.cos(ang) * size * 0.6, b[1] + math.sin(ang) * size * 0.6)
+    l = (b[0] + math.cos(ang + 2.5) * size, b[1] + math.sin(ang + 2.5) * size)
+    r = (b[0] + math.cos(ang - 2.5) * size, b[1] + math.sin(ang - 2.5) * size)
+    d.polygon([tip, l, r], fill=fill, outline=outline)
+
+
+def compass(d, cx, cy, R):
+    for ang, long_ in ((0, 1), (90, 0), (180, 1), (270, 0)):
+        a = math.radians(ang - 90)
+        L = R if long_ else R * 0.6
+        tip = (cx + math.cos(a) * L, cy + math.sin(a) * L)
+        s1 = (cx + math.cos(a + 1.5708) * R * 0.14, cy + math.sin(a + 1.5708) * R * 0.14)
+        s2 = (cx + math.cos(a - 1.5708) * R * 0.14, cy + math.sin(a - 1.5708) * R * 0.14)
+        d.polygon([tip, s1, (cx, cy)], fill=INK)
+        d.polygon([tip, s2, (cx, cy)], fill=PAPER, outline=INK)
+    d.ellipse((cx - R * 0.75, cy - R * 0.75, cx + R * 0.75, cy + R * 0.75), outline=INK, width=int(1.5 * S))
+    d.text((cx, cy - R - 26 * S), 'N', font=font(SC, 38), fill=INK, anchor='mm')
+
+
+def nice_step(km):
+    for step in (0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000):
+        if step >= km:
+            return step
+    return 1000
+
+
+def scale_bar(d, sx, sy, km_px):
+    step = nice_step(180 * S / km_px)
+    seg = step * km_px
+    for k in range(2):
+        d.rectangle((sx + k * seg, sy, sx + (k + 1) * seg, sy + 9 * S), fill=INK if k == 0 else PAPER,
+                    outline=INK, width=int(1.5 * S))
+    fmt = (lambda v: f'{v:g}')
+    for k, label in enumerate(('0', fmt(step), f'{fmt(step * 2)} km')):
+        d.text((sx + k * seg, sy + 16 * S), label, font=font(NUM_R, 24), fill=INK, anchor='ma')
+
+
+# ------------------------------------------------------------------ projection
+class Proj:
+    """Equirectangular, longitude compressed by cos(centre latitude); one panel tall = spanDeg."""
+
+    def __init__(self, centre, span):
+        self.kx = math.cos(math.radians(centre[1]))
+        self.ppd = PH / span
+        self.km = self.ppd / 111.32
+        self.lat_top = centre[1] + span / 2
+        self.lon0 = centre[0] - PW / (self.kx * self.ppd) / 2
+
+    def __call__(self, lon, lat=None):
+        if lat is None:
+            lon, lat = lon
+        return ((lon - self.lon0) * self.kx * self.ppd, (self.lat_top - lat) * self.ppd)
+
+    def km_px(self, km):
+        return km * self.km
+
+
+# ------------------------------------------------------------------ printed maps
+def polygons(geom):
+    return [geom['coordinates']] if geom['type'] == 'Polygon' else geom['coordinates']
+
+
+def print_labels(d, proj, panel):
+    for item in panel.get('labels', []):
+        text, size, at = item[0], item[1], item[2]
+        tracked(d, text.upper(), proj(at), size, track=0.16 if size > 40 else 0.1)
+
+
+def print_towns(d, proj, panel):
+    for item in panel.get('towns', []):
+        name, at = item[0], item[1]
+        where = item[2] if len(item) > 2 else 'below'
+        x, y = proj(at)
+        r = 7 * S
+        d.ellipse((x - r, y - r, x + r, y + r), fill=PAPER, outline=INK, width=int(2 * S))
+        d.ellipse((x - r / 3, y - r / 3, x + r / 3, y + r / 3), fill=INK)
+        f = font(SC, 34)
+        if where == 'above':
+            d.text((x - 14 * S, y - 6 * S), name.upper(), font=f, fill=INK, anchor='rb')
+        elif where == 'right':
+            d.text((x + 14 * S, y), name.upper(), font=f, fill=INK, anchor='lm')
+        else:
+            d.text((x - 14 * S, y + 12 * S), name.upper(), font=f, fill=INK, anchor='ra')
+
+
+def map_furniture(d, proj, panel):
+    cx, cy = panel.get('compass', [PW / S - 120, 330])
+    compass(d, cx * S, cy * S, 58 * S)
+    sx, sy = panel.get('scaleBar', [80, H - 560])
+    scale_bar(d, sx * S, sy * S, proj.km)
+
+
+def build_atlas(panel, proj, region, seed):
+    arr = np.zeros((PH, PW, 3), np.float32) + np.array(SEA, np.float32)
+    land = np.zeros((PH, PW), bool)
+    outlines, masks = [], {}
+    owners = panel.get('owners', {})
+    for iso, geom in region.items():
+        m = Image.new('L', (PW, PH), 0)
+        d = ImageDraw.Draw(m)
+        for poly in polygons(geom):
+            ring = [proj(*p[:2]) for p in poly[0]]
+            xs = [p[0] for p in ring]
+            ys = [p[1] for p in ring]
+            if max(xs) < -80 or min(xs) > PW + 80 or max(ys) < -80 or min(ys) > PH + 80:
+                continue
+            d.polygon(ring, fill=255)
+            for hole in poly[1:]:
+                d.polygon([proj(*p[:2]) for p in hole], fill=0)
+            outlines.append(ring)
+        mk = np.asarray(m) > 127
+        if mk.any():
+            masks[iso] = mk
+            land |= mk
+    for n, (iso, mk) in enumerate(sorted(masks.items())):
+        inside = ndimage.distance_transform_edt(mk)
+        k = np.clip(1 - inside / (22 * S), 0, 1)[..., None] * 0.36      # the plate inked thin at the edge
+        col = side_colour(owners[iso]) if iso in owners else NEIGHBOURS[(sum(map(ord, iso))) % len(NEIGHBOURS)]
+        arr[mk] = (np.array(col, np.float32) * (1 - k) + np.array(PAPER, np.float32) * k)[mk]
+    sea_d = ndimage.distance_transform_edt(~land)
+    for i in range(1, 7):                    # six engraved ripples outside each coast
+        line = (np.abs(sea_d - i * 8 * S) < 0.8 * S) & ~land
+        a = 0.55 * (1 - i / 8)
+        arr[line] = arr[line] * (1 - a) + np.array(INK, np.float32) * a
+    img = Image.fromarray(arr.astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    span = PH / proj.ppd
+    step = 2 if span > 6 else 1 if span > 2 else 0.5
+    lat0 = math.floor((proj.lat_top - span) / step) * step
+    lon_w = PW / (proj.kx * proj.ppd)
+    lon = math.floor(proj.lon0 / step) * step
+    while lon < proj.lon0 + lon_w + step:
+        dashed(d, [proj(lon, proj.lat_top + 1), proj(lon, proj.lat_top - span - 1)], 14 * S, 10 * S, (96, 86, 72), 1)
+        lon += step
+    lat = lat0
+    while lat < proj.lat_top + step:
+        dashed(d, [proj(proj.lon0 - 1, lat), proj(proj.lon0 + lon_w + 1, lat)], 14 * S, 10 * S, (96, 86, 72), 1)
+        x, y = proj(proj.lon0, lat)
+        if 40 * S < y < PH - 420 * S:
+            d.text((x + 8 * S, y - 26 * S), f'{lat:g}°', font=font(NUM_R, 22), fill=INK)
+        lat += step
+    for ring in outlines:
+        d.line(ring + ring[:1], fill=INK, width=max(1, int(1.6 * S)))
+    print_labels(d, proj, panel)
+    print_towns(d, proj, panel)
+    map_furniture(d, proj, panel)
+    return textured(img, seed)
+
+
+def build_field(panel, proj, seed):
+    """A local engraved map: field patchwork, woods, ridges with hachures, roads, villages."""
+    rng = np.random.default_rng(seed)
+    img = Image.new('RGB', (PW, PH), FIELD)
+    d = ImageDraw.Draw(img)
+    tints = [(218, 210, 172), (230, 220, 186), (212, 206, 170), (224, 212, 176)]
+    for _ in range(70):
+        x, y = rng.uniform(-100, PW), rng.uniform(0, PH)
+        w, h = rng.uniform(140, 380) * S, rng.uniform(90, 260) * S
+        a = rng.uniform(-0.3, 0.3)
+        cx, cy = x + w / 2, y + h / 2
+        pts = [(cx + px * math.cos(a) - py * math.sin(a), cy + px * math.sin(a) + py * math.cos(a))
+               for px, py in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+        d.polygon(pts, fill=tints[rng.integers(len(tints))])
+        if rng.random() < 0.5:
+            ang = a + rng.choice([0.0, 1.57])
+            for k in range(-12, 13):
+                ox, oy = math.cos(ang + 1.57) * k * 11 * S, math.sin(ang + 1.57) * k * 11 * S
+                d.line([(cx + ox - math.cos(ang) * w * 0.4, cy + oy - math.sin(ang) * w * 0.4),
+                        (cx + ox + math.cos(ang) * w * 0.4, cy + oy + math.sin(ang) * w * 0.4)], fill=(196, 186, 150), width=1)
+    for water in panel.get('water', []):
+        d.polygon([proj(p) for p in water], fill=SEA, outline=INK)
+    for river in panel.get('rivers', []):
+        d.line(smooth([proj(p) for p in river], 6), fill=SEA, width=int(10 * S), joint='curve')
+    for wood in panel.get('woods', []):       # stippled trees inside each wood polygon
+        poly = [proj(p) for p in wood]
+        m = Image.new('L', (PW, PH), 0)
+        ImageDraw.Draw(m).polygon(poly, fill=255)
+        mk = np.asarray(m) > 0
+        xs = [p[0] for p in poly]
+        ys = [p[1] for p in poly]
+        area = mk.sum()
+        for _ in range(int(area / (900 * S * S))):
+            x, y = rng.uniform(min(xs), max(xs)), rng.uniform(min(ys), max(ys))
+            if not (0 <= int(y) < PH and 0 <= int(x) < PW and mk[int(y), int(x)]):
+                continue
+            r = rng.uniform(9, 15) * S
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(150, 160, 120), outline=INK, width=max(1, int(1.2 * S)))
+            d.arc((x - r * 0.6, y - r * 0.2, x + r * 0.9, y + r * 0.9), 20, 160, fill=INK, width=1)
+    for ridge in panel.get('ridges', []):    # engraved hachures down the slope ("south" by default)
+        line = ridge['path'] if isinstance(ridge, dict) else ridge
+        down = (ridge.get('slope', 'south') if isinstance(ridge, dict) else 'south')
+        pts = smooth([proj(p) for p in line], 8)
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            L = math.dist((x0, y0), (x1, y1))
+            if L < 1e-3:
+                continue
+            nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+            if (down == 'south' and ny < 0) or (down == 'north' and ny > 0):
+                nx, ny = -nx, -ny
+            for k in range(int(L / (7 * S))):
+                u = k * 7 * S / L
+                px, py = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+                ln = rng.uniform(30, 52) * S
+                d.line([(px + nx * 34 * S, py + ny * 34 * S), (px + nx * (34 * S + ln), py + ny * (34 * S + ln))], fill=INK, width=1)
+    for road in panel.get('roads', []):
+        line = road['path'] if isinstance(road, dict) else road
+        wid = road.get('width', 7) if isinstance(road, dict) else 7
+        pts = smooth([proj(p) for p in line], 6)
+        d.line(pts, fill=INK, width=int((wid + 4) * S), joint='curve')
+        d.line(pts, fill=(236, 226, 200), width=int(wid * S), joint='curve')
+    for village in panel.get('villages', []):
+        at, n = village[1], village[2] if len(village) > 2 else 10
+        x0, y0 = proj(at)
+        size = 18 * S
+        for _ in range(n):
+            x = x0 + rng.normal(0, size * 1.3)
+            y = y0 + rng.normal(0, size)
+            d.rectangle((x, y, x + rng.uniform(0.6, 1.2) * size, y + rng.uniform(0.5, 1.0) * size), fill=(110, 92, 72), outline=INK)
+    for farm in panel.get('farms', []):
+        x, y = proj(farm[1])
+        d.rectangle((x - 16 * S, y - 12 * S, x + 16 * S, y + 12 * S), fill=(110, 92, 72), outline=INK, width=int(2 * S))
+        d.rectangle((x - 30 * S, y - 24 * S, x + 30 * S, y + 24 * S), outline=INK, width=int(2 * S))
+    for item in panel.get('placeNames', []):     # names on a paper ground so roads don't cut them
+        text, size, at = item[0].upper(), item[1], item[2]
+        x, y = proj(at)
+        f = font(SC, size)
+        tw = text_width(text, f, 0.1, size)
+        d.rectangle((x - tw / 2 - 6 * S, y - size * 0.62 * S, x + tw / 2 + 6 * S, y + size * 0.62 * S), fill=PAPER)
+        tracked(d, text, (x, y), size, track=0.1)
+    print_labels(d, proj, panel)
+    map_furniture(d, proj, panel)
+    return textured(img, seed)
+
+
+# ------------------------------------------------------------------ paper sprites
+def card(size, draw_fn, seed, fill=CARD):
+    w, h = int(size[0] * S), int(size[1] * S)
+    img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), fill=fill + (255,), outline=INK + (255,), width=int(3 * S))
+    draw_fn(d, w, h)
+    return textured(img, seed)
+
+
+def is_numeric(text):
+    return any(c.isdigit() for c in text)
+
+
+def year_tag(text, seed):
+    """Year tags: bold lining figures with a thin printed rule under them."""
+    size = 96 if len(text) <= 5 else 70
+    f = font(NUM_B, size)
+    w = max(300, text_width(text, f) / S + 80)
+
+    def draw(d, w_, h_):
+        d.text((w_ / 2, h_ * 0.43), text, font=f, fill=INK, anchor='mm')
+        d.line((w_ * 0.16, h_ * 0.8, w_ * 0.84, h_ * 0.8), fill=INK, width=int(2 * S))
+    return card((w, 150), draw, seed)
+
+
+def slip(text, seed, size=44):
+    face = NUM_B if is_numeric(text) and len(text) < 12 else NUM_I if is_numeric(text) else SC
+    f = font(face, size)
+
+    def draw(d, w, h):
+        d.text((w / 2, h / 2), text, font=f, fill=INK, anchor='mm')
+    return card((text_width(text, f) / S + 70, 80), draw, seed)
+
+
+def big_number(text, sub, seed):
+    f = font(NUM_B, 92)
+
+    def draw(d, w, h):
+        d.text((w / 2, h * 0.40), text, font=f, fill=INK, anchor='mm')
+        if sub:
+            tracked(d, sub.upper(), (w / 2, h * 0.80), 26, track=0.18)
+    return card((max(text_width(text, f) / S, 220) + 70, 160 if sub else 130), draw, seed)
+
+
+def stamp_sprite(text, size=66):
+    f = font(SC, size)
+    tw = text_width(text, f)
+    w, h = int(tw + 60 * S), int(size * S * 1.5)
+    img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    ink = (58, 40, 30)
+    d.rectangle((4 * S, 4 * S, w - 4 * S, h - 4 * S), outline=ink + (255,), width=int(5 * S))
+    d.text((w / 2, h / 2), text, font=f, fill=ink + (255,), anchor='mm')
+    a = np.asarray(img.split()[3], np.float32) * (np.random.default_rng(9).random((h, w)) > 0.18)   # dry ink
+    img.putalpha(Image.fromarray(a.astype(np.uint8)))
+    return img.rotate(-6, expand=True, resample=Image.BICUBIC)
+
+
+def pin_sprite(label, seed):
+    f = font(SC, 40)
+    tw = text_width(label, f)
+    w, h = int(70 * S + tw + 40 * S), int(80 * S)
+    img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((46 * S, 14 * S, w - 1, h - 14 * S), fill=CARD + (255,), outline=INK + (255,), width=int(2.5 * S))
+    d.text((66 * S, h / 2), label, font=f, fill=INK, anchor='lm')
+    cx, r = 40 * S, 22 * S
+    d.ellipse((cx - r, h / 2 - r, cx + r, h / 2 + r), fill=BRASS + (255,), outline=INK + (255,), width=int(2.5 * S))
+    d.ellipse((cx - r * 0.55, h / 2 - r * 0.6, cx - r * 0.05, h / 2 - r * 0.1), fill=(236, 214, 150, 255))
+    return textured(img, seed), (cx, h / 2)
+
+
+def title_card(text, sub, seed):
+    f = font(SC, 80)
+    tw = text_width(text.upper(), f, 0.16, 80) / S
+
+    def draw(d, w, h):
+        tracked(d, text.upper(), (w / 2, h * 0.36), 80, track=0.16)
+        d.line((w * 0.2, h * 0.58, w * 0.8, h * 0.58), fill=INK, width=int(2 * S))
+        if sub:
+            d.text((w / 2, h * 0.75), sub, font=font(NUM_I, 44), fill=INK, anchor='mm')
+    return card((max(520, tw + 120), 250), draw, seed)
+
+
+def patch_sprite(poly, colour, seed, label=None, label_size=34, dash=True, label_at=None):
+    """Opaque card cut to a polygon (panel px): a dashed line printed inside the
+    edge and a thin cream rim. Returns the sprite and its top-left in the panel."""
+    xs = [p[0] for p in poly]
+    ys = [p[1] for p in poly]
+    pad = int(12 * S)
+    x0, y0 = int(min(xs)) - pad, int(min(ys)) - pad
+    w, h = int(max(xs)) - x0 + pad, int(max(ys)) - y0 + pad
+    local = [(x - x0, y - y0) for x, y in poly]
+    m = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(m).polygon(local, fill=255)
+    img = Image.composite(Image.new('RGBA', (w, h), colour + (255,)), Image.new('RGBA', (w, h), (244, 236, 214, 255)),
+                          m.filter(ImageFilter.MinFilter(5)))
+    if dash:
+        e = np.asarray(m.filter(ImageFilter.MinFilter(int(13 * S) | 1))) > 127
+        contour = e & ~ndimage.binary_erosion(e, iterations=2)
+        yy, xx = np.nonzero(contour)
+        sel = ((xx + yy) // int(10 * S)) % 2 == 0
+        arr = np.asarray(img).copy()
+        arr[yy[sel], xx[sel], :3] = deeper(colour, 0.45)
+        img = Image.fromarray(arr)
+    if label:
+        d = ImageDraw.Draw(img)
+        if label_at is not None:
+            cx, cy = label_at[0] - x0, label_at[1] - y0
+        else:
+            cx = sum(p[0] for p in local) / len(local)
+            cy = sum(p[1] for p in local) / len(local)
+        tracked(d, label.upper(), (cx, cy), label_size, track=0.18)
+    img.putalpha(m)
+    return textured(img, seed), (x0, y0)
+
+
+def scissors_sprite(open_):
+    w = int(180 * S)
+    img = Image.new('RGBA', (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c = (w * 0.5, w * 0.5)
+    for sgn in (1, -1):
+        a = math.radians(sgn * open_)
+        tip = (c[0] + math.cos(a) * 80 * S, c[1] + math.sin(a) * 80 * S)
+        side = (c[0] + math.cos(a + sgn * 1.4) * 9 * S, c[1] + math.sin(a + sgn * 1.4) * 9 * S)
+        d.polygon([c, side, tip], fill=(196, 198, 196, 255), outline=INK + (255,))
+        hc = (c[0] - math.cos(a) * 44 * S, c[1] - math.sin(a) * 44 * S)
+        r = 20 * S
+        d.ellipse((hc[0] - r, hc[1] - r, hc[0] + r, hc[1] + r), outline=INK + (255,), width=int(9 * S))
+        d.ellipse((hc[0] - r + 2 * S, hc[1] - r + 2 * S, hc[0] + r - 2 * S, hc[1] + r - 2 * S), outline=RED + (255,), width=int(6 * S))
+    d.ellipse((c[0] - 6 * S, c[1] - 6 * S, c[0] + 6 * S, c[1] + 6 * S), fill=BRASS + (255,), outline=INK + (255,))
+    return img
+
+
+def tear_pieces(sprite, n, seed, across=False):
+    """Split an opaque patch into n torn pieces with jagged edges and white fibres.
+    Returns [(piece, (cx, cy))], each piece the size of the sprite."""
+    rng = np.random.default_rng(seed)
+    w, h = sprite.size
+    alpha = np.asarray(sprite.split()[3]) > 0
+    along_x = (w >= h) != across            # cut lines run across the long side
+    length, cross = (w, h) if along_x else (h, w)
+    cuts = [None] + [length * (k + 1) / n + ndimage.uniform_filter1d(rng.uniform(-9, 9, cross) * S, 6) for k in range(n - 1)] + [None]
+    grid = np.arange(length)[None, :]
+    pieces = []
+    for k in range(n):
+        lo = -1e9 if cuts[k] is None else cuts[k][:, None]
+        hi = 1e9 if cuts[k + 1] is None else cuts[k + 1][:, None]
+        band = (grid >= lo) & (grid < hi)    # rows: cross, cols: length
+        m = (band if along_x else band.T) & alpha
+        if not m.any():
+            continue
+        arr = np.asarray(sprite).copy()
+        rim = m & ~ndimage.binary_erosion(m, iterations=max(1, int(3 * S)))
+        torn_edge = rim & ndimage.binary_erosion(alpha, iterations=max(1, int(3 * S)))
+        arr[torn_edge, :3] = (250, 246, 236)
+        arr[..., 3] = np.where(m, 255, 0)
+        ys, xs = np.nonzero(m)
+        pieces.append((Image.fromarray(arr), (xs.mean(), ys.mean())))
+    return pieces
+
+
+# ------------------------------------------------------------------ motion
+def ease(t):
+    t = min(1, max(0, t))
+    return t * t * (3 - 2 * t)
+
+
+def spring(t, amp=0.08, freq=3.2, decay=5.5):
+    return 0.0 if t < 0 else -amp * math.exp(-decay * t) * math.cos(freq * math.tau * t)
+
+
+def drop_state(t, t_land, fall=0.35):
+    if t >= t_land:
+        return 0.0
+    if t < t_land - fall:
+        return 1.0
+    u = (t_land - t) / fall
+    return u * u
+
+
+def paste_paper(base, sprite, xy, height, scale=1.0, angle=0.0, centre=None):
+    """Opaque paper with its shadow. height 1 = held in the air (30-45 px soft
+    shadow), 0 = lying down (3-4 px paper-edge shadow). Height is shadow."""
+    if scale != 1.0 or angle:
+        cx, cy = (centre if centre is not None else (xy[0] + sprite.width / 2, xy[1] + sprite.height / 2))
+        if scale != 1.0:
+            sprite = sprite.resize((max(1, int(sprite.width * scale)), max(1, int(sprite.height * scale))), Image.BICUBIC)
+        if angle:
+            sprite = sprite.rotate(angle, expand=True, resample=Image.BICUBIC)
+        xy = (cx - sprite.width / 2, cy - sprite.height / 2)
+    elif centre is not None:
+        xy = (centre[0] - sprite.width / 2, centre[1] - sprite.height / 2)
+    x, y = int(xy[0]), int(xy[1])
+    off = (3.5 + 38 * height) * S
+    blur = (1.5 + 13 * height) * S
+    alpha = sprite.split()[3]
+    pad = int(blur * 3 + 4)
+    sh = Image.new('L', (sprite.width + 2 * pad, sprite.height + 2 * pad), 0)
+    sh.paste(alpha, (pad, pad))
+    sh = sh.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * (0.45 - 0.13 * height)))
+    base.paste((40, 30, 22), (int(x - pad + off), int(y - pad + off)), sh)
+    base.paste(sprite, (x, y), alpha)
+
+
+def carried(base, sprite, xy, t, tp, t_land, carry=650, from_dir=(0.3, -1), landed=False):
+    """Carry a sprite in from off the panel and slap it down at t_land, with spring overshoot."""
+    if landed:
+        paste_paper(base, sprite, xy, 0)
+        return
+    if tp < t_land - 0.55:
+        return
+    h = drop_state(t, t_land)
+    lift = max(0.0, (t_land - 0.3 - tp) / 0.25)
+    s = 1 + 0.16 * drop_state(tp, t_land) + spring(tp - t_land)
+    paste_paper(base, sprite, (xy[0] + from_dir[0] * lift * carry * S, xy[1] + from_dir[1] * lift * carry * S), h, s)
+
+
+DIRS = {'up': (0.3, -1), 'down': (0, 1), 'left': (-1, 0.1), 'right': (1, -0.2)}
+
+
+def rain(d, tp, seed, density=150):
+    rng = np.random.default_rng(seed + int(tp * 12))
+    for _ in range(density):
+        x, y = rng.uniform(-200, PW), rng.uniform(-100, PH - 380 * S)
+        L = rng.uniform(30, 64) * S
+        d.line([(x, y), (x + L * 0.35, y + L)], fill=(60, 70, 84), width=max(1, int(2.2 * S)))
+
+
+def grade_dark(img):
+    """A serious panel: darker and colder, no new colours (STYLE.md §3)."""
+    a = np.asarray(img, np.float32)
+    grey = a.mean(axis=2, keepdims=True)
+    a = (grey + (a - grey) * 0.55) * np.array([0.66, 0.70, 0.80], np.float32)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+# ------------------------------------------------------------------ the film
+CARD_KINDS = {'tag', 'slip', 'number', 'pin', 'stamp', 'title'}
+SLAP_SHAKE = {'tag': 3, 'pin': 6, 'patch': 6, 'band': 7, 'arrow': 8, 'stamp': 9, 'number': 0, 'title': 3}
+
+
+class Film:
+    def __init__(self, brief, chunks, region):
+        self.brief = brief
+        comic = brief['comic']
+        beats = brief['beats']
+        starts, frame = [], 0                 # beats start on whole frames, as in src/briefVideoUtils.js
+        for beat in beats:
+            starts.append(frame / FPS)
+            frame += max(1, round(float(beat['durationSeconds']) * FPS))
+        t = frame / FPS
+        self.seg = starts
+        self.B = [s + NARRATION_LEAD for s in starts]
+        self.vo = [float(b.get('narrationSeconds', b['durationSeconds'] - 0.7)) for b in beats]
+        ending = comic.get('ending', {})
+        self.pull = None
+        if ending.get('do', 'pullback') == 'pullback':
+            at = self.B[-1] + self.vo[-1] + float(ending.get('at', -0.6))   # relative to the end of the last line
+            self.pull = (at, at + 1.5)
+        self.end = max(t, (self.pull[1] if self.pull else 0) + 0.6) + float(ending.get('hold', 0.8))
+        self.frames = int(round(self.end * FPS))
+        # panels and their maps
+        self.panels = {p['id']: p for p in comic['panels']}
+        self.order = [p['id'] for p in comic['panels']]
+        self.proj = {}
+        for p in comic['panels']:
+            src = self.panels[p['copyOf']] if p.get('copyOf') else p
+            self.proj[p['id']] = Proj(src['center'], src['spanDeg'])
+        self.layout()
+        # events, timed
+        self.events = []
+        for i, beat in enumerate(beats):
+            cam = beat.get('camera', {})
+            panel = cam.get('panel') or (self.cam_panel(i - 1) if i else self.order[0])
+            for k, ev in enumerate(beat.get('events', [])):
+                e = dict(ev)
+                e['panel'] = e.get('panel', panel)
+                e['t'] = self.B[i] + float(e.get('at', 0))
+                if 'until' in e:
+                    e['t_end'] = self.B[i] + float(e['until'])
+                e['seed'] = 100 + i * 20 + k
+                e['beat'] = i
+                self.events.append(e)
+        self.events.sort(key=lambda e: e['t'])
+        self.by_id = {e['id']: e for e in self.events if 'id' in e}
+        for e in self.events:
+            if e['do'] == 'tear':
+                self.by_id[e['target']]['torn'] = e
+        self.enter = {}
+        self.camera_plan()
+        self.captions = self.caption_times(chunks)
+        self.region = region
+
+    def cam_panel(self, i):
+        for j in range(i, -1, -1):
+            p = self.brief['beats'][j].get('camera', {}).get('panel')
+            if p:
+                return p
+        return self.order[0]
+
+    # -------------------------------------------------------------- page
+    def layout(self):
+        M, G = round(170 * S), round(70 * S)
+        cols = 2 if len(self.order) > 1 else 1
+        rows = math.ceil(len(self.order) / cols)
+        self.P = {}
+        for n, pid in enumerate(self.order):
+            r, c = divmod(n, cols)
+            self.P[pid] = (M + c * (PW + G), M + r * (PH + G))
+        self.PAGE = (M - round(64 * S), M - round(64 * S), M + cols * PW + (cols - 1) * G + round(64 * S),
+                     M + rows * PH + (rows - 1) * G + round(130 * S))
+        self.TW, self.TH = self.PAGE[2] + M - round(40 * S), self.PAGE[3] + M - round(40 * S)
+        self.page_view = ((self.PAGE[0] + self.PAGE[2]) / 2, (self.PAGE[1] + self.PAGE[3]) / 2,
+                          max(self.PAGE[3] - self.PAGE[1], (self.PAGE[2] - self.PAGE[0]) * H / W) * 1.05)
+
+    def panel_view(self, pid, zoom=1.0, focus=(0.5, 0.5)):
+        x0, y0 = self.P[pid]
+        h = PH / zoom
+        w = h * W / H
+        return (x0 + min(max(PW * focus[0], w / 2), PW - w / 2), y0 + min(max(PH * focus[1], h / 2), PH - h / 2), h)
+
+    def camera_plan(self):
+        """Per beat: a page move into the beat's panel, then a slow push or drift inside it."""
+        plan = []
+        prev_end = None
+        prev_panel = None
+        for i, beat in enumerate(self.brief['beats']):
+            cam = beat.get('camera', {})
+            pid = cam.get('panel') or prev_panel or self.order[0]
+            zoom = cam.get('zoom', [1, 1])
+            focus = cam.get('focus', [[0.5, 0.5], [0.5, 0.5]])
+            if focus and not isinstance(focus[0], (list, tuple)):
+                focus = [focus, focus]
+            start_v = self.panel_view(pid, zoom[0], focus[0])
+            end_v = self.panel_view(pid, zoom[1], focus[1])
+            enter = cam.get('enter', 'page' if i == 0 else ('stay' if pid == prev_panel else 'slide'))
+            if pid != prev_panel and pid not in self.enter:
+                self.enter[pid] = self.seg[i]
+            plan.append({'panel': pid, 'enter': enter, 'from': prev_end, 'start': start_v, 'end': end_v,
+                         't0': self.seg[i], 't1': self.seg[i + 1] if i + 1 < len(self.seg) else self.end})
+            prev_end, prev_panel = end_v, pid
+        self.plan = plan
+
+    def camera(self, t):
+        if self.pull and t >= self.pull[0]:
+            last = self.plan[-1]
+            return self.lerp(self.view_in(last, self.pull[0]), self.page_view, ease((t - self.pull[0]) / (self.pull[1] - self.pull[0])))
+        step = next(p for p in reversed(self.plan) if t >= p['t0'] or p is self.plan[0])
+        return self.view_in(step, t)
+
+    def view_in(self, step, t):
+        dur = {'page': 1.2, 'slide': 0.55, 'drop': 0.7, 'whip': 0.35, 'cut': 0.0, 'stay': 0.0}[step['enter']]
+        k = t - step['t0']
+        if step['enter'] == 'page':
+            if k < 0.3:
+                return self.page_view
+            if k < dur:
+                return self.lerp(self.page_view, step['start'], ease((k - 0.3) / (dur - 0.3)))
+        elif dur and k < dur and step['from'] is not None:
+            u = (k / dur) if step['enter'] == 'whip' else ease(k / dur)
+            return self.lerp(step['from'], step['start'], u)
+        inner = max(0.001, step['t1'] - step['t0'] - dur)
+        return self.lerp(step['start'], step['end'], ease((k - dur) / inner))
+
+    @staticmethod
+    def lerp(a, b, u):
+        return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] * (b[2] / a[2]) ** u)
+
+    def whip_amount(self, t):
+        for step in self.plan:
+            if step['enter'] == 'whip' and step['t0'] <= t < step['t0'] + 0.35:
+                return 1 - abs((t - step['t0']) / 0.35 - 0.5) * 2, step
+        return 0, None
+
+    def caption_times(self, chunks):
+        out = []
+        for i, lines in enumerate(chunks):
+            words = [len(c.split()) for c in lines]
+            total = sum(words) or 1
+            t = self.B[i]
+            for c, n in zip(lines, words):
+                d = self.vo[i] * n / total
+                out.append([t, t + d, c])
+                t += d
+        for k in range(len(out)):
+            nxt = out[k + 1][0] if k + 1 < len(out) else self.end
+            if nxt - out[k][1] < 0.8:
+                out[k][1] = nxt
+            else:
+                out[k][1] += 0.3
+        return out
+
+    def shakes(self):
+        out = []
+        for e in self.events:
+            amp = e.get('shake', SLAP_SHAKE.get(e['do'], 0))
+            if e.get('big'):
+                amp = max(amp, 13)
+            if amp:
+                out.append((e['t'], amp))
+        return out
+
+    # -------------------------------------------------------------- assets
+    def build(self):
+        self.statics = {}
+        for n, pid in enumerate(self.order):
+            p = self.panels[pid]
+            if p.get('copyOf'):
+                continue
+            proj = self.proj[pid]
+            self.statics[pid] = build_atlas(p, proj, self.region, 20 + n) if p.get('kind', 'atlas') == 'atlas' else build_field(p, proj, 20 + n)
+        for pid in self.order:
+            p = self.panels[pid]
+            if p.get('copyOf'):
+                self.statics[pid] = self.statics[p['copyOf']]
+        slots = {}
+        for e in self.events:
+            proj = self.proj[e['panel']]
+            kind = e['do']
+            if kind == 'tag':
+                e['sprite'] = year_tag(e['text'], e['seed'])
+                slots[e['panel']] = [e['sprite'].height]
+                e['xy'] = (80 * S, 100 * S)
+            elif kind == 'slip':
+                e['sprite'] = slip(e['text'], e['seed'])
+                stack = slots.setdefault(e['panel'], [])
+                y = 100 * S + sum(h + 20 * S for h in stack)
+                stack.append(e['sprite'].height)
+                e['xy'] = (80 * S, y)
+            elif kind == 'number':
+                e['sprite'] = big_number(e['text'], e.get('sub'), e['seed'])
+                x, y = proj(e['where'])
+                e['xy'] = (x - e['sprite'].width / 2, y - e['sprite'].height / 2)
+            elif kind == 'pin':
+                e['sprite'], anchor = pin_sprite(e['text'].upper(), e['seed'])
+                x, y = proj(e['where'])
+                e['xy'] = (x - anchor[0], y - anchor[1])
+            elif kind == 'stamp':
+                e['sprite'] = stamp_sprite(e['text'].upper(), e.get('size', 66))
+                x, y = proj(e['where'])
+                e['xy'] = (x - e['sprite'].width / 2, y - e['sprite'].height / 2)
+            elif kind == 'title':
+                e['sprite'] = title_card(e['text'], e.get('sub'), e['seed'])
+                e['xy'] = (PW / 2 - e['sprite'].width / 2, PH * e.get('y', 0.735) - e['sprite'].height / 2)
+            elif kind in ('patch', 'band', 'arrow', 'blot'):
+                poly = self.shape(e, proj)
+                colour = BLOTS.get(e.get('colour', 'mud'), BLOTS['mud']) if kind == 'blot' else side_colour(e.get('side'))
+                if kind == 'patch' or kind == 'band':
+                    colour = lighter(colour, 0.12)              # a new patch: one step off the printed colour
+                elif kind == 'arrow':
+                    colour = deeper(colour, float(e.get('deeper', 0.05)))
+                label_at = None
+                if kind == 'band':                  # a band's label sits on the band, half way along
+                    mid = polyline_partial(smooth([proj(p) for p in e['path']], 8), 0.5)[-1]
+                    label_at = mid
+                e['sprite'], e['xy'] = patch_sprite(poly, colour, e['seed'], e.get('label'), e.get('labelSize', 34 if kind != 'arrow' else 26),
+                                                    dash=kind != 'blot', label_at=label_at)
+            elif kind == 'cut':
+                e['poly'] = [proj(p) for p in e['poly']]
+            elif kind == 'route':
+                e['pts'] = smooth([proj(p) for p in e['path']], 8)
+        for e in self.events:
+            if e['do'] == 'tear':
+                target = self.by_id[e['target']]
+                e['pieces'] = tear_pieces(target['sprite'], int(e.get('pieces', 3)), e['seed'], e.get('across', False))
+        self.scissors = {k: scissors_sprite(k) for k in (4, 22)}
+        self.world = self.build_world()
+
+    def shape(self, e, proj):
+        kind = e['do']
+        if kind == 'patch':
+            return [proj(p) for p in e['poly']]
+        if kind == 'band':
+            pts = smooth([proj(p) for p in e['path']], 8)
+            half = proj.km_px(float(e.get('widthKm', 0.5))) / 2
+            top, bot = [], []
+            for i, (x, y) in enumerate(pts):
+                a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+                L = math.dist(a, b) or 1
+                nx, ny = -(b[1] - a[1]) / L, (b[0] - a[0]) / L
+                top.append((x + nx * half, y + ny * half))
+                bot.append((x - nx * half, y - ny * half))
+            return top + bot[::-1]
+        if kind == 'arrow':
+            a, b = proj(e['from']), proj(e['to'])
+            L = math.dist(a, b) or 1
+            ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+            nx, ny = -uy, ux
+            w = proj.km_px(float(e.get('widthKm', 0.6))) / 2
+            head = min(L * 0.4, w * 2.2)
+            neck = (b[0] - ux * head, b[1] - uy * head)
+            return [(a[0] + nx * w, a[1] + ny * w), (neck[0] + nx * w, neck[1] + ny * w), (neck[0] + nx * w * 2, neck[1] + ny * w * 2), b,
+                    (neck[0] - nx * w * 2, neck[1] - ny * w * 2), (neck[0] - nx * w, neck[1] - ny * w), (a[0] - nx * w, a[1] - ny * w)]
+        if kind == 'blot':
+            c = proj(e['where'])
+            r = proj.km_px(float(e.get('radiusKm', 0.4)))
+            rng = np.random.default_rng(e['seed'])
+            return [(c[0] + math.cos(k / 18 * math.tau) * r * 1.5 * (1 + 0.28 * math.sin(3 * k / 18 * math.tau + e['seed']) + rng.uniform(-0.12, 0.12)),
+                     c[1] + math.sin(k / 18 * math.tau) * r * (1 + 0.28 * math.sin(3 * k / 18 * math.tau + e['seed']) + rng.uniform(-0.12, 0.12)))
+                    for k in range(18)]
+        raise ValueError(kind)
+
+    def build_world(self):
+        world = Image.new('RGB', (self.TW, self.TH), TABLE)
+        sh = Image.new('L', (self.TW, self.TH), 0)
+        P = self.PAGE
+        ImageDraw.Draw(sh).rectangle((P[0] + 16 * S, P[1] + 20 * S, P[2] + 16 * S, P[3] + 20 * S), fill=130)
+        world.paste((60, 50, 40), (0, 0), sh.filter(ImageFilter.GaussianBlur(20 * S)))
+        world = textured(world, 11)
+        world.paste(textured(Image.new('RGB', (P[2] - P[0], P[3] - P[1]), PAPER), 7), P[:2])
+        d = ImageDraw.Draw(world)
+        for n, pid in enumerate(self.order):     # panels not played yet: pale printed hatching
+            x0, y0 = self.P[pid]
+            if n == 0:
+                continue
+            hatch = Image.new('RGB', (PW, PH), (222, 212, 188))
+            hd = ImageDraw.Draw(hatch)
+            for j in range(0, PW + PH, int(28 * S)):
+                hd.line([(j, 0), (j - PH, PH)], fill=(206, 194, 168), width=int(2 * S))
+            world.paste(textured(hatch, 30 + n), (x0, y0))
+        fw = int(6 * S)
+        for pid in self.order:
+            x0, y0 = self.P[pid]
+            d.rectangle((x0 - fw, y0 - fw, x0 + PW + fw - 1, y0 + PH + fw - 1), outline=INK, width=fw)
+        credit = self.brief['comic'].get('credits')
+        if credit:
+            d.text(((P[0] + P[2]) / 2, P[3] - 58 * S), credit, font=font(NUM_I, 26), fill=INK, anchor='mm')
+        return world
+
+    # -------------------------------------------------------------- a panel at time t
+    def panel(self, pid, t, tp):
+        p = self.panels[pid]
+        enter = self.enter.get(pid, 0)
+        if pid != self.order[0] and t < enter - 0.01:
+            return None
+        img = self.statics[pid].copy()
+        d = ImageDraw.Draw(img)
+        src = p.get('copyOf')
+        mine = [e for e in self.events if e['panel'] == pid or (src and e['panel'] == src and e['t'] < enter and e['do'] not in CARD_KINDS - {'number', 'pin'})]
+        cards = []
+        for e in mine:
+            landed = e['panel'] != pid           # copied from the source panel: already lying down
+            kind = e['do']
+            if kind in CARD_KINDS:
+                cards.append((e, landed))
+                continue
+            if kind == 'route':
+                u = 1.0 if landed else ease((tp - e['t']) / max(0.1, e.get('t_end', e['t'] + 1.5) - e['t']))
+                if u <= 0:
+                    continue
+                pts = polyline_partial(e['pts'], u)
+                if len(pts) < 2:
+                    continue
+                if e.get('style', 'march') == 'trail':
+                    dashed(d, pts, 16 * S, 10 * S, INK, int(4 * S))
+                    if u >= 1:
+                        arrowhead(d, pts[-2], pts[-1], 18 * S, INK)
+                else:
+                    col = lighter(side_colour(e.get('side')), 0.25)
+                    d.line(pts, fill=INK, width=int(20 * S), joint='curve')
+                    d.line(pts, fill=col, width=int(13 * S), joint='curve')
+                    arrowhead(d, pts[-2], pts[-1], 30 * S, col)
+            elif kind in ('patch', 'band', 'arrow', 'blot'):
+                torn = e.get('torn')
+                if torn and (landed and torn['t'] < enter or tp >= torn['t']):
+                    self.draw_torn(img, e, torn, t, tp, landed and torn['t'] < enter)
+                    continue
+                if kind == 'arrow' and e.get('advance') and not landed:
+                    u = ease((tp - e['t']) / max(0.1, e.get('t_end', e['t'] + 1) - e['t']))
+                    a, b = self.proj[pid](e['from']), self.proj[pid](e['to'])
+                    back = 0.45 * (1 - u)
+                    if tp >= e['t'] - 0.3:
+                        paste_paper(img, e['sprite'], (e['xy'][0] - (b[0] - a[0]) * back, e['xy'][1] - (b[1] - a[1]) * back), 0.08 if u < 1 else 0)
+                    continue
+                direction = DIRS.get(e.get('from_dir', 'down' if kind == 'arrow' else 'up'), DIRS['up'])
+                carried(img, e['sprite'], e['xy'], t, tp, e['t'], 900 if e.get('big') else 500, direction, landed)
+            elif kind == 'cut':
+                self.draw_cut(img, d, e, t, tp, landed)
+            elif kind == 'rain' and not landed and e['t'] <= tp <= e.get('t_end', e['t'] + 2):
+                rain(d, tp, e['seed'])
+        for e, landed in cards:
+            kind = e['do']
+            if kind == 'stamp' and not landed:
+                if tp >= e['t'] - 0.2:
+                    s = 1 + 0.25 * drop_state(tp, e['t'], 0.2)
+                    spr = e['sprite'] if s == 1 else e['sprite'].resize((int(e['sprite'].width * s), int(e['sprite'].height * s)), Image.BICUBIC)
+                    cx, cy = e['xy'][0] + e['sprite'].width / 2, e['xy'][1] + e['sprite'].height / 2
+                    img.paste(spr, (int(cx - spr.width / 2), int(cy - spr.height / 2)), spr)
+            elif kind == 'stamp':
+                img.paste(e['sprite'], (int(e['xy'][0]), int(e['xy'][1])), e['sprite'])
+            elif kind in ('tag', 'slip') and landed:
+                continue
+            else:
+                carried(img, e['sprite'], e['xy'], t, tp, e['t'], 650 if kind != 'tag' else 400, DIRS['up'], landed)
+        return grade_dark(img) if p.get('dark') else img
+
+    def draw_cut(self, img, d, e, t, tp, landed):
+        poly = e['poly'] + e['poly'][:1]
+        if not landed and tp < e['t']:
+            return
+        t_end = e.get('t_end', e['t'] + 1.2)
+        u = 1.0 if landed else ease((tp - e['t'] - 0.25) / max(0.1, t_end - e['t'] - 0.25))
+        if u >= 1:                                # the cut land greys and hatches
+            m = Image.new('L', (PW, PH), 0)
+            ImageDraw.Draw(m).polygon(e['poly'], fill=255)
+            img.paste((178, 172, 160), (0, 0), m)
+            xs = [q[0] for q in e['poly']]
+            ys = [q[1] for q in e['poly']]
+            hatch = Image.new('L', (PW, PH), 0)
+            hd = ImageDraw.Draw(hatch)
+            span = max(ys) - min(ys)
+            for k in range(int(min(xs) - span), int(max(xs)), int(14 * S)):
+                hd.line([(k, max(ys)), (k + span, min(ys))], fill=255, width=1)
+            img.paste(INK, (0, 0), Image.fromarray(np.minimum(np.asarray(hatch), np.asarray(m))))
+        dashed(d, poly, 14 * S, 9 * S, INK, int(3 * S))
+        if not landed and 0 < u < 1:
+            d.line(polyline_partial(poly, u), fill=PAPER, width=int(2 * S))
+        if not landed and e['t'] <= tp <= t_end + 0.3:     # scissors along the dotted line, on twos
+            pts = polyline_partial(poly, max(u, 0.001))
+            x, y = pts[-1]
+            a = pts[-2] if len(pts) > 1 else poly[1]
+            ang = math.degrees(math.atan2(y - a[1], x - a[0])) if len(pts) > 1 else 0
+            sc = self.scissors[4 if int(tp * 12) % 2 else 22].rotate(-ang, resample=Image.BICUBIC)
+            paste_paper(img, sc, None, 0.45, centre=(x, y))
+
+    def draw_torn(self, img, e, torn, t, tp, done):
+        k = 10.0 if done else tp - torn['t']
+        dx, dy = torn.get('dir', [0, 1])
+        dist = float(torn.get('distance', 320)) * S
+        keep = int(torn.get('keep', 0))          # pieces that stay where they were (the rear)
+        n = len(torn['pieces'])
+        for i, (spr, (cx, cy)) in enumerate(torn['pieces']):
+            if i < keep:
+                paste_paper(img, spr, e['xy'], 0)
+                continue
+            kk = max(0.0, k - (i - keep) * 0.12)
+            fly = ease(kk / 0.8)
+            hgt = max(0.0, 1 - abs(kk - 0.4) / 0.4) if kk < 0.8 else 0
+            spread = (i - (n - 1) / 2) * 60 * S * fly
+            centre = (e['xy'][0] + cx + dx * dist * fly + spread * abs(dy), e['xy'][1] + cy + dy * dist * fly + spread * abs(dx))
+            ang = (i - (n - 1) / 2) * 9 * fly
+            sx, sy = spr.width / 2 - cx, spr.height / 2 - cy
+            paste_paper(img, spr, None, hgt, 1 + 0.06 * hgt, ang, centre=(centre[0] + sx, centre[1] + sy))
+
+    # -------------------------------------------------------------- a frame
+    def render(self, i, frames_dir):
+        t = i / FPS
+        tp = math.floor(t * 12) / 12             # paper on twos
+        cx, cy, h = self.camera(t)
+        for at, amp in self.SHAKES:
+            if at <= t <= at + 0.32:
+                k = (1 - (t - at) / 0.32) ** 2
+                cx += amp * S * k * math.sin(91 * (t - at))
+                cy += amp * S * k * math.cos(67 * (t - at))
+        w = h * W / H
+        box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+        ib = (int(math.floor(box[0])) - 2, int(math.floor(box[1])) - 2, int(math.ceil(box[2])) + 2, int(math.ceil(box[3])) + 2)
+        frame = self.world.crop(ib)
+        for pid in self.order:
+            x0, y0 = self.P[pid]
+            if x0 > ib[2] or x0 + PW < ib[0] or y0 > ib[3] or y0 + PH < ib[1]:
+                continue
+            img = self.panel(pid, t, tp)
+            if img is not None:
+                frame.paste(img, (x0 - ib[0], y0 - ib[1]))
+        out = frame.resize((W, H), Image.LANCZOS, box=(box[0] - ib[0], box[1] - ib[1], box[2] - ib[0], box[3] - ib[1]))
+        amount, _ = self.whip_amount(t)
+        if amount > 0.05:                         # speed lines across a gutter
+            d = ImageDraw.Draw(out)
+            rng = np.random.default_rng(int(t * 12))
+            for _ in range(int(40 * amount)):
+                y = rng.uniform(0, H)
+                x = rng.uniform(-200, W)
+                d.line([(x, y), (x + rng.uniform(200, 600) * amount, y)], fill=INK, width=int(rng.uniform(2, 5)))
+        self.caption(out, t)
+        out.save(os.path.join(frames_dir, f'frame-{i + 1:05d}.png'), compress_level=1)
+        return i
+
+    _caps = {}
+
+    def caption(self, out, t):
+        """Narration in a pale-yellow caption box, ink border, bottom centre, one line."""
+        for a, b, text in self.captions:
+            if a <= t < b:
+                if text not in self._caps:
+                    f = ImageFont.truetype(os.path.join(FONTS, NUM_R), 50)
+                    tw = ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f)
+                    img = Image.new('RGB', (int(tw + 64), 96), CARD)
+                    d = ImageDraw.Draw(img)
+                    d.rectangle((0, 0, img.width - 1, 95), outline=INK, width=4)
+                    d.text((img.width / 2, 50), text, font=f, fill=INK, anchor='mm')
+                    self._caps[text] = textured(img, sum(map(ord, text)) % 1000, 0.4)
+                cimg = self._caps[text]
+                s = 1 + spring(t - a, 0.05, 3.0, 7)
+                if s != 1:
+                    cimg = cimg.resize((int(cimg.width * s), int(cimg.height * s)), Image.BICUBIC)
+                x, y = int(W / 2 - cimg.width / 2), int(1690 - cimg.height / 2)
+                sh = Image.new('L', (cimg.width + 24, cimg.height + 24), 0)
+                ImageDraw.Draw(sh).rectangle((12, 12, cimg.width + 12, cimg.height + 12), fill=110)
+                out.paste((40, 30, 22), (x - 8, y - 8), sh.filter(ImageFilter.GaussianBlur(3)))
+                out.paste(cimg, (x, y))
+                return
+
+    def timeline(self):
+        keep = ('do', 't', 't_end', 'panel', 'side', 'big', 'id', 'beat', 'advance')
+        return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
+                'pull': self.pull, 'captions': self.captions,
+                'transitions': [{'t': s['t0'], 'enter': s['enter']} for s in self.plan],
+                'dark': [i for i, s in enumerate(self.plan) if self.panels[s['panel']].get('dark')],
+                'sides': self.brief['comic'].get('sides', {}),
+                'events': [{k: e[k] for k in keep if k in e} for e in self.events]}
+
+
+FILM = None
+FRAMES_DIR = None
+
+
+def _render(i):
+    return FILM.render(i, FRAMES_DIR)
+
+
+def main(argv):
+    global FILM, FRAMES_DIR
+    args = [a for a in argv if not a.startswith('--')]
+    if len(args) < 4:
+        print(__doc__)
+        return 1
+    brief_path, chunks_path, region_path, out_dir = args[:4]
+
+    def flag(name):
+        return argv[argv.index(name) + 1] if name in argv else None
+    brief = json.load(open(brief_path))
+    chunks = json.load(open(chunks_path))
+    region = json.load(open(region_path))
+    FRAMES_DIR = os.path.join(out_dir, 'frames')
+    os.makedirs(FRAMES_DIR, exist_ok=True)
+    FILM = Film(brief, chunks, region)
+    FILM.build()
+    FILM.SHAKES = FILM.shakes()
+    json.dump(FILM.timeline(), open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
+    frames = list(range(FILM.frames))
+    if flag('--only'):
+        frames = [int(x) for x in flag('--only').split(',')]
+    elif flag('--every'):
+        frames = frames[::int(flag('--every'))]
+    if '--missing' in argv:
+        frames = [i for i in frames if not os.path.exists(os.path.join(FRAMES_DIR, f'frame-{i + 1:05d}.png'))]
+    else:
+        for f in os.listdir(FRAMES_DIR):
+            if f.startswith('frame-') and int(f[6:11]) > FILM.frames:
+                os.remove(os.path.join(FRAMES_DIR, f))
+    workers = int(os.environ.get('COMIC_WORKERS', os.cpu_count() or 2))
+    with Pool(workers) as pool:
+        for n, _ in enumerate(pool.imap_unordered(_render, frames, chunksize=4)):
+            if n % 150 == 0:
+                print(f'[comic-history] frame {n}/{len(frames)}', file=sys.stderr, flush=True)
+    print(json.dumps({'frames': FILM.frames, 'seconds': round(FILM.end, 3)}))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -208,6 +208,16 @@ Mọi video theo `docs/retention-rules.md` (số liệu trong `shotcraft/retenti
 - `make:title` viết brief theo các quy tắc này; brief vi phạm hook, twist hoặc câu hỏi kết bị trả lại để viết lại.
 - `node tools/qa-video.mjs --script <brief.json> <video.mp4>` chấm thêm `hook`, `story` và `speech` (không có `--script` thì vẫn chấm `hook`).
 
+### Phim comic-history (bản đồ giấy)
+
+```bash
+bash make-comic.sh examples/comic-history/midway.json out/midway.mp4
+```
+
+Brief có thêm mục `comic` (các ô bản đồ, sự kiện dán giấy, tem, số lớn). Pipeline chỉ cần
+python3 (numpy, scipy, Pillow), node và ffmpeg; không dùng Remotion hay Blender. QA chấm độ
+sáng theo dải riêng của giấy (120–190). Chi tiết định dạng: `docs/comic-history.md`.
+
 ## 2. Kiến trúc
 
 ```
@@ -382,4 +392,4 @@ giá trị ra DOM, hoặc dùng `remotion studio`, đừng trông chờ log.
 
 ## Giấy phép
 
-MIT. Font dùng từ hệ thống, không kèm trong repo.
+MIT. Font dùng từ hệ thống, trừ font của comic-history trong `tools/comic-history/fonts/` (SIL OFL 1.1, xem README trong thư mục đó).

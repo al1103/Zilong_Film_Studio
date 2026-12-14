@@ -1,0 +1,790 @@
+{
+ "name": "midway",
+ "title": "Six minutes at Midway",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "comic": {
+  "sides": {
+   "A": {
+    "name": "United States",
+    "instrument": "horn"
+   },
+   "B": {
+    "name": "Japan",
+    "instrument": "drum"
+   }
+  },
+  "credits": "Coastlines: Natural Earth. Fleet positions simplified; times after US and Japanese records.",
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.5
+  },
+  "panels": [
+   {
+    "id": "pacific",
+    "kind": "atlas",
+    "center": [
+     189.5,
+     28.5
+    ],
+    "spanDeg": 46,
+    "owners": {},
+    "labels": [
+     [
+      "Pacific Ocean",
+      44,
+      [
+       192.0,
+       36.0
+      ]
+     ],
+     [
+      "Hawaii",
+      30,
+      [
+       200.5,
+       24.6
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Midway",
+      [
+       182.63,
+       28.21
+      ],
+      "below"
+     ],
+     [
+      "Pearl Harbor",
+      [
+       202.03,
+       21.36
+      ],
+      "below"
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "sea",
+    "kind": "atlas",
+    "center": [
+     181.8,
+     31.2
+    ],
+    "spanDeg": 4.6,
+    "owners": {},
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "sea2",
+    "copyOf": "sea",
+    "dark": true
+   },
+   {
+    "id": "pacific2",
+    "copyOf": "pacific"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "narration": "Six minutes. That's how long it took to turn the war in the Pacific.",
+   "camera": {
+    "panel": "pacific",
+    "enter": "page",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.45,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1942",
+     "at": 0.1
+    },
+    {
+     "do": "number",
+     "text": "6",
+     "sub": "minutes",
+     "where": [
+      186.5,
+      31.0
+     ],
+     "at": 0.6
+    },
+    {
+     "do": "pin",
+     "text": "Midway",
+     "where": [
+      182.63,
+      28.21
+     ],
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "June 1942. Japan has been winning for six months. Now it sets a trap at a tiny island called Midway.",
+   "say": "June, nineteen forty two. Japan has been winning for six months. Now it sets a trap at a tiny island called Midway.",
+   "camera": {
+    "panel": "pacific",
+    "enter": "stay",
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "focus": [
+     [
+      0.47,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "June",
+     "at": 0.3
+    },
+    {
+     "do": "route",
+     "side": "B",
+     "style": "march",
+     "at": 2.0,
+     "until": 4.6,
+     "path": [
+      [
+       178.2,
+       34.6
+      ],
+      [
+       179.8,
+       32.6
+      ],
+      [
+       181.4,
+       30.4
+      ]
+     ]
+    },
+    {
+     "do": "pin",
+     "text": "Japan",
+     "where": [
+      178.2,
+      34.6
+     ],
+     "at": 2.4
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "The plan: hit Midway, lure out America's last carriers, and sink them. Four Japanese carriers against three.",
+   "camera": {
+    "panel": "pacific",
+    "enter": "stay",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.52,
+      0.52
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "route",
+     "side": "A",
+     "style": "trail",
+     "at": 1.2,
+     "until": 3.2,
+     "path": [
+      [
+       202.03,
+       21.6
+      ],
+      [
+       196.0,
+       26.0
+      ],
+      [
+       189.0,
+       30.0
+      ],
+      [
+       184.0,
+       31.6
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "4",
+     "sub": "Japanese carriers",
+     "where": [
+      190.0,
+      41.5
+     ],
+     "at": 3.6
+    },
+    {
+     "do": "number",
+     "text": "3",
+     "sub": "US carriers",
+     "where": [
+      195.6,
+      33.6
+     ],
+     "at": 4.4
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "But American codebreakers are reading Japan's messages. They know where, and they know when.",
+   "camera": {
+    "panel": "pacific",
+    "enter": "stay",
+    "zoom": [
+     1.08,
+     1.12
+    ],
+    "focus": [
+     [
+      0.52,
+      0.52
+     ],
+     [
+      0.5,
+      0.48
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "AF = Midway",
+     "at": 0.8
+    },
+    {
+     "do": "stamp",
+     "text": "Decoded",
+     "where": [
+      192.5,
+      22.5
+     ],
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "June 4th. Wave after wave of American torpedo planes attacks. Almost all are shot down. Not one hits.",
+   "say": "June fourth. Wave after wave of American torpedo planes attacks. Almost all are shot down. Not one hits.",
+   "camera": {
+    "panel": "sea",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.45
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "4 June",
+     "at": 0.1
+    },
+    {
+     "do": "patch",
+     "id": "akagi",
+     "side": "B",
+     "label": "Akagi",
+     "labelSize": 30,
+     "at": 0.5,
+     "poly": [
+      [
+       180.6,
+       31.15
+      ],
+      [
+       181.1,
+       31.15
+      ],
+      [
+       181.1,
+       31.35
+      ],
+      [
+       180.6,
+       31.35
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "kaga",
+     "side": "B",
+     "label": "Kaga",
+     "labelSize": 30,
+     "at": 0.75,
+     "poly": [
+      [
+       181.1,
+       31.45
+      ],
+      [
+       181.6,
+       31.45
+      ],
+      [
+       181.6,
+       31.650000000000002
+      ],
+      [
+       181.1,
+       31.650000000000002
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "soryu",
+     "side": "B",
+     "label": "Soryu",
+     "labelSize": 30,
+     "at": 1.0,
+     "poly": [
+      [
+       180.7,
+       30.65
+      ],
+      [
+       181.2,
+       30.65
+      ],
+      [
+       181.2,
+       30.85
+      ],
+      [
+       180.7,
+       30.85
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "hiryu",
+     "side": "B",
+     "label": "Hiryu",
+     "labelSize": 30,
+     "at": 1.25,
+     "poly": [
+      [
+       181.2,
+       30.9
+      ],
+      [
+       181.7,
+       30.9
+      ],
+      [
+       181.7,
+       31.1
+      ],
+      [
+       181.2,
+       31.1
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "enterprise",
+     "side": "A",
+     "label": "Enterprise",
+     "labelSize": 28,
+     "at": 1.6,
+     "poly": [
+      [
+       182.34,
+       31.849999999999998
+      ],
+      [
+       182.85999999999999,
+       31.849999999999998
+      ],
+      [
+       182.85999999999999,
+       32.05
+      ],
+      [
+       182.34,
+       32.05
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "hornet",
+     "side": "A",
+     "label": "Hornet",
+     "labelSize": 28,
+     "at": 1.85,
+     "poly": [
+      [
+       182.44,
+       31.45
+      ],
+      [
+       182.95999999999998,
+       31.45
+      ],
+      [
+       182.95999999999998,
+       31.650000000000002
+      ],
+      [
+       182.44,
+       31.650000000000002
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "yorktown",
+     "side": "A",
+     "label": "Yorktown",
+     "labelSize": 28,
+     "at": 2.1,
+     "poly": [
+      [
+       181.89000000000001,
+       31.2
+      ],
+      [
+       182.41,
+       31.2
+      ],
+      [
+       182.41,
+       31.400000000000002
+      ],
+      [
+       181.89000000000001,
+       31.400000000000002
+      ]
+     ]
+    },
+    {
+     "do": "arrow",
+     "id": "t1",
+     "side": "A",
+     "from": [
+      182.4,
+      31.75
+     ],
+     "to": [
+      181.75,
+      31.45
+     ],
+     "widthKm": 9,
+     "at": 2.6,
+     "advance": true,
+     "until": 3.4
+    },
+    {
+     "do": "arrow",
+     "id": "t2",
+     "side": "A",
+     "from": [
+      182.3,
+      31.1
+     ],
+     "to": [
+      181.75,
+      31.0
+     ],
+     "widthKm": 9,
+     "at": 3.0,
+     "advance": true,
+     "until": 3.8
+    },
+    {
+     "do": "tear",
+     "target": "t1",
+     "at": 3.6,
+     "pieces": 3,
+     "dir": [
+      0,
+      1
+     ],
+     "distance": 1600
+    },
+    {
+     "do": "tear",
+     "target": "t2",
+     "at": 4.0,
+     "pieces": 3,
+     "dir": [
+      0,
+      1
+     ],
+     "distance": 1600
+    },
+    {
+     "do": "slip",
+     "text": "0 hits",
+     "at": 4.6
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "narration": "But that pulls the Japanese fighters down low. High above, the dive bombers arrive, and dive.",
+   "camera": {
+    "panel": "sea",
+    "enter": "stay",
+    "zoom": [
+     1.1,
+     1.3
+    ],
+    "focus": [
+     [
+      0.5,
+      0.45
+     ],
+     [
+      0.35,
+      0.28
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "10:22 am",
+     "at": 2.4
+    },
+    {
+     "do": "arrow",
+     "side": "A",
+     "from": [
+      180.45,
+      32.6
+     ],
+     "to": [
+      180.8,
+      31.38
+     ],
+     "widthKm": 10,
+     "at": 3.4,
+     "big": true
+    },
+    {
+     "do": "arrow",
+     "side": "A",
+     "from": [
+      181.35,
+      32.75
+     ],
+     "to": [
+      181.35,
+      31.68
+     ],
+     "widthKm": 10,
+     "at": 3.7
+    },
+    {
+     "do": "arrow",
+     "side": "A",
+     "from": [
+      180.45,
+      30.05
+     ],
+     "to": [
+      180.9,
+      30.65
+     ],
+     "widthKm": 10,
+     "at": 4.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "In six minutes, three Japanese carriers are burning. The fourth is hit before dark.",
+   "camera": {
+    "panel": "sea2",
+    "enter": "drop",
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      0.5,
+      0.45
+     ],
+     [
+      0.4,
+      0.33
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      180.85,
+      31.25
+     ],
+     "radiusKm": 15,
+     "at": 0.4
+    },
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      181.35,
+      31.55
+     ],
+     "radiusKm": 15,
+     "at": 0.7
+    },
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      180.95,
+      30.75
+     ],
+     "radiusKm": 15,
+     "at": 1.0
+    },
+    {
+     "do": "number",
+     "text": "3",
+     "sub": "in 6 minutes",
+     "where": [
+      181.9,
+      30.3
+     ],
+     "at": 1.6
+    },
+    {
+     "do": "blot",
+     "colour": "smoke",
+     "where": [
+      181.45,
+      31.0
+     ],
+     "radiusKm": 15,
+     "at": 3.4
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "narration": "Japan never attacks like this again. So was Midway won by pilots, or by codebreakers?",
+   "camera": {
+    "panel": "pacific2",
+    "enter": "slide",
+    "zoom": [
+     1.05,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.55
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "stamp",
+     "text": "Turning point",
+     "size": 56,
+     "where": [
+      190.5,
+      22.8
+     ],
+     "at": 0.7
+    },
+    {
+     "do": "title",
+     "text": "Midway",
+     "sub": "4 June 1942",
+     "at": 2.4,
+     "y": 0.72
+    }
+   ]
+  }
+ ]
+}

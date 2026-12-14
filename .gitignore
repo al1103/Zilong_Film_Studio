@@ -19,3 +19,5 @@ out/*-narrated.json
 out/*-narration/
 __pycache__/
 .cache/
+out/cache/
+out/*-comic/
