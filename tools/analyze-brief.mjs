@@ -6,7 +6,7 @@ import { createShotcraftScorer } from './style-scoring.mjs';
 import { buildLemoCatalog } from './lemo-catalog.mjs';
 import { resolveStyle } from './resolve-style.mjs';
 import { validateTheme } from '../src/lemoThemes.js';
-import { getBriefMetadata, isHistoricalBrief } from '../src/briefVideoUtils.js';
+import { briefBeatId, getBriefMetadata, isHistoricalBrief } from '../src/briefVideoUtils.js';
 import { chooseRenderMode } from '../src/renderMode.js';
 import { isApprovedSourceUrl } from './research-brief.mjs';
 
@@ -152,12 +152,18 @@ const beats = script.beats.map((beat, index) => {
   }
   return {
     ...beat,
-    id: beat.id || `beat-${String(index + 1).padStart(2, '0')}`,
+    id: briefBeatId(beat, index),
     title: beat.title || beat.id,
     focus: Array.isArray(beat.focus) ? beat.focus : [],
     categories: Array.isArray(beat.categories) ? beat.categories : [],
   };
 });
+
+const seenBeatIds = new Set();
+for (const beat of beats) {
+  if (seenBeatIds.has(beat.id)) fail(`Duplicate beat id "${beat.id}"; research images and scene plates are keyed by beat id.`);
+  seenBeatIds.add(beat.id);
+}
 
 // Historical briefs always render as a content-derived 3D diorama, even when
 // a native DOM style (Blueprint / Brace Expand) wins the semantic score.

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { briefBeatId } from '../src/briefVideoUtils.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const USER_AGENT = 'Opuscraft/0.1 (local video research)';
@@ -273,7 +274,7 @@ const fetchJson = async (fetchImpl, url, retries = 2) => {
   throw lastError;
 };
 
-const findImage = async (beat, fetchImpl, assetsDirectory, publicPrefix, warnings, usedSources) => {
+const findImage = async (beat, fileStem, fetchImpl, assetsDirectory, publicPrefix, warnings, usedSources) => {
   const query = String(beat.imageQuery || beat.imageQueryVi || beat.researchQuery || beat.title || (beat.focus || []).join(' ') || '').trim();
   if (!query) {
     warnings.push('No Commons query available.');
@@ -332,7 +333,7 @@ const findImage = async (beat, fetchImpl, assetsDirectory, publicPrefix, warning
       const extension = {
         'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif',
       }[type] || 'jpg';
-      const fileName = `${String(beat.id || 'beat').replace(/[^a-z0-9_-]+/gi, '-')}.${extension}`;
+      const fileName = `${fileStem}.${extension}`;
       const relativePath = path.posix.join(publicPrefix, fileName);
       const target = path.join(assetsDirectory, relativePath);
       fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -361,9 +362,9 @@ const findImage = async (beat, fetchImpl, assetsDirectory, publicPrefix, warning
   return null;
 };
 
-const writeGeneratedIllustration = (beat, assetsDirectory, publicPrefix, warnings) => {
+const writeGeneratedIllustration = (beat, fileStem, assetsDirectory, publicPrefix, warnings) => {
   const generated = createSceneIllustration(beat);
-  const fileName = `${String(beat.id || 'beat').replace(/[^a-z0-9_-]+/gi, '-')}.svg`;
+  const fileName = `${fileStem}.svg`;
   const relativePath = path.posix.join(publicPrefix, fileName);
   try {
     const target = path.join(assetsDirectory, relativePath);
@@ -416,6 +417,16 @@ const findContext = async (beat, fetchImpl, warnings) => {
   return null;
 };
 
+// File stems come from the beat id; ids that sanitize to the same stem get a
+// numeric suffix so no two beats share (and overwrite) one asset file.
+const uniqueFileStem = (beatId, usedStems) => {
+  const base = String(beatId).replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '') || 'beat';
+  let stem = base;
+  for (let suffix = 2; usedStems.has(stem.toLowerCase()); suffix++) stem = `${base}-${suffix}`;
+  usedStems.add(stem.toLowerCase());
+  return stem;
+};
+
 const sanitizeSources = (script, warnings) => {
   const sources = new Map();
   for (const source of Array.isArray(script.researchSources) ? script.researchSources : []) {
@@ -447,11 +458,19 @@ export async function runBriefResearch(script, {
   const beats = {};
   const provider = 'wikimedia+generated';
 
-  for (const beat of Array.isArray(script.beats) ? script.beats : []) {
+  const usedStems = new Set();
+
+  for (const [index, beat] of (Array.isArray(script.beats) ? script.beats : []).entries()) {
     const beatWarnings = [];
-    let image = await findImage(beat, fetchImpl, assetsDirectory, publicPrefix, beatWarnings, usedSources);
+    const beatId = briefBeatId(beat, index);
+    if (Object.hasOwn(beats, beatId)) {
+      warnings.push(`Duplicate beat id "${beatId}"; only the first beat keeps its research.`);
+      continue;
+    }
+    const fileStem = uniqueFileStem(beatId, usedStems);
+    let image = await findImage(beat, fileStem, fetchImpl, assetsDirectory, publicPrefix, beatWarnings, usedSources);
     if (!image) {
-      image = writeGeneratedIllustration(beat, assetsDirectory, publicPrefix, beatWarnings);
+      image = writeGeneratedIllustration(beat, fileStem, assetsDirectory, publicPrefix, beatWarnings);
       if (image) beatWarnings.push('Generated local SVG fallback (no approved unique Commons image).');
     }
     const context = await findContext(beat, fetchImpl, beatWarnings);
@@ -462,7 +481,7 @@ export async function runBriefResearch(script, {
       if (!sources.has(id)) beatWarnings.push(`Unknown or unapproved source id: ${id}`);
     }
 
-    beats[beat.id || `beat-${Object.keys(beats).length + 1}`] = {
+    beats[beatId] = {
       query: beat.researchQuery || beat.title || '',
       imageQuery: beat.imageQuery || '',
       image,
