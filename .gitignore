@@ -18,3 +18,4 @@ out/*-selection.json
 out/*-narrated.json
 out/*-narration/
 __pycache__/
+.cache/

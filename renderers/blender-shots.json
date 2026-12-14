@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "fps": 30,
+  "shared": ["tools/blender/dbp_world.py", "tools/blender/dbp_props.py", "tools/blender/shot_common.py"],
+  "scripts": {
+    "dien-bien-phu-short": {
+      "01-mo-man-13-3": "tools/blender/shot_01_opening.py",
+      "02-thung-lung-muong-thanh": "tools/blender/shot_02_muong_thanh.py",
+      "03-56-ngay-dem": "tools/blender/shot_03_56_days.py",
+      "04-siet-chat-vong-vay": "tools/blender/shot_04_siege.py",
+      "05-so-chi-huy-that-thu": "tools/blender/shot_05_command_post.py",
+      "06-de-castries-bi-bat": "tools/blender/shot_06_flag.py",
+      "07-buoc-ngoat-geneva": "tools/blender/shot_07_geneva.py"
+    }
+  }
+}
