@@ -201,6 +201,13 @@ Số liệu trên máy 2 nhân, không GPU: bake ~1s, render 300 frame **<60s**,
 
 ---
 
+### Quy tắc giữ chân người xem
+
+Mọi video theo `docs/retention-rules.md` (số liệu trong `shotcraft/retention-rules.json`): hook nghịch lý hoặc câu hỏi trong 3 giây, 4–6 nhịp leo thang, twist ở 60–75%, kết bằng câu hỏi, một sân khấu với thay đổi nhìn thấy mỗi 2–5 giây, số lớn trên hình, phụ đề 2–4 từ, đọc 180–200 từ/phút.
+
+- `make:title` viết brief theo các quy tắc này; brief vi phạm hook, twist hoặc câu hỏi kết bị trả lại để viết lại.
+- `node tools/qa-video.mjs --script <brief.json> <video.mp4>` chấm thêm `hook`, `story` và `speech` (không có `--script` thì vẫn chấm `hook`).
+
 ## 2. Kiến trúc
 
 ```

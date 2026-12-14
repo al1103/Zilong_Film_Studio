@@ -6,14 +6,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
+import { checkBriefRetention, loadRetentionRules, wordCount } from './retention-rules.mjs';
+
+const RULES = loadRetentionRules();
 
 // The pass mark: qa.minScore in opuscraft.config.json (8), or OPUSCRAFT_QA_MIN.
 export const TARGET_SCORE = loadQualityConfig().qa.minScore;
 
 const clampScore = (value) => Math.max(0, Math.min(10, Math.round(value * 10) / 10));
 
-// Pure scoring: takes measurements, returns a score per rubric criterion.
-export function scoreMeasurements(m) {
+// Pure scoring: takes measurements (and optionally the brief the video was
+// made from), returns a score per rubric criterion. The hook, story and
+// speech criteria come from docs/retention-rules.md.
+export function scoreMeasurements(m, script) {
   const scores = {};
   const notes = {};
 
@@ -37,6 +42,28 @@ export function scoreMeasurements(m) {
   const longestFreeze = Math.max(0, ...freezes.map((s) => s.duration));
   scores.pacing = clampScore(10 - freezes.length * 1.5 - Math.max(0, longestFreeze - 1.5));
   notes.pacing = `${freezes.length} still segment(s) ≥1.5s; longest ${longestFreeze.toFixed(2)}s`;
+
+  // Hook: the voice starts at once and the first seconds move.
+  const hookWindow = RULES.hook.maxSeconds;
+  const speechStart = m.hasAudio ? (m.speechStart ?? 0) : null;
+  const earlyFreeze = (m.freezeSegments || []).filter((s) => s.start < hookWindow)
+    .reduce((sum, s) => sum + Math.min(s.end, hookWindow) - s.start, 0);
+  const lateStart = speechStart === null ? 3 : Math.max(0, speechStart - RULES.hook.speechStartsWithinSeconds);
+  scores.hook = clampScore(10 - lateStart * 3 - Math.max(0, earlyFreeze - 0.5) * 3);
+  notes.hook = `${speechStart === null ? 'no voice' : `voice starts at ${speechStart.toFixed(2)}s`}; still ${earlyFreeze.toFixed(2)}s in the first ${hookWindow}s`;
+
+  if (script?.beats?.length) {
+    const issues = checkBriefRetention(script, RULES);
+    scores.story = clampScore(10 - issues.length * 2);
+    notes.story = issues.length ? issues.join(' ') : 'hook, twist position and closing question follow the rules';
+
+    const words = script.beats.reduce((sum, beat) => sum + wordCount(beat.narration), 0);
+    const wpm = m.duration > 0 ? words / (m.duration / 60) : 0;
+    const [low, high] = RULES.narration.wordsPerMinute;
+    const off = wpm < low ? low - wpm : wpm > high ? wpm - high : 0;
+    scores.speech = clampScore(10 - Math.max(0, off - 10) / 10);
+    notes.speech = `${Math.round(wpm)} words per minute over the whole video (target ${low}–${high})`;
+  }
 
   const failing = Object.entries(scores).filter(([, score]) => score < TARGET_SCORE).map(([key]) => key);
   return { scores, notes, pass: failing.length === 0, failing };
@@ -75,18 +102,25 @@ export function measureVideo(file) {
   });
 
   let loudnessLufs = null;
+  let speechStart = null;
   if (hasAudio) {
-    const audio = run(['-i', file, '-vn', '-af', 'ebur128', '-f', 'null', '-']);
+    const audio = run(['-i', file, '-vn', '-af', 'ebur128,silencedetect=n=-40dB:d=0.1', '-f', 'null', '-']);
     const integrated = [...audio.matchAll(/I:\s*(-?[0-9.]+) LUFS/g)].pop();
     loudnessLufs = integrated ? Number(integrated[1]) : null;
+    // Sound starts where the opening silence (if any) ends.
+    const opening = audio.match(/silence_start:\s*(-?[0-9.]+)[\s\S]*?silence_end:\s*([0-9.]+)/);
+    speechStart = opening && Number(opening[1]) <= 0.05 ? Number(opening[2]) : 0;
   }
-  return { file, duration, hasAudio, loudnessLufs, avgLuma, blackSegments, freezeSegments };
+  return { file, duration, hasAudio, loudnessLufs, speechStart, avgLuma, blackSegments, freezeSegments };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const files = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const scriptAt = args.indexOf('--script');
+  const script = scriptAt === -1 ? null : JSON.parse(fs.readFileSync(args.splice(scriptAt, 2)[1], 'utf8'));
+  const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;
@@ -96,7 +130,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       failed = true;
       continue;
     }
-    const result = scoreMeasurements(measureVideo(file));
+    const result = scoreMeasurements(measureVideo(file), script);
     console.log(`\n${file}: ${result.pass ? 'PASS' : `FAIL (${result.failing.join(', ')})`}`);
     for (const [key, score] of Object.entries(result.scores)) {
       console.log(`  ${score >= TARGET_SCORE ? '✓' : '✗'} ${key.padEnd(10)} ${score.toFixed(1)}/10  ${result.notes[key]}`);

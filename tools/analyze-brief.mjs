@@ -72,7 +72,7 @@ for (const [index, source] of researchSources.entries()) {
 const BEAT_FIELDS = new Set([
   'id', 'title', 'summary', 'narration', 'description', 'focus', 'categories',
   'durationSeconds', 'shotSeconds', 'narrationSeconds', 'subject', 'archetype', 'energy', 'rhythm', 'shot', 'vertical',
-  'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement', 'visualContext',
+  'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement', 'visualContext', 'role',
 ]);
 script.beats.forEach((beat, index) => {
   const label = `Beat ${index + 1}`;
@@ -104,6 +104,9 @@ script.beats.forEach((beat, index) => {
     if (beat[key] !== undefined && !values.includes(beat[key])) {
       fail(`${label} field "${key}" must be one of: ${values.join(', ')}.`);
     }
+  }
+  if (beat.role !== undefined && !['hook', 'reveal', 'twist', 'payoff'].includes(beat.role)) {
+    fail(`${label} field "role" must be one of: hook, reveal, twist, payoff.`);
   }
   if (beat.rhythm !== undefined && !['vo', 'beat', 'silent'].includes(beat.rhythm)) {
     fail(`${label} field "rhythm" must be one of: vo, beat, silent.`);

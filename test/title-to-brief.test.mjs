@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { slugify, briefSchema, buildPrompt, toScript, validateScript, generateBrief } from '../tools/title-to-brief.mjs';
 
-const beat = (title, categories) => ({
+const beat = (title, categories, role, narration) => ({
+  role,
   title,
-  narration: `${title} tells one clear part of the story in a short spoken sentence.`,
+  narration: narration || `${title} tells one clear part of the story in a short spoken sentence.`,
   focus: ['valley', 'outpost'],
   categories,
   researchQuery: 'Battle of Dien Bien Phu',
@@ -14,7 +15,11 @@ const beat = (title, categories) => ({
 
 const good = {
   brief: { subject: 'text', archetype: 'story', energy: 'mid' },
-  beats: [beat('The valley', ['opening']), beat('The siege', ['camera']), beat('The end', ['outro'])],
+  beats: [
+    beat('The valley', ['opening'], 'hook', 'Why did a valley fortress lose to the hills? Here is how it went.'),
+    beat('The siege', ['camera'], 'twist'),
+    beat('The end', ['outro'], 'payoff', 'The garrison gave up after fifty six days. Would you have held the valley?'),
+  ],
 };
 
 function fakeClient(replies) {
@@ -80,4 +85,22 @@ test('generateBrief retries once with the analyzer error', async () => {
 test('generateBrief reports a refusal', async () => {
   const client = fakeClient([{ stop_reason: 'refusal', stop_details: { category: 'cyber' }, content: [] }]);
   await assert.rejects(generateBrief('x', { client, log: () => {} }), /declined/);
+});
+
+test('prompt carries the retention rules and beat roles', () => {
+  const prompt = buildPrompt('How rockets land');
+  assert.match(prompt, /retention rules/);
+  assert.match(prompt, /paradox or a question/);
+  assert.match(prompt, /role: "hook"/);
+  assert.ok(briefSchema().properties.beats.items.required.includes('role'));
+});
+
+test('generateBrief retries when the brief breaks the retention rules', async () => {
+  const noQuestion = structuredClone(good);
+  noQuestion.beats[2].narration = 'The garrison gave up after fifty six days.';
+  const client = fakeClient([message(noQuestion), message(good)]);
+  const script = await generateBrief('Điện Biên Phủ', { client, log: () => {} });
+  assert.equal(client.calls.length, 2);
+  assert.match(client.calls[1].messages[0].content, /end with a question/);
+  assert.equal(script.beats[0].role, 'hook');
 });

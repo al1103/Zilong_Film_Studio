@@ -10,6 +10,7 @@ Chấm trên file .mp4 cuối cùng, xem trên điện thoại (9:16, 1080×1920
 | 4 | Bố cục 9:16 | Dùng ≥ 70% khung; chữ nằm trong vùng an toàn (tránh 8% trên, 20% dưới, 12% phải) | đo vị trí chữ trong code |
 | 5 | Nhịp & chuyển động | Hook trong 2s đầu; không khung đứng yên > 1.5s; mỗi beat có chuyển động | `freezedetect` |
 | 6 | Nội dung khớp chủ đề | Hình minh hoạ đúng nội dung từng beat, có thông tin ngoài tiêu đề | review người + kiểm tra research/beat |
+| 5b | Giữ chân (docs/retention-rules.md) | Giọng bắt đầu trong 1s, 3s đầu không đứng hình; brief có hook ≤10 từ, twist ở 60–75%, câu hỏi kết; 180–200 từ/phút | `silencedetect`, `freezedetect`, `--script` |
 | 7 | Render ổn định | `make:brief` chạy hết không lỗi trên máy sạch; test pass; có smoke test render | CI + test |
 
-Chạy `node tools/qa-video.mjs out/<video>.mp4` để đo các mục 1, 3, 5 tự động; lệnh trả về lỗi khi một mục dưới 8.
+Chạy `node tools/qa-video.mjs out/<video>.mp4` (thêm `--script <brief.json>`) để đo các mục 1, 3, 5, 5b tự động; lệnh trả về lỗi khi một mục dưới 8.

@@ -43,6 +43,10 @@ test('narration language, beat length and caption chunks', () => {
   assert.ok(chunks.every((chunk) => chunk.length <= 32 + 6));
   assert.equal(chunks.join(' '), text.replace(/\s+/g, ' '));
   assert.deepEqual(chunkCaption(''), []);
+  assert.ok(chunks.every((chunk) => chunk.split(' ').length <= 4));
+  assert.deepEqual(chunkCaption('Three hundred men held the pass for two whole days.'),
+    ['Three hundred men held', 'the pass for', 'two whole days.']);
+  assert.deepEqual(chunkCaption('Seven thousand Greeks blocked the road.'), ['Seven thousand Greeks', 'blocked the road.']);
 });
 
 test('caption cues follow the voice inside the beat', () => {
