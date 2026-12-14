@@ -95,11 +95,11 @@ def mist(collection):
     L.new(patch.outputs['Result'], mul.inputs[1])
     dens = N.new('ShaderNodeMath')
     dens.operation = 'MULTIPLY'
-    dens.inputs[1].default_value = 0.12
+    dens.inputs[1].default_value = 0.07
     L.new(mul.outputs[0], dens.inputs[0])
     L.new(dens.outputs[0], vol.inputs['Density'])
     # the mist slowly thins as the sun comes up
-    for f, v in ((1, 0.12), (LAST, 0.07)):
+    for f, v in ((1, 0.07), (LAST, 0.04)):
         dens.inputs[1].default_value = v
         dens.inputs[1].keyframe_insert('default_value', frame=f)
     L.new(vol.outputs['Volume'], N['Material Output'].inputs['Volume'])
@@ -159,6 +159,7 @@ def build():
         (LAST, (kx - 25.0, ky - 250.0, 150.0), (kx + 50.0, ky + 620.0, 40.0), 20.0),
     ]
     C.camera_rig(path)
+    scene['volumetric_end'] = 2500.0
     return scene
 
 

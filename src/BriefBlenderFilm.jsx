@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { findActiveBeat, getSceneOverlayText } from './briefVideoUtils.js';
+import { sequenceFrameIndex } from './blenderShots.js';
 
 const DISPLAY = 'Anton, "Archivo Black", "DejaVu Sans Condensed", sans-serif';
 const MONO = '"Anonymous Pro", "DejaVu Sans Mono", monospace';
@@ -29,22 +30,33 @@ export const BriefBlenderFilm = ({ script, blenderScenes }) => {
   const color = isBlueprint ? '#d9f4fb' : '#f4eee2';
   const headingFont = profile.typography.family === 'mono' ? MONO : DISPLAY;
   const heading = profile.typography.transform === 'uppercase' ? title.toLocaleUpperCase('vi-VN') : title;
-  const localTransition = localFrame < 8 ? interpolate(localFrame, [0, 8], [0, 1]) : 1;
+  // A hand-built shot is a rendered frame sequence with its own camera move, so
+  // it plays as film: no fade in, no extra zoom or pan, cut straight to the next.
+  const sequence = blenderScenes.sequences?.[beatIndex];
+  const localTransition = sequence || localFrame >= 8 ? 1 : interpolate(localFrame, [0, 8], [0, 1]);
+  const plate = sequence
+    ? (
+      <Img
+        src={staticFile(sequence.frames[sequenceFrameIndex(sequence.frames.length, localFrame, end - start, sequence.fps, fps)])}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.92) contrast(1.06)' }}
+      />
+    )
+    : samples.map((asset, index) => (
+      <Img
+        key={asset}
+        src={staticFile(asset)}
+        style={{
+          position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
+          opacity: index === sampleIndex ? 1 - sampleBlend : index === sampleIndex + 1 ? sampleBlend : 0,
+          transform: `scale(${zoom}) translate(${isBlueprint ? -0.35 + progress * 0.7 : Math.sin(progress * Math.PI * 2) * -0.7}%, ${isBlueprint ? Math.sin(progress * Math.PI) * -0.45 : Math.cos(progress * Math.PI * 2) * -0.55}%)`,
+          filter: isBlueprint ? 'saturate(1.08) contrast(1.08)' : 'saturate(0.84) contrast(1.12)',
+        }}
+      />
+    ));
 
   return (
     <AbsoluteFill style={{ background: isBlueprint ? '#062b3b' : '#10191f', overflow: 'hidden', opacity: localTransition }}>
-      {samples.map((asset, index) => (
-        <Img
-          key={asset}
-          src={staticFile(asset)}
-          style={{
-            position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
-            opacity: index === sampleIndex ? 1 - sampleBlend : index === sampleIndex + 1 ? sampleBlend : 0,
-            transform: `scale(${zoom}) translate(${isBlueprint ? -0.35 + progress * 0.7 : Math.sin(progress * Math.PI * 2) * -0.7}%, ${isBlueprint ? Math.sin(progress * Math.PI) * -0.45 : Math.cos(progress * Math.PI * 2) * -0.55}%)`,
-            filter: isBlueprint ? 'saturate(1.08) contrast(1.08)' : 'saturate(0.84) contrast(1.12)',
-          }}
-        />
-      ))}
+      {plate}
       <AbsoluteFill style={{ background: isBlueprint
         ? 'linear-gradient(180deg, rgba(1,24,36,.32) 0%, transparent 30%, rgba(1,24,36,.18) 68%, rgba(1,24,36,.76) 100%)'
         : 'linear-gradient(180deg, rgba(7,13,17,.12) 0%, transparent 38%, rgba(7,13,17,.16) 62%, rgba(7,13,17,.9) 100%)' }} />
