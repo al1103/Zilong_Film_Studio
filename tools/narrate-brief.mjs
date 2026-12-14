@@ -17,6 +17,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { NARRATION_LEAD, getBriefMetadata, narratedBeatSeconds, narrationLanguage } from '../src/briefVideoUtils.js';
+import { loadQualityConfig } from './quality-config.mjs';
 
 export const TARGET_LUFS = -14;
 const SAMPLE_RATE = 48000;
@@ -107,8 +108,9 @@ export function normalizeLoudness(input, output, target = TARGET_LUFS) {
 
 export function narrateBrief(script, audioDir, { fps = 30, env = process.env, log = console.error } = {}) {
   const lines = script.beats.map((beat) => (typeof beat.narration === 'string' ? beat.narration.trim() : ''));
-  if (env.OPUSCRAFT_TTS === 'off' || !lines.some(Boolean)) {
-    return { script, track: null, reason: env.OPUSCRAFT_TTS === 'off' ? 'disabled' : 'no narration' };
+  const enabled = loadQualityConfig({ env }).narration.enabled;
+  if (!enabled || !lines.some(Boolean)) {
+    return { script, track: null, reason: !enabled ? 'disabled' : 'no narration' };
   }
   const language = narrationLanguage(lines.join(' '));
   const ttsCommand = parseTtsCommand(env.OPUSCRAFT_TTS_CMD);

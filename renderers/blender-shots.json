@@ -1,7 +1,12 @@
 {
   "version": 1,
   "fps": 30,
-  "shared": ["tools/blender/dbp_world.py", "tools/blender/dbp_props.py", "tools/blender/shot_common.py"],
+  "shared": [
+    "tools/blender/dbp_world.py",
+    "tools/blender/dbp_figure.py",
+    "tools/blender/dbp_props.py",
+    "tools/blender/shot_common.py"
+  ],
   "scripts": {
     "dien-bien-phu-short": {
       "01-mo-man-13-3": "tools/blender/shot_01_opening.py",

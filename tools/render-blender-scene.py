@@ -5,6 +5,19 @@ import os
 import sys
 from mathutils import Vector
 
+# The rigged soldier shared with the hand-built shots (tools/blender/dbp_figure.py).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender"))
+FIGURES = "rigged"
+_FIGURE_MODULE = None
+
+
+def figure_module():
+    global _FIGURE_MODULE
+    if _FIGURE_MODULE is None:
+        import dbp_figure
+        _FIGURE_MODULE = dbp_figure
+    return _FIGURE_MODULE
+
 
 def clamp01(value):
     return max(0.0, min(1.0, value))
@@ -28,7 +41,10 @@ def material(name, color, metallic=0.0, roughness=0.78, emission=0.0, alpha=1.0)
     shader.inputs["Roughness"].default_value = roughness
     shader.inputs["Alpha"].default_value = alpha
     if alpha < 1.0:
-        mat.surface_render_method = "BLENDED"
+        if hasattr(mat, "surface_render_method"):  # Blender 4.2+
+            mat.surface_render_method = "BLENDED"
+        else:
+            mat.blend_method = "BLEND"
     if "Emission Color" in shader.inputs:
         shader.inputs["Emission Color"].default_value = (*color, 1.0)
         shader.inputs["Emission Strength"].default_value = emission
@@ -357,7 +373,10 @@ def resolve_engine(engine):
 def setup_scene(profile, engine, samples):
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    for datablocks in (bpy.data.materials, bpy.data.curves, bpy.data.meshes, bpy.data.cameras, bpy.data.lights):
+    if _FIGURE_MODULE is not None:
+        _FIGURE_MODULE._CACHE.clear()  # its cached meshes are about to be removed
+    for datablocks in (bpy.data.materials, bpy.data.curves, bpy.data.meshes, bpy.data.cameras, bpy.data.lights,
+                       bpy.data.armatures, bpy.data.actions):
         for block in list(datablocks):
             if block.users == 0:
                 datablocks.remove(block)
@@ -631,6 +650,25 @@ def add_flag(mats, pole_base, progress):
     add_mesh_object("yellow five-point flag star", star_vertices, star_faces, star_material)
 
 
+def add_soldier(mats, location, scale=1.0, facing=0.0, pose="crouch", progress=0.0, index=0):
+    """A soldier at work: the rigged figure, posed for this moment of the beat
+    (a digger mid-stroke, a rifleman shifting his weight), or the old block
+    silhouette when scenes.figures is "simple"."""
+    if FIGURES != "rigged":
+        return add_soldier_silhouette(mats, location, scale, facing, pose)
+    F = figure_module()
+    tool = "shovel" if pose == "crouch" else "rifle"
+    rig = F.soldier(bpy.context.scene.collection, location, facing - math.pi / 2, f"Soldier{index}", tool, seed=index + 1)
+    rig["root"].scale = (scale * 0.8,) * 3
+    if pose == "crouch":
+        F.dig_pose(rig, 1, (progress * 6.0 + index * 0.37) % 1.0)
+    else:
+        sway = math.sin(progress * math.tau * 2.0 + index)
+        F.pose(rig, 1, spine=3 + 2 * sway, shoulders=(12 + 6 * sway, 10 - 6 * sway), hips=(2 * sway, -2 * sway),
+               head=4 * sway)
+    return rig["root"]
+
+
 def add_soldier_silhouette(mats, location, scale=1.0, facing=0.0, pose="crouch"):
     x, y, z = location
     torso_height = 0.92 * scale
@@ -868,14 +906,16 @@ def build_scene(plan, profile, progress, engine, samples):
             add_smoke_and_dust(mats, progress, [(-3.8, -2.4), (3.5, 2.9)])
             if "công binh" in context_props or "công cụ" in context_props:
                 for index, (x, y) in enumerate([(-4.8, -3.0), (-2.7, -2.0), (3.2, 2.4), (5.1, 3.0)]):
-                    add_soldier_silhouette(mats, (x, y, terrain_height(x, y)), 0.74, facing=0.3 if index < 2 else math.pi - 0.3, pose="crouch")
+                    add_soldier(mats, (x, y, terrain_height(x, y)), 0.74, facing=0.3 if index < 2 else math.pi - 0.3,
+                                pose="crouch", progress=progress, index=index)
         elif action == "capture":
             add_fort(mats, 0.7)
             add_trenches(mats, 4, 1.0)
             flag_x, flag_y = 0.72 * 0.7, 0.58 * 0.7
             add_flag(mats, (flag_x, flag_y, terrain_height(flag_x, flag_y) + 1.1), progress)
             for index, (x, y) in enumerate([(-1.9, -2.4), (2.4, -1.7), (-3.0, 0.5)]):
-                add_soldier_silhouette(mats, (x, y, terrain_height(x, y)), 0.82, facing=math.pi / 2, pose="stand")
+                add_soldier(mats, (x, y, terrain_height(x, y)), 0.82, facing=math.pi / 2, pose="stand",
+                            progress=progress, index=index)
             add_smoke_and_dust(mats, 1 - progress, [(-2.6, 1.8)])
         else:
             add_fort(mats, 0.85)
@@ -887,18 +927,31 @@ def build_scene(plan, profile, progress, engine, samples):
     return scene
 
 
+def render_frame(payload, progress, path):
+    scene = build_scene(
+        payload["plan"], payload["profile"], progress,
+        payload.get("engine", "BLENDER_EEVEE"), payload.get("samples", 16),
+    )
+    scene.render.resolution_x, scene.render.resolution_y = payload.get("resolution", [540, 960])
+    scene.render.resolution_percentage = 100
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+
 def main():
+    global FIGURES
     payload, output_dir = parse_arguments()
     os.makedirs(output_dir, exist_ok=True)
+    FIGURES = payload.get("figures", "rigged")
+    frames = int(payload.get("frames") or 0)
+    if frames > 0:
+        # A continuous take: the beat's action runs from progress 0 to 1.
+        for index in range(frames):
+            progress = index / max(1, frames - 1)
+            render_frame(payload, progress, os.path.join(output_dir, f"frame-{index + 1:04d}.png"))
+        return
     for sample_index, progress in enumerate(payload.get("progressSamples", [0.5])):
-        scene = build_scene(
-            payload["plan"], payload["profile"], progress,
-            payload.get("engine", "BLENDER_EEVEE"), payload.get("samples", 16),
-        )
-        scene.render.resolution_x, scene.render.resolution_y = payload.get("resolution", [540, 960])
-        scene.render.resolution_percentage = 100
-        scene.render.filepath = os.path.join(output_dir, f"sample-{sample_index:02d}.png")
-        bpy.ops.render.render(write_still=True)
+        render_frame(payload, progress, os.path.join(output_dir, f"sample-{sample_index:02d}.png"))
 
 
 if __name__ == "__main__":

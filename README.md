@@ -131,8 +131,10 @@ Kết quả và video là file sinh local, được `.gitignore` bỏ qua.
 
 `renderers/brief-rendering.json` cấu hình Blender làm backend ưu tiên cho brief lịch sử;
 Three.js vẫn dùng cho sơ đồ/preview và là fallback nếu Blender chưa cài. `make:brief` tự
-phát hiện `blender`, render ba ảnh tiến trình cho mỗi beat bằng EEVEE rồi Remotion ghép
-ảnh, chuyển động camera, tiêu đề và tiến độ; FFmpeg tiếp tục mã hoá MP4. Blueprint dùng
+phát hiện `blender` và render mỗi beat thành một cảnh quay liên tục bằng EEVEE (xem
+"Cấu hình chất lượng mặc định" bên dưới); Remotion phát chuỗi khung đó cùng tiêu đề, phụ
+đề và tiến độ; FFmpeg tiếp tục mã hoá MP4. Beat nào có cảnh dựng tay trong
+`renderers/blender-shots.json` (như 7 cảnh Điện Biên Phủ) thì dùng cảnh đó. Blueprint dùng
 scene bản đồ nhìn thẳng từ trên xuống, contour/grid và ký hiệu tuyến; Brace Expand dùng
 diorama địa hình sculpted nhìn phối cảnh thấp, công sự, ánh sáng định hướng và khói bụi.
 Hai profile cũng cấu hình vật liệu, chuyển động, grade và typography riêng.
@@ -156,6 +158,37 @@ npm run brief:blender -- out/brief-style-selection.json lemo
 
 Có thể đặt `BLENDER_BIN=/path/to/blender` nếu Blender không nằm trong `PATH`. Blender
 backend hiện chỉ áp dụng cho brief lịch sử; biểu đồ và nội dung không gian khác giữ Three.js.
+
+### Cấu hình chất lượng mặc định
+
+`opuscraft.config.json` giữ các mức chất lượng mà mọi tiêu đề mới dùng khi chạy
+`make:title` hoặc `make:brief`, nên không cần dặn lại mỗi lần. Sửa file này để đổi mặc
+định lâu dài; đặt biến môi trường để đổi cho một lần chạy.
+
+| Cài đặt | Mặc định | Biến môi trường | Ý nghĩa |
+|---|---|---|---|
+| `scenes.backend` | `auto` | `BRIEF_RENDERER` | `auto` dùng Blender cho brief lịch sử khi có Blender; `blender` hoặc `three` để ép |
+| `scenes.motion` | `continuous` | `OPUSCRAFT_SCENE_MOTION` | `continuous`: mỗi beat là một cảnh quay liên tục, hành động chạy từ đầu đến cuối beat; `stills`: ba ảnh tĩnh như cũ |
+| `scenes.framesPerBeat` | `90` | `OPUSCRAFT_SCENE_FRAMES` | số khung render cho mỗi beat không có cảnh dựng tay; được dàn đều theo độ dài beat |
+| `scenes.resolution` | `[1080, 1920]` | `BLENDER_SHOT_RES` (vd `360x640`) | khung dọc 9:16 |
+| `scenes.samples` | `16` | `BLENDER_SHOT_SAMPLES` | số sample EEVEE |
+| `scenes.figures` | `rigged` | `OPUSCRAFT_FIGURES` | `rigged`: người lính có khung xương (`tools/blender/dbp_figure.py`); `simple`: hình khối cũ |
+| `grade.targetLuma` | `55` | `OPUSCRAFT_TARGET_LUMA` | độ sáng trung bình mà `grade.sh` nâng tới (`EXPOSURE=off` giữ nguyên ảnh render) |
+| `narration.enabled` | `true` | `OPUSCRAFT_TTS` (`off`/`on`) | lồng tiếng; giọng đặt bằng `OPUSCRAFT_TTS_CMD` (xem `docs/narration.md`) |
+| `qa.minScore` | `8` | `OPUSCRAFT_QA_MIN` | điểm tối thiểu mỗi tiêu chí; `make:title` báo lỗi nếu video dưới mức này |
+
+Video luôn ra khung dọc 1080x1920, 30 fps, có phụ đề theo lời dẫn. `OPUSCRAFT_CONFIG=<file>`
+dùng một file cấu hình khác. Xem giá trị đang áp dụng:
+
+```bash
+node tools/quality-config.mjs
+# Bản xem nhanh: độ phân giải thấp, ít sample
+BLENDER_SHOT_RES=360x640 BLENDER_SHOT_SAMPLES=8 npm run make:title -- "Trận Bạch Đằng 938"
+```
+
+Nhân vật người lính được dựng hoàn toàn bằng code trong repo (thân liền một khối có khung
+xương, quân phục, mũ cối lưới lá, ba lô, súng, xẻng), không dùng mô hình bên ngoài nên không
+có ràng buộc giấy phép riêng.
 
 Muốn sửa rồi xem ngay trong trình duyệt:
 

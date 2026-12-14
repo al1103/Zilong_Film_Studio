@@ -47,3 +47,12 @@ test('keyStills picks the first, middle and last frame', () => {
   const frames = Array.from({ length: 90 }, (_, i) => `f${i}`);
   assert.deepEqual(keyStills(frames), ['f0', 'f45', 'f89']);
 });
+
+test('a stretched take spreads over the whole beat instead of holding its last frame', () => {
+  // 90 frames over a 180-frame beat: half speed, and the last frame lands on the beat's end
+  assert.equal(sequenceFrameIndex(90, 0, 180, 30, 30, 'stretch'), 0);
+  assert.equal(sequenceFrameIndex(90, 90, 180, 30, 30, 'stretch'), 45);
+  assert.equal(sequenceFrameIndex(90, 179, 180, 30, 30, 'stretch'), 89);
+  // the natural fit holds the last frame from frame 89 on
+  assert.equal(sequenceFrameIndex(90, 120, 180, 30, 30), 89);
+});

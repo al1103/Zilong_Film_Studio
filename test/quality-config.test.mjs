@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { loadQualityConfig } from '../tools/quality-config.mjs';
+
+test('the repository config sets the quality defaults for every title', () => {
+  const q = loadQualityConfig({ env: {} });
+  assert.deepEqual(q.scenes, {
+    backend: 'auto', motion: 'continuous', framesPerBeat: 90, resolution: [1080, 1920], samples: 16, figures: 'rigged',
+  });
+  assert.equal(q.grade.targetLuma, 55);
+  assert.equal(q.narration.enabled, true);
+  assert.equal(q.qa.minScore, 8);
+});
+
+test('environment variables override one run', () => {
+  const q = loadQualityConfig({
+    env: {
+      BRIEF_RENDERER: 'three', OPUSCRAFT_SCENE_MOTION: 'stills', OPUSCRAFT_SCENE_FRAMES: '48', BLENDER_SHOT_RES: '360x640',
+      BLENDER_SHOT_SAMPLES: '8', OPUSCRAFT_FIGURES: 'simple', OPUSCRAFT_TARGET_LUMA: '60', OPUSCRAFT_TTS: 'off', OPUSCRAFT_QA_MIN: '9',
+    },
+  });
+  assert.deepEqual(q.scenes, {
+    backend: 'three', motion: 'stills', framesPerBeat: 48, resolution: [360, 640], samples: 8, figures: 'simple',
+  });
+  assert.equal(q.grade.targetLuma, 60);
+  assert.equal(q.narration.enabled, false);
+  assert.equal(q.qa.minScore, 9);
+});
+
+test('a config file can turn narration off and OPUSCRAFT_TTS=on turns it back on', () => {
+  const file = { narration: { enabled: false } };
+  assert.equal(loadQualityConfig({ env: {}, file }).narration.enabled, false);
+  assert.equal(loadQualityConfig({ env: { OPUSCRAFT_TTS: 'on' }, file }).narration.enabled, true);
+});
+
+test('bad values are refused with the setting named', () => {
+  assert.throws(() => loadQualityConfig({ env: { BLENDER_SHOT_RES: '360' } }), /BLENDER_SHOT_RES/);
+  assert.throws(() => loadQualityConfig({ env: { OPUSCRAFT_SCENE_MOTION: 'loop' } }), /OPUSCRAFT_SCENE_MOTION/);
+  assert.throws(() => loadQualityConfig({ env: { OPUSCRAFT_SCENE_FRAMES: '0' } }), /OPUSCRAFT_SCENE_FRAMES/);
+});

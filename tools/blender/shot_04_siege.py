@@ -150,7 +150,7 @@ def build():
     q = p + lateral(d) * 1.05
     sentry = P.soldier(action, (q.x, q.y, floor(q)), math.atan2(d.y, d.x) - math.pi / 2 + 0.6, 'Sentry', 'rifle', seed=1)
     for f in (1, LAST):
-        P.pose(sentry, f, spine=-12, shoulders=(30, 45), hips=(84, 78), height=0.3,
+        P.pose(sentry, f, spine=-12, shoulders=(30, 45), hips=(115, 125), knees=(-140, -135), height=0.28,
                spine_twist=6 * math.sin(f * 0.07))
 
     # a porter coming back down the trench along the right wall with a crate
