@@ -12,7 +12,8 @@
     "targetLuma": 55
   },
   "narration": {
-    "enabled": true
+    "enabled": true,
+    "noVoiceCut": true
   },
   "qa": {
     "minScore": 8,
