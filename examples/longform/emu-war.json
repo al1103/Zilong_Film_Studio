@@ -1,0 +1,2310 @@
+{
+ "name": "emu-war",
+ "title": "The Great Emu War",
+ "genre": "longform",
+ "format": "long",
+ "style": "comic-history",
+ "brief": "Long-form OverSimplified-style history film (16:9) of the 1932 Emu War in Western Australia, from SCRIPT_EmuWar_full.md with the facts checked (docs/longform.md, examples/longform/emu-war.facts.md).",
+ "publish": {
+  "title": "The Great Emu War: when Australia lost to birds",
+  "description": "In 1932 the Australian Army sent two Lewis guns and 10,000 rounds against about 20,000 emus in Western Australia. What happened next, with the facts checked: the dam ambush, the truck, Meredith’s tank quote, and the bounty system that actually worked.\n\nStaged gags are marked as gags; the score card and the \"Sent from my iPhone\" note are jokes, not historical documents.",
+  "tags": [
+   "Emu War",
+   "Great Emu War",
+   "Australian history",
+   "1932",
+   "Western Australia",
+   "animated history",
+   "emus"
+  ],
+  "thumbnails": [
+   {
+    "text": "BIRDS WON",
+    "at": 3.0
+   },
+   {
+    "text": "GUN JAMMED",
+    "at": 0
+   },
+   {
+    "text": "10 ROUNDS PER BIRD",
+    "at": 0
+   }
+  ]
+ },
+ "comic": {
+  "sides": {
+   "A": {
+    "name": "Army",
+    "instrument": "brass"
+   },
+   "B": {
+    "name": "Emus",
+    "instrument": "drums"
+   },
+   "C": {
+    "name": "Farmers",
+    "instrument": "strings"
+   },
+   "D": {
+    "name": "Government",
+    "instrument": "brass"
+   }
+  },
+  "cast": {
+   "meredith": {
+    "side": "A",
+    "name": "the artillery major in command",
+    "puppet": {
+     "look": "an Australian Army artillery major of 1932 in a khaki service uniform with a Sam Browne belt and a peaked officer’s cap, a neat moustache and a serious, proud face; the hat piece is the peaked cap"
+    }
+   },
+   "soldier": {
+    "side": "A",
+    "name": "an army gunner",
+    "puppet": {
+     "look": "an Australian Army gunner of 1932 in a plain khaki uniform with puttees and boots, a slouch hat with the brim turned up on one side; the hat piece is the slouch hat"
+    }
+   },
+   "emu": {
+    "side": "B",
+    "kind": "bird",
+    "name": "an emu",
+    "puppet": {
+     "look": "a cartoon emu with shaggy grey-brown feathers, a small blue-grey face with big round eyes and a short dark beak, long grey legs"
+    }
+   },
+   "general": {
+    "side": "B",
+    "kind": "bird",
+    "name": "the leader of the emus",
+    "puppet": {
+     "look": "the leader of the emus: a bigger cartoon emu with glossy black plumage, narrowed proud eyes and one ruffled scar of feathers on the cheek; the crest piece is a tall black tuft of head feathers"
+    }
+   },
+   "farmer": {
+    "side": "C",
+    "name": "a wheat farmer who used to be a soldier",
+    "puppet": {
+     "look": "a Western Australian wheat farmer of the 1930s who used to be a soldier: a sun-worn face, rolled-up shirt sleeves, braces, dusty trousers and work boots; the hat piece is a wide-brimmed felt hat"
+    }
+   },
+   "pearce": {
+    "side": "D",
+    "name": "the Minister of Defence",
+    "puppet": {
+     "look": "a 1930s government minister in a dark three-piece suit with a watch chain, white hair and a white moustache; the hat piece is a black homburg hat"
+    }
+   },
+   "teacher_a": {
+    "name": "a history teacher",
+    "puppet": {
+     "look": "a cheerful history teacher with round glasses, a tweed jacket and a bow tie; the hat piece is a flat tweed cap"
+    }
+   },
+   "teacher_b": {
+    "name": "a second history teacher",
+    "puppet": {
+     "look": "a dry, sarcastic history teacher with a pencil behind the ear, a knitted cardigan over a shirt and tie; the hat piece is a beret"
+    }
+   }
+  },
+  "credits": "Sources: Wikipedia \"Emu War\" and its references; facts in examples/longform/emu-war.facts.md",
+  "legend": true,
+  "panels": [
+   {
+    "id": "aus",
+    "kind": "atlas",
+    "center": [
+     134.0,
+     -27.0
+    ],
+    "spanDeg": 36,
+    "labels": [
+     [
+      "Australia",
+      64,
+      [
+       134.0,
+       -24.0
+      ]
+     ],
+     [
+      "Indian Ocean",
+      34,
+      [
+       104.0,
+       -24.0
+      ]
+     ],
+     [
+      "Pacific Ocean",
+      34,
+      [
+       162.0,
+       -30.0
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Perth",
+      [
+       115.86,
+       -31.95
+      ],
+      "below"
+     ],
+     [
+      "Canberra",
+      [
+       149.13,
+       -35.28
+      ],
+      "below"
+     ]
+    ],
+    "compass": [
+     2040,
+     230
+    ],
+    "scaleBar": [
+     90,
+     1120
+    ]
+   },
+   {
+    "id": "wheatbelt",
+    "kind": "atlas",
+    "center": [
+     117.4,
+     -31.2
+    ],
+    "spanDeg": 4.0,
+    "labels": [
+     [
+      "Western Australia",
+      46,
+      [
+       117.9,
+       -32.65
+      ]
+     ],
+     [
+      "Indian Ocean",
+      36,
+      [
+       114.2,
+       -31.4
+      ]
+     ],
+     [
+      "Wheatbelt",
+      40,
+      [
+       117.2,
+       -30.05
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Perth",
+      [
+       115.86,
+       -31.95
+      ],
+      "below"
+     ],
+     [
+      "Campion",
+      [
+       118.5,
+       -31.03
+      ],
+      "right"
+     ]
+    ],
+    "compass": [
+     2040,
+     230
+    ],
+    "scaleBar": [
+     90,
+     1120
+    ]
+   },
+   {
+    "id": "classroom",
+    "kind": "scene",
+    "indoor": true,
+    "image": "emu-war-classroom.png",
+    "props": [
+     {
+      "kind": "screen",
+      "at": [
+       0.5,
+       0.36
+      ],
+      "w": 0.4,
+      "h": 0.42
+     },
+     {
+      "kind": "shelf",
+      "at": [
+       0.09,
+       0.8
+      ],
+      "w": 0.13,
+      "h": 0.5
+     },
+     {
+      "kind": "shelf",
+      "at": [
+       0.91,
+       0.8
+      ],
+      "w": 0.13,
+      "h": 0.5
+     }
+    ]
+   },
+   {
+    "id": "farm",
+    "kind": "scene",
+    "horizon": 0.52,
+    "image": "emu-war-farm.png",
+    "props": [
+     {
+      "kind": "hill",
+      "at": [
+       0.18,
+       0.52
+      ],
+      "w": 0.5,
+      "h": 0.08
+     },
+     {
+      "kind": "fence",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "w": 0.95,
+      "h": 0.07,
+      "posts": 10
+     },
+     {
+      "kind": "wheat",
+      "at": [
+       0.5,
+       0.97
+      ],
+      "w": 1.1,
+      "h": 0.2
+     }
+    ]
+   },
+   {
+    "id": "office",
+    "kind": "scene",
+    "indoor": true,
+    "image": "emu-war-office.png",
+    "props": [
+     {
+      "kind": "window",
+      "at": [
+       0.78,
+       0.34
+      ],
+      "w": 0.22,
+      "h": 0.3
+     },
+     {
+      "kind": "shelf",
+      "at": [
+       0.11,
+       0.8
+      ],
+      "w": 0.14,
+      "h": 0.52
+     },
+     {
+      "kind": "desk",
+      "at": [
+       0.62,
+       0.92
+      ],
+      "w": 0.36,
+      "h": 0.22
+     }
+    ]
+   },
+   {
+    "id": "ridge",
+    "kind": "scene",
+    "dark": true,
+    "horizon": 0.66,
+    "image": "emu-war-ridge.png",
+    "props": [
+     {
+      "kind": "hill",
+      "at": [
+       0.55,
+       0.7
+      ],
+      "w": 0.7,
+      "h": 0.16
+     }
+    ]
+   },
+   {
+    "id": "scrub",
+    "kind": "scene",
+    "horizon": 0.5,
+    "image": "emu-war-scrub.png",
+    "props": [
+     {
+      "kind": "hill",
+      "at": [
+       0.75,
+       0.5
+      ],
+      "w": 0.6,
+      "h": 0.07
+     },
+     {
+      "kind": "bush",
+      "at": [
+       0.14,
+       0.86
+      ],
+      "w": 0.26,
+      "h": 0.13
+     },
+     {
+      "kind": "bush",
+      "at": [
+       0.86,
+       0.84
+      ],
+      "w": 0.24,
+      "h": 0.12
+     }
+    ]
+   },
+   {
+    "id": "dam",
+    "kind": "scene",
+    "horizon": 0.5,
+    "image": "emu-war-dam.png",
+    "props": [
+     {
+      "kind": "water",
+      "at": [
+       0.56,
+       0.66
+      ],
+      "w": 0.5,
+      "h": 0.15
+     },
+     {
+      "kind": "bush",
+      "at": [
+       0.12,
+       0.86
+      ],
+      "w": 0.24,
+      "h": 0.12
+     }
+    ]
+   },
+   {
+    "id": "road",
+    "kind": "scene",
+    "horizon": 0.55,
+    "image": "emu-war-road.png",
+    "props": [
+     {
+      "kind": "hill",
+      "at": [
+       0.3,
+       0.55
+      ],
+      "w": 0.6,
+      "h": 0.08
+     },
+     {
+      "kind": "fence",
+      "at": [
+       0.5,
+       0.66
+      ],
+      "w": 1.1,
+      "h": 0.07,
+      "posts": 12
+     }
+    ]
+   },
+   {
+    "id": "podium",
+    "kind": "scene",
+    "indoor": true,
+    "sky": [
+     214,
+     196,
+     160
+    ],
+    "image": "emu-war-podium.png",
+    "props": [
+     {
+      "kind": "desk",
+      "at": [
+       0.5,
+       0.96
+      ],
+      "w": 0.22,
+      "h": 0.26
+     }
+    ]
+   },
+   {
+    "id": "stage",
+    "kind": "scene",
+    "indoor": true,
+    "sky": [
+     62,
+     52,
+     42
+    ],
+    "ground": [
+     62,
+     52,
+     42
+    ],
+    "horizon": 0.99
+   }
+  ],
+  "ending": {
+   "do": "none",
+   "hold": 1.2
+  }
+ },
+ "beats": [
+  {
+   "act": 0,
+   "scene": "T3",
+   "role": "hook",
+   "narration": "In 1932, Australia sent machine guns against an army of birds. It sent an artillery major, two Lewis guns, a newsreel cameraman and 10,000 rounds of ammunition. The enemy could not fly. The enemy did not care. And, by most accounts, the enemy won.",
+   "say": "In nineteen thirty two, Australia sent machine guns against an army of birds. It sent an artillery major, two Lewis guns, a newsreel cameraman and ten thousand rounds of ammunition. The enemy could not fly. The enemy did not care. And, by most accounts, the enemy won.",
+   "durationSeconds": 14,
+   "camera": {
+    "panel": "aus",
+    "enter": "page",
+    "zoom": [
+     1.0,
+     1.6
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.33,
+      0.62
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1932",
+     "at": 0.0,
+     "until": 13.6
+    },
+    {
+     "do": "pin",
+     "text": "Campion",
+     "where": [
+      118.5,
+      -31.03
+     ],
+     "at": 2.2,
+     "until": 13.6
+    },
+    {
+     "do": "number",
+     "text": "10,000",
+     "sub": "rounds",
+     "where": [
+      128.0,
+      -21.0
+     ],
+     "at": 6.0,
+     "compare": "about a hundred Lewis gun drums",
+     "until": 10.0
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      124.0,
+      -29.5
+     ],
+     "at": 10.5,
+     "act": "cheer",
+     "size": 240
+    }
+   ]
+  },
+  {
+   "act": 0,
+   "scene": "T7",
+   "role": "reveal",
+   "narration": "This is the Great Emu War.",
+   "say": "This is the Great Emu War.",
+   "durationSeconds": 8,
+   "camera": {
+    "panel": "stage",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "title",
+     "text": "The Great Emu War",
+     "sub": "Western Australia, 1932",
+     "at": 0.3,
+     "y": 0.42,
+     "until": 7.6
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      0.84,
+      0.98
+     ],
+     "at": 2.4,
+     "act": "point",
+     "size": 520,
+     "face": "left",
+     "then": [
+      {
+       "at": 4.0,
+       "act": "cheer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 1,
+   "scene": "T2",
+   "role": "reveal",
+   "narration": "Let's back up a bit. After the First World War, Australia had a lot of two things: soldiers coming home who needed work, and land in the west that nobody was farming. The government had an idea that sounded brilliant on paper. Put the two together.",
+   "say": "Let's back up a bit. After the First World War, Australia had a lot of two things: soldiers coming home who needed work, and land in the west that nobody was farming. The government had an idea that sounded brilliant on paper. Put the two together.",
+   "durationSeconds": 25,
+   "camera": {
+    "panel": "classroom",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "teacher_a",
+     "where": [
+      0.2,
+      0.95
+     ],
+     "at": 0.0,
+     "act": "point",
+     "size": 460,
+     "target": [
+      0.5,
+      0.36
+     ],
+     "then": [
+      {
+       "at": 9.0,
+       "act": "cheer"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "teacher_b",
+     "where": [
+      0.8,
+      0.95
+     ],
+     "at": 0.0,
+     "act": "stand",
+     "size": 460,
+     "face": "left",
+     "then": [
+      {
+       "at": 6.0,
+       "act": "shrug"
+      },
+      {
+       "at": 13.0,
+       "act": "point",
+       "target": [
+        0.5,
+        0.36
+       ]
+      }
+     ]
+    },
+    {
+     "do": "slip",
+     "text": "Soldier Settlement Scheme",
+     "at": 12.5,
+     "until": 24.6
+    }
+   ]
+  },
+  {
+   "act": 1,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "Large numbers of veterans were given blocks of land in Western Australia and told to grow wheat. A lot of that land was marginal: dry, remote and, to put it politely, not great. Some of them, I like to imagine, still saluted the plough every morning.",
+   "say": "Large numbers of veterans were given blocks of land in Western Australia and told to grow wheat. A lot of that land was marginal: dry, remote and, to put it politely, not great. Some of them, I like to imagine, still saluted the plough every morning.",
+   "durationSeconds": 25,
+   "camera": {
+    "panel": "farm",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "Wheatbelt, Western Australia",
+     "at": 0.4,
+     "until": 24.6
+    },
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      0.3,
+      0.92
+     ],
+     "at": 1.0,
+     "act": "stand",
+     "size": 460
+    },
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      0.62,
+      0.9
+     ],
+     "at": 2.2,
+     "act": "cheer",
+     "size": 430,
+     "face": "left",
+     "then": [
+      {
+       "at": 8.0,
+       "act": "shrug"
+      },
+      {
+       "at": 13.5,
+       "act": "point",
+       "target": [
+        0.9,
+        0.3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 1,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "Then in 1929 the Great Depression hit, and the price of wheat fell through the floor. The government told the farmers to grow even more wheat, and promised subsidies to help them through. The subsidies never came.",
+   "say": "Then in nineteen twenty nine the Great Depression hit, and the price of wheat fell through the floor. The government told the farmers to grow even more wheat, and promised subsidies to help them through. The subsidies never came.",
+   "durationSeconds": 25,
+   "camera": {
+    "panel": "office",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "stamp",
+     "text": "1929",
+     "where": [
+      0.22,
+      0.24
+     ],
+     "at": 0.8,
+     "until": 24.6
+    },
+    {
+     "do": "arrow",
+     "side": "D",
+     "from": [
+      0.32,
+      0.2
+     ],
+     "to": [
+      0.48,
+      0.62
+     ],
+     "widthKm": 3,
+     "label": "Wheat price",
+     "at": 2.0
+    },
+    {
+     "do": "puppet",
+     "who": "pearce",
+     "where": [
+      0.62,
+      0.92
+     ],
+     "at": 4.5,
+     "act": "point",
+     "size": 470,
+     "face": "left",
+     "then": [
+      {
+       "at": 9.0,
+       "act": "cheer"
+      },
+      {
+       "at": 13.0,
+       "act": "shrug"
+      }
+     ]
+    },
+    {
+     "do": "slip",
+     "text": "Subsidies: never arrived",
+     "at": 13.5,
+     "until": 24.6
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "scene": "T3",
+   "role": "reveal",
+   "narration": "And then, in late 1932, the emus arrived. Emus migrate after their breeding season, from inland towards the coast. That year around 20,000 of them found something wonderful on the way: cleared land, water for the stock and endless fields of wheat.",
+   "say": "And then, in late nineteen thirty two, the emus arrived. Emus migrate after their breeding season, from inland towards the coast. That year around twenty thousand of them found something wonderful on the way: cleared land, water for the stock and endless fields of wheat.",
+   "durationSeconds": 28,
+   "camera": {
+    "panel": "wheatbelt",
+    "enter": "cut",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.58,
+      0.48
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "route",
+     "side": "B",
+     "style": "march",
+     "at": 2.0,
+     "until": 8.0,
+     "path": [
+      [
+       121.4,
+       -29.6
+      ],
+      [
+       120.0,
+       -30.4
+      ],
+      [
+       118.9,
+       -30.9
+      ],
+      [
+       118.0,
+       -31.3
+      ],
+      [
+       116.9,
+       -31.6
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "20,000",
+     "sub": "emus",
+     "where": [
+      120.0,
+      -32.2
+     ],
+     "at": 8.6,
+     "compare": "about a packed basketball arena",
+     "until": 14.0
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      118.7,
+      -30.8
+     ],
+     "at": 4.0,
+     "act": "stand",
+     "size": 230
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      118.2,
+      -31.15
+     ],
+     "at": 5.0,
+     "act": "cheer",
+     "size": 210
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      119.5,
+      -31.2
+     ],
+     "at": 6.0,
+     "act": "point",
+     "size": 250,
+     "target": [
+      117.0,
+      -31.5
+     ]
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "They ate the wheat, trampled whatever they didn't eat, and pushed straight through the fences, leaving big gaps for the rabbits to come in and finish the job. For men who had survived the trenches, this was the last straw.",
+   "say": "They ate the wheat, trampled whatever they didn't eat, and pushed straight through the fences, leaving big gaps for the rabbits to come in and finish the job. For men who had survived the trenches, this was the last straw.",
+   "durationSeconds": 22,
+   "camera": {
+    "panel": "farm",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.2,
+      0.9
+     ],
+     "at": 0.3,
+     "act": "cheer",
+     "size": 420
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.45,
+      0.88
+     ],
+     "at": 1.2,
+     "act": "stand",
+     "size": 400
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.66,
+      0.92
+     ],
+     "at": 2.0,
+     "act": "cheer",
+     "size": 430,
+     "face": "left"
+    },
+    {
+     "do": "blot",
+     "colour": "mud",
+     "where": [
+      0.5,
+      0.86
+     ],
+     "radiusKm": 9,
+     "at": 4.0
+    },
+    {
+     "do": "slip",
+     "text": "...and then, rabbits",
+     "at": 8.0,
+     "until": 21.6
+    },
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      0.88,
+      0.94
+     ],
+     "at": 10.5,
+     "act": "shock",
+     "size": 460,
+     "face": "left",
+     "then": [
+      {
+       "at": 14.0,
+       "act": "angry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "scene": "T6",
+   "role": "reveal",
+   "narration": "And somewhere in the crowd stood the bird who would become the Australian Army's worst nightmare. Let's call him the General.",
+   "say": "And somewhere in the crowd stood the bird who would become the Australian Army's worst nightmare. Let's call him the General.",
+   "durationSeconds": 14,
+   "camera": {
+    "panel": "ridge",
+    "enter": "cut",
+    "zoom": [
+     1.0,
+     1.7
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.55,
+      0.42
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      0.55,
+      0.66
+     ],
+     "at": 0.4,
+     "act": "stand",
+     "size": 560,
+     "face": "left",
+     "then": [
+      {
+       "at": 7.0,
+       "act": "angry"
+      }
+     ]
+    },
+    {
+     "do": "slip",
+     "text": "The General",
+     "at": 7.2,
+     "until": 13.6
+    }
+   ]
+  },
+  {
+   "act": 3,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "So the ex-soldiers sent a deputation to the Minister of Defence, Sir George Pearce. Their pitch was simple. We used machine guns in the war. The emus are many, they are fast, and frankly they are rude. Please send machine guns.",
+   "say": "So the ex soldiers sent a deputation to the Minister of Defence, Sir George Pearce. Their pitch was simple. We used machine guns in the war. The emus are many, they are fast, and frankly they are rude. Please send machine guns.",
+   "durationSeconds": 24,
+   "camera": {
+    "panel": "office",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "pearce",
+     "where": [
+      0.64,
+      0.92
+     ],
+     "at": 0.2,
+     "act": "stand",
+     "size": 470,
+     "face": "left"
+    },
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      0.28,
+      0.94
+     ],
+     "at": 1.5,
+     "act": "angry",
+     "size": 470,
+     "then": [
+      {
+       "at": 10.0,
+       "act": "point",
+       "target": [
+        0.64,
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "do": "slip",
+     "text": "Give us machine guns. Sent from my iPhone",
+     "at": 14.0,
+     "until": 23.6
+    }
+   ]
+  },
+  {
+   "act": 3,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "Pearce said yes. Partly to help the farmers. Partly because, as he saw it, the birds would make good target practice. And partly, some historians argue, because the government wanted to be seen helping Western Australia's farmers while people there were talking about leaving the federation. So a cameraman from Fox Movietone came along to film it all.",
+   "say": "Pearce said yes. Partly to help the farmers. Partly because, as he saw it, the birds would make good target practice. And partly, some historians argue, because the government wanted to be seen helping Western Australia's farmers while people there were talking about leaving the federation. So a cameraman from Fox Movietone came along to film it all.",
+   "durationSeconds": 24,
+   "camera": {
+    "panel": "office",
+    "enter": "stay"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "pearce",
+     "where": [
+      0.64,
+      0.92
+     ],
+     "at": 0.0,
+     "act": "cheer",
+     "size": 470,
+     "face": "left",
+     "enter": "none",
+     "then": [
+      {
+       "at": 8.0,
+       "act": "point",
+       "target": [
+        0.2,
+        0.4
+       ]
+      },
+      {
+       "at": 15.0,
+       "act": "shrug"
+      }
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Approved",
+     "where": [
+      0.3,
+      0.4
+     ],
+     "at": 1.2,
+     "until": 23.6
+    },
+    {
+     "do": "slip",
+     "text": "Fox Movietone is filming",
+     "at": 18.0,
+     "until": 23.6
+    }
+   ]
+  },
+  {
+   "act": 4,
+   "scene": "T3",
+   "role": "reveal",
+   "narration": "In command was Major G.P.W. Meredith of the Royal Australian Artillery, with Sergeant S. McMurray and Gunner J. O'Halloran. Their kit: two Lewis guns and 10,000 rounds of ammunition, and total confidence.",
+   "say": "In command was Major G P W Meredith of the Royal Australian Artillery, with Sergeant S McMurray and Gunner J O'Halloran. Their kit: two Lewis guns and ten thousand rounds of ammunition, and total confidence.",
+   "durationSeconds": 20,
+   "camera": {
+    "panel": "wheatbelt",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      116.2,
+      -32.2
+     ],
+     "at": 0.3,
+     "act": "point",
+     "size": 260,
+     "target": [
+      118.5,
+      -31.03
+     ]
+    },
+    {
+     "do": "route",
+     "side": "A",
+     "style": "march",
+     "at": 2.0,
+     "until": 7.5,
+     "path": [
+      [
+       115.86,
+       -31.95
+      ],
+      [
+       116.6,
+       -31.8
+      ],
+      [
+       117.5,
+       -31.4
+      ],
+      [
+       118.5,
+       -31.03
+      ]
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "soldier",
+     "where": [
+      116.9,
+      -32.4
+     ],
+     "at": 1.0,
+     "act": "stand",
+     "size": 230
+    },
+    {
+     "do": "number",
+     "text": "2",
+     "sub": "Lewis guns",
+     "where": [
+      120.0,
+      -32.3
+     ],
+     "at": 9.0,
+     "until": 13.0
+    },
+    {
+     "do": "number",
+     "text": "10,000",
+     "sub": "rounds",
+     "where": [
+      120.0,
+      -29.9
+     ],
+     "at": 13.5,
+     "until": 18.0
+    }
+   ]
+  },
+  {
+   "act": 4,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "The operation was meant to start in October. Then it rained, and the rain scattered the emus over a much wider area. Even the weather wanted no part of this. It wasn't until the 2nd of November that the shooting began.",
+   "say": "The operation was meant to start in October. Then it rained, and the rain scattered the emus over a much wider area. Even the weather wanted no part of this. It wasn't until the second of November that the shooting began.",
+   "durationSeconds": 18,
+   "camera": {
+    "panel": "scrub",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "rain",
+     "at": 0.2,
+     "until": 9.0
+    },
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      0.35,
+      0.92
+     ],
+     "at": 0.5,
+     "act": "slump",
+     "size": 460
+    },
+    {
+     "do": "puppet",
+     "who": "soldier",
+     "where": [
+      0.6,
+      0.92
+     ],
+     "at": 1.2,
+     "act": "slump",
+     "size": 430
+    },
+    {
+     "do": "tag",
+     "text": "2 Nov 1932",
+     "at": 11.0,
+     "until": 17.6
+    }
+   ]
+  },
+  {
+   "act": 5,
+   "scene": "T4",
+   "role": "reveal",
+   "narration": "Day one. Near Campion, the soldiers spotted about 50 emus. Unfortunately, the birds were well out of range. So local settlers tried to herd them towards the guns.",
+   "say": "Day one. Near Campion, the soldiers spotted about fifty emus. Unfortunately, the birds were well out of range. So local settlers tried to herd them towards the guns.",
+   "durationSeconds": 18,
+   "camera": {
+    "panel": "scrub",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "soldier",
+     "where": [
+      0.16,
+      0.95
+     ],
+     "at": 0.0,
+     "act": "point",
+     "size": 420,
+     "target": [
+      0.8,
+      0.5
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.72,
+      0.56
+     ],
+     "at": 2.0,
+     "act": "stand",
+     "size": 150,
+     "face": "left"
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.8,
+      0.55
+     ],
+     "at": 2.4,
+     "act": "cheer",
+     "size": 140,
+     "face": "left"
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.88,
+      0.57
+     ],
+     "at": 2.8,
+     "act": "stand",
+     "size": 150,
+     "face": "left"
+    },
+    {
+     "do": "slip",
+     "text": "Day 1: about 50 emus",
+     "at": 4.0,
+     "until": 17.6
+    },
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      0.5,
+      0.9
+     ],
+     "at": 10.0,
+     "act": "point",
+     "size": 420,
+     "target": [
+      0.8,
+      0.55
+     ]
+    }
+   ]
+  },
+  {
+   "act": 5,
+   "scene": "T4",
+   "role": "reveal",
+   "narration": "The emus split into small groups and ran in every direction. The first volley did nothing; a second brought down a few. And so the army learned its first lesson of the war, though not its last: emus do not line up to be shot. A machine gun loves a big, slow crowd standing still. Emus are none of those things.",
+   "say": "The emus split into small groups and ran in every direction. The first volley did nothing; a second brought down a few. And so the army learned its first lesson of the war, though not its last: emus do not line up to be shot. A machine gun loves a big, slow crowd standing still. Emus are none of those things.",
+   "durationSeconds": 26,
+   "camera": {
+    "panel": "scrub",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.3,
+      0.9
+     ],
+     "at": 0.2,
+     "act": "cheer",
+     "size": 380,
+     "until": 3.0
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.55,
+      0.88
+     ],
+     "at": 0.6,
+     "act": "stand",
+     "size": 360,
+     "face": "left",
+     "until": 3.6
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.78,
+      0.9
+     ],
+     "at": 1.0,
+     "act": "cheer",
+     "size": 380,
+     "until": 4.2
+    },
+    {
+     "do": "stamp",
+     "text": "Missed",
+     "where": [
+      0.5,
+      0.35
+     ],
+     "at": 4.6,
+     "until": 25.6
+    },
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      0.22,
+      0.94
+     ],
+     "at": 6.0,
+     "act": "shock",
+     "size": 460,
+     "then": [
+      {
+       "at": 13.0,
+       "act": "shrug"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      0.8,
+      0.9
+     ],
+     "at": 16.0,
+     "act": "stand",
+     "size": 440,
+     "face": "left",
+     "then": [
+      {
+       "at": 18.0,
+       "act": "cheer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 6,
+   "scene": "T6",
+   "role": "reveal",
+   "narration": "Two days later, on the 4th of November, Meredith's men set an ambush by a dam where more than 1,000 emus came to drink. They waited until the birds were close. And Major Meredith, I like to imagine, said something very serious, like: this time, they won't get away.",
+   "say": "Two days later, on the fourth of November, Meredith's men set an ambush by a dam where more than a thousand emus came to drink. They waited until the birds were close. And Major Meredith, I like to imagine, said something very serious, like: this time, they won't get away.",
+   "durationSeconds": 22,
+   "camera": {
+    "panel": "dam",
+    "enter": "cut",
+    "zoom": [
+     1.0,
+     1.9
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.18,
+      0.55
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.5,
+      0.64
+     ],
+     "at": 0.0,
+     "act": "stand",
+     "size": 200
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.62,
+      0.62
+     ],
+     "at": 0.4,
+     "act": "stand",
+     "size": 190,
+     "face": "left"
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.74,
+      0.65
+     ],
+     "at": 0.8,
+     "act": "cheer",
+     "size": 200,
+     "face": "left"
+    },
+    {
+     "do": "number",
+     "text": "1,000+",
+     "sub": "emus at the dam",
+     "where": [
+      0.5,
+      0.24
+     ],
+     "at": 3.0,
+     "compare": "about two full jumbo jets",
+     "until": 8.0
+    },
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      0.16,
+      0.96
+     ],
+     "at": 9.0,
+     "act": "angry",
+     "size": 480
+    }
+   ]
+  },
+  {
+   "act": 6,
+   "scene": "T4",
+   "role": "reveal",
+   "narration": "The guns opened fire. Twelve birds went down. Then the gun jammed, and the rest of the flock vanished into the scrub. Score after round two: the humans had a point on the board, and the emus still had almost all of their army.",
+   "say": "The guns opened fire. Twelve birds went down. Then the gun jammed, and the rest of the flock vanished into the scrub. Score after round two: the humans had a point on the board, and the emus still had almost all of their army.",
+   "durationSeconds": 20,
+   "camera": {
+    "panel": "dam",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "soldier",
+     "where": [
+      0.18,
+      0.95
+     ],
+     "at": 0.0,
+     "act": "point",
+     "size": 440,
+     "target": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.55,
+      0.64
+     ],
+     "at": 0.0,
+     "act": "stand",
+     "size": 200,
+     "until": 5.0,
+     "enter": "none"
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.7,
+      0.64
+     ],
+     "at": 0.0,
+     "act": "cheer",
+     "size": 200,
+     "face": "left",
+     "until": 5.6,
+     "enter": "none"
+    },
+    {
+     "do": "stamp",
+     "text": "Gun jammed",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "at": 3.4,
+     "until": 19.6
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      0.86,
+      0.62
+     ],
+     "at": 6.5,
+     "act": "point",
+     "size": 230,
+     "face": "right",
+     "target": [
+      1.0,
+      0.5
+     ],
+     "until": 10.5
+    }
+   ]
+  },
+  {
+   "act": 7,
+   "scene": "T3",
+   "role": "reveal",
+   "narration": "Army observers noticed something odd. Each mob now seemed to have its own leader: a big, black-plumed bird about six feet tall, who kept watch while the others ate and signalled when to run. Years later the ornithologist Dominic Serventy put it this way: the Emu command had evidently ordered guerrilla tactics.",
+   "say": "Army observers noticed something odd. Each mob now seemed to have its own leader: a big, black plumed bird about six feet tall, who kept watch while the others ate and signalled when to run. Years later the ornithologist Dominic Serventy put it this way: the Emu command had evidently ordered guerrilla tactics.",
+   "durationSeconds": 26,
+   "camera": {
+    "panel": "wheatbelt",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "arrow",
+     "side": "B",
+     "from": [
+      118.5,
+      -31.03
+     ],
+     "to": [
+      119.6,
+      -30.3
+     ],
+     "widthKm": 9,
+     "at": 1.0
+    },
+    {
+     "do": "arrow",
+     "side": "B",
+     "from": [
+      118.5,
+      -31.03
+     ],
+     "to": [
+      119.7,
+      -31.6
+     ],
+     "widthKm": 9,
+     "at": 1.8
+    },
+    {
+     "do": "arrow",
+     "side": "B",
+     "from": [
+      118.5,
+      -31.03
+     ],
+     "to": [
+      117.4,
+      -30.4
+     ],
+     "widthKm": 9,
+     "at": 2.6
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      119.6,
+      -30.95
+     ],
+     "at": 4.0,
+     "act": "stand",
+     "size": 240
+    },
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      116.4,
+      -32.1
+     ],
+     "at": 7.0,
+     "act": "shrug",
+     "size": 260
+    },
+    {
+     "do": "slip",
+     "text": "\"Guerrilla tactics\" (Serventy)",
+     "at": 16.0,
+     "until": 25.6
+    }
+   ]
+  },
+  {
+   "act": 7,
+   "scene": "T4",
+   "role": "reveal",
+   "narration": "So Meredith mounted a gun on a truck and went after them. The problem: an emu can sprint at around 50 kilometres an hour, the ground was rough, and nobody hits anything from a truck bouncing like a spring. The truck couldn't keep up, and the gunner couldn't fire a single shot.",
+   "say": "So Meredith mounted a gun on a truck and went after them. The problem: an emu can sprint at around fifty kilometres an hour, the ground was rough, and nobody hits anything from a truck bouncing like a spring. The truck couldn't keep up, and the gunner couldn't fire a single shot.",
+   "durationSeconds": 22,
+   "camera": {
+    "panel": "road",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.85,
+      0.92
+     ],
+     "at": 0.3,
+     "act": "cheer",
+     "size": 420,
+     "face": "right",
+     "until": 6.0
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.7,
+      0.9
+     ],
+     "at": 0.8,
+     "act": "stand",
+     "size": 400,
+     "face": "right",
+     "until": 6.6
+    },
+    {
+     "do": "number",
+     "text": "50 km/h",
+     "sub": "an emu sprinting",
+     "where": [
+      0.5,
+      0.25
+     ],
+     "at": 5.0,
+     "until": 10.0
+    },
+    {
+     "do": "puppet",
+     "who": "soldier",
+     "where": [
+      0.25,
+      0.94
+     ],
+     "at": 7.0,
+     "act": "shock",
+     "size": 440,
+     "then": [
+      {
+       "at": 13.0,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      0.45,
+      0.94
+     ],
+     "at": 13.5,
+     "act": "shrug",
+     "size": 460
+    }
+   ]
+  },
+  {
+   "act": 7,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "Afterwards Meredith said, and this is a real quote: if we had a military division with the bullet-carrying capacity of these birds, it would face any army in the world. They can face machine guns with the invulnerability of tanks.",
+   "say": "Afterwards Meredith said, and this is a real quote: if we had a military division with the bullet carrying capacity of these birds, it would face any army in the world. They can face machine guns with the invulnerability of tanks.",
+   "durationSeconds": 18,
+   "camera": {
+    "panel": "podium",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      0.5,
+      0.84
+     ],
+     "at": 0.3,
+     "act": "stand",
+     "size": 520,
+     "then": [
+      {
+       "at": 5.0,
+       "act": "point",
+       "target": [
+        0.9,
+        0.3
+       ]
+      },
+      {
+       "at": 12.0,
+       "act": "angry"
+      }
+     ]
+    },
+    {
+     "do": "slip",
+     "text": "Major Meredith (real quote)",
+     "at": 4.0,
+     "until": 17.6
+    }
+   ]
+  },
+  {
+   "act": 8,
+   "scene": "T3",
+   "role": "twist",
+   "narration": "By the 8th of November, about 2,500 rounds had been fired, and the papers were reporting that only a few emus had died. That day the House of Representatives talked about it, and Pearce pulled the soldiers and their guns out. How many birds did they get? Depends who you ask: one account says fifty, others two hundred to five hundred, and the biggest number came from the settlers.",
+   "say": "By the eighth of November, about two thousand five hundred rounds had been fired, and the papers were reporting that only a few emus had died. That day the House of Representatives talked about it, and Pearce pulled the soldiers and their guns out. How many birds did they get? Depends who you ask: one account says fifty, others two hundred to five hundred, and the biggest number came from the settlers.",
+   "durationSeconds": 30,
+   "camera": {
+    "panel": "wheatbelt",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "number",
+     "text": "2,500",
+     "sub": "rounds fired",
+     "where": [
+      120.0,
+      -29.9
+     ],
+     "at": 2.5,
+     "compare": "a quarter of the 10,000 they brought",
+     "until": 8.0
+    },
+    {
+     "do": "route",
+     "side": "A",
+     "style": "march",
+     "at": 11.0,
+     "until": 16.0,
+     "path": [
+      [
+       118.5,
+       -31.03
+      ],
+      [
+       117.5,
+       -31.4
+      ],
+      [
+       116.6,
+       -31.8
+      ],
+      [
+       115.86,
+       -31.95
+      ]
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Withdrawn",
+     "where": [
+      120.1,
+      -31.9
+     ],
+     "at": 16.5,
+     "until": 29.6
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      119.4,
+      -31.4
+     ],
+     "at": 18.0,
+     "act": "cheer",
+     "size": 250
+    }
+   ]
+  },
+  {
+   "act": 8,
+   "scene": "T7",
+   "role": "reveal",
+   "narration": "The press had a field day, and the joke has never really stopped. Technically, in round one, the emus won.",
+   "say": "The press had a field day, and the joke has never really stopped. Technically, in round one, the emus won.",
+   "durationSeconds": 12,
+   "camera": {
+    "panel": "stage",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "title",
+     "text": "Emus 1, Australia 0",
+     "sub": "our score, not a real headline",
+     "at": 0.4,
+     "y": 0.4,
+     "until": 11.6
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      0.16,
+      0.98
+     ],
+     "at": 3.0,
+     "act": "cheer",
+     "size": 500
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.86,
+      0.98
+     ],
+     "at": 3.6,
+     "act": "cheer",
+     "size": 460,
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "act": 9,
+   "scene": "T3",
+   "role": "reveal",
+   "narration": "But the farmers asked again, the Premier of Western Australia backed them, and by the 12th of November the minister approved a second go. The troops were back in the field the next day. This time it went better. By some measure.",
+   "say": "But the farmers asked again, the Premier of Western Australia backed them, and by the twelfth of November the minister approved a second go. The troops were back in the field the next day. This time it went better. By some measure.",
+   "durationSeconds": 20,
+   "camera": {
+    "panel": "wheatbelt",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "13 Nov 1932",
+     "at": 0.3,
+     "until": 19.6
+    },
+    {
+     "do": "route",
+     "side": "A",
+     "style": "march",
+     "at": 6.0,
+     "until": 11.0,
+     "path": [
+      [
+       115.86,
+       -31.95
+      ],
+      [
+       116.6,
+       -31.8
+      ],
+      [
+       117.5,
+       -31.4
+      ],
+      [
+       118.5,
+       -31.03
+      ]
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      118.2,
+      -31.6
+     ],
+     "at": 11.5,
+     "act": "point",
+     "size": 260,
+     "target": [
+      119.5,
+      -30.5
+     ]
+    }
+   ]
+  },
+  {
+   "act": 9,
+   "scene": "T4",
+   "role": "reveal",
+   "narration": "When Meredith was recalled in December, his report claimed 986 confirmed kills from 9,860 rounds. That's exactly ten rounds per bird, a suspiciously tidy number, and historians think it was inflated. He also claimed thousands more had died of their wounds later. Nobody could check.",
+   "say": "When Meredith was recalled in December, his report claimed nine hundred and eighty six confirmed kills from nine thousand eight hundred and sixty rounds. That's exactly ten rounds per bird, a suspiciously tidy number, and historians think it was inflated. He also claimed thousands more had died of their wounds later. Nobody could check.",
+   "durationSeconds": 26,
+   "camera": {
+    "panel": "scrub",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      0.22,
+      0.94
+     ],
+     "at": 0.0,
+     "act": "point",
+     "size": 460,
+     "target": [
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "do": "number",
+     "text": "986",
+     "sub": "kills claimed",
+     "where": [
+      0.5,
+      0.26
+     ],
+     "at": 3.0,
+     "until": 7.0
+    },
+    {
+     "do": "number",
+     "text": "9,860",
+     "sub": "rounds",
+     "where": [
+      0.76,
+      0.26
+     ],
+     "at": 7.6,
+     "compare": "ten rounds for every bird",
+     "until": 12.5
+    },
+    {
+     "do": "stamp",
+     "text": "Disputed",
+     "where": [
+      0.5,
+      0.55
+     ],
+     "at": 13.5,
+     "until": 25.6
+    },
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      0.84,
+      0.9
+     ],
+     "at": 18.0,
+     "act": "shrug",
+     "size": 440,
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "act": 9,
+   "scene": "T3",
+   "role": "reveal",
+   "narration": "The farmers asked for the army again in 1934, and twice more in the forties. Every time, the answer was no. Exclusion fences, which farmers had been putting up since the start of the decade, did part of the job.",
+   "say": "The farmers asked for the army again in nineteen thirty four, and twice more in the forties. Every time, the answer was no. Exclusion fences, which farmers had been putting up since the start of the decade, did part of the job.",
+   "durationSeconds": 18,
+   "camera": {
+    "panel": "wheatbelt",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "stamp",
+     "text": "Request denied",
+     "where": [
+      116.4,
+      -30.3
+     ],
+     "at": 4.0,
+     "until": 17.6
+    },
+    {
+     "do": "band",
+     "side": "C",
+     "label": "Exclusion fence",
+     "at": 9.5,
+     "widthKm": 7,
+     "path": [
+      [
+       119.9,
+       -29.4
+      ],
+      [
+       119.6,
+       -30.4
+      ],
+      [
+       119.5,
+       -31.4
+      ],
+      [
+       119.7,
+       -32.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "act": 9,
+   "scene": "T1",
+   "role": "reveal",
+   "narration": "The rest was done by something far less dramatic than machine guns: money. Under a bounty system the state already had, farmers shot the emus themselves and got paid per bird. In six months of 1934 alone, farmers claimed 57,034 bounties. It turns out you don't beat emus with an army. You beat them with paperwork.",
+   "say": "The rest was done by something far less dramatic than machine guns: money. Under a bounty system the state already had, farmers shot the emus themselves and got paid per bird. In six months of nineteen thirty four alone, farmers claimed fifty seven thousand and thirty four bounties. It turns out you don't beat emus with an army. You beat them with paperwork.",
+   "durationSeconds": 24,
+   "camera": {
+    "panel": "farm",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      0.3,
+      0.92
+     ],
+     "at": 0.3,
+     "act": "cheer",
+     "size": 460
+    },
+    {
+     "do": "number",
+     "text": "57,034",
+     "sub": "bounties in six months of 1934",
+     "where": [
+      0.62,
+      0.26
+     ],
+     "at": 8.0,
+     "compare": "about a full Perth Stadium",
+     "until": 14.0
+    },
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      0.7,
+      0.9
+     ],
+     "at": 9.0,
+     "act": "point",
+     "size": 430,
+     "face": "left",
+     "target": [
+      0.3,
+      0.5
+     ]
+    },
+    {
+     "do": "slip",
+     "text": "Form B-12: one emu",
+     "at": 17.0,
+     "until": 23.6
+    }
+   ]
+  },
+  {
+   "act": 10,
+   "scene": "T8",
+   "role": "reveal",
+   "narration": "To this day, Australia has never declared war on the emus again.",
+   "say": "To this day, Australia has never declared war on the emus again.",
+   "durationSeconds": 8,
+   "camera": {
+    "panel": "wheatbelt",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      118.5,
+      -31.03
+     ],
+     "at": 0.2,
+     "act": "stand",
+     "size": 240
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      117.6,
+      -31.5
+     ],
+     "at": 0.8,
+     "act": "cheer",
+     "size": 220
+    }
+   ]
+  },
+  {
+   "act": 10,
+   "scene": "T8",
+   "role": "reveal",
+   "narration": "Look one in the eye, and you'll understand why.",
+   "say": "Look one in the eye, and you'll understand why.",
+   "durationSeconds": 6,
+   "camera": {
+    "panel": "farm",
+    "enter": "cut",
+    "zoom": [
+     1.0,
+     2.2
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.42
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.5,
+      0.95
+     ],
+     "at": 0.0,
+     "act": "stand",
+     "size": 600,
+     "face": "left",
+     "then": [
+      {
+       "at": 2.5,
+       "act": "angry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "act": 10,
+   "scene": "T6",
+   "role": "payoff",
+   "narration": "Never forget.",
+   "say": "Never forget.",
+   "durationSeconds": 6,
+   "camera": {
+    "panel": "ridge",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "general",
+     "where": [
+      0.55,
+      0.9
+     ],
+     "at": 0.2,
+     "act": "angry",
+     "size": 430,
+     "face": "left"
+    },
+    {
+     "do": "title",
+     "text": "Never forget",
+     "at": 2.4,
+     "y": 0.12,
+     "until": 5.6
+    }
+   ]
+  }
+ ]
+}

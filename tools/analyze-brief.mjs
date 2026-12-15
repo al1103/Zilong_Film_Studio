@@ -31,7 +31,7 @@ if (!script || typeof script !== 'object' || !Array.isArray(script.beats) || scr
   fail('Brief must be a JSON object with a non-empty beats array.');
 }
 if (!/^[a-z0-9][a-z0-9_-]*$/i.test(script.name || '')) fail('Brief name must contain only letters, numbers, _ or -.');
-if (script.genre !== undefined && !['history', 'story'].includes(script.genre)) fail('Brief field "genre" must be history or story.');
+if (script.genre !== undefined && !['history', 'story', 'longform'].includes(script.genre)) fail('Brief field "genre" must be history, story or longform.');
 
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'shotcraft/catalog.json'), 'utf8'));
 const library = JSON.parse(fs.readFileSync(path.join(ROOT, 'shotcraft/library.json'), 'utf8'));

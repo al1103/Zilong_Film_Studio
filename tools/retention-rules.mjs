@@ -16,9 +16,10 @@ export function loadRetentionRules(file = RULES_PATH) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-// Two genres, each with its own rule profile on top of the shared layer:
-// "history" (history and geography, the default) and "story" (fiction).
-export const GENRES = ['history', 'story'];
+// Three genres, each with its own rule profile on top of the shared layer:
+// "history" (history and geography Shorts, the default), "story" (fiction) and
+// "longform" (16:9 history films of 8-25 minutes, docs/longform.md).
+export const GENRES = ['history', 'story', 'longform'];
 export const genreOf = (script) => (GENRES.includes(script?.genre) ? script.genre : 'history');
 
 const isPlain = (value) => value && typeof value === 'object' && !Array.isArray(value);
@@ -158,7 +159,7 @@ export function keyWords(text = '') {
 
 // Numbers written in digits (counts, years, distances), "86,000" counted once.
 export function numbersIn(text = '') {
-  return String(text).match(/(?<![\p{L}\d])\d(?:[\d,.]*\d)?(?![\p{L}])/gu)?.map((n) => n.replace(/[.,]$/, '')) || [];
+  return String(text).match(/(?<![\p{L}\d])\d(?:[\d,.]*\d)?(?![\p{L}\d])/gu)?.map((n) => n.replace(/[.,]$/, '')) || [];
 }
 
 const valueOf = (text = '') => Number(String(text).replace(/[^\d.]/g, '')) || 0;
@@ -202,6 +203,9 @@ export function checkVisual(script, allRules = loadRetentionRules()) {
   const beats = script?.beats || [];
   if (!sides.length || !beats.some((beat) => Array.isArray(beat.events))) return [];
   const problems = [];
+  const cast = script?.comic?.cast || {};
+  const castSides = [...new Set(Object.values(cast).map((member) => member.side).filter((side) => side !== undefined && !sides.includes(side)))];
+  if (castSides.length) problems.push(`comic.cast uses side ${castSides.join(', ')}, which comic.sides doesn't declare.`);
   const palette = ['A', 'B', 'C', 'D'];
   const extra = sides.filter((side) => !palette.includes(side));
   if (extra.length) problems.push(`Sides ${extra.join(', ')} have no colour of their own: name sides A to D so each keeps one fixed colour.`);
@@ -214,6 +218,8 @@ export function checkVisual(script, allRules = loadRetentionRules()) {
     if (!events.length) problems.push(`${label} has no event: every beat needs one new visual state.`);
     const stray = [...new Set(events.filter((e) => e.side !== undefined && !sides.includes(e.side)).map((e) => e.side))];
     if (stray.length) problems.push(`${label} uses side ${stray.join(', ')}, which comic.sides doesn't declare: its colour would change.`);
+    const strangers = [...new Set(events.filter((e) => e.who !== undefined && !cast[e.who]).map((e) => e.who))];
+    if (strangers.length) problems.push(`${label} uses ${strangers.join(', ')}, who is not in comic.cast.`);
     const painted = events.filter((e) => e.colour !== undefined && e.do !== 'blot').map((e) => e.do);
     if (painted.length) problems.push(`${label} gives a ${painted.join(', ')} its own colour: a side's arrows, land and units keep the side colour.`);
     const numbers = events.filter((e) => e.do === 'number').length;
@@ -242,5 +248,30 @@ export function checkFeedLegibility(layout, allRules = loadRetentionRules()) {
   if (layout?.smallestPuppetPx != null && layout.smallestPuppetPx * scale < (visual.minFeedPuppetPx ?? 60)) {
     problems.push(`the smallest puppet shrinks to ${(layout.smallestPuppetPx * scale).toFixed(0)}px tall at feed size (keep ${visual.minFeedPuppetPx ?? 60}px or more, so you still tell who is who)`);
   }
+  return problems;
+}
+
+// Long-form scene types (docs/longform.md, scenes in shotcraft/retention-rules.json):
+// every beat names its type T1-T8 and its act, the film uses the required types, and
+// the real-media epilogue only shows files the user supplied with a licence.
+export function checkScenes(script, allRules = loadRetentionRules()) {
+  const scenes = allRules.scenes;
+  const beats = script?.beats || [];
+  if (!scenes || genreOf(script) !== 'longform' || !beats.length) return [];
+  const problems = [];
+  const types = Object.keys(scenes.types || {});
+  beats.forEach((beat, index) => {
+    if (!types.includes(beat.scene)) problems.push(`Beat ${index + 1} needs "scene": one of ${types.join(', ')}.`);
+    if (!Number.isInteger(beat.act)) problems.push(`Beat ${index + 1} needs "act": the act number it belongs to.`);
+    if (beat.scene === scenes.realMedia) {
+      for (const item of beat.media || []) {
+        if (!item.file || !item.licence) problems.push(`Beat ${index + 1}: real media "${item.file || item.what || '?'}" needs the file and its licence; leave it out or draw it.`);
+      }
+    }
+  });
+  const used = new Set(beats.map((beat) => beat.scene));
+  const missing = (scenes.required || []).filter((type) => !used.has(type));
+  if (missing.length) problems.push(`A long-form film uses ${missing.join(', ')} at least once (${missing.map((type) => scenes.types[type]).join('; ')}).`);
+  if (script?.format !== 'long') problems.push('A long-form brief needs "format": "long" (16:9, 1920x1080).');
   return problems;
 }

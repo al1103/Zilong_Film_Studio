@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """sheets.py — part sheets for the comic-history puppets, from Google's Gemini
-image API, one sheet per side that has a "puppet" in the brief.
+image API, one sheet per side (and per cast member, comic.cast) that has a
+"puppet" in the brief.
 
 Usage: python3 tools/comic-history/sheets.py BRIEF.json SHEETS_DIR [--force]
 
@@ -28,13 +29,33 @@ import urllib.request
 API = 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
 DEFAULT_MODEL = 'gemini-2.5-flash-image'
 
+# Limb pieces are pinned near their ends, so a rounded cap or a sleeve that runs past the joint makes the
+# arm longer once the pieces are joined. The sheet asks for straight cuts at the joints and true lengths.
+JOINTS = (
+    'Joints: every limb piece is cut straight across at its joint ends, a clean flat cut square to the limb, '
+    'with no rounded cap, no extra sleeve and no overlap drawn past the joint, so the pieces butt together at '
+    'the joint. Each piece is only its own segment: the upper arm runs from the shoulder to the elbow and stops '
+    'there, the forearm starts at the elbow and ends with the hand. Lengths: the upper arm and the forearm '
+    '(without the hand) are about the same length, and the whole arm with the hand is about as long as the '
+    'torso; the leg with its foot is about as long as the torso.'
+)
+
+JOINTS_BIRD = (
+    'Joints: every wing and leg piece is cut straight across at its joint ends, a clean flat cut square to the '
+    'limb, with no rounded cap and no feathers drawn past the joint, so the pieces butt together at the joint. '
+    'Each piece is only its own segment: the upper wing stops at the wing\'s middle joint, the wing tip starts '
+    'there. Lengths: the upper wing and the wing tip are about the same length, and the whole wing is about '
+    'half as long as the round body; the leg with its foot is about as long as the body with its neck.'
+)
+
 LAYOUT = (
     'Lay the pieces out as a parts sheet with wide green space between them, nothing touching or overlapping: '
     'top row, four large round heads of the same character facing the viewer, expressions from left to right: '
     'calm, angry, happy, shocked. Middle row: the hat or helmet on its own, and the torso on its own '
     '(front view, with no head, no arms and no legs). Bottom row, left to right, each drawn upright with the '
     'joint end at the top: one upper arm (shoulder at the top), one forearm with its hand (elbow at the top), '
-    'one leg with its boot (hip at the top). Draw each piece only once.'
+    'one leg with its boot (hip at the top). Draw each piece only once. '
+    + JOINTS
 )
 
 STYLE = (
@@ -48,9 +69,30 @@ STYLE = (
 )
 
 
-def prompt_for(side, spec):
+# The same six slots for an animal (an emu): the crest takes the hat's place, the body with its long neck
+# the torso's, the wing the arm's; extract.py and puppet.py cut and rig it like any other sheet.
+LAYOUT_BIRD = (
+    'Lay the pieces out as a parts sheet with wide green space between them, nothing touching or overlapping: '
+    'top row, four large round heads of the same bird (head and beak only, no neck) facing the viewer, '
+    'expressions from left to right: calm, angry, happy, shocked. Middle row: the crest of head feathers on its '
+    'own, and the round feathered body with its long neck pointing up, on its own (no head, no wings, no legs). '
+    'Bottom row, left to right, each drawn upright with the joint end at the top: the upper part of one small '
+    'wing, the wing tip, one long bird leg with its three-toed foot (hip at the top). Draw each piece only once. '
+    + JOINTS_BIRD
+)
+
+
+def prompt_for(side, spec, cast=False):
+    """The prompt for one sheet: a side's character, or a cast member (comic.cast) with "kind": "bird"
+    for an animal. A real historical person is drawn as a generic figure of their role, never a likeness."""
     name = spec.get('name', f'side {side}')
     look = spec['puppet'].get('look', f'a soldier of {name}')
+    army = ' The character personifies a country or an army, not any real person.'
+    if spec.get('kind') == 'bird':
+        return f'{STYLE} The character: {look}. {LAYOUT_BIRD}'.replace(army, ' The character is a cartoon animal.')
+    if cast:                                 # a cast member: a role, never a portrait
+        style = STYLE.replace(army, ' The character is a generic cartoon figure of a role, not a likeness of any real person.')
+        return f'{style} The character: {look}, in the role of {name}. {LAYOUT}'
     return f'{STYLE} The character: {look}, personifying {name}. {LAYOUT}'
 
 
@@ -112,8 +154,9 @@ def main(argv):
     brief = json.load(open(args[0]))
     out_dir = args[1]
     os.makedirs(out_dir, exist_ok=True)
-    sides = {k: v for k, v in brief.get('comic', {}).get('sides', {}).items() if v.get('puppet')}
-    prompts = {k: prompt_for(k, v) for k, v in sides.items()}
+    comic = brief.get('comic', {})
+    prompts = {k: prompt_for(k, v) for k, v in comic.get('sides', {}).items() if v.get('puppet')}
+    prompts.update({k: prompt_for(k, v, cast=True) for k, v in comic.get('cast', {}).items() if v.get('puppet')})
     json.dump(prompts, open(os.path.join(out_dir, 'prompts.json'), 'w'), indent=1, ensure_ascii=False)
     key, model = api_key(), os.environ.get('GEMINI_IMAGE_MODEL', DEFAULT_MODEL)
     sheets, missing, reason = {}, [], None

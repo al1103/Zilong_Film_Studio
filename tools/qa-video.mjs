@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
-import { checkBriefRetention, checkFeedLegibility, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
+import { checkBriefRetention, checkFeedLegibility, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ALL_RULES = loadRetentionRules();
 
@@ -102,7 +102,8 @@ export function scoreMeasurements(m, script, options = {}) {
     const still = (m.freezeSegments || []).filter((s) => s.duration > (visual.maxStillSeconds ?? 3));
     const problems = [
       ...checkVisual(script, ALL_RULES),
-      ...(options.layout ? checkFeedLegibility(options.layout, ALL_RULES) : []),
+      ...checkScenes(script, ALL_RULES),
+      ...(options.layout ? checkFeedLegibility(options.layout, RULES) : []),
       ...still.map((s) => `still for ${s.duration.toFixed(1)}s at ${s.start.toFixed(1)}s (keep under ${visual.maxStillSeconds ?? 3}s)`),
     ];
     scores.visual = clampScore(10 - problems.length * 2);
@@ -194,7 +195,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const kitBase = kitAt === -1 ? undefined : args.splice(kitAt, 2)[1];
   const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;

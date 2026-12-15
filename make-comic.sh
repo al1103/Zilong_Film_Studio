@@ -7,9 +7,10 @@
 # (tools/comic-history/audio.py, -14 LUFS) -> grade.sh STYLE=comic-history ->
 # publishing kit (tools/comic-history/kit.py: .srt, .kit.md, 3 thumbnails) -> QA
 # (also the phone layout from timeline.json and the kit).
-# Paper-puppet characters (optional): sides with "puppet": {"look": ...} get a
-# character sheet from Gemini when GEMINI_API_KEY is set (tools/comic-history/
-# sheets.py), or from PUPPET_SHEETS=<dir with A.png, B.png, ...>; each sheet is
+# Paper-puppet characters (optional): sides (and comic.cast members) with "puppet":
+# {"look": ...} get a character sheet from Gemini when GEMINI_API_KEY is set
+# (tools/comic-history/sheets.py), or from PUPPET_SHEETS=<dir with A.png, B.png,
+# meredith.png, ...>; each sheet is
 # keyed, cut into parts and rigged (extract.py, puppet.py). With neither, the
 # film renders without puppets, as before.
 # It also writes <out>-no-voice.mp4: the same picture with only the music and
@@ -25,6 +26,12 @@ NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1
 OUT=${2:-out/${NAME}-comic-history.mp4}
 WORK=out/${NAME}-comic
 mkdir -p "$WORK"
+# Frame shape from the brief's "format": short (1080x1920, default) or long (1920x1080,
+# long-form films, docs/longform.md). Scene backdrops ("image" on a scene panel) are
+# looked up in $BACKDROPS, by default the brief's own folder.
+export COMIC_FORMAT=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).format || "short")' "$BRIEF")
+export BACKDROPS=${BACKDROPS:-$(cd "$(dirname "$BRIEF")" && pwd)}
+echo "[comic] format: $COMIC_FORMAT"
 
 # The built-in voice for this style: flite "rms", sped up to about 185 words a minute.
 export OPUSCRAFT_FLITE_VOICE=${OPUSCRAFT_FLITE_VOICE:-rms}
