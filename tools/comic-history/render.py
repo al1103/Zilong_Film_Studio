@@ -1404,6 +1404,24 @@ class Film:
                     issues.append({'kind': 'right', 'event': label, 't': round(ts, 2),
                                    'text': f'"{label}" runs under the like/comment buttons at {ts:.1f}s: keep cards left of {right:.0%} of the width'})
                     break
+        # Puppets on screen while they stand still: the smallest one says whether
+        # a viewer can still tell who is who when the frame shrinks to feed size.
+        puppet_px = None
+        for e in self.events:
+            if e['do'] != 'puppet' or 'puppet' not in e:
+                continue
+            leave = e.get('t_end', self.end)
+            for ts in (e['t'] + 0.5, e['t'] + 1.5, e['t'] + 2.5):
+                if ts >= min(leave, self.end) or not steady(ts):
+                    continue
+                cx, cy, h = self.camera(ts)
+                k = W / (h * W / H)
+                x0, y0 = self.P[e['panel']]
+                fx, fy = x0 + e['xy'][0], y0 + e['xy'][1]
+                if not (cx - h * W / H / 2 < fx < cx + h * W / H / 2 and cy - h / 2 < fy < cy + h / 2):
+                    continue
+                px = e['puppet'].height * k
+                puppet_px = px if puppet_px is None else min(puppet_px, px)
         seen = set()
         for ts, items in sorted(shown.items()):
             for i in range(len(items)):
@@ -1424,6 +1442,7 @@ class Film:
         if smallest is not None and smallest < min_px:
             issues.append({'kind': 'small', 'text': f'the smallest card text is {smallest:.0f}px on screen: keep it at {min_px}px or more'})
         return {'issues': issues, 'smallestTextPx': None if smallest is None else round(smallest, 1),
+                'smallestPuppetPx': None if puppet_px is None else round(puppet_px, 1),
                 'captionY': CAPTION_Y, 'cardBottom': card_bottom, 'safeZone': {'bottom': bottom, 'right': right, 'rightRail': rail}}
 
     def timeline(self):

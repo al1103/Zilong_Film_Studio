@@ -55,7 +55,15 @@ The defaults follow the shared phone and packaging layer of `docs/retention-rule
   turns the nudging off.
 - `render.py ... --layout` writes `timeline.json` with a `layout` report and stops
   before drawing: cards still in the bottom zone or the rail, cards that cover each
-  other, and the smallest card text on screen. QA scores it.
+  other, the smallest card text and the smallest puppet on screen. QA scores it.
+- QA's **visual** score follows the picture layer of `docs/retention-rules.md`:
+  every side an event names is declared in `comic.sides` (A to D, one fixed colour
+  each), no event but a blot sets its own colour, every beat has an event, at most
+  two number cards per beat, two big cards (number, title, stamp) land at least
+  0.5 s apart, the twist beat changes the map (patch, arrow, band, route, tear or
+  blot), no still stretch over 3 s, and at feed size (a third of the width) card
+  text stays 10 px or more and the smallest puppet 60 px tall or more. The puppet
+  sheets themselves stay as drawn.
 - A `number` event takes `compare`, an everyday comparison drawn under the number
   (`"compare": "about a full Wembley Stadium"`). Every number from 1,000 up needs one.
 

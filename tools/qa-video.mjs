@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
-import { checkBriefRetention, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
+import { checkBriefRetention, checkFeedLegibility, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ALL_RULES = loadRetentionRules();
 
@@ -94,6 +94,20 @@ export function scoreMeasurements(m, script, options = {}) {
     scores.layout = clampScore(10 - heavy * 1.5 - (issues.length - heavy) * 2);
     notes.layout = issues.length ? issues.map((issue) => issue.text).join('; ')
       : `cards clear of the bottom zone and button rail; smallest card text ${options.layout.smallestTextPx ?? '?'}px`;
+  }
+  // Picture layer: fixed side colours, game-board map, focal point, no long
+  // still frame, and whether a frame still reads at feed size.
+  if (script?.comic || options.layout) {
+    const visual = RULES.visual || {};
+    const still = (m.freezeSegments || []).filter((s) => s.duration > (visual.maxStillSeconds ?? 3));
+    const problems = [
+      ...checkVisual(script, ALL_RULES),
+      ...(options.layout ? checkFeedLegibility(options.layout, ALL_RULES) : []),
+      ...still.map((s) => `still for ${s.duration.toFixed(1)}s at ${s.start.toFixed(1)}s (keep under ${visual.maxStillSeconds ?? 3}s)`),
+    ];
+    scores.visual = clampScore(10 - problems.length * 2);
+    notes.visual = problems.length ? problems.join('; ')
+      : `side colours fixed, one focal point per beat, no still over ${visual.maxStillSeconds ?? 3}s${options.layout?.smallestPuppetPx ? `; smallest puppet ${Math.round(options.layout.smallestPuppetPx * (visual.feedScale ?? 1 / 3))}px tall at feed size` : ''}`;
   }
   if (options.kit) {
     const kit = options.kit;

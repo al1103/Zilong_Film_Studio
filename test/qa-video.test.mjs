@@ -111,3 +111,15 @@ test('the length band follows the genre: a 95 s story is fine, a 95 s history vi
   assert.equal(scoreMeasurements(m, null, { style: 'comic-history', genre: 'story' }).scores.length, 10);
   assert.equal(scoreMeasurements(m, { genre: 'story', beats: [] }, { style: 'comic-history' }).scores.length, 10);
 });
+
+test('picture layer: long still frames and puppets too small at feed size lower the visual score', () => {
+  const m = { hasAudio: true, loudnessLufs: -14, speechStart: 0.2, avgLuma: 160, blackSegments: [], freezeSegments: [], duration: 50 };
+  const ok = scoreMeasurements(m, null, { style: 'comic-history', layout: { issues: [], smallestTextPx: 44, smallestPuppetPx: 300 } });
+  assert.equal(ok.scores.visual, 10);
+  assert.match(ok.notes.visual, /100px tall at feed size/);
+  const bad = scoreMeasurements({ ...m, freezeSegments: [{ start: 10, end: 14.5, duration: 4.5 }] }, null,
+    { style: 'comic-history', layout: { issues: [], smallestTextPx: 44, smallestPuppetPx: 120 } });
+  assert.equal(bad.scores.visual, 6);
+  assert.match(bad.notes.visual, /still for 4.5s at 10.0s/);
+  assert.equal(scoreMeasurements(m, null, {}).scores.visual, undefined, 'no picture check without a comic brief or layout');
+});

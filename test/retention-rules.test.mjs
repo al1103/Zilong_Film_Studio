@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkBriefRetention, genreOf, keyWords, rulesFor, loadRetentionRules, missingComparisons, numbersIn, promptRules, wordCount } from '../tools/retention-rules.mjs';
+import fs from 'node:fs';
+import { checkBriefRetention, checkFeedLegibility, checkVisual, genreOf, keyWords, rulesFor, loadRetentionRules, missingComparisons, numbersIn, promptRules, wordCount } from '../tools/retention-rules.mjs';
 
 const words = (n, end = '.') => `${Array.from({ length: n }, (_, i) => `w${i}`).join(' ')}${end}`;
 const brief = (roles, narrations) => ({ beats: roles.map((role, i) => ({ role, narration: narrations[i] })) });
@@ -124,4 +125,37 @@ test('story briefs need a premise, a proof beat before a human beat, and a short
   const tender = structuredClone(told);
   tender.beats[6].narration = `${words(10)} Dad said he would be home soon.`;
   assert.deepEqual(checkBriefRetention(tender), []);
+});
+
+test('picture layer: the example comic briefs keep side colours, one focal point and a map change at the twist', () => {
+  for (const name of ['waterloo', 'cannae', 'hastings', 'midway']) {
+    const brief = JSON.parse(fs.readFileSync(new URL(`../examples/comic-history/${name}.json`, import.meta.url)));
+    assert.deepEqual(checkVisual(brief), [], name);
+  }
+});
+
+test('picture layer: stray sides, own colours, crowded cards and a still twist are reported', () => {
+  const brief = {
+    comic: { sides: { A: {}, B: {} } },
+    beats: [
+      { role: 'hook', events: [{ do: 'arrow', side: 'A', colour: 'red' }] },
+      { role: 'reveal', events: [] },
+      { role: 'reveal', events: [{ do: 'number', at: 1 }, { do: 'stamp', at: 1.2 }, { do: 'patch', side: 'E' }] },
+      { role: 'twist', events: [{ do: 'puppet', side: 'B' }] },
+    ],
+  };
+  const problems = checkVisual(brief).join(' | ');
+  assert.match(problems, /Beat 1 gives a arrow its own colour/);
+  assert.match(problems, /Beat 2 has no event/);
+  assert.match(problems, /Beat 3 uses side E/);
+  assert.match(problems, /Beat 3 lands two big cards/);
+  assert.match(problems, /Beat 4 is the twist but the map doesn't change/);
+  assert.deepEqual(checkVisual({ beats: [{ narration: 'not a comic brief' }] }), []);
+});
+
+test('feed size: text and puppets are measured at a third of the phone width', () => {
+  assert.deepEqual(checkFeedLegibility({ smallestTextPx: 44.5, smallestPuppetPx: 301 }), []);
+  const problems = checkFeedLegibility({ smallestTextPx: 24, smallestPuppetPx: 120 });
+  assert.equal(problems.length, 2);
+  assert.match(problems[1], /puppet shrinks to 40px/);
 });
