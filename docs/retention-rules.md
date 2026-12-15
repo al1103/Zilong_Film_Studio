@@ -19,7 +19,7 @@ Các con số máy đọc được nằm trong `shotcraft/retention-rules.json`;
 
 ## Bài học từ kênh Shorts (15/12)
 
-Từ bản phân tích kênh Shorts của bạn (`kenh-shorts-phan-tich.md`):
+Từ bản phân tích kênh Shorts của bạn ([`docs/references/kenh-shorts-phan-tich.md`](references/kenh-shorts-phan-tich.md)):
 
 11. **Một ý mỗi nhịp:** mỗi beat một sự kiện, tối đa 2 con số trong lời dẫn.
 12. **So sánh đời thường cho số lớn:** mọi số từ 1.000 trở lên có một phép so sánh dễ hình dung ("about a full Wembley Stadium"). Trong comic-history ghi vào trường `compare` của event `number`; nó hiện dưới con số.
