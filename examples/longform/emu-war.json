@@ -596,7 +596,8 @@
       }
      ]
     }
-   ]
+   ],
+   "minSeconds": 4.5
   },
   {
    "act": 1,
@@ -658,10 +659,43 @@
      ]
     },
     {
+     "do": "number",
+     "text": "Soldiers",
+     "sub": "needing work",
+     "where": [
+      0.395,
+      0.32
+     ],
+     "at": 9.0,
+     "until": 24.6
+    },
+    {
+     "do": "number",
+     "text": "Land",
+     "sub": "nobody farming",
+     "where": [
+      0.61,
+      0.32
+     ],
+     "at": 13.0,
+     "until": 24.6
+    },
+    {
      "do": "slip",
      "text": "Soldier Settlement Scheme",
-     "at": 12.5,
+     "at": 16.5,
      "until": 24.6
+    },
+    {
+     "do": "stamp",
+     "text": "= Farms",
+     "where": [
+      0.5,
+      0.5
+     ],
+     "at": 21.0,
+     "until": 24.6,
+     "size": 60
     }
    ]
   },
@@ -2345,7 +2379,149 @@
      "y": 0.12,
      "until": 5.6
     }
-   ]
+   ],
+   "hold": true
   }
- ]
+ ],
+ "parts": {
+  "at": 14,
+  "tease": {
+   "act": 5,
+   "scene": "T7",
+   "role": "payoff",
+   "narration": "But the army was not done. Round two: an ambush at a dam.",
+   "say": "But the army was not done. Round two: an ambush at a dam.",
+   "durationSeconds": 6,
+   "minSeconds": 5,
+   "camera": {
+    "panel": "scrub",
+    "enter": "cut"
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      0.2,
+      0.95
+     ],
+     "at": 0.2,
+     "act": "angry",
+     "size": 460,
+     "then": [
+      {
+       "at": 2.5,
+       "act": "point"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      0.8,
+      0.9
+     ],
+     "at": 0.8,
+     "act": "cheer",
+     "size": 360,
+     "face": "left"
+    },
+    {
+     "do": "title",
+     "text": "Next: Part 2",
+     "sub": "The ambush at the dam",
+     "at": 1.2,
+     "y": 0.3,
+     "until": 5.8
+    }
+   ]
+  },
+  "opener": {
+   "act": 6,
+   "scene": "T7",
+   "role": "hook",
+   "narration": "Emus 1, Army 0. Now the army had a plan.",
+   "say": "Emus one, army nil. Now the army had a plan.",
+   "durationSeconds": 6,
+   "minSeconds": 6,
+   "camera": {
+    "panel": "aus",
+    "enter": "page"
+   },
+   "events": [
+    {
+     "do": "title",
+     "text": "Part 2",
+     "sub": "The Great Emu War",
+     "at": 0.2,
+     "y": 0.3,
+     "until": 5.8
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      118.5,
+      -31.03
+     ],
+     "at": 0.5,
+     "act": "cheer",
+     "size": 240
+    },
+    {
+     "do": "puppet",
+     "who": "meredith",
+     "where": [
+      121.6,
+      -31.6
+     ],
+     "at": 1.4,
+     "act": "angry",
+     "size": 240,
+     "face": "left",
+     "then": [
+      {
+       "at": 3.6,
+       "act": "point"
+      }
+     ]
+    }
+   ]
+  },
+  "publish": [
+   {
+    "thumbnails": [
+     {
+      "text": "BIRDS WON",
+      "at": 3.0
+     },
+     {
+      "text": "ARMY VS EMUS",
+      "at": 183.0
+     },
+     {
+      "text": "EMUS 1, ARMY 0",
+      "at": 200.0
+     }
+    ]
+   },
+   {
+    "thumbnails": [
+     {
+      "text": "THE AMBUSH",
+      "at": 11.2
+     },
+     {
+      "text": "GUN JAMMED",
+      "at": 34.6
+     },
+     {
+      "text": "10 ROUNDS PER BIRD",
+      "at": 103.0
+     }
+    ]
+   }
+  ]
+ }
 }

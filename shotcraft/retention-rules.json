@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
@@ -35,7 +35,8 @@
     "wordsPerLine": [2, 4]
   },
   "narration": {
-    "wordsPerMinute": [180, 200]
+    "wordsPerMinute": [180, 200],
+    "maxGapSeconds": 3
   },
   "promptRules": [
     "The picture is already moving under the first word: the first beat's camera and action start at frame one.",
@@ -136,10 +137,10 @@
       }
     },
     "longform": {
-      "label": "long-form history film (OverSimplified-style cut-out, 16:9, 8-25 min)",
+      "label": "long-form history film (OverSimplified-style cut-out, 16:9, 5-25 min)",
       "format": "long",
       "promptRules": [
-        "Format: 16:9, 1920x1080, 30 fps, 8 to 25 minutes. Write the narration first; the picture follows it and every cut lands where a spoken line ends.",
+        "Format: 16:9, 1920x1080, 30 fps, 5 to 25 minutes. Write the narration first; the picture follows it and every cut lands where a spoken line ends. Each beat lasts as long as its line plus about a second; never leave more than 3 seconds without a voice unless the beat is marked \"hold\" (a deliberate pause).",
         "Structure in acts: a hook on a moving map within the first minute, a classroom explainer (T2) and the map (T3) to set the scene, the sides and the conflict as dialogue (T1), escalation to a climax (T4, T6), a title card (T7) that closes each chapter, and an epilogue (T8).",
         "Tag every beat with its scene type T1 to T8 (\"scene\": \"T3\") and an \"act\" number; alternate explaining scenes (T2, T3) with drama (T1, T4).",
         "Facts are exact and checked; the joke is in how it is told (a deadpan narrator who breaks off for an aside), never in invented history. Mark a staged gag as a gag.",
@@ -170,7 +171,12 @@
           "wordsPerMinute": [140, 190]
         },
         "length": {
-          "seconds": [480, 1500]
+          "seconds": [300, 1500]
+        },
+        "parts": {
+          "length": {
+            "seconds": [120, 900]
+          }
         },
         "visual": {
           "feedScale": 0.5

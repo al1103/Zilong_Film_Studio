@@ -12,7 +12,7 @@ Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc the
 |---|---|---|---|---|
 | `history` (mặc định) | Lịch sử, địa lý, trận đánh, biên giới | Kênh lịch sử: OverSimplified, GeoGlobeTales | 43–65 s | Câu chốt ≤12 từ quay về hook |
 | `story` | Truyện hư cấu | Phong cách truyện "Ở cái làng này" | 43 s–3 phút, chỉ dài khi hậu quả cần | Một câu cảm xúc ≤12 từ |
-| `longform` | Phim lịch sử dài 16:9 | Bản đồ giải thích + rối giấy, cảnh T1–T8 ([longform.md](longform.md)) | 8–25 phút | Câu chốt, không cần quay vòng |
+| `longform` | Phim lịch sử dài 16:9 | Bản đồ giải thích + rối giấy, cảnh T1–T8 ([longform.md](longform.md)) | 5–25 phút | Câu chốt, không cần quay vòng |
 
 Brief không có `genre` được tính là `history`; bốn phim comic mẫu đều ghi rõ `"genre": "history"`.
 Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (hoặc `GENRE=story bash make-title.sh ...`).
@@ -104,7 +104,7 @@ Nguồn: phân tích series "Ở cái làng này" (`o-cai-lang-nay-kham-pha.md`)
 
 Chi tiết ở [longform.md](longform.md). Tóm tắt: khung 1920x1080 30 fps; mỗi beat có `scene` (T1–T8) và
 `act`; bắt buộc có T2 (dẫn chuyện), T3 (bản đồ) và T7 (thẻ tiêu đề); hook ≤12 từ, 8–80 nhịp, twist ở
-50–85%, 140–190 từ/phút, 8–25 phút; nhiều nhân vật mỗi phe qua `comic.cast` và `who`; tư liệu thật (T8)
+50–85%, 140–190 từ/phút, 5–25 phút, không lặng quá 3 s giữa hai câu (nhịp `hold` trừ ra); nhiều nhân vật mỗi phe qua `comic.cast` và `who`; tư liệu thật (T8)
 chỉ từ file chủ repo đưa kèm giấy phép, không thì vẽ. `checkScenes` kiểm loại cảnh, số màn, giấy phép
 tư liệu và `format: "long"`.
 

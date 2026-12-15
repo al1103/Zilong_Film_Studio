@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
+import { narrationGaps } from '../src/briefVideoUtils.js';
 import { checkBriefRetention, checkFeedLegibility, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ALL_RULES = loadRetentionRules();
@@ -79,11 +80,27 @@ export function scoreMeasurements(m, script, options = {}) {
     const off = wpm < low ? low - wpm : wpm > high ? wpm - high : 0;
     scores.speech = clampScore(10 - Math.max(0, off - 10) / 10);
     notes.speech = `${Math.round(wpm)} words per minute over the whole video (target ${low}–${high})`;
+
+    // Silence between lines: no stretch longer than narration.maxGapSeconds
+    // between one beat's voice and the next, except beats marked "hold".
+    // Needs the narrated brief (beats carry narrationSeconds).
+    if (script.beats.some((beat) => Number(beat.narrationSeconds) > 0)) {
+      const maxGap = RULES.narration.maxGapSeconds ?? 3;
+      const long = narrationGaps(script.beats).filter((gap) => gap.seconds > maxGap + 1e-6);
+      const talking = script.beats.reduce((sum, beat) => sum + (Number(beat.narrationSeconds) || 0), 0);
+      const talkingWpm = talking > 0 ? words / (talking / 60) : 0;
+      scores.silence = clampScore(10 - long.length * 2);
+      notes.silence = (long.length
+        ? `${long.length} silent gap(s) over ${maxGap}s: ${long.slice(0, 6).map((gap) => `${gap.start.toFixed(1)}–${gap.end.toFixed(1)}s before beat ${gap.beat + 1}`).join(', ')}`
+        : `no silence over ${maxGap}s between lines`) + `; voice ${Math.round(talkingWpm)} words per minute while talking`;
+    }
   }
 
   // Shorts lessons: length band for the styles that keep one, phone layout, publishing kit.
-  if (RULES.length && style && RULES.length.styles.includes(style) && m.duration > 0) {
-    const [shortest, longest] = RULES.length.seconds;
+  // A part of a film cut in two ("part" in the brief) has its own, shorter band.
+  const lengthRule = script?.part && RULES.parts?.length ? { ...RULES.length, ...RULES.parts.length } : RULES.length;
+  if (lengthRule && style && lengthRule.styles.includes(style) && m.duration > 0) {
+    const [shortest, longest] = lengthRule.seconds;
     const off = m.duration < shortest ? shortest - m.duration : m.duration > longest ? m.duration - longest : 0;
     scores.length = clampScore(10 - off / 3);
     notes.length = `${m.duration.toFixed(1)}s (target ${shortest}–${longest}s; clarity first)`;

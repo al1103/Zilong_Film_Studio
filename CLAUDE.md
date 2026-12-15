@@ -41,11 +41,16 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   một tiền đề mỗi video (`premise`), ví dụ nhỏ trước (`"story": "proof"`), rồi một con người chịu
   hậu quả (`"story": "human"`), hài trước cảm xúc sau, kết bằng câu cảm xúc ≤12 từ, dàn nhân vật
   quay lại, 43 giây đến 3 phút. Không sao chép làng, nhân vật hay luật của kênh khác.
-- **`longform`** (phim lịch sử dài 16:9, 8–25 phút): theo [docs/longform.md](docs/longform.md). Brief có
+- **`longform`** (phim lịch sử dài 16:9, 5–25 phút): theo [docs/longform.md](docs/longform.md). Brief có
   `"format": "long"`, mỗi beat có `scene` T1–T8 và `act`, dàn nhân vật qua `comic.cast` + `who`, cảnh sân
   khấu (`kind: "scene"`, ảnh nền tuỳ chọn). Vẫn giao bản không lời + `.srt`; nhân vật mới đưa prompt trước;
   kiểm sự thật và ghi chỗ sửa; tư liệu thật chỉ từ file chủ repo đưa kèm giấy phép, không thì vẽ.
-  Phim đầu: `examples/longform/emu-war.json` (sự thật đã kiểm: `emu-war.facts.md`), đang chờ 8 tờ nhân vật.
+  Phim đầu: `examples/longform/emu-war.json` (sự thật đã kiểm: `emu-war.facts.md`).
+- **Video dài không có khoảng lặng** (chủ repo, 15/12): mỗi nhịp dài theo lời đọc + ~1 s, giọng mẫu
+  ~165–175 từ/phút (chậm hơn Shorts) để tự thu giọng theo `.srt`; màn chiếu lớp học luôn có nội dung;
+  QA `silence` trượt nếu lặng quá 3 s giữa hai câu (trừ nhịp `hold`). Chi tiết: docs/longform.md.
+- **Mỗi file giao dưới 100 MB** (chủ repo, 15/12). Phim dài giao cả bản đầy đủ và 2 phần (`parts`):
+  phần 1 kết bằng câu nhử, phần 2 mở bằng thẻ "Part 2" + câu hook ≤12 từ.
 - **Tờ nhân vật: cắt thẳng ở khớp** (vai, khuỷu, hông), không bo tròn hay vẽ thừa quá khớp, để nối vào
   tay không dài ra; prompt trong `sheets.py` và guide đã ghi rõ độ dài từng mảnh.
 - **Tầng chung cho cả hai:** một ý mỗi nhịp, số lớn có so sánh đời thường, chữ to, không để gì
