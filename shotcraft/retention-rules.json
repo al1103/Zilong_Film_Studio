@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
@@ -19,7 +19,17 @@
     "loop": true
   },
   "visual": {
-    "maxSecondsWithoutChange": 5
+    "doc": "docs/retention-rules.md (Tầng hình ảnh)",
+    "maxSecondsWithoutChange": 5,
+    "maxStillSeconds": 3,
+    "feedScale": 0.333,
+    "minFeedTextPx": 10,
+    "minFeedPuppetPx": 60,
+    "maxSides": 4,
+    "maxNumberCardsPerBeat": 2,
+    "focalGapSeconds": 0.5,
+    "bigCards": ["number", "title", "stamp"],
+    "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot"]
   },
   "captions": {
     "wordsPerLine": [2, 4]
@@ -33,7 +43,10 @@
     "Every big number (1,000 or more) gets one everyday scale comparison the viewer can feel: a stadium crowd, football pitches, a city-to-city distance. In a comic brief put it in the number event's \"compare\" field.",
     "Phone first: big unit blocks and big labels, one fixed colour per side or border for the whole video, no tiny whole-map overview while the story runs, no label on top of another, nothing important in the bottom 20% or the right edge where the app's buttons sit.",
     "Ship a publishing kit with every video: a title, a description, tags and three thumbnail texts of two to four words that are readable small and add to the title rather than repeat it.",
-    "Characters read like stickers on a phone: flat, a thick light outline (the puppet's card edge), a big face with one clear expression."
+    "Characters read like stickers on a phone: flat, a thick light outline (the puppet's card edge), a big face with one clear expression.",
+    "Draw the map as a game board: one fixed colour per side for the whole film plus one neutral, thick arrows that grow along the attack, territory recolours when it changes hands, big numbers only at turning points, short labels kept off the arrow paths.",
+    "One new visual state per beat and one main focal point per frame (a face, an arrow or a big number, never two at once); something always moves, and the twist changes the map.",
+    "Limited animation only: slide, rotate, scale, face swap, a small looping shake, recolour or a growing arrow. The motion lands on the narration's key word."
   ],
   "story": {
     "doc": "docs/references/o-cai-lang-nay-kham-pha.md",

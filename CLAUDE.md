@@ -45,9 +45,17 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   ở ~20% dưới cùng và cột nút bên phải, nhân vật dạng sticker viền dày, một khuôn hình mỗi làn,
   kit và 3 thumbnail, xen kẽ trận đánh / biên giới / chuyện lạ, mỗi kênh một ngôn ngữ (kênh bản đồ
   tiếng Anh là chính, kênh chuyện lạ tiếng Việt riêng).
+- **Tầng hình ảnh cho cả hai** (học hệ ký hiệu của OverSimplified, không mượn thiết kế của họ):
+  **nhân vật giữ nguyên thiết kế của chủ repo** (không đổi tờ nhân vật, mặt, tư thế; mỗi nhân vật
+  giữ một dấu hiệu cố định); mỗi phe một màu cố định cộng một màu trung lập; bản đồ là bàn cờ (mũi
+  tên dày mọc dần, đất đổi màu khi đổi chủ, số lớn chỉ ở bước ngoặt, nhãn ngắn ngoài đường mũi tên);
+  twist phải đổi bản đồ; mỗi nhịp một trạng thái hình mới, không đứng hình quá 3 giây; một điểm nhìn
+  mỗi khung; chuyển động giới hạn (trượt, xoay, phóng, đổi mặt, rung, đổi màu); thu nhỏ cỡ feed vẫn
+  biết ai là ai; thumbnail vẽ riêng. QA chấm mục **visual**.
 - Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story`.
 - Bản phân tích gốc trong [docs/references/](docs/references/) (OverSimplified, GeoGlobeTales,
-  `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`) chỉ là tài liệu nền.
+  `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`, `oversimplified-cach-ve-tranh-chi-tiet.md`)
+  chỉ là tài liệu nền.
 
 ## Trạng thái pipeline
 

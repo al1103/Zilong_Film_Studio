@@ -192,3 +192,55 @@ export function missingComparisons(script, from = 1000) {
 export function promptRules(rules = loadRetentionRules(), genre = 'history') {
   return rulesFor(genre, rules).promptRules.map((rule) => `- ${rule}`);
 }
+
+// The picture layer (docs/retention-rules.md, "Tầng hình ảnh"): fixed side
+// colours, a game-board map, one new visual state per beat, one focal point.
+// Checks a comic brief (one with "comic" sides and beat events). Returns problems.
+export function checkVisual(script, allRules = loadRetentionRules()) {
+  const visual = rulesFor(genreOf(script), allRules).visual || {};
+  const sides = Object.keys(script?.comic?.sides || {});
+  const beats = script?.beats || [];
+  if (!sides.length || !beats.some((beat) => Array.isArray(beat.events))) return [];
+  const problems = [];
+  const palette = ['A', 'B', 'C', 'D'];
+  const extra = sides.filter((side) => !palette.includes(side));
+  if (extra.length) problems.push(`Sides ${extra.join(', ')} have no colour of their own: name sides A to D so each keeps one fixed colour.`);
+  if (sides.length > (visual.maxSides ?? 4)) problems.push(`${sides.length} sides: keep at most ${visual.maxSides ?? 4}, one fixed colour each plus the neutral.`);
+  const bigCards = visual.bigCards || ['number', 'title', 'stamp'];
+  const mapChanges = visual.mapChanges || ['patch', 'arrow', 'band', 'route', 'tear', 'blot'];
+  beats.forEach((beat, index) => {
+    const label = `Beat ${index + 1}`;
+    const events = beat.events || [];
+    if (!events.length) problems.push(`${label} has no event: every beat needs one new visual state.`);
+    const stray = [...new Set(events.filter((e) => e.side !== undefined && !sides.includes(e.side)).map((e) => e.side))];
+    if (stray.length) problems.push(`${label} uses side ${stray.join(', ')}, which comic.sides doesn't declare: its colour would change.`);
+    const painted = events.filter((e) => e.colour !== undefined && e.do !== 'blot').map((e) => e.do);
+    if (painted.length) problems.push(`${label} gives a ${painted.join(', ')} its own colour: a side's arrows, land and units keep the side colour.`);
+    const numbers = events.filter((e) => e.do === 'number').length;
+    if (numbers > (visual.maxNumberCardsPerBeat ?? 2)) problems.push(`${label} has ${numbers} number cards: big numbers only at the turning point, at most ${visual.maxNumberCardsPerBeat ?? 2}.`);
+    const landings = events.filter((e) => bigCards.includes(e.do)).map((e) => Number(e.at ?? 0)).sort((a, b) => a - b);
+    const gap = visual.focalGapSeconds ?? 0.5;
+    if (landings.some((t, i) => i > 0 && t - landings[i - 1] < gap)) {
+      problems.push(`${label} lands two big cards within ${gap}s: one main focal point at a time.`);
+    }
+    if (beat.role === 'twist' && !events.some((e) => mapChanges.includes(e.do))) {
+      problems.push(`${label} is the twist but the map doesn't change: recolour land, grow an arrow or close a band.`);
+    }
+  });
+  return problems;
+}
+
+// Feed-size legibility from the renderer's layout report: card text and the
+// smallest puppet, shrunk to the size a frame has in a feed or channel grid.
+export function checkFeedLegibility(layout, allRules = loadRetentionRules()) {
+  const visual = allRules.visual || {};
+  const scale = visual.feedScale ?? 1 / 3;
+  const problems = [];
+  if (layout?.smallestTextPx != null && layout.smallestTextPx * scale < (visual.minFeedTextPx ?? 10)) {
+    problems.push(`card text shrinks to ${(layout.smallestTextPx * scale).toFixed(0)}px at feed size (keep ${visual.minFeedTextPx ?? 10}px or more)`);
+  }
+  if (layout?.smallestPuppetPx != null && layout.smallestPuppetPx * scale < (visual.minFeedPuppetPx ?? 60)) {
+    problems.push(`the smallest puppet shrinks to ${(layout.smallestPuppetPx * scale).toFixed(0)}px tall at feed size (keep ${visual.minFeedPuppetPx ?? 60}px or more, so you still tell who is who)`);
+  }
+  return problems;
+}

@@ -16,7 +16,7 @@ Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc the
 Brief không có `genre` được tính là `history`; bốn phim comic mẫu đều ghi rõ `"genre": "history"`.
 Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (hoặc `GENRE=story bash make-title.sh ...`).
 
-Cả hai thể loại dùng chung tầng điện thoại và đóng gói. Các bản phân tích gốc trong
+Cả hai thể loại dùng chung tầng điện thoại và đóng gói và tầng hình ảnh. Các bản phân tích gốc trong
 [`docs/references/`](references/) chỉ là tài liệu nền; khi chúng khác file này thì theo file này.
 
 ## Thứ tự ưu tiên khi va nhau
@@ -34,6 +34,31 @@ Cả hai thể loại dùng chung tầng điện thoại và đóng gói. Các b
 6. **Một khuôn hình mỗi làn:** cùng thẻ tiêu đề, bảng màu phe, khung phụ đề cho mọi tập.
 7. **Bộ đăng bài:** mỗi video kèm tiêu đề, mô tả, tag, file `.srt` và 3 thumbnail chữ to 2–4 từ, bổ sung cho tiêu đề chứ không lặp lại.
 8. **Trộn chủ đề:** xen kẽ trận đánh, biên giới, chuyện lạ; không hai video cùng loại và cùng thời kỳ liền nhau (ví dụ hai thảm họa La Mã); mỗi kênh một ngôn ngữ.
+
+## Tầng hình ảnh: bản đồ, chuyển động, khung (cả hai thể loại)
+
+Học hệ ký hiệu của OverSimplified ("vẽ ít để kể nhiều"), không mượn thiết kế của họ. Nguồn nền:
+[`references/oversimplified-cach-ve-tranh-chi-tiet.md`](references/oversimplified-cach-ve-tranh-chi-tiet.md), mục 10.
+
+1. **Nhân vật giữ nguyên thiết kế của chủ repo.** Tờ nhân vật, mặt và tư thế hiện có không đổi;
+   mỗi nhân vật giữ đúng một dấu hiệu nhận diện (mũ, râu, quân phục hay đạo cụ đã vẽ) suốt mọi cảnh.
+   Nhân vật chỉ ra khi quyết định của một người gây hậu quả; phần còn lại để bản đồ kể.
+2. **Màu phe cố định:** mỗi phe một màu (A–D, tối đa 4) cộng một màu trung lập. Mũi tên, đất,
+   khối quân và cờ của cùng phe dùng cùng họ màu ở mọi cue; event không tự đặt màu riêng.
+3. **Bản đồ là bàn cờ:** đường bờ đơn giản, mũi tên dày mọc dần theo hướng đánh, vòng vây khép dần,
+   đất đổi màu khi đổi chủ, số lớn chỉ ở bước ngoặt (tối đa 2 thẻ số mỗi nhịp), nhãn địa danh ngắn
+   đặt ngoài đường mũi tên. Ranh giới sơ đồ thì ghi là sơ đồ.
+4. **Twist đổi bản đồ:** nhịp twist phải có một thay đổi trạng thái bản đồ (tô đất, mũi tên,
+   dải, đường hành quân, vết rách); xem tắt tiếng vẫn thấy twist.
+5. **Mỗi nhịp một trạng thái hình mới, luôn có thứ đang động;** không khung nào đứng yên quá 3 giây.
+6. **Một điểm nhìn chính mỗi khung:** mặt nhân vật, mũi tên hoặc số lớn, không hai thứ cùng lúc.
+   Hai thẻ lớn (số, tiêu đề, dấu đóng) cách nhau ít nhất 0,5 giây.
+7. **Chuyển động giới hạn:** trượt, xoay, phóng, đổi mặt, rung lặp nhỏ, đổi màu hoặc mũi tên mọc.
+   Chuyển động rơi đúng từ khoá của lời kể; cắt cứng theo nhịp.
+8. **Thu nhỏ vẫn biết ai là ai:** ở cỡ feed (một phần ba bề ngang điện thoại), chữ thẻ còn ≥10 px
+   và nhân vật còn ≥60 px chiều cao.
+9. **Thumbnail vẽ riêng,** chi tiết hơn khung trong video, một từ chủ đề rất to, một hai mặt xung đột.
+10. **Không sao chép** khuôn mặt, mũ, quân phục, bố cục thumbnail, tên gọi hay gag của OverSimplified.
 
 ## Thể loại history: kể theo kênh lịch sử
 
@@ -74,6 +99,6 @@ Nguồn: phân tích series "Ở cái làng này" (`o-cai-lang-nay-kham-pha.md`)
 | `title-to-brief` | `--genre history\|story` (mặc định history, hoặc biến `GENRE`). Prompt gồm tầng chung và quy tắc của thể loại; brief có `genre`, `premise`, mỗi beat có `role` (`hook`, `reveal`, `twist`, `payoff`) và `story` (`proof`, `human` hoặc không). Brief vi phạm bị trả lại để viết lại một lần. |
 | Kiểm brief | `checkBriefRetention` chọn quy tắc theo `genre`: hook, vị trí twist, số nhịp, một ý mỗi nhịp, so sánh cho số lớn. history kiểm thêm kết quay về hook; story kiểm tiền đề (có, ≤20 từ, nằm trong tiêu đề hoặc hook), nhịp `proof` trước nhịp `human` và trước twist, câu cuối ≤12 từ. |
 | Phụ đề | `chunkCaption` tách tối đa 4 từ mỗi dòng. |
-| `qa-video` | Lấy thể loại từ `--script brief.json` (hoặc `--genre`). **hook**: giọng bắt đầu trong 1 giây, 3 giây đầu không đứng hình. `--script` thêm **story** (kết quả kiểm brief) và **speech** (từ/phút theo thể loại). **pacing** phạt đoạn đứng hình ≥1.5 s. Style có dải độ dài (comic-history) thêm **length** theo thể loại; `--layout timeline.json` thêm **layout**; `--kit <base>` thêm **kit** (srt, kit.md, 3 thumbnail). |
+| `qa-video` | Lấy thể loại từ `--script brief.json` (hoặc `--genre`). **hook**: giọng bắt đầu trong 1 giây, 3 giây đầu không đứng hình. `--script` thêm **story** (kết quả kiểm brief) và **speech** (từ/phút theo thể loại). **pacing** phạt đoạn đứng hình ≥1.5 s. Style có dải độ dài (comic-history) thêm **length** theo thể loại; `--layout timeline.json` thêm **layout**; `--kit <base>` thêm **kit** (srt, kit.md, 3 thumbnail). Brief comic hoặc `--layout` thêm **visual** (tầng hình ảnh): phe khai báo và màu cố định, mỗi nhịp có event, thẻ số, điểm nhìn, twist đổi bản đồ (`checkVisual`); cỡ feed của chữ và nhân vật (`checkFeedLegibility`, dùng `smallestPuppetPx` trong báo cáo layout); không đứng hình quá 3 s. |
 | `make-comic.sh` | Phụ đề to ở 74,5% chiều cao; nhãn bản đồ có viền giấy; bảng màu phe ở góc trên phải; thẻ tự dịch khỏi vùng nút; `kit.py` xuất `.srt`, `.kit.md`, 3 thumbnail; QA đọc `genre` trong brief. |
 | `tools/series-check.mjs` | Kiểm thứ tự đăng một loạt brief theo trường `series` (`kind`, `era`, `subject`, `lang`). |
