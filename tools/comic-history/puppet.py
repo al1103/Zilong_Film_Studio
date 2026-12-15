@@ -15,6 +15,8 @@ import json
 import math
 import os
 
+import numpy as np
+
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 BRASS = (217, 177, 88)
@@ -49,6 +51,20 @@ def has_rig(parts_dir):
     if not os.path.exists(path):
         return False
     return not json.load(open(path)).get('missing')
+
+
+BROW = 0.24          # where an open helmet's rim sits, from crown (0) to neck (1)
+
+
+def dome_of(hat):
+    """The part of an open helmet above its rim, which is worn in front of the head."""
+    img = hat.img.copy()
+    cut = hat.pins['brow'][1]
+    a = np.asarray(img.split()[3]).astype(np.float32)
+    ys = np.arange(a.shape[0], dtype=np.float32)[:, None]
+    fade = np.clip((cut - ys) / 3.0 + 0.5, 0, 1)         # a 3 px soft edge at the rim
+    img.putalpha(Image.fromarray((a * fade).astype(np.uint8)))
+    return Part(img, dict(hat.pins))
 
 
 class Part:
@@ -94,6 +110,9 @@ class Puppet:
         self.cw, self.ch = int(height * 2.2), int(height * 2.2)
         self.root = (self.cw / 2, self.ch - self.leg_len - height * 0.1)
         self.sign = 1 if facing == 'right' else -1      # front arm is the one on the facing side
+        hat, self.dome = P.get('hat'), None
+        if hat is not None and 'brow' in hat.pins:
+            self.dome = dome_of(hat)
 
     # ------------------------------------------------------------------ drawing
     def place(self, canvas, part, pin, joint, angle, scale=1.0):
@@ -187,11 +206,22 @@ class Puppet:
         head = P.get('head_' + s.get('head', 'calm')) or P['head_calm']
         ha = lean - s.get('tilt', 0) * self.sign
         pop = s.get('pop', 1.0)
-        self.place(canvas, head, 'neck', joints['neck'], ha, pop)
-        if 'hat' in P:
+        hat = P.get('hat')
+        if hat is not None and 'brow' in hat.pins:
+            # an open helmet: its inside and cheek guards go behind the head,
+            # its dome in front, and it sits on the forehead, not the crown
             crown = self.joint_of(head, 'neck', joints['neck'], ha, 'crown', pop)
-            crown = (crown[0], crown[1] - s.get('hat_jump', 0))
-            self.place(canvas, P['hat'], 'base', crown, ha + s.get('hat_tilt', 0), pop)
+            neck = self.joint_of(head, 'neck', joints['neck'], ha, 'neck', pop)
+            brow = (crown[0] + (neck[0] - crown[0]) * BROW, crown[1] + (neck[1] - crown[1]) * BROW - s.get('hat_jump', 0))
+            self.place(canvas, hat, 'brow', brow, ha + s.get('hat_tilt', 0), pop)
+            self.place(canvas, head, 'neck', joints['neck'], ha, pop)
+            self.place(canvas, self.dome, 'brow', brow, ha + s.get('hat_tilt', 0), pop)
+        else:
+            self.place(canvas, head, 'neck', joints['neck'], ha, pop)
+            if hat is not None:
+                crown = self.joint_of(head, 'neck', joints['neck'], ha, 'crown', pop)
+                crown = (crown[0], crown[1] - s.get('hat_jump', 0))
+                self.place(canvas, hat, 'base', crown, ha + s.get('hat_tilt', 0), pop)
         self.brass(d, joints['neck'])
         fa = arm_angles(front, arms.get('front', (12, 8)))
         self.arm(canvas, d, joints[front], *fa)

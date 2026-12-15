@@ -141,7 +141,7 @@ def upright(part, role, flip=False):
         part = np.rot90(part, -1 if (role == 'upper_arm' or first <= last) else 1)
     elif role in ('forearm', 'leg'):
         top, bottom = end_mass(part, 0)
-        if top > 1.25 * bottom:
+        if top > 1.6 * bottom:              # the sheet asks for joint-up pieces: flip only when plainly upside down
             part = part[::-1, ::-1]
     if flip:
         part = part[::-1, ::-1]
@@ -176,6 +176,53 @@ def span_x(a, y):
     return (float(xs.min()), float(xs.max())) if len(xs) else (0.0, float(a.shape[1]))
 
 
+def open_brow(part):
+    """Row where the hollow of an open helmet starts, or None for a closed hat.
+
+    An open helmet (Roman, Greek, a nasal helm) is drawn from the front with
+    its shadowed inside showing between the cheek guards. Worn as drawn it
+    would hide the face, so the puppet wears it in two layers: the inside and
+    the guards behind the head, the dome in front. The test: the middle of the
+    hat is empty at the bottom (the gap between the guards), and just above the
+    gap is a short band much darker than the rest of the hat."""
+    a = part[..., 3] > 128
+    H, W = a.shape
+    lum = part[..., :3].astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+    mid = slice(int(W * 0.3), int(W * 0.7))
+    cover = a[:, mid].mean(axis=1)
+    rowl = np.array([lum[y, mid][a[y, mid]].mean() if a[y, mid].sum() > 3 else 255.0 for y in range(H)])
+    win = max(2, int(H * 0.05))
+    gap = next((y for y in range(int(H * 0.4), H - win) if cover[y:y + win].max() < 0.6), None)
+    if gap is None:
+        return None
+    ys = np.nonzero(cover > 0.5)[0]
+    top = int(ys.min()) if len(ys) else 0
+    ref = np.percentile(rowl[top:gap], 75)
+    dark = np.nonzero(rowl[:gap] < 0.65 * ref)[0]
+    dark = dark[dark >= max(top, gap - 0.4 * H)]
+    # the inside is shaded from dark to lighter and crossed by ink lines, so
+    # rows a little apart belong to one band; a lone ink line is not a band
+    bands, k = [], len(dark) - 1
+    while k >= 0:
+        j = k
+        while j > 0 and dark[j] - dark[j - 1] <= 0.06 * H:
+            j -= 1
+        bands.append((int(dark[j]), int(dark[k]), k - j + 1))
+        k = j - 1
+    band = next((b for b in bands if b[2] >= 0.04 * H), None)
+    if band is None:
+        return None
+    start, end, count = band
+    if end < gap - 0.15 * H:
+        # a far gap is fine when the inside only fades lighter down to it
+        between = rowl[end + 1:max(end + 1, gap - int(0.04 * H))]
+        if not np.all((between < 0.9 * ref) | (between >= 200)):
+            return None
+    if end - start + 1 > 0.35 * H or start < 0.3 * H:
+        return None
+    return start
+
+
 def pins(role, part):
     """Pin positions in the part's own pixels."""
     a = part[..., 3]
@@ -191,7 +238,11 @@ def pins(role, part):
         solid = np.nonzero(fill >= 0.5 * fill.max())[0] if fill.max() else []
         sb = float(solid.max()) if len(solid) else bot
         hs = sb - top
-        return {'base': [rows_x(a, sb - 0.2 * hs, sb), sb - 0.18 * hs]}
+        out = {'base': [rows_x(a, sb - 0.2 * hs, sb), sb - 0.18 * hs]}
+        brow = open_brow(part)
+        if brow is not None:
+            out['brow'] = [rows_x(a, brow, brow + 0.05 * h), float(brow)]
+        return out
     if role == 'torso':
         ys_ = top + 0.17 * h
         l, r = span_x(a, ys_)

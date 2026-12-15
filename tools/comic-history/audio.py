@@ -11,8 +11,10 @@ events in timeline.json that render.py wrote:
 - a music-box line and a held chord over the pull back to the page.
 The narration (narrate-brief's narration.wav) sits about 10 dB over the bed,
 which ducks while it speaks. Loudness is set afterwards with ffmpeg loudnorm.
+With --no-voice the narration is left out but the bed still ducks where it
+would speak, so a voice recorded later to the .srt sits on top.
 
-Usage: python3 tools/comic-history/audio.py TIMELINE.json NARRATION.wav OUT.wav
+Usage: python3 tools/comic-history/audio.py [--no-voice] TIMELINE.json NARRATION.wav OUT.wav
 Needs numpy.
 """
 import json
@@ -24,7 +26,7 @@ import numpy as np
 SR = 48000
 
 
-def main(timeline_path, voice_path, out_path):
+def main(timeline_path, voice_path, out_path, with_voice=True):
     TL = json.load(open(timeline_path))
     B, END = TL['beats'], TL['end']
     events = TL['events']
@@ -236,7 +238,7 @@ def main(timeline_path, voice_path, out_path):
 
     bed = music + fx
     bed *= rms(voice, speaking) / rms(bed) * 10 ** (-10 / 20)
-    mix = voice + bed
+    mix = voice + bed if with_voice else bed
     mix /= np.abs(mix).max() * 1.05
     pcm = (np.repeat(mix[:, None], 2, axis=1) * 32767).astype(np.int16)
     with wave.open(out_path, 'wb') as w:
@@ -248,7 +250,8 @@ def main(timeline_path, voice_path, out_path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 4:
+    args = [a for a in sys.argv[1:] if a != '--no-voice']
+    if len(args) != 3:
         print(__doc__)
         sys.exit(1)
-    main(*sys.argv[1:])
+    main(*args, with_voice='--no-voice' not in sys.argv[1:])
