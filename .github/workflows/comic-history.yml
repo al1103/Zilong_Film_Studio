@@ -1,0 +1,91 @@
+# Render a comic-history film on GitHub's runners and attach it to the run.
+# The Gemini key comes from the repository secret GEMINI_API_KEY; without it the
+# film renders without puppets. See docs/comic-history.md ("On GitHub Actions").
+name: comic-history film
+
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: Brief path in the repo (ignored when brief_json is given)
+        default: examples/comic-history/cannae.json
+        required: false
+      brief_json:
+        description: Or a whole brief as JSON
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comic-history-${{ github.ref }}-${{ github.run_id }}
+
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg and Python libraries
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg python3-numpy python3-scipy python3-pil
+          ffmpeg -hide_banner -filters | grep -q flite || { echo "::error::this ffmpeg has no flite voice"; exit 1; }
+
+      - name: Cache Natural Earth
+        uses: actions/cache@v4
+        with:
+          path: out/cache
+          key: natural-earth-50m-v1
+
+      - name: Pick the brief
+        id: brief
+        env:
+          BRIEF_PATH: ${{ inputs.brief }}
+          BRIEF_JSON: ${{ inputs.brief_json }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        # Says only whether the key is set; its value is never printed.
+        run: |
+          if [ -n "$BRIEF_JSON" ]; then
+            mkdir -p out/briefs
+            printf '%s' "$BRIEF_JSON" > out/briefs/input.json
+            BRIEF_PATH=out/briefs/input.json
+          fi
+          [ -f "$BRIEF_PATH" ] || { echo "::error::no brief at $BRIEF_PATH"; exit 1; }
+          NAME=$(node -e 'const b=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(!/^[A-Za-z0-9_-]+$/.test(b.name||"")) throw new Error("brief name must be letters, digits, - or _"); console.log(b.name)' "$BRIEF_PATH")
+          echo "path=$BRIEF_PATH" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          if [ -n "$GEMINI_API_KEY" ]; then echo "Gemini key: set"; else echo "::warning::GEMINI_API_KEY secret is not set; the film will have no puppets"; fi
+
+      - name: Render
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COMIC_WORKERS: 4
+          GRADE_PRESET: medium
+          BRIEF: ${{ steps.brief.outputs.path }}
+          NAME: ${{ steps.brief.outputs.name }}
+        run: |
+          bash make-comic.sh "$BRIEF" "out/$NAME-comic-history.mp4"
+          python3 tools/comic-history/contact.py "out/$NAME-comic/frames" "out/$NAME-contact.png"
+
+      - name: Upload the film
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.brief.outputs.name }}-comic-history
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            out/${{ steps.brief.outputs.name }}-comic-history.mp4
+            out/${{ steps.brief.outputs.name }}-contact.png
+            out/${{ steps.brief.outputs.name }}-comic/sheets/*.png
+            out/${{ steps.brief.outputs.name }}-comic/sheets/prompts.json
+            out/${{ steps.brief.outputs.name }}-comic/puppets/*/debug.png
+            out/${{ steps.brief.outputs.name }}-comic/timeline.json
