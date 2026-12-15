@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const RULES_PATH = path.join(ROOT, 'shotcraft', 'retention-rules.json');
 export const BEAT_ROLES = ['hook', 'reveal', 'twist', 'payoff'];
+// Optional storytelling tags on a beat (docs/retention-rules.md, rules 18-21).
+export const STORY_TAGS = ['proof', 'human'];
 
 export function loadRetentionRules(file = RULES_PATH) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -76,6 +78,41 @@ export function checkBriefRetention(script, rules = loadRetentionRules()) {
   }
 
   if (rules.numbers?.compareFrom) issues.push(...missingComparisons(script, rules.numbers.compareFrom));
+  if (rules.story && script?.premise) issues.push(...checkStory(script, rules.story));
+  return issues;
+}
+
+// Storytelling lessons from the "Ở cái làng này" analysis. Checked only when the brief
+// states a premise, so older briefs keep their scores: one premise named by the hook,
+// a small proof beat before the human-consequence beat, and a short closing line.
+export function checkStory(script, story) {
+  const beats = script?.beats || [];
+  const issues = [];
+  const premise = String(script.premise || '').trim();
+  const premiseWords = wordCount(premise);
+  if (premiseWords > story.premiseMaxWords) {
+    issues.push(`The premise has ${premiseWords} words; state the one rule in at most ${story.premiseMaxWords}.`);
+  }
+  const premiseKeys = keyWords(premise);
+  const hookKeys = keyWords(`${script.title || ''} ${firstSentence(beats[0]?.narration)}`);
+  if (premiseKeys.size && ![...premiseKeys].some((word) => hookKeys.has(word))) {
+    issues.push('The title or the hook should state the premise: share one of its key words (' + [...premiseKeys].slice(0, 4).join(', ') + ').');
+  }
+  const proof = beats.findIndex((beat) => beat.story === 'proof');
+  const human = beats.findIndex((beat) => beat.story === 'human');
+  if (proof < 0) issues.push('Tag one early beat "story": "proof", a small concrete example that proves the premise.');
+  if (human < 0) issues.push('Tag one beat "story": "human", where a person has to live with the consequence.');
+  if (proof >= 0 && human >= 0 && human <= proof) {
+    issues.push(`The proof beat (${proof + 1}) must come before the human beat (${human + 1}): small example first, bigger consequence after.`);
+  }
+  const twist = beats.findIndex((beat) => beat.role === 'twist');
+  if (proof >= 0 && twist >= 0 && proof > twist) {
+    issues.push(`The proof beat (${proof + 1}) should come before the twist (beat ${twist + 1}).`);
+  }
+  const closing = wordCount(lastSentence(beats[beats.length - 1]?.narration));
+  if (closing > story.closingMaxWords) {
+    issues.push(`The closing line has ${closing} words; end on one short line of at most ${story.closingMaxWords}.`);
+  }
   return issues;
 }
 

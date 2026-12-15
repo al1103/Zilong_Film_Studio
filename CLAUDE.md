@@ -28,16 +28,24 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
 
 ## Quy tắc nội dung
 
-- Giữ chân người xem (rút từ OverSimplified và GeoGlobeTales) và bài học từ kênh Shorts của chủ
-  repo: [docs/retention-rules.md](docs/retention-rules.md), máy đọc được ở
-  `retention-rules.json`, kiểm bằng `tools/retention-rules.mjs` và `tools/series-check.mjs`.
-  Tóm tắt: hook trong 3 giây, bản đồ chuyển động ngay, 4–6 nhịp leo thang, twist ở 60–75%,
-  kết bằng câu chốt vòng về hook; mỗi nhịp một ý; mỗi con số lớn có phép so sánh đời thường;
-  chữ to đọc được trên điện thoại, không để gì ở ~20% dưới cùng và cột nút bên phải;
-  một khuôn hình cho mỗi dòng nội dung; xen kẽ trận đánh / biên giới / chuyện lạ;
-  mỗi kênh một ngôn ngữ (kênh bản đồ tiếng Anh là chính, kênh chuyện lạ tiếng Việt riêng).
-- Tài liệu gốc: [docs/references/](docs/references/) (hai bản phân tích kênh dạng HTML và
-  `kenh-shorts-phan-tich.md`).
+Một bộ quy tắc duy nhất: [docs/retention-rules.md](docs/retention-rules.md), số liệu trong
+`shotcraft/retention-rules.json`, kiểm bằng `tools/retention-rules.mjs`, `tools/qa-video.mjs`
+và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đó, đừng đọc bản phân tích gốc.
+
+- **Tầng A, nhịp:** hook nói tiền đề trong 3 giây, hình chuyển động ngay, 4–6 nhịp leo thang,
+  twist ở 60–75%, kết bằng câu chốt ≤12 từ quay về hook.
+- **Tầng B, điện thoại và đóng gói:** một ý mỗi nhịp, số lớn có so sánh đời thường, chữ to,
+  không để gì ở ~20% dưới cùng và cột nút bên phải, nhân vật dạng sticker viền dày, 43–65 giây,
+  một khuôn hình mỗi làn, kit và 3 thumbnail, xen kẽ trận đánh / biên giới / chuyện lạ, mỗi kênh
+  một ngôn ngữ (kênh bản đồ tiếng Anh là chính, kênh chuyện lạ tiếng Việt riêng).
+- **Tầng C, câu chuyện:** một tiền đề mỗi video (`premise`), ví dụ nhỏ trước (`"story": "proof"`),
+  rồi một con người chịu hậu quả (`"story": "human"`); chi tiết đời thường là động cơ; không sao
+  chép làng, nhân vật hay luật của kênh khác.
+- **Khi va nhau:** sự thật trước hết, rồi đọc rõ trên điện thoại, rồi nhịp, rồi câu chuyện. Làn
+  lịch sử và địa lý kết bằng câu chốt quay về hook, chỉ mang cảm xúc sau khi sự thật đã rõ; độ dài
+  giữ 43–65 giây.
+- Bản phân tích gốc trong [docs/references/](docs/references/) (OverSimplified, GeoGlobeTales,
+  `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`) chỉ là tài liệu nền.
 
 ## Trạng thái pipeline
 

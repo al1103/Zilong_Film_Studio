@@ -1,6 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "doc": "docs/retention-rules.md",
+  "precedence": ["facts", "phone", "pacing", "story"],
   "hook": {
     "maxSeconds": 3,
     "maxWords": 10,
@@ -28,13 +29,13 @@
     "wordsPerMinute": [180, 200]
   },
   "promptRules": [
-    "Hook: the first sentence of the first beat states a paradox or a question in at most 10 words, spoken within the first 3 seconds. No greeting, no intro, no channel name, no 'in this video'.",
+    "Hook: the first sentence of the first beat states the premise as a paradox, a question or a flat statement of the rule, in at most 10 words, spoken within the first 3 seconds. No greeting, no intro, no channel name, no 'in this video'.",
     "The picture is already moving under the first word: the first beat's camera and action start at frame one.",
     "Pick the angle a curious viewer already half-knows (a famous event, place or record) and open on the flawed or surprising side of it.",
     "Anchor the time and the place within the first two beats (a year and a place name).",
     "After the hook, 4 to 6 reveal beats that each raise the stakes over the last one, told as cause, escalation, climax, consequence. Each reveal runs 7 to 25 seconds.",
     "One twist beat (a reversal or the final obstacle) lands between 60% and 75% of the way through the narration.",
-    "The last beat ends on one short punchline that loops back to the hook (it repeats a key word of the first sentence), so the replay feels like a continuation. An open question is not needed.",
+    "The last beat ends on one short punchline of at most 12 words that loops back to the hook (it repeats a key word of the first sentence), so the replay feels like a continuation. It may carry feeling and recast the opening, but in history and geography only after the facts are clear. An open question is not needed.",
     "One stage: every shot happens on the same map or place with one continuous camera that never stops; something visible changes every 2 to 5 seconds (a zoom, a new colour fill, a label, a line drawn further, a new object).",
     "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
     "Sides get one flat, saturated colour each, with bold white labels.",
@@ -43,8 +44,17 @@
     "Every big number (1,000 or more) gets one everyday scale comparison the viewer can feel: a stadium crowd, football pitches, a city-to-city distance. In a comic brief put it in the number event's \"compare\" field.",
     "Phone first: big unit blocks and big labels, one fixed colour per side or border for the whole video, no tiny whole-map overview while the story runs, no label on top of another, nothing important in the bottom 20% or the right edge where the app's buttons sit.",
     "Length: 43 to 65 seconds; clarity beats a fixed length, so add a beat for a scale comparison rather than rushing.",
-    "Ship a publishing kit with every video: a title, a description, tags and three thumbnail texts of two to four words that are readable small and add to the title rather than repeat it."
+    "Ship a publishing kit with every video: a title, a description, tags and three thumbnail texts of two to four words that are readable small and add to the title rather than repeat it.",
+    "One premise per video: a single rule or paradox, stated as plain fact in one sentence (\"In this town, your front door decides your country.\"). The title and the hook state it; every beat only tests that one premise.",
+    "Prove the premise first with a small, concrete, light example (tag that beat \"proof\"), then escalate to a bigger consequence that lands on one named person or group who has to live with it to the end (tag that beat \"human\"). The mood moves strange, then funny, then worried, then tender.",
+    "Specific lived details drive the story (what people ate, carried, said), never decoration."
   ],
+  "story": {
+    "doc": "docs/references/o-cai-lang-nay-kham-pha.md",
+    "premiseMaxWords": 20,
+    "closingMaxWords": 12,
+    "beatTags": ["proof", "human"]
+  },
   "numbers": {
     "compareFrom": 1000
   },

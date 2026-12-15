@@ -40,7 +40,7 @@ are not used. A 45 s film takes about 4 minutes on 4 cores.
 
 ## Made for phones (Shorts lessons)
 
-The defaults follow `docs/retention-rules.md` rules 11–17:
+The defaults follow `docs/retention-rules.md` layer B (phone and packaging):
 
 - Captions are one line in a bigger box (56 px) at 74.5% of the height, above the
   title and buttons at the bottom.
@@ -89,7 +89,7 @@ lengths change.
 
 ## Brief format
 
-The brief is an ordinary brief (`name`, `beats[].narration`, `role`) plus `comic`.
+The brief is an ordinary brief (`name`, `beats[].narration`, `role`, and optionally `premise` with `beats[].story` = `proof` / `human`, see `docs/retention-rules.md` layer C) plus `comic`.
 Set `"brief": {"shot": 1}` so short beats are not padded.
 
 ```jsonc
