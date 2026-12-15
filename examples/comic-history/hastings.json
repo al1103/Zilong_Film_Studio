@@ -610,11 +610,11 @@
     "focus": [
      [
       0.55,
-      0.36
+      0.6
      ],
      [
       0.55,
-      0.62
+      0.66
      ]
     ]
    },
@@ -988,7 +988,7 @@
   },
   {
    "role": "payoff",
-   "narration": "William is crowned on Christmas Day. So did England lose the battle, or just the race?",
+   "narration": "William is crowned on Christmas Day. England's third king in one year came by boat.",
    "camera": {
     "panel": "isles2",
     "enter": "slide",
@@ -1032,5 +1032,36 @@
     }
    ]
   }
- ]
+ ],
+ "publish": {
+  "title": "Three kings in one year: how England was lost at Hastings",
+  "description": "1066: Edward dies, Harold takes the crown, Norway invades the north and William lands in the south. One shield wall, one feigned retreat, and England changes hands.",
+  "tags": [
+   "hastings",
+   "1066",
+   "william the conqueror",
+   "harold",
+   "normans",
+   "medieval history",
+   "battle",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "3 kings, 1 year"
+   },
+   {
+    "text": "A fake retreat?"
+   },
+   {
+    "text": "Came by boat"
+   }
+  ]
+ },
+ "series": {
+  "kind": "battle",
+  "era": "medieval",
+  "subject": "England",
+  "lang": "en"
+ }
 }

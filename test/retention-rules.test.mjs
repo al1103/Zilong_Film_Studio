@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkBriefRetention, loadRetentionRules, promptRules, wordCount } from '../tools/retention-rules.mjs';
+import { checkBriefRetention, keyWords, loadRetentionRules, missingComparisons, numbersIn, promptRules, wordCount } from '../tools/retention-rules.mjs';
 
 const words = (n, end = '.') => `${Array.from({ length: n }, (_, i) => `w${i}`).join(' ')}${end}`;
 const brief = (roles, narrations) => ({ beats: roles.map((role, i) => ({ role, narration: narrations[i] })) });
 
 const good = brief(
   ['hook', 'reveal', 'reveal', 'reveal', 'twist', 'reveal', 'payoff'],
-  ['Why did three hundred men stop an empire?', words(25), words(25), words(25), words(25), words(25), `${words(10)} Would you stay?`],
+  ['Why did three hundred men stop an empire?', words(25), words(25), words(25), words(25), words(25), `${words(10)} Three hundred men held the whole empire.`],
 );
 
 test('rules file has the agreed numbers', () => {
@@ -23,7 +23,7 @@ test('a brief that follows the rules has no issues', () => {
   assert.deepEqual(checkBriefRetention(good), []);
 });
 
-test('long hook, missing twist, early twist and no closing question are reported', () => {
+test('long hook, missing twist, early twist and an ending that does not loop are reported', () => {
   const longHook = structuredClone(good);
   longHook.beats[0].narration = words(14);
   assert.match(checkBriefRetention(longHook).join(' '), /hook's first sentence has 14 words/);
@@ -39,9 +39,29 @@ test('long hook, missing twist, early twist and no closing question are reported
 
   const flat = structuredClone(good);
   flat.beats[6].narration = words(12);
-  assert.match(checkBriefRetention(flat).join(' '), /end with a question/);
+  assert.match(checkBriefRetention(flat).join(' '), /loop back to the hook/);
 });
 
 test('wordCount ignores extra spaces', () => {
   assert.equal(wordCount('  three  little   words '), 3);
+});
+
+test('Shorts lessons: loop ending, one fact per beat, big numbers get a comparison', () => {
+  const rules = loadRetentionRules();
+  assert.equal(rules.ending.loop, true);
+  assert.deepEqual(rules.length.seconds, [43, 65]);
+  assert.equal(rules.kit.thumbnails, 3);
+  assert.ok(keyWords('Six minutes turned the war.').has('minut'));
+
+  const crowded = structuredClone(good);
+  crowded.beats[2].narration = 'In 1942 there were 4 carriers, 3 carriers and 250 planes.';
+  assert.match(checkBriefRetention(crowded).join(' '), /Beat 3 packs 4 numbers/);
+  assert.deepEqual(numbersIn('86,000 men against 50,000'), ['86,000', '50,000']);
+
+  const comic = { beats: [{ narration: 'Rome brings 86,000 men.', events: [{ do: 'number', text: '86,000' }] }] };
+  assert.equal(missingComparisons(comic, 1000).length, 1);
+  comic.beats[0].events[0].compare = 'about a full Wembley Stadium';
+  assert.deepEqual(missingComparisons(comic, 1000), []);
+  const spoken = { beats: [{ narration: 'They marched 1,200 miles, as far as London to Rome.' }] };
+  assert.deepEqual(missingComparisons(spoken, 1000), []);
 });

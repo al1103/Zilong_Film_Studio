@@ -4,7 +4,9 @@
 #   bash make-comic.sh examples/comic-history/cannae.json [out.mp4]
 # Steps: narration (narrate-brief) -> captions (chunkCaption) -> map shapes
 # (Natural Earth) -> frames (tools/comic-history/render.py) -> sound
-# (tools/comic-history/audio.py, -14 LUFS) -> grade.sh STYLE=comic-history -> QA.
+# (tools/comic-history/audio.py, -14 LUFS) -> grade.sh STYLE=comic-history ->
+# publishing kit (tools/comic-history/kit.py: .srt, .kit.md, 3 thumbnails) -> QA
+# (also the phone layout from timeline.json and the kit).
 # Paper-puppet characters (optional): sides with "puppet": {"look": ...} get a
 # character sheet from Gemini when GEMINI_API_KEY is set (tools/comic-history/
 # sheets.py), or from PUPPET_SHEETS=<dir with A.png, B.png, ...>; each sheet is
@@ -61,4 +63,6 @@ python3 tools/comic-history/audio.py "$WORK/timeline.json" "$TRACK" "$WORK/mix-r
 bash tools/comic-history/loudness.sh "$WORK/mix-raw.wav" "$WORK/mix.wav" -14
 
 AUDIO="$WORK/mix.wav" STYLE=comic-history bash grade.sh "$WORK/frames/frame-%05d.png" "$OUT"
-node tools/qa-video.mjs --script "$NARRATED" --style comic-history "$OUT"
+# Publishing kit beside the video: .srt, .kit.md (title, description, tags), 3 thumbnails.
+python3 tools/comic-history/kit.py "$NARRATED" "$WORK/timeline.json" "$OUT" >&2
+node tools/qa-video.mjs --script "$NARRATED" --style comic-history --layout "$WORK/timeline.json" --kit auto "$OUT"

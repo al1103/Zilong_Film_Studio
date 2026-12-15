@@ -61,7 +61,7 @@ test('hook needs the voice within a second and a moving opening', () => {
 test('with a brief, story and speech rate are scored', () => {
   const beats = ['hook', 'reveal', 'reveal', 'reveal', 'twist', 'reveal', 'payoff'].map((role) => ({ role, narration: 'one two three four five six seven eight nine ten.' }));
   beats[0].narration = 'Why did three hundred men stop an empire?';
-  beats[6].narration = 'one two three four five six seven eight. Would you stay?';
+  beats[6].narration = 'one two three four five six seven eight. Three hundred men held an empire.';
   const words = beats.reduce((sum, beat) => sum + beat.narration.split(' ').length, 0);
   const m = { hasAudio: true, loudnessLufs: -14, speechStart: 0.2, avgLuma: 50, blackSegments: [], freezeSegments: [], duration: (words / 190) * 60 };
   const good = scoreMeasurements(m, { beats });
@@ -79,4 +79,28 @@ test('paper styles are scored against their own brightness band', async () => {
   assert.ok(score(m, null, { style: 'comic-history' }).scores.brightness >= 9.9);
   assert.ok(score(m).scores.brightness < 1, 'a cream page is too bright for the night styles');
   assert.ok(score({ ...m, avgLuma: 60 }, { brief: { style: 'comic-history' } }).scores.brightness < 8);
+});
+
+test('Shorts lessons: length band, phone layout and publishing kit are scored', () => {
+  const m = { hasAudio: true, loudnessLufs: -14, speechStart: 0.2, avgLuma: 160, blackSegments: [], freezeSegments: [], duration: 50 };
+  const ok = scoreMeasurements(m, null, {
+    style: 'comic-history',
+    layout: { issues: [], smallestTextPx: 44 },
+    kit: { srt: true, text: true, thumbnails: 3, problems: [] },
+  });
+  assert.equal(ok.scores.length, 10);
+  assert.equal(ok.scores.layout, 10);
+  assert.equal(ok.scores.kit, 10);
+  assert.equal(ok.pass, true, JSON.stringify(ok));
+
+  const bad = scoreMeasurements({ ...m, duration: 95 }, null, {
+    style: 'comic-history',
+    layout: { issues: [{ kind: 'bottom', text: 'a' }, { kind: 'right', text: 'b' }, { kind: 'small', text: 'c' }] },
+    kit: { srt: false, text: true, thumbnails: 1, problems: ['thumbnail 1 repeats the title'] },
+  });
+  assert.equal(bad.scores.length, 0);
+  assert.equal(bad.scores.layout, 5);
+  assert.ok(bad.scores.kit < 4);
+  assert.deepEqual(bad.failing.sort(), ['kit', 'layout', 'length']);
+  assert.equal(scoreMeasurements(m, null, {}).scores.length, undefined, 'no length band for styles without one');
 });

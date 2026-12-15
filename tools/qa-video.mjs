@@ -69,7 +69,7 @@ export function scoreMeasurements(m, script, options = {}) {
   if (script?.beats?.length) {
     const issues = checkBriefRetention(script, RULES);
     scores.story = clampScore(10 - issues.length * 2);
-    notes.story = issues.length ? issues.join(' ') : 'hook, twist position and closing question follow the rules';
+    notes.story = issues.length ? issues.join(' ') : 'hook, twist position, beats and looping ending follow the rules';
 
     const words = script.beats.reduce((sum, beat) => sum + wordCount(beat.narration), 0);
     const wpm = m.duration > 0 ? words / (m.duration / 60) : 0;
@@ -77,6 +77,30 @@ export function scoreMeasurements(m, script, options = {}) {
     const off = wpm < low ? low - wpm : wpm > high ? wpm - high : 0;
     scores.speech = clampScore(10 - Math.max(0, off - 10) / 10);
     notes.speech = `${Math.round(wpm)} words per minute over the whole video (target ${low}–${high})`;
+  }
+
+  // Shorts lessons: length band for the styles that keep one, phone layout, publishing kit.
+  if (RULES.length && style && RULES.length.styles.includes(style) && m.duration > 0) {
+    const [shortest, longest] = RULES.length.seconds;
+    const off = m.duration < shortest ? shortest - m.duration : m.duration > longest ? m.duration - longest : 0;
+    scores.length = clampScore(10 - off / 3);
+    notes.length = `${m.duration.toFixed(1)}s (target ${shortest}–${longest}s; clarity first)`;
+  }
+  if (options.layout) {
+    const issues = options.layout.issues || [];
+    const heavy = issues.filter((issue) => issue.kind !== 'small').length;
+    scores.layout = clampScore(10 - heavy * 1.5 - (issues.length - heavy) * 2);
+    notes.layout = issues.length ? issues.map((issue) => issue.text).join('; ')
+      : `cards clear of the bottom zone and button rail; smallest card text ${options.layout.smallestTextPx ?? '?'}px`;
+  }
+  if (options.kit) {
+    const kit = options.kit;
+    const want = RULES.kit?.thumbnails ?? 3;
+    const missing = [!kit.srt && 'captions (.srt)', !kit.text && 'title/description/tags (.kit.md)',
+      kit.thumbnails < want && `${want - kit.thumbnails} thumbnail(s)`].filter(Boolean);
+    const problems = kit.problems || [];
+    scores.kit = clampScore(10 - missing.length * 3 - problems.length * 1.5);
+    notes.kit = [missing.length ? `missing ${missing.join(', ')}` : `srt, kit and ${kit.thumbnails} thumbnails present`, ...problems].join('; ');
   }
 
   const failing = Object.entries(scores).filter(([, score]) => score < TARGET_SCORE).map(([key]) => key);
@@ -94,6 +118,18 @@ const segments = (text, startKey, endKey) => {
   const ends = [...text.matchAll(new RegExp(`${endKey}[:=]\\s*([0-9.]+)`, 'g'))].map((match) => Number(match[1]));
   return starts.map((start, index) => ({ start, end: ends[index] ?? start, duration: (ends[index] ?? start) - start }));
 };
+
+// The publishing kit kit.py writes beside a video: OUT_BASE.srt, OUT_BASE.kit.md,
+// OUT_BASE-thumb-N.png and OUT_BASE.kit.json (its own problems).
+export function readKit(base) {
+  const srtFile = `${base}.srt`;
+  const srt = fs.existsSync(srtFile) && /\d\d:\d\d:\d\d,\d{3} --> /.test(fs.readFileSync(srtFile, 'utf8'));
+  const text = fs.existsSync(`${base}.kit.md`) && /## Title\n\S/.test(fs.readFileSync(`${base}.kit.md`, 'utf8'));
+  let thumbnails = 0;
+  while (fs.existsSync(`${base}-thumb-${thumbnails + 1}.png`)) thumbnails += 1;
+  const report = fs.existsSync(`${base}.kit.json`) ? JSON.parse(fs.readFileSync(`${base}.kit.json`, 'utf8')) : {};
+  return { srt, text, thumbnails, problems: report.problems || [] };
+}
 
 export function measureVideo(file) {
   const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', file], { encoding: 'utf8' });
@@ -134,9 +170,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const script = scriptAt === -1 ? null : JSON.parse(fs.readFileSync(args.splice(scriptAt, 2)[1], 'utf8'));
   const styleAt = args.indexOf('--style');
   const style = styleAt === -1 ? undefined : args.splice(styleAt, 2)[1];
+  const layoutAt = args.indexOf('--layout');
+  const layout = layoutAt === -1 ? undefined : JSON.parse(fs.readFileSync(args.splice(layoutAt, 2)[1], 'utf8')).layout;
+  const kitAt = args.indexOf('--kit');
+  const kitBase = kitAt === -1 ? undefined : args.splice(kitAt, 2)[1];
   const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--style name] <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;
@@ -146,7 +186,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       failed = true;
       continue;
     }
-    const result = scoreMeasurements(measureVideo(file), script, { style });
+    const kit = kitBase === undefined ? undefined : readKit(kitBase === 'auto' ? file.replace(/\.mp4$/, '') : kitBase);
+    const result = scoreMeasurements(measureVideo(file), script, { style, layout, kit });
     console.log(`\n${file}: ${result.pass ? 'PASS' : `FAIL (${result.failing.join(', ')})`}`);
     for (const [key, score] of Object.entries(result.scores)) {
       console.log(`  ${score >= TARGET_SCORE ? '✓' : '✗'} ${key.padEnd(10)} ${score.toFixed(1)}/10  ${result.notes[key]}`);

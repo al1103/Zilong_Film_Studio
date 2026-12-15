@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""kit.py — the publishing kit for a finished comic-history film (Shorts lessons,
+shotcraft/retention-rules.json "kit").
+
+Usage: python3 tools/comic-history/kit.py BRIEF.json TIMELINE.json VIDEO.mp4 [OUT_BASE]
+
+OUT_BASE defaults to the video path without .mp4. Writes:
+  OUT_BASE.srt            the captions as shown (for the voice you record yourself)
+  OUT_BASE.kit.md         title, description and tags to paste when publishing
+  OUT_BASE-thumb-1.png    three thumbnails: a frame with 2-4 big words that add to
+  OUT_BASE-thumb-2.png    the title instead of repeating it, readable when small
+  OUT_BASE-thumb-3.png
+  OUT_BASE.kit.json       what was made and any problems (tools/qa-video.mjs --kit reads it)
+
+The brief may carry "publish": {"title", "description", "tags": [...],
+"thumbnails": [{"text": "2-4 WORDS", "at": seconds}, ...]}. Whatever it leaves
+out is made from the brief: the hook, the twist and the payoff beats give the
+frames, and the film's own cards (numbers, stamps) give the words.
+Prints JSON with the files and any problems. Needs Pillow and ffmpeg.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, 'fonts')
+RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
+INK = (43, 34, 25)
+CARD = (245, 233, 196)
+STOP = {'the', 'a', 'an', 'of', 'at', 'in', 'on', 'to', 'and', 'or', 'how', 'did', 'does', 'why', 'what',
+        'is', 'was', 'its', 'it', 'one', 'by', 'for', 'with', 'vs'}
+
+
+def srt_time(t):
+    ms = int(round(max(0.0, t) * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
+
+
+def srt(captions):
+    out = []
+    for n, (a, b, text) in enumerate(captions, start=1):
+        out.append(f'{n}\n{srt_time(a)} --> {srt_time(b)}\n{text}\n')
+    return '\n'.join(out)
+
+
+def words(text):
+    return {w for w in re.findall(r"[a-z0-9][a-z0-9',]*", text.lower()) if w not in STOP}
+
+
+def title_overlap(text, title):
+    """Share of the thumbnail's words that the title already says."""
+    w = words(text)
+    if not w:
+        return 0.0
+    tw = {re.sub(r'(ing|ed|es|s)$', '', x) for x in words(title)}
+    return sum(1 for x in w if re.sub(r'(ing|ed|es|s)$', '', x) in tw) / len(w)
+
+
+def beat_index(brief, role, default):
+    for i, beat in enumerate(brief['beats']):
+        if beat.get('role') == role:
+            return i
+    return default
+
+
+def card_words(brief, beat):
+    """Short words the film already shows in a beat: number pairs, then stamps."""
+    events = brief['beats'][beat].get('events', [])
+    nums = [e['text'] for e in events if e.get('do') == 'number']
+    out = []
+    if len(nums) >= 2:
+        out.append(f'{nums[0]} vs {nums[1]}')
+    out += [e['text'] for e in events if e.get('do') == 'stamp']
+    out += nums
+    return [t for t in out if 1 <= len(t.split()) <= 4]
+
+
+def plan_thumbnails(brief, timeline, count):
+    pub = brief.get('publish', {})
+    title = pub.get('title') or brief.get('title', '')
+    beats = timeline['beats']
+    picks = [beat_index(brief, 'hook', 0), beat_index(brief, 'twist', len(beats) // 2),
+             beat_index(brief, 'payoff', len(beats) - 1)]
+    given = pub.get('thumbnails', [])
+    plans, used = [], set()
+    for k in range(count):
+        spec = given[k] if k < len(given) else {}
+        beat = picks[k % len(picks)]
+        at = float(spec['at']) if 'at' in spec else min(beats[beat] + 1.8, timeline['end'] - 0.2)
+        text = spec.get('text')
+        if not text:
+            pool = card_words(brief, beat) + [w for b in range(len(beats)) for w in card_words(brief, b)]
+            text = next((t for t in pool if t.upper() not in used and title_overlap(t, title) <= 0.5), None)
+            text = text or ['HOW?', 'THE TRAP', 'THE END'][k % 3]
+        used.add(text.upper())
+        plans.append({'at': round(at, 2), 'text': text.upper()})
+    return plans
+
+
+def fit_font(text, width, start=190, least=90):
+    size = start
+    while size > least:
+        f = ImageFont.truetype(os.path.join(FONTS, 'OldStandard-Bold.ttf'), size)
+        if ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f) <= width:
+            return f
+        size -= 6
+    return ImageFont.truetype(os.path.join(FONTS, 'OldStandard-Bold.ttf'), least)
+
+
+def wrap(text, n):
+    w = text.split()
+    if n == 1 or len(w) < 2:
+        return [text]
+    cut = (len(w) + 1) // 2
+    return [' '.join(w[:cut]), ' '.join(w[cut:])]
+
+
+def thumbnail(frame_path, text, out_path):
+    img = Image.open(frame_path).convert('RGB')
+    W, H = img.size
+    lines = wrap(text, 2 if len(text) > 12 else 1)
+    f = min((fit_font(line, W * 0.8) for line in lines), key=lambda x: x.size)
+    d = ImageDraw.Draw(img)
+    lh = int(f.size * 1.08)
+    box_w = max(d.textlength(line, font=f) for line in lines) + 90
+    box_h = lh * len(lines) + 70
+    x0, y0 = (W - box_w) / 2, H * 0.24
+    d.rectangle((x0 + 14, y0 + 14, x0 + box_w + 14, y0 + box_h + 14), fill=(40, 30, 22))
+    d.rectangle((x0, y0, x0 + box_w, y0 + box_h), fill=CARD, outline=INK, width=8)
+    for n, line in enumerate(lines):
+        d.text((W / 2, y0 + 35 + lh * n + lh / 2), line, font=f, fill=INK, anchor='mm')
+    img.save(out_path)
+    return {'path': out_path, 'textPx': f.size, 'lines': len(lines)}
+
+
+def frame_at(video, t, path):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', video, '-frames:v', '1', path], check=True)
+
+
+def describe(brief):
+    beats = brief['beats']
+    hook = beats[0].get('narration', '')
+    second = beats[1].get('narration', '') if len(beats) > 1 else ''
+    first = re.split(r'(?<=[.!?])\s+', second.strip())[0] if second else ''
+    return f'{hook} {first}'.strip()
+
+
+def tags(brief):
+    sides = [str(v.get('name')) for v in brief.get('comic', {}).get('sides', {}).values() if v.get('name')]
+    base = [brief.get('name', '').replace('-', ' '), 'history', 'battle', 'map', 'shorts']
+    seen, out = set(), []
+    for t in base + sides:
+        k = t.lower().strip()
+        if k and k not in seen:
+            seen.add(k)
+            out.append(k)
+    return out
+
+
+def main(argv):
+    if len(argv) < 3:
+        print(__doc__)
+        return 1
+    brief_path, timeline_path, video = argv[:3]
+    base = argv[3] if len(argv) > 3 else re.sub(r'\.mp4$', '', video)
+    brief = json.load(open(brief_path))
+    timeline = json.load(open(timeline_path))
+    rules = json.load(open(RULES_PATH)) if os.path.exists(RULES_PATH) else {}
+    kit_rules = rules.get('kit', {})
+    count = int(kit_rules.get('thumbnails', 3))
+    max_overlap = float(kit_rules.get('maxTitleOverlap', 0.5))
+    pub = brief.get('publish', {})
+    title = pub.get('title') or brief.get('title') or brief.get('name', '')
+    problems = []
+
+    with open(base + '.srt', 'w') as fh:
+        fh.write(srt(timeline['captions']))
+
+    tag_list = pub.get('tags') or tags(brief)
+    desc = pub.get('description') or describe(brief)
+    with open(base + '.kit.md', 'w') as fh:
+        fh.write(f'# {title}\n\n## Title\n{title}\n\n## Description\n{desc}\n\n## Tags\n{", ".join(tag_list)}\n\n'
+                 f'## Thumbnails\n')
+        plans = plan_thumbnails(brief, timeline, count)
+        for n, p in enumerate(plans, start=1):
+            fh.write(f'{n}. "{p["text"]}" on the frame at {p["at"]}s: {os.path.basename(base)}-thumb-{n}.png\n')
+        fh.write(f'\n## Captions\n{os.path.basename(base)}.srt\n')
+
+    thumbs = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, p in enumerate(plans, start=1):
+            frame = os.path.join(tmp, f'f{n}.png')
+            frame_at(video, p['at'], frame)
+            info = thumbnail(frame, p['text'], f'{base}-thumb-{n}.png')
+            info.update(p)
+            n_words = len(p['text'].split())
+            if not 1 <= n_words <= 4:
+                problems.append(f'thumbnail {n} has {n_words} words: keep it to 2-4 big words')
+            if title_overlap(p['text'], title) > max_overlap:
+                problems.append(f'thumbnail {n} "{p["text"]}" repeats the title: say something the title does not')
+            thumbs.append(info)
+    result = {'srt': base + '.srt', 'kit': base + '.kit.md', 'thumbnails': thumbs, 'problems': problems}
+    with open(base + '.kit.json', 'w') as fh:
+        json.dump(result, fh, indent=1)
+    print(json.dumps(result))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

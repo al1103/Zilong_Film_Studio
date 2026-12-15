@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { checkBriefRetention } from '../tools/retention-rules.mjs';
+import { checkSeries } from '../tools/series-check.mjs';
 
 const dir = 'examples/comic-history';
 const examples = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -37,6 +38,59 @@ test('region.py shifts western shapes for views across the 180th meridian', () =
     assert.deepEqual(Object.keys(region), ['WST']);
     const xs = region.WST.coordinates.flat(2).map(([x]) => x);
     assert.ok(Math.min(...xs) >= 182);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('comic-history examples carry a publishing kit and a series tag', () => {
+  for (const file of examples) {
+    const brief = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
+    assert.equal(brief.publish?.thumbnails?.length, 3, file);
+    for (const t of brief.publish.thumbnails) {
+      const n = t.text.split(/\s+/).length;
+      assert.ok(n >= 2 && n <= 4, `${file}: "${t.text}" has ${n} words`);
+    }
+    assert.ok(brief.series?.kind && brief.series?.lang, file);
+  }
+});
+
+test('series check: no same subject or same era and kind back to back, one language', () => {
+  const b = (name, kind, era, subject, lang = 'en') => ({ name, series: { kind, era, subject, lang } });
+  assert.deepEqual(checkSeries([b('cannae', 'battle', 'ancient', 'Rome'), b('pyramids', 'curiosity', 'ancient', 'Egypt'),
+    b('midway', 'battle', 'modern', 'Pacific War')]), []);
+  const twoRome = checkSeries([b('cannae', 'battle', 'ancient', 'Rome'), b('teutoburg', 'battle', 'ancient', 'Rome')]);
+  assert.match(twoRome.join(' '), /both about Rome/);
+  const sameEra = checkSeries([b('cannae', 'battle', 'ancient', 'Rome'), b('gaugamela', 'battle', 'ancient', 'Persia')]);
+  assert.match(sameEra.join(' '), /both ancient battles/);
+  const three = checkSeries([b('a', 'battle', 'ancient', 'A'), b('b', 'battle', 'modern', 'B'), b('c', 'battle', 'medieval', 'C')]);
+  assert.match(three.join(' '), /3 battles in a row/);
+  const mixed = checkSeries([b('a', 'battle', 'ancient', 'A'), b('b', 'border', 'modern', 'B', 'vi')]);
+  assert.match(mixed.join(' '), /mixes en and vi/);
+});
+
+test('kit.py writes captions, the kit text and three thumbnails', { skip: spawnSync('ffmpeg', ['-version']).status !== 0 }, () => {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'kit-'));
+  try {
+    const video = path.join(tmp, 'film.mp4');
+    const made = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=c=0xF1E8D2:s=1080x1920:d=3', '-pix_fmt', 'yuv420p', video]);
+    assert.equal(made.status, 0, String(made.stderr));
+    const brief = { name: 'test', title: 'Six minutes at Midway', beats: [{ role: 'hook', narration: 'Six minutes.' }, { role: 'twist' }, { role: 'payoff' }],
+      comic: { sides: { A: { name: 'United States' }, B: { name: 'Japan' } } },
+      publish: { thumbnails: [{ text: '4 carriers vs 3' }, { text: 'Six minutes at Midway', at: 1 }] } };
+    const timeline = { beats: [0.25, 1, 2], end: 3, captions: [[0.25, 1.2, 'Six minutes.'], [1.2, 2.5, 'That is all it took.']] };
+    writeFileSync(path.join(tmp, 'b.json'), JSON.stringify(brief));
+    writeFileSync(path.join(tmp, 't.json'), JSON.stringify(timeline));
+    const run = spawnSync('python3', ['tools/comic-history/kit.py', path.join(tmp, 'b.json'), path.join(tmp, 't.json'), video], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    const out = JSON.parse(run.stdout);
+    assert.equal(out.thumbnails.length, 3);
+    assert.match(out.problems.join(' '), /thumbnail 2 .* repeats the title/);
+    const srt = readFileSync(path.join(tmp, 'film.srt'), 'utf8');
+    assert.match(srt, /^1\n00:00:00,250 --> 00:00:01,200\nSix minutes\.\n/);
+    const kit = readFileSync(path.join(tmp, 'film.kit.md'), 'utf8');
+    assert.match(kit, /## Tags\ntest, history, battle, map, shorts, united states, japan/);
+    for (const n of [1, 2, 3]) assert.ok(readdirSync(tmp).includes(`film-thumb-${n}.png`));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

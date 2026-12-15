@@ -230,6 +230,14 @@ Gemini vẽ một tờ nhân vật nền xanh `#00FF00` cho mỗi phe; pipeline 
 (4 biểu cảm), mũ, thân, tay, chân, gắn khớp rồi cho nhân vật nhảy lên bản đồ và diễn theo sự
 kiện `puppet`. Có tờ vẽ sẵn thì đặt `A.png`, `B.png` vào một thư mục và chạy với
 `PUPPET_SHEETS=<thư mục>`. Không có key và không có tờ nào thì phim dựng như cũ, không có nhân vật.
+Lưu ý: gói miễn phí của Gemini không cho dùng model vẽ ảnh (hạn mức 0, lỗi 429); cần bật billing
+cho dự án Google của key, hoặc tự vẽ tờ nhân vật ở app khác.
+
+Mặc định cho điện thoại (bài học kênh Shorts, `docs/retention-rules.md` mục 11–17): phụ đề to ở
+74,5% chiều cao, chữ bản đồ to có viền giấy, bảng màu phe cố định, thẻ số tự tránh vùng nút, và mỗi
+video kèm `<out>.srt`, `<out>.kit.md` (tiêu đề, mô tả, tag) cùng 3 thumbnail `<out>-thumb-N.png`.
+QA chấm thêm độ dài (43–65 s), bố cục và bộ đăng bài. `node tools/series-check.mjs a.json b.json ...`
+kiểm tra thứ tự đăng có xen kẽ chủ đề không.
 
 Chạy trên GitHub Actions để key không rời GitHub: thêm secret `GEMINI_API_KEY` cho repo, rồi
 `gh workflow run comic-history.yml -f brief=examples/comic-history/hastings.json` và tải video bằng

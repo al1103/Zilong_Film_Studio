@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
@@ -8,13 +8,15 @@
   },
   "beats": {
     "reveals": [4, 6],
-    "revealSeconds": [7, 25]
+    "revealSeconds": [7, 25],
+    "maxNumbersPerBeat": 2
   },
   "twist": {
     "at": [0.6, 0.75]
   },
   "ending": {
-    "question": true
+    "question": false,
+    "loop": true
   },
   "visual": {
     "maxSecondsWithoutChange": 5
@@ -32,10 +34,36 @@
     "Anchor the time and the place within the first two beats (a year and a place name).",
     "After the hook, 4 to 6 reveal beats that each raise the stakes over the last one, told as cause, escalation, climax, consequence. Each reveal runs 7 to 25 seconds.",
     "One twist beat (a reversal or the final obstacle) lands between 60% and 75% of the way through the narration.",
-    "The last beat ends on a short punchline followed by one question to the viewer.",
+    "The last beat ends on one short punchline that loops back to the hook (it repeats a key word of the first sentence), so the replay feels like a continuation. An open question is not needed.",
     "One stage: every shot happens on the same map or place with one continuous camera that never stops; something visible changes every 2 to 5 seconds (a zoom, a new colour fill, a label, a line drawn further, a new object).",
     "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
     "Sides get one flat, saturated colour each, with bold white labels.",
-    "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact."
-  ]
+    "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact.",
+    "One fact per beat: at most two numbers (dates, counts, distances) in a beat's narration; never cram several dates or borders into one cue.",
+    "Every big number (1,000 or more) gets one everyday scale comparison the viewer can feel: a stadium crowd, football pitches, a city-to-city distance. In a comic brief put it in the number event's \"compare\" field.",
+    "Phone first: big unit blocks and big labels, one fixed colour per side or border for the whole video, no tiny whole-map overview while the story runs, no label on top of another, nothing important in the bottom 20% or the right edge where the app's buttons sit.",
+    "Length: 43 to 65 seconds; clarity beats a fixed length, so add a beat for a scale comparison rather than rushing.",
+    "Ship a publishing kit with every video: a title, a description, tags and three thumbnail texts of two to four words that are readable small and add to the title rather than repeat it."
+  ],
+  "numbers": {
+    "compareFrom": 1000
+  },
+  "length": {
+    "seconds": [43, 65],
+    "styles": ["comic-history"]
+  },
+  "safeZone": {
+    "bottom": 0.8,
+    "right": 0.88,
+    "rightRail": [0.45, 0.85],
+    "minLabelPx": 30
+  },
+  "kit": {
+    "thumbnails": 3,
+    "maxTitleOverlap": 0.5
+  },
+  "series": {
+    "maxSameKindInRow": 2,
+    "kinds": ["battle", "border", "curiosity"]
+  }
 }

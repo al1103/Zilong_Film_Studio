@@ -53,8 +53,70 @@ export function checkBriefRetention(script, rules = loadRetentionRules()) {
     issues.push(`Use ${minReveals} to ${maxReveals} beats between the hook and the payoff (found ${middle}).`);
   }
 
-  if (rules.ending.question && !/[?？]\s*$/.test(String(beats[beats.length - 1].narration || '').trim())) {
+  const last = String(beats[beats.length - 1].narration || '').trim();
+  if (rules.ending.question && !/[?？]\s*$/.test(last)) {
     issues.push('The last beat must end with a question to the viewer.');
+  }
+  if (rules.ending.loop) {
+    const hookWords = keyWords(firstSentence(beats[0].narration));
+    const closing = keyWords(lastSentence(last));
+    if (hookWords.size && ![...closing].some((word) => hookWords.has(word))) {
+      issues.push('The last sentence should loop back to the hook: repeat one of its key words (' + [...hookWords].slice(0, 4).join(', ') + ').');
+    }
+  }
+
+  const maxNumbers = rules.beats.maxNumbersPerBeat;
+  if (maxNumbers) {
+    beats.forEach((beat, i) => {
+      const found = numbersIn(beat.narration);
+      if (found.length > maxNumbers) {
+        issues.push(`Beat ${i + 1} packs ${found.length} numbers (${found.join(', ')}); keep one fact per beat, at most ${maxNumbers} numbers.`);
+      }
+    });
+  }
+
+  if (rules.numbers?.compareFrom) issues.push(...missingComparisons(script, rules.numbers.compareFrom));
+  return issues;
+}
+
+const STOP = new Set(['this', 'that', 'with', 'from', 'they', 'them', 'their', 'there', 'were', 'what', 'when',
+  'which', 'have', 'into', 'only', 'just', 'than', 'then', 'still', 'does', 'did', 'your', 'about', 'more', 'most', 'every', 'how', 'why', 'who', 'the', 'and']);
+const lastSentence = (text = '') => String(text).trim().split(/(?<=[.!?…])\s+/).filter(Boolean).pop() || '';
+
+// Content words of a sentence, lightly stemmed, for the loop check.
+export function keyWords(text = '') {
+  const words = String(text).toLowerCase().normalize('NFC').match(/[\p{L}\p{N}]+/gu) || [];
+  return new Set(words.filter((w) => w.length >= 4 && !STOP.has(w)).map((w) => w.replace(/(ing|ed|es|s|e)$/u, '')));
+}
+
+// Numbers written in digits (counts, years, distances), "86,000" counted once.
+export function numbersIn(text = '') {
+  return String(text).match(/(?<![\p{L}\d])\d(?:[\d,.]*\d)?(?![\p{L}])/gu)?.map((n) => n.replace(/[.,]$/, '')) || [];
+}
+
+const valueOf = (text = '') => Number(String(text).replace(/[^\d.]/g, '')) || 0;
+const COMPARE_WORDS = /\b(as (big|large|long|many|much|wide|far) as|the size of|times (more|bigger|larger|longer)|bigger than|larger than|longer than|more than (a|an|the) |football (pitch|field)|stadium|city block)/i;
+
+// Every big number (from compareFrom up) needs one everyday scale comparison:
+// the "compare" field of a comic number event, or comparison words in the narration.
+export function missingComparisons(script, from = 1000) {
+  const issues = [];
+  const seen = new Set();
+  for (const [i, beat] of (script?.beats || []).entries()) {
+    for (const event of beat.events || []) {
+      if (event.do !== 'number' || valueOf(event.text) < from || seen.has(event.text)) continue;
+      seen.add(event.text);
+      if (!event.compare && !COMPARE_WORDS.test(beat.narration || '')) {
+        issues.push(`Beat ${i + 1}: the number ${event.text} needs an everyday scale comparison ("compare": "about a full Wembley Stadium").`);
+      }
+    }
+  }
+  if (!seen.size) {
+    const all = (script?.beats || []).map((beat) => beat.narration || '').join(' ');
+    const big = numbersIn(all).filter((n) => n.includes(',') && valueOf(n) >= from);
+    if (big.length && !COMPARE_WORDS.test(all) && !(script?.beats || []).some((beat) => beat.compare)) {
+      issues.push(`The narration has big numbers (${big.join(', ')}) but no everyday scale comparison; add one (a stadium, football pitches, a city-to-city distance).`);
+    }
   }
   return issues;
 }

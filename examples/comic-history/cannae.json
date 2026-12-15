@@ -395,20 +395,22 @@
      "text": "86,000",
      "sub": "Romans",
      "where": [
-      11.6,
-      38.4
+      12.5,
+      43.0
      ],
-     "at": 1.4
+     "at": 1.4,
+     "compare": "about a full Wembley Stadium"
     },
     {
      "do": "number",
      "text": "50,000",
      "sub": "Hannibal",
      "where": [
-      3.0,
-      34.4
+      12.0,
+      35.0
      ],
-     "at": 2.0
+     "at": 2.0,
+     "compare": "about a full Yankee Stadium"
     },
     {
      "do": "puppet",
@@ -618,7 +620,8 @@
       16.1227,
       41.3231
      ],
-     "at": 1.9
+     "at": 1.9,
+     "compare": "about a full Wembley Stadium"
     },
     {
      "do": "patch",
@@ -680,7 +683,8 @@
       16.12,
       41.288
      ],
-     "at": 3.9
+     "at": 3.9,
+     "compare": "about a full Yankee Stadium"
     },
     {
      "do": "puppet",
@@ -1100,13 +1104,14 @@
       16.12,
       41.312
      ],
-     "at": 3.4
+     "at": 3.4,
+     "compare": "more than a full Yankee Stadium"
     }
    ]
   },
   {
    "role": "payoff",
-   "narration": "Armies still study this trap today. So why did Hannibal never take Rome?",
+   "narration": "Armies still study this trap today. Rome brought the bigger army, and that is what trapped it.",
    "camera": {
     "panel": "italy",
     "enter": "slide",
@@ -1193,5 +1198,39 @@
     }
    ]
   }
- ]
+ ],
+ "publish": {
+  "title": "How did the smaller army surround the bigger one at Cannae?",
+  "description": "Cannae, 216 BC: Hannibal had 50,000 men, Rome had 86,000, and Rome walked into the trap anyway. The battle armies still study, told on a paper map in 45 seconds.",
+  "tags": [
+   "cannae",
+   "hannibal",
+   "rome",
+   "carthage",
+   "ancient history",
+   "battle",
+   "history map",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "86,000 vs 50,000",
+    "at": 2.4
+   },
+   {
+    "text": "The trap closes",
+    "at": 30.5
+   },
+   {
+    "text": "Still studied",
+    "at": 41.5
+   }
+  ]
+ },
+ "series": {
+  "kind": "battle",
+  "era": "ancient",
+  "subject": "Rome",
+  "lang": "en"
+ }
 }
