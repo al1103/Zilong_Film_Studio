@@ -114,7 +114,7 @@ test('generateBrief retries when the brief breaks the retention rules', async ()
   assert.equal(script.beats[0].role, 'hook');
 });
 
-test('brief schema asks for a premise and story tags, and toScript keeps them', () => {
+test('brief schema asks for a premise and story tags, and toScript keeps them with the genre', () => {
   const schema = briefSchema();
   assert.ok(schema.required.includes('premise'));
   assert.deepEqual(schema.properties.beats.items.properties.story.enum, ['none', 'proof', 'human']);
@@ -124,8 +124,26 @@ test('brief schema asks for a premise and story tags, and toScript keeps them', 
   generated.beats[0].story = 'none';
   generated.beats[1].story = 'proof';
   const script = toScript('Điện Biên Phủ', generated);
+  assert.equal(script.genre, 'history');
   assert.equal(script.premise, 'In this valley, the hills decide who wins.');
   assert.equal(script.beats[1].story, 'proof');
   assert.equal('story' in script.beats[0], false);
   assert.equal(validateScript(script), null);
+  assert.equal(toScript('x', generated, { genre: 'story' }).genre, 'story');
+});
+
+test('prompt rules follow the genre', () => {
+  const history = buildPrompt('Six minutes at Midway');
+  const story = buildPrompt('In this town, toys left out come alive', { genre: 'story' });
+  assert.match(history, /Genre: history/);
+  assert.match(history, /repeats a key word of the hook/);
+  assert.match(history, /between 60% and 75%/);
+  assert.match(story, /Genre: story/);
+  assert.match(story, /emotional line/);
+  assert.match(story, /between 45% and 85%/);
+  assert.doesNotMatch(story, /Only state facts that are well established/);
+});
+
+test('generateBrief rejects an unknown genre', async () => {
+  await assert.rejects(generateBrief('x', { client: fakeClient([]), genre: 'poem', log: () => {} }), /Unknown genre/);
 });

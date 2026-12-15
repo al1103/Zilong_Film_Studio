@@ -204,7 +204,7 @@ Số liệu trên máy 2 nhân, không GPU: bake ~1s, render 300 frame **<60s**,
 
 ### Quy tắc giữ chân người xem
 
-Mọi video theo một bộ quy tắc duy nhất, [`docs/retention-rules.md`](docs/retention-rules.md) (số liệu trong `shotcraft/retention-rules.json`), chia ba tầng: nhịp (hook 3 giây, 4–6 nhịp leo thang, twist 60–75%, kết bằng câu chốt quay về hook), điện thoại và đóng gói (chữ to, vùng an toàn, 43–65 giây, kit và 3 thumbnail), câu chuyện (một tiền đề, ví dụ nhỏ trước, một con người chịu hậu quả). File đó ghi cả thứ tự ưu tiên khi các quy tắc va nhau.
+Mọi video theo một bộ quy tắc duy nhất, [`docs/retention-rules.md`](docs/retention-rules.md) (số liệu trong `shotcraft/retention-rules.json`), chia theo trường `genre` của brief: `history` (mặc định) kể theo kênh lịch sử (hook 3 giây, 4–6 nhịp leo thang, twist 60–75%, kết bằng câu chốt quay về hook, 43–65 giây), `story` kể theo phong cách truyện (một tiền đề, ví dụ nhỏ trước, một con người chịu hậu quả, kết bằng câu cảm xúc, tối đa 3 phút). Cả hai dùng chung tầng điện thoại và đóng gói (chữ to, vùng an toàn, kit và 3 thumbnail). Truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story`.
 
 - `make:title` viết brief theo các quy tắc này; brief vi phạm hook, twist hoặc câu hỏi kết bị trả lại để viết lại.
 - `node tools/qa-video.mjs --script <brief.json> <video.mp4>` chấm thêm `hook`, `story` và `speech` (không có `--script` thì vẫn chấm `hook`).
@@ -234,7 +234,7 @@ kiện `puppet`. Có tờ vẽ sẵn thì đặt `A.png`, `B.png` vào một th�
 Lưu ý: gói miễn phí của Gemini không cho dùng model vẽ ảnh (hạn mức 0, lỗi 429); cần bật billing
 cho dự án Google của key, hoặc tự vẽ tờ nhân vật ở app khác.
 
-Mặc định cho điện thoại (bài học kênh Shorts, `docs/retention-rules.md` tầng B): phụ đề to ở
+Mặc định cho điện thoại (bài học kênh Shorts, `docs/retention-rules.md`, tầng chung): phụ đề to ở
 74,5% chiều cao, chữ bản đồ to có viền giấy, bảng màu phe cố định, thẻ số tự tránh vùng nút, và mỗi
 video kèm `<out>.srt`, `<out>.kit.md` (tiêu đề, mô tả, tag) cùng 3 thumbnail `<out>-thumb-N.png`.
 QA chấm thêm độ dài (43–65 s), bố cục và bộ đăng bài. `node tools/series-check.mjs a.json b.json ...`

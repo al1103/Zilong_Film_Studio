@@ -32,18 +32,20 @@ Một bộ quy tắc duy nhất: [docs/retention-rules.md](docs/retention-rules.
 `shotcraft/retention-rules.json`, kiểm bằng `tools/retention-rules.mjs`, `tools/qa-video.mjs`
 và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đó, đừng đọc bản phân tích gốc.
 
-- **Tầng A, nhịp:** hook nói tiền đề trong 3 giây, hình chuyển động ngay, 4–6 nhịp leo thang,
-  twist ở 60–75%, kết bằng câu chốt ≤12 từ quay về hook.
-- **Tầng B, điện thoại và đóng gói:** một ý mỗi nhịp, số lớn có so sánh đời thường, chữ to,
-  không để gì ở ~20% dưới cùng và cột nút bên phải, nhân vật dạng sticker viền dày, 43–65 giây,
-  một khuôn hình mỗi làn, kit và 3 thumbnail, xen kẽ trận đánh / biên giới / chuyện lạ, mỗi kênh
-  một ngôn ngữ (kênh bản đồ tiếng Anh là chính, kênh chuyện lạ tiếng Việt riêng).
-- **Tầng C, câu chuyện:** một tiền đề mỗi video (`premise`), ví dụ nhỏ trước (`"story": "proof"`),
-  rồi một con người chịu hậu quả (`"story": "human"`); chi tiết đời thường là động cơ; không sao
-  chép làng, nhân vật hay luật của kênh khác.
-- **Khi va nhau:** sự thật trước hết, rồi đọc rõ trên điện thoại, rồi nhịp, rồi câu chuyện. Làn
-  lịch sử và địa lý kết bằng câu chốt quay về hook, chỉ mang cảm xúc sau khi sự thật đã rõ; độ dài
-  giữ 43–65 giây.
+**Chia theo thể loại** (trường `genre` của brief, brief writer và QA chọn quy tắc theo nó):
+
+- **`history`** (mặc định, lịch sử và địa lý): kể theo kênh lịch sử (OverSimplified, GeoGlobeTales).
+  Hook trong 3 giây, bản đồ chuyển động ngay, 4–6 nhịp leo thang, twist ở 60–75%, kết bằng câu
+  chốt ≤12 từ quay về hook, 43–65 giây. Sự thật trước hết; cảm xúc chỉ sau khi sự thật đã rõ.
+- **`story`** (truyện hư cấu): kể theo phong cách "Ở cái làng này". Hook nói tiền đề như sự thật,
+  một tiền đề mỗi video (`premise`), ví dụ nhỏ trước (`"story": "proof"`), rồi một con người chịu
+  hậu quả (`"story": "human"`), hài trước cảm xúc sau, kết bằng câu cảm xúc ≤12 từ, dàn nhân vật
+  quay lại, 43 giây đến 3 phút. Không sao chép làng, nhân vật hay luật của kênh khác.
+- **Tầng chung cho cả hai:** một ý mỗi nhịp, số lớn có so sánh đời thường, chữ to, không để gì
+  ở ~20% dưới cùng và cột nút bên phải, nhân vật dạng sticker viền dày, một khuôn hình mỗi làn,
+  kit và 3 thumbnail, xen kẽ trận đánh / biên giới / chuyện lạ, mỗi kênh một ngôn ngữ (kênh bản đồ
+  tiếng Anh là chính, kênh chuyện lạ tiếng Việt riêng).
+- Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story`.
 - Bản phân tích gốc trong [docs/references/](docs/references/) (OverSimplified, GeoGlobeTales,
   `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`) chỉ là tài liệu nền.
 

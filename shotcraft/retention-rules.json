@@ -1,7 +1,6 @@
 {
-  "version": 3,
+  "version": 4,
   "doc": "docs/retention-rules.md",
-  "precedence": ["facts", "phone", "pacing", "story"],
   "hook": {
     "maxSeconds": 3,
     "maxWords": 10,
@@ -29,31 +28,19 @@
     "wordsPerMinute": [180, 200]
   },
   "promptRules": [
-    "Hook: the first sentence of the first beat states the premise as a paradox, a question or a flat statement of the rule, in at most 10 words, spoken within the first 3 seconds. No greeting, no intro, no channel name, no 'in this video'.",
     "The picture is already moving under the first word: the first beat's camera and action start at frame one.",
-    "Pick the angle a curious viewer already half-knows (a famous event, place or record) and open on the flawed or surprising side of it.",
-    "Anchor the time and the place within the first two beats (a year and a place name).",
-    "After the hook, 4 to 6 reveal beats that each raise the stakes over the last one, told as cause, escalation, climax, consequence. Each reveal runs 7 to 25 seconds.",
-    "One twist beat (a reversal or the final obstacle) lands between 60% and 75% of the way through the narration.",
-    "The last beat ends on one short punchline of at most 12 words that loops back to the hook (it repeats a key word of the first sentence), so the replay feels like a continuation. It may carry feeling and recast the opening, but in history and geography only after the facts are clear. An open question is not needed.",
-    "One stage: every shot happens on the same map or place with one continuous camera that never stops; something visible changes every 2 to 5 seconds (a zoom, a new colour fill, a label, a line drawn further, a new object).",
-    "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
-    "Sides get one flat, saturated colour each, with bold white labels.",
-    "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact.",
     "One fact per beat: at most two numbers (dates, counts, distances) in a beat's narration; never cram several dates or borders into one cue.",
     "Every big number (1,000 or more) gets one everyday scale comparison the viewer can feel: a stadium crowd, football pitches, a city-to-city distance. In a comic brief put it in the number event's \"compare\" field.",
     "Phone first: big unit blocks and big labels, one fixed colour per side or border for the whole video, no tiny whole-map overview while the story runs, no label on top of another, nothing important in the bottom 20% or the right edge where the app's buttons sit.",
-    "Length: 43 to 65 seconds; clarity beats a fixed length, so add a beat for a scale comparison rather than rushing.",
     "Ship a publishing kit with every video: a title, a description, tags and three thumbnail texts of two to four words that are readable small and add to the title rather than repeat it.",
-    "One premise per video: a single rule or paradox, stated as plain fact in one sentence (\"In this town, your front door decides your country.\"). The title and the hook state it; every beat only tests that one premise.",
-    "Prove the premise first with a small, concrete, light example (tag that beat \"proof\"), then escalate to a bigger consequence that lands on one named person or group who has to live with it to the end (tag that beat \"human\"). The mood moves strange, then funny, then worried, then tender.",
-    "Specific lived details drive the story (what people ate, carried, said), never decoration."
+    "Characters read like stickers on a phone: flat, a thick light outline (the puppet's card edge), a big face with one clear expression."
   ],
   "story": {
     "doc": "docs/references/o-cai-lang-nay-kham-pha.md",
     "premiseMaxWords": 20,
     "closingMaxWords": 12,
-    "beatTags": ["proof", "human"]
+    "beatTags": ["proof", "human"],
+    "required": false
   },
   "numbers": {
     "compareFrom": 1000
@@ -75,5 +62,68 @@
   "series": {
     "maxSameKindInRow": 2,
     "kinds": ["battle", "border", "curiosity"]
+  },
+  "genres": {
+    "default": "history",
+    "history": {
+      "label": "history and geography (OverSimplified and GeoGlobeTales pacing)",
+      "promptRules": [
+        "Hook: the first sentence of the first beat states the premise as a paradox, a question or a flat statement of the rule, in at most 10 words, spoken within the first 3 seconds. No greeting, no intro, no channel name, no 'in this video'.",
+        "Pick the angle a curious viewer already half-knows (a famous event, place or record) and open on the flawed or surprising side of it.",
+        "Anchor the time and the place within the first two beats (a year and a place name).",
+        "After the hook, 4 to 6 reveal beats that each raise the stakes over the last one, told as cause, escalation, climax, consequence. Each reveal runs 7 to 25 seconds.",
+        "One twist beat (a reversal or the final obstacle) lands between 60% and 75% of the way through the narration.",
+        "The last beat ends on one short punchline of at most 12 words that loops back to the hook (it repeats a key word of the first sentence), so the replay feels like a continuation. It may carry feeling and recast the opening, but in history and geography only after the facts are clear. An open question is not needed.",
+        "One stage: every shot happens on the same map or place with one continuous camera that never stops; something visible changes every 2 to 5 seconds (a zoom, a new colour fill, a label, a line drawn further, a new object).",
+        "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
+        "Sides get one flat, saturated colour each, with bold white labels.",
+        "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact.",
+        "Length: 43 to 65 seconds; clarity beats a fixed length, so add a beat for a scale comparison rather than rushing.",
+        "The premise is the paradox the video explains, stated as plain fact; the story serves the facts. Emotion, if any, comes only after the facts are clear."
+      ],
+      "overrides": {}
+    },
+    "story": {
+      "label": "fiction told as a village-style story (Ở cái làng này)",
+      "promptRules": [
+        "Hook: the first sentence states the premise as plain fact (\"In this town, ...\"), in at most 10 words, spoken within the first 3 seconds. No greeting, no intro.",
+        "One premise per video: a single rule or paradox, stated as plain fact in one sentence (\"In this town, your front door decides your country.\"). The title and the hook state it; every beat only tests that one premise.",
+        "Prove the premise first with a small, concrete, light example (tag that beat \"proof\"), then escalate to a bigger consequence that lands on one named person or group who has to live with it to the end (tag that beat \"human\"). The mood moves strange, then funny, then worried, then tender.",
+        "Specific lived details drive the story (what people ate, carried, said), never decoration.",
+        "Keep the cast: a calm first-person narrator or witness and one face per side who can return in later episodes. The stranger the rule, the calmer the voice.",
+        "After the hook, 4 to 8 beats that raise the price of the rule; the consequence keeps going over time instead of ending on one twist. One twist, often a single short line of dialogue that changes what the rule means, lands between 45% and 85% of the narration.",
+        "Humour first, emotion after: the mood moves strange, then funny, then worried, then tender. No sad music cue or moral lecture does the work a line of dialogue can do.",
+        "The last beat ends on one short emotional line of at most 12 words that recasts the opening and invites a rewatch.",
+        "Length: 43 seconds to 3 minutes, only as long as the consequence needs.",
+        "Calm spoken sentences, about 150 to 200 words per minute.",
+        "It is fiction: say so in the description, and never copy another channel's village, characters or rules."
+      ],
+      "overrides": {
+        "beats": {
+          "reveals": [4, 8],
+          "revealSeconds": [7, 40]
+        },
+        "twist": {
+          "at": [0.45, 0.85]
+        },
+        "ending": {
+          "question": false,
+          "loop": false
+        },
+        "narration": {
+          "wordsPerMinute": [150, 200]
+        },
+        "length": {
+          "seconds": [43, 180]
+        },
+        "story": {
+          "required": true
+        }
+      }
+    }
+  },
+  "precedence": {
+    "history": ["facts", "phone", "pacing", "story"],
+    "story": ["phone", "story", "pacing"]
   }
 }
