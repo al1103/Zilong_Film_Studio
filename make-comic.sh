@@ -33,9 +33,17 @@ export COMIC_FORMAT=$(node -e 'console.log(JSON.parse(require("fs").readFileSync
 export BACKDROPS=${BACKDROPS:-$(cd "$(dirname "$BRIEF")" && pwd)}
 echo "[comic] format: $COMIC_FORMAT"
 
-# The built-in voice for this style: flite "rms", sped up to about 185 words a minute.
+# The built-in voice for this style: flite "rms". Shorts run it fast (tempo 1.36, about
+# 210 words a minute while talking); long-form films slow it to about 165 words a
+# minute (tempo 1.06) so the user's own read can follow the .srt.
 export OPUSCRAFT_FLITE_VOICE=${OPUSCRAFT_FLITE_VOICE:-rms}
-export OPUSCRAFT_FLITE_TEMPO=${OPUSCRAFT_FLITE_TEMPO:-1.36}
+if [ "$COMIC_FORMAT" = long ]; then
+  export OPUSCRAFT_FLITE_TEMPO=${OPUSCRAFT_FLITE_TEMPO:-1.06}
+  # Long films: a lighter encode so a 7-10 minute file stays under 100 MB.
+  export GRADE_CRF=${GRADE_CRF:-23}
+else
+  export OPUSCRAFT_FLITE_TEMPO=${OPUSCRAFT_FLITE_TEMPO:-1.36}
+fi
 NARRATED=$WORK/narrated.json
 TRACK=$(node tools/narrate-brief.mjs "$BRIEF" "$NARRATED" "$WORK/narration" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).track||""))')
 [ -n "$TRACK" ] && [ -f "$TRACK" ] || { echo "[comic] no narration track; this style needs one" >&2; exit 1; }
@@ -82,4 +90,8 @@ if [ "$(node tools/quality-config.mjs narration.noVoiceCut)" = true ]; then
   bash tools/comic-history/loudness.sh "$WORK/bed-raw.wav" "$WORK/bed.wav" -20
   ffmpeg -v error -y -i "$OUT" -i "$WORK/bed.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "${OUT%.mp4}-no-voice.mp4"
   echo "[comic] no-voice cut: ${OUT%.mp4}-no-voice.mp4"
+fi
+# Two hooked parts when the brief asks for them ("parts", docs/longform.md).
+if node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).parts ? 0 : 1)' "$BRIEF"; then
+  bash tools/comic-history/parts.sh "$BRIEF" "$WORK" "$OUT"
 fi

@@ -598,7 +598,8 @@ def big_number(text, sub, seed, compare=None):
     fc = font(NUM_I, 34)
     base = 160 if sub else 130
     h_ = base + (62 if compare else 0)
-    w_ = max(text_width(text, f) / S, 220, (text_width(compare, fc) / S + 30) if compare else 0) + 70
+    sub_w = text_width(sub.upper(), font(SC, 26), 0.18, 26) / S if sub else 0   # the sub line never runs off the card
+    w_ = max(text_width(text, f) / S, 220, sub_w, (text_width(compare, fc) / S + 30) if compare else 0) + 70
 
     def draw(d, w, h):
         top = base * S

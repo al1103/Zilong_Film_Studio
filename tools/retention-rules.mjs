@@ -18,7 +18,7 @@ export function loadRetentionRules(file = RULES_PATH) {
 
 // Three genres, each with its own rule profile on top of the shared layer:
 // "history" (history and geography Shorts, the default), "story" (fiction) and
-// "longform" (16:9 history films of 8-25 minutes, docs/longform.md).
+// "longform" (16:9 history films of 5-25 minutes, docs/longform.md).
 export const GENRES = ['history', 'story', 'longform'];
 export const genreOf = (script) => (GENRES.includes(script?.genre) ? script.genre : 'history');
 

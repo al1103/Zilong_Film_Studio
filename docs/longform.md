@@ -1,6 +1,6 @@
 # Video dài (long-form, 16:9)
 
-Thể loại `longform`: phim lịch sử 8–25 phút kiểu giải thích bằng bản đồ và rối giấy, khung 1920x1080,
+Thể loại `longform`: phim lịch sử 5–25 phút kiểu giải thích bằng bản đồ và rối giấy, khung 1920x1080,
 30 fps. Học từ bốn tài liệu trong [references/longform/](references/longform/) (style guide cut-out 2D,
 remake plan, kịch bản Emu War đầy đủ và bản mẫu). Các tài liệu đó chỉ là nền; khi khác file này hoặc
 [retention-rules.md](retention-rules.md) thì theo đây.
@@ -13,7 +13,36 @@ PUPPET_SHEETS=<thư mục tờ nhân vật> bash make-comic.sh examples/longform
 
 Brief có `"format": "long"` và `"genre": "longform"`. `make-comic.sh` đọc `format` và đặt
 `COMIC_FORMAT=long` cho mọi bước (khung 16:9, vùng an toàn riêng, phụ đề ở 86% chiều cao). Phim
-9 phút khoảng 16.500 khung, dựng mất chừng một giờ trên 4 nhân.
+7 phút khoảng 12.600 khung, dựng mất chừng 30–40 phút trên 4 nhân (khung PNG chiếm ~2,5 MB mỗi khung,
+cần ~35 GB đĩa trống). Video dài mã hoá ở `GRADE_CRF=23` để mỗi file dưới 100 MB.
+
+## Lời đọc dẫn nhịp: không có khoảng lặng
+
+- **Độ dài nhịp theo lời đọc:** với `longform` (hoặc brief có `"fitBeats": true`), mỗi nhịp dài đúng
+  0,25 s + lời đọc + ~1 s đuôi (`"fitTail"` đổi đuôi), tối thiểu 4 s (`"minSeconds"` trên nhịp đổi).
+  `durationSeconds` trong brief chỉ còn là thang thời gian để đặt sự kiện: mọi `at`, `until`,
+  `then[].at` được co giãn cùng tỉ lệ, nên hình vẫn khớp chữ. `"fitBeats": false` giữ lưới cũ.
+- **Nhịp dừng có chủ ý:** `"hold": true` giữ nguyên `durationSeconds` (vd. "Never forget" ở cuối).
+- **Tốc độ giọng mẫu:** video dài đọc ~165–175 từ/phút khi nói (flite rms, `OPUSCRAFT_FLITE_TEMPO=1.06`),
+  Shorts giữ 1.36. `.srt` theo đúng nhịp này để chủ repo tự thu giọng.
+- **QA `silence`:** `qa-video` (khi có brief đã đọc) trượt nếu giữa hai câu thoại có khoảng lặng quá
+  `narration.maxGapSeconds` (3 s), trừ nhịp `hold`; ghi chú báo luôn số từ/phút lúc đang nói.
+- **Màn chiếu lớp học (T2) không để trống:** đặt thẻ `number`/`stamp` lên vùng màn (toạ độ panel) đúng
+  lúc lời đọc nhắc tới.
+
+## Chia phần (`parts`)
+
+Phim dài có thể cắt làm hai video, mỗi phần tự đứng được:
+
+```json
+"parts": {"at": 14, "tease": {beat}, "opener": {beat}}
+```
+
+`at` là nhịp mở phần 2 (cắt đúng chỗ nghỉ giữa hai nhịp). `tease` là một nhịp thêm cuối phần 1: một câu
+nhử sang phần 2. `opener` là nhịp thêm đầu phần 2 (~6 s, `role: "hook"`): thẻ "Part 2" + một câu tóm
+tắt có hook ≤12 từ, để người chưa xem phần 1 không bị thả vào giữa chuyện. Phim đầy đủ không có hai nhịp
+này. `make-comic.sh` gọi `tools/comic-history/parts.sh`, ra `<phim>-part1/2.mp4`,
+`<phim>-no-voice-part1/2.mp4`, `.srt`, `.kit.md`, 3 ảnh bìa cho từng phần, và chạy QA từng phần.
 
 ## Các loại cảnh T1–T8
 
@@ -75,5 +104,5 @@ Phim dài cần nhiều nhân vật mỗi phe. Khai báo trong `comic.cast`, eve
 ## Quy tắc nhịp (`genre: "longform"`)
 
 Hook ≤12 từ, giọng vào trong 1 giây; 8–80 nhịp lộ thông tin, mỗi nhịp 5–60 giây; twist ở 50–85%;
-kết không cần câu hỏi hay quay vòng; 140–190 từ/phút; 8–25 phút. Vẫn một ý mỗi nhịp (tối đa 2 con số
+kết không cần câu hỏi hay quay vòng; 140–190 từ/phút; 5–25 phút; không lặng quá 3 s giữa hai câu. Vẫn một ý mỗi nhịp (tối đa 2 con số
 trong lời), số từ 1.000 có so sánh đời thường. Thứ tự ưu tiên: sự thật, rồi nhịp, rồi cách kể.

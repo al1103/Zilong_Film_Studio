@@ -12,7 +12,7 @@ test('longform genre: 16:9 format, long length, its own twist window', () => {
   const rules = rulesFor('longform');
   assert.equal(genreOf(emu), 'longform');
   assert.deepEqual(loadRetentionRules().formats.long.size, [1920, 1080]);
-  assert.deepEqual(rules.length.seconds, [480, 1500]);
+  assert.deepEqual(rules.length.seconds, [300, 1500]);
   assert.deepEqual(rules.twist.at, [0.5, 0.85]);
 });
 

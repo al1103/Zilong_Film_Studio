@@ -253,6 +253,66 @@ export function narratedBeatSeconds(requestedSeconds, speechSeconds, fps = 30) {
   return Math.ceil(seconds * fps - 1e-6) / fps;
 }
 
+// Fit mode (docs/longform.md): a beat lasts as long as its narration plus a
+// short tail, never a fixed grid, so the film has no silent stretches. The
+// beat's own event times (at, until, then[].at) are scaled by the same factor,
+// so the picture keeps its place against the words. A beat marked "hold" keeps
+// its requested length (a deliberate pause the brief wants).
+export const FIT_TAIL = 1.0;
+export const FIT_MIN_SECONDS = 4;
+
+export function fitsBeats(script) {
+  if (typeof script?.fitBeats === 'boolean') return script.fitBeats;
+  return script?.genre === 'longform';
+}
+
+const scaleTime = (value, k) => (typeof value === 'number' ? Number((value * k).toFixed(3)) : value);
+
+export function scaleBeatEvents(events, k) {
+  if (!Array.isArray(events) || k === 1) return events;
+  return events.map((event) => {
+    if (!event || typeof event !== 'object') return event;
+    const out = { ...event };
+    for (const key of ['at', 'until']) if (key in out) out[key] = scaleTime(out[key], k);
+    if (Array.isArray(out.then)) out.then = out.then.map((step) => (step && typeof step === 'object' && 'at' in step ? { ...step, at: scaleTime(step.at, k) } : step));
+    return out;
+  });
+}
+
+export function fitBeatToNarration(beat, requestedSeconds, speechSeconds, { fps = 30, tail = FIT_TAIL, min = FIT_MIN_SECONDS } = {}) {
+  const requested = Number(requestedSeconds);
+  const speech = Number(speechSeconds);
+  if (beat?.hold || !(speech > 0)) {
+    return { ...beat, durationSeconds: Number(narratedBeatSeconds(requested, speech, fps).toFixed(4)) };
+  }
+  const want = Math.max(Number(beat?.minSeconds ?? min), NARRATION_LEAD + speech + (beat?.tail ?? tail));
+  const seconds = Math.ceil(want * fps - 1e-6) / fps;
+  const k = requested > 0 ? seconds / requested : 1;
+  return { ...beat, durationSeconds: Number(seconds.toFixed(4)), events: scaleBeatEvents(beat.events, k) };
+}
+
+// Silent stretches between one beat's narration and the next one's, in film
+// seconds. Beats marked "hold" are skipped (the pause is deliberate).
+export function narrationGaps(beats, fps = 30) {
+  const gaps = [];
+  let t = 0;
+  let lastEnd = null;
+  let lastHold = false;
+  beats.forEach((beat, index) => {
+    const start = t;
+    const seconds = Math.max(1, Math.round(Number(beat.durationSeconds) * fps)) / fps;
+    const speech = Number(beat.narrationSeconds);
+    if (speech > 0) {
+      const voiceStart = start + NARRATION_LEAD;
+      if (lastEnd !== null && !lastHold && !beat.hold) gaps.push({ beat: index, start: lastEnd, end: voiceStart, seconds: voiceStart - lastEnd });
+      lastEnd = voiceStart + speech;
+      lastHold = Boolean(beat.hold);
+    }
+    t = start + seconds;
+  });
+  return gaps;
+}
+
 // Splits narration into short caption chunks: sentences first, then even
 // groups of at most maxWords words (2–4 per line, docs/retention-rules.md),
 // each within maxChars (one line at 4.5% of a 1080px frame).

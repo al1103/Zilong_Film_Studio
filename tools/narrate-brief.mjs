@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { NARRATION_LEAD, getBriefMetadata, narratedBeatSeconds, narrationLanguage } from '../src/briefVideoUtils.js';
+import { NARRATION_LEAD, fitBeatToNarration, fitsBeats, getBriefMetadata, narratedBeatSeconds, narrationLanguage } from '../src/briefVideoUtils.js';
 import { loadQualityConfig } from './quality-config.mjs';
 
 export const TARGET_LUFS = -14;
@@ -135,15 +135,19 @@ export function narrateBrief(script, audioDir, { fps = 30, env = process.env, lo
   }
   fs.mkdirSync(audioDir, { recursive: true });
   const defaultShot = Number(script.brief?.shot ?? 4.5);
+  // Long-form films fit each beat to its narration (no fixed grid, no silences).
+  const fit = fitsBeats(script);
   const beats = script.beats.map((beat, index) => {
     if (!lines[index]) return { ...beat };
     const stem = `beat-${String(index + 1).padStart(2, '0')}`;
     const speechFile = synthesize({ text: spoken[index], lang: language, ttsCommand, dir: audioDir, stem, flite: fliteSettings(env) });
     const speech = probeSeconds(speechFile);
     const requested = beat.durationSeconds ?? beat.shotSeconds ?? defaultShot;
+    const timed = fit
+      ? fitBeatToNarration(beat, requested, speech, { fps, tail: script.fitTail ?? undefined })
+      : { ...beat, durationSeconds: Number(narratedBeatSeconds(requested, speech, fps).toFixed(4)) };
     return {
-      ...beat,
-      durationSeconds: Number(narratedBeatSeconds(requested, speech, fps).toFixed(4)),
+      ...timed,
       narrationSeconds: Number(speech.toFixed(3)),
       _speechFile: speechFile,
     };
