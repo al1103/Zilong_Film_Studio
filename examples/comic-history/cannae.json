@@ -13,11 +13,17 @@
   "sides": {
    "A": {
     "name": "Rome",
-    "instrument": "horn"
+    "instrument": "horn",
+    "puppet": {
+     "look": "a stout Roman legionary in a red wool tunic, a bronze helmet with a red horsehair crest, leather sandals"
+    }
    },
    "B": {
     "name": "Carthage",
-    "instrument": "drum"
+    "instrument": "drum",
+    "puppet": {
+     "look": "a wiry Carthaginian soldier in a cream and purple striped tunic, a round bronze helmet, a short cape, sandals"
+    }
    }
   },
   "credits": "Coastlines: Natural Earth, modern. Battlefield simplified; the exact site and the numbers are debated.",
@@ -403,6 +409,49 @@
       34.4
      ],
      "at": 2.0
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      12.6,
+      45.4
+     ],
+     "at": 0.3,
+     "act": "stand",
+     "until": 9.2,
+     "then": [
+      {
+       "at": 1.5,
+       "act": "shock"
+      },
+      {
+       "at": 7.0,
+       "act": "angry"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      14.8,
+      30.6
+     ],
+     "at": 0.6,
+     "act": "cheer",
+     "until": 9.2,
+     "then": [
+      {
+       "at": 3.6,
+       "act": "point",
+       "target": [
+        12.5,
+        42.0
+       ]
+      }
+     ],
+     "size": 320
     }
    ]
   },
@@ -632,6 +681,66 @@
       41.288
      ],
      "at": 3.9
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      16.1023,
+      41.3035
+     ],
+     "at": 1.0,
+     "act": "stand",
+     "until": 23.8,
+     "then": [
+      {
+       "at": 1.9,
+       "act": "cheer"
+      },
+      {
+       "at": 7.8,
+       "act": "stand"
+      },
+      {
+       "at": 16.2,
+       "act": "cheer"
+      },
+      {
+       "at": 18.8,
+       "act": "shock"
+      },
+      {
+       "at": 21.5,
+       "act": "slump"
+      }
+     ],
+     "size": 320
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      16.1362,
+      41.3035
+     ],
+     "at": 3.0,
+     "act": "stand",
+     "until": 23.8,
+     "then": [
+      {
+       "at": 7.8,
+       "act": "point",
+       "target": [
+        16.12,
+        41.305
+       ]
+      },
+      {
+       "at": 19.1,
+       "act": "cheer"
+      }
+     ],
+     "size": 320
     }
    ]
   },
@@ -1070,6 +1179,17 @@
      "text": "Cannae",
      "sub": "2 August 216 BC",
      "at": 3.3
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      14.4,
+      39.9
+     ],
+     "at": 1.6,
+     "act": "shrug",
+     "until": 2.5
     }
    ]
   }

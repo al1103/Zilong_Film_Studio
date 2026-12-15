@@ -10,11 +10,13 @@ stamps and pins. Paper moves on twos (12 poses a second); camera and shadows
 move every frame; transitions are page moves only (push, slide, drop, whip,
 pull back).
 
-No puppets: the guide wants their part sheets from an image generator and
-forbids stand-in puppets drawn in code, so this renderer never draws characters.
+Puppets: with --puppets DIR (DIR/<side>/index.json from extract.py, cut from
+part sheets an image generator made: sheets.py) "puppet" events put rigged paper
+puppets on the map. Without a rig for a side its puppet events are skipped: the
+guide forbids stand-in puppets drawn in code, so nothing is drawn in their place.
 
 Usage:
-  python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--only 0,30] [--every N] [--missing]
+  python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--puppets DIR] [--only 0,30] [--every N] [--missing]
 BRIEF is the narrated brief (beats carry durationSeconds and narrationSeconds,
 see tools/narrate-brief.mjs) with a "comic" section; docs/comic-history.md
 describes it. OUT_DIR gets frames/frame-00001.png ... and timeline.json, which
@@ -30,6 +32,9 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from puppet import Puppet, has_rig, pose_at  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
@@ -654,8 +659,13 @@ SLAP_SHAKE = {'tag': 3, 'pin': 6, 'patch': 6, 'band': 7, 'arrow': 8, 'stamp': 9,
 
 
 class Film:
-    def __init__(self, brief, chunks, region):
+    def __init__(self, brief, chunks, region, puppets=None):
         self.brief = brief
+        self.rigs = {}
+        if puppets:
+            for side in brief['comic'].get('sides', {}):
+                if has_rig(os.path.join(puppets, side)):
+                    self.rigs[side] = os.path.join(puppets, side)
         comic = brief['comic']
         beats = brief['beats']
         starts, frame = [], 0                 # beats start on whole frames, as in src/briefVideoUtils.js
@@ -695,6 +705,10 @@ class Film:
                 e['seed'] = 100 + i * 20 + k
                 e['beat'] = i
                 self.events.append(e)
+        skipped = sorted({e.get('side', '?') for e in self.events if e['do'] == 'puppet' and e.get('side') not in self.rigs})
+        if skipped:
+            print(f'[comic-history] no puppet rig for side {", ".join(skipped)}: its puppet events are left out', file=sys.stderr)
+        self.events = [e for e in self.events if e['do'] != 'puppet' or e.get('side') in self.rigs]
         self.events.sort(key=lambda e: e['t'])
         self.by_id = {e['id']: e for e in self.events if 'id' in e}
         for e in self.events:
@@ -873,12 +887,56 @@ class Film:
                 e['poly'] = [proj(p) for p in e['poly']]
             elif kind == 'route':
                 e['pts'] = smooth([proj(p) for p in e['path']], 8)
+            elif kind == 'puppet':
+                self.rig_puppet(e, proj)
         for e in self.events:
             if e['do'] == 'tear':
                 target = self.by_id[e['target']]
                 e['pieces'] = tear_pieces(target['sprite'], int(e.get('pieces', 3)), e['seed'], e.get('across', False))
         self.scissors = {k: scissors_sprite(k) for k in (4, 22)}
         self.world = self.build_world()
+
+    def rig_puppet(self, e, proj):
+        """A puppet event: feet at 'where', acts over time, hops in at 'at' and out at 'until'."""
+        fx, fy = proj(e['where'])
+        e['xy'] = (fx, fy)
+        face = e.get('face') or ('right' if fx < PW / 2 else 'left')
+        height = float(e.get('size', 380)) * S
+        pup = Puppet(self.rigs[e['side']], height, face)
+        e['puppet'] = pup
+        root = (fx, fy - pup.leg_len)
+        rest = (pup.sign * height * 0.3, -height * 0.1)
+
+        def rel(target):
+            if target is None:
+                return None
+            tx, ty = proj(target)
+            return (tx - root[0], ty - root[1])
+        acts = [(e['t'], e.get('act', 'stand'), rel(e.get('target')))]
+        for a in e.get('then', []):
+            acts.append((self.B[e['beat']] + float(a['at']), a.get('act', 'stand'), rel(a.get('target'))))
+        e['acts'] = sorted(acts, key=lambda a: a[0])
+        e['act_times'] = [round(a[0], 3) for a in e['acts']]
+        e['hop'] = e.get('enter', 'hop') == 'hop'
+        e['rest'] = rest
+        e['travel'] = -pup.sign * PW * 0.45
+
+    _poses = {}
+
+    def draw_puppet(self, img, e, tp):
+        enter = e['t'] if e['hop'] else None
+        leave = e.get('t_end')
+        if tp < e['t'] - (0.8 if e['hop'] else 0) or (leave is not None and tp >= leave + 0.8):
+            return
+        key = (id(e), tp)
+        if key not in self._poses:
+            if len(self._poses) > 48:
+                self._poses.clear()
+            pose, dx = pose_at(e['acts'], tp, e['puppet'].height, e['rest'], enter, leave, e['travel'])
+            self._poses[key] = (*e['puppet'].draw(pose), dx, pose.get('lift', 0))
+        sprite, feet, dx, lift = self._poses[key]
+        height = 0.33 + 0.5 * min(1.0, lift / (0.28 * e['puppet'].height + 1e-6))
+        paste_paper(img, sprite, (e['xy'][0] + dx - feet[0], e['xy'][1] - feet[1]), height)
 
     def shape(self, e, proj):
         kind = e['do']
@@ -951,10 +1009,14 @@ class Film:
         d = ImageDraw.Draw(img)
         src = p.get('copyOf')
         mine = [e for e in self.events if e['panel'] == pid or (src and e['panel'] == src and e['t'] < enter and e['do'] not in CARD_KINDS - {'number', 'pin'})]
-        cards = []
+        cards, puppets = [], []
         for e in mine:
             landed = e['panel'] != pid           # copied from the source panel: already lying down
             kind = e['do']
+            if kind == 'puppet':
+                if not landed:
+                    puppets.append(e)
+                continue
             if kind in CARD_KINDS:
                 cards.append((e, landed))
                 continue
@@ -992,6 +1054,8 @@ class Film:
                 self.draw_cut(img, d, e, t, tp, landed)
             elif kind == 'rain' and not landed and e['t'] <= tp <= e.get('t_end', e['t'] + 2):
                 rain(d, tp, e['seed'])
+        for e in puppets:                        # puppets stand on the map, under the cards
+            self.draw_puppet(img, e, tp)
         for e, landed in cards:
             kind = e['do']
             if kind == 'stamp' and not landed:
@@ -1116,12 +1180,12 @@ class Film:
                 return
 
     def timeline(self):
-        keep = ('do', 't', 't_end', 'panel', 'side', 'big', 'id', 'beat', 'advance')
+        keep = ('do', 't', 't_end', 'panel', 'side', 'big', 'id', 'beat', 'advance', 'act_times', 'hop')
         return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
                 'pull': self.pull, 'captions': self.captions,
                 'transitions': [{'t': s['t0'], 'enter': s['enter']} for s in self.plan],
                 'dark': [i for i, s in enumerate(self.plan) if self.panels[s['panel']].get('dark')],
-                'sides': self.brief['comic'].get('sides', {}),
+                'sides': self.brief['comic'].get('sides', {}), 'puppets': sorted(self.rigs),
                 'events': [{k: e[k] for k in keep if k in e} for e in self.events]}
 
 
@@ -1148,7 +1212,7 @@ def main(argv):
     region = json.load(open(region_path))
     FRAMES_DIR = os.path.join(out_dir, 'frames')
     os.makedirs(FRAMES_DIR, exist_ok=True)
-    FILM = Film(brief, chunks, region)
+    FILM = Film(brief, chunks, region, flag('--puppets'))
     FILM.build()
     FILM.SHAKES = FILM.shakes()
     json.dump(FILM.timeline(), open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)

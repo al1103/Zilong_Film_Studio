@@ -19,12 +19,14 @@ are not used. A 45 s film takes about 4 minutes on 4 cores.
 2. `chunkCaption`: 2–4 word captions per beat.
 3. `tools/comic-history/region.py`: Natural Earth country shapes (public domain)
    cut to the atlas panels. Downloaded once to `out/cache/`, or pass `$NATURAL_EARTH`.
-4. `tools/comic-history/render.py`: PNG frames and `timeline.json`. Paper moves on
+4. Puppets (optional, see below): `sheets.py` gets a character sheet per side,
+   `extract.py` cuts it into parts, `puppet.py` rigs and poses them.
+5. `tools/comic-history/render.py`: PNG frames and `timeline.json`. Paper moves on
    twos (12 fps), the camera moves at 30 fps.
-5. `tools/comic-history/audio.py`: score and foley from the timeline, ducked under the voice.
-6. `tools/comic-history/loudness.sh`: brings the mix to -14 LUFS.
-7. `grade.sh` with `STYLE=comic-history` (no exposure lift; the paper stays pale).
-8. `tools/qa-video.mjs --style comic-history`: brightness is scored against the
+6. `tools/comic-history/audio.py`: score and foley from the timeline, ducked under the voice.
+7. `tools/comic-history/loudness.sh`: brings the mix to -14 LUFS.
+8. `grade.sh` with `STYLE=comic-history` (no exposure lift; the paper stays pale).
+9. `tools/qa-video.mjs --style comic-history`: brightness is scored against the
    paper band (`qa.brightness["comic-history"]` in `opuscraft.config.json`).
 
 ## Voice
@@ -91,11 +93,74 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 | `cut`, `tear` | scissors along `poly`; tear `target` into `pieces` |
 | `route` | `path`, `side`, `style` (`march` or `trail`) |
 | `rain` | `until` |
+| `puppet` | `side`, `where` (feet), `act`, `target`, `then`, `until`, `face`, `size`, `enter` |
+
+## Puppets
+
+Paper puppets in the STYLE.md section 7 sense: a head with four expressions, a hat,
+a torso, arms and legs, each part a cut card turning on a brass pin. They hop onto
+the map, act, and hop off. The repo draws none itself; each side's parts come from
+one image, a *character sheet*.
+
+Give a side a look in the brief:
+
+```jsonc
+"sides": {"A": {"name": "Rome", "instrument": "horn",
+  "puppet": {"look": "a stout Roman legionary in a red wool tunic, a bronze helmet with a red crest"}}}
+```
+
+Then run with a Gemini key from Google AI Studio. The key is read from the
+environment only; never put it in a brief or commit it:
+
+```bash
+export GEMINI_API_KEY=...                  # or GOOGLE_API_KEY
+bash make-comic.sh examples/comic-history/cannae.json
+```
+
+| Variable | Meaning |
+|---|---|
+| `GEMINI_API_KEY` / `GOOGLE_API_KEY` | key for the Gemini image API (`x-goog-api-key`) |
+| `GEMINI_IMAGE_MODEL` | image model, default `gemini-2.5-flash-image` |
+| `PUPPET_SHEETS` | a folder with your own `A.png`, `B.png`, ... (and `A.roles.json`); used before Gemini |
+
+What happens:
+
+1. `sheets.py BRIEF SHEETS_DIR` writes `prompts.json` and, with a key, one sheet per
+   puppet side: flat `#00FF00` background, top row four heads (calm, angry, happy,
+   shocked), middle row hat and torso, bottom row upper arm, forearm with hand, leg
+   with boot. A sheet already in `out/<name>-comic/sheets/` is kept; delete it or run
+   `sheets.py --force` for a new one. Without a key it prints the missing sides and
+   exits 0, and `prompts.json` can be pasted into any image app; save the result as
+   `<side>.png` in `PUPPET_SHEETS`.
+2. `extract.py SHEET OUT_DIR` keys the green away, cuts the pieces, gives each a
+   cream card edge and finds the pins. `debug.png` numbers every piece. If a sheet
+   is laid out differently, put `<side>.roles.json` beside it:
+   `{"roles": {"torso": 5, "leg": 8}, "flip": [8]}`.
+3. `render.py ... --puppets DIR` poses each rig per frame (two-bone arms, springs on
+   twos, a head pop when the expression changes, cast shadow on the map).
+
+A puppet event, times in seconds after the beat's voice starts:
+
+```jsonc
+{"do": "puppet", "side": "B", "where": [6.5, 31.2], "at": 0.6, "act": "cheer", "until": 9.2,
+ "then": [{"at": 3.6, "act": "point", "target": [12.5, 42.0]}]}
+```
+
+Acts: `stand`, `point` (at `target`), `cheer`, `angry`, `shock`, `shrug`, `slump`.
+`face` is `left` or `right` (default: toward the middle), `size` is the height in
+pixels at 1080 wide (default 380), `enter: "none"` skips the hop. A side without a
+rig has its puppet events left out, so a brief with puppets still renders without a
+key, exactly as before.
+
+Tested here: keying both greens, cutting and rigging a plain test sheet
+(`test/fixtures/puppet_sheet.py`, for tests only) and every act. Not tested here:
+a real Gemini sheet (no key in this environment); if its layout fools the role
+guess, use `roles.json`.
 
 ## Limits
 
-- No cut-out characters. The style wants hand-drawn puppets; without an image
-  generator the repo draws none rather than code-drawn stand-ins.
+- Puppets need an image generator (Gemini key or your own sheets); without one
+  the film has none, rather than code-drawn stand-ins.
 - No speech bubbles; fonts are open stand-ins (`tools/comic-history/fonts/README.md`).
 - Coastlines and borders are modern (Natural Earth); old borders are drawn as patches.
 
