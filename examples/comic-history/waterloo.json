@@ -1,0 +1,1122 @@
+{
+ "name": "waterloo",
+ "title": "Did the rain beat Napoleon at Waterloo?",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "publish": {
+  "title": "Did the rain beat Napoleon at Waterloo?",
+  "description": "18 June 1815: a night of rain, a ridge that would not break, and 50,000 Prussians arriving from the east. Napoleon lost his empire in one afternoon. Was it the weather?",
+  "tags": [
+   "waterloo",
+   "napoleon",
+   "1815",
+   "wellington",
+   "prussia",
+   "napoleonic wars",
+   "history",
+   "battle",
+   "map",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "Lost in 1 afternoon",
+    "at": 2.0
+   },
+   {
+    "text": "Blame the rain?",
+    "at": 14.0
+   },
+   {
+    "text": "The Prussians arrive",
+    "at": 33.0
+   }
+  ]
+ },
+ "series": {
+  "kind": "battle",
+  "era": "napoleonic",
+  "subject": "France",
+  "lang": "en"
+ },
+ "comic": {
+  "sides": {
+   "A": {
+    "name": "France",
+    "instrument": "horn",
+    "puppet": {
+     "look": "a moustached French infantryman of 1815 in a dark blue coat with white lapels and red cuffs, white trousers, black gaiters and a tall black shako"
+    }
+   },
+   "B": {
+    "name": "Allies",
+    "instrument": "drum",
+    "puppet": {
+     "look": "a stiff British redcoat of 1815 in a red coat with white cross belts, grey trousers, black boots and a black stovepipe shako"
+    }
+   },
+   "C": {
+    "name": "Prussia",
+    "instrument": "reed",
+    "puppet": {
+     "look": "a determined Prussian soldier of 1815 in a dark navy coat with red collar, grey trousers, black boots and a plain black peaked cap"
+    }
+   }
+  },
+  "credits": "Coastlines and borders: Natural Earth, modern. Battlefield simplified; army sizes and the role of the rain are debated.",
+  "panels": [
+   {
+    "id": "europe",
+    "kind": "atlas",
+    "center": [
+     3.6,
+     49.4
+    ],
+    "spanDeg": 7.5,
+    "owners": {
+     "FRA": "A"
+    },
+    "labels": [
+     [
+      "France",
+      46,
+      [
+       2.4,
+       47.6
+      ]
+     ],
+     [
+      "Belgium",
+      30,
+      [
+       4.6,
+       50.75
+      ]
+     ],
+     [
+      "North Sea",
+      28,
+      [
+       2.6,
+       52.2
+      ]
+     ],
+     [
+      "English Channel",
+      22,
+      [
+       -0.6,
+       50.2
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Paris",
+      [
+       2.35,
+       48.86
+      ],
+      "below"
+     ],
+     [
+      "Brussels",
+      [
+       4.35,
+       50.85
+      ],
+      "right"
+     ],
+     [
+      "Charleroi",
+      [
+       4.44,
+       50.41
+      ],
+      "right"
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "field",
+    "kind": "field",
+    "center": [
+     4.41,
+     50.67
+    ],
+    "spanDeg": 0.1,
+    "woods": [
+     [
+      [
+       4.366,
+       50.72
+      ],
+      [
+       4.4,
+       50.72
+      ],
+      [
+       4.398,
+       50.711
+      ],
+      [
+       4.38,
+       50.707
+      ],
+      [
+       4.366,
+       50.709
+      ]
+     ]
+    ],
+    "roads": [
+     {
+      "path": [
+       [
+        4.405,
+        50.72
+       ],
+       [
+        4.4105,
+        50.705
+       ],
+       [
+        4.4135,
+        50.685
+       ],
+       [
+        4.4155,
+        50.67
+       ],
+       [
+        4.416,
+        50.645
+       ],
+       [
+        4.423,
+        50.62
+       ]
+      ],
+      "width": 8
+     },
+     {
+      "path": [
+       [
+        4.4065,
+        50.692
+       ],
+       [
+        4.393,
+        50.677
+       ],
+       [
+        4.378,
+        50.66
+       ],
+       [
+        4.366,
+        50.648
+       ]
+      ],
+      "width": 6
+     }
+    ],
+    "ridges": [
+     {
+      "path": [
+       [
+        4.372,
+        50.6795
+       ],
+       [
+        4.392,
+        50.6808
+       ],
+       [
+        4.4115,
+        50.6797
+       ],
+       [
+        4.432,
+        50.6838
+       ]
+      ],
+      "slope": "south"
+     }
+    ],
+    "villages": [
+     [
+      "Waterloo",
+      [
+       4.3995,
+       50.716
+      ],
+      8
+     ],
+     [
+      "Mont-St-Jean",
+      [
+       4.4135,
+       50.697
+      ],
+      5
+     ],
+     [
+      "Plancenoit",
+      [
+       4.4405,
+       50.646
+      ],
+      6
+     ]
+    ],
+    "farms": [
+     [
+      "Hougoumont",
+      [
+       4.3865,
+       50.6695
+      ]
+     ],
+     [
+      "La Haye Sainte",
+      [
+       4.4145,
+       50.6765
+      ]
+     ]
+    ],
+    "placeNames": [
+     [
+      "Hougoumont",
+      26,
+      [
+       4.3865,
+       50.6655
+      ]
+     ],
+     [
+      "La Haye Sainte",
+      24,
+      [
+       4.4205,
+       50.6745
+      ]
+     ],
+     [
+      "To Brussels",
+      26,
+      [
+       4.4,
+       50.7135
+      ]
+     ],
+     [
+      "Plancenoit",
+      26,
+      [
+       4.4405,
+       50.6425
+      ]
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "field2",
+    "copyOf": "field",
+    "dark": true
+   },
+   {
+    "id": "europe2",
+    "copyOf": "europe"
+   }
+  ],
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.5
+  }
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "narration": "Napoleon lost an empire in one afternoon. Blame the rain?",
+   "camera": {
+    "panel": "europe",
+    "enter": "page",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.56,
+      0.4
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1815",
+     "at": 0.1
+    },
+    {
+     "do": "pin",
+     "text": "Waterloo",
+     "where": [
+      4.4,
+      50.72
+     ],
+     "at": 0.9
+    },
+    {
+     "do": "rain",
+     "at": 2.0,
+     "until": 4.2
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      2.2,
+      47.9
+     ],
+     "at": 0.3,
+     "act": "cheer",
+     "until": 4.4,
+     "then": [
+      {
+       "at": 2.1,
+       "act": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "June 1815. Napoleon is back from exile, and 73,000 Frenchmen march north into Belgium.",
+   "say": "June, eighteen fifteen. Napoleon is back from exile, and seventy three thousand Frenchmen march north into Belgium.",
+   "camera": {
+    "panel": "europe",
+    "enter": "stay",
+    "zoom": [
+     1.15,
+     1.05
+    ],
+    "focus": [
+     [
+      0.56,
+      0.4
+     ],
+     [
+      0.52,
+      0.45
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "The Hundred Days",
+     "at": 0.4
+    },
+    {
+     "do": "route",
+     "side": "A",
+     "style": "march",
+     "at": 1.8,
+     "until": 5.2,
+     "path": [
+      [
+       2.35,
+       48.86
+      ],
+      [
+       3.0,
+       49.4
+      ],
+      [
+       3.9,
+       50.0
+      ],
+      [
+       4.44,
+       50.41
+      ],
+      [
+       4.41,
+       50.68
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "73,000",
+     "sub": "French",
+     "where": [
+      5.6,
+      49.3
+     ],
+     "at": 3.4,
+     "compare": "about a full Old Trafford",
+     "until": 6.6
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      2.0,
+      48.2
+     ],
+     "at": 0.0,
+     "act": "stand",
+     "enter": "none",
+     "until": 6.2,
+     "then": [
+      {
+       "at": 1.8,
+       "act": "point",
+       "target": [
+        4.41,
+        50.68
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Blocking the road to Brussels: Wellington, with 68,000 British, Dutch and German troops on a low ridge.",
+   "say": "Blocking the road to Brussels: Wellington, with sixty eight thousand British, Dutch and German troops, on a low ridge.",
+   "camera": {
+    "panel": "field",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.46
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "18 June",
+     "at": 0.1
+    },
+    {
+     "do": "band",
+     "id": "ridge",
+     "side": "B",
+     "label": "Wellington",
+     "labelSize": 30,
+     "widthKm": 0.45,
+     "at": 1.4,
+     "path": [
+      [
+       4.372,
+       50.6795
+      ],
+      [
+       4.392,
+       50.6808
+      ],
+      [
+       4.4115,
+       50.6797
+      ],
+      [
+       4.432,
+       50.6838
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "68,000",
+     "sub": "Allies",
+     "where": [
+      4.41,
+      50.662
+     ],
+     "at": 3.4,
+     "compare": "almost a full Old Trafford",
+     "until": 6.1
+    },
+    {
+     "do": "patch",
+     "id": "french",
+     "side": "A",
+     "label": "French",
+     "labelSize": 32,
+     "at": 5.0,
+     "poly": [
+      [
+       4.374,
+       50.6655
+      ],
+      [
+       4.428,
+       50.6655
+      ],
+      [
+       4.428,
+       50.657
+      ],
+      [
+       4.374,
+       50.657
+      ]
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      4.379,
+      50.676
+     ],
+     "at": 1.6,
+     "act": "stand",
+     "until": 20.4,
+     "size": 300,
+     "then": [
+      {
+       "at": 3.4,
+       "act": "cheer"
+      },
+      {
+       "at": 6.0,
+       "act": "stand"
+      },
+      {
+       "at": 12.5,
+       "act": "angry"
+      },
+      {
+       "at": 16.3,
+       "act": "cheer"
+      },
+      {
+       "at": 17.6,
+       "act": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "But it rained all night. Napoleon waits until nearly noon for the mud to dry. Every hour lost will matter.",
+   "camera": {
+    "panel": "field",
+    "enter": "stay",
+    "zoom": [
+     1.08,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.46
+     ],
+     [
+      0.5,
+      0.52
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "rain",
+     "at": 0.2,
+     "until": 3.4
+    },
+    {
+     "do": "blot",
+     "where": [
+      4.398,
+      50.6725
+     ],
+     "radiusKm": 0.45,
+     "colour": "mud",
+     "at": 1.0
+    },
+    {
+     "do": "blot",
+     "where": [
+      4.42,
+      50.671
+     ],
+     "radiusKm": 0.5,
+     "colour": "mud",
+     "at": 1.3
+    },
+    {
+     "do": "tag",
+     "text": "11:30",
+     "at": 3.6
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      4.441,
+      50.653
+     ],
+     "at": 0.4,
+     "act": "shrug",
+     "until": 14.1,
+     "size": 300,
+     "then": [
+      {
+       "at": 3.6,
+       "act": "stand"
+      },
+      {
+       "at": 5.9,
+       "act": "angry"
+      },
+      {
+       "at": 11.4,
+       "act": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "All afternoon the French hammer the ridge. The line bends, but it never breaks.",
+   "camera": {
+    "panel": "field",
+    "enter": "stay",
+    "zoom": [
+     1.15,
+     1.2
+    ],
+    "focus": [
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.48,
+      0.48
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "arrow",
+     "id": "a1",
+     "side": "A",
+     "from": [
+      4.387,
+      50.666
+     ],
+     "to": [
+      4.387,
+      50.6765
+     ],
+     "widthKm": 0.35,
+     "at": 0.5,
+     "advance": true,
+     "until": 2.4
+    },
+    {
+     "do": "arrow",
+     "id": "a2",
+     "side": "A",
+     "from": [
+      4.4085,
+      50.666
+     ],
+     "to": [
+      4.4085,
+      50.6765
+     ],
+     "widthKm": 0.35,
+     "at": 0.9,
+     "advance": true,
+     "until": 2.8
+    },
+    {
+     "do": "arrow",
+     "id": "a3",
+     "side": "A",
+     "from": [
+      4.4235,
+      50.666
+     ],
+     "to": [
+      4.4235,
+      50.6775
+     ],
+     "widthKm": 0.35,
+     "at": 1.3,
+     "advance": true,
+     "until": 3.2
+    },
+    {
+     "do": "tear",
+     "target": "a1",
+     "at": 3.4,
+     "pieces": 2,
+     "dir": [
+      0,
+      1
+     ],
+     "distance": 1600
+    },
+    {
+     "do": "tear",
+     "target": "a2",
+     "at": 3.7,
+     "pieces": 2,
+     "dir": [
+      0,
+      1
+     ],
+     "distance": 1600
+    },
+    {
+     "do": "tear",
+     "target": "a3",
+     "at": 4.0,
+     "pieces": 2,
+     "dir": [
+      0,
+      1
+     ],
+     "distance": 1600
+    },
+    {
+     "do": "stamp",
+     "text": "Holds",
+     "where": [
+      4.4,
+      50.692
+     ],
+     "at": 4.3,
+     "until": 6.8
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "narration": "Then a second army marches in from the east: 50,000 Prussians.",
+   "say": "Then a second army marches in from the east: fifty thousand Prussians.",
+   "camera": {
+    "panel": "field",
+    "enter": "stay",
+    "zoom": [
+     1.12,
+     1.0
+    ],
+    "focus": [
+     [
+      0.5,
+      0.48
+     ],
+     [
+      0.55,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      4.458,
+      50.69
+     ],
+     "to": [
+      4.44,
+      50.668
+     ],
+     "widthKm": 0.5,
+     "at": 0.6,
+     "big": true
+    },
+    {
+     "do": "patch",
+     "id": "prussians",
+     "side": "C",
+     "label": "Prussians",
+     "labelSize": 30,
+     "at": 1.8,
+     "poly": [
+      [
+       4.43,
+       50.67
+      ],
+      [
+       4.451,
+       50.67
+      ],
+      [
+       4.451,
+       50.652
+      ],
+      [
+       4.43,
+       50.652
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "50,000",
+     "sub": "Prussians",
+     "where": [
+      4.41,
+      50.697
+     ],
+     "at": 2.6,
+     "compare": "about a full Yankee Stadium",
+     "until": 4.1
+    },
+    {
+     "do": "puppet",
+     "side": "C",
+     "where": [
+      4.44,
+      50.674
+     ],
+     "at": 1.0,
+     "act": "cheer",
+     "until": 4.1,
+     "size": 300,
+     "then": [
+      {
+       "at": 2.8,
+       "act": "point",
+       "target": [
+        4.42,
+        50.66
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "At dusk Napoleon sends in his Imperial Guard. It falls back, and the French army breaks.",
+   "camera": {
+    "panel": "field2",
+    "enter": "drop",
+    "zoom": [
+     1.05,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.48,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "dusk",
+     "at": 0.1
+    },
+    {
+     "do": "arrow",
+     "id": "guard",
+     "side": "A",
+     "from": [
+      4.4125,
+      50.6575
+     ],
+     "to": [
+      4.4125,
+      50.676
+     ],
+     "widthKm": 0.45,
+     "at": 0.8,
+     "advance": true,
+     "until": 2.6
+    },
+    {
+     "do": "tear",
+     "target": "guard",
+     "at": 2.8,
+     "pieces": 2,
+     "dir": [
+      0,
+      -1
+     ],
+     "distance": 1400
+    },
+    {
+     "do": "tear",
+     "target": "french",
+     "at": 3.6,
+     "pieces": 3,
+     "dir": [
+      0,
+      -1
+     ],
+     "distance": 1600
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      4.441,
+      50.655
+     ],
+     "at": 0.4,
+     "act": "angry",
+     "until": 5.2,
+     "size": 300,
+     "then": [
+      {
+       "at": 3.0,
+       "act": "shock"
+      },
+      {
+       "at": 4.2,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      4.379,
+      50.676
+     ],
+     "at": 0.6,
+     "act": "stand",
+     "until": 5.2,
+     "size": 300,
+     "then": [
+      {
+       "at": 3.6,
+       "act": "cheer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "narration": "Four days later, he gives up his throne. The rain slowed him down, but the Prussians ended his empire in one afternoon.",
+   "camera": {
+    "panel": "europe2",
+    "enter": "slide",
+    "zoom": [
+     1.05,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.48,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "22 June",
+     "at": 0.1
+    },
+    {
+     "do": "stamp",
+     "text": "Abdicates",
+     "size": 44,
+     "where": [
+      4.6,
+      48.6
+     ],
+     "at": 1.0
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      1.6,
+      48.7
+     ],
+     "at": 0.4,
+     "act": "slump",
+     "until": 7.5,
+     "size": 320
+    },
+    {
+     "do": "puppet",
+     "side": "C",
+     "where": [
+      5.6,
+      50.2
+     ],
+     "at": 2.6,
+     "act": "cheer",
+     "until": 7.5,
+     "size": 300
+    },
+    {
+     "do": "title",
+     "text": "Waterloo",
+     "sub": "18 June 1815",
+     "at": 4.0,
+     "y": 0.3
+    }
+   ]
+  }
+ ]
+}

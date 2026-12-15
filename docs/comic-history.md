@@ -32,6 +32,10 @@ are not used. A 45 s film takes about 4 minutes on 4 cores.
 10. `tools/qa-video.mjs --style comic-history --layout timeline.json --kit auto`:
    brightness against the paper band (`qa.brightness["comic-history"]` in
    `opuscraft.config.json`), length (43–65 s), the phone layout and the kit.
+11. With `NO_VOICE=1`: `audio.py --no-voice` mixes music and foley only (still dipping
+   where the lines go, so your own voice sits on top), at -20 LUFS, and writes
+   `<out>-no-voice.mp4` beside the narrated cut. Pair it with `<out>.srt` and record
+   the voice yourself.
 
 ## Made for phones (Shorts lessons)
 
@@ -122,7 +126,8 @@ focus is a fraction of the panel.
 ### Events
 
 Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
-`until`, `side`, `big` (a drum roll before it).
+`until`, `side`, `big` (a drum roll before it). A card (`number`, `pin`, `stamp`,
+`slip`, ...) with `until` lifts off the map at that time, so later cards can use its spot.
 
 | `do` | fields |
 |---|---|
@@ -180,6 +185,9 @@ What happens:
    cream card edge and finds the pins. `debug.png` numbers every piece. If a sheet
    is laid out differently, put `<side>.roles.json` beside it:
    `{"roles": {"torso": 5, "leg": 8}, "flip": [8]}`.
+   An open-faced helmet (a dark lining band above a gap between cheek guards) gets a
+   `brow` pin: the helmet is then drawn behind the head and only its dome in front,
+   so the face shows. Closed hats are drawn over the head as before.
 3. `render.py ... --puppets DIR` poses each rig per frame (two-bone arms, springs on
    twos, a head pop when the expression changes, cast shadow on the map).
 
@@ -197,7 +205,8 @@ rig has its puppet events left out, so a brief with puppets still renders withou
 key, exactly as before.
 
 Tested here: keying both greens, cutting and rigging a plain test sheet
-(`test/fixtures/puppet_sheet.py`, for tests only) and every act. Not tested here:
+(`test/fixtures/puppet_sheet.py`, for tests only, `--open-hat` for a helmet) and every
+act. Ten hand-made sheets (Waterloo, Cannae, Hastings, Midway) cut and pose correctly. Not tested here:
 a real Gemini sheet (no key in this environment); if its layout fools the role
 guess, use `roles.json`.
 

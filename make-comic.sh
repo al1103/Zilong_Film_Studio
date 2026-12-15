@@ -12,6 +12,9 @@
 # sheets.py), or from PUPPET_SHEETS=<dir with A.png, B.png, ...>; each sheet is
 # keyed, cut into parts and rigged (extract.py, puppet.py). With neither, the
 # film renders without puppets, as before.
+# NO_VOICE=1 also writes <out>-no-voice.mp4: the same picture with only the
+# music and sound effects (ducked where the lines go, -20 LUFS), for a voice
+# you record yourself to the .srt.
 # Needs python3 with numpy, scipy and Pillow, and ffmpeg.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -66,3 +69,9 @@ AUDIO="$WORK/mix.wav" STYLE=comic-history bash grade.sh "$WORK/frames/frame-%05d
 # Publishing kit beside the video: .srt, .kit.md (title, description, tags), 3 thumbnails.
 python3 tools/comic-history/kit.py "$NARRATED" "$WORK/timeline.json" "$OUT" >&2
 node tools/qa-video.mjs --script "$NARRATED" --style comic-history --layout "$WORK/timeline.json" --kit auto "$OUT"
+if [ "${NO_VOICE:-0}" = 1 ]; then
+  python3 tools/comic-history/audio.py --no-voice "$WORK/timeline.json" "$TRACK" "$WORK/bed-raw.wav"
+  bash tools/comic-history/loudness.sh "$WORK/bed-raw.wav" "$WORK/bed.wav" -20
+  ffmpeg -v error -y -i "$OUT" -i "$WORK/bed.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "${OUT%.mp4}-no-voice.mp4"
+  echo "[comic] no-voice cut: ${OUT%.mp4}-no-voice.mp4"
+fi

@@ -13,15 +13,24 @@
   "sides": {
    "A": {
     "name": "English",
-    "instrument": "horn"
+    "instrument": "horn",
+    "puppet": {
+     "look": "a bearded Anglo-Saxon housecarl of 1066 in a long mail shirt over a rust-red tunic, a conical iron helmet with a nose guard, brown leg wraps and leather shoes"
+    }
    },
    "B": {
     "name": "Normans",
-    "instrument": "drum"
+    "instrument": "drum",
+    "puppet": {
+     "look": "a clean-shaven Norman knight of 1066 with the back of his head shaved, a mail hauberk over a blue tunic, a conical nasal helmet and tall brown boots"
+    }
    },
    "C": {
     "name": "Norwegians",
-    "instrument": "reed"
+    "instrument": "reed",
+    "puppet": {
+     "look": "a big blond Norse warrior of 1066 with braided beard, a grey wool tunic and fur-trimmed cloak, a plain rounded iron helmet with no horns, wrapped trousers and leather boots"
+    }
    }
   },
   "credits": "Coastlines: Natural Earth, modern. Kingdoms and the battlefield simplified; army sizes and the feigned retreat are debated.",
@@ -365,6 +374,34 @@
        48.6
       ]
      ]
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      -3.6,
+      52.2
+     ],
+     "at": 0.3,
+     "act": "shock",
+     "until": 3.5
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      2.8,
+      50.9
+     ],
+     "at": 1.6,
+     "act": "stand",
+     "until": 3.5,
+     "then": [
+      {
+       "at": 2.0,
+       "act": "cheer"
+      }
+     ]
     }
    ]
   },
@@ -497,6 +534,45 @@
       51.5
      ],
      "at": 3.4
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      -3.6,
+      52.2
+     ],
+     "at": 0.4,
+     "act": "stand",
+     "until": 6.4,
+     "then": [
+      {
+       "at": 4.0,
+       "act": "cheer"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      2.8,
+      50.9
+     ],
+     "at": 4.4,
+     "act": "angry",
+     "until": 6.4
+    },
+    {
+     "do": "puppet",
+     "side": "C",
+     "where": [
+      1.6,
+      54.2
+     ],
+     "at": 4.8,
+     "act": "angry",
+     "until": 6.4
     }
    ]
   },
@@ -592,7 +668,46 @@
       2.3,
       53.3
      ],
-     "at": 4.6
+     "at": 4.6,
+     "until": 6.0
+    },
+    {
+     "do": "puppet",
+     "side": "C",
+     "where": [
+      0.3,
+      54.1
+     ],
+     "at": 0.4,
+     "act": "cheer",
+     "until": 4.6,
+     "then": [
+      {
+       "at": 3.2,
+       "act": "shock"
+      },
+      {
+       "at": 4.2,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      -2.4,
+      53.4
+     ],
+     "at": 2.4,
+     "act": "angry",
+     "until": 5.2,
+     "then": [
+      {
+       "at": 4.6,
+       "act": "cheer"
+      }
+     ]
     }
    ]
   },
@@ -690,7 +805,36 @@
       -2.4,
       52.3
      ],
-     "at": 4.2
+     "at": 4.2,
+     "until": 7.0
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      1.9,
+      51.6
+     ],
+     "at": 1.8,
+     "act": "cheer",
+     "until": 7.0
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      -3.9,
+      54.0
+     ],
+     "at": 3.0,
+     "act": "stand",
+     "until": 7.0,
+     "then": [
+      {
+       "at": 4.6,
+       "act": "slump"
+      }
+     ]
     }
    ]
   },
@@ -839,6 +983,64 @@
       1
      ],
      "distance": 1600
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      0.4775,
+      50.913
+     ],
+     "at": 0.6,
+     "act": "stand",
+     "until": 11.7,
+     "then": [
+      {
+       "at": 3.0,
+       "act": "angry"
+      },
+      {
+       "at": 4.8,
+       "act": "cheer"
+      },
+      {
+       "at": 7.9,
+       "act": "cheer"
+      },
+      {
+       "at": 10.7,
+       "act": "shock"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      0.494,
+      50.9062
+     ],
+     "at": 2.0,
+     "act": "stand",
+     "until": 11.7,
+     "then": [
+      {
+       "at": 4.6,
+       "act": "angry"
+      },
+      {
+       "at": 6.9,
+       "act": "shock"
+      },
+      {
+       "at": 10.0,
+       "act": "point",
+       "target": [
+        0.48165,
+        50.9102
+       ]
+      }
+     ]
     }
    ]
   },
@@ -983,6 +1185,40 @@
       50.9189
      ],
      "at": 2.4
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      0.4775,
+      50.913
+     ],
+     "at": 0.4,
+     "act": "shock",
+     "until": 4.5,
+     "then": [
+      {
+       "at": 1.4,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      0.494,
+      50.9062
+     ],
+     "at": 0.4,
+     "act": "stand",
+     "until": 4.5,
+     "then": [
+      {
+       "at": 2.6,
+       "act": "cheer"
+      }
+     ]
     }
    ]
   },
@@ -1018,8 +1254,8 @@
      "text": "William crowned",
      "size": 44,
      "where": [
-      1.7,
-      52.55
+      -0.6,
+      54.6
      ],
      "at": 0.9
     },
@@ -1029,6 +1265,34 @@
      "sub": "14 October 1066",
      "at": 2.6,
      "y": 0.82
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      -0.13,
+      51.7
+     ],
+     "at": 0.5,
+     "act": "cheer",
+     "until": 6.0
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      -3.8,
+      54.2
+     ],
+     "at": 0.8,
+     "act": "slump",
+     "until": 6.0,
+     "then": [
+      {
+       "at": 3.6,
+       "act": "shrug"
+      }
+     ]
     }
    ]
   }

@@ -417,11 +417,11 @@
      "side": "A",
      "where": [
       12.6,
-      45.4
+      44.9
      ],
      "at": 0.3,
      "act": "stand",
-     "until": 9.2,
+     "until": 6.4,
      "then": [
       {
        "at": 1.5,
@@ -621,7 +621,8 @@
       41.3231
      ],
      "at": 1.9,
-     "compare": "about a full Wembley Stadium"
+     "compare": "about a full Wembley Stadium",
+     "until": 6.5
     },
     {
      "do": "patch",
@@ -684,13 +685,14 @@
       41.288
      ],
      "at": 3.9,
-     "compare": "about a full Yankee Stadium"
+     "compare": "about a full Yankee Stadium",
+     "until": 6.6
     },
     {
      "do": "puppet",
      "side": "A",
      "where": [
-      16.1023,
+      16.105,
       41.3035
      ],
      "at": 1.0,
@@ -724,7 +726,7 @@
      "do": "puppet",
      "side": "B",
      "where": [
-      16.1362,
+      16.1335,
       41.3035
      ],
      "at": 3.0,

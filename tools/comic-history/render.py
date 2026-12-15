@@ -1174,6 +1174,12 @@ class Film:
             self.draw_puppet(img, e, tp)
         for e, landed in cards:
             kind = e['do']
+            end = e.get('t_end')
+            if end is not None and kind != 'title' and tp >= end:
+                # 'until': the card is lifted off the way it came, then gone
+                if tp < end + 0.6 and not landed:
+                    carried(img, e['sprite'], e['xy'], t, e['t'] - (tp - end), e['t'], 650, DIRS['up'], False)
+                continue
             if kind == 'stamp' and not landed:
                 if tp >= e['t'] - 0.2:
                     s = 1 + 0.25 * drop_state(tp, e['t'], 0.2)
@@ -1318,13 +1324,22 @@ class Film:
             meas = ImageDraw.Draw(Image.new('L', (1, 1)))
             widths = [sw + 12 + meas.textlength(name, font=f) for _, name in items]
             w, h = int(sum(widths) + gap * (len(items) - 1) + pad * 2), 70
+            # Too wide to sit beside the year tag (three or more sides): one side per line.
+            stacked = w > W * 0.5
+            if stacked:
+                row = 58
+                w, h = int(max(widths) + pad * 2), int(row * len(items) + 12)
             img = Image.new('RGB', (w, h), CARD)
             d = ImageDraw.Draw(img)
             d.rectangle((0, 0, w - 1, h - 1), outline=INK, width=3)
             x = pad
-            for (col, name), wd in zip(items, widths):
-                d.rectangle((x, h / 2 - sw / 2, x + sw, h / 2 + sw / 2), fill=col, outline=INK, width=3)
-                d.text((x + sw + 12, h / 2 + 1), name, font=f, fill=INK, anchor='lm')
+            for k, ((col, name), wd) in enumerate(zip(items, widths)):
+                if stacked:
+                    x, cy = pad, 6 + row * k + row / 2
+                else:
+                    cy = h / 2
+                d.rectangle((x, cy - sw / 2, x + sw, cy + sw / 2), fill=col, outline=INK, width=3)
+                d.text((x + sw + 12, cy + 1), name, font=f, fill=INK, anchor='lm')
                 x += wd + gap
             self._legend = textured(img, 7, 0.4)
         img = self._legend

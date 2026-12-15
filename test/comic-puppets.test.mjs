@@ -59,3 +59,30 @@ print('ok')
     assert.equal(pose.stdout.trim(), 'ok');
   }));
 }
+
+test('extract.py finds the brow of an open-faced helmet so the face shows under it', { skip: !hasPy && 'needs numpy, scipy, Pillow' }, () => withTmp((tmp) => {
+  const hatPins = (flags) => {
+    const sheet = path.join(tmp, `${flags.length ? 'open' : 'cap'}.png`);
+    const dir = path.join(tmp, flags.length ? 'open' : 'cap');
+    assert.equal(py(['test/fixtures/puppet_sheet.py', sheet, ...flags]).status, 0);
+    const run = py(['tools/comic-history/extract.py', sheet, dir]);
+    assert.equal(run.status, 0, run.stderr);
+    return { dir, pins: JSON.parse(readFileSync(path.join(dir, 'index.json'), 'utf8')).parts.hat.pins };
+  };
+  assert.equal(hatPins([]).pins.brow, undefined, 'a closed cap has no brow');
+  const open = hatPins(['--open-hat']);
+  assert.ok(open.pins.brow, 'an open helmet gets a brow pin');
+  assert.ok(open.pins.brow[1] > 0 && open.pins.brow[1] < open.pins.base[1], 'brow sits above the hat base');
+  const draw = py(['-c', `
+import sys; sys.path.insert(0, 'tools/comic-history')
+from puppet import Puppet, pose_at
+p = Puppet(sys.argv[1], 380, 'left')
+assert p.dome is not None
+pose, dx = pose_at([(0.0, 'stand', None)], 0.5, p.height, (-100, -40), enter=0.0, leave=3.5)
+img, feet = p.draw(pose)
+assert img.getbbox()
+print('ok')
+`, open.dir]);
+  assert.equal(draw.status, 0, draw.stderr);
+  assert.equal(draw.stdout.trim(), 'ok');
+}));

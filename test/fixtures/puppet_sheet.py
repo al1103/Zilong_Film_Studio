@@ -2,7 +2,8 @@
 """A plain test sheet for the puppet tests: flat shapes on chroma green in the
 layout tools/comic-history/sheets.py asks for. It exists to test keying, cutting
 and rigging only; films never use code-drawn puppets (STYLE.md section 7).
-Usage: python3 test/fixtures/puppet_sheet.py OUT.png [--green 00B140]"""
+Usage: python3 test/fixtures/puppet_sheet.py OUT.png [--green 00B140] [--open-hat]
+--open-hat draws an open-faced helmet (dome, dark lining, cheek guards) instead of a cap."""
 import sys
 
 from PIL import Image, ImageDraw
@@ -18,7 +19,14 @@ for i, x in enumerate([150, 385, 620, 855]):
     d.ellipse((x + 25, 130, x + 45, 150), fill=INK)
     mouth = [(x - 30, 195, x + 30, 205), (x - 30, 190, x + 30, 215), (x - 35, 180, x + 35, 215), (x - 15, 185, x + 15, 220)][i]
     d.rectangle(mouth, fill=INK)
-d.polygon([(170, 470), (370, 470), (330, 390), (210, 390)], fill=HAT, outline=INK, width=5)
+if '--open-hat' in sys.argv:
+    METAL, LINING = (190, 190, 200), (45, 40, 40)
+    d.rectangle((170, 450, 225, 525), fill=METAL, outline=INK, width=5)
+    d.rectangle((315, 450, 370, 525), fill=METAL, outline=INK, width=5)
+    d.rectangle((170, 425, 370, 462), fill=LINING, outline=INK, width=5)
+    d.chord((170, 330, 370, 520), 180, 360, fill=METAL, outline=INK, width=5)
+else:
+    d.polygon([(170, 470), (370, 470), (330, 390), (210, 390)], fill=HAT, outline=INK, width=5)
 d.rounded_rectangle((600, 320, 820, 610), 40, fill=COAT, outline=INK, width=5)
 d.rounded_rectangle((180, 700, 250, 900), 25, fill=COAT, outline=INK, width=5)
 d.rounded_rectangle((470, 690, 530, 880), 22, fill=COAT, outline=INK, width=5)

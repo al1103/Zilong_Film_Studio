@@ -13,11 +13,17 @@
   "sides": {
    "A": {
     "name": "United States",
-    "instrument": "horn"
+    "instrument": "horn",
+    "puppet": {
+     "look": "a young American navy pilot of 1942 in a khaki flight suit, a yellow life vest, a brown leather flying helmet with goggles and brown boots"
+    }
    },
    "B": {
     "name": "Japan",
-    "instrument": "drum"
+    "instrument": "drum",
+    "puppet": {
+     "look": "a young Japanese navy pilot of 1942 in a brown flight suit with a white scarf, a brown leather flying helmet with goggles and black boots"
+    }
    }
   },
   "credits": "Coastlines: Natural Earth. Fleet positions simplified; times after US and Japanese records.",
@@ -146,7 +152,8 @@
       186.5,
       31.0
      ],
-     "at": 0.6
+     "at": 0.6,
+     "until": 9.5
     },
     {
      "do": "pin",
@@ -156,6 +163,28 @@
       28.21
      ],
      "at": 2.2
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      197.5,
+      27.0
+     ],
+     "at": 0.6,
+     "act": "shock",
+     "until": 3.6
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      179.5,
+      30.5
+     ],
+     "at": 0.4,
+     "act": "cheer",
+     "until": 3.6
     }
    ]
   },
@@ -216,6 +245,68 @@
       34.6
      ],
      "at": 2.4
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      178.0,
+      21.0
+     ],
+     "at": 0.4,
+     "act": "stand",
+     "until": 17.6,
+     "then": [
+      {
+       "at": 1.2,
+       "act": "cheer"
+      },
+      {
+       "at": 4.2,
+       "act": "point",
+       "target": [
+        182.63,
+        28.21
+       ]
+      },
+      {
+       "at": 10.8,
+       "act": "cheer"
+      },
+      {
+       "at": 14.6,
+       "act": "shock"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      199.5,
+      20.0
+     ],
+     "at": 1.0,
+     "act": "stand",
+     "until": 17.6,
+     "then": [
+      {
+       "at": 9.8,
+       "act": "shock"
+      },
+      {
+       "at": 14.3,
+       "act": "cheer"
+      },
+      {
+       "at": 16.1,
+       "act": "point",
+       "target": [
+        182.63,
+        28.21
+       ]
+      }
+     ]
     }
    ]
   },
@@ -274,7 +365,8 @@
       190.0,
       41.5
      ],
-     "at": 3.6
+     "at": 3.6,
+     "until": 6.2
     },
     {
      "do": "number",
@@ -284,7 +376,8 @@
       195.6,
       33.6
      ],
-     "at": 4.4
+     "at": 4.4,
+     "until": 6.2
     }
    ]
   },
@@ -596,6 +689,44 @@
      "do": "slip",
      "text": "0 hits",
      "at": 4.6
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      182.35,
+      30.2
+     ],
+     "at": 0.4,
+     "act": "cheer",
+     "until": 6.4,
+     "then": [
+      {
+       "at": 3.8,
+       "act": "shock"
+      },
+      {
+       "at": 4.6,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      180.65,
+      30.2
+     ],
+     "at": 0.6,
+     "act": "stand",
+     "until": 6.4,
+     "then": [
+      {
+       "at": 4.0,
+       "act": "cheer"
+      }
+     ]
     }
    ]
   },
@@ -668,6 +799,23 @@
      ],
      "widthKm": 10,
      "at": 4.0
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      181.93,
+      31.8
+     ],
+     "at": 0.3,
+     "act": "stand",
+     "until": 5.2,
+     "then": [
+      {
+       "at": 3.4,
+       "act": "cheer"
+      }
+     ]
     }
    ]
   },
@@ -742,6 +890,40 @@
      ],
      "radiusKm": 15,
      "at": 3.4
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      180.5,
+      30.3
+     ],
+     "at": 0.3,
+     "act": "shock",
+     "until": 4.4,
+     "then": [
+      {
+       "at": 1.8,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      182.3,
+      31.0
+     ],
+     "at": 0.3,
+     "act": "stand",
+     "until": 4.4,
+     "then": [
+      {
+       "at": 1.0,
+       "act": "cheer"
+      }
+     ]
     }
    ]
   },
@@ -783,6 +965,28 @@
      "sub": "4 June 1942",
      "at": 2.4,
      "y": 0.72
+    },
+    {
+     "do": "puppet",
+     "side": "A",
+     "where": [
+      198.0,
+      27.0
+     ],
+     "at": 0.4,
+     "act": "cheer",
+     "until": 5.6
+    },
+    {
+     "do": "puppet",
+     "side": "B",
+     "where": [
+      178.5,
+      20.0
+     ],
+     "at": 0.6,
+     "act": "slump",
+     "until": 5.6
     }
    ]
   }
