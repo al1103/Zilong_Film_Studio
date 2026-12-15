@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>GeoGlobeTales — Công thức giữ chân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ea; --paper:#fbfcf8; --ink:#14202b; --muted:#5b6a72; --line:#d7ddd2;
+  --navy:#0b1d2c; --navy2:#102c40; --amber:#e8a020; --amber-soft:#fdf0d3;
+  --cyan:#0e7c86; --cyan-soft:#dff2f1; --red:#c8432b; --chip:#e7ece3;
+  --shadow:0 10px 30px rgba(11,29,44,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#08141f;--paper:#0e2233;--ink:#e9f0ee;--muted:#9db2ba;--line:#21394c;
+  --navy:#06111c;--navy2:#0c2438;--amber:#f2b33d;--amber-soft:#2c2410;
+  --cyan:#3ec6cf;--cyan-soft:#0d2e33;--red:#ff7a5c;--chip:#162f42;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;cursor:pointer;min-height:40px}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.src{font-size:.78rem;color:var(--muted)}
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#eef4f2;
+ border-radius:0 0 28px 28px;padding:44px 0 36px;margin-bottom:26px}
+.hero .contours{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.hero .inner{position:relative;max-width:1120px;margin:0 auto;padding:0 18px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 12px}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.12;margin:0 0 16px;font-weight:900;max-width:18ch}
+.hero h1 em{color:var(--amber);font-style:normal}
+.formula{font-size:clamp(1rem,2.4vw,1.2rem);max-width:72ch;margin:0 0 24px;color:#d7e4e2}
+.formula b{color:#fff}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 26px;padding:0;list-style:none}
+.route li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600}
+.route .arr{color:var(--amber);font-weight:800;border:none;background:none;padding:0 2px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px}
+.stat .n{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:600;color:#fff;line-height:1.15}
+.stat .l{font-size:.82rem;color:#b9cdc9;margin-top:2px}
+.hero .src{color:#8fa8a3;margin-top:14px}
+.hero .src a{color:#cfe3de}
+/* NAV */
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+nav.toc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--paper);
+ border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600}
+nav.toc a:hover{border-color:var(--amber)}
+section{margin:0 0 44px}
+h2{font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.25;margin:0 0 8px;font-weight:800}
+h2 .no{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:.9em;margin-right:8px}
+.lede{color:var(--muted);max-width:74ch;margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+/* ANATOMY */
+.anatomy{display:grid;gap:16px}
+@media(min-width:860px){.anatomy{grid-template-columns:1.15fr .85fr}}
+.tlbar{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}
+.tlbar button{border:none;padding:10px 4px;font-size:.78rem;font-weight:700;line-height:1.3;color:#fff;transition:filter .15s}
+.tlbar button:hover{filter:brightness(1.15)}
+.tlbar button[aria-pressed="true"]{outline:3px solid var(--amber);outline-offset:-3px}
+.seg-hook{background:#c8432b;flex:0 0 12%}
+.seg-beats{background:#0e7c86;flex:1}
+.seg-twist{background:#e8a020;color:#231a05!important;flex:0 0 22%}
+.seg-end{background:#33566e;flex:0 0 18%}
+.tlscale{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted);margin-bottom:16px}
+#phaseTitle{margin:0 0 6px;font-size:1.15rem}
+#phaseBody{margin:0 0 10px}
+#phaseEx{margin:0;background:var(--amber-soft);border-radius:12px;padding:12px 14px;font-size:.94rem}
+.beatrows{display:grid;gap:14px}
+.beatrow .bl{font-size:.86rem;font-weight:700;margin-bottom:5px}
+.beatrow .bl span{color:var(--muted);font-weight:500}
+.track{position:relative;height:26px;background:var(--chip);border-radius:8px}
+.dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--cyan);border:2px solid var(--paper)}
+.dot span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--muted);white-space:nowrap}
+.track{margin-top:24px}
+/* CHART */
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;color:var(--ink);padding:5px 6px;border-radius:10px;min-height:44px}
+.bar:hover,.bar[aria-pressed="true"]{background:var(--chip)}
+.bar .rank{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem;text-align:right}
+.bar .bt{font-size:.9rem;font-weight:600;line-height:1.35}
+.bar .track2{height:10px;background:var(--chip);border-radius:6px;margin-top:4px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--amber));border-radius:6px}
+.bar .bv{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);font-weight:500}
+#videoDetail{margin-top:16px;background:var(--cyan-soft);border-radius:14px;padding:14px 16px;font-size:.95rem}
+#videoDetail b{font-size:1.02rem}
+.grid2{display:grid;gap:16px}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin-bottom:8px}
+.callout{background:var(--amber-soft);border-radius:16px;padding:16px 18px;margin-top:16px}
+.callout p{margin:0}
+/* HOOKS */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:600;font-size:.88rem}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hooks{display:grid;gap:12px}
+@media(min-width:760px){.hooks{grid-template-columns:1fr 1fr}}
+.hook{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.hook .meta{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.hook .meta b{color:var(--ink)}
+.hook blockquote{margin:0 0 10px;font-size:.98rem;line-height:1.55}
+.hook .type{display:inline-block;background:var(--cyan-soft);color:var(--ink);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600}
+/* RULES */
+.rules{display:grid;gap:12px;counter-reset:rule}
+@media(min-width:760px){.rules{grid-template-columns:1fr 1fr}}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.rule .rn{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:600;color:var(--amber);line-height:1}
+.rule h3{margin:8px 0 6px;font-size:1.05rem}
+.rule p{margin:0;color:var(--muted);font-size:.94rem}
+.rule p b{color:var(--ink)}
+/* TABLE -> cards on mobile */
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.94rem}
+th{background:var(--chip);font-size:.85rem}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.b-yes{background:var(--cyan-soft)} .b-part{background:var(--amber-soft)} .b-no{background:var(--chip);color:var(--muted)}
+@media(max-width:680px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:10px 0}
+  td{border-bottom:none;padding:5px 14px}
+  td:first-child{font-weight:700}
+}
+/* SAMPLE TABS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:600;font-size:.88rem}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.vrows{display:grid;gap:2px}
+.vrow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:9px 8px;border-radius:10px;align-items:baseline}
+.vrow:nth-child(odd){background:var(--chip)}
+.vrow .vt{font-weight:600;font-size:.93rem;line-height:1.4}
+.vrow .vm{font-size:.8rem;color:var(--muted)}
+.vrow .vv{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.vrow .vbar{grid-column:1/-1;height:6px;background:var(--paper);border-radius:4px;overflow:hidden}
+.vrow .vbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--amber));border-radius:4px}
+.unv{color:var(--red);font-weight:600}
+/* FRAME SCHEMATIC */
+.framegrid{display:grid;gap:18px}
+@media(min-width:860px){.framegrid{grid-template-columns:340px 1fr}}
+.phone{position:relative;aspect-ratio:9/13.5;max-width:340px;width:100%;margin:0 auto;border-radius:26px;overflow:hidden;
+ background:linear-gradient(165deg,#0d3a4a,#0a5a63 55%,#0b3d55);border:3px solid var(--navy);box-shadow:var(--shadow)}
+.phone svg{position:absolute;inset:0;width:100%;height:100%}
+.layer{transition:opacity .25s}
+.phone[data-active] .layer{opacity:.22}
+.phone[data-active="stage"] .l-stage,.phone[data-active="route"] .l-route,.phone[data-active="number"] .l-number,
+.phone[data-active="cutout"] .l-cutout,.phone[data-active="subtitle"] .l-subtitle,.phone[data-active="fill"] .l-fill{opacity:1}
+.phone .banner{position:absolute;top:9%;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;
+ font-weight:900;font-size:1.5rem;padding:4px 18px;border-radius:8px;white-space:nowrap}
+.phone .bignum{position:absolute;top:38%;left:50%;transform:translateX(-50%);color:#fff;font-weight:900;
+ font-size:3.2rem;text-shadow:0 3px 14px rgba(0,0,0,.45);letter-spacing:.02em}
+.phone .hex{position:absolute;top:56%;left:50%;transform:translateX(-50%);width:96px;height:96px;background:#e8e2d4;
+ clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:flex;align-items:center;justify-content:center;
+ color:#33566e;font-size:.72rem;font-weight:800;text-align:center;line-height:1.25;padding:0 16px}
+.phone .sub{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:1.25rem;
+ text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.phone .zoomtag{position:absolute;top:12px;left:12px;background:rgba(6,17,28,.72);color:#cfe3de;border-radius:999px;
+ padding:3px 11px;font-family:"IBM Plex Mono",monospace;font-size:.72rem}
+.layerbtns{display:grid;gap:8px}
+.layerbtns button{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+ padding:12px 16px;color:var(--ink);line-height:1.5}
+.layerbtns button b{display:block;font-size:.98rem}
+.layerbtns button span{color:var(--muted);font-size:.9rem}
+.layerbtns button[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-soft)}
+.zoomsteps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0;padding:0;list-style:none}
+.zoomsteps li{background:var(--cyan-soft);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700}
+.zoomsteps .arr{background:none;color:var(--amber);padding:0 2px}
+/* TECHNIQUES */
+.techs{display:grid;gap:12px}
+@media(min-width:860px){.techs{grid-template-columns:1fr 1fr}}
+.tech{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tech .glyph{font-family:"IBM Plex Mono",monospace;font-size:1.05rem;color:var(--cyan);font-weight:600;letter-spacing:.06em}
+.tech h3{margin:6px 0 6px;font-size:1.02rem}
+.tech p{margin:0 0 8px;color:var(--muted);font-size:.93rem}
+.tech p b{color:var(--ink)}
+.tech .white{margin:0;background:var(--chip);border-radius:10px;padding:9px 12px;font-size:.88rem;color:var(--ink)}
+/* ANATOMY 27 */
+.a27bar{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+.a27bar button{border:none;border-right:1px solid rgba(255,255,255,.35);padding:9px 2px;font-size:.72rem;font-weight:700;
+ line-height:1.25;color:#fff;min-height:52px;transition:filter .15s;overflow:hidden}
+.a27bar button:last-child{border-right:none}
+.a27bar button:hover{filter:brightness(1.18)}
+.a27bar button[aria-pressed="true"]{outline:3px solid var(--amber);outline-offset:-3px}
+.a27scale{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted);margin-bottom:14px}
+.routeline{position:relative;height:8px;background:var(--chip);border-radius:6px;margin:22px 0 18px}
+.routeline .done{position:absolute;left:0;top:0;height:100%;background:var(--amber);border-radius:6px;transition:width .3s}
+.routeline .pin{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--paper);
+ border:4px solid var(--amber);transform:translate(-50%,-50%);transition:left .3s}
+#a27Detail h3{margin:0 0 4px;font-size:1.15rem}
+#a27Detail .quote{font-size:1.02rem;line-height:1.6;margin:10px 0;background:var(--cyan-soft);border-radius:12px;padding:12px 16px}
+#a27Detail p{margin:0 0 8px}
+.vbadge{display:inline-block;border-radius:999px;padding:2px 11px;font-size:.78rem;font-weight:700;background:var(--cyan-soft)}
+.vbadge.soft{background:var(--amber-soft)}
+.a27nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* PLAYBOOK */
+.play{display:grid;gap:12px;counter-reset:play}
+@media(min-width:860px){.play{grid-template-columns:1fr 1fr}}
+.play article{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.play .pn{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-weight:600;font-size:1.25rem}
+.play h3{margin:4px 0 5px;font-size:1rem}
+.play p{margin:0 0 6px;color:var(--muted);font-size:.92rem}
+.play p b{color:var(--ink)}
+.play .tr{margin:0;font-size:.9rem;background:var(--chip);border-radius:10px;padding:8px 12px;color:var(--ink)}
+@media(max-width:680px){
+  .a27bar button{font-size:.58rem;padding:8px 0;letter-spacing:-.02em}
+  .vrow .vv{font-size:.85rem}
+  .phone .bignum{font-size:2.6rem}
+}
+/* BUILDER */
+.builder label{display:block;font-weight:700;font-size:.92rem;margin:0 0 6px}
+.builder input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+ color:var(--ink);padding:10px 14px;font:inherit;margin-bottom:14px}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-weight:700}
+.btn:hover{filter:brightness(1.25)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#outlineOut{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+ padding:16px;margin-top:16px;font-size:.95rem;display:none}
+.caveats li{margin-bottom:8px}
+.sources{font-size:.9rem}
+.sources li{margin-bottom:7px;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="contours" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#3ec6cf" stroke-width="1.2" opacity=".55">
+      <path d="M-50 420 C200 340 320 470 560 390 S980 300 1260 380"/>
+      <path d="M-50 360 C220 285 340 410 580 330 S1000 245 1260 320"/>
+      <path d="M-50 300 C240 230 360 350 600 275 S1020 195 1260 260"/>
+      <path d="M-50 240 C260 175 380 290 620 220 S1040 150 1260 205"/>
+      <path d="M-50 180 C280 120 400 235 640 168 S1060 105 1260 150"/>
+      <path d="M-50 120 C300 68 420 180 660 118 S1080 62 1260 98"/>
+    </g>
+    <path d="M60 440 C320 300 520 380 760 240 S1080 130 1160 90" fill="none" stroke="#e8a020" stroke-width="2.5" stroke-dasharray="7 8"/>
+    <circle cx="60" cy="440" r="6" fill="#e8a020"/><circle cx="1160" cy="90" r="6" fill="#e8a020"/>
+  </svg>
+  <div class="inner">
+    <p class="eyebrow">GeoGlobeTales · @geoglobetales · Canada</p>
+    <h1>Công thức giữ chân: <em>một nghịch lý, leo thang đến cú chốt</em></h1>
+    <p class="formula">Một <b>nghịch lý địa lý nghe như không thể</b>, nói thẳng trong <b>2–3 giây đầu</b>, rồi giải bằng <b>4–6 nhịp tiết lộ leo thang</b> (mỗi nhịp ~7–25 giây) trên một bản đồ vệ tinh <b>không bao giờ đứng yên</b>, tốc độ đọc <b>~180–200 từ/phút</b>, và kết bằng một câu chốt hoặc “Question of the Day” — không chào hỏi, không bán hàng. Bản mở rộng này phân tích thêm <b>Top 15 + 15 video mới nhất</b>, cách <b>hình ảnh biểu diễn ý trừu tượng</b>, và giải phẫu từng shot video top 1.</p>
+    <ul class="route">
+      <li>Nghịch lý (0–3s)</li><li class="arr">→</li>
+      <li>Nhịp tiết lộ 1…n</li><li class="arr">→</li>
+      <li>Cú twist 60–75%</li><li class="arr">→</li>
+      <li>Câu chốt + câu hỏi</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><div class="n">2,11M</div><div class="l">người đăng ký · 172 video · lập 20/11/2023</div></div>
+      <div class="stat"><div class="n">~1,667 tỉ</div><div class="l">lượt xem toàn kênh</div></div>
+      <div class="stat"><div class="n">1:22</div><div class="l">độ dài trung vị của Short (48 video gần nhất)</div></div>
+      <div class="stat"><div class="n">~4,2M</div><div class="l">views trung vị trọn đời mỗi video*</div></div>
+    </div>
+    <p class="src">Số liệu kiểm chứng trực tiếp trên <a href="https://www.youtube.com/@GeoGlobeTales/shorts">YouTube</a> ngày 10/12/2026; độ dài trung vị từ vidIQ. *Median trọn đời theo InsideCréateurs — đây là hiệu ứng kho video cũ tích lũy dần, không phải view lúc mới đăng (xem mục 5). View thay đổi mỗi ngày.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Mục lục">
+  <a href="#giai-phau">Cấu trúc chung</a><a href="#top">Top 15 &amp; 15 video mới</a>
+  <a href="#hook">8 hook thật</a><a href="#quy-tac">8 quy tắc</a>
+  <a href="#hinh-anh">Ngữ pháp hình ảnh</a><a href="#bieu-dien">Ý trừu tượng thành hình</a>
+  <a href="#giai-phau-27">Giải phẫu “27 Years”</a><a href="#top-vs-flop">Top vs flop · thumbnail</a>
+  <a href="#nhip">Nhịp đăng &amp; kho cũ</a><a href="#chuyen-doi">Playbook whiteboard</a>
+  <a href="#thu">Thử áp dụng</a><a href="#nguon">Nguồn &amp; giới hạn</a>
+</nav>
+
+<section id="giai-phau">
+  <h2><span class="no">01</span>Cấu trúc chung của một Short: bấm vào từng đoạn</h2>
+  <p class="lede">Short điển hình dài ~60–100 giây. Không có intro, không chào, không logo kênh, không “trong video này…”. Câu đầu tiên đã là nghịch lý, và bản đồ đã chuyển động bên dưới nó.</p>
+  <div class="anatomy">
+    <div class="card">
+      <div class="tlbar" role="group" aria-label="Các đoạn của video">
+        <button class="seg-hook" data-phase="hook" aria-pressed="true">HOOK<br>0–3s</button>
+        <button class="seg-beats" data-phase="beats" aria-pressed="false">CẦU THANG TIẾT LỘ · 4–6 nhịp, mỗi nhịp 7–25s</button>
+        <button class="seg-twist" data-phase="twist" aria-pressed="false">TWIST<br>60–75%</button>
+        <button class="seg-end" data-phase="end" aria-pressed="false">CHỐT<br>+ câu hỏi</button>
+      </div>
+      <div class="tlscale"><span>0:00</span><span>~0:30</span><span>~1:00</span><span>1:22 (trung vị)</span></div>
+      <h3 id="phaseTitle"></h3>
+      <p id="phaseBody"></p>
+      <p id="phaseEx"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Nhịp tiết lộ thật, lấy từ mốc thời gian phụ đề</h3>
+      <div class="beatrows">
+        <div class="beatrow"><div class="bl">Spain's Strangest Borders <span>· 1:37 · 5 nước láng giềng giấu mặt leo thang</span></div>
+          <div class="track"><i class="dot" style="left:2%"><span>0:00</span></i><i class="dot" style="left:28%"><span>0:27</span></i><i class="dot" style="left:53%"><span>0:51</span></i><i class="dot" style="left:86%"><span>1:23</span></i></div></div>
+        <div class="beatrow"><div class="bl">Märket Island (Thụy Điển–Phần Lan) <span>· độ dài chưa xác minh · chiến tranh → thua → ngọn hải đăng đặt nhầm → vẽ lại biên giới</span></div>
+          <div class="track"><i class="dot" style="left:2%"><span>0:00</span></i><i class="dot" style="left:23%"><span>0:24</span></i><i class="dot" style="left:47%"><span>0:49</span></i><i class="dot" style="left:69%"><span>1:12</span></i><i class="dot" style="left:88%"><span>1:32</span></i></div></div>
+        <div class="beatrow"><div class="bl">Rio Rico / Kowloon (mốc chương trong mô tả) <span>· lưới còn chặt hơn: nhịp mới mỗi ~7–11s</span></div>
+          <div class="track"><i class="dot" style="left:2%"><span>0:00</span></i><i class="dot" style="left:14%"><span>0:06</span></i><i class="dot" style="left:30%"><span>0:13</span></i><i class="dot" style="left:55%"><span>0:24</span></i><i class="dot" style="left:78%"><span>0:34</span></i><i class="dot" style="left:96%"><span>0:42</span></i></div></div>
+      </div>
+      <p class="src" style="margin-top:16px">Nguồn: phụ đề công khai qua 2outube/youtube2text và mô tả video trên YouTube, đọc 10/12/2026. Độ dài chính xác của Märket chưa xác minh được; các mốc trên lấy từ phụ đề.</p>
+    </div>
+  </div>
+</section>
+
+<section id="top">
+  <h2><span class="no">02</span>Mẫu mở rộng: Top 15 &amp; 15 video mới nhất</h2>
+  <p class="lede">Bấm vào từng video trong Top 10 để xem chi tiết, rồi chuyển tab bên dưới để xem Top 11–15 và 15 video mới nhất (8–12/2026). Thứ tự khớp với sắp xếp “Popular” trực tiếp trên kênh ngày 10/12/2026; số view/lượt thích Top 1–10 từ youtuber.wiki (số liệu 9/12/2026), khớp Trari “Most watched Shorts” top 5. Video top 1 vượt median ~15 lần; riêng top 5 chiếm khoảng 13–14% tổng view kênh (InsideCréateurs báo 13,1% tại thời điểm nguồn lấy dữ liệu; cộng view top 5 hiện tại trên tổng hiện tại ≈13,9%).</p>
+  <div class="card">
+    <div class="bars" id="bars"></div>
+    <div id="videoDetail" aria-live="polite"></div>
+    <p class="src">Độ dài chính xác của #6 Shelterbelt, #7 Chile, #8 Tây Tạng, #9 Múi giờ 2024 và #10 Märket chưa xác minh được từ các nguồn đã kiểm tra.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">Phần còn lại của mẫu phân tích</h3>
+    <div class="tabs" id="sampleTabs" role="group" aria-label="Chọn nhóm video">
+      <button data-s="recent" aria-pressed="true">15 video mới nhất</button>
+      <button data-s="top1115" aria-pressed="false">Top 11–15</button>
+      <button data-s="extra" aria-pressed="false">Video khác đã kiểm tra</button>
+    </div>
+    <div class="vrows" id="sampleRows"></div>
+    <p class="src" id="sampleSrc" style="margin-top:12px"></p>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">Bốn nhóm chủ đề thắng</h3>
+      <ul class="tight">
+        <li><b>Biên giới kỳ lạ / không thể:</b> Tây Ban Nha (#3), Märket (#10), Mỹ–Nga/Diomede (#5), Darién Gap (#2).</li>
+        <li><b>Sự thật vật lý “không thể”:</b> vùng cấm bay Tây Tạng (#8), không đường bộ xuyên châu Mỹ (#2), 80/20 dân số Mỹ (#4).</li>
+        <li><b>Quy mô cực đoan, làm cho cụ thể:</b> đi bộ 27 năm (#1), hình dáng Chile (#7), “bức tường” cây Canada→Texas (#6).</li>
+        <li><b>Lịch sử vẽ trên bản đồ đổi theo thời gian:</b> Chile, Shelterbelt, mua Louisiana. 6/10 video top liên quan đến Mỹ.</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">Đóng gói tiêu đề</h3>
+      <ul class="tight">
+        <li>Gần như mọi tiêu đề là câu hỏi: <b>“Why…”, “How…”, “What/Which…”</b>.</li>
+        <li><b>🤯 là emoji nhà:</b> có mặt trong 6/10 tiêu đề top, kèm 😱 🌍, cờ quốc gia và emoji theo chủ đề (🌶️ Chile, 🌳 Shelterbelt, ✈️ Tây Tạng) — thường 2–4 emoji.</li>
+        <li><b>Con số chính là nghịch lý:</b> “27 Years”, “80%”, “2 miles”, “$15M”, “220 million trees”.</li>
+        <li><b>Tiêu đề hai phần:</b> câu hỏi + phụ đề payoff, hay có cặp “vs” (Union vs Confederacy; Spain vs Portugal). Thumbnail vẽ nghịch lý, không bao giờ có mặt người.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="hook">
+  <h2><span class="no">03</span>8 hook mở đầu, nguyên văn từ phụ đề</h2>
+  <p class="lede">Mẫu số chung: hook là câu hỏi của tiêu đề được nói lại thành nghịch lý trong 3 giây, bản đồ đã chạy bên dưới. Lọc theo kiểu hook:</p>
+  <div class="filters" id="hookFilters">
+    <button data-f="all" aria-pressed="true">Tất cả</button>
+    <button data-f="impossible" aria-pressed="false">Không thể / cực đoan</button>
+    <button data-f="overturn" aria-pressed="false">Lật giả định</button>
+    <button data-f="scale" aria-pressed="false">So sánh quy mô quen thuộc</button>
+  </div>
+  <div class="hooks" id="hooks"></div>
+  <p class="src">Nguồn: phụ đề công khai qua 2outube/youtube2text, đọc 10/12/2026. Video Tây Tạng (#8) mở đầu tương tự: “Why do all the airplanes in the world avoid flying over this zone? …more than five times the size of France…” — chỉ lấy được đoạn mở đầu, chưa lấy toàn bộ transcript. Lưu ý kiểm chứng: so sánh “Märket Island vs bãi đỗ xe Costco” và “Andorra vs nửa New York City” <span class="unv">không tìm thấy</span> trong transcript/mô tả đã kiểm tra ở đợt nghiên cứu này, nên trang không còn trích chúng như fact của kênh.</p>
+</section>
+
+<section id="quy-tac">
+  <h2><span class="no">04</span>8 quy tắc giữ chân</h2>
+  <p class="lede">Đây là phần cốt lõi có thể sao chép. Mỗi quy tắc đều có ví dụ thật từ kênh.</p>
+  <div class="rules" id="rules"></div>
+  <div class="callout"><p><b>Hình &amp; tiếng đi kèm:</b> một sân khấu duy nhất là bản đồ vệ tinh 3D — tô màu quốc gia, vẽ lại biên giới trực tiếp, đường tuyến, lớp phủ khoảng cách, zoom từ địa cầu xuống điểm bất thường. Phụ đề đậm, số liệu hiện <b>khổng lồ ngay trên bản đồ</b> (80% / 11% / 9%; “2 miles”). Creator tự viết script, visual, animation và sound design bằng Adobe After Effects; theo lời anh ta trên trang About của kênh: <i>“The only AI here is the voice.”</i> Nhà cung cấp giọng AI không được creator nêu tên (ElevenLabs chỉ là phỏng đoán của bên thứ ba, chưa xác thực). Nhạc nền: không nguồn nào ghi lại được track/thư viện cụ thể.</p></div>
+</section>
+
+<section id="hinh-anh">
+  <h2><span class="no">05</span>Ngữ pháp hình ảnh: một sân khấu bản đồ, sáu lớp</h2>
+  <p class="lede">Sân khấu duy nhất là <b>bản đồ vệ tinh thật</b> — đất xanh lá/nâu, biển xanh teal đậm, có địa hình núi non. Không người dẫn, không studio. Mọi ý trừu tượng (thời gian, dân số, lịch sử, luật pháp, khoảng cách) đều được “vẽ” lên mặt bản đồ đó bằng một đường, một màu tô, một con số hoặc một hình cắt dán. Bấm từng lớp để xem nó làm gì trong khung hình dọc 9:16 (sơ đồ mô phỏng, không phải khung hình thật của kênh):</p>
+  <div class="card">
+    <div class="framegrid">
+      <div class="phone" id="phone" aria-hidden="true">
+        <svg viewBox="0 0 340 510" preserveAspectRatio="none">
+          <g class="layer l-stage">
+            <path d="M-20 90 C70 40 150 110 230 70 C300 35 350 70 370 55 L370 -20 L-20 -20 Z" fill="#3d6b4f"/>
+            <path d="M-20 300 C60 250 120 330 200 290 C270 255 330 300 370 280 L370 530 L-20 530 Z" fill="#56713f"/>
+            <path d="M40 150 C90 120 150 160 140 210 C130 255 60 260 42 215 C28 180 20 168 40 150Z" fill="#6b7f45"/>
+            <path d="M215 150 C265 125 320 155 312 205 C305 248 240 252 222 212 C208 182 195 165 215 150Z" fill="#48684a"/>
+          </g>
+          <g class="layer l-fill">
+            <path d="M118 268 C160 240 225 258 228 305 C231 350 165 372 132 340 C105 314 92 288 118 268Z" fill="#57c84b" opacity=".9"/>
+            <path d="M118 268 C160 240 225 258 228 305 C231 350 165 372 132 340 C105 314 92 288 118 268Z" fill="none" stroke="#fff" stroke-width="3"/>
+            <text x="172" y="312" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">Darien</text>
+          </g>
+          <g class="layer l-route">
+            <path d="M60 470 C110 400 130 370 168 330 C205 292 215 250 255 205 C285 172 300 140 318 105" fill="none" stroke="#f2b33d" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="168" cy="330" r="8" fill="#fff"/><circle cx="255" cy="205" r="7" fill="#f2b33d" stroke="#fff" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="zoomtag">zoom: lục địa → điểm dị thường</div>
+        <div class="banner layer l-number">27 years</div>
+        <div class="bignum layer l-number">1998</div>
+        <div class="hex layer l-cutout">ảnh thật cắt dán</div>
+        <div class="sub layer l-subtitle">to swim across</div>
+      </div>
+      <div class="layerbtns" id="layerBtns">
+        <button data-layer="stage" aria-pressed="true"><b>1 · Sân khấu vệ tinh 3D, camera bay liên tục</b><span>Mở đầu Chile là cả tấm bản đồ thế giới nghiêng như tờ giấy nổi trên nền lưới xanh dương, rồi xoay/phóng vào Nam Mỹ. “27 Years” bay suốt tuyến: châu Âu → Chile → Panama → Alaska → Siberia → Caspian → châu Âu. Gần như không cắt khô giữa các “cảnh” — một cú zoom dài nối các beat, cảm giác một camera duy nhất không bao giờ dừng.</span></button>
+        <button data-layer="fill" aria-pressed="false"><b>2 · Màu tô phẳng + viền trắng + nhãn trắng đậm</b><span>Quốc gia tô một màu bão hòa duy nhất để phân biệt phe/vai trò: cuối Chile — Peru cam, Bolivia xanh dương, Chile đỏ, nhãn “Chile annexed”; Tây Ban Nha cam; vùng Darien xanh lá tươi. Nhãn tên nước to, trắng, in đậm, đặt ngay trên lãnh thổ.</span></button>
+        <button data-layer="route" aria-pressed="false"><b>3 · Đường tuyến vàng — “nhân vật chính”</b><span>Sợi dây vàng dày tự vẽ dần theo lời kể và không bao giờ biến mất. Người xem “đọc” tiến độ câu chuyện bằng độ dài của sợi dây: cong lên ở Darien, vào từ Alaska ở Bering, chấm waypoint ở Siberia, dừng ở mép nước Caspian rồi bò xuống nước.</span></button>
+        <button data-layer="number" aria-pressed="false"><b>4 · Số nằm giữa bản đồ, khổ khổng lồ</b><span>Số không ở góc màn hình: banner đỏ “27 years” giữa châu Âu (0:00), số trắng khổng lồ “1998” giữa Nam Mỹ (~0:13). Con số chính là một beat.</span></button>
+        <button data-layer="cutout" aria-pressed="false"><b>5 · Hình cắt dán &amp; nhân vật trên bản đồ</b><span>Ảnh thật lồng khung lục giác/tròn đặt trên bản đồ (Bushby đẩy xe; chân dung tròn ở mũi Chile và bờ Caspian); quả ớt đỏ bóng khổng lồ đúng hình Chile kèm nhãn “Chili”; đầu lâu xương chéo đỏ trên Darien; thuyền trắng phẳng trên Caspian; thẻ giá hồng “$” cắm trên bản đồ Mỹ ở Florida; Anh (UK) vẽ mặt với mắt; hàng chục người tí hon mặc vest trên bản đồ Mỹ ở House vs Senate; hội thoại đóng vai ở Chile: “Look at these beautiful empty lands. Actually, we live here.”</span></button>
+        <button data-layer="subtitle" aria-pressed="false"><b>6 · Phụ đề trắng đậm, 2–4 từ một dòng</b><span>Chữ trắng đậm, không viền đen dày, thấp-giữa khung, đổi theo từng cụm lời (“for 27 years” → “from the southern edge” → “to swim across”). Đây là lớp chữ video tự chèn, khác hộp CC đen của YouTube ở phía trên.</span></button>
+      </div>
+    </div>
+    <ul class="zoomsteps" aria-label="Bốn nấc zoom quen thuộc">
+      <li>Quả đất / bán cầu</li><li class="arr">→</li><li>Lục địa</li><li class="arr">→</li>
+      <li>Quốc gia</li><li class="arr">→</li><li>Điểm dị thường (eo biển · hòn đảo · đoạn biên giới)</li>
+    </ul>
+    <div class="callout"><p><b>Tần suất đổi hình:</b> mỗi câu nói (2–5 giây) đi kèm một thay đổi nhìn thấy được — zoom mới, màu tô mới, nhãn mới, đường vẽ thêm một đoạn, hoặc hình cắt dán xuất hiện. Riêng “27 Years” (103 giây) đổi khung hình lớn ít nhất 7 lần, chưa kể chuyển động nhỏ liên tục. <b>Không khung hình tĩnh nào kéo dài quá vài giây</b> — ngay cả khi lời kể dừng ở một con số, camera vẫn bay hoặc đường vẫn vẽ. FacelessReels tóm tắt: “continuous visual map transitions every few seconds” (phân tích của bên thứ ba, creator chưa xác nhận).</p></div>
+  </div>
+</section>
+
+<section id="bieu-dien">
+  <h2><span class="no">06</span>Ý trừu tượng được làm thành hình như thế nào</h2>
+  <p class="lede">Tám kỹ thuật biểu diễn lặp lại khắp mẫu Top 15 + 15 video mới. Lọc theo nhóm; dòng cuối mỗi thẻ là cách chuyển sang bảng trắng khoa học chú ý.</p>
+  <div class="filters" id="techFilters">
+    <button data-f="all" aria-pressed="true">Tất cả</button>
+    <button data-f="scale" aria-pressed="false">Quy mô &amp; biên giới</button>
+    <button data-f="invisible" aria-pressed="false">Vô hình &amp; không thể vượt</button>
+    <button data-f="power" aria-pressed="false">Dân số · thời gian · tiền</button>
+  </div>
+  <div class="techs" id="techs"></div>
+  <p class="src" style="margin-top:14px">Ví dụ lấy từ transcript/mô tả/thumbnail đã kiểm tra 10/12/2026 (2outube, YouTube2Text, Trari, mô tả Instagram của kênh cho UAE). Hai so sánh “Märket vs bãi đỗ xe Costco” và “Andorra vs nửa New York City” không tìm thấy trong nguồn đã kiểm tra — không dùng làm fact.</p>
+</section>
+<section id="giai-phau-27">
+  <h2><span class="no">07</span>Giải phẫu một Short: “27 Years to Walk Around the World”</h2>
+  <p class="lede">Video top 1 toàn kênh: <b>61.237.078 view</b> (youtuber.wiki, 9/12/2026), đăng 6/9/2025, dài <b>1:43</b>, 1,3 triệu likes và 33K bình luận khi xem trực tiếp 10/12/2026. Transcript đầy đủ 318 từ / 46 đoạn (YouTube2Text). Bấm từng đoạn trên thanh thời gian — sợi dây vàng bên dưới là tuyến đường của Carl Bushby, tiến độ = độ dài dây.</p>
+  <div class="card">
+    <div class="a27bar" id="a27bar" role="group" aria-label="Các đoạn của video 27 Years"></div>
+    <div class="a27scale"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>1:43</span></div>
+    <div class="routeline" aria-hidden="true"><div class="done" id="a27done"></div><div class="pin" id="a27pin"></div></div>
+    <div id="a27Detail" aria-live="polite"></div>
+    <div class="a27nav">
+      <button class="btn ghost" id="a27prev">← Đoạn trước</button>
+      <button class="btn" id="a27next">Đoạn tiếp →</button>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">Cấu trúc để tái tạo</h3>
+      <ul class="tight">
+        <li>Hook số + người (0–3s) → luật chơi một câu → điểm xuất phát có năm khổng lồ.</li>
+        <li>Chuỗi chướng ngại, mỗi chướng ngại = một màu/vật thể mới: đầu lâu → eo biển → waypoint → dead end.</li>
+        <li>Twist ở ~70%: tuyến bị chặn hoàn toàn, phải đổi phương thức di chuyển; trả giá bằng hình (thuyền + icon bơi).</li>
+        <li>Payoff: zoom ra + tổng kết bằng số <i>nói</i>, không bảng chữ, rồi loop về hook.</li>
+        <li>Ít nhất 7 lần đổi khung lớn trong 103 giây; nhân vật duy nhất là Bushby (ảnh thật xuất hiện 3 lần), hai người đồng hành chỉ được nhắc tên.</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">Độ tin cậy của phần giải phẫu</h3>
+      <ul class="tight">
+        <li>Tên người không thống nhất giữa nguồn: caption “Carl Bushby”, mô tả video “Karl Bushby”; bạn đồng hành caption “Dmitri Kefir”, mô tả “Dimitri Kieffer”. Trang dùng theo caption.</li>
+        <li>Số ngày bơi Caspian: transcript 30 ngày, mô tả 40 ngày, nguồn dẫn CBS nói 31–32 ngày. Số nước: transcript 25, mô tả 27. <b>Không dùng các số này làm fact tuyệt đối.</b></li>
+        <li>Ba beat (0:30–0:39, 0:39–0:47, 0:56–1:04) không có khung freeze riêng khi nghiên cứu; mô tả hình ở đó dựa trên lời kể + logic tuyến liên tục đã quan sát ở hai đầu, và đã ghi rõ trong từng đoạn.</li>
+        <li>Ngày đăng 6/9/2025 theo Trari/youtuber.wiki/vidIQ; metadata YouTube2Text ghi 14/11/2026 — coi là ngày của công cụ đó, không dùng.</li>
+        <li>Nhạc nền, nhà cung cấp giọng đọc, retention thật: <span class="unv">chưa xác minh</span>.</li>
+      </ul></div>
+  </div>
+  <p class="src" style="margin-top:14px">Xem video: <a href="https://www.youtube.com/shorts/mtXDt-TJht4">youtube.com/shorts/mtXDt-TJht4</a> · Transcript: <a href="https://youtube2text.diguardia.org/v/27-years-to-walk-around-the-world-the-longest-distance-in-history-mtXDt-TJht4">youtube2text.diguardia.org</a></p>
+</section>
+
+<section id="top-vs-flop">
+  <h2><span class="no">08</span>Top khác gì video trung bình — và thumbnail hứa gì</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Điểm chung của Top 10 (31–61M)</h3>
+      <ul class="tight">
+        <li>Chủ đề là <b>cực trị / kỷ lục / “chỉ một người” / nguy hiểm / vô hình</b>: đi bộ 27 năm, nơi nguy hiểm nhất, biên giới kỳ lạ nhất, 80% dân số một bên đường, hai nước gần nhau nhất, bức tường cây, nước dài/mỏng nhất, vùng cấm bay, múi giờ kỳ lạ.</li>
+        <li>Hình ảnh có <b>một vật thể trung tâm duy nhất, dễ nhớ</b>: sợi dây vàng, đầu lâu đỏ, đường thẳng chia đôi nước Mỹ, vệt đỏ “Wall”, quả ớt Chile.</li>
+        <li>Phần lớn ra đời 2024–2025 và <b>tích lũy view theo thời gian</b> (“27 Years” 61M sau ~15 tháng; Darien 48M sau ~2 năm) — không phải video mới nhất mới hot.</li>
+      </ul>
+      <h3>“Flop” tương đối (chuẩn kênh ~2,5–4M)</h3>
+      <ul class="tight">
+        <li>New Orleans Flooding: 987.412 view (Trari, 10/12/2026), ~0,3–0,4× trung bình — thảm họa địa phương, ít nghịch lý hình ảnh, không vật thể trung tâm.</li>
+        <li>Brazil Borders 1.541.216 và UK Country 1.562.002 (~0,4–0,6×) — giải thích thể chế/lịch sử biên giới quen thuộc, ít yếu tố sốc.</li>
+        <li>Florida 284.519 sau 5 ngày — <b>chưa thể gọi là flop</b>, mới đăng 5/12/2026.</li>
+        <li>TubeMind kết luận: “No title shape stands out across the last 100 uploads… results here rest more on the topic” — <b>chủ đề quyết định nhiều hơn công thức tiêu đề</b>. Ngay cả “flop” của kênh vẫn ~1 triệu view; trung vị 48 video gần nhất 4.030.640 (vidIQ).</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">Tiến hóa 2023 → 2026 (bằng chứng gián tiếp, thận trọng)</h3>
+      <ul class="tight">
+        <li><b>2024 đã rất thành công:</b> video 1:01, một ý một đường/một màu (Population USA, Diomede, Tibet, Time Zones). Bản đồ vệ tinh + đường + số đã đầy đủ.</li>
+        <li><b>2025–2026:</b> dài hơn (trung vị gần nhất 1:22; House vs Senate 1:55, Asia Regions 1:38), kể chuyện nhiều chặng hơn (“27 Years” 5 chặng; Nauru vòng đời giàu → phá sản), nhiều hội thoại đóng vai và hình cắt dán hơn, thumbnail nhiều chữ hơn (“NOT as simple as it looks”, “27 years walking”).</li>
+        <li><b>Không đổi:</b> một bản đồ vệ tinh, phụ đề trắng đậm, không mặt người dẫn, ~1 video/tuần, hook-nghịch-lý.</li>
+        <li>Chưa có bằng chứng trực tiếp về “3D hơn / nhân vật nhiều hơn / cắt nhanh hơn” theo từng năm — đó là cảm nhận từ mẫu nhỏ, cần so sánh khung hình 2023 vs 2026 mới kết luận chắc.</li>
+      </ul>
+      <h3>Nhịp beat mẫu — Chile</h3>
+      <ul class="tight">
+        <li>0:00 hook London–Baghdad + “less than 60 miles wide” → trò đùa ớt → ~0:26 “Actually, we live here” → Tây Ban Nha/Bồ Đào Nha tô kín lục địa, Chile ban đầu nhỏ → 0:52 “when you can't grow wider, you grow longer” → chiến tranh phía bắc, “Chile annexed”.</li>
+        <li>Quy luật chung: hook 0–3s luôn có hình; twist ở 55–80% (“chướng ngại cuối cùng” hoặc sự thật đảo ngược: Everest không gần vũ trụ nhất, Caspian không phải biển, Dubai không phải quốc gia); payoff zoom ra + một câu số.</li>
+      </ul></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">Cặp tiêu đề – thumbnail: tiêu đề hỏi, thumbnail trả lời bằng hình</h3>
+    <p>Thumbnail không phải ảnh chụp riêng — nó là <b>một khung hình đóng băng của chính video</b>, thường khung hook hoặc khung “vật thể trung tâm”, cộng một dòng chữ ngắn. Người xem bấm vì muốn biết “đường đó là đường nào / tại sao lại thế”, không phải vì mặt người dẫn.</p>
+    <table>
+      <thead><tr><th>Video</th><th>Thumbnail cho thấy</th><th>Tiêu đề hứa</th></tr></thead>
+      <tbody>
+        <tr><td>27 Years</td><td>Bản đồ châu Âu/Phi, banner đỏ “27 years walking”, ảnh Bushby khung lục giác</td><td>Đi bộ 27 năm vòng quanh thế giới — đúng con số + con người</td></tr>
+        <tr><td>Darien Gap</td><td>Panama/Colombia đỏ rực + đầu lâu xương chéo</td><td>“Nơi nguy hiểm nhất” — thumbnail cho thấy nguy hiểm</td></tr>
+        <tr><td>Spain's Strangest Borders</td><td>Tây Ban Nha tô cam + “NOT as simple as it looks”</td><td>Biên giới không đơn giản như vẻ ngoài</td></tr>
+        <tr><td>Population of the USA</td><td>Bản đồ Mỹ chia vùng + % (11% / 9% / 80%) + “New York City alone”</td><td>80% dân số ở phía đông một đường kẻ</td></tr>
+        <tr><td>US–Russia Distance</td><td>Đường laser hồng nối hai lá cờ qua eo Bering</td><td>Hai nước gần hơn bạn nghĩ</td></tr>
+        <tr><td>Shelterbelt</td><td>Vệt đỏ dày “Wall” dọc giữa nước Mỹ</td><td>Bức tường từ Canada tới Texas</td></tr>
+        <tr><td>Nauru (mới)</td><td>Thái Bình Dương + mũi tên trắng vào chấm đỏ tí hon + “there's a country”</td><td>Một hòn đảo tí hon giàu hơn Mỹ</td></tr>
+        <tr><td>UK (mới)</td><td>Anh + Ireland tô đỏ, vẽ mặt/mắt, “exactly thrilled”</td><td>UK có phải một quốc gia?</td></tr>
+        <tr><td>House vs Senate (mới)</td><td>Hàng chục người tí hon trên bản đồ Mỹ, nhãn Senators/Congressmen/Governors</td><td>Khác biệt Hạ viện/Thượng viện</td></tr>
+      </tbody>
+    </table>
+    <p class="src" style="margin-top:12px">Thumbnail quan sát trực tiếp trên kênh (Popular/Latest) ngày 10/12/2026.</p>
+  </div>
+</section>
+
+<section id="nhip">
+  <h2><span class="no">09</span>Nhịp đăng &amp; hiệu ứng kho cũ — đừng đọc sai con số median</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Chậm mà đều, một lane duy nhất</h3>
+      <ul class="tight">
+        <li>2023: 9 video · 2024: 61 · 2025: 55 (InsideCréateurs). 48 video gần nhất cách nhau <b>trung vị 7 ngày</b> (vidIQ); cuối 2026 chậm lại còn ~3 video/tháng.</li>
+        <li>Một định dạng duy nhất suốt ~3 năm, 172 video: Short dọc, bản đồ animation, 60–100s, cùng một giọng, cùng ngữ pháp tiêu đề. Không face-cam, không vlog, không bình luận thời sự, không collab.</li>
+        <li>2 video dài duy nhất là điểm yếu: ~264K và ~153K view — khoảng 1/15 median Short.</li>
+        <li>Không có Short nào dưới ~60s trong nhóm top: 1:01 là sàn, không phải clip 15–30s.</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">View tích lũy theo tháng, không bùng nổ 48 giờ</h3>
+      <ul class="tight">
+        <li>Median trọn đời ~4,2M (InsideCréateurs); median 48 video gần nhất 4.030.640 (vidIQ). Nhưng một Short mới “thường đạt” ~2,63M (Trari; TubeGrade ~2,5M).</li>
+        <li>Video mới khởi đầu thấp hơn nhiều: “How the US Got Florida” (5/12/2026) đạt 182K–284K trong 5 ngày đầu; “How a Tiny Island Got Richer Than the USA” (21/11/2026) đạt 511.843 ngày đầu, lên ~2,28M vào 10/12.</li>
+        <li>Video cũ vẫn kiếm ~10–24K view/ngày (hàng rào Dingo, 10/2025: ~24K/ngày). Đây là kênh <b>evergreen kho cũ</b>.</li>
+        <li class="src">Một nguồn (TubeAI) báo median 216K — mâu thuẫn với vidIQ/Trari/InsideCréateurs, có vẻ nhầm view video mới với median trọn đời; coi là ngoại lệ, không dùng.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="chuyen-doi">
+  <h2><span class="no">10</span>Visual playbook: chuyển sang whiteboard khoa học chú ý</h2>
+  <p class="lede">Phần chuyển được là cấu trúc và ngữ pháp hình ảnh; phần riêng của địa lý là bản đồ. Bảng dưới áp cho định dạng whiteboard dọc 55–60 giây, tiếp theo là 10 quy tắc hình ảnh tái dùng được.</p>
+  <table>
+    <thead><tr><th>Yếu tố công thức</th><th>Chuyển được?</th><th>Cách áp dụng</th></tr></thead>
+    <tbody>
+      <tr><td>Hook nghịch lý trước (quy tắc 1–2)</td><td><span class="badge b-yes">Trực tiếp</span></td><td>Mở bằng phát hiện ngược trực giác trong một câu: hiệu ứng + cú twist cùng lúc.</td></tr>
+      <tr><td>Neo quy mô quen thuộc (3)</td><td><span class="badge b-yes">Trực tiếp</span></td><td>Thay lớp phủ bản đồ bằng neo đời thường, vẽ so sánh lên bảng ngay khi nói.</td></tr>
+      <tr><td>Cầu thang tiết lộ (4)</td><td><span class="badge b-yes">Trực tiếp</span></td><td>3–4 nhịp trong 55–60s (~12–15s/nhịp): hiện tượng → cơ chế → twist → hệ quả. Ít nhịp hơn vì ngắn hơn.</td></tr>
+      <tr><td>Twist giữa video (5)</td><td><span class="badge b-yes">Trực tiếp</span></td><td>“Nhưng đây mới là chỗ hay” ở ~35–40s: điều kiện biên, thứ <i>không</i> hiệu quả.</td></tr>
+      <tr><td>Một sân khấu, đổi mỗi câu (6)</td><td><span class="badge b-part">Điều chỉnh</span></td><td>Bảng trắng <i>là</i> bản đồ: tay/bút không dừng — hình mới, vòng tròn, mũi tên, nhãn cho mỗi câu; số viết thật to.</td></tr>
+      <tr><td>Chốt + câu hỏi bình luận (7)</td><td><span class="badge b-yes">Trực tiếp</span></td><td>Kết bằng một câu đúc kết + câu hỏi trong mô tả để đổi giữ chân thành bình luận.</td></tr>
+      <tr><td>Một lane / một giọng / hằng tuần (8)</td><td><span class="badge b-yes">Trực tiếp</span></td><td>Kỳ vọng đường cong tích lũy chậm như kênh gốc, không phải viral ngày đầu.</td></tr>
+      <tr><td>Bản đồ làm động cơ hình ảnh; chủ đề biên giới/lịch sử</td><td><span class="badge b-no">Riêng địa lý</span></td><td>Ngữ pháp zoom-và-tiết-lộ của bản đồ không có tương đương trực tiếp — thay bằng “zoom” trên bảng (call-out chi tiết, vẽ lại) và sơ đồ/lưu đồ làm vật chuyển động.</td></tr>
+      <tr><td>Ngữ pháp tiêu đề cờ/emoji, khung “Why + quốc gia”</td><td><span class="badge b-part">Một phần</span></td><td>Giữ “Why/How” + 🤯 + con số; bỏ cờ; dùng 🧠/⏱️/👁️.</td></tr>
+      <tr><td>Giọng AI + độ bóng After Effects</td><td><span class="badge b-part">Tùy chọn</span></td><td>Giọng AI chạy được <i>vì</i> script và hình làm tay; giọng người thật cũng ổn — khác biệt nằm ở mật độ script (~180–200 từ/phút) và tốc độ đổi hình, không phải nguồn giọng.</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin:26px 0 6px;font-size:1.2rem">10 quy tắc hình ảnh tái dùng</h3>
+  <p class="lede">Mỗi quy tắc kèm ví dụ GeoGlobeTales và cách chuyển sang Short whiteboard dọc 55–60 giây.</p>
+  <div class="play" id="playbook"></div>
+  <div class="callout"><p><b>Chỉ dùng cho bản đồ, không chuyển:</b> tô màu quốc gia theo lịch sử; zoom quả đất → đường phố; đường biên giới vẽ lại; so sánh khoảng cách địa lý. Whiteboard thay bằng sơ đồ / trục thời gian / biểu đồ — đừng cố vẽ bản đồ.</p></div>
+</section>
+
+<section id="thu">
+  <h2><span class="no">11</span>Thử áp dụng: dựng khung 5 nhịp cho chủ đề của bạn</h2>
+  <p class="lede">Điền ba mảnh của công thức, trang sẽ xếp thành khung kịch bản theo đúng cấu trúc trên. Chỉ chạy trong trang này, không lưu lại.</p>
+  <div class="card builder">
+    <label for="inParadox">Nghịch lý mở đầu (câu hỏi của tiêu đề, nói trong 3 giây)</label>
+    <input id="inParadox" type="text" placeholder="Ví dụ: Vì sao não nhớ nhất thứ bạn suýt quên?">
+    <label for="inAnchor">Neo quy mô quen thuộc (so sánh đời thường, vẽ/hiện ngay khi nói)</label>
+    <input id="inAnchor" type="text" placeholder="Ví dụ: như tab trình duyệt chưa đóng…">
+    <label for="inTwist">Cú twist ở 60–75% (điều kiện biên / thứ không hiệu quả)</label>
+    <input id="inTwist" type="text" placeholder="Ví dụ: nhưng viết ra bước tiếp theo thì vòng lặp tắt…">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="buildBtn">Dựng khung kịch bản</button>
+      <button class="btn ghost" id="copyBtn" hidden>Sao chép khung</button>
+    </div>
+    <div id="outlineOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="nguon">
+  <h2><span class="no">12</span>Giới hạn &amp; nguồn</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Chưa xác thực được</h3>
+      <ul class="tight caveats">
+        <li><b>Dữ liệu giữ chân thật</b> (thời lượng xem trung bình, tỉ lệ vuốt qua) là analytics riêng của YouTube — không nguồn nào công bố. Mọi nhận định cấu trúc suy ra từ transcript, mốc thời gian và phân tích bên thứ ba.</li>
+        <li>Độ dài chính xác chưa xác minh: Chile, Shelterbelt, Tibet, Time Zones 2024, Märket, Jet Stream, Closest to Space, UAE, Gibraltar, Kowloon, Rio Rico. View chưa xác minh: Jet Stream, Gibraltar (No Bridge), Kowloon, Rio Rico; view Closest to Space (~31M) và Wallace (~29,8M) chỉ từ nguồn thứ cấp.</li>
+        <li>So sánh “Märket Island vs bãi đỗ xe Costco” và “Andorra vs nửa New York City” không tìm thấy trong transcript/mô tả đã kiểm tra.</li>
+        <li>Nhà cung cấp giọng AI (ElevenLabs chỉ là phân tích AI của FacelessReels, creator chưa xác nhận), nhạc nền, công cụ làm map chính xác (After Effects được Trari xác nhận; Blender/Mapbox/Illustrator chưa): chưa xác minh.</li>
+        <li>Median view: các nguồn không thống nhất (4,2M trọn đời vs 2,5–2,63M Short mới điển hình) — trang này trình bày cả khoảng, không chốt một số.</li>
+        <li>Ngày/giờ đăng cố định: không tài liệu nào ghi lại.</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">Nguồn (đọc 10/12/2026)</h3>
+      <ul class="tight sources">
+        <li>Kênh, kiểm chứng trực tiếp: <a href="https://www.youtube.com/@GeoGlobeTales/shorts">youtube.com/@GeoGlobeTales/shorts</a></li>
+        <li>Trari: <a href="https://trari.com/en/c/geoglobetales/">trari.com/en/c/geoglobetales</a></li>
+        <li>youtuber.wiki: <a href="https://youtuber.wiki/wiki/geoglobetales">youtuber.wiki/wiki/geoglobetales</a></li>
+        <li>vidIQ: <a href="https://vidiq.com/youtube-stats/channel/@geoglobetales/videos/">vidiq.com/youtube-stats/channel/@geoglobetales/videos</a></li>
+        <li>InsideCréateurs: <a href="https://insidecreateurs.com/en/channels/geoglobetales">insidecreateurs.com/en/channels/geoglobetales</a></li>
+        <li>CreatorRecon (dữ liệu 4/12/2026): <a href="https://www.creatorrecon.com/channel/geoglobetales">creatorrecon.com/channel/geoglobetales</a></li>
+        <li>Faceless Radar (phân tích AI, creator chưa xác nhận): <a href="https://facelessreels.tv/radar/channel/UCPKVNqfbunZCkbvjBgf6CdA">facelessreels.tv/radar/channel/UCPKVNqfbunZCkbvjBgf6CdA</a></li>
+        <li>TubeGrade: <a href="https://www.tubegrade.com/@geoglobetales">tubegrade.com/@geoglobetales</a></li>
+        <li>Transcript phụ đề công khai qua <a href="https://2outube.com/channel/geoglobetales">2outube.com/channel/geoglobetales</a> (23 video) và youtube2text.</li>
+        <li>Video top 1, xem trực tiếp: <a href="https://www.youtube.com/shorts/mtXDt-TJht4">youtube.com/shorts/mtXDt-TJht4</a> · transcript <a href="https://youtube2text.diguardia.org/v/27-years-to-walk-around-the-world-the-longest-distance-in-history-mtXDt-TJht4">youtube2text.diguardia.org/v/27-years…</a></li>
+        <li>Video Chile, xem trực tiếp: <a href="https://www.youtube.com/shorts/mB1U5W8nwTg">youtube.com/shorts/mB1U5W8nwTg</a></li>
+        <li>Transcript Louisiana: <a href="https://youtube2text.diguardia.org/v/how-america-bought-louisiana-napoleon-s-15m-deal-BmNSUb8HxCA">youtube2text.diguardia.org/v/how-america-bought-louisiana…</a></li>
+        <li>TubeMind (video ngoại lệ): <a href="https://tubemind.io/channels/UCPKVNqfbunZCkbvjBgf6CdA">tubemind.io/channels/UCPKVNqfbunZCkbvjBgf6CdA</a></li>
+        <li>Transcript Time Zones 2024: <a href="https://youtubetotranscript.com/transcript?v=t1DECN9zS_8&current_language_code=en">youtubetotranscript.com/transcript?v=t1DECN9zS_8</a></li>
+        <li>Mô tả UAE: <a href="https://www.youtube.com/shorts/TIP_4hrzLTk">youtube.com/shorts/TIP_4hrzLTk</a> · Gibraltar No Bridge: <a href="https://www.youtube.com/shorts/yMplWGXdA3Q">youtube.com/shorts/yMplWGXdA3Q</a> · Kowloon: <a href="https://www.youtube.com/watch?v=04FDCleKcNc">youtube.com/watch?v=04FDCleKcNc</a> · Rio Rico: <a href="https://www.youtube.com/watch?v=bZf5PIJmoQ0">youtube.com/watch?v=bZf5PIJmoQ0</a></li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>Phân tích dựa trên dữ liệu công khai tính đến 10/12/2026. View, subs và thứ hạng thay đổi mỗi ngày; cấu trúc giữ chân suy ra từ transcript và mốc thời gian, không phải analytics nội bộ của kênh.</footer>
+</div>
+
+<script>
+var PHASES={
+ hook:{t:"Hook — nghịch lý trong 2–3 giây đầu",
+  b:"Câu đầu tiên nói thẳng điều nghe như không thể, đồng thời là câu hỏi của tiêu đề nói thành lời: tiêu đề → khung hình đầu → câu đầu là một lời hứa liền mạch. Không chào, không giới thiệu kênh, không “trong video này”.",
+  e:"“Did you know that it's physically impossible to cross from North America to South America by road?” — Darien Gap (48,4M view)"},
+ beats:{t:"Cầu thang tiết lộ — mỗi nhịp trả lời một câu, mở câu tiếp",
+  b:"4–6 nhịp, mỗi nhịp ~7–25 giây. Mỗi nhịp giải một câu hỏi con rồi hé câu kế (“…and moving further west, you'll find an even more surprising case…”). Không bao giờ trao toàn bộ đáp án ở nhịp một. Mỗi câu thoại có một trạng thái bản đồ mới: zoom, mũi tên, tô màu, đường khoảng cách — không khung hình tĩnh nào sống quá vài giây.",
+  e:"Tây Ban Nha xếp chồng 5 nước láng giềng giấu mặt: Llívia → đảo Pheasant → Andorra → Gibraltar → các enclave ở châu Phi."},
+ twist:{t:"Twist giữa video — cái móc lại ở 60–75%",
+  b:"Một tiết lộ “còn một điều nữa” đặt đúng chỗ người xem thường rơi ở giây 30, kéo họ qua nửa sau. Đây là yếu tố cấu trúc, không phải ngẫu hứng.",
+  e:"27 Years: bị chặn ở biển Caspi — “so he made one choice: to swim across” (1:19). Mỹ–Nga: cầu băng, rồi cú twist đường đổi ngày 21 giờ — “a kind of time traveler”."},
+ end:{t:"Chốt — câu payoff, rồi câu hỏi cho khán giả",
+  b:"Kết bằng một câu đúc kết hoặc câu đùa, không pitch đăng ký trong lời thoại, không vòng lại câu mở đầu. CTA nằm ở mô tả: “💬 QUESTION OF THE DAY” đổi thời gian xem thành bình luận. Có mô tả còn hé trước cái kết: “Watch till the very end — the last line is the whole point.”",
+  e:"Märket: “the most polite border adjustment in European history”. Chile: “Dude, where is my ocean?”"}
+};
+var phaseBtns=document.querySelectorAll(".tlbar button");
+function setPhase(k){
+  document.getElementById("phaseTitle").textContent=PHASES[k].t;
+  document.getElementById("phaseBody").textContent=PHASES[k].b;
+  document.getElementById("phaseEx").textContent=PHASES[k].e;
+  phaseBtns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.phase===k?"true":"false");});
+}
+phaseBtns.forEach(function(b){b.addEventListener("click",function(){setPhase(b.dataset.phase);});});
+setPhase("hook");
+
+var VIDEOS=[
+ {t:"27 Years to Walk Around the World",d:"6/9/2025",v:61237078,len:"1:43",likes:"1.385.346",why:"Số cực đoan + luật không thể + “người duy nhất trong lịch sử”. 318 từ trong 1:43."},
+ {t:"The Darien Gap — The Most Dangerous Places on Earth",d:"5/10/2024",v:48365755,len:"1:01",likes:"1.451.018",why:"“Không thể về mặt vật lý” + nguy hiểm. Biên giới/khoảng trống không thể vượt."},
+ {t:"Spain's Strangest Borders",d:"28/9/2025",v:47138589,len:"1:37",likes:"1.044.991",why:"Lật giả định, rồi 5 tiết lộ leo thang, chốt bằng việc Tây Ban Nha giáp châu Phi."},
+ {t:"Population of the USA — Why 80% of Americans Live East of This Line?",d:"2/3/2024",v:38548507,len:"1:01",likes:"1.155.474",why:"Thống kê bất đối xứng + một đường kẻ nhìn thấy được trên bản đồ."},
+ {t:"The Distance Between the US and Russia is Less Than You Think — Diomede Islands",d:"2/3/2024",v:36798302,len:"1:01",likes:"965.519",why:"Gần gũi ngược trực giác (2 dặm) + twist hé trước: “thậm chí đôi khi nối với nhau”."},
+ {t:"Why USA Built a Giant Wall from Canada to Texas — Great Plains Shelterbelt",d:"11/1/2026",v:36005535,len:"chưa xác minh",likes:"833.248",why:"Vật thể nghịch lý: bức tường bằng cây + câu hỏi kép."},
+ {t:"Why Chile Is So Long & So Thin",d:"19/3/2026",v:35748952,len:"chưa xác minh",likes:"712.267",why:"Đùa đánh lạc hướng (ớt chili) + neo quy mô London→Baghdad."},
+ {t:"Why Planes Don't Fly Over Tibet — No-Fly Zone",d:"3/8/2024",v:33392709,len:"chưa xác minh",likes:"870.455",why:"Sự thật “không thể” + so sánh quy mô: vùng cấm lớn hơn 5 lần nước Pháp."},
+ {t:"Why Do Time Zones Look So Strange",d:"3/7/2024",v:32284813,len:"chưa xác minh",likes:"1.216.695",why:"Câu hỏi Why + hình dạng kỳ lạ nhìn thấy ngay trên bản đồ."},
+ {t:"The Strangest Border Between Sweden & Finland — Märket Island",d:"12/3/2026",v:31935820,len:"chưa xác minh",likes:"818.215",why:"Zoom từng nấc vào bất thường thị giác: đường biên giới zíc-zắc trên một đảo tí hon."}
+];
+var barsEl=document.getElementById("bars"),detail=document.getElementById("videoDetail");
+function fmtM(v){return (v/1e6).toFixed(1).replace(".",",")+"M";}
+VIDEOS.forEach(function(vid,i){
+  var b=document.createElement("button");b.className="bar";b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.innerHTML='<span class="rank">'+(i+1)+'</span><span><span class="bt">'+vid.t+' <span class="bv">· '+fmtM(vid.v)+' view</span></span><span class="track2" style="display:block"><span class="fill" style="display:block;width:'+(vid.v/VIDEOS[0].v*100).toFixed(1)+'%"></span></span></span>';
+  b.addEventListener("click",function(){
+    barsEl.querySelectorAll(".bar").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");showVideo(i);
+  });
+  barsEl.appendChild(b);
+});
+function showVideo(i){var v=VIDEOS[i];
+  detail.innerHTML="<b>#"+(i+1)+" · "+v.t+"</b><br>Đăng "+v.d+" · "+v.v.toLocaleString("vi-VN")+" view · dài "+v.len+" · "+v.likes+" lượt thích<br>"+v.why+
+  '<br><span class="src">View/ngày/lượt thích: youtuber.wiki + Trari, đối chiếu thứ tự Popular trực tiếp 10/12/2026.</span>';
+}
+showVideo(0);
+
+var HOOKS=[
+ {v:"#1 · 27 Years to Walk…",meta:"1:43 · 61,2M",cat:"impossible",q:"“This man has been walking for 27 years to become the only person in history to walk around the entire planet with just one rule. No transport of any kind.”",type:"Số cực đoan + luật không thể + “duy nhất trong lịch sử”"},
+ {v:"#2 · Darien Gap",meta:"1:01 · 48,4M",cat:"impossible",q:"“Did you know that it's physically impossible to cross from North America to South America by road? It's all because of this piece of land, the Darien Gap, one of the most dangerous places on the planet…”",type:"“Did you know” + không thể + nguy hiểm"},
+ {v:"#3 · Spain's Strangest Borders",meta:"1:37 · 47,1M",cat:"overturn",q:"“Did you know Spain is the country with the strangest borders? On the map, it looks like Spain has only two land neighbors, France and Portugal. But in reality, there are many more.”",type:"Lật giả định: “trông như X, nhưng thực ra…”"},
+ {v:"#4 · Population of the USA",meta:"1:01 · 38,5M",cat:"scale",q:"“Why do 80% of all Americans live east of this line, while only 20% occupy the western part of the United States?”",type:"Thống kê bất đối xứng + đường kẻ nhìn thấy được"},
+ {v:"#5 · US–Russia Distance",meta:"1:01 · 36,8M",cat:"overturn",q:"“Not all Americans know that the US and Russia are actually much closer to each other — just 2 miles apart — and more than that, they are even connected sometimes…”",type:"Gần gũi ngược trực giác + twist hé trước"},
+ {v:"#7 · Chile",meta:"độ dài chưa xác minh · 35,7M",cat:"scale",q:"“Let's take a look at Chile. Um, not this Chile. This Chile. Ever wondered why it's so ridiculously long? To put it in perspective, Chile would stretch from London all the way to Baghdad. But in some places, it's less than 60 miles wide.”",type:"Đùa đánh lạc hướng + neo quy mô quen thuộc"},
+ {v:"#10 · Märket Island",meta:"độ dài chưa xác minh · 31,9M",cat:"scale",q:"“This is Sweden and this is Finland… and if we look at this maritime border more closely — and even closer — what the hell is going on here? Why does the line suddenly turn into a zigzag…?”",type:"Zoom từng nấc + bất thường thị giác (đường biên zíc-zắc)"},
+ {v:"#6 · Giant Wall / Shelterbelt",meta:"độ dài chưa xác minh · 36,0M",cat:"impossible",q:"“Why did the US build a giant wall stretching from Canada all the way to Texas, made not of concrete or steel, but of trees? And how did this wall help stop a disaster caused by humans themselves?”",type:"Vật thể nghịch lý (tường cây) + câu hỏi kép"}
+];
+var hooksEl=document.getElementById("hooks");
+function renderHooks(f){
+  hooksEl.innerHTML="";
+  HOOKS.filter(function(h){return f==="all"||h.cat===f;}).forEach(function(h){
+    var d=document.createElement("article");d.className="hook";
+    d.innerHTML='<div class="meta"><b>'+h.v+'</b><span>'+h.meta+'</span></div><blockquote>'+h.q+'</blockquote><span class="type">'+h.type+'</span>';
+    hooksEl.appendChild(d);
+  });
+}
+renderHooks("all");
+document.querySelectorAll("#hookFilters button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#hookFilters button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");renderHooks(b.dataset.f);
+  });
+});
+
+var RULES=[
+ ["Mở bằng nghịch lý, không mở bằng chủ đề","Nói điều nghe như không thể ngay câu đầu, trên hình trong ≤3 giây. Không chào, không giới thiệu thương hiệu, không xem trước."],
+ ["Hỏi to câu hỏi của tiêu đề","Hook nói lại tiêu đề gần như nguyên văn, để tiêu đề → khung đầu → câu đầu là một lời hứa liền mạch."],
+ ["Neo mọi con số vào quy mô quen thuộc","Chile = London→Baghdad; hàng rào Dingo = New York→London; UAE ≈ Bồ Đào Nha/Áo; Bermuda ≈ Manhattan. <b>So sánh chính là hình ảnh:</b> đặt vật lên bản đồ để đo, đừng chỉ nói."],
+ ["Cầu thang tiết lộ, một nhịp một bậc (7–25s)","Mỗi nhịp trả lời một câu con và mở câu tiếp. Tây Ban Nha xếp 5 nước láng giềng giấu mặt; 27 Years xếp 5 chướng ngại. Không trao hết đáp án ở nhịp một."],
+ ["Gài twist ở ~60–75%","Bơi qua biển Caspi, du hành thời gian qua đường đổi ngày, Tây Ban Nha giáp châu Phi, ngọn hải đăng buộc vẽ lại biên giới. Đây là móc lại kéo qua điểm rơi ~30 giây."],
+ ["Một sân khấu, đổi mỗi câu","Một bản đồ zoom/pan/tô màu liên tục, số khổng lồ trên bản đồ, phụ đề đậm. Không khung tĩnh quá vài giây; <b>đổi hình chính là nhịp</b>."],
+ ["Kết bằng payoff hoặc câu đùa, rồi hỏi khán giả","“Dude, where is my ocean?”; “the most polite border adjustment in European history”; rồi “Question of the Day” trong mô tả đổi giữ chân thành bình luận. Không pitch đăng ký bằng lời."],
+ ["Một lane, một độ dài, một giọng","~60–100s, cùng giọng AI, cùng phong cách bản đồ, cùng ngữ pháp tiêu đề, hằng tuần, suốt 3 năm. Kho cũ cộng dồn: video cũ vẫn 10–24K view/ngày, nên median ~4,2M là hiệu ứng kho cũ, không phải hiệu ứng ra mắt."]
+];
+var rulesEl=document.getElementById("rules");
+RULES.forEach(function(r,i){
+  var d=document.createElement("article");d.className="rule";
+  d.innerHTML='<div class="rn">'+(i+1)+'</div><h3>'+r[0]+'</h3><p>'+r[1]+'</p>';
+  rulesEl.appendChild(d);
+});
+
+/* SAMPLE: recent / top 11-15 / extra */
+var SAMPLE={
+ recent:{src:"Nguồn: Trari + vidIQ, 10/12/2026. View là tại thời điểm đọc — video mới tích lũy dần theo tháng (xem mục 09).",
+  rows:[
+   ["How the US Got Florida — The Deal Spain Couldn't Refuse","5/12/2026 · 1:31",284519],
+   ["How a Tiny Island Got Richer Than the USA — Nauru Island","21/11/2026 · 1:26",2278465],
+   ["Is the UK a Country? How England, Scotland, Wales & Ireland United","12/11/2026 · 1:24",1562002],
+   ["The Difference Between the House and Senate — U.S. Congressmen vs Senators","5/11/2026 · 1:55",3260677],
+   ["Why Time Zones Got So Weird — Canada vs USA","1/11/2026 · 1:08",2785753],
+   ["The Difference Between Asia's Regions — Middle East, South & Central Asia","28/10/2026 · 1:38",3091939],
+   ["The World's Longest Fence — Australia's Dingo Fence","25/10/2026 · 1:03",4824022],
+   ["How Brazil Got Its Borders — Spain vs Portugal","24/10/2026 · 1:20",1541216],
+   ["America's Geographic Nightmare — New Orleans Flooding","22/10/2026 · 1:33",987412],
+   ["Why the Caspian Sea is Not a Sea — World's Largest Lake","17/10/2026 · 1:13",2008003],
+   ["How Can France Border the Netherlands? — Saint Martin","28/9/2026 · 1:22",1657575],
+   ["What Is El Niño & Why Is It So Powerful — Super El Niño","20/9/2026 · 1:18",4378970],
+   ["Why People Settled the Most Remote Island — Tristan da Cunha","13/9/2026 · 1:26",3621815],
+   ["Why Virginia Split Into Two States — Union vs Confederacy","3/9/2026 · 1:13",4599585],
+   ["The True Size of Hawaii","24/8/2026 · 1:08",2483883]]},
+ top1115:{src:"Thứ hạng theo sắp xếp Popular trực tiếp trên kênh 10/12/2026. View #12–14 từ TubeMind/CreatorRecon/nguồn thứ cấp; mục ghi “chưa xác minh” là chưa kiểm chứng được.",
+  rows:[
+   ["#11 · Why Planes Follow This Invisible Path Across the Atlantic — Jet Stream Highway","ngày + độ dài chưa xác minh",null],
+   ["#12 · Which Country Is Closest to Space? Can Everest Answer","5/10/2025 · độ dài chưa xác minh · ~31M (TubeMind)",31000000],
+   ["#13 · Why Animals Don't Cross This Invisible Border — Wallace Line","~2025 · 1:01 · nguồn thứ cấp",29763008],
+   ["#14 · The Difference Between UAE, Dubai & Abu Dhabi — What Are the Emirates","14/12/2025 · độ dài chưa xác minh · ~29,4M (CreatorRecon)",29400000],
+   ["#15 · Why NO Bridge Between Europe and Africa — The Strait of Gibraltar","ngày + độ dài chưa xác minh",null]]},
+ extra:{src:"Các video khác được kiểm tra transcript/mô tả trong đợt này. View/ngày ghi “chưa xác minh” là chưa kiểm chứng được.",
+  rows:[
+   ["How America Bought Louisiana — Napoleon's $15M Deal","14/7/2026 (YouTube2Text) · 19,1M (CreatorRecon, 4/12/2026) · transcript 318 từ/50 đoạn",19100000],
+   ["First & Last Places to Celebrate New Year — International Date Line","15,6M (CreatorRecon)",15600000],
+   ["The City With ZERO Sunlight (50,000 People In ONE Block!) — Kowloon Walled City","6,4 acre · 300 tòa nhà · kẽ hở hiệp ước 1898 · phá dỡ 1993 · view/ngày chưa xác minh",null],
+   ["The American Town Accidentally GIVEN to Mexico! — Rio Rico / Horcón Tract","mương đào trái phép 1906 · 413 acre · phát hiện 1967 · hiệp ước 1970 · >250 người được quốc tịch Mỹ · view/ngày chưa xác minh",null],
+   ["Why Is Gibraltar British — The Rock Spain Wants Back","vị trí ~26 trong danh sách Latest của kênh",null],
+   ["How Did America Become Independent? (long-form)","23/7/2026 · 2:49 · ~264–276K view",270000],
+   ["War between Canada and Denmark. The Whisky War (long-form)","28/12/2023 · 3:43 · ~153–155K view",154000]]}
+};
+var sampleRows=document.getElementById("sampleRows"),sampleSrc=document.getElementById("sampleSrc");
+function renderSample(k){
+  var d=SAMPLE[k],max=0;
+  d.rows.forEach(function(r){if(r[2]&&r[2]>max)max=r[2];});
+  sampleRows.innerHTML="";
+  d.rows.forEach(function(r){
+    var div=document.createElement("div");div.className="vrow";
+    var vv=r[2]?r[2].toLocaleString("vi-VN"):'<span class="unv">chưa xác minh</span>';
+    var bar=r[2]?'<span class="vbar"><i style="width:'+(r[2]/max*100).toFixed(1)+'%"></i></span>':"";
+    div.innerHTML='<span><span class="vt">'+r[0]+'</span><br><span class="vm">'+r[1]+'</span></span><span class="vv">'+vv+'</span>'+bar;
+    sampleRows.appendChild(div);
+  });
+  sampleSrc.textContent=d.src;
+}
+renderSample("recent");
+document.querySelectorAll("#sampleTabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#sampleTabs button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");renderSample(b.dataset.s);
+  });
+});
+
+/* FRAME LAYERS */
+var phone=document.getElementById("phone");
+function setLayer(k){
+  phone.setAttribute("data-active",k);
+  document.querySelectorAll("#layerBtns button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.layer===k?"true":"false");});
+}
+document.querySelectorAll("#layerBtns button").forEach(function(b){
+  b.addEventListener("click",function(){setLayer(b.dataset.layer);});
+});
+setLayer("stage");
+
+/* TECHNIQUES */
+var TECHS=[
+ {cat:"scale",g:"Chile ⟷ London–Baghdad",t:"So sánh bằng cách “đặt lên” kích thước quen thuộc",
+  b:"<b>Chile:</b> “Chile would stretch from London all the way to Baghdad” + “in some places it's less than 60 miles wide” — đặt cả đất nước lên châu Âu để đo. <b>Dingo Fence</b> so với quãng New York–London (Trari xác nhận). <b>UAE</b> ~83.000 km², tương đương Bồ Đào Nha hoặc Áo; Abu Dhabi ~85% diện tích UAE; Dubai Mall to bằng Vatican City (mô tả Instagram của kênh). <b>Bermuda</b> “about the size of Manhattan” (transcript 2outube).",
+  w:"Whiteboard: đặt “60 giây chú ý” lên “một bài hát” / “một lần lướt TikTok” để đo."},
+ {cat:"scale",g:"▭ → ▭▭  “Chile annexed”",t:"Biên giới được vẽ lại trực tiếp (live redraw)",
+  b:"<b>Chile</b> đỏ “ăn” dần bờ biển phía bắc sau War of the Pacific. <b>Louisiana:</b> định mua New Orleans $10M → Napoleon bán toàn bộ lãnh thổ $15M, “almost doubling the size of the United States in a single day for just 4 cents an acre” — bản đồ Mỹ nở ra trong một beat. Florida / Virginia / Brazil / Saint Martin: mỗi video là một lần biên giới dịch chuyển. <b>Märket:</b> zoom “closer, and even closer” vào biên giới biển vô lý Thụy Điển–Phần Lan.",
+  w:"Whiteboard: vẽ lại sơ đồ ngay trước mắt — vòng tròn chú ý nở/co theo từng điều kiện."},
+ {cat:"scale",g:"t₁ ▦ → t₂ ▦ → t₃ ▦",t:"Lịch sử = bản đồ thay đổi theo thời gian",
+  b:"<b>Chile:</b> Nam Mỹ trước thế kỷ 15 → Tây Ban Nha/Bồ Đào Nha tô kín lục địa giữa thế kỷ 16 → các nước độc lập tách ra → Chile ban đầu nhỏ → mở rộng xuống nam dọc Andes → chiến tranh phía bắc. Mỗi giai đoạn là một lần tô màu lại. <b>France vs England:</b> Hundred Years' War vẽ bằng bản đồ đổi màu qua 100+ năm (16,4 triệu view).",
+  w:"Whiteboard: trục thời gian vẽ dần; mỗi mốc là một trạng thái hình mới, không nhảy cóc."},
+ {cat:"power",g:"80% │ 20%",t:"Dân số chia bằng một đường",
+  b:"<b>Population of the USA:</b> một đường kẻ qua nước Mỹ, “80% of Americans live east of this line” (thumbnail: 11% / 9% / 80% và “New York City alone”). Ý “phân bố dân số” thành một đường thẳng nhìn thấy được.",
+  w:"Whiteboard: một đường chia bảng thành hai vùng % — số viết thật to trong từng vùng."},
+ {cat:"power",g:"hôm nay │ ngày mai",t:"Múi giờ / đường đổi ngày = du hành thời gian",
+  b:"<b>Time Zones 2024 (32,3M):</b> 24 múi giờ thẳng lý thuyết → đường thẳng qua Phoenix chẻ một thành phố làm hai múi giờ → đường biên uốn theo biên giới; Pháp 12 múi giờ, Trung Quốc 1 múi giờ cho 5 múi lý thuyết, Kashgar “still dark at 10:00 a.m.” <b>First &amp; Last Places to Celebrate New Year (15,6M):</b> đường đổi ngày là nơi “hôm nay” và “ngày mai” chạm nhau. Bản 2026 dùng bản đồ Bắc Mỹ tô màu theo UTC.",
+  w:"Whiteboard: hai trạng thái thời gian đặt hai bên một đường — “trước/sau khi bị ngắt quãng”."},
+ {cat:"invisible",g:"━━━ ✕ ☠",t:"Điểm không thể vượt = tuyến đường bị chặn",
+  b:"<b>Darien:</b> tuyến vàng gặp vùng xanh lá + đầu lâu đỏ; Bushby mất 50 ngày, bị giữ 18 ngày. <b>Bering:</b> tuyến dừng, chỉ đi khi eo biển đóng băng. <b>Gibraltar:</b> chỉ 14 km nhưng sâu tới 900 m — so cầu Danyang–Kunshan 165 km và Channel Tunnel 50 km để thấy “ngắn ≠ dễ”. <b>Tibet:</b> vùng cấm bay “more than five times the size of France”, chuyến bay vòng tránh. <b>Amazon:</b> sông dài mà không cầu nào. <b>Caspian:</b> tuyến đâm vào biển rồi dừng — dead end — rồi thành đường bơi.",
+  w:"Whiteboard: đường chú ý đang đi thì gặp “vật cản” (thông báo điện thoại) — vẽ tường chắn/đứt dây, rồi tìm đường vòng."},
+ {cat:"invisible",g:"hổ │ kangaroo",t:"“Vô hình” được vẽ thành vật thể",
+  b:"<b>Wallace Line:</b> một đường kẻ qua quần đảo Malay; hai bên hai thế giới động vật (hổ/vượn — kangaroo/koala) dù Bali–Lombok chỉ cách ~32 km. <b>Jet Stream:</b> “invisible path/highway” trên Đại Tây Dương mà máy bay bám theo. <b>Diomede:</b> Mỹ–Nga chỉ 2 dặm / ~3,8 km.",
+  w:"Whiteboard: “sự chú ý” = đốm sáng/vòng tròn hẹp di chuyển; “xao nhãng” = mũi tên kéo nó đi."},
+ {cat:"power",g:"$ $ $ trên bản đồ",t:"Tiền / quyền lực = vật thể trên bản đồ",
+  b:"<b>Nauru:</b> thu nhập bình quân gấp đôi Mỹ ($50.000 vs $23.600), Lamborghini của cảnh sát trưởng, 7 máy bay Air Nauru cho ~8.000 dân, phosphate cạn → 80% đảo thành đá trọc, cuối video bán quốc tịch $105.000. <b>Louisiana/Florida:</b> thẻ giá “$” như mua bán đất. <b>UAE:</b> Abu Dhabi tô vàng, Dubai tô xanh lá, diện tích đổi 24.943 km² → 67.340 km² để nhấn độ lớn (mô tả lại từ Facebook).",
+  w:"Whiteboard: chi phí chú ý thành vật thể đếm được — chồng xu, thanh pin cạn dần."}
+];
+var techsEl=document.getElementById("techs");
+function renderTechs(f){
+  techsEl.innerHTML="";
+  TECHS.filter(function(x){return f==="all"||x.cat===f;}).forEach(function(x){
+    var d=document.createElement("article");d.className="tech";
+    d.innerHTML='<div class="glyph">'+x.g+'</div><h3>'+x.t+'</h3><p>'+x.b+'</p><p class="white">'+x.w+'</p>';
+    techsEl.appendChild(d);
+  });
+}
+renderTechs("all");
+document.querySelectorAll("#techFilters button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#techFilters button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");renderTechs(b.dataset.f);
+  });
+});
+
+/* ANATOMY 27 YEARS */
+var A27=[
+ {t:"0:00–0:03",s:0,e:3,label:"HOOK",color:"#c8432b",title:"Hook — số + người, ngay khung đầu",
+  q:"“This man has been walking for 27 years”",
+  v:"Bản đồ vệ tinh châu Âu / Bắc Phi / Trung Đông chiếm toàn khung dọc 9:16. Giữa khung là <b>banner đỏ</b> chữ trắng “27 years” (thumbnail xác nhận “27 years walking”); dưới banner, <b>ảnh thật của Carl Bushby</b> đẩy xe lồng trong <b>khung lục giác trắng</b> trên biển Địa Trung Hải. Phụ đề trắng đậm: “for 27 years”. Không intro, không tiêu đề riêng.",
+  f:"Con số cực đoan + khuôn mặt người thật trong 3 giây — lời hứa của tiêu đề hiện nguyên hình.",ver:1},
+ {t:"0:03–0:11",s:3,e:11,label:"LUẬT",color:"#b3541e",title:"Luật chơi — một câu, đặt trước khi kể",
+  q:"“…to become the only person in history to walk around the entire planet with just one rule. No transport of any kind.”",
+  v:"Camera bay khỏi châu Âu về phía tây, sang Đại Tây Dương / Nam Mỹ; banner đỏ và ảnh lục giác rời khung. Phụ đề đổi theo cụm lời.",
+  f:"“Only person in history” + “just one rule” biến video thành thử thách có luật, không phải du lịch.",ver:0},
+ {t:"0:11–0:18",s:11,e:18,label:"1998",color:"#0e7c86",title:"Xuất phát — 1998, mũi Chile",
+  q:"“Carl Bushby began his journey in 1998 from the southern edge of Chile saying, ‘I'll return home only on foot.’”",
+  v:"Camera zoom tới <b>mũi phía nam Nam Mỹ</b>. Giữa khung là số trắng khổng lồ <b>“1998”</b>; ngay dưới, đúng vị trí mũi Chile, là <b>ảnh chân dung tròn của Bushby</b>. Phía dưới là Nam Cực trắng xóa. Phụ đề: “from the southern edge”.",
+  f:"Nấc zoom thứ ba: quốc gia → một điểm. Năm bắt đầu thành vật thể giữa bản đồ.",ver:1},
+ {t:"0:18–0:30",s:18,e:30,label:"DARIEN",color:"#2e7d5b",title:"Chướng ngại 1 — Darien Gap",
+  q:"“After 2 years, he had crossed all of South America and faced his first major obstacle, the Darian Gap, one of the deadliest places on Earth with its impenetrable jungle, smugglers, and armed clashes between rebels and the military.”",
+  v:"Camera bay ngược lên phía bắc dọc Nam Mỹ; <b>sợi dây vàng dày</b> vẽ dần theo tuyến. Tới Panama/Colombia, vùng Darien <b>tô xanh lá tươi</b>, trên đó là <b>đầu lâu xương chéo đỏ lớn</b>. Phụ đề: “with its impenetrable”.",
+  f:"“Deadliest” không nói suông — nó được vẽ thành đầu lâu. Xanh lá rừng tương phản đỏ nguy hiểm.",ver:1},
+ {t:"0:30–0:39",s:30,e:39,label:"50 NGÀY",color:"#33566e",title:"Giá phải trả ở Darien",
+  q:"“As part of a group, Carl spent 50 days avoiding danger and somehow made it out alive. Panameanian [sic] soldiers even held him for 18 days before letting him continue his trek.”",
+  v:"Camera vẫn ở khu vực Darien / Trung Mỹ; tuyến vàng tiếp tục nhích lên phía bắc. <i>Beat này không có khung freeze riêng khi nghiên cứu — mô tả theo logic tuyến liên tục đã quan sát ở hai đầu.</i>",
+  f:"Hai con số “50 days” và “18 days” nói liền nhau: nguy hiểm không chỉ là địa hình mà còn là con người.",ver:0},
+ {t:"0:39–0:47",s:39,e:47,label:"6 NĂM",color:"#0e7c86",title:"Chặng 2 — 6 năm qua Bắc Mỹ",
+  q:"“It took 6 years to cross all of Central and North America and reach the Bearing Straight [sic], which separates the two continents.”",
+  v:"Cú pan dài nhất video: camera bay theo tuyến vàng qua Trung Mỹ và Bắc Mỹ, nén 6 năm thành vài giây. <i>Không có khung freeze riêng cho beat này.</i>",
+  f:"Thời gian được dịch thành khoảng cách camera bay.",ver:0},
+ {t:"0:47–0:56",s:47,e:56,label:"BERING",color:"#2e7d5b",title:"Chướng ngại 2 — eo biển Bering",
+  q:"“After waiting for the straight to freeze, he and French traveler Dmitri Kefir [cách viết trong caption] became one of the first ever to cross it on foot despite drifting 80 km off course.”",
+  v:"Camera zoom vào <b>eo biển Bering</b> — Alaska bên phải, Siberia bên trái. Nhãn trắng <b>“Bering Strait”</b> với đường chỉ + chấm trắng đúng vị trí eo biển; sợi dây vàng đi vào từ bờ Alaska. Phụ đề: “which separates”.",
+  f:"Băng là cây cầu chỉ tồn tại ngắn hạn: tuyến <b>dừng lại</b> rồi mới đi tiếp — lần đầu bị “thời tiết” chặn, báo trước Caspian.",ver:1},
+ {t:"0:56–1:04",s:56,e:64,label:"VISA",color:"#33566e",title:"Chướng ngại 3 — Nga, visa 90 ngày",
+  q:"“Then he faced arrest in Russia and strict visa limits, which forced him to leave the route every 90 days and return to the exact same spot to continue his journey.”",
+  v:"Camera sang Siberia; tuyến vàng bắt đầu vẽ về phía tây. <i>Không có khung freeze riêng; trong các khung đã chụp không thấy biểu tượng nhà tù/còng tay — chỉ tuyến đường và lời kể.</i>",
+  f:"Luật pháp trừu tượng thành nhịp “đi — rời — quay lại đúng điểm cũ” trên tuyến.",ver:0},
+ {t:"1:04–1:11",s:64,e:71,label:"SIBERIA",color:"#0e7c86",title:"Siberia — −50°C, 11 năm",
+  q:"“As a result, his trek across Siberia, where temperatures dropped to minus 50, stretched over 11 long years.”",
+  v:"Bản đồ vệ tinh <b>Viễn Đông Nga / Siberia</b>. Sợi dây vàng vẽ cung dài về phía tây, trên dây có <b>chấm waypoint vàng</b>, một chấm được <b>khoanh tròn</b> — đọc như “quay lại đúng điểm cũ”. Phụ đề: “to continue his journey”.",
+  f:"Con số thời gian dài nhất video, nhưng hình là một cung đường dài: thời gian = khoảng cách.",ver:1},
+ {t:"1:11–1:23",s:71,e:83,label:"TWIST",color:"#e8a020",title:"Twist — dead end ở biển Caspian",
+  q:"“When the world shut down during the pandemic and borders closed, Carl was stuck in Kazakhstan for 4 years and hit a dead end, the Caspian Sea. He couldn't go around it through Russia or Iran. So, he made one choice, to swim across.”",
+  v:"Camera zoom tới <b>biển Caspian</b>: nước xanh đậm chiếm 2/3 trái khung, bờ sa mạc Kazakhstan nâu bên phải. Sợi dây vàng từ đông bắc đi xuống và <b>dừng ở mép nước</b> bằng chấm trắng; <b>ảnh chân dung tròn của Bushby</b> xuất hiện đúng đầu dây, như quân cờ tới cuối bàn. Phụ đề: “to swim across”.",
+  f:"Sau 4 chướng ngại “đi bộ được”, lần đầu <b>đi bộ là không thể</b> — không đường vòng. Tuyến vàng đâm vào nước và dừng đúng lúc câu “he made one choice” vang lên.",ver:1},
+ {t:"1:23–1:31",s:83,e:91,label:"BƠI",color:"#b3541e",title:"Twist trả giá — bơi qua Caspian",
+  q:"“Using a support boat only for rest and sleep, he and American traveler Angela Maxwell crossed the Caspian Sea in 30 days, becoming the only people ever to do so.”",
+  v:"Vẫn khung Caspian, nhưng <b>sợi dây vàng đã bò xuống nước</b>: chấm trắng giữa biển, đầu dây là <b>icon người bơi trắng nhỏ</b>, phía trên dây là <b>thuyền trắng phẳng dạng silhouette cắt dán</b>. Phụ đề: “he and American traveler”.",
+  f:"Luật “no transport” giữ bằng hình: thuyền vẽ to, trắng, tách khỏi dây vàng — chỉ chỗ nghỉ, không phải phương tiện. Icon bơi tí hon giữa biển = con người vs biển. (Số ngày bơi các nguồn không thống nhất: transcript 30, mô tả 40.)",ver:1},
+ {t:"1:31–1:43",s:91,e:103,label:"PAYOFF",color:"#c8432b",title:"Payoff — zoom ra, loop về hook",
+  q:"“After nearly three decades, 25 countries, and 47,000 kilometers, Carl is now walking across Europe and is expected to finally return home by 2026.”",
+  v:"Camera <b>zoom ra</b> toàn cảnh châu Âu / Địa Trung Hải / Bắc Phi. Sợi dây vàng đi vào từ phía phải, ngang Anatolia/Balkans, hướng về phía Anh. Phụ đề: “to finally return home”. <b>Không bảng tổng kết số liệu, không end-card, không kêu gọi subscribe</b> trong khung đã quan sát — “25 countries, 47,000 kilometers” chỉ được nói. (Số nước: transcript 25, mô tả 27.)",
+  f:"Khung cuối châu Âu nối thẳng vào khung hook châu Âu: video tự loop, “return home” gặp “walking for 27 years” — người xem xem lại mà không nhận ra video đã hết.",ver:1}
+];
+var a27bar=document.getElementById("a27bar"),a27Detail=document.getElementById("a27Detail"),a27cur=0;
+A27.forEach(function(seg,i){
+  var b=document.createElement("button");
+  b.style.flex="0 0 "+((seg.e-seg.s)/103*100)+"%";
+  b.style.background=seg.color;
+  if(seg.label==="TWIST")b.style.color="#231a05";
+  b.innerHTML=seg.label+"<br>"+seg.t.split("–")[0];
+  b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.setAttribute("aria-label",seg.t+" "+seg.title);
+  b.addEventListener("click",function(){setA27(i);});
+  a27bar.appendChild(b);
+});
+function setA27(i){
+  a27cur=Math.max(0,Math.min(A27.length-1,i));
+  var seg=A27[a27cur];
+  a27bar.querySelectorAll("button").forEach(function(b,j){
+    b.setAttribute("aria-pressed",j===a27cur?"true":"false");});
+  var pct=(seg.e/103*100).toFixed(1)+"%";
+  document.getElementById("a27done").style.width=pct;
+  document.getElementById("a27pin").style.left=pct;
+  a27Detail.innerHTML='<span class="vbadge'+(seg.ver?"":" soft")+'">'+
+    (seg.ver?"Khung hình đã freeze-verified khi nghiên cứu":"Mô tả từ lời kể + tuyến liên tục")+'</span>'+
+    "<h3>"+seg.t+" · "+seg.title+"</h3>"+
+    '<p class="quote">'+seg.q+"</p>"+
+    "<p><b>Hình ảnh:</b> "+seg.v+"</p>"+
+    "<p><b>Tác dụng:</b> "+seg.f+"</p>";
+  document.getElementById("a27prev").disabled=a27cur===0;
+  document.getElementById("a27next").disabled=a27cur===A27.length-1;
+}
+document.getElementById("a27prev").addEventListener("click",function(){setA27(a27cur-1);});
+document.getElementById("a27next").addEventListener("click",function(){setA27(a27cur+1);});
+setA27(0);
+
+/* VISUAL PLAYBOOK */
+var PLAY=[
+ ["Một sân khấu duy nhất, không đổi cảnh","Cả video chỉ có bản đồ vệ tinh; camera bay chứ không cắt cảnh.","Whiteboard là sân khấu duy nhất; tay/bút di chuyển thay camera bay."],
+ ["Hook = 1 con số + 1 hình, trong 0–3s","Banner đỏ “27 years” trên bản đồ; “80% ở phía đông đường này”.","Mở bằng một con số chú ý + vẽ ngay đồng hồ/thanh pin trên bảng."],
+ ["Mỗi câu nói = một thay đổi nhìn thấy được","Mỗi 2–5s: zoom, tô màu, nhãn, hoặc đường vẽ thêm.","Mỗi câu = một nét vẽ mới, vòng tròn, mũi tên; cấm bảng tĩnh quá 3s."],
+ ["Biến ý trừu tượng thành một vật thể","Múi giờ = đường kẻ; dân số = đường chia; “vô hình” = đường Wallace/Jet Stream.","“Sự chú ý” = đốm sáng/vòng tròn hẹp di chuyển; “xao nhãng” = mũi tên kéo đi."],
+ ["So sánh bằng cách “đặt lên” thứ quen thuộc","Chile đặt lên châu Âu (London–Baghdad); Dingo Fence = New York–London.","Đặt “60 giây chú ý” lên “một bài hát”/“một lần lướt TikTok” để đo."],
+ ["Một sợi dây dẫn chuyện","Sợi dây vàng của Bushby — tiến độ = độ dài dây.","Đường thời gian vẽ dần trái → phải bảng; mỗi thí nghiệm là một chấm trên dây."],
+ ["Màu = phe, không phải trang trí","Peru cam / Bolivia xanh / Chile đỏ; Abu Dhabi vàng / Dubai xanh lá.","Tối đa 3 màu nghĩa cố định: xanh = tập trung, đỏ = xao nhãng, vàng = phát hiện."],
+ ["Chữ trên hình lớn, ít, nằm giữa vật thể","“1998” khổng lồ giữa Nam Mỹ; “Chile annexed” trên lãnh thổ.","Viết số to giữa bảng, không viết đoạn văn; phụ đề trắng đậm phía dưới."],
+ ["Twist = vật cản làm đứt tuyến","Tuyến vàng đâm vào biển Caspian rồi dừng; đầu lâu ở Darien.","Đường chú ý gặp “vật cản” (thông báo điện thoại) — vẽ tường chắn/đứt dây, rồi đường vòng."],
+ ["Payoff = zoom ra + 1 câu số, loop về hook","Zoom ra châu Âu + “25 countries, 47,000 km… return home by 2026”, video tự loop.","Zoom ra toàn bảng, khoanh kết luận bằng 1 con số, kết bằng câu hỏi mở để xem lại."]
+];
+var playEl=document.getElementById("playbook");
+PLAY.forEach(function(r,i){
+  var d=document.createElement("article");
+  d.innerHTML='<div class="pn">'+(i+1)+'</div><h3>'+r[0]+'</h3><p><b>GeoGlobeTales:</b> '+r[1]+'</p><p class="tr">→ '+r[2]+'</p>';
+  playEl.appendChild(d);
+});
+
+
+document.getElementById("buildBtn").addEventListener("click",function(){
+  var p=document.getElementById("inParadox").value.trim()||"[nghịch lý của bạn]";
+  var a=document.getElementById("inAnchor").value.trim()||"[neo so sánh đời thường]";
+  var t=document.getElementById("inTwist").value.trim()||"[cú twist / điều kiện biên]";
+  var out="KHUNG 55–82 GIÂY THEO CÔNG THỨC GEOGLOBETALES\n\n"+
+   "0–3s · HOOK: Nói thẳng nghịch lý, đúng câu hỏi của tiêu đề: “"+p+"”\n"+
+   "Nhịp 1 · NEO QUY MÔ: Làm con số/khái niệm thành hình quen thuộc — "+a+" (vẽ/hiện ngay khi nói, số viết thật to).\n"+
+   "Nhịp 2 · CƠ CHẾ: Trả lời một câu con, đồng thời mở câu tiếp theo. Đổi hình ở mỗi câu.\n"+
+   "Nhịp 3 (~60–75%) · TWIST: "+t+"\n"+
+   "Chốt · PAYOFF: Một câu đúc kết hoặc câu đùa. Không pitch đăng ký.\n"+
+   "Mô tả · QUESTION OF THE DAY: một câu hỏi để khán giả trả lời trong bình luận.\n\n"+
+   "Nhịp đọc ~180–200 từ/phút · một sân khấu hình ảnh duy nhất · tiêu đề dạng câu hỏi Why/How + con số + 🤯.";
+  var el=document.getElementById("outlineOut");el.textContent=out;el.style.display="block";
+  document.getElementById("copyBtn").hidden=false;
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var txt=document.getElementById("outlineOut").textContent,btn=this;
+  function done(){btn.textContent="Đã sao chép";setTimeout(function(){btn.textContent="Sao chép khung";},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){});}
+});
+</script>
+</body>
+</html>

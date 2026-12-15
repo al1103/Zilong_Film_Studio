@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>OverSimplified — Công thức giữ chân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8f0fe; --paper:#ffffff; --ink:#10233f; --muted:#4c607a; --line:#c7d6ee;
+  --blue:#1769d6; --blue2:#0b3f86; --red:#e83a2f; --yellow:#ffd21f; --green:#149a6c;
+  --soft:#dbe9ff; --soft2:#fff3b8; --shadow:0 10px 30px rgba(16,55,110,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#071426;--paper:#0e213d;--ink:#eef5ff;--muted:#a9bdd6;--line:#24466f;--blue:#4da3ff;--blue2:#9ccaff;--red:#ff6a5e;--yellow:#ffd21f;--green:#3dd6a4;--soft:#14315c;--soft2:#3a3410;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 72px}
+h1,h2,h3{font-family:Archivo,"Be Vietnam Pro",sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4.5vw,44px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:800}
+p{margin:0}
+section{margin-top:56px}
+.lead{color:var(--muted);max-width:760px;margin-top:12px;font-size:17px}
+.kicker{font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-bottom:10px}
+/* hero */
+.hero{margin:18px auto 0;max-width:1120px;padding:0 18px}
+.hero-box{background:var(--blue2);color:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+@media (prefers-color-scheme:dark){.hero-box{background:#0b2c5c}}
+.hero-inner{padding:34px 28px 26px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:900;letter-spacing:-.03em}
+.hero h1 .y{color:var(--yellow)}
+.hero .sub{margin-top:14px;font-size:18px;color:#dbe9ff;max-width:620px}
+.hero .meta{margin-top:16px;font-size:13px;color:#bcd4f7}
+.hero a{color:var(--yellow)}
+.blob-stage{background:#7db8ff;border-radius:20px;padding:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.25)}
+.stat{background:rgba(4,32,74,.55);padding:18px}
+.stat b{font-family:Archivo,sans-serif;font-size:clamp(24px,4vw,38px);display:block;line-height:1}
+.stat span{font-size:13px;color:#cfe2ff}
+.thesis{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);font-size:19px}
+.thesis strong{color:var(--red)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav.toc a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+/* generic */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p{color:var(--muted);margin-top:8px}
+.big{font-family:Archivo,sans-serif;font-size:40px;font-weight:900;line-height:1}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--blue2);font-size:12px;font-weight:700}
+@media (prefers-color-scheme:dark){.tag{color:var(--blue2)}}
+ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+li{margin:6px 0}
+li strong{color:var(--ink)}
+/* chart */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px;box-shadow:var(--shadow)}
+.bar-row{display:grid;grid-template-columns:34px minmax(0,1fr) 76px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:7px 6px;border-radius:10px}
+.bar-row>*{min-width:0}
+.bar-row:hover,.bar-row.active{background:var(--soft)}
+.bar-row .rank{font-weight:800;color:var(--muted)}
+.bar-track{position:relative;min-width:0;display:block}
+.bar-label{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:14px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .5s ease}
+.bar-row:nth-child(-n+3) .bar i{background:var(--red)}
+.bar-val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.detail{margin-top:16px;background:var(--soft);border-radius:14px;padding:18px}
+.detail p{color:var(--muted);margin-top:6px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+/* funnel */
+.funnel-row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.funnel-row>*{min-width:0}
+.funnel-row:last-child{border-bottom:0}
+.pair{display:grid;gap:5px}
+.pair .bar{margin:0}
+.pair .bar.p2 i{background:var(--yellow)}
+.pair small{color:var(--muted)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* hooks */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700}
+.tabs button.active{background:var(--red);border-color:var(--red);color:#fff}
+.quote{font-size:clamp(19px,2.6vw,25px);line-height:1.45;font-weight:600}
+.quote::before{content:"“";color:var(--red)}
+.quote::after{content:"”";color:var(--red)}
+.hook-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+/* anatomy */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.step{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:16px;text-align:left}
+.step b{display:block;font-family:Archivo,sans-serif;font-size:15px;margin-top:6px}
+.step span{font-size:13px;color:var(--muted)}
+.step .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#10233f;align-items:center;justify-content:center;font-weight:900}
+.step.active{outline:3px solid var(--red);outline-offset:-3px}
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.rule .n{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;font-size:20px}
+.rule p{color:var(--muted);margin-top:6px;font-size:15px}
+.rule .proof{margin-top:10px;font-size:14px;background:var(--soft2);border-radius:10px;padding:10px 12px;color:var(--ink)}
+/* cadence */
+.cadence{display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:20px}
+.cad{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.cad i{display:block;width:100%;max-width:64px;background:var(--blue);border-radius:8px 8px 0 0;min-height:4px}
+.cad.zero i{background:var(--red)}
+.cad b{font-size:15px}.cad span{font-size:12px;color:var(--muted)}
+/* table-ish */
+.rows{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.2fr .55fr 1.6fr;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row p{color:var(--muted);font-size:15px}
+.row .v{font-weight:800;color:var(--red)}
+/* transfer */
+.transfer{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.yes{border-top:8px solid var(--green)}
+.no{border-top:8px solid var(--red)}
+
+.cat-row{display:grid;grid-template-columns:36px minmax(0,1.6fr) 92px 70px 64px minmax(0,1fr);gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.cat-row:last-child{border-bottom:0}
+.cat-row .cn{font-weight:800;color:var(--muted)}
+.cat-row .cv{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.cat-row .cm{color:var(--muted)}
+.cat-head{font-weight:800;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.verdict{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.v-hold{background:var(--soft);color:var(--blue2)}
+.v-rev{background:var(--soft2);color:var(--ink)}
+.v-rej{background:var(--red);color:#fff}
+.beats{display:grid;gap:8px;margin-top:20px}
+.beat{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 16px;width:100%}
+.beat .bt{font-family:Archivo,sans-serif;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+.beat b{display:block}
+.beat span{color:var(--muted);font-size:14px}
+.beat.active{outline:3px solid var(--red);outline-offset:-3px}
+.sources{columns:2;column-gap:32px;margin-top:16px}
+.sources li{break-inside:avoid;font-size:14px}
+.sources a{word-break:break-word}
+footer{margin-top:56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr;padding:26px 20px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2,.grid3,.rules,.transfer{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr;gap:4px}
+  .funnel-row{grid-template-columns:96px minmax(0,1fr) 52px}
+  .sources{columns:1}
+  .bar-row{grid-template-columns:26px minmax(0,1fr) 62px}
+  .panel{padding:16px}
+  .bar-label{white-space:normal}
+  .cadence{gap:4px}
+  .cat-row{grid-template-columns:28px minmax(0,1fr) 62px;grid-template-rows:auto auto}
+  .cat-row .cm,.cat-row .cs{grid-column:2}
+  .cat-head{display:none}
+  .beat{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-box">
+    <div class="hero-inner">
+      <div>
+        <p class="kicker" style="color:var(--yellow)">Phân tích kênh · Snapshot 10/12/2026</p>
+        <h1>Over<span class="y">Simplified</span><br>công thức giữ chân</h1>
+        <p class="sub">Ít, khổng lồ, evergreen: chỉ <strong>33 video</strong> hoạt hình lịch sử nhưng video trung vị đạt khoảng <strong>40 triệu views</strong>. Bí mật không nằm ở nét vẽ — mà ở câu chuyện nhân-quả, dày joke, kể bằng tiếng Anh đời thường trên hình cố tình thô.</p>
+        <p class="meta">Kênh: <a href="https://www.youtube.com/@OverSimplified">youtube.com/@OverSimplified</a> · “Explaining things in an OverSimplified way” · Số liệu kiểm chứng trực tiếp trên YouTube ngày 10/12/2026; view từng video là snapshot của tracker, thay đổi hằng ngày.</p>
+      </div>
+      <div class="blob-stage" aria-hidden="true">
+        <svg viewBox="0 0 360 250" width="100%" role="img" aria-label="Minh họa hai nhân vật quốc gia dạng blob đối đầu nhau">
+          <rect width="360" height="250" rx="14" fill="#7db8ff"/>
+          <path d="M40 70 Q90 30 140 62 Q175 88 150 140 Q128 188 78 182 Q30 176 28 122 Q27 92 40 70Z" fill="#e83a2f"/>
+          <circle cx="82" cy="105" r="11" fill="#fff"/><circle cx="118" cy="105" r="11" fill="#fff"/>
+          <circle cx="86" cy="107" r="5" fill="#10233f"/><circle cx="122" cy="107" r="5" fill="#10233f"/>
+          <path d="M78 142 Q100 130 124 142" stroke="#10233f" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M225 62 Q285 28 326 74 Q352 116 322 162 Q292 202 244 184 Q202 168 206 116 Q208 82 225 62Z" fill="#1769d6"/>
+          <circle cx="258" cy="102" r="11" fill="#fff"/><circle cx="294" cy="102" r="11" fill="#fff"/>
+          <circle cx="254" cy="104" r="5" fill="#10233f"/><circle cx="290" cy="104" r="5" fill="#10233f"/>
+          <path d="M256 140 Q276 152 298 140" stroke="#10233f" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M158 92 H198" stroke="#ffd21f" stroke-width="10" stroke-linecap="round"/>
+          <path d="M186 76 L206 92 L186 108Z" fill="#ffd21f"/>
+          <text x="180" y="228" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="24" fill="#10233f">FASCINATING.</text>
+        </svg>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>9,7M</b><span>subscribers</span></div>
+      <div class="stat"><b>~1,45 tỉ</b><span>tổng views (9/12/2026)</span></div>
+      <div class="stat"><b>33</b><span>video · 0 Shorts</span></div>
+      <div class="stat"><b>~40M</b><span>views / video trung vị</span></div>
+      <div class="stat"><b>18 phút</b><span>độ dài trung vị (GraphStats)</span></div>
+      <div class="stat"><b>106M</b><span>WW2 Part 1 — video top</span></div>
+      <div class="stat"><b>21/10/2016</b><span>video đầu: WW1 Part 1</span></div>
+      <div class="stat"><b>18/1/2025</b><span>upload gần nhất: Second Punic War Pt 3</span></div>
+    </div>
+  </div>
+
+  <div class="thesis">Luận điểm cốt lõi — đã kiểm chứng trên <strong>toàn bộ 33 video</strong>: <strong>chọn một “tentpole” ai cũng biết → mở bằng một chủ thể “khuyết điểm trước” (người, quốc gia hoặc cả một hệ thống) trong một cảnh, có joke ngay đầu → neo thời gian/nơi chốn trong ~90 giây → kể nhân-quả bằng hội thoại trên bản đồ → joke chen giữa các fact, không thay fact.</strong> Khung cấu trúc giữ nguyên ở mọi video; hook thì không — chi tiết ở mục kiểm chứng bên dưới. Độ dài không lái views; chủ đề mới lái.</div>
+
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#verify">Kiểm chứng 33 video</a><a href="#catalogue">Toàn bộ catalogue</a><a href="#top15">Top 15</a><a href="#topics">Chủ đề thắng/thua</a><a href="#hooks">Hook nguyên văn</a>
+    <a href="#anatomy">Giải phẫu cấu trúc</a><a href="#ww2">Giải phẫu WW2 Pt 1</a><a href="#visual">Hình ảnh &amp; hài</a><a href="#packaging">Đóng gói</a>
+    <a href="#rules">11 quy tắc</a><a href="#transfer">Chuyển sang format của bạn</a><a href="#caveats">Chưa kiểm chứng</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+
+<section id="verify">
+  <p class="kicker">Bản kiểm chứng mở rộng · 10/12/2026</p>
+  <h2>Check từ nhiều video: công thức có giữ nguyên không?</h2>
+  <p class="lead">Lần này đối chiếu <strong>cả catalogue 33 video (21/10/2016–18/1/2025)</strong>, hook nguyên văn của 15+ video từ transcript công khai, cấu trúc của thêm 5 video ngoài WW2/Napoleonic, và giải phẫu trọn một video. Kết luận ngắn: <strong>cấu trúc ổn định hơn hook rất nhiều</strong> — vài khẳng định của bản phân tích đầu (dựa trên top video) phải sửa.</p>
+  <div class="rows">
+    <div class="row"><strong>“Sponsor joke mở mọi video”</strong><p><span class="verdict v-rev">SỬA</span></p><p>Đúng từ 2018 trở đi, sai trước đó: WW1 (2016), Hitler (2017), Football War (2017) mở lạnh, không sponsor. Emu War nhét sponsor giữa đoạn mở; Cold War Pt 1 và War of the Bucket chỉ quảng cáo merch. Sponsor là một <em>ô</em> cố định, không phải lúc nào cũng là joke.</p></div>
+    <div class="row"><strong>“Skit rồi đóng dấu ngày tháng”</strong><p><span class="verdict v-rev">SỬA</span></p><p>Skit thì đúng — và skit theo mẫu lặp lại (xem mục Hook). Nhưng dấu ngày thường đến <em>sau</em> skit 1–2 phút (“It’s 1902” ở 1:18 trong WW2 Pt 1), và Prohibition / Pig War / First Punic War không có một mốc ngày sạch nào. Bất biến thật: <strong>một neo thời gian/nơi chốn trong ~90 giây đầu</strong>.</p></div>
+    <div class="row"><strong>“Nhân vật chính khuyết điểm trước”</strong><p><span class="verdict v-rev">SỬA</span></p><p>Đúng về khuyết điểm, sai về “nhân vật”: chủ thể thường là một quốc gia hay hệ thống — nước Mỹ say rượu (Prohibition), nước Nga phong kiến trì trệ (Russian Revolution), vòng tuần hoàn triều đại (Three Kingdoms), Rome “tuổi teen” (First Punic War). Cold War Pt 1 không có nhân vật chính nào cả.</p></div>
+    <div class="row"><strong>Nhân → leo thang → cao trào → hậu quả</strong><p><span class="verdict v-hold">GIỮ</span></p><p>Đúng ở mọi video đã check, kể cả Mini-Wars và standalone — nhưng <strong>cao trào thường cố tình chống cao trào</strong>: Pig War không có trận đánh, Emu War thua chim, Football War dài 100 giờ rồi thua mọi trận World Cup. Căng thẳng nằm ở câu “liệu có cao trào tử tế không?” và đáp án thường là không.</p></div>
+    <div class="row"><strong>Thiết bị recap/reset</strong><p><span class="verdict v-hold">GIỮ + MỞ RỘNG</span></p><p>Không phải 2 mà là một họ 4 câu: “Let’s rewind a bit” (diễn viên thứ ba xuất hiện muộn), “So, here’s the situation” (trạng thái bàn cờ), “Now, where were we? Oh yeah” (định hướng lại sau quảng cáo giữa video — Napoleonic Pt 1, Civil War Pt 1, Pig War), “To understand X, we first need to talk about Y” (rewind sâu — Bucket, First Punic War).</p></div>
+    <div class="row"><strong>“Part 1 luôn kết cliffhanger”</strong><p><span class="verdict v-rev">SỬA</span></p><p>Chỉ Cold War Pt 1 (“Phew! Let’s hope that’s the biggest crisis of my presidency!” — “It wasn’t.”) và Russian Revolution Pt 1 dùng cliffhanger nói thành lời. Phần lớn Part 1 kết bằng <em>tạm dừng trạng thái bàn cờ</em> hoặc một nước đi được hứa hẹn; WW2 Pt 1 dừng giữa chừng ở cuộc xâm lược bị hoãn, Part 2 mở bằng cách <em>sửa lại</em> Part 1.</p></div>
+    <div class="row"><strong>“Running gag xuyên video”</strong><p><span class="verdict v-rev">SỬA</span></p><p>Phần lớn gag chỉ sống trong một video; chỉ khoảng 15 gag xuyên video, và “Dude, Uncool” là gag duy nhất có mặt ở 7 video. Mẫu thật là <em>mỗi video phát minh gag mới</em> (“To the Guillotine!”, “Smashey-Smashed”, “It’s Lu Bu!”). Mẫu top-7 đã phóng đại tính liên tục xuyên video.</p></div>
+    <div class="row"><strong>“Dài hơn = thành công hơn”</strong><p><span class="verdict v-rej">BÁC</span></p><p>Video dài nhất (Second Punic War Pt 3, ~49 phút) đạt 21,4M; Football War 5:36 đạt 20,8M; WW2 Pt 1 13:46 đạt 106M. Độ dài đi theo tham vọng và phạm vi chủ đề, không theo views. Và video càng dài càng <em>chậm</em>: ~215 từ/phút (WW2 Pt 1) xuống ~151 từ/phút (Second Punic War Pt 1) — số suy ra từ transcript, nhiều khoảng lặng cho gag hình ảnh hơn.</p></div>
+    <div class="row"><strong>“Part 2 luôn tụt”</strong><p><span class="verdict v-rev">SỬA</span></p><p>Part 2 tụt xuống 53–71% của Part 1 ở 10/11 series. Ngoại lệ Second Punic War phẳng ~21M cả 3 phần: khi trần chủ đề đã chạm ngay ở cửa vào thì không còn phễu để tụt nữa. Hook Part 2 cũng là một mẫu riêng: sponsor ngắn + recap/sửa lại, không skit mới.</p></div>
+  </div>
+  <p class="note">Độ tin cậy: cao cho catalogue/views/ngày đăng/độ dài (làm tròn) và hook trích từ transcript; trung bình cho khẳng định cấu trúc/hình ảnh (suy từ transcript + hướng dẫn chương + mô tả thứ cấp, không xem lại từng khung hình cả 33 video).</p>
+</section>
+
+<section id="catalogue">
+  <p class="kicker">Toàn bộ catalogue · 33 video</p>
+  <h2>33 video, 2016–2025: không có video nào “flop” theo nghĩa thường</h2>
+  <p class="lead">Views trọn đời tính đến cuối tháng 11–đầu tháng 12/2026 (TubeGrade 9/12/2026 cho 15 video mới nhất, SpeakRJ 24/11/2026 cho 18 video cũ hơn; hai nguồn lệch nhau dưới ~0,5%). Độ dài làm tròn đến phút gần nhất, trừ nơi ghi rõ giây. Lọc theo loại:</p>
+  <div class="tabs" id="catTabs"></div>
+  <div class="rows" id="catList" style="margin-top:16px"></div>
+  <p class="note">Tổng: 33 video, 1.446.845.675 views, 9,7 triệu subscribers (TubeGrade, 9/12/2026). “Third Punic War” chỉ nằm trong danh sách tập của Fandom dạng “coming eventually” — chưa phải video đã đăng, không tính là video thứ 34. Nhịp đăng sụp sau 2021: 2022 có 2 video, 2023 có 0, 2024 có 3 (kể cả RECAP), 2025 có 1.</p>
+</section>
+
+<section id="top15">
+  <p class="kicker">Danh mục 33 video</p>
+  <h2>Top 15: sàn đã cao đến mức khó tin</h2>
+  <p class="lead">32/33 video vượt 20 triệu views; chỉ video RECAP 2 phút (2,5M) nằm dưới mốc đó. Bấm từng thanh để xem chi tiết. Views là snapshot tracker tháng 12/2026, độ dài kiểm chứng trực tiếp trên YouTube ngày 10/12/2026.</p>
+  <div class="panel">
+    <div id="chart" role="list"></div>
+    <div class="detail" id="chartDetail" aria-live="polite"></div>
+    <p class="note">Trung vị ~40M (video thứ 17/33 khi xếp hạng: The Pig War, 40,3M) · Trung bình 43,8M/video · WW2 Part 1 gấp 2,7× video trung vị. Video dài nhất ~49 phút (Second Punic War Pt 3), ngắn nhất có giây xác thực là Football War 5:36, không tính RECAP ~2 phút. Nguồn: GraphStats, SpeakRJ, trang video YouTube (link ở cuối trang).</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><div class="big">~250–290k</div><h3 style="margin-top:10px">views mỗi ngày</h3><p>Cuối 2026, dù không có upload mới trong khoảng 23 tháng tính đến ngày nghiên cứu (+8,3M trong 28 ngày). Kho cũ tự chạy.</p></div>
+    <div class="card"><div class="big">40,6M vs 38,3M</div><h3 style="margin-top:10px">ngắn vs dài</h3><p>Trung vị video 3–20 phút là 40,6M; trên 20 phút là 38,3M (InsideCréateurs). Kéo dài video không tự tạo thêm views.</p></div>
+    <div class="card"><div class="big">0</div><h3 style="margin-top:10px">Shorts · livestream · lộ mặt</h3><p>Không Shorts, không collab, không face reveal. 100% evergreen, 100% tìm kiếm và xem lại.</p></div>
+  </div>
+</section>
+
+<section id="topics">
+  <p class="kicker">Chủ đề nào thắng</p>
+  <h2>Quen thuộc thắng mới lạ</h2>
+  <p class="lead">Cụm chủ đề của 33 video: chiến tranh thế giới &amp; Chiến tranh Lạnh thế kỷ 20 (8) · cách mạng &amp; nội chiến lớn (8) · chiến tranh cổ đại (7) · Mini-Wars kỳ quặc (6) · thời kỳ &amp; nhân vật lịch sử (4) — theo OutlierKit.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">VƯỢT TRỘI</span>
+      <ul>
+        <li><strong>Xung đột toàn cầu thế kỷ 20 — trần cao nhất:</strong> WW2 (106M/68M), Cold War (76M/48M), WW1 (58M/41M), Hitler (47M/31M). Ai đi học cũng gặp, phe rõ ràng, nhân vật nổi tiếng.</li>
+        <li><strong>Tentpole Mỹ:</strong> Civil War Pt 1 (73M), American Revolution Pt 1 (65M) — khán giả thiên về Mỹ theo ước tính của OutlierKit.</li>
+        <li><strong>Cách mạng châu Âu có một gương mặt:</strong> Napoleon (70M), Cách mạng Pháp (52M), Cách mạng Nga (49M).</li>
+        <li><strong>Chủ đề thường thức ngoài chiến tranh:</strong> Prohibition (59M, hạng 7) và Henry VIII (51M, hạng 10) chứng minh công thức không phụ thuộc chiến tranh — chỉ cần <em>chủ đề nổi tiếng + nhân vật mạnh + hậu quả leo thang</em>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">DƯỚI TRUNG VỊ ~40M</span>
+      <ul>
+        <li><strong>RECAP: First Punic War — 2,5M (0,06×):</strong> tóm tắt tiện ích, không câu chuyện mới, không hook joke.</li>
+        <li><strong>Second Punic War Pt 1/2/3 — ~21M mỗi phần (0,52×):</strong> cổ đại, ít quen thuộc với chương trình học, 3 phần, dài 28–49 phút.</li>
+        <li><strong>Football War 20,8M · Emu War 28,9M · War of the Bucket 29,7M · Falklands 30,1M:</strong> “thua” chỉ là tương đối — vẫn trên 20M.</li>
+        <li><strong>Ngoại lệ Mini-Wars:</strong> Pig War (40M) chạy được vì tiền đề tự nó đã vô lý — “một cuộc chiến vì một con lợn”. Tiêu đề chính là hook.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Phễu Part 1 → Part 2: Part 2 chỉ đạt 0,53–0,71× Part 1</h3>
+    <p class="note" style="margin:6px 0 14px">Part 1 là cửa vào ít cam kết, kết thúc bằng cliffhanger; màn hình kết thúc chính là Part 2. Ngoại lệ duy nhất: Second Punic War phẳng ~21M cả 3 phần (21,0 → 21,2 → 21,4M) — trần chủ đề chạm ngay ở cửa vào nên không còn phễu để tụt. First Punic War vẫn tụt bình thường (37,8 → 24,2M).</p>
+    <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Part 1</span><span><i class="dot" style="background:var(--yellow)"></i>Part 2</span><span>số bên phải = Part 2 ÷ Part 1</span></div>
+    <div id="funnel"></div>
+  </div>
+</section>
+
+
+<section id="factors">
+  <p class="kicker">Top vs trung vị vs thấp</p>
+  <h2>Yếu tố nào thật sự phân tầng views?</h2>
+  <p class="lead">Top: WW2 Pt 1 106M, Cold War Pt 1 76M, Civil War Pt 1 73M, Napoleonic Pt 1 70M. Trung vị ~40M: Pig War 40,3M, AmRev Pt 2 40,2M, Civil War Pt 2 39,2M. Thấp (ngoài RECAP): Football War 20,8M, Second Punic War ~21M mỗi phần, First Punic War Pt 2 24,2M. RECAP 2,5M.</p>
+  <div class="rows">
+    <div class="row"><strong>Độ quen thuộc của chủ đề</strong><p class="v">Mạnh nhất</p><p>Sáu video 58–106M đều là tentpole chương trình học: WW2, Cold War, Civil War, Napoleonic, AmRev, WW1. Standalone chủ đề văn hóa quen thuộc (Prohibition 58,8M, Henry VIII 51,4M) thắng lịch sử quân sự ngách. Lịch sử cổ đại chạm trần 37,8M (First Punic Pt 1) và ~21M (Second Punic). OutlierKit gọi xung đột toàn cầu thế kỷ 20 là cụm trần cao nhất nhờ độ quen thuộc phổ quát.</p></div>
+    <div class="row"><strong>Số phần / cửa vào</strong><p class="v">Mạnh, trừ Punic</p><p>Part 1 thắng Part 2 ở 10/11 series (Part 2 = 53–71%). Part 1 là bề mặt tìm kiếm/khám phá; Part 2 sống nhờ người xem Part 1 đi tiếp.</p></div>
+    <div class="row"><strong>Độ dài</strong><p class="v">Yếu / không có</p><p>Video dài nhất (~49 phút) là phần tốt nhất của series của nó; Pig War ~39 phút đạt 40,3M; Prohibition ~33 phút đạt 58,8M; video ngắn nhất Football War 5:36 thấp nhất ngoài RECAP. Không quan hệ đơn điệu.</p></div>
+    <div class="row"><strong>Khoảng trống upload</strong><p class="v">Yếu, có thể khuếch đại</p><p>Khoảng trống 16 tháng (9/2022 → 1/2024) đi trước đoạn phẳng Second Punic; 12 tháng tới Pt 3 cũng phẳng. Nhưng đợt 6 video năm 2020 không làm views tụt, và khoảng trống 2016–2018 đi trước các hit lớn nhất. Khoảng trống hại một series đang tiếp diễn hơn một tentpole mới.</p></div>
+    <div class="row"><strong>Tiêu đề = khoảng trống tò mò</strong><p class="v">Trung bình</p><p>Pig War 40,3M, English Language 36,9M, Bucket 29,7M, Emu War 28,9M, Falklands 30,1M — đều trên Football War 20,8M, video mà tiêu đề hứa một joke rồi nội dung sửa lại (“không hẳn về bóng đá”). Tiêu đề tự nó là hook thắng tiêu đề gây hiểu lầm.</p></div>
+    <div class="row"><strong>RECAP 2,5M — vì sao thấp?</strong><p class="v">Định dạng</p><p>~2 phút, đăng cùng ngày Second Punic Pt 1+2 (19/1/2024), không skit, không tiền đề độc lập — tiện ích cho khán giả cũ, không phải cửa vào. Chỉ ~12% người xem Second Punic Pt 1 xem nó. Đừng đọc nó như một “flop” của chủ đề.</p></div>
+  </div>
+</section>
+
+<section id="hooks">
+  <p class="kicker">30–60 giây đầu · nguyên văn từ transcript</p>
+  <h2>Hook: một con người, một cảnh, một joke</h2>
+  <p class="lead">Mẫu chung sau khi check 15+ video: ô sponsor/merch ở 0:00 (chỉ từ 2018; trước đó mở lạnh) → tiểu phẩm cold-open theo mẫu lặp lại → neo thời gian/nơi chốn trong ~90 giây → chủ thể khuyết điểm trước, dù đó là người, quốc gia hay hệ thống. Chọn từng video:</p>
+  <div class="tabs" id="hookTabs" role="tablist"></div>
+  <div class="panel" id="hookPanel" aria-live="polite"></div>
+  <div class="grid2">
+    <div class="card"><h3>Giải phẫu hook (15+ video đã check)</h3>
+      <ul>
+        <li>Một chủ thể cụ thể hơi vô lý — người, quốc gia hoặc hệ thống — <strong>không bao giờ mở bằng luận điểm trừu tượng</strong>.</li>
+        <li>Joke trong 15–30 giây đầu của câu chuyện.</li>
+        <li>Neo thời gian/nơi chốn trong ~90 giây: “It’s 1902” (1:18), “The year is 1917/1491”, “This is Australia”, hay một câu đố bản đồ (Football War).</li>
+        <li>Khuyết điểm định hình chủ thể được nói ngay: Mussolini trốn nghĩa vụ, Louis XVI lo âu yếu đuối, Henry là “spare” thừa, Rome tuổi teen, nước Mỹ say rượu, nước Nga trì trệ.</li>
+        <li>Skit theo mẫu: “sun is shining / birds are singing / children are playing… [thảm họa]” (English Language, Three Kingdoms); cảnh sinh “One last push and we’re done” (Civil War, Napoleonic); vua hấp hối (Henry VIII); đố trực tiếp khán giả (Football War).</li>
+        <li>Hook Part 2 là loài khác: sponsor ngắn + recap/sửa lại (“So, what else is happening?” — WW2 Pt 2), không skit, không nhân vật mới.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Sponsor: ô cố định, không phải luật bất biến</h3>
+      <p>Vì nó là joke đầu tiên. WW2 mở bằng Churchill mê bướm và bản thảo về người ngoài hành tinh để dẫn vào Skillshare; Cold War mở bằng “face reveal” giả để bán merch. Quảng cáo được viết cùng giọng với video, nên ranh giới quảng cáo/nội dung biến mất.</p>
+    </div>
+  </div>
+</section>
+
+<section id="anatomy">
+  <p class="kicker">Cấu trúc kể chuyện · video 15–25 phút</p>
+  <h2>Nhân → quyết định → hậu quả, diễn thành hội thoại</h2>
+  <p class="lead">Dựng lại từ transcript WW2 Pt 1 (2.968 từ / 13:46, ~216 từ/phút) và Napoleonic Pt 1 (5.458 từ, 34 đoạn có mốc thời gian). Bấm từng bước:</p>
+  <div class="steps" id="steps"></div>
+  <div class="panel" id="stepPanel" aria-live="polite"></div>
+
+  <div class="grid3">
+    <div class="card"><h3>Nhịp &amp; mật độ joke</h3><p>Lời kể nhanh (~180–216 từ/phút); gần như mỗi fact đều có một màn diễn lại, gag hình ảnh hoặc câu chốt — khoảng một joke/gag mỗi 15–30 giây trong các transcript mẫu. Joke chen <em>giữa</em> các fact, không thay fact.</p></div>
+    <div class="card"><h3>Xử lý độ phức tạp</h3><p>Nhân hóa quốc gia/lãnh đạo (“France wanted some stuff back…”); nén hiệp ước, kinh tế, ý thức hệ thành một ham muốn người cho mỗi phe; biển báo rõ ràng (“Next up: Germany”, “So, here’s the situation:”, “Let’s rewind a bit”); đánh số (“Fascist Dictator No. 2”) để biến sự sprawl thành đếm được.</p></div>
+    <div class="card"><h3>Giới thiệu nhân vật</h3><p>Lãnh đạo mới có tiểu sử mini (sinh ra → khuyết điểm → vươn lên) trước khi quan trọng, và luôn <em>khuyết điểm trước</em>: Mussolini trốn nghĩa vụ rồi thành hiếu chiến; Hitler “a small, angry man with a silly moustache”; Henry là “spare” chỉ biết nói “divorce” và “off with her head”.</p></div>
+  </div>
+</section>
+
+
+<section id="structure-many">
+  <p class="kicker">Cấu trúc qua nhiều video</p>
+  <h2>Khung giữ nguyên, cao trào thì hay “xịt” có chủ đích</h2>
+  <p class="lead">Năm video ngoài WW2/Napoleonic, mỗi video một cách bẻ khung mà không gãy khung:</p>
+  <div class="grid3">
+    <div class="card"><span class="tag">EMU WAR · ~10 PHÚT</span><h3 style="margin-top:10px">Thua chim</h3><p>Đại khủng hoảng → nông dân lúa mì Tây Úc → 20.000 con emu ăn mùa màng → Thiếu tá Meredith + 2 súng Lewis. “Battle of Campion — winner: Emus”: giết 1.000/20.000 con, Pearce tuyên bố thắng, Quốc hội làm phép tính. Kẻ địch không bao giờ được nhân hóa thành phản diện; joke là quân đội thua chim.</p></div>
+    <div class="card"><span class="tag">FOOTBALL WAR · 5:36</span><h3 style="margin-top:10px">Tiêu đề không phải nguyên nhân</h3><p>El Salvador thừa dân/thiếu đất, di cư sang Honduras, đảo chính 1963 và đổ lỗi cho người nhập cư; vòng loại World Cup 1970 chỉ là tia lửa. Chiến tranh 100 giờ, ~2.000 người chết, rồi El Salvador đi World Cup và thua mọi trận. Video nói thẳng điều đó — mà vẫn dựng chiến tranh quanh các trận đấu.</p></div>
+    <div class="card"><span class="tag">WAR OF THE BUCKET · ~19 PHÚT</span><h3 style="margin-top:10px">500 năm tiền truyện</h3><p>Giáo hoàng đấu Hoàng đế → Guelphs đấu Ghibellines → Bologna đấu Modena → một cái xô bị trộm → trận Zappolino. Cái xô chỉ xuất hiện muộn; phần lớn video là <em>tiền nguyên nhân</em> — vì sao hệ thống khiến một cuộc chiến vì xô trở nên khả thi.</p></div>
+    <div class="card"><span class="tag">THREE KINGDOMS · ~17 PHÚT</span><h3 style="margin-top:10px">Nhân vật chính là vòng tuần hoàn</h3><p>Triều đại mạnh → tham nhũng → sụp đổ (giải thích ở 0:42). Hoàng đế trẻ con, hoạn quan, Khăn Vàng 184, Đổng Trác, Lữ Bố phản chủ, Xích Bích ở 12:32, rồi bế tắc ba nước đến thống nhất 280. Không nhân vật nào sống sót hết video; kết là bế tắc, không phải chiến thắng.</p></div>
+    <div class="card"><span class="tag">PIG WAR · ~39 PHÚT</span><h3 style="margin-top:10px">Cao trào được chế tạo rồi không xảy ra</h3><p>Đường biên thẳng để đảo San Juan mập mờ; Cutler bắn con lợn của Griffin; tướng Harney <em>âm mưu</em> gây chiến (“my letter will take six whole weeks to get there”); Pickett chiếm đảo, tàu chiến Anh đến — và không ai bắn. Căng thẳng là “họ có gây chiến không?”; đáp án: không.</p></div>
+    <div class="card"><span class="tag">PROHIBITION · ~33–34 PHÚT</span><h3 style="margin-top:10px">Thăng trầm của một đạo luật</h3><p>Văn hóa uống → thập tự chinh của phụ nữ → Carrie Nation → Tu chính án 18 → kẽ hở/buôn lậu/Capone → Đại khủng hoảng → bãi bỏ 1933. “Cao trào” Capone nằm giữa video; hậu quả (bãi bỏ) mới là điểm chính.</p></div>
+  </div>
+  <div class="panel">
+    <h3>Mật độ joke: chỉ đo được bằng proxy từ/phút</h3>
+    <p class="note" style="margin-top:8px">Không có số liệu đếm joke hay retention công khai. Proxy dùng được: số từ transcript ÷ độ dài — WW2 Pt 1: 2.968 từ/13,8 phút ≈ <strong>215 từ/phút</strong> (nhanh, dày nhất) · Napoleonic Pt 1 ≈ 182 · Pig War ≈ 166 · Second Punic War Pt 1 ≈ 151 (chậm nhất). Video dài và muộn hơn <em>chậm hơn</em> mỗi phút — nhiều khoảng dừng skit, chuỗi bản đồ dài, lặng cho gag hình ảnh — chứ không dày joke hơn. Đây là số suy ra, không phải “joke mỗi phút” đo trực tiếp.</p>
+  </div>
+</section>
+
+<section id="ww2">
+  <p class="kicker">Giải phẫu một video trọn vẹn</p>
+  <h2>WW2 Part 1 (106,2M · 13:46) theo từng beat</h2>
+  <p class="lead">Chọn WW2 Pt 1 thay vì Prohibition vì nó có transcript đầy đủ có mốc thời gian (2.968 từ, 408 đoạn). Ba hồi trong 13:46: nguồn gốc (1:18–5:29), leo thang (5:39–7:56), chiến tranh (7:56–13:28). Bấm từng beat:</p>
+  <div class="beats" id="beats"></div>
+  <div class="panel" id="beatPanel" aria-live="polite"></div>
+  <p class="note">Transcript không mô tả hình ảnh; chi tiết bản đồ suy từ phong cách kênh, không xác thực từ transcript này. Nguồn transcript: <a href="https://youtube2text.diguardia.org/v/ww2-oversimplified-part-1-_uk_6vfqwTA">youtube2text.diguardia.org</a>.</p>
+</section>
+
+<section id="visual">
+  <p class="kicker">Ngôn ngữ hình ảnh</p>
+  <h2>Thô có chủ đích — để não rảnh mà theo chuyện</h2>
+  <div class="grid2">
+    <div class="card"><h3>Nhân vật &amp; quốc gia-blob</h3>
+      <ul>
+        <li>Người que/khối 2D đơn giản: thân khối, tay chân que linh hoạt, đầu tròn to, không mũi/tai, lông mày và miệng biểu cảm. Lãnh đạo phân biệt bằng trang phục thời kỳ, mũ, ria, cờ hoặc một đạo cụ — đọc được trong dưới 1 giây trên điện thoại.</li>
+        <li>Khi quốc gia hành động, <strong>bản đồ tự mọc tay chân và mặt</strong>. Thumbnail WW2 Pt 2 là ba blob quốc gia ghi “FRIENDS!”.</li>
+        <li>Bản đồ hoạt hình là cảnh mặc định: mũi tên tấn công dày, tô màu theo phe (Axis đỏ, Allies xanh). Bit lặp lại: tướng nhìn bản đồ mũi tên đơn giản và nói “Fascinating”.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Màu, chữ, âm thanh</h3>
+      <ul>
+        <li>Màu phẳng, bão hòa, tương phản cao; không gradient, không đổ bóng thật. Sự phẳng là thương hiệu và giữ mắt vào chuyển động.</li>
+        <li>Chữ trên màn hình ít nhưng đấm: bong bóng thoại, nhãn, ngày tháng, giao diện giả (pop-up Wi-Fi của Truman). Chữ là công cụ kể joke, không phải slide bài giảng.</li>
+        <li>Stuart lồng tiếng <em>mọi</em> nhân vật; nhạc chủ yếu Kevin MacLeod Creative Commons, cộng nhạc cổ điển dùng như joke (1812 Overture khi Mussolini lên nắm quyền; quốc ca Liên Xô khi Lenin xuất hiện). Video sau dùng thêm Epidemic Sound / Artlist.</li>
+        <li>Gag nền giấu trong cảnh (khoai tây chiên McDonald’s trong Cách mạng Nga) để fan săn tìm và xem lại.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Chi phí giải mã bằng 0</h3><p>Mũ + cờ + ria nhận diện lãnh đạo trong chưa đầy một giây; ngân sách não dành cho câu chuyện, không phải hình ảnh.</p></div>
+    <div class="card"><h3>Hài rẻ trong phong cách này</h3><p>Một biểu cảm phóng đại hay cả đạo quân tràn ra từ giường chỉ là một nét vẽ — nên gag có thể đến mỗi ~20 giây mà không vỡ ngân sách.</p></div>
+    <div class="card"><h3>Bathos có chủ đích</h3><p>Phong cách dễ thương tương phản với chủ đề (chiến tranh thế giới, thanh trừng, máy chém) — chính tương phản đó là joke, và cho phép người kể giữ giọng tỉnh khô trước kinh hoàng mà không cần hình ảnh đồ họa. Rủi ro: sự dễ thương có thể làm nhẹ trọng lực.</p></div>
+  </div>
+
+  <h3 style="margin-top:36px;font-size:26px">Hài hước &amp; độ chính xác</h3>
+  <p class="lead">Giọng khô, mỉa, tỉnh — người kể đóng mọi nhân vật. Từ ngữ internet hiện đại đặt lên bối cảnh xưa: “big sexy navy”, “dude, uncool”, “a little unhappy”. Nói giảm là chiêu nhà nghề.</p>
+  <div class="rows">
+    <div class="row"><strong>Phi thời đại</strong><p class="v">Anachronism</p><p>Fetch John Lennon thay vì Lenin; Churchill dùng Skillshare; Truman rò rỉ bí mật hạt nhân qua Wi-Fi công cộng ở “Star Ducks”; Henry VIII bé chỉ nói “divorce” / “off with her head”.</p></div>
+    <div class="row"><strong>Diễn giải trừu tượng</strong><p class="v">Dialogue</p><p>Chính sách nhân nhượng thành vòng mặc cả lặp lại; quốc gia như người cãi nhau (“Hey. We’re declaring independence…” — Corsica).</p></div>
+    <div class="row"><strong>Tự gắn cờ bịa đặt</strong><p class="v">Trust device</p><p>“I made that last one up, but it helps you understand how all of this felt to Germans” (luật đánh đòn Versailles, WW2 Pt 1). Joke tự nói nó được bịa — giữ được cả joke lẫn uy tín.</p></div>
+    <div class="row"><strong>Running gag</strong><p class="v">Callback</p><p>“Dude… uncool” (gag đầu tiên, 7 video, 9 người nói); “This enraged his father, who punished him severely”; bản đồ “Fascinating”; “More economic downturn”; Giáo hoàng đếm tiền. Thưởng cho khán giả lâu năm, biến xem lại thành săn kho báu.</p></div>
+    <div class="row"><strong>Cân bằng chính xác</strong><p class="v">Gateway</p><p>Tên kênh chính là lời miễn trừ. CreatorDB (12/2026): fact tổng thể thường đáng tin, nhưng sự kiện phức tạp bị nén và kịch hóa; hợp làm cửa ngõ, không thay nguồn sơ cấp. Một phê bình cụ thể tìm được: video WW2 bị cho là gạt Mặt trận phía Đông ra rìa — rủi ro cấu trúc của format 2 phần ~29 phút. Không tìm thấy kiểm toán độ chính xác bởi sử gia/bình duyệt.</p></div>
+  </div>
+</section>
+
+
+  <h3 style="margin-top:36px;font-size:26px">Tiến hóa hình ảnh 2016 → 2025: quy mô đổi, ngữ pháp không đổi</h3>
+  <div class="rows">
+    <div class="row"><strong>2016–2017</strong><p class="v">6–8 phút</p><p>“Top-tier school project… stick figures marched across a blank screen” (Async). Gần như không running gag, không sponsor giữa video; hài nằm ở lời kể + bản đồ.</p></div>
+    <div class="row"><strong>2018–2019</strong><p class="v">13–17 phút</p><p>Blob quốc gia tô màu theo phe, chữ trên màn hình thành punchline: “TOP TIP:” (Falklands, Football War), “(More Economic Downturn)” góc trên phải (Emu War, Cold War), “Let’s play Spot the French Soldier!” kèm đồng hồ bấm giờ (WW1 Pt 1).</p></div>
+    <div class="row"><strong>2019–2020</strong><p class="v">21–30 phút</p><p>Mỗi video phát minh 3–5 gag riêng và tái dùng 2–3 gag xuyên video. Nhân vật phụ có tên: “bộ não” đội beret tư vấn cho nước Pháp (French Revolution/Napoleonic); vịt giấu trong nền (Henry VIII); tiệm “Ye Old(e) Feather Hat Shoppe” trong Prohibition là Easter egg của gag mũ lông vũ ở Emu War.</p></div>
+    <div class="row"><strong>2021–2025</strong><p class="v">22–49 phút</p><p>Bản đồ dày hơn, nhiều nhân vật mỗi khung, nhiều chi tiết nền, chuỗi bản đồ dài nhất ở Punic Wars (vượt Alps, vòng vây Cannae, Zama). Video Punic dựng quanh callback cho khán giả cũ — cái giá là người mới cần RECAP, mà RECAP chỉ đạt 2,5M views.</p></div>
+    <div class="row"><strong>Không đổi</strong><p class="v">Bất biến</p><p>Giọng người kể tỉnh khô, ngữ pháp blob/bản đồ/người que, sponsor ở 0:00 một khi đã áp dụng, mở đầu recap cho Part 2. Không 3D, không face-cam, không Shorts (TubeGrade: Shorts chiếm 0% views gần đây).</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Gag xuyên video (~15) — vũ trụ chung</h3>
+      <ul>
+        <li><strong>“Dude, Uncool”</strong> — gag đầu tiên, 7 video, 9 người nói, từ 264 TCN đến 1991; ở First Punic War, Hamilcar không kịp nói hết câu.</li>
+        <li><strong>“When they approach, we run away” / “Sir, you’re a genius”</strong> — Emu War gốc, Napoleonic ×2, chiến lược Fabian ở Second Punic War.</li>
+        <li><strong>“Here, have some weapons”</strong> — Reagan→Thatcher (Falklands), FDR→Churchill (WW2).</li>
+        <li><strong>“It got cold, stupid cold”</strong> — Nga 1812 và Liên Xô 1941. <strong>“More Economic Downturn”</strong> — Emu War gốc, Cold War tái dùng.</li>
+        <li><strong>“I’m sure this conflict won’t cause anyone TO DIE!”</strong> — Bucket gốc, Pig War, biến thể Cold War.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Gag một video — phần lớn danh sách</h3>
+      <ul>
+        <li>“To the Guillotine!” + “You Fat, Ill-Bred Boy!” (French Revolution); “Smashey-Smashed”, “Release the Lions” (Prohibition).</li>
+        <li>“I merely failed to win” (McClellan), “Lincoln’s cheekbones” (Civil War); “Ouch” của Benedict Arnold (American Revolution).</li>
+        <li>“Straight Line? Straight Line.”, “I’ll eat your eyes!” (Pig War); “It’s Lu Bu!” (Three Kingdoms); “Pritty Duckies” (Henry VIII).</li>
+        <li>Bài học: phát minh gag mới mỗi video mới là mẫu chính; vũ trụ chung có thật nhưng mỏng.</li>
+      </ul>
+    </div>
+  </div>
+
+<section id="packaging">
+  <p class="kicker">Tiêu đề · thumbnail · chia phần · sản xuất</p>
+  <h2>Tiêu đề lấy lượt tìm kiếm, thumbnail lấy cảm xúc</h2>
+  <div class="grid2">
+    <div class="card"><h3>Ngữ pháp tiêu đề</h3><p><strong>[Chủ đề] - OverSimplified (Part N)</strong> — “WW2 - OverSimplified (Part 1)”. Standalone bỏ phần: “Prohibition - OverSimplified”. Mini-Wars thêm thẻ series. Chủ đề <em>là</em> tiêu đề: không câu hỏi clickbait, không “You Won’t Believe…”. Hậu tố thương hiệu làm phần khác biệt.</p></div>
+    <div class="card"><h3>Thumbnail</h3><p>Một từ chủ đề khổng lồ in hoa chiếm khung (HANNIBAL, WW2, HITLER), wordmark “OverSimplified” ở đáy, 1–2 nhân vật biếm họa hai bên bản đồ/cờ, màu bão hòa, mũi tên đỏ, số phần ở góc. Thumbnail bán <em>nhân vật và xung đột</em>.</p></div>
+    <div class="card"><h3>Vì sao chia phần?</h3><p>Sản xuất: câu chuyện 30–90 phút không làm nổi một lượt với đội 2 người. Giữ chân: Part 1 ngắn hơn, kết cliffhanger. Danh mục: hai video cùng xếp hạng một tìm kiếm, series xem binge được. Cái giá: views bị chia — series 3 phần Second Punic (~63M tổng) thua một tentpole 2 phần WW2 (~174M). Chủ đề tương lai từng được chọn bằng bình chọn fan (4/2020: Napoleonic 355 phiếu thắng Vietnam War 334).</p></div>
+    <div class="card"><h3>Mô hình sản xuất</h3><p><strong>Stuart Webster</strong> (Ireland-Mỹ, học phim ở Queen’s University Belfast, tự học hoạt hình) viết, lồng tiếng mọi nhân vật, vẽ; anh/em <strong>Ian Webster</strong> là producer (ghi danh Webby Awards 2026). Công cụ tự khai trong mô tả video: <strong>Adobe After Effects + Photoshop</strong>. Ảnh hưởng tự nêu: <em>History of Japan</em> của Bill Wurtz và <em>Hardcore History</em> của Dan Carlin. Thời gian sản xuất mỗi video: không có nguồn sơ cấp — chỉ biết khoảng cách upload tính bằng tháng.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>Nhịp đăng: đỉnh 6 video/năm, rồi chậm dần dài</h3>
+    <div class="cadence" id="cadence" aria-label="Số video theo năm"></div>
+    <p class="note">Nguồn: InsideCréateurs. Khoảng trống: First Punic War (9/2022) → Second Punic War (1/2024) ≈ 16 tháng; Second Punic Pt 2 (19/1/2024) → Pt 3 (18/1/2025) = 364 ngày — chính video còn đùa về việc không mất trọn một năm. Kênh lập 28/10/2006 (tên cũ Webzwithaz), gần 10 năm sau mới upload video đầu.</p>
+  </div>
+</section>
+
+<section id="rules">
+  <p class="kicker">Chưng cất</p>
+  <h2>11 quy tắc giữ chân / kể chuyện (đã sửa sau khi check 33 video)</h2>
+  <div class="rules" id="ruleGrid"></div>
+</section>
+
+<section id="transfer">
+  <p class="kicker">Áp dụng</p>
+  <h2>Chuyển sang hai format của bạn</h2>
+
+  <h3 style="margin-top:26px;font-size:24px">(a) Phim tài liệu lịch sử 3 phút kiểu Vox / Johnny Harris bằng tiếng Việt — ví dụ Điện Biên Phủ 1954</h3>
+  <div class="transfer">
+    <div class="card yes"><span class="tag">CHUYỂN ĐƯỢC</span>
+      <ul>
+        <li><strong>Quy tắc 1–3:</strong> Điện Biên Phủ là tentpole cỡ WW2 của Việt Nam — nổi tiếng, phe rõ, ai học cũng biết. Mở bằng một con người trong một cảnh (chiến sĩ trẻ / lính dù Pháp / Giáp bên bàn bản đồ), câu đầu là ham muốn người, không phải “Năm 1954…”.</li>
+        <li><strong>Một ham muốn mỗi phe:</strong> Pháp giữ Đông Dương; Việt Minh chấm dứt thuộc địa; Mỹ ngăn cộng sản mà không trực tiếp đánh.</li>
+        <li><strong>Bản đồ (quy tắc 5):</strong> phim 3 phút càng cần bản đồ — một bản đồ thung lũng Điện Biên Phủ động, cứ điểm Pháp là chấm màu, pháo Việt Minh bò lên đồi: cả trận đánh trong 20 giây.</li>
+        <li><strong>Nhân-quả (quy tắc 4):</strong> nén vòng vây thành 3 quyết định — “con nhím” của Navarre → canh bạc pháo binh của Giáp → sân bay thất thủ — mỗi cái một hậu quả.</li>
+        <li><strong>Gắn cờ lược bớt (quy tắc 7):</strong> một câu “nói đơn giản thì…” giữ uy tín với khán giả rành sử. Tiêu đề = chủ đề + thương hiệu; thumbnail = một gương mặt + bản đồ thung lũng.</li>
+      </ul>
+    </div>
+    <div class="card no"><span class="tag">KHÔNG CHUYỂN / PHẢI ĐỔI</span>
+      <ul>
+        <li><strong>Mật độ joke (quy tắc 6):</strong> phim 3 phút không kham nổi gag mỗi 20 giây, và cái giá người của Điện Biên Phủ khiến giọng tỉnh-slapstick không phù hợp. Giữ <em>một</em> nhịp khô, nhân hóa (sự phi lý của tiếp tế thả dù rơi sang tay địch), phần còn lại tiết chế.</li>
+        <li><strong>Phong cách người que dễ thương</strong> không chuyển sang register Vox tư liệu/người thật — lấy <em>chức năng</em> (bản đồ đơn giản, một ký hiệu hình cho mỗi phe), không lấy <em>vẻ ngoài</em>.</li>
+        <li><strong>Sponsor cold-open và cliffhanger nhiều phần:</strong> phim độc lập 3 phút phải khép lại — hậu quả (Geneva 1954) nằm trong phim, không ở Part 2.</li>
+        <li><strong>Khung “một con người” cần cẩn trọng:</strong> Giáp làm nhân vật chính được, nhưng câu chuyện Việt Nam cũng là câu chuyện tập thể/hậu cần (dân công) — lối tắt vĩ nhân sẽ làm lệch nó.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:36px;font-size:24px">(b) Shorts whiteboard dọc 55–60 giây về khoa học chú ý</h3>
+  <div class="transfer">
+    <div class="card yes"><span class="tag">CHUYỂN ĐƯỢC</span>
+      <ul>
+        <li><strong>Quy tắc 2–3 thu nhỏ:</strong> 0–3 giây, một người + một ham muốn/fact bất ngờ; một ký hiệu hình cho mỗi khái niệm (blob/não, hai màu, một mũi tên).</li>
+        <li><strong>Quy tắc 5:</strong> một sơ đồ whiteboard mỗi Short; bàn tay vẽ <em>là</em> bản đồ — khán giả xem mũi tên hoàn thành, đó là cơ chế giữ chân.</li>
+        <li><strong>Quy tắc 6:</strong> một gag, không phải mười — một hình diễn giải theo nghĩa đen (blob “chú ý” bị điện thoại làm xao nhãng), cộng một câu cửa miệng lặp lại nếu làm series, tương đương “Dude, uncool”.</li>
+        <li><strong>Quy tắc 9:</strong> logic tiêu đề/thumbnail thành khung đầu + caption: một từ khổng lồ + một gương mặt/sơ đồ.</li>
+        <li><strong>Quy tắc 7:</strong> cờ 1 giây “đã lược giản — paper đầy đủ ở link” xây uy tín trong format tai tiếng vì nói quá.</li>
+      </ul>
+    </div>
+    <div class="card no"><span class="tag">ĐẶC THÙ DÀI — KHÔNG CHUYỂN</span>
+      <ul>
+        <li><strong>Cliffhanger nhiều phần, rewind, recap, “So, here’s the situation”:</strong> ở 60 giây không có cấu trúc hồi — chỉ hook → một cơ chế → một takeaway → kết vòng lặp. Phễu Part 1 được thay bằng playlist/hook series.</li>
+        <li><strong>Tiểu sử nhân vật chậm:</strong> không có thời gian giới thiệu một người; <em>khán giả</em> là nhân vật chính (“não của bạn…”).</li>
+        <li><strong>Khan hiếm/sự kiện upload (quy tắc 10):</strong> Shorts sống bằng tần suất và feed — ngược hẳn mô hình OverSimplified. Phần chuyển được là <em>nhất quán vẻ ngoài và giọng</em>, không phải hiếm.</li>
+        <li><strong>Sponsor làm cold-open:</strong> Short 60 giây không tiêu 15 giây cho joke quảng cáo; kiếm tiền phải ở cuối hoặc ngoài video.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="caveats">
+  <p class="kicker">Giới hạn bằng chứng</p>
+  <h2>Chưa kiểm chứng được — đừng trích như fact</h2>
+  <div class="rows">
+    <div class="row"><strong>Retention / AVD / CTR</strong><p class="v">Không công khai</p><p>YouTube không công bố; mọi khẳng định giữ chân ở trang này suy ra từ cấu trúc, views và phân tích thứ cấp — không đo trực tiếp.</p></div>
+    <div class="row"><strong>Thời gian sản xuất / video</strong><p class="v">Không có nguồn sơ cấp</p><p>Chỉ có khoảng cách upload (tháng; 364 ngày cho Second Punic Pt 3). Đừng trích con số “X tháng/video”.</p></div>
+    <div class="row"><strong>Doanh thu</strong><p class="v">Ước tính mâu thuẫn</p><p>TubeGrade 35,8–89,4k USD/tháng, OutlierKit 39–216k, TrendReport 29–77k. Không con số nào là thu nhập thật.</p></div>
+    <div class="row"><strong>Quy mô đội &amp; Patreon</strong><p class="v">Chưa xác thực</p><p>Ngoài Stuart + Ian không có headcount kiểm chứng; ~1.500 patron từ tóm tắt thứ cấp (Gist.ly).</p></div>
+    <div class="row"><strong>Độ dài vài video</strong><p class="v">Làm tròn phút</p><p>Trang YouTube hiển thị “29 minutes”; giây chỉ chắc ở nơi trang ghi rõ (WW2 Pt 1 13:46, Second Punic Pt 3 49:06…).</p></div>
+    <div class="row"><strong>Hook mở đầu của Falklands</strong><p class="v">Chưa xác thực nguyên văn</p><p>Không transcript nào trả về đoạn mở; chỉ có tóm tắt chương “centuries-long game of colonial musical chairs”. Đừng trích câu mở đầu của Falklands.</p></div>
+    <div class="row"><strong>Sponsor ở video đầu</strong><p class="v">Theo transcript</p><p>Transcript WW1/Hitler/Football War không có đoạn đọc sponsor; một bản re-upload hay chỉnh sửa sau này có thể khác — ghi nhận, không khẳng định tuyệt đối.</p></div>
+    <div class="row"><strong>Hình ảnh từng video</strong><p class="v">Không audit từng khung</p><p>Màu bản đồ, gag nền, chữ trên màn hình chỉ xác thực nơi transcript/hướng dẫn chương/mô tả thứ cấp nhắc tới; chưa xem lại từng khung hình cả 33 video.</p></div>
+    <div class="row"><strong>Nhân khẩu khán giả</strong><p class="v">Ước tính</p><p>OutlierKit: 18–24 tuổi 40%, nam 72%, Mỹ 58% — suy từ dữ liệu công khai, không phải YouTube Analytics. Chỉ dùng định hướng.</p></div>
+  </div>
+
+  <h3 style="margin-top:36px;font-size:24px">Nguồn</h3>
+  <ul class="sources">
+    <li>Kênh (trực tiếp, 10/12/2026): <a href="https://www.youtube.com/@OverSimplified/videos">youtube.com/@OverSimplified/videos</a></li>
+    <li>Trang kênh / playlist: <a href="https://www.youtube.com/@OverSimplified">youtube.com/@OverSimplified</a> · <a href="https://www.youtube.com/playlist?list=PLQw_XrMliWVYSc66IpEnrr1MxCxy0H1SH">playlist toàn bộ video</a></li>
+    <li>Tracker: <a href="https://www.tubegrade.com/@oversimplified">tubegrade.com/@oversimplified</a> · <a href="https://graphstats.app/channel/oversimplified">graphstats.app/channel/oversimplified</a> · <a href="https://outlierkit.com/channel/oversimplified">outlierkit.com/channel/oversimplified</a> · <a href="https://insidecreateurs.com/en/channels/oversimplified">insidecreateurs.com/en/channels/oversimplified</a> · <a href="https://www.nexlev.io/youtube-stats/@oversimplified">nexlev.io/youtube-stats/@oversimplified</a></li>
+    <li>Transcript WW2 Pt 1: <a href="https://youtube2text.diguardia.org/v/ww2-oversimplified-part-1-_uk_6vfqwTA">youtube2text.diguardia.org</a></li>
+    <li>Transcript Cold War: <a href="https://oversimplified.fandom.com/wiki/The_Cold_War/Transcript">oversimplified.fandom.com — The Cold War</a></li>
+    <li>Transcript WW1 Pt 1: <a href="https://oversimplified.fandom.com/wiki/WW1/Transcript/Part_1">oversimplified.fandom.com — WW1</a></li>
+    <li>Transcript Napoleonic: <a href="https://oversimplified.fandom.com/wiki/The_Napoleonic_Wars/Transcript">oversimplified.fandom.com — Napoleonic Wars</a></li>
+    <li>Transcript Civil War Pt 1: <a href="https://getthetext.com/get-transcript?v=tsxmyL7TUJg">getthetext.com</a></li>
+    <li>Transcript Prohibition: <a href="https://youtubetotranscript.com/transcript?v=AAGIi62-sAU">youtubetotranscript.com</a></li>
+    <li>Transcript Henry VIII: <a href="https://youtubetotranscript.com/transcript?v=ewLpXw6uN28">youtubetotranscript.com</a></li>
+    <li>Phong cách / sản xuất / chính xác: <a href="https://www.creatorhandbook.net/oversimplified-a-youtube-empire/">creatorhandbook.net</a> · <a href="https://async.com/blog/who-is-oversimplified/">async.com</a> · <a href="https://creatordb.app/creatorstats/oversimplified/">creatordb.app</a> · <a href="https://youtube.fandom.com/wiki/OverSimplified">youtube.fandom.com/wiki/OverSimplified</a> · <a href="https://fangea.com/oversimplified">fangea.com/oversimplified</a></li>
+    <li>Webby Awards 2026: <a href="https://winners.webbyawards.com/2026/video-film/performance-craft/best-writing/364407/oversimplified">winners.webbyawards.com</a></li>
+    <li>Catalogue/views/ngày đăng (bản kiểm chứng 33 video): <a href="https://www.speakrj.com/audit/report/UCNIuvl7V8zACPpTmmNIqP2A/youtube/media-stats">speakrj.com</a> · <a href="https://oversimplified.fandom.com/wiki/List_of_OverSimplified_episodes">danh sách tập Fandom</a> · <a href="https://whenwilloversimplifieduploadagain.vercel.app/videos">hướng dẫn chương/độ dài</a></li>
+    <li>Transcript bổ sung: <a href="https://oversimplified.fandom.com/wiki/Hitler_(episode)/Transcript">Hitler</a> · <a href="https://oversimplified.fandom.com/wiki/Football_War_-_MiniWars_2/Transcript">Football War</a> · <a href="https://oversimplified.fandom.com/wiki/Emu_War_(Mini-Wars_4)/Transcript">Emu War</a> · <a href="https://oversimplified.fandom.com/wiki/Three_Kingdoms/Transcript">Three Kingdoms</a> · <a href="https://oversimplified.fandom.com/wiki/The_French_Revolution/Transcript">French Revolution</a> · <a href="https://oversimplified.fandom.com/wiki/The_War_of_the_Bucket/Transcript">War of the Bucket</a> · <a href="https://oversimplified.fandom.com/wiki/The_Russian_Revolution/Transcript">Russian Revolution</a> · <a href="https://oversimplified.fandom.com/wiki/The_American_Revolution/Transcript">American Revolution</a> · <a href="https://oversimplified.fandom.com/wiki/WW2/Transcript/Part_2">WW2 Pt 2</a></li>
+    <li>Transcript Pig War / Punic Wars / English Language: <a href="https://reclip.me/podcast/oversimplified/the-pig-war-oversimplified/transcript">reclip.me — Pig War</a> · <a href="https://www.longcut.ai/v/the-first-punic-war-oversimplified-part-1-yRmOWcWdQAo">longcut.ai — First Punic War Pt 1</a> · <a href="https://reclip.me/podcast/oversimplified/the-second-punic-war-oversimplified-part-1/transcript">reclip.me — Second Punic War Pt 1</a> · <a href="https://videodb.org/the-war-that-changed-the-english-language-mini-wars-3/Jl3K63Rbygw">videodb.org — English Language</a></li>
+    <li>Running gags: <a href="https://tvtropes.org/pmwiki/pmwiki.php/RunningGag/OverSimplified">tvtropes.org — Running Gag / OverSimplified</a> · <a href="https://oversimplified.fandom.com/wiki/Dude,_Uncool">“Dude, Uncool”</a></li>
+  </ul>
+</section>
+
+<footer>Snapshot nghiên cứu 10/12/2026. View counts thay đổi hằng ngày; retention, doanh thu và thời gian sản xuất không công khai nên không khẳng định ở trang này.</footer>
+</main>
+
+<script>
+var top15=[
+["WW2 - OverSimplified (Part 1)",106.2,"13:46","15/3/2018","Tentpole lớn nhất kênh, gấp 2,7× trung vị. Mở bằng sponsor-joke Churchill/Skillshare, rồi “It’s 1902” với Mussolini."],
+["The Cold War - OverSimplified (Part 1)",75.9,"16:00","24/1/2019","Cold-open face-reveal giả bán merch; hook thật “The year is 1917” và gag fetch John Lennon thay Lenin."],
+["The American Civil War - OverSimplified (Part 1)",73.4,"~30 phút","31/1/2020","Tentpole Mỹ. Mở bằng cảnh sinh Lincoln nhại Gettysburg Address; ~1:50 mới mở rộng ra câu hỏi “all men are created equal — nghĩa là gì?”."],
+["The Napoleonic Wars - OverSimplified (Part 1)",70.1,"~30 phút","28/5/2021","“Congratulations! It’s a general” — cả đạo quân tràn ra từ giường. Chủ đề từng thắng bình chọn fan 355 phiếu."],
+["WW2 - OverSimplified (Part 2)",68.4,"~16 phút","15/3/2018","Đăng cùng ngày Part 1. Thumbnail ba blob quốc gia ghi “FRIENDS!”."],
+["The American Revolution - OverSimplified (Part 1)",64.7,"15:00","30/8/2018","Tentpole chương trình học Mỹ + khán giả thiên Mỹ."],
+["Prohibition - OverSimplified",58.8,"~33–34 phút","16/12/2020","Standalone không chiến tranh vẫn hạng 7: chủ đề nổi tiếng + nhân vật mạnh + hậu quả leo thang."],
+["WW1 - Oversimplified (Part 1)",57.9,"~6 phút","21/10/2016","Video đầu tiên, hook thuần nhất: “The world of 1914… LET’S HAVE A WAR.” Không sponsor, không tiểu phẩm."],
+["The French Revolution - OverSimplified (Part 1)",51.9,"~18 phút","28/6/2019","Cách mạng châu Âu có gương mặt nổi tiếng."],
+["Henry VIII - OverSimplified",51.4,"~27 phút","4/5/2020","Tiểu sử/soap opera độc lập; mở ở giường bệnh: “’Cause of the wife killings?”"],
+["The Russian Revolution - OverSimplified (Part 1)",49.6,"~21 phút","17/8/2020","Có gag nền khoai tây chiên McDonald’s cho fan săn tìm."],
+["The Cold War - OverSimplified (Part 2)",48.1,"17:00","24/1/2019","Part 2 bằng 0,63× Part 1 — đúng mẫu phễu."],
+["Hitler - OverSimplified (Part 1)",47.5,"6:30","18/4/2017","Nhân vật phản diện nổi tiếng nhất lịch sử hiện đại, format ngắn thời kỳ đầu."],
+["The Napoleonic Wars - OverSimplified (Part 2)",42.8,"~31 phút","29/5/2021","Đăng 1 ngày sau Part 1; bằng 0,61× Part 1."],
+["Three Kingdoms - OverSimplified",41.7,"17:00","11/4/2019","Standalone lịch sử Trung Quốc vẫn trên trung vị kênh."]
+];
+var chart=document.getElementById('chart'),detail=document.getElementById('chartDetail');
+function showVideo(i){
+  var v=top15[i];
+  detail.innerHTML='<h3>#'+(i+1)+' · '+v[0]+'</h3><p><strong>'+String(v[1]).replace('.',',')+' triệu views</strong> · '+v[2]+' · đăng '+v[3]+'</p><p>'+v[4]+'</p>';
+  var rows=chart.children;for(var j=0;j<rows.length;j++)rows[j].classList.toggle('active',j===i);
+}
+top15.forEach(function(v,i){
+  var b=document.createElement('button');b.className='bar-row';b.setAttribute('role','listitem');
+  b.innerHTML='<span class="rank">'+(i+1)+'</span><span class="bar-track"><span class="bar-label">'+v[0]+'</span><span class="bar"><i style="width:'+(v[1]/106.2*100)+'%"></i></span></span><span class="bar-val">'+String(v[1]).replace('.',',')+'M</span>';
+  b.addEventListener('click',function(){showVideo(i)});chart.appendChild(b);
+});
+showVideo(0);
+
+var funnel=[["Civil War",73.4,39.2],["Am. Revolution",64.7,40.2],["Napoleonic",70.1,42.8],["Cold War",75.9,48.1],["WW2",106.2,68.4],["French Rev.",51.9,34.7],["Hitler",47.5,31.9],["1st Punic War",37.8,24.2],["Russian Rev.",49.6,34.6],["WW1",57.9,41.0],["2nd Punic War*",21.0,21.2]];
+var fEl=document.getElementById('funnel');
+funnel.forEach(function(r){
+  var d=document.createElement('div');d.className='funnel-row';
+  d.innerHTML='<strong>'+r[0]+'</strong><div class="pair"><div class="bar"><i style="width:'+(r[1]/106.2*100)+'%"></i></div><div class="bar p2"><i style="width:'+(r[2]/106*100)+'%"></i></div><small>'+String(r[1]).replace('.',',')+'M → '+String(r[2]).replace('.',',')+'M</small></div><strong>'+(r[2]/r[1]).toFixed(2).replace('.',',')+'×</strong>';
+  fEl.appendChild(d);
+});
+
+var hooks=[
+{name:"WW2 Pt 1 · 106M",meta:["13:46","Sponsor-as-hook 0:00–1:14"],quote:"This video was made possible by Skillshare. Churchill was a man with many talents. He was an artist, a butterfly enthusiast, and he had an unpublished manuscript about aliens…",then:"Rồi (1:14): “Now, without further ado — It’s 1902. A young man by the name of Benito Mussolini moves from Italy to Switzerland to avoid military service.” Joke đầu trong ~15 giây: thợ cắt tóc hỏi kiểu tóc, Mussolini đáp “Let’s go with… bald.”",src:"https://youtube2text.diguardia.org/v/ww2-oversimplified-part-1-_uk_6vfqwTA"},
+{name:"Cold War Pt 1 · 76M",meta:["16:00","Face-reveal bait"],quote:"I’ve decided that in order to sell more merch, I should do a face reveal wearing it. So are you ready? Here we go! Boom.",then:"Hook thật: “The year is 1917…” Tiểu phẩm: tướng Đức sai lính đi fetch Lenin, lính mang về John Lennon — “Not LennON! LenIN! The Russian communist!”",src:"https://oversimplified.fandom.com/wiki/The_Cold_War/Transcript"},
+{name:"Civil War Pt 1 · 73M",meta:["29:00","Cảnh sinh nhại Gettysburg"],quote:"Okay, Mrs. Lincoln, this is it. One last push and we’re done. Nine months and four days ago…",then:"Tiểu sử Lincoln nhanh (trai nghèo Kentucky → luật sư tự học) với gag “bright full moon / dim half moon”. Tới ~1:50 mới mở ra chủ đề thật: “all men are created equal — yeah, but what does that mean exactly?”",src:"https://getthetext.com/get-transcript?v=tsxmyL7TUJg"},
+{name:"Napoleonic Pt 1 · 70M",meta:["29:00","Sinh ra là tướng"],quote:"Okay, Mrs. Bonaparte, this is it. One last push and we’re done. Congratulations! It’s a general. Oh, and here comes the rest of the army now.",then:"Em bé Napoleon mặc quân phục, cả đạo quân tràn ra từ giường. Người kể đóng khung lại: kẻ chinh phục vĩ đại không thường đến từ gia đình vô danh trên đảo nghèo — “but as it just so happens, that is where our story begins.”",src:"https://oversimplified.fandom.com/wiki/The_Napoleonic_Wars/Transcript"},
+{name:"WW1 Pt 1 · 58M",meta:["6:24","Video đầu tiên · không sponsor"],quote:"The world of 1914: a time of modern technology, culture, and fashion. Truly the height of civilization. LET’S HAVE A WAR.",then:"“France wanted some stuff back that Germany had taken from it. Germany wanted to take more of everyone’s stuff…” Rồi vụ ám sát Franz Ferdinand kể như tấn hài kịch sai lầm, cộng gag tương tác “Spot the French Soldier!”",src:"https://oversimplified.fandom.com/wiki/WW1/Transcript/Part_1"},
+{name:"Prohibition · 59M",meta:["33:00","Standalone"],quote:"Good morning, Honey. What’s for breakfast? The usual. Two caskets of rum, a mug of hard cider, and a full bottle of wine…",then:"Luận điểm đặt thành câu đố: “What’s the most American thing you can think of?… Well, what if I told you the answer is alcohol?”",src:"https://youtubetotranscript.com/transcript?v=AAGIi62-sAU"},
+{name:"Henry VIII · 51M",meta:["26:00","Giường bệnh, in medias res"],quote:"Tell me, was I a good King? — Ugh, you were okay… — ’Cause of the wife killings? — ’Cause of the wife killings.",then:"Flashback tuổi thơ: ngựa → “divorce!”, bánh mì → “off with her head!”, xà phòng → “I’m the supreme head of the church! Screw the Pope!” Rồi: “The year is 1491… nobody cares about him. He’s not the heir, just a spare.”",src:"https://youtubetotranscript.com/transcript?v=ewLpXw6uN28"},
+{name:"Hitler Pt 1 · 47,5M",meta:["~6 phút","2017 · không sponsor"],quote:"Look at this baby. So gentle, so innocent. You’d think this child would grow up to become a good man, an honest man. Well, think again.",then:"Rồi mới: “Hitler was born Adolphus Hitler in 1889…” Khuyết điểm trước theo nghĩa đen — mở bằng em bé rồi lật kèo.",src:"https://oversimplified.fandom.com/wiki/Hitler_(episode)/Transcript"},
+{name:"Football War · 20,8M",meta:["5:36","2017 · không sponsor · đố khán giả"],quote:"Quick, you have two seconds to name these two countries. You’re wrong, unless you got it right. Then good job! They are, of course, Honduras and El Salvador… But do they love it so much, they would go to war over it? You bet they would. And that is NO BUENO.",then:"Đố bản đồ trước, đảo chính 1963 sau, bóng đá mãi ~1:46 mới xuất hiện — và video nói thẳng bóng đá không phải nguyên nhân. Tiêu đề gây hiểu lầm; đây là video thấp nhất ngoài RECAP.",src:"https://oversimplified.fandom.com/wiki/Football_War_-_MiniWars_2/Transcript"},
+{name:"English Language · 36,9M",meta:["~13 phút","Mẫu “sun is shining”"],quote:"England in the Middle Ages. The sun is shining. The birds are singing. The children are playing in the village square. ‘What a wonderful time to be alive!’ ‘Hey, you’re dying of dysentary.’ … ‘Aaaaaaand, also, we’re being raided by Vikings.’",then:"Sponsor Skillshare kèm câu chen “(jeez they’re sponsoring everyone nowadays)”. Mẫu mở này được tái dùng nguyên xi ở Three Kingdoms.",src:"https://videodb.org/the-war-that-changed-the-english-language-mini-wars-3/Jl3K63Rbygw"},
+{name:"Emu War · 28,9M",meta:["~10 phút","Sponsor chen giữa đoạn mở"],quote:"This is Australia. For the man who imagines being strangled by a tarantula while a kangaroo breaks his kneecaps and thinks, ‘Mmm. Yes please.’",then:"Không sponsor ở đầu: sponsor chỉ xuất hiện sau joke phản biện khán giả (“But OverSimplified, the British didn’t discover Australia. The Vikings did.” → “…why don’t you check out today’s sponsor? Vikings: War of Clans…”). Neo: 1788, Thống đốc Arthur Phillip.",src:"https://oversimplified.fandom.com/wiki/Emu_War_(Mini-Wars_4)/Transcript"},
+{name:"Three Kingdoms · 41,7M",meta:["~17 phút","Mẫu “sun is shining” tái dùng"],quote:"Ancient China. The Sun is shining, the birds are singing, the children are playing in the village square. ‘What a wonderful time to be alive!’ ‘Hey, the Yellow River flooded again and destroyed all your crops. Aaand also we’re being raided by nomadic tribesmen…’",then:"Chủ thể khuyết điểm là cả hệ thống: hoàng đế trẻ con + hoạn quan, và vòng tuần hoàn triều đại giải thích ngay ở 0:42.",src:"https://oversimplified.fandom.com/wiki/Three_Kingdoms/Transcript"},
+{name:"French Rev. Pt 1 · 51,9M",meta:["~18 phút","Sponsor + merch pin tháo đầu"],quote:"So I said to the Marquis de la Foofayette, ‘What do you think I am? Some dirty peasant? I’ve never worked a day in my life!’",then:"Merch là pin Louis và Marie Antoinette “complete with detachable heads, just like the real thing”. Louis XVI khuyết điểm trước: lo âu, yếu đuối, bị Marie Antoinette gọi là “freaking weirdo”.",src:"https://oversimplified.fandom.com/wiki/The_French_Revolution/Transcript"},
+{name:"War of the Bucket · 29,7M",meta:["~19 phút","Chỉ merch, không sponsor"],quote:"Alright, folks. Gather around. I’ve got some good news and some bad news… there’s gonna be a horrible plague coming in from Central Asia… that’ll wipe out half of Europe. — What’s the good news? Do you have a cure? — No. Even better. The good news is we’ve got a new bucket for the city well.",then:"Rồi: “To understand the War of the Bucket, we first need to talk about this guy… it’s the Pope” — rewind dài nhất catalogue, nguyên nhân và cao trào cách nhau ~500 năm.",src:"https://oversimplified.fandom.com/wiki/The_War_of_the_Bucket/Transcript"},
+{name:"Russian Rev. Pt 1 · 49,6M",meta:["~21 phút","Quốc gia là nhân vật"],quote:"Hey, Jimmy. It’s the 1800s, an exciting time to be alive. Why don’t you get out there and explore the world?",then:"Jimmy đi tour Pháp/Anh/nhà máy Đức, rồi chốt: “Russia in the 19th century: feudal, underdeveloped, and stuck in the past.” Nước Nga tự nó là chủ thể khuyết điểm; Nicholas II yếu đuối giới thiệu sau.",src:"https://oversimplified.fandom.com/wiki/The_Russian_Revolution/Transcript"},
+{name:"Pig War · 40,3M",meta:["~39 phút","Không mốc ngày sạch"],quote:"Look at us, boys, we’ve only gone and bloody done it. We beat the Brits and secured independence. Now to expand westward and conquer the rest of the continent.",then:"Skit Jefferson/Franklin rồi rewind 1783 → 1859. Cao trào chống cao trào: không ai bắn, khách du lịch kéo đến xem, phân xử bởi Kaiser Đức năm 1872.",src:"https://reclip.me/podcast/oversimplified/the-pig-war-oversimplified/transcript"},
+{name:"1st Punic War Pt 1 · 37,8M",meta:["~28 phút","Khung cha-con"],quote:"Well, you know how you always say Rome is the greatest civilization in the world? — It bloody well is!",then:"Kể Rome từ thần thoại sói cái và Romulus đập vỡ sọ Remus bằng xẻng; Rome là “juvenile Rome” còn đánh rắm, mới chỉ là thế lực khu vực. Kết ở khâu chuẩn bị xâm lược châu Phi — nước đi được hứa hẹn, không teaser nói thành lời.",src:"https://www.longcut.ai/v/the-first-punic-war-oversimplified-part-1-yRmOWcWdQAo"},
+{name:"2nd Punic War Pt 1 · 21,0M",meta:["~28 phút","Hậu quả của phần trước"],quote:"All right, our beloved mercenaries. Let’s hear it… Would’ve been nice if you’d won. Maybe tried a little harder… ‘Hey, when are we all getting paid?’ — Look, you’re not getting paid.",then:"Mở bằng hậu quả của First Punic War; Hamilcar Barca dành “98% of his brain matter” cho ý nghĩ trả thù. Video chậm nhất mẫu: ~151 từ/phút suy từ transcript.",src:"https://reclip.me/podcast/oversimplified/the-second-punic-war-oversimplified-part-1/transcript"},
+{name:"Part 2 mẫu · WW2/Cold War/Napoleonic",meta:["Hook Part 2","Sponsor ngắn + recap"],quote:"So, what else is happening? Well, when I said Britain was all alone, that wasn’t entirely true…",then:"Cold War Pt 2: “For anyone who thinks recent US history has never been crazy as it is right now, allow me to present to you the 1960s…”. Napoleonic Pt 2: “After the third and fourth Coalition wars, Napoleon had decisively defeated all three of his main rivals…”. Không skit mới, không nhân vật mới — nhất quán qua WW2 Pt 2, Cold War Pt 2, AmRev Pt 2, Napoleonic Pt 2, Civil War Pt 2.",src:"https://oversimplified.fandom.com/wiki/WW2/Transcript/Part_2"}
+];
+var tabs=document.getElementById('hookTabs'),hp=document.getElementById('hookPanel');
+function showHook(i){
+  var h=hooks[i];
+  hp.innerHTML='<div class="hook-meta">'+h.meta.map(function(m){return '<span class="tag">'+m+'</span>'}).join('')+'</div><p class="quote">'+h.quote+'</p><p style="color:var(--muted);margin-top:16px">'+h.then+'</p><p class="note">Transcript: <a href="'+h.src+'">'+h.src+'</a></p>';
+  for(var j=0;j<tabs.children.length;j++)tabs.children[j].classList.toggle('active',j===i);
+}
+hooks.forEach(function(h,i){var b=document.createElement('button');b.textContent=h.name;b.setAttribute('role','tab');b.addEventListener('click',function(){showHook(i)});tabs.appendChild(b);});
+showHook(0);
+
+var steps=[
+["Cold-open skit","0:00–~1:00","Sponsor-joke và/hoặc cảnh diễn (sinh, giường bệnh, nhầm người). Dựng giọng và một running gag ngay từ đầu."],
+["“The year is…”","Đóng dấu ngày","Ngày + nơi + bàn cờ hiện trạng. WW2: Mussolini, rồi Hitler, rồi Nhật — ba câu chuyện nguồn gốc song song trước khi gặp nhau."],
+["“Let’s rewind a bit”","Tua lại công khai","Rewind nói thẳng ra để lấp bối cảnh (WW2 Pt 1 tua 200 năm cho Nhật; Cold War tua về 1917 cho câu chuyện “bắt đầu” 1945). Khán giả không bao giờ thấy lạc."],
+["“So, here’s the situation:”","Recap giữa video","Tóm tắt 3 dòng động cơ mọi phe trước khi nổ súng — luận điểm của video đến ở giữa, không ở đầu (WW2 Pt 1, 5:30)."],
+["Leo thang bằng hội thoại","Quyết định → hậu quả","Nhân nhượng không được giải thích mà được diễn: “I want that thing.” — “You can’t have that thing — Okay you can have that thing but no more.” Mỗi bước nâng cược, kết bằng chốt/reversal nhỏ."],
+["Set-piece trên bản đồ","Bước ngoặt","Trận đánh/bước ngoặt trên bản đồ mũi tên, mỗi cái có nguyên nhân cỡ người: một cơn giận, một khúc cua sai, một trận ném bom phản tác dụng — “So Hitler kind of shot himself in the foot there. Just the foot for now.”"],
+["Kết cliffhanger / hậu quả","Part 1 vs finale","Part 1 kết giữa chiến tranh, không giải quyết — phải bấm Part 2. Finale kết bằng hậu quả và câu hỏi lặp lại của kênh: “Can one person truly make a difference?”"],
+["Sponsor giữa video + re-hook","Video sau này","Napoleonic Pt 1 ở 16:26: “Now, where were we? Oh yeah. Crossing the Alps…” — recap sau quảng cáo để kéo lại mạch."]
+];
+var sEl=document.getElementById('steps'),sp=document.getElementById('stepPanel');
+function showStep(i){
+  var s=steps[i];
+  sp.innerHTML='<h3>'+(i+1)+'. '+s[0]+' <span class="tag">'+s[1]+'</span></h3><p style="color:var(--muted);margin-top:10px">'+s[2]+'</p>';
+  for(var j=0;j<sEl.children.length;j++)sEl.children[j].classList.toggle('active',j===i);
+}
+steps.forEach(function(s,i){
+  var b=document.createElement('button');b.className='step';
+  b.innerHTML='<span class="num">'+(i+1)+'</span><b>'+s[0]+'</b><span>'+s[1]+'</span>';
+  b.addEventListener('click',function(){showStep(i)});sEl.appendChild(b);
+});
+showStep(0);
+
+var rules=[
+["Chọn tentpole, không chọn chủ đề","Chiến tranh/cách mạng/nhân vật nổi tiếng, phe rõ, có sẵn nhu cầu tìm kiếm — trừ khi tiền đề của chủ đề lạ tự nó là joke (Pig War, Emu War). Độ quen thuộc là yếu tố phân tầng views mạnh nhất trong cả catalogue.","Top 6 đều là tentpole chương trình học; lịch sử cổ đại chạm trần 37,8M rồi ~21M."],
+["Mở bằng một chủ thể khuyết điểm trước, trong một cảnh","Người, quốc gia hay hệ thống đều được: Mussolini trốn nghĩa vụ, nước Mỹ say rượu, Rome tuổi teen, vòng tuần hoàn triều đại. Joke ngay đầu, neo thời gian/nơi chốn trong ~90 giây — không nhất thiết là dấu ngày. Skit theo mẫu lặp lại được (cảnh sinh, “sun is shining… thảm họa”).","15+ hook nguyên văn ở trên; WW1/Hitler/Football War mở lạnh không sponsor."],
+["Mỗi phe một ham muốn, bằng lời đời thường","“France wanted some stuff back.” “Japan had no resources, so they decided to go get some.” Độ phức tạp bị hoãn lại, không bị xóa.","WW1/WW2 Pt 1 transcript."],
+["Kể nhân → leo thang → cao trào → hậu quả, bằng hội thoại","Biến hiệp ước và học thuyết thành điều người ta nói với nhau. Và chấp nhận cao trào chống cao trào: Pig War không có trận đánh, Emu War thua chim — căng thẳng là “liệu có cao trào tử tế không?”.","Nhân nhượng thành vòng mặc cả (WW2 Pt 1, 6:26–7:15)."],
+["Cho xem trên bản đồ, mọi lần — và reset bằng câu cửa miệng","Một bản đồ, màu theo phe, mũi tên dày, chữ trên màn hình làm punchline, gag nền giấu cho lần xem lại. Họ 4 câu reset: “Let’s rewind”, “So, here’s the situation”, “Now, where were we? Oh yeah”, “To understand X, we first need to talk about Y”.","WW2 Pt 1: rewind 4:31, recap bàn cờ 5:29."],
+["Phát minh gag mới mỗi video; gag xuyên video là gia vị","Phần lớn gag chỉ sống trong một video; chỉ ~15 gag xuyên video và “Dude, Uncool” là gag duy nhất ở 7 video. Video càng dài càng chậm mỗi phút (215 → 151 từ/phút) — lặng cho gag hình ảnh, không dày joke hơn.","“To the Guillotine!”, “Smashey-Smashed”, “It’s Lu Bu!” đều là gag một video."],
+["Gắn cờ phần bịa thành tiếng","Lời miễn trừ chính là thiết bị uy tín — giữ được joke và giữ được niềm tin.","“I made that last one up, but it helps you understand…” (WW2 Pt 1)."],
+["Part 1 kết bằng tạm dừng bàn cờ, không nhất thiết cliffhanger","Chỉ Cold War Pt 1 và Russian Revolution Pt 1 dùng cliffhanger nói thành lời. Mẫu thường: một nước đi được hứa hẹn; Part 2 mở bằng sponsor ngắn + recap/sửa lại, không skit mới. Part 2 đạt 53–71% Part 1 — trừ khi trần chủ đề đã chạm (Second Punic phẳng ~21M).","WW2 Pt 1 dừng ở xâm lược bị hoãn; Pt 2 mở “when I said Britain was all alone, that wasn’t entirely true”."],
+["Đóng gói tìm được, thumbnail cảm xúc","Tiêu đề = chủ đề + thương hiệu + số phần. Thumbnail = một từ khổng lồ + hai gương mặt + bản đồ.","“WW2 - OverSimplified (Part 1)” + HANNIBAL/WW2 in hoa."],
+["Đăng hiếm, đăng hoàn chỉnh — và biết cái giá","0–6 video/năm, không Shorts/collab/lộ mặt: khan hiếm + chất lượng nhất quán biến mỗi upload thành sự kiện, kho cũ thành tài sản lãi kép. Đánh đổi thật: khoảng trống dài hại series đang tiếp diễn (Punic) hơn tentpole mới.","Kho cũ vẫn chạy hàng trăm nghìn views/ngày cuối 2026 dù upload gần nhất từ 18/1/2025."],
+["Với Mini-Wars/standalone, tiêu đề phải là hook","Pig War / War of the Bucket / Emu War: tiêu đề tự nó là khoảng trống tò mò. Football War tiêu đề gây hiểu lầm — video phải sửa lại — và là video thấp nhất ngoài RECAP (20,8M).","Pig War 40,3M vs Football War 20,8M."]
+]
+var rg=document.getElementById('ruleGrid');
+rules.forEach(function(r,i){
+  var d=document.createElement('div');d.className='rule';
+  d.innerHTML='<div class="n">'+(i+1)+'</div><div><h3>'+r[0]+'</h3><p>'+r[1]+'</p><div class="proof"><strong>Bằng chứng:</strong> '+r[2]+'</div></div>';
+  rg.appendChild(d);
+});
+
+
+var catalogue=[
+[1,"WW1 - Oversimplified (Part 1)","21/10/2016",57.9,"~6 phút","WW1 Pt 1","p1"],
+[2,"WW1 - Oversimplified (Part 2)","21/10/2016",41.0,"~8 phút","WW1 Pt 2 · 0,71× Pt 1","p2"],
+[3,"Hitler - OverSimplified (Part 1)","18/4/2017",47.5,"~6 phút","Hitler Pt 1","p1"],
+[4,"Hitler - OverSimplified (Part 2)","18/4/2017",31.9,"~9 phút","Hitler Pt 2 · 0,67×","p2"],
+[5,"The Falklands - MiniWars #1","22/10/2017",30.1,"~7 phút","Mini-Wars #1","mini"],
+[6,"Football War - MiniWars #2","6/11/2017",20.8,"5:36","Mini-Wars #2","mini"],
+[7,"WW2 - OverSimplified (Part 1)","15/3/2018",106.2,"13:46","WW2 Pt 1","p1"],
+[8,"WW2 - OverSimplified (Part 2)","15/3/2018",68.4,"~16 phút","WW2 Pt 2 · 0,64×","p2"],
+[9,"The War that Changed the English Language - Mini-Wars #3","24/5/2018",36.9,"~13 phút","Mini-Wars #3","mini"],
+[10,"The American Revolution (Part 1)","30/8/2018",64.7,"~15 phút","AmRev Pt 1","p1"],
+[11,"The American Revolution (Part 2)","30/8/2018",40.2,"~15 phút","AmRev Pt 2 · 0,62×","p2"],
+[12,"Emu War - OverSimplified (Mini-Wars #4)","15/11/2018",28.9,"~10 phút","Mini-Wars #4","mini"],
+[13,"The Cold War (Part 1)","24/1/2019",75.9,"~16 phút","Cold War Pt 1","p1"],
+[14,"The Cold War (Part 2)","24/1/2019",48.1,"~17 phút","Cold War Pt 2 · 0,63×","p2"],
+[15,"Three Kingdoms","11/4/2019",41.7,"~17 phút","Standalone","mini"],
+[16,"The French Revolution (Part 1)","28/6/2019",51.9,"~18 phút","French Rev. Pt 1","p1"],
+[17,"The French Revolution (Part 2)","28/6/2019",34.7,"~22 phút","French Rev. Pt 2 · 0,67×","p2"],
+[18,"The War of the Bucket","21/9/2019",29.7,"~19 phút","Standalone","mini"],
+[19,"The American Civil War (Part 1)","31/1/2020",73.4,"~30 phút","Civil War Pt 1","p1"],
+[20,"The American Civil War (Part 2)","31/1/2020",39.2,"~23 phút","Civil War Pt 2 · 0,53× (tụt sâu nhất)","p2"],
+[21,"Henry VIII","4/5/2020",51.4,"~27 phút","Standalone","mini"],
+[22,"The Russian Revolution (Part 1)","17/8/2020",49.6,"~21 phút","Russian Rev. Pt 1","p1"],
+[23,"The Russian Revolution (Part 2)","18/8/2020",34.6,"~24 phút","Russian Rev. Pt 2 · 0,70×","p2"],
+[24,"Prohibition","16/12/2020",58.8,"~33–34 phút","Standalone","mini"],
+[25,"The Napoleonic Wars (Part 1)","28/5/2021",70.1,"~30 phút","Napoleonic Pt 1","p1"],
+[26,"The Napoleonic Wars (Part 2)","29/5/2021",42.8,"~31 phút","Napoleonic Pt 2 · 0,61×","p2"],
+[27,"The Pig War","6/12/2021",40.3,"~39 phút","Standalone","mini"],
+[28,"The First Punic War (Part 1)","2/9/2022",37.8,"~28 phút","1st Punic Pt 1","p1"],
+[29,"The First Punic War (Part 2)","3/9/2022",24.2,"~22 phút","1st Punic Pt 2 · 0,64×","p2"],
+[30,"RECAP: First Punic War","19/1/2024",2.5,"~2 phút","Recap · 0,12× 2nd Punic Pt 1","mini"],
+[31,"The Second Punic War (Part 1)","19/1/2024",21.0,"~28 phút","2nd Punic Pt 1","p1"],
+[32,"The Second Punic War (Part 2)","19/1/2024",21.2,"~38 phút","2nd Punic Pt 2 · 1,01× (phẳng)","p2"],
+[33,"The Second Punic War (Part 3)","18/1/2025",21.4,"~49 phút","2nd Punic Pt 3 · 1,02× (phẳng, dài nhất)","p2"]
+];
+var catTabs=document.getElementById('catTabs'),catList=document.getElementById('catList');
+var catFilters=[["all","Tất cả 33"],["p1","Part 1 (cửa vào)"],["p2","Part 2/3"],["mini","Standalone / Mini-Wars / Recap"]];
+function showCat(f){
+  var rows=catalogue.filter(function(v){return f==="all"||v[6]===f});
+  var html='<div class="cat-row cat-head"><span>#</span><span>Video</span><span>Đăng</span><span>Độ dài</span><span style="text-align:right">Views</span><span>Series</span></div>';
+  rows.forEach(function(v){
+    html+='<div class="cat-row"><span class="cn">'+v[0]+'</span><strong>'+v[1]+'</strong><span class="cm">'+v[2]+'</span><span class="cm">'+v[4]+'</span><span class="cv">'+String(v[3]).replace('.',',')+'M</span><span class="cm cs">'+v[5]+'</span></div>';
+  });
+  catList.innerHTML=html;
+  for(var j=0;j<catTabs.children.length;j++)catTabs.children[j].classList.toggle('active',catFilters[j][0]===f);
+}
+catFilters.forEach(function(cf){var b=document.createElement('button');b.textContent=cf[1];b.addEventListener('click',function(){showCat(cf[0])});catTabs.appendChild(b);});
+showCat("all");
+
+var beats=[
+["0:00–1:14","Hook / sponsor là joke","“This video was made possible by Skillshare.” Churchill nhiều tài: họa sĩ, mê bướm, bản thảo chưa xuất bản về người ngoài hành tinh — “insatiable thirst for knowledge” dẫn thẳng vào quảng cáo khóa học. Không skit riêng; Churchill là hook khuyết điểm trước thu nhỏ."],
+["1:18–2:34","Hồi 1a · Mussolini kẻ trốn nghĩa vụ","“It’s 1902. A young man by the name of Benito Mussolini moves from Italy to Switzerland to avoid military service.” Xã hội chủ nghĩa → bị bắt hai lần → giáo viên tiểu học → diễn giả → phản chiến → ủng hộ chiến tranh → bị đuổi khỏi đảng → phát minh “Fascismo”. Joke thợ cắt tóc: “Let’s go with… bald.” Nhạc 1812 Overture ở 2:34."],
+["2:48–3:19","Hồi 1b · Ý, kẻ thắng bị lừa","Ý thắng WW1 mà chỉ được ít, cảm thấy bị lừa; kinh tế tệ, chính phủ yếu, Mussolini nói sửa được mọi thứ. 1922: “Make me prime minister, or I’ll make me prime minister.” — “You and what army?” — “This army.” — “Fair enough.” “Europe had its first fascist dictator.”"],
+["3:19–4:15","Hồi 1c · Đức / Hitler, tấm gương","Versailles liệt kê từng điều khoản, cộng một điều khoản bịa được gắn cờ thành tiếng (“I made that last one up, but it helps you understand how all of this felt to Germans”). “A small, angry man with a silly moustache came along and said that he could fix everything.” “Europe had Fascist Dictator No. 2.”"],
+["4:15–5:29","Cầu nối + rewind Nhật Bản","“Anyone else wanna be friends? Franco? No? You good?” — “I do.” — “Who’s that?” Là Nhật. Rồi “Let’s rewind a bit”: 200 năm bế quan, hiệp ước bất bình đẳng, không tài nguyên nên đi lấy, thắng Nga gây sốc, Mãn Châu."],
+["5:29–5:39","Recap trạng thái bàn cờ","“So, here’s the situation: Nazi Germany, fascist Italy and Japan, all believe they’re racially superior. All feel hostility towards the Allies, and all want to militarise and take over more stuff. And so they did.” Luận điểm đến ở giữa video, trong 10 giây."],
+["5:39–7:15","Hồi 2 · Đức tháo Versailles + nhân nhượng diễn thành skit","Điệp khúc “The Allies did nothing” ×2. Nhân nhượng: “I want that thing.” — “You can’t have that thing — Okay you can have that thing but no more.” Áo 1938, Sudetenland/Munich không mời Tiệp Khắc, Chamberlain vẫy tờ giấy rồi “Oh. You lied to me.” — “What do you expect? I’m Hitler.”"],
+["7:15–7:56","Hồi 2 song song · Mussolini + Nhật","Mussolini chọn Ethiopia vì đối phương chống tăng bằng cung tên và giáo gỗ; chiếm Albania. Nhật: sự cố cầu Marco Polo, xâm lược Trung Quốc, Nam Kinh — “the worst of Japan’s shocking atrocities”: giọng chùng xuống, không joke ở dòng này."],
+["7:56–8:38","Hồi 3 · Chiến tranh bắt đầu","Hiệp ước Thép, Hành lang Ba Lan, Molotov–Ribbentrop với câu hứa vòng vo phủ định kép. 1/9/1939 Đức vào Ba Lan; Anh và Pháp tuyên chiến."],
+["8:38–10:24","Chiến tranh giả + Đồng minh bất tài","Pháp vẫn dùng ngựa, truyền lệnh bằng xe máy, phòng tuyến Maginot không kéo tới biển, không dám pháo kích vì sợ bị trả đũa — “In a war. They didn’t want to attack the enemy.” RAF thả truyền đơn bị ví như giấy vệ sinh cho lục địa. Na Uy thất bại, Chamberlain từ chức, Churchill lên thay."],
+["10:24–11:42","Cao trào 1 · Blitzkrieg / Pháp sụp đổ","Đồng minh lao vào Bỉ như WW1, Hitler có “trick up his sleeve”: Ardennes bị coi là không thể xuyên qua — “Well, the Germans were about to penetrate it with everything they had.” 50 sư đoàn, vòng vây, Dunkirk, Paris thất thủ."],
+["11:42–13:28","Cao trào 2 / kết · Trận chiến nước Anh","Luftwaffe đánh cảng rồi sân bay RAF, xâm lược tưởng sắp đến. Bước ngoặt tự bắn vào chân: Churchill cho ném bom Berlin, Hitler giận chuyển sang ném bom dân thường London, RAF có khoảng thở. “So Hitler kind of shot himself in the foot there. Just the foot for now.” Video dừng ở xâm lược bị hoãn — không teaser, không câu “Part 2”."]
+];
+var bEl=document.getElementById('beats'),bp=document.getElementById('beatPanel');
+function showBeat(i){
+  var b=beats[i];
+  bp.innerHTML='<h3>'+b[0]+' · '+b[1]+'</h3><p style="color:var(--muted);margin-top:10px">'+b[2]+'</p>';
+  for(var j=0;j<bEl.children.length;j++)bEl.children[j].classList.toggle('active',j===i);
+}
+beats.forEach(function(b,i){
+  var btn=document.createElement('button');btn.className='beat';
+  btn.innerHTML='<span class="bt">'+b[0]+'</span><span><b>'+b[1]+'</b></span>';
+  btn.addEventListener('click',function(){showBeat(i)});bEl.appendChild(btn);
+});
+showBeat(0);
+
+var cad=[[2016,2],[2017,4],[2018,6],[2019,6],[2020,6],[2021,3],[2022,2],[2023,0],[2024,3],[2025,1]];
+var cEl=document.getElementById('cadence');
+cad.forEach(function(c){
+  var d=document.createElement('div');d.className='cad'+(c[1]===0?' zero':'');
+  d.innerHTML='<b>'+c[1]+'</b><i style="height:'+Math.max(c[1]/6*120,4)+'px"></i><span>'+c[0]+'</span>';
+  cEl.appendChild(d);
+});
+</script>
+</body>
+</html>
