@@ -942,16 +942,6 @@
      "face": "left"
     },
     {
-     "do": "blot",
-     "colour": "mud",
-     "where": [
-      0.5,
-      0.86
-     ],
-     "radiusKm": 9,
-     "at": 4.0
-    },
-    {
      "do": "slip",
      "text": "...and then, rabbits",
      "at": 8.0,
@@ -2289,13 +2279,13 @@
      "do": "puppet",
      "who": "general",
      "where": [
-      0.55,
-      0.9
+      0.24,
+      0.95
      ],
      "at": 0.2,
      "act": "angry",
-     "size": 430,
-     "face": "left"
+     "size": 400,
+     "face": "right"
     },
     {
      "do": "title",

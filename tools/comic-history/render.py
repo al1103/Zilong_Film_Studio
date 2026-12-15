@@ -866,6 +866,8 @@ class Film:
                 e['seed'] = 100 + i * 20 + k
                 e['beat'] = i
                 self.events.append(e)
+        if brief.get('genre') == 'longform':
+            self.leave_panels(beats)
         skipped = sorted({rig_key(e) or '?' for e in self.events if e['do'] == 'puppet' and rig_key(e) not in self.rigs})
         if skipped:
             print(f'[comic-history] no puppet rig for {", ".join(skipped)}: its puppet events are left out', file=sys.stderr)
@@ -879,6 +881,21 @@ class Film:
         self.camera_plan()
         self.captions = self.caption_times(chunks)
         self.region = region
+
+    def leave_panels(self, beats):
+        """Long form goes back to the same scene many times (the farm, the
+        Wheatbelt map): a puppet put on a panel without its own 'until' is
+        taken off when the film cuts away from that panel, so a later visit
+        starts clean instead of with every earlier puppet still standing.
+        Only puppets: for routes, arrows and stamps 't_end' is the length of
+        their animation, not when they leave."""
+        panels = [self.cam_panel(i) for i in range(len(beats))]
+        for e in self.events:
+            if 't_end' in e or e['do'] != 'puppet':
+                continue
+            nxt = next((j for j in range(e['beat'] + 1, len(beats)) if panels[j] != e['panel']), None)
+            if nxt is not None:
+                e['t_end'] = self.B[nxt]
 
     def cam_panel(self, i):
         for j in range(i, -1, -1):
