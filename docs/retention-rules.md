@@ -58,7 +58,13 @@ Học hệ ký hiệu của OverSimplified ("vẽ ít để kể nhiều"), khô
 8. **Thu nhỏ vẫn biết ai là ai:** ở cỡ feed (một phần ba bề ngang điện thoại), chữ thẻ còn ≥10 px
    và nhân vật còn ≥60 px chiều cao.
 9. **Thumbnail vẽ riêng,** chi tiết hơn khung trong video, một từ chủ đề rất to, một hai mặt xung đột.
-10. **Không sao chép** khuôn mặt, mũ, quân phục, bố cục thumbnail, tên gọi hay gag của OverSimplified.
+10. **Dựng cảnh trong một khung** (từ khung Pig War trong bản phân tích): trước khi lời kể giải thích,
+    hình đã trả lời ở đâu, thời nào, phe nào, bằng cờ hoặc màu phe, quân phục và một đạo cụ bối cảnh.
+11. **Nền là trường màu:** một mảng màu lớn cho trời hoặc nền, một dải đất, vài đạo cụ neo bối cảnh;
+    không chi tiết nào tranh chú ý với nhân vật hay mũi tên. Chiều sâu bằng chồng lớp và kích thước.
+12. **Cắt theo nhịp:** cắt cứng khi đổi nhịp (cảnh nhân vật sang bản đồ và ngược lại), zoom cắt vào
+    mặt hoặc chi tiết cho câu chốt; không chuyển cảnh mềm trang trí.
+13. **Không sao chép** khuôn mặt, mũ, quân phục, bố cục thumbnail, tên gọi hay gag của OverSimplified.
 
 ## Thể loại history: kể theo kênh lịch sử
 

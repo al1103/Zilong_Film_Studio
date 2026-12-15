@@ -51,7 +51,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   tên dày mọc dần, đất đổi màu khi đổi chủ, số lớn chỉ ở bước ngoặt, nhãn ngắn ngoài đường mũi tên);
   twist phải đổi bản đồ; mỗi nhịp một trạng thái hình mới, không đứng hình quá 3 giây; một điểm nhìn
   mỗi khung; chuyển động giới hạn (trượt, xoay, phóng, đổi mặt, rung, đổi màu); thu nhỏ cỡ feed vẫn
-  biết ai là ai; thumbnail vẽ riêng. QA chấm mục **visual**.
+  biết ai là ai; thumbnail vẽ riêng; cảnh mới dựng trong một khung (ở đâu, thời nào, phe nào) trên
+  nền màu phẳng, cắt cứng theo nhịp, zoom cắt cho câu chốt. QA chấm mục **visual**.
+- **Bóc tách video mẫu:** dùng rea-video trên máy chủ repo theo [docs/reference-breakdown.md](docs/reference-breakdown.md);
+  kết quả (VIDEO.md, report) bỏ vào `docs/references/` làm tài liệu nền.
 - Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story`.
 - Bản phân tích gốc trong [docs/references/](docs/references/) (OverSimplified, GeoGlobeTales,
   `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`, `oversimplified-cach-ve-tranh-chi-tiet.md`)
