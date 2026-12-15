@@ -9,7 +9,14 @@ test('the repository config sets the quality defaults for every title', () => {
   });
   assert.equal(q.grade.targetLuma, 55);
   assert.equal(q.narration.enabled, true);
+  assert.equal(q.narration.noVoiceCut, true);
   assert.equal(q.qa.minScore, 8);
+});
+
+test('NO_VOICE turns the music-only cut off or on for one run', () => {
+  assert.equal(loadQualityConfig({ env: { NO_VOICE: '0' } }).narration.noVoiceCut, false);
+  assert.equal(loadQualityConfig({ env: { NO_VOICE: '1' }, file: {} }).narration.noVoiceCut, true);
+  assert.equal(loadQualityConfig({ env: {}, file: {} }).narration.noVoiceCut, false);
 });
 
 test('environment variables override one run', () => {

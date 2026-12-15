@@ -53,6 +53,9 @@ export function loadQualityConfig({ env = process.env, file } = {}) {
     },
     narration: {
       enabled: tts === 'off' ? false : tts === 'on' ? true : config.narration?.enabled !== false,
+      // Also deliver <out>-no-voice.mp4 (music and effects only) beside the .srt,
+      // for a voice recorded by hand. NO_VOICE=0 or 1 overrides it for one run.
+      noVoiceCut: env.NO_VOICE === '0' ? false : env.NO_VOICE === '1' ? true : config.narration?.noVoiceCut === true,
     },
     qa: {
       minScore: Number(pick('OPUSCRAFT_QA_MIN', config.qa?.minScore ?? 8)),

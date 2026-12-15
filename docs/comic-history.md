@@ -32,7 +32,8 @@ are not used. A 45 s film takes about 4 minutes on 4 cores.
 10. `tools/qa-video.mjs --style comic-history --layout timeline.json --kit auto`:
    brightness against the paper band (`qa.brightness["comic-history"]` in
    `opuscraft.config.json`), length (43–65 s), the phone layout and the kit.
-11. With `NO_VOICE=1`: `audio.py --no-voice` mixes music and foley only (still dipping
+11. By default (`narration.noVoiceCut` in `opuscraft.config.json`; `NO_VOICE=0` skips it,
+   `NO_VOICE=1` forces it): `audio.py --no-voice` mixes music and foley only (still dipping
    where the lines go, so your own voice sits on top), at -20 LUFS, and writes
    `<out>-no-voice.mp4` beside the narrated cut. Pair it with `<out>.srt` and record
    the voice yourself.

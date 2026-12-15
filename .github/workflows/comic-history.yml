@@ -84,6 +84,7 @@ jobs:
           retention-days: 30
           path: |
             out/${{ steps.brief.outputs.name }}-comic-history.mp4
+            out/${{ steps.brief.outputs.name }}-comic-history-no-voice.mp4
             out/${{ steps.brief.outputs.name }}-contact.png
             out/${{ steps.brief.outputs.name }}-comic-history.srt
             out/${{ steps.brief.outputs.name }}-comic-history.kit.md
