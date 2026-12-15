@@ -46,7 +46,8 @@
     "Characters read like stickers on a phone: flat, a thick light outline (the puppet's card edge), a big face with one clear expression.",
     "Draw the map as a game board: one fixed colour per side for the whole film plus one neutral, thick arrows that grow along the attack, territory recolours when it changes hands, big numbers only at turning points, short labels kept off the arrow paths.",
     "One new visual state per beat and one main focal point per frame (a face, an arrow or a big number, never two at once); something always moves, and the twist changes the map.",
-    "Limited animation only: slide, rotate, scale, face swap, a small looping shake, recolour or a growing arrow. The motion lands on the narration's key word."
+    "Limited animation only: slide, rotate, scale, face swap, a small looping shake, recolour or a growing arrow. The motion lands on the narration's key word.",
+    "Set each new scene in one frame before the narration explains it: where, when and which side, shown by the side colour or flag, the uniform and one setting prop on a flat colour background with a ground strip. Cut hard between beats; zoom-cut to a face or detail for the punchline."
   ],
   "story": {
     "doc": "docs/references/o-cai-lang-nay-kham-pha.md",
