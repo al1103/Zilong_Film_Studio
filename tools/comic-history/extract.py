@@ -106,6 +106,12 @@ def assign(found):
     long_ = [c for c in rest if max(c['w'], c['h']) >= 1.6 * min(c['w'], c['h'])]
     bottom = sorted(long_, key=lambda c: -c['cy'])
     row = [c for c in bottom if bottom and same_row(c, bottom[0])]
+    # A bird's wing pieces are stubby, not long: take the whole bottom row
+    # (every piece in line with the leg) when it holds three pieces.
+    if len(row) < 3 and bottom:
+        line = [c for c in rest if same_row(c, bottom[0])]
+        if len(line) >= 3:
+            row = line
     if len(row) >= 3:
         for role, c in zip(LIMBS, sorted(row, key=lambda c: c['cx'])[:3]):
             roles[role] = c['n']
