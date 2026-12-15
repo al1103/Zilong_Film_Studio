@@ -9,7 +9,7 @@ pin positions) and OUT_DIR/debug.png (the sheet with every piece numbered).
 Roles: head_calm, head_angry, head_happy, head_shocked, hat, torso, upper_arm,
 forearm, leg. They are found from the layout sheets.py asks for: the four
 topmost round pieces are the heads (left to right), the biggest other piece is
-the torso, a wide piece is the hat, and the long pieces are the upper arm,
+the torso (of two similar pieces side by side, the right one), a wide piece is the hat, and the long pieces are the upper arm,
 forearm and leg (left to right on the bottom row, else by length). A missing
 hat is fine; missing heads reuse the calm head.
 
@@ -89,10 +89,16 @@ def assign(found):
     if not rest:
         return roles
     torso = max(rest, key=lambda c: c['area'])
+    # A tall hat (a shako) can be as big as the torso. When two pieces of a
+    # similar size share the middle row, the sheet's layout puts the hat on
+    # the left and the torso on the right.
+    twin = [c for c in rest if c is not torso and same_row(c, torso) and c['area'] >= 0.6 * torso['area']]
+    if twin:
+        torso = max([torso] + twin, key=lambda c: c['cx'])
     roles['torso'] = torso['n']
     rest.remove(torso)
     lowest = max(rest, key=lambda c: c['cy']) if rest else None
-    wide = [c for c in rest if c['w'] >= 0.9 * c['h'] and not same_row(c, lowest)]
+    wide = [c for c in rest if (c['w'] >= 0.9 * c['h'] or same_row(c, torso)) and not same_row(c, lowest)]
     if wide:
         hat = min(wide, key=lambda c: c['cy'])
         roles['hat'] = hat['n']
@@ -179,7 +185,13 @@ def pins(role, part):
     if role.startswith('head'):
         return {'neck': [rows_x(a, bot - 0.15 * h, bot), bot - 0.06 * h], 'crown': [rows_x(a, top, top + 0.2 * h), top + 0.14 * h]}
     if role == 'hat':
-        return {'base': [rows_x(a, bot - 0.2 * h, bot), bot - 0.18 * h]}
+        # A chin strap hangs below the hat as a thin loop: the hat sits on the
+        # head by its solid part, the lowest row at least half as wide as the hat.
+        fill = (a > 128).sum(axis=1)
+        solid = np.nonzero(fill >= 0.5 * fill.max())[0] if fill.max() else []
+        sb = float(solid.max()) if len(solid) else bot
+        hs = sb - top
+        return {'base': [rows_x(a, sb - 0.2 * hs, sb), sb - 0.18 * hs]}
     if role == 'torso':
         ys_ = top + 0.17 * h
         l, r = span_x(a, ys_)

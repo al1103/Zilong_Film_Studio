@@ -48,8 +48,14 @@ export function briefSchema(vocab = briefVocabulary()) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['brief', 'beats'],
+    required: ['brief', 'beats', 'publish'],
     properties: {
+      publish: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['title', 'description', 'tags', 'thumbnails'],
+        properties: { title: text, description: text, tags: list, thumbnails: list },
+      },
       brief: {
         type: 'object',
         additionalProperties: false,
@@ -105,7 +111,7 @@ export function buildPrompt(title, { beats = 7, language, rules = loadRetentionR
     `For each beat:`,
     `- role: "hook" for beat 1, "payoff" for the last beat, exactly one "twist" between ${rules.twist.at[0] * 100}% and ${rules.twist.at[1] * 100}% of the narration, and "reveal" for the rest.`,
     `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
-    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the paradox or question; each reveal or twist is ${revealWords} words; the payoff ends with a question to the viewer. Together the narration tells the whole story from start to finish.`,
+    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the paradox or question; each reveal or twist is ${revealWords} words; the payoff ends on a punchline whose last sentence repeats a key word of the hook, so the video loops back to its start. Together the narration tells the whole story from start to finish.`,
     '- focus: 2 or 3 short keywords for the beat.',
     '- categories: 1 to 3 motion categories from the allowed list; the first beat includes "opening" and the last includes "outro".',
     '- researchQuery and imageQuery: short English search phrases that find a matching Wikipedia article and a Wikimedia Commons image.',
@@ -114,6 +120,8 @@ export function buildPrompt(title, { beats = 7, language, rules = loadRetentionR
     'Only state facts that are well established. Use dates, names and numbers only where you are sure of them, and leave a detail out rather than guess. Do not cite or invent sources or URLs.',
     '',
     'Pick the brief subject, archetype and energy that fit the story.',
+    '',
+    `publish: the kit for posting it, in ${spoken}: a title, a two-sentence description, 5 to 8 tags, and exactly 3 thumbnail texts of 2 to 4 words each (for the hook, the twist and the payoff) that add something the title does not say.`,
   ].join('\n');
 }
 
@@ -136,6 +144,14 @@ export function toScript(title, generated) {
     title,
     brief: { ...generated.brief, rhythm: 'vo', shot: 4, format: '9:16', vertical: true },
     beats,
+    ...(generated.publish ? {
+      publish: {
+        title: generated.publish.title.trim(),
+        description: generated.publish.description.trim(),
+        tags: generated.publish.tags.map((tag) => tag.trim()).filter(Boolean).slice(0, 12),
+        thumbnails: generated.publish.thumbnails.slice(0, 3).map((text) => ({ text: text.trim() })),
+      },
+    } : {}),
   };
 }
 

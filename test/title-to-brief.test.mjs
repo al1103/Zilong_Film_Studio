@@ -56,6 +56,15 @@ test('prompt picks the narration language from the title', () => {
   assert.match(buildPrompt('How rockets land'), /in English/);
 });
 
+test('the publishing kit comes through to the script', () => {
+  const script = toScript('Điện Biên Phủ', { ...good, publish: { title: ' The valley ', description: 'Two lines.', tags: ['history', ' '], thumbnails: ['Hills win', 'The siege', 'Fifty six days'] } });
+  assert.equal(script.publish.title, 'The valley');
+  assert.deepEqual(script.publish.tags, ['history']);
+  assert.deepEqual(script.publish.thumbnails.map((t) => t.text), ['Hills win', 'The siege', 'Fifty six days']);
+  assert.ok(briefSchema().required.includes('publish'));
+  assert.match(buildPrompt('How rockets land'), /3 thumbnail texts/);
+});
+
 test('a generated brief passes the analyzer', () => {
   const script = toScript('Điện Biên Phủ', good);
   assert.equal(script.brief.vertical, true);
@@ -101,6 +110,6 @@ test('generateBrief retries when the brief breaks the retention rules', async ()
   const client = fakeClient([message(noQuestion), message(good)]);
   const script = await generateBrief('Điện Biên Phủ', { client, log: () => {} });
   assert.equal(client.calls.length, 2);
-  assert.match(client.calls[1].messages[0].content, /end with a question/);
+  assert.match(client.calls[1].messages[0].content, /loop back to the hook/);
   assert.equal(script.beats[0].role, 'hook');
 });

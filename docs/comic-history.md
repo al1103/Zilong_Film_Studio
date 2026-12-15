@@ -26,8 +26,52 @@ are not used. A 45 s film takes about 4 minutes on 4 cores.
 6. `tools/comic-history/audio.py`: score and foley from the timeline, ducked under the voice.
 7. `tools/comic-history/loudness.sh`: brings the mix to -14 LUFS.
 8. `grade.sh` with `STYLE=comic-history` (no exposure lift; the paper stays pale).
-9. `tools/qa-video.mjs --style comic-history`: brightness is scored against the
-   paper band (`qa.brightness["comic-history"]` in `opuscraft.config.json`).
+9. `tools/comic-history/kit.py`: the publishing kit beside the MP4: `<out>.srt`
+   (captions as shown, for a voice you record yourself), `<out>.kit.md` (title,
+   description, tags) and `<out>-thumb-1..3.png` (a frame with 2–4 big words).
+10. `tools/qa-video.mjs --style comic-history --layout timeline.json --kit auto`:
+   brightness against the paper band (`qa.brightness["comic-history"]` in
+   `opuscraft.config.json`), length (43–65 s), the phone layout and the kit.
+
+## Made for phones (Shorts lessons)
+
+The defaults follow `docs/retention-rules.md` rules 11–17:
+
+- Captions are one line in a bigger box (56 px) at 74.5% of the height, above the
+  title and buttons at the bottom.
+- Map words are 1.2x bigger (never under 30 px) with a paper halo; towns and pins
+  are bigger; country borders are thicker. A patch label shrinks to fit its patch.
+- A colour key (each side's swatch and name) sits at the top right for the whole
+  film. Turn it off with `"comic": {"legend": false}`.
+- Numbers, stamps and the closing title are nudged, while they are read, to stay
+  above the caption and left of the like/comment rail (`safeZone` in
+  `shotcraft/retention-rules.json`). A pin whose card would run under the rail turns
+  its card to the left (`"label": "left"` forces that). `"comic": {"safeZone": false}`
+  turns the nudging off.
+- `render.py ... --layout` writes `timeline.json` with a `layout` report and stops
+  before drawing: cards still in the bottom zone or the rail, cards that cover each
+  other, and the smallest card text on screen. QA scores it.
+- A `number` event takes `compare`, an everyday comparison drawn under the number
+  (`"compare": "about a full Wembley Stadium"`). Every number from 1,000 up needs one.
+
+### Publishing kit and series
+
+```jsonc
+"publish": {
+  "title": "Six minutes at Midway",
+  "description": "Two sentences.",
+  "tags": ["midway", "ww2", "shorts"],
+  "thumbnails": [{"text": "4 carriers vs 3"}, {"text": "From high above", "at": 30.5}, {"text": "The war turned"}]
+},
+"series": {"kind": "battle", "era": "modern", "subject": "Pacific War", "lang": "en"}
+```
+
+Thumbnails are frames from the hook, the twist and the payoff (or `at` seconds)
+with 2–4 words in a big card; without `publish` the film's own number pairs and
+stamps are used. A thumbnail text that mostly repeats the title is reported.
+`node tools/series-check.mjs a.json b.json c.json` checks a run of briefs in
+publishing order: no same subject, or same era and kind, back to back; no more
+than two of a kind in a row; one language.
 
 ## Voice
 
@@ -83,8 +127,8 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 | `do` | fields |
 |---|---|
 | `tag`, `slip` | `text` (year tag; small paper slip) |
-| `number` | `text`, `sub`, `where` |
-| `pin`, `stamp` | `text`, `where`, `size` |
+| `number` | `text`, `sub`, `where`, `compare` |
+| `pin`, `stamp` | `text`, `where`, `size`; a pin also `label` (`left`) |
 | `title` | `text`, `sub`, `y` |
 | `patch` | `poly`, `side`, `label`, `labelSize` |
 | `band` | `path`, `widthKm`, `side`, `label` |
@@ -174,7 +218,7 @@ gh run download <run-id>                                                # the ar
 
 Or from the Actions tab: comic-history film > Run workflow. A 45 s film takes
 about 10–15 minutes. The artifact `<name>-comic-history` (kept 30 days) holds the
-MP4, a contact sheet (`<name>-contact.png`, every 30th frame), the character
+MP4, its `.srt`, `.kit.md` and three thumbnails, a contact sheet (`<name>-contact.png`, every 30th frame), the character
 sheets and prompts, each puppet's `debug.png` and `timeline.json`. The log says
 only whether the key is set; GitHub masks the value.
 
@@ -182,6 +226,8 @@ only whether the key is set; GitHub masks the value.
 
 - Puppets need an image generator (Gemini key or your own sheets); without one
   the film has none, rather than code-drawn stand-ins.
+- Gemini's free tier gives the image model no quota (HTTP 429, limit 0): the key's
+  Google project needs billing on, or draw the sheets in another app.
 - No speech bubbles; fonts are open stand-ins (`tools/comic-history/fonts/README.md`).
 - Coastlines and borders are modern (Natural Earth); old borders are drawn as patches.
 

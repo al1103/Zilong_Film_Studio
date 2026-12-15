@@ -16,7 +16,9 @@ puppets on the map. Without a rig for a side its puppet events are skipped: the
 guide forbids stand-in puppets drawn in code, so nothing is drawn in their place.
 
 Usage:
-  python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--puppets DIR] [--only 0,30] [--every N] [--missing]
+  python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--puppets DIR] [--only 0,30] [--every N] [--missing] [--layout]
+--layout writes timeline.json with the phone layout report (safe zones, overlaps,
+smallest text) and stops before drawing frames.
 BRIEF is the narrated brief (beats carry durationSeconds and narrationSeconds,
 see tools/narrate-brief.mjs) with a "comic" section; docs/comic-history.md
 describes it. OUT_DIR gets frames/frame-00001.png ... and timeline.json, which
@@ -37,6 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from puppet import Puppet, has_rig, pose_at  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
 FPS = 30
 W, H = 1080, 1920
 S = 1.15                                   # world px per screen px at 1:1: room for a slow push
@@ -62,6 +65,14 @@ NUM_B = 'OldStandard-Bold.ttf'
 NUM_R = 'OldStandard-Regular.ttf'
 NUM_I = 'OldStandard-Italic.ttf'
 _fonts = {}
+# Phone legibility (Shorts lessons, shotcraft/retention-rules.json safeZone): map words are
+# printed bigger, never under LABEL_MIN, with a paper halo so they read on any fill.
+LABEL_SCALE = 1.2
+LABEL_MIN = 30
+HALO = 0.09                                 # halo width as a share of the font size
+CAPTION_Y = 0.745                           # caption centre, above the bottom 20% (buttons, title)
+CAPTION_SIZE = 56
+CAPTION_CLEAR = 0.04                        # cards end this far above the caption centre
 
 
 def font(name, size, scale=S):
@@ -134,13 +145,22 @@ def text_width(text, f, track=0.0, size=0):
     return sum(d.textlength(c, font=f) for c in text) + track * size * S * max(0, len(text) - 1)
 
 
-def tracked(d, text, centre, size, face=SC, track=0.14, fill=INK, anchor='m'):
-    """Engraved small caps, tracked out, pure ink: no outline, glow or shadow."""
+def map_size(size):
+    """A printed map word's size for a phone screen."""
+    return max(LABEL_MIN, round(size * LABEL_SCALE))
+
+
+def tracked(d, text, centre, size, face=SC, track=0.14, fill=INK, anchor='m', halo=False):
+    """Engraved small caps, tracked out, in ink; with halo, a paper rim so the word reads on any fill."""
     f = font(face, size)
     total = text_width(text, f, track, size)
     x = centre[0] - total / 2 if anchor == 'm' else centre[0]
+    sw = max(2, int(size * S * HALO)) if halo else 0
     for c in text:
-        d.text((x, centre[1]), c, font=f, fill=fill, anchor='lm')
+        if sw:
+            d.text((x, centre[1]), c, font=f, fill=fill, anchor='lm', stroke_width=sw, stroke_fill=PAPER)
+        else:
+            d.text((x, centre[1]), c, font=f, fill=fill, anchor='lm')
         x += d.textlength(c, font=f) + track * size * S
     return total
 
@@ -245,7 +265,8 @@ def polygons(geom):
 def print_labels(d, proj, panel):
     for item in panel.get('labels', []):
         text, size, at = item[0], item[1], item[2]
-        tracked(d, text.upper(), proj(at), size, track=0.16 if size > 40 else 0.1)
+        size = map_size(size)
+        tracked(d, text.upper(), proj(at), size, track=0.16 if size > 40 else 0.1, halo=True)
 
 
 def print_towns(d, proj, panel):
@@ -256,13 +277,14 @@ def print_towns(d, proj, panel):
         r = 7 * S
         d.ellipse((x - r, y - r, x + r, y + r), fill=PAPER, outline=INK, width=int(2 * S))
         d.ellipse((x - r / 3, y - r / 3, x + r / 3, y + r / 3), fill=INK)
-        f = font(SC, 34)
+        f = font(SC, map_size(34))
+        halo = dict(fill=INK, stroke_width=max(2, int(f.size * HALO)), stroke_fill=PAPER)
         if where == 'above':
-            d.text((x - 14 * S, y - 6 * S), name.upper(), font=f, fill=INK, anchor='rb')
+            d.text((x - 14 * S, y - 6 * S), name.upper(), font=f, anchor='rb', **halo)
         elif where == 'right':
-            d.text((x + 14 * S, y), name.upper(), font=f, fill=INK, anchor='lm')
+            d.text((x + 14 * S, y), name.upper(), font=f, anchor='lm', **halo)
         else:
-            d.text((x - 14 * S, y + 12 * S), name.upper(), font=f, fill=INK, anchor='ra')
+            d.text((x - 14 * S, y + 12 * S), name.upper(), font=f, anchor='ra', **halo)
 
 
 def map_furniture(d, proj, panel):
@@ -322,7 +344,7 @@ def build_atlas(panel, proj, region, seed):
             d.text((x + 8 * S, y - 26 * S), f'{lat:g}°', font=font(NUM_R, 22), fill=INK)
         lat += step
     for ring in outlines:
-        d.line(ring + ring[:1], fill=INK, width=max(1, int(1.6 * S)))
+        d.line(ring + ring[:1], fill=INK, width=max(2, int(2.4 * S)))
     print_labels(d, proj, panel)
     print_towns(d, proj, panel)
     map_furniture(d, proj, panel)
@@ -449,14 +471,24 @@ def slip(text, seed, size=44):
     return card((text_width(text, f) / S + 70, 80), draw, seed)
 
 
-def big_number(text, sub, seed):
+def big_number(text, sub, seed, compare=None):
+    """A big number card; 'compare' adds one everyday scale line under it
+    (docs/retention-rules.md: every big number gets a comparison)."""
     f = font(NUM_B, 92)
+    fc = font(NUM_I, 34)
+    base = 160 if sub else 130
+    h_ = base + (62 if compare else 0)
+    w_ = max(text_width(text, f) / S, 220, (text_width(compare, fc) / S + 30) if compare else 0) + 70
 
     def draw(d, w, h):
-        d.text((w / 2, h * 0.40), text, font=f, fill=INK, anchor='mm')
+        top = base * S
+        d.text((w / 2, top * 0.40), text, font=f, fill=INK, anchor='mm')
         if sub:
-            tracked(d, sub.upper(), (w / 2, h * 0.80), 26, track=0.18)
-    return card((max(text_width(text, f) / S, 220) + 70, 160 if sub else 130), draw, seed)
+            tracked(d, sub.upper(), (w / 2, top * 0.80), 26, track=0.18)
+        if compare:
+            d.line((w * 0.1, top + 4 * S, w * 0.9, top + 4 * S), fill=INK, width=int(2 * S))
+            d.text((w / 2, top + 32 * S), compare, font=fc, fill=INK, anchor='mm')
+    return card((w_, h_), draw, seed)
 
 
 def stamp_sprite(text, size=66):
@@ -473,15 +505,21 @@ def stamp_sprite(text, size=66):
     return img.rotate(-6, expand=True, resample=Image.BICUBIC)
 
 
-def pin_sprite(label, seed):
-    f = font(SC, 40)
+def pin_sprite(label, seed, left=False):
+    """A brass pin with its label card to the right (or, with left, to the left) of the pin."""
+    f = font(SC, 44)
     tw = text_width(label, f)
     w, h = int(70 * S + tw + 40 * S), int(80 * S)
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle((46 * S, 14 * S, w - 1, h - 14 * S), fill=CARD + (255,), outline=INK + (255,), width=int(2.5 * S))
-    d.text((66 * S, h / 2), label, font=f, fill=INK, anchor='lm')
-    cx, r = 40 * S, 22 * S
+    if left:
+        d.rectangle((0, 14 * S, w - 46 * S, h - 14 * S), fill=CARD + (255,), outline=INK + (255,), width=int(2.5 * S))
+        d.text((20 * S, h / 2), label, font=f, fill=INK, anchor='lm')
+        cx, r = w - 40 * S, 22 * S
+    else:
+        d.rectangle((46 * S, 14 * S, w - 1, h - 14 * S), fill=CARD + (255,), outline=INK + (255,), width=int(2.5 * S))
+        d.text((66 * S, h / 2), label, font=f, fill=INK, anchor='lm')
+        cx, r = 40 * S, 22 * S
     d.ellipse((cx - r, h / 2 - r, cx + r, h / 2 + r), fill=BRASS + (255,), outline=INK + (255,), width=int(2.5 * S))
     d.ellipse((cx - r * 0.55, h / 2 - r * 0.6, cx - r * 0.05, h / 2 - r * 0.1), fill=(236, 214, 150, 255))
     return textured(img, seed), (cx, h / 2)
@@ -527,7 +565,10 @@ def patch_sprite(poly, colour, seed, label=None, label_size=34, dash=True, label
         else:
             cx = sum(p[0] for p in local) / len(local)
             cy = sum(p[1] for p in local) / len(local)
-        tracked(d, label.upper(), (cx, cy), label_size, track=0.18)
+        size = map_size(label_size)
+        while size > label_size and text_width(label.upper(), font(SC, size), 0.18, size) > w - 2 * pad:
+            size -= 2                            # a narrow patch keeps its word inside
+        tracked(d, label.upper(), (cx, cy), size, track=0.18, halo=True)
     img.putalpha(m)
     return textured(img, seed), (x0, y0)
 
@@ -856,13 +897,14 @@ class Film:
                 stack.append(e['sprite'].height)
                 e['xy'] = (80 * S, y)
             elif kind == 'number':
-                e['sprite'] = big_number(e['text'], e.get('sub'), e['seed'])
+                e['sprite'] = big_number(e['text'], e.get('sub'), e['seed'], e.get('compare'))
                 x, y = proj(e['where'])
                 e['xy'] = (x - e['sprite'].width / 2, y - e['sprite'].height / 2)
             elif kind == 'pin':
-                e['sprite'], anchor = pin_sprite(e['text'].upper(), e['seed'])
+                e['sprite'], anchor = pin_sprite(e['text'].upper(), e['seed'], e.get('label') == 'left')
                 x, y = proj(e['where'])
                 e['xy'] = (x - anchor[0], y - anchor[1])
+                e['pinned'] = (x, y)
             elif kind == 'stamp':
                 e['sprite'] = stamp_sprite(e['text'].upper(), e.get('size', 66))
                 x, y = proj(e['where'])
@@ -894,7 +936,81 @@ class Film:
                 target = self.by_id[e['target']]
                 e['pieces'] = tear_pieces(target['sprite'], int(e.get('pieces', 3)), e['seed'], e.get('across', False))
         self.scissors = {k: scissors_sprite(k) for k in (4, 22)}
+        self.keep_safe()
         self.world = self.build_world()
+
+    SAFE_KINDS = ('number', 'stamp', 'title')
+
+    def in_rail(self, e, right, rail):
+        """Does the card run under the right button rail while it is read?"""
+        x0, y0 = self.P[e['panel']]
+        for ts in (e['t'] + 0.5, e['t'] + 1.5, e['t'] + 2.5):
+            ts = min(ts, self.end - 0.05)
+            if self.pull and ts >= self.pull[0]:
+                continue
+            cx, cy, h = self.camera(ts)
+            w = h * W / H
+            k = W / w
+            bx = (x0 + e['xy'][0] - (cx - w / 2)) * k
+            by = (y0 + e['xy'][1] - (cy - h / 2)) * k
+            bw, bh = e['sprite'].width * k, e['sprite'].height * k
+            if bx < W and bx + bw > W * right and by + bh > H * rail[0] and by < H * rail[1]:
+                return True
+        return False     # free cards: a small nudge keeps their meaning
+
+    def keep_safe(self, rules=None):
+        """Nudge free cards (numbers, stamps, the end title) so that, while they are read, they sit above
+        the bottom zone and left of the button rail (shotcraft/retention-rules.json safeZone). Pins stay
+        on their places; the layout report flags them instead."""
+        if rules is None:
+            rules = json.load(open(RULES_PATH)) if os.path.exists(RULES_PATH) else {}
+        zone = rules.get('safeZone', {})
+        bottom, right = zone.get('bottom', 0.8), zone.get('right', 0.88)
+        rail = zone.get('rightRail', [0.45, 0.85])
+        top, margin = 0.13, 24                        # under the colour key; off the screen edge
+        bottom = min(bottom, CAPTION_Y - CAPTION_CLEAR)  # cards stay clear of the caption box too
+        if self.brief['comic'].get('safeZone') is False:
+            return
+        for e in self.events:
+            if e['do'] == 'pin' and 'label' not in e and self.in_rail(e, right, rail):
+                e['sprite'], anchor = pin_sprite(e['text'].upper(), e['seed'], True)
+                e['xy'] = (e['pinned'][0] - anchor[0], e['pinned'][1] - anchor[1])
+                e['flipped'] = True
+        for e in self.events:
+            if e['do'] not in self.SAFE_KINDS or 'sprite' not in e:
+                continue
+            x0, y0 = self.P[e['panel']]
+            ex, ey = e['xy']
+            dxp = dyp = 0.0                           # the nudge, in panel px
+            for ts in (e['t'] + 0.5, e['t'] + 1.5, e['t'] + 2.5):
+                ts = min(ts, self.end - 0.05)
+                if self.pull and ts >= self.pull[0]:
+                    ts = max(e['t'], self.pull[0] - 0.1)
+                cx, cy, h = self.camera(ts)
+                w = h * W / H
+                k = W / w
+                sw, sh = e['sprite'].width * k, e['sprite'].height * k
+                bx, by = (x0 + ex + dxp - (cx - w / 2)) * k, (y0 + ey + dyp - (cy - h / 2)) * k
+                if bx + sw < 0 or bx > W or by + sh < 0 or by > H:
+                    continue
+                dx = dy = 0.0
+                if by + sh > H * bottom - 6:
+                    dy = H * bottom - 6 - (by + sh)
+                if by + dy < H * top:
+                    dy = H * top - by
+                if bx + sw > W * right - 6 and by + dy + sh > H * rail[0] and by + dy < H * rail[1]:
+                    dx = W * right - 6 - (bx + sw)
+                if bx + dx < margin:
+                    dx = margin - bx
+                dxp += dx / k
+                dyp += dy / k
+            if dxp or dyp:
+                dx, dy = dxp, dyp
+                k = 1
+                nx = min(max(ex + dx / k, 0), PW - e['sprite'].width)
+                ny = min(max(ey + dy / k, 0), PH - e['sprite'].height)
+                e['xy'] = (nx, ny)
+                e['nudged'] = [round(dx), round(dy)]
 
     def rig_puppet(self, e, proj):
         """A puppet event: feet at 'where', acts over time, hops in at 'at' and out at 'until'."""
@@ -1150,6 +1266,7 @@ class Film:
                 y = rng.uniform(0, H)
                 x = rng.uniform(-200, W)
                 d.line([(x, y), (x + rng.uniform(200, 600) * amount, y)], fill=INK, width=int(rng.uniform(2, 5)))
+        self.legend(out, t)
         self.caption(out, t)
         out.save(os.path.join(frames_dir, f'frame-{i + 1:05d}.png'), compress_level=1)
         return i
@@ -1157,30 +1274,145 @@ class Film:
     _caps = {}
 
     def caption(self, out, t):
-        """Narration in a pale-yellow caption box, ink border, bottom centre, one line."""
+        """Narration in a pale-yellow caption box, ink border, low centre above the button zone, one line."""
         for a, b, text in self.captions:
             if a <= t < b:
                 if text not in self._caps:
-                    f = ImageFont.truetype(os.path.join(FONTS, NUM_R), 50)
+                    size = CAPTION_SIZE
+                    f = ImageFont.truetype(os.path.join(FONTS, NUM_R), size)
                     tw = ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f)
-                    img = Image.new('RGB', (int(tw + 64), 96), CARD)
+                    while tw + 72 > W * 0.86 and size > 40:      # one line, never wider than the safe width
+                        size -= 2
+                        f = ImageFont.truetype(os.path.join(FONTS, NUM_R), size)
+                        tw = ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f)
+                    bh = int(size * 1.9)
+                    img = Image.new('RGB', (int(tw + 72), bh), CARD)
                     d = ImageDraw.Draw(img)
-                    d.rectangle((0, 0, img.width - 1, 95), outline=INK, width=4)
-                    d.text((img.width / 2, 50), text, font=f, fill=INK, anchor='mm')
+                    d.rectangle((0, 0, img.width - 1, bh - 1), outline=INK, width=4)
+                    d.text((img.width / 2, bh / 2 + 2), text, font=f, fill=INK, anchor='mm')
                     self._caps[text] = textured(img, sum(map(ord, text)) % 1000, 0.4)
                 cimg = self._caps[text]
                 s = 1 + spring(t - a, 0.05, 3.0, 7)
                 if s != 1:
                     cimg = cimg.resize((int(cimg.width * s), int(cimg.height * s)), Image.BICUBIC)
-                x, y = int(W / 2 - cimg.width / 2), int(1690 - cimg.height / 2)
+                x, y = int(W / 2 - cimg.width / 2), int(H * CAPTION_Y - cimg.height / 2)
                 sh = Image.new('L', (cimg.width + 24, cimg.height + 24), 0)
                 ImageDraw.Draw(sh).rectangle((12, 12, cimg.width + 12, cimg.height + 12), fill=110)
                 out.paste((40, 30, 22), (x - 8, y - 8), sh.filter(ImageFilter.GaussianBlur(3)))
                 out.paste(cimg, (x, y))
                 return
 
+    _legend = None
+
+    def legend(self, out, t):
+        """One fixed colour key for the whole film (side swatch + name), top right, under the app bar."""
+        sides = self.brief['comic'].get('sides', {})
+        if not self.brief['comic'].get('legend', True) or len(sides) < 2:
+            return
+        if t < self.B[0] + 0.8 or (self.pull and t >= self.pull[0]):
+            return
+        if self._legend is None:
+            f = ImageFont.truetype(os.path.join(FONTS, SC), 40)
+            items = [(side_colour(k), str(v.get('name', k)).upper()) for k, v in sides.items()]
+            sw, gap, pad = 34, 34, 22
+            meas = ImageDraw.Draw(Image.new('L', (1, 1)))
+            widths = [sw + 12 + meas.textlength(name, font=f) for _, name in items]
+            w, h = int(sum(widths) + gap * (len(items) - 1) + pad * 2), 70
+            img = Image.new('RGB', (w, h), CARD)
+            d = ImageDraw.Draw(img)
+            d.rectangle((0, 0, w - 1, h - 1), outline=INK, width=3)
+            x = pad
+            for (col, name), wd in zip(items, widths):
+                d.rectangle((x, h / 2 - sw / 2, x + sw, h / 2 + sw / 2), fill=col, outline=INK, width=3)
+                d.text((x + sw + 12, h / 2 + 1), name, font=f, fill=INK, anchor='lm')
+                x += wd + gap
+            self._legend = textured(img, 7, 0.4)
+        img = self._legend
+        out.paste(img, (int(W * 0.96 - img.width), int(H * 0.075)))
+
+    # -------------------------------------------------------------- layout report
+    READ_KINDS = {'number': lambda e: 92, 'pin': lambda e: 44, 'stamp': lambda e: e.get('size', 66),
+                  'slip': lambda e: 44, 'tag': lambda e: 60, 'title': lambda e: 80}
+
+    def layout_report(self, rules):
+        """Where each text card sits on the phone screen while it is read (0.5-2.5 s after it lands):
+        cards in the bottom zone or the right button rail, cards that cover each other, and the smallest
+        word on screen. Transitions and the closing pullback are left out."""
+        zone = rules.get('safeZone', {})
+        bottom, right = zone.get('bottom', 0.8), zone.get('right', 0.88)
+        rail = zone.get('rightRail', [0.45, 0.85])
+        min_px = zone.get('minLabelPx', 30)
+        card_bottom = min(bottom, CAPTION_Y - CAPTION_CLEAR)
+        issues, smallest = [], None
+
+        def screen_box(e, ts):
+            cx, cy, h = self.camera(ts)
+            w = h * W / H
+            x0, y0 = self.P[e['panel']]
+            ex, ey = e['xy']
+            k = W / w
+            box = ((x0 + ex - (cx - w / 2)) * k, (y0 + ey - (cy - h / 2)) * k,
+                   (x0 + ex + e['sprite'].width - (cx - w / 2)) * k, (y0 + ey + e['sprite'].height - (cy - h / 2)) * k)
+            return box, k
+
+        def steady(ts):
+            if self.pull and ts >= self.pull[0] - 0.1:
+                return False
+            if self.whip_amount(ts)[0] > 0:
+                return False
+            step = next(p for p in reversed(self.plan) if ts >= p['t0'] or p is self.plan[0])
+            return ts - step['t0'] > 0.75 or step['enter'] in ('stay', 'cut')
+
+        def on_screen(b):
+            return b[2] > 0 and b[0] < W and b[3] > 0 and b[1] < H
+
+        shown = {}
+        for e in self.events:
+            if e['do'] not in self.READ_KINDS or 'sprite' not in e:
+                continue
+            label = e.get('text', e['do'])
+            for ts in (e['t'] + 0.5, e['t'] + 1.5, e['t'] + 2.5):
+                if ts >= self.end or not steady(ts):
+                    continue
+                b, k = screen_box(e, ts)
+                if not on_screen(b):
+                    continue
+                shown.setdefault(round(ts * 2) / 2, []).append((e, b))
+                px = self.READ_KINDS[e['do']](e) * S * k
+                if e['do'] != 'title':
+                    smallest = px if smallest is None else min(smallest, px)
+                if b[3] > H * card_bottom + 4:
+                    issues.append({'kind': 'bottom', 'event': label, 't': round(ts, 2),
+                                   'text': f'"{label}" reaches {b[3] / H:.0%} of the height at {ts:.1f}s: keep cards above {card_bottom:.0%} (caption, buttons and title)'})
+                    break
+                if b[2] > W * right + 4 and b[3] > H * rail[0] and b[1] < H * rail[1]:
+                    issues.append({'kind': 'right', 'event': label, 't': round(ts, 2),
+                                   'text': f'"{label}" runs under the like/comment buttons at {ts:.1f}s: keep cards left of {right:.0%} of the width'})
+                    break
+        seen = set()
+        for ts, items in sorted(shown.items()):
+            for i in range(len(items)):
+                for j in range(i + 1, len(items)):
+                    (a, ba), (c, bc) = items[i], items[j]
+                    if a is c or a['panel'] != c['panel']:
+                        continue
+                    iw = min(ba[2], bc[2]) - max(ba[0], bc[0])
+                    ih = min(ba[3], bc[3]) - max(ba[1], bc[1])
+                    if iw <= 0 or ih <= 0:
+                        continue
+                    small = min((ba[2] - ba[0]) * (ba[3] - ba[1]), (bc[2] - bc[0]) * (bc[3] - bc[1]))
+                    key = (id(a), id(c))
+                    if iw * ih > 0.2 * small and key not in seen:
+                        seen.add(key)
+                        issues.append({'kind': 'overlap', 't': ts, 'event': a.get('text', a['do']),
+                                       'text': f'"{a.get("text", a["do"])}" and "{c.get("text", c["do"])}" cover each other at {ts:.1f}s'})
+        if smallest is not None and smallest < min_px:
+            issues.append({'kind': 'small', 'text': f'the smallest card text is {smallest:.0f}px on screen: keep it at {min_px}px or more'})
+        return {'issues': issues, 'smallestTextPx': None if smallest is None else round(smallest, 1),
+                'captionY': CAPTION_Y, 'cardBottom': card_bottom, 'safeZone': {'bottom': bottom, 'right': right, 'rightRail': rail}}
+
     def timeline(self):
-        keep = ('do', 't', 't_end', 'panel', 'side', 'big', 'id', 'beat', 'advance', 'act_times', 'hop')
+        keep = ('do', 't', 't_end', 'panel', 'side', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped')
         return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
                 'pull': self.pull, 'captions': self.captions,
                 'transitions': [{'t': s['t0'], 'enter': s['enter']} for s in self.plan],
@@ -1215,7 +1447,15 @@ def main(argv):
     FILM = Film(brief, chunks, region, flag('--puppets'))
     FILM.build()
     FILM.SHAKES = FILM.shakes()
-    json.dump(FILM.timeline(), open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
+    timeline = FILM.timeline()
+    rules = json.load(open(RULES_PATH)) if os.path.exists(RULES_PATH) else {}
+    timeline['layout'] = FILM.layout_report(rules)
+    for issue in timeline['layout']['issues']:
+        print(f"[comic-history] layout: {issue['text']}", file=sys.stderr)
+    json.dump(timeline, open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
+    if '--layout' in argv:                      # the phone layout check only, no frames
+        print(json.dumps({'layout': timeline['layout']}))
+        return 0
     frames = list(range(FILM.frames))
     if flag('--only'):
         frames = [int(x) for x in flag('--only').split(',')]

@@ -43,7 +43,8 @@ STYLE = (
     'out with scissors: flat printed colours in a warm, muted print palette, a thin warm-black ink outline, '
     'a little paper texture. Comic proportions: an oversized round head, a short body. '
     'No text, no letters, no numbers, no flags, no emblems or political symbols, no brass pins, '
-    'no assembled figure. The character personifies a country or an army, not any real person.'
+    'no assembled figure. No green anywhere on the character (green is keyed out with the background). '
+    'The character personifies a country or an army, not any real person.'
 )
 
 
