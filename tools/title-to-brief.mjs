@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { narrationLanguage } from '../src/briefVideoUtils.js';
-import { BEAT_ROLES, checkBriefRetention, loadRetentionRules, promptRules } from './retention-rules.mjs';
+import { BEAT_ROLES, STORY_TAGS, checkBriefRetention, loadRetentionRules, promptRules } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_MODEL = 'claude-opus-5-5';
@@ -48,8 +48,9 @@ export function briefSchema(vocab = briefVocabulary()) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['brief', 'beats', 'publish'],
+    required: ['premise', 'brief', 'beats', 'publish'],
     properties: {
+      premise: text,
       publish: {
         type: 'object',
         additionalProperties: false,
@@ -71,9 +72,10 @@ export function briefSchema(vocab = briefVocabulary()) {
         items: {
           type: 'object',
           additionalProperties: false,
-          required: ['role', 'title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
+          required: ['role', 'story', 'title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
           properties: {
             role: { type: 'string', enum: BEAT_ROLES },
+            story: { type: 'string', enum: ['none', ...STORY_TAGS] },
             title: text,
             narration: text,
             focus: list,
@@ -108,10 +110,13 @@ export function buildPrompt(title, { beats = 7, language, rules = loadRetentionR
     'Follow the house retention rules (docs/retention-rules.md):',
     ...promptRules(rules),
     '',
+    `premise: the video's one rule or paradox as a plain statement of fact, one sentence of at most ${rules.story?.premiseMaxWords || 20} words, in ${spoken}; the hook states it.`,
+    '',
     `For each beat:`,
     `- role: "hook" for beat 1, "payoff" for the last beat, exactly one "twist" between ${rules.twist.at[0] * 100}% and ${rules.twist.at[1] * 100}% of the narration, and "reveal" for the rest.`,
+    `- story: "proof" for the one early beat (before the twist) that proves the premise with a small concrete example, "human" for the later beat where a person or group has to live with the consequence, "none" for the rest.`,
     `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
-    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the paradox or question; each reveal or twist is ${revealWords} words; the payoff ends on a punchline whose last sentence repeats a key word of the hook, so the video loops back to its start. Together the narration tells the whole story from start to finish.`,
+    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the premise (as a paradox, a question or a flat statement of the rule); each reveal or twist is ${revealWords} words; the payoff ends on a punchline whose last sentence, at most ${rules.story?.closingMaxWords || 12} words, repeats a key word of the hook, so the video loops back to its start. Together the narration tells the whole story from start to finish.`,
     '- focus: 2 or 3 short keywords for the beat.',
     '- categories: 1 to 3 motion categories from the allowed list; the first beat includes "opening" and the last includes "outro".',
     '- researchQuery and imageQuery: short English search phrases that find a matching Wikipedia article and a Wikimedia Commons image.',
@@ -131,6 +136,7 @@ export function toScript(title, generated) {
   const beats = generated.beats.map((beat, index) => ({
     id: `${String(index + 1).padStart(2, '0')}-${slugify(beat.title).slice(0, 32)}`,
     ...(beat.role ? { role: beat.role } : {}),
+    ...(STORY_TAGS.includes(beat.story) ? { story: beat.story } : {}),
     title: beat.title.trim(),
     narration: beat.narration.trim(),
     focus: beat.focus.slice(0, 4),
@@ -142,6 +148,7 @@ export function toScript(title, generated) {
   return {
     name,
     title,
+    ...(generated.premise ? { premise: generated.premise.trim() } : {}),
     brief: { ...generated.brief, rhythm: 'vo', shot: 4, format: '9:16', vertical: true },
     beats,
     ...(generated.publish ? {

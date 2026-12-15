@@ -65,3 +65,35 @@ test('Shorts lessons: loop ending, one fact per beat, big numbers get a comparis
   const spoken = { beats: [{ narration: 'They marched 1,200 miles, as far as London to Rome.' }] };
   assert.deepEqual(missingComparisons(spoken, 1000), []);
 });
+
+test('storytelling lessons are checked only when the brief has a premise', () => {
+  const rules = loadRetentionRules();
+  assert.equal(rules.story.closingMaxWords, 12);
+  assert.deepEqual(checkBriefRetention(good), []);
+
+  const told = structuredClone(good);
+  told.premise = 'In this pass, three hundred men can stop an empire.';
+  told.beats[1].story = 'proof';
+  told.beats[5].story = 'human';
+  assert.deepEqual(checkBriefRetention(told), []);
+
+  const untagged = structuredClone(told);
+  delete untagged.beats[1].story;
+  delete untagged.beats[5].story;
+  const issues = checkBriefRetention(untagged).join(' ');
+  assert.match(issues, /"story": "proof"/);
+  assert.match(issues, /"story": "human"/);
+
+  const backwards = structuredClone(told);
+  backwards.beats[1].story = 'human';
+  backwards.beats[5].story = 'proof';
+  assert.match(checkBriefRetention(backwards).join(' '), /must come before the human beat/);
+
+  const offTopic = structuredClone(told);
+  offTopic.premise = 'Bakers in this village sing to their bread.';
+  assert.match(checkBriefRetention(offTopic).join(' '), /title or the hook should state the premise/);
+
+  const longEnd = structuredClone(told);
+  longEnd.beats[6].narration = `${words(5)} Three hundred men held the whole empire back for three long days in the pass.`;
+  assert.match(checkBriefRetention(longEnd).join(' '), /closing line has 15 words/);
+});

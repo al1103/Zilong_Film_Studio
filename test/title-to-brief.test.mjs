@@ -99,7 +99,7 @@ test('generateBrief reports a refusal', async () => {
 test('prompt carries the retention rules and beat roles', () => {
   const prompt = buildPrompt('How rockets land');
   assert.match(prompt, /retention rules/);
-  assert.match(prompt, /paradox or a question/);
+  assert.match(prompt, /paradox, a question or a flat statement of the rule/);
   assert.match(prompt, /role: "hook"/);
   assert.ok(briefSchema().properties.beats.items.required.includes('role'));
 });
@@ -112,4 +112,20 @@ test('generateBrief retries when the brief breaks the retention rules', async ()
   assert.equal(client.calls.length, 2);
   assert.match(client.calls[1].messages[0].content, /loop back to the hook/);
   assert.equal(script.beats[0].role, 'hook');
+});
+
+test('brief schema asks for a premise and story tags, and toScript keeps them', () => {
+  const schema = briefSchema();
+  assert.ok(schema.required.includes('premise'));
+  assert.deepEqual(schema.properties.beats.items.properties.story.enum, ['none', 'proof', 'human']);
+  assert.match(buildPrompt('The town with two countries'), /premise: the video's one rule/);
+  const generated = structuredClone(good);
+  generated.premise = 'In this valley, the hills decide who wins.';
+  generated.beats[0].story = 'none';
+  generated.beats[1].story = 'proof';
+  const script = toScript('Điện Biên Phủ', generated);
+  assert.equal(script.premise, 'In this valley, the hills decide who wins.');
+  assert.equal(script.beats[1].story, 'proof');
+  assert.equal('story' in script.beats[0], false);
+  assert.equal(validateScript(script), null);
 });
