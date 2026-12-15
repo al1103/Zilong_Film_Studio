@@ -16,11 +16,40 @@ export function loadRetentionRules(file = RULES_PATH) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+// Two genres, each with its own rule profile on top of the shared layer:
+// "history" (history and geography, the default) and "story" (fiction).
+export const GENRES = ['history', 'story'];
+export const genreOf = (script) => (GENRES.includes(script?.genre) ? script.genre : 'history');
+
+const isPlain = (value) => value && typeof value === 'object' && !Array.isArray(value);
+function merge(base, extra) {
+  const out = { ...base };
+  for (const [key, value] of Object.entries(extra || {})) {
+    out[key] = isPlain(value) && isPlain(base[key]) ? merge(base[key], value) : value;
+  }
+  return out;
+}
+
+// The rules for one genre: the base values with that genre's overrides, and the
+// shared prompt rules followed by the genre's own. Already resolved rules pass through.
+export function rulesFor(genre = 'history', rules = loadRetentionRules()) {
+  if (!rules.genres) return rules;
+  const name = GENRES.includes(genre) ? genre : rules.genres.default || 'history';
+  const profile = rules.genres[name] || {};
+  const { genres, ...base } = rules;
+  return {
+    ...merge(base, profile.overrides),
+    genre: name,
+    promptRules: [...(base.promptRules || []), ...(profile.promptRules || [])],
+  };
+}
+
 export const wordCount = (text = '') => String(text).trim().split(/\s+/).filter(Boolean).length;
 const firstSentence = (text = '') => String(text).trim().split(/(?<=[.!?…])\s+/)[0] || '';
 
 // Problems with a brief, as plain sentences; an empty list means it follows the rules.
-export function checkBriefRetention(script, rules = loadRetentionRules()) {
+export function checkBriefRetention(script, allRules = loadRetentionRules()) {
+  const rules = rulesFor(genreOf(script), allRules);
   const beats = script?.beats || [];
   const issues = [];
   if (beats.length < 3) return ['A brief needs at least a hook, a reveal and a payoff beat.'];
@@ -78,17 +107,18 @@ export function checkBriefRetention(script, rules = loadRetentionRules()) {
   }
 
   if (rules.numbers?.compareFrom) issues.push(...missingComparisons(script, rules.numbers.compareFrom));
-  if (rules.story && script?.premise) issues.push(...checkStory(script, rules.story));
+  if (rules.story?.required) issues.push(...checkStory(script, rules.story));
   return issues;
 }
 
-// Storytelling lessons from the "Ở cái làng này" analysis. Checked only when the brief
-// states a premise, so older briefs keep their scores: one premise named by the hook,
-// a small proof beat before the human-consequence beat, and a short closing line.
+// Storytelling rules of the "story" genre (from the "Ở cái làng này" analysis): one
+// premise named by the hook, a small proof beat before the human-consequence beat,
+// and a short closing line. History briefs are not held to them.
 export function checkStory(script, story) {
   const beats = script?.beats || [];
   const issues = [];
   const premise = String(script.premise || '').trim();
+  if (!premise) return ['A story brief needs a "premise": the one rule of its world, stated as plain fact.'];
   const premiseWords = wordCount(premise);
   if (premiseWords > story.premiseMaxWords) {
     issues.push(`The premise has ${premiseWords} words; state the one rule in at most ${story.premiseMaxWords}.`);
@@ -159,6 +189,6 @@ export function missingComparisons(script, from = 1000) {
 }
 
 // Lines for the title-to-brief prompt.
-export function promptRules(rules = loadRetentionRules()) {
-  return rules.promptRules.map((rule) => `- ${rule}`);
+export function promptRules(rules = loadRetentionRules(), genre = 'history') {
+  return rulesFor(genre, rules).promptRules.map((rule) => `- ${rule}`);
 }

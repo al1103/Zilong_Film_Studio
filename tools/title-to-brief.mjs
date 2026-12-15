@@ -4,7 +4,7 @@
 // The result is checked by tools/analyze-brief.mjs; one corrected retry is
 // asked for if the analyzer rejects it.
 //
-// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en]
+// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story]
 // Credentials: `ant auth login` or ANTHROPIC_API_KEY (read by the SDK; never
 // stored in the repo). OPUSCRAFT_MODEL overrides the model.
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { narrationLanguage } from '../src/briefVideoUtils.js';
-import { BEAT_ROLES, STORY_TAGS, checkBriefRetention, loadRetentionRules, promptRules } from './retention-rules.mjs';
+import { BEAT_ROLES, GENRES, STORY_TAGS, checkBriefRetention, loadRetentionRules, promptRules, rulesFor } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_MODEL = 'claude-opus-5-5';
@@ -95,7 +95,9 @@ export function briefSchema(vocab = briefVocabulary()) {
   };
 }
 
-export function buildPrompt(title, { beats = 7, language, rules = loadRetentionRules() } = {}) {
+export function buildPrompt(title, { beats = 7, language, genre = 'history', rules: allRules = loadRetentionRules() } = {}) {
+  const rules = rulesFor(genre, allRules);
+  const story = rules.genre === 'story';
   const lang = language || narrationLanguage(title);
   const spoken = lang === 'vi' ? 'Vietnamese' : 'English';
   const [minWpm, maxWpm] = rules.narration.wordsPerMinute;
@@ -107,22 +109,32 @@ export function buildPrompt(title, { beats = 7, language, rules = loadRetentionR
     '',
     'It plays as one continuous animated film: each beat is one shot built around a single subject and a single action, and the next shot picks up where the last one ended (same place, the camera keeps moving, or a clear cause and effect).',
     '',
+    story
+      ? 'Genre: story. It is a short piece of fiction built on one strange rule, told like a village tale.'
+      : 'Genre: history. It explains a real event, place or border; every fact must be true.',
+    '',
     'Follow the house retention rules (docs/retention-rules.md):',
-    ...promptRules(rules),
+    ...promptRules(allRules, rules.genre),
     '',
     `premise: the video's one rule or paradox as a plain statement of fact, one sentence of at most ${rules.story?.premiseMaxWords || 20} words, in ${spoken}; the hook states it.`,
     '',
     `For each beat:`,
     `- role: "hook" for beat 1, "payoff" for the last beat, exactly one "twist" between ${rules.twist.at[0] * 100}% and ${rules.twist.at[1] * 100}% of the narration, and "reveal" for the rest.`,
-    `- story: "proof" for the one early beat (before the twist) that proves the premise with a small concrete example, "human" for the later beat where a person or group has to live with the consequence, "none" for the rest.`,
+    story
+      ? `- story: "proof" for the one early beat (before the twist) that proves the premise with a small concrete example, "human" for the later beat where a person has to live with the consequence, "none" for the rest.`
+      : '- story: "none" for every beat (history briefs do not use story tags).',
     `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
-    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the premise (as a paradox, a question or a flat statement of the rule); each reveal or twist is ${revealWords} words; the payoff ends on a punchline whose last sentence, at most ${rules.story?.closingMaxWords || 12} words, repeats a key word of the hook, so the video loops back to its start. Together the narration tells the whole story from start to finish.`,
+    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the premise (as a paradox, a question or a flat statement of the rule); each reveal or twist is ${revealWords} words; ${story
+      ? `the payoff ends on one short emotional line, at most ${rules.story?.closingMaxWords || 12} words, that recasts the opening.`
+      : `the payoff ends on a punchline whose last sentence, at most ${rules.story?.closingMaxWords || 12} words, repeats a key word of the hook, so the video loops back to its start.`} Together the narration tells the whole story from start to finish.`,
     '- focus: 2 or 3 short keywords for the beat.',
     '- categories: 1 to 3 motion categories from the allowed list; the first beat includes "opening" and the last includes "outro".',
     '- researchQuery and imageQuery: short English search phrases that find a matching Wikipedia article and a Wikimedia Commons image.',
     '- visualContext: composition (what fills the vertical frame), action (what moves during the shot, with a visible change every few seconds), camera (how the camera moves through the whole shot) and props (the concrete objects to build), all in English.',
     '',
-    'Only state facts that are well established. Use dates, names and numbers only where you are sure of them, and leave a detail out rather than guess. Do not cite or invent sources or URLs.',
+    story
+      ? 'Real everyday objects, games and customs may appear; the rule and the characters are invented. Do not use real people, and do not cite or invent sources or URLs.'
+      : 'Only state facts that are well established. Use dates, names and numbers only where you are sure of them, and leave a detail out rather than guess. Do not cite or invent sources or URLs.',
     '',
     'Pick the brief subject, archetype and energy that fit the story.',
     '',
@@ -131,7 +143,7 @@ export function buildPrompt(title, { beats = 7, language, rules = loadRetentionR
 }
 
 // Turns the model's JSON into a script the analyzer accepts.
-export function toScript(title, generated) {
+export function toScript(title, generated, { genre = 'history' } = {}) {
   const name = slugify(title);
   const beats = generated.beats.map((beat, index) => ({
     id: `${String(index + 1).padStart(2, '0')}-${slugify(beat.title).slice(0, 32)}`,
@@ -148,6 +160,7 @@ export function toScript(title, generated) {
   return {
     name,
     title,
+    genre: GENRES.includes(genre) ? genre : 'history',
     ...(generated.premise ? { premise: generated.premise.trim() } : {}),
     brief: { ...generated.brief, rhythm: 'vo', shot: 4, format: '9:16', vertical: true },
     beats,
@@ -184,14 +197,15 @@ function responseText(message) {
   return message.content.filter((block) => block.type === 'text').map((block) => block.text).join('');
 }
 
-export async function generateBrief(title, { client, model = DEFAULT_MODEL, beats = 7, language, log = console.error } = {}) {
+export async function generateBrief(title, { client, model = DEFAULT_MODEL, beats = 7, language, genre = 'history', log = console.error } = {}) {
+  if (!GENRES.includes(genre)) throw new Error(`Unknown genre "${genre}"; use ${GENRES.join(' or ')}.`);
   if (!title || !String(title).trim()) throw new Error('A title is required.');
   if (!client) {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
     client = new Anthropic();
   }
   const schema = briefSchema();
-  const prompt = buildPrompt(title, { beats, language });
+  const prompt = buildPrompt(title, { beats, language, genre });
   let messages = [{ role: 'user', content: prompt }];
   let lastError = '';
   for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -201,7 +215,9 @@ export async function generateBrief(title, { client, model = DEFAULT_MODEL, beat
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'high', format: { type: 'json_schema', schema } },
-      system: 'You write briefs for short, accurate explainer videos. Your output is read by a rendering pipeline.',
+      system: genre === 'story'
+        ? 'You write briefs for short animated fiction stories. Your output is read by a rendering pipeline.'
+        : 'You write briefs for short, accurate explainer videos. Your output is read by a rendering pipeline.',
       messages,
     }).finalMessage();
     const text = responseText(message);
@@ -215,7 +231,7 @@ export async function generateBrief(title, { client, model = DEFAULT_MODEL, beat
       if (!Array.isArray(generated.beats) || generated.beats.length < 3) {
         lastError = `Expected about ${beats} beats, got ${generated.beats?.length ?? 0}.`;
       } else {
-        const script = toScript(title, generated);
+        const script = toScript(title, generated, { genre });
         lastError = validateScript(script) || checkBriefRetention(script).join('\n');
         if (!lastError) return script;
       }
@@ -240,13 +256,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   };
   const beats = Number(flag('--beats') || 7);
   const language = flag('--lang');
+  const genre = flag('--genre') || process.env.GENRE || 'history';
   const [title, outArg] = args;
   if (!title) {
-    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en]');
+    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story]');
     process.exit(1);
   }
   const out = outArg || path.join('out', 'briefs', `${slugify(title)}.json`);
-  generateBrief(title, { beats, language, model: process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL })
+  generateBrief(title, { beats, language, genre, model: process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL })
     .then((script) => {
       fs.mkdirSync(path.dirname(out), { recursive: true });
       fs.writeFileSync(out, `${JSON.stringify(script, null, 2)}\n`);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkBriefRetention, keyWords, loadRetentionRules, missingComparisons, numbersIn, promptRules, wordCount } from '../tools/retention-rules.mjs';
+import { checkBriefRetention, genreOf, keyWords, rulesFor, loadRetentionRules, missingComparisons, numbersIn, promptRules, wordCount } from '../tools/retention-rules.mjs';
 
 const words = (n, end = '.') => `${Array.from({ length: n }, (_, i) => `w${i}`).join(' ')}${end}`;
 const brief = (roles, narrations) => ({ beats: roles.map((role, i) => ({ role, narration: narrations[i] })) });
@@ -66,16 +66,39 @@ test('Shorts lessons: loop ending, one fact per beat, big numbers get a comparis
   assert.deepEqual(missingComparisons(spoken, 1000), []);
 });
 
-test('storytelling lessons are checked only when the brief has a premise', () => {
+test('genres: history is the default, story briefs follow the story profile', () => {
   const rules = loadRetentionRules();
-  assert.equal(rules.story.closingMaxWords, 12);
-  assert.deepEqual(checkBriefRetention(good), []);
+  assert.equal(genreOf({}), 'history');
+  assert.equal(genreOf({ genre: 'story' }), 'story');
+  const history = rulesFor('history', rules);
+  const story = rulesFor('story', rules);
+  assert.equal(history.ending.loop, true);
+  assert.equal(story.ending.loop, false);
+  assert.deepEqual(history.length.seconds, [43, 65]);
+  assert.deepEqual(story.length.seconds, [43, 180]);
+  assert.deepEqual(story.length.styles, history.length.styles);
+  assert.ok(story.promptRules.some((rule) => /emotional line/.test(rule)));
+  assert.ok(!history.promptRules.some((rule) => /emotional line/.test(rule)));
+  assert.ok(story.promptRules.includes(rules.promptRules[0]), 'shared rules reach both genres');
+  assert.match(promptRules(rules, 'story').join('\n'), /In this town/);
 
+  // A history brief with a premise is not held to the story checks.
+  const historyBrief = structuredClone(good);
+  historyBrief.premise = 'Bakers in this village sing to their bread.';
+  assert.deepEqual(checkBriefRetention(historyBrief), []);
+});
+
+test('story briefs need a premise, a proof beat before a human beat, and a short closing line', () => {
   const told = structuredClone(good);
+  told.genre = 'story';
   told.premise = 'In this pass, three hundred men can stop an empire.';
   told.beats[1].story = 'proof';
   told.beats[5].story = 'human';
   assert.deepEqual(checkBriefRetention(told), []);
+
+  const noPremise = structuredClone(told);
+  delete noPremise.premise;
+  assert.match(checkBriefRetention(noPremise).join(' '), /needs a "premise"/);
 
   const untagged = structuredClone(told);
   delete untagged.beats[1].story;
@@ -96,4 +119,9 @@ test('storytelling lessons are checked only when the brief has a premise', () =>
   const longEnd = structuredClone(told);
   longEnd.beats[6].narration = `${words(5)} Three hundred men held the whole empire back for three long days in the pass.`;
   assert.match(checkBriefRetention(longEnd).join(' '), /closing line has 15 words/);
+
+  // Story endings need not loop back to the hook.
+  const tender = structuredClone(told);
+  tender.beats[6].narration = `${words(10)} Dad said he would be home soon.`;
+  assert.deepEqual(checkBriefRetention(tender), []);
 });

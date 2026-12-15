@@ -6,9 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
-import { checkBriefRetention, loadRetentionRules, wordCount } from './retention-rules.mjs';
+import { checkBriefRetention, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
-const RULES = loadRetentionRules();
+const ALL_RULES = loadRetentionRules();
 
 // The pass mark: qa.minScore in opuscraft.config.json (8), or OPUSCRAFT_QA_MIN.
 export const TARGET_SCORE = loadQualityConfig().qa.minScore;
@@ -31,6 +31,8 @@ const clampScore = (value) => Math.max(0, Math.min(10, Math.round(value * 10) / 
 // made from), returns a score per rubric criterion. The hook, story and
 // speech criteria come from docs/retention-rules.md.
 export function scoreMeasurements(m, script, options = {}) {
+  // Rules of the brief's genre (history by default, or story).
+  const RULES = rulesFor(options.genre || genreOf(script), ALL_RULES);
   const scores = {};
   const notes = {};
 
@@ -67,9 +69,9 @@ export function scoreMeasurements(m, script, options = {}) {
   notes.hook = `${speechStart === null ? 'no voice' : `voice starts at ${speechStart.toFixed(2)}s`}; still ${earlyFreeze.toFixed(2)}s in the first ${hookWindow}s`;
 
   if (script?.beats?.length) {
-    const issues = checkBriefRetention(script, RULES);
+    const issues = checkBriefRetention(script, ALL_RULES);
     scores.story = clampScore(10 - issues.length * 2);
-    notes.story = issues.length ? issues.join(' ') : 'hook, twist position, beats and looping ending follow the rules';
+    notes.story = issues.length ? issues.join(' ') : `${RULES.genre} rules followed (hook, twist position, beats, ending)`;
 
     const words = script.beats.reduce((sum, beat) => sum + wordCount(beat.narration), 0);
     const wpm = m.duration > 0 ? words / (m.duration / 60) : 0;
@@ -172,11 +174,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const style = styleAt === -1 ? undefined : args.splice(styleAt, 2)[1];
   const layoutAt = args.indexOf('--layout');
   const layout = layoutAt === -1 ? undefined : JSON.parse(fs.readFileSync(args.splice(layoutAt, 2)[1], 'utf8')).layout;
+  const genreAt = args.indexOf('--genre');
+  const genre = genreAt === -1 ? undefined : args.splice(genreAt, 2)[1];
   const kitAt = args.indexOf('--kit');
   const kitBase = kitAt === -1 ? undefined : args.splice(kitAt, 2)[1];
   const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;
@@ -187,7 +191,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       continue;
     }
     const kit = kitBase === undefined ? undefined : readKit(kitBase === 'auto' ? file.replace(/\.mp4$/, '') : kitBase);
-    const result = scoreMeasurements(measureVideo(file), script, { style, layout, kit });
+    const result = scoreMeasurements(measureVideo(file), script, { style, genre, layout, kit });
     console.log(`\n${file}: ${result.pass ? 'PASS' : `FAIL (${result.failing.join(', ')})`}`);
     for (const [key, score] of Object.entries(result.scores)) {
       console.log(`  ${score >= TARGET_SCORE ? '✓' : '✗'} ${key.padEnd(10)} ${score.toFixed(1)}/10  ${result.notes[key]}`);

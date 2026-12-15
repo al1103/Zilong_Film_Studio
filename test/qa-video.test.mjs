@@ -104,3 +104,10 @@ test('Shorts lessons: length band, phone layout and publishing kit are scored', 
   assert.deepEqual(bad.failing.sort(), ['kit', 'layout', 'length']);
   assert.equal(scoreMeasurements(m, null, {}).scores.length, undefined, 'no length band for styles without one');
 });
+
+test('the length band follows the genre: a 95 s story is fine, a 95 s history video is not', () => {
+  const m = { hasAudio: true, loudnessLufs: -14, speechStart: 0.2, avgLuma: 160, blackSegments: [], freezeSegments: [], duration: 95 };
+  assert.equal(scoreMeasurements(m, null, { style: 'comic-history' }).scores.length, 0);
+  assert.equal(scoreMeasurements(m, null, { style: 'comic-history', genre: 'story' }).scores.length, 10);
+  assert.equal(scoreMeasurements(m, { genre: 'story', beats: [] }, { style: 'comic-history' }).scores.length, 10);
+});
