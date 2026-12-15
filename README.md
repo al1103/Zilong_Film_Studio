@@ -231,6 +231,10 @@ Gemini vẽ một tờ nhân vật nền xanh `#00FF00` cho mỗi phe; pipeline 
 kiện `puppet`. Có tờ vẽ sẵn thì đặt `A.png`, `B.png` vào một thư mục và chạy với
 `PUPPET_SHEETS=<thư mục>`. Không có key và không có tờ nào thì phim dựng như cũ, không có nhân vật.
 
+Chạy trên GitHub Actions để key không rời GitHub: thêm secret `GEMINI_API_KEY` cho repo, rồi
+`gh workflow run comic-history.yml -f brief=examples/comic-history/hastings.json` và tải video bằng
+`gh run download <run-id>` (xem mục "On GitHub Actions" trong `docs/comic-history.md`).
+
 ## 2. Kiến trúc
 
 ```

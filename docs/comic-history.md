@@ -157,6 +157,27 @@ Tested here: keying both greens, cutting and rigging a plain test sheet
 a real Gemini sheet (no key in this environment); if its layout fools the role
 guess, use `roles.json`.
 
+## On GitHub Actions
+
+`.github/workflows/comic-history.yml` renders a film on GitHub's runners, so the
+Gemini key never leaves GitHub. Add it once as a repository secret named
+`GEMINI_API_KEY` (Settings > Secrets and variables > Actions > New repository
+secret). Without the secret the run still works and the film has no puppets.
+
+```bash
+gh workflow run comic-history.yml -f brief=examples/comic-history/hastings.json
+gh workflow run comic-history.yml -f brief_json="$(cat my-brief.json)"   # a brief not in the repo
+gh run list --workflow comic-history.yml --limit 1                      # get the run id
+gh run watch <run-id>
+gh run download <run-id>                                                # the artifact below
+```
+
+Or from the Actions tab: comic-history film > Run workflow. A 45 s film takes
+about 10–15 minutes. The artifact `<name>-comic-history` (kept 30 days) holds the
+MP4, a contact sheet (`<name>-contact.png`, every 30th frame), the character
+sheets and prompts, each puppet's `debug.png` and `timeline.json`. The log says
+only whether the key is set; GitHub masks the value.
+
 ## Limits
 
 - Puppets need an image generator (Gemini key or your own sheets); without one
