@@ -173,6 +173,11 @@
         "length": {
           "seconds": [300, 1500]
         },
+        "parts": {
+          "length": {
+            "seconds": [120, 900]
+          }
+        },
         "visual": {
           "feedScale": 0.5
         },

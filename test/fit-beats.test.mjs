@@ -92,3 +92,21 @@ test('the Emu War brief carries two hooked parts', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('a part of a split film may hold no twist and has its own length band', async () => {
+  const { checkBriefRetention, rulesFor } = await import('../tools/retention-rules.mjs');
+  const part1 = { ...emu, part: 1, beats: emu.beats.slice(0, emu.parts.at).concat([emu.parts.tease]) };
+  assert.ok(!checkBriefRetention(part1).some((issue) => /twist/.test(issue)));
+  assert.ok(checkBriefRetention({ ...part1, part: undefined }).some((issue) => /twist/.test(issue)));
+  assert.deepEqual(rulesFor('longform').parts.length.seconds, [120, 900]);
+  const m = { hasAudio: true, loudnessLufs: -14, avgLuma: 150, duration: 215, speechStart: 0.2, blackSegments: [], freezeSegments: [] };
+  assert.equal(scoreMeasurements(m, part1, { style: 'comic-history' }).scores.length, 10);
+  assert.ok(scoreMeasurements(m, { ...part1, part: undefined }, { style: 'comic-history' }).scores.length < 8);
+});
+
+test('a part is not held to the whole film\'s required scene types', async () => {
+  const { checkScenes } = await import('../tools/retention-rules.mjs');
+  const part2 = { ...emu, part: 2, beats: [emu.parts.opener].concat(emu.beats.slice(emu.parts.at)) };
+  assert.deepEqual(checkScenes(part2), []);
+  assert.ok(checkScenes({ ...part2, part: undefined }).some((problem) => /at least once/.test(problem)));
+});

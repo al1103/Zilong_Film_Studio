@@ -2488,6 +2488,40 @@
      ]
     }
    ]
-  }
+  },
+  "publish": [
+   {
+    "thumbnails": [
+     {
+      "text": "BIRDS WON",
+      "at": 3.0
+     },
+     {
+      "text": "ARMY VS EMUS",
+      "at": 183.0
+     },
+     {
+      "text": "EMUS 1, ARMY 0",
+      "at": 200.0
+     }
+    ]
+   },
+   {
+    "thumbnails": [
+     {
+      "text": "THE AMBUSH",
+      "at": 11.2
+     },
+     {
+      "text": "GUN JAMMED",
+      "at": 34.6
+     },
+     {
+      "text": "10 ROUNDS PER BIRD",
+      "at": 103.0
+     }
+    ]
+   }
+  ]
  }
 }

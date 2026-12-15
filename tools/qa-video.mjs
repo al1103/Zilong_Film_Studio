@@ -97,8 +97,10 @@ export function scoreMeasurements(m, script, options = {}) {
   }
 
   // Shorts lessons: length band for the styles that keep one, phone layout, publishing kit.
-  if (RULES.length && style && RULES.length.styles.includes(style) && m.duration > 0) {
-    const [shortest, longest] = RULES.length.seconds;
+  // A part of a film cut in two ("part" in the brief) has its own, shorter band.
+  const lengthRule = script?.part && RULES.parts?.length ? { ...RULES.length, ...RULES.parts.length } : RULES.length;
+  if (lengthRule && style && lengthRule.styles.includes(style) && m.duration > 0) {
+    const [shortest, longest] = lengthRule.seconds;
     const off = m.duration < shortest ? shortest - m.duration : m.duration > longest ? m.duration - longest : 0;
     scores.length = clampScore(10 - off / 3);
     notes.length = `${m.duration.toFixed(1)}s (target ${shortest}–${longest}s; clarity first)`;

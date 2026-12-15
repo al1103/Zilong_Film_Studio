@@ -68,9 +68,10 @@ export function checkBriefRetention(script, allRules = loadRetentionRules()) {
   const twists = roles.map((role, index) => (role === 'twist' ? index : -1)).filter((index) => index >= 0);
   const words = beats.map((beat) => wordCount(beat.narration));
   const total = words.reduce((sum, count) => sum + count, 0) || 1;
-  if (twists.length !== 1) {
+  // One part of a film cut in two ("part": 1 or 2) may hold no twist; the whole film has one.
+  if (twists.length !== 1 && !(script.part && twists.length === 0)) {
     issues.push(`Exactly one beat must have role "twist" (found ${twists.length}).`);
-  } else {
+  } else if (twists.length === 1) {
     const start = words.slice(0, twists[0]).reduce((sum, count) => sum + count, 0) / total;
     const end = start + words[twists[0]] / total;
     const [from, to] = rules.twist.at;
@@ -270,7 +271,8 @@ export function checkScenes(script, allRules = loadRetentionRules()) {
     }
   });
   const used = new Set(beats.map((beat) => beat.scene));
-  const missing = (scenes.required || []).filter((type) => !used.has(type));
+  // The required scene types are for the whole film; one part of a split film is checked with it.
+  const missing = script.part ? [] : (scenes.required || []).filter((type) => !used.has(type));
   if (missing.length) problems.push(`A long-form film uses ${missing.join(', ')} at least once (${missing.map((type) => scenes.types[type]).join('; ')}).`);
   if (script?.format !== 'long') problems.push('A long-form brief needs "format": "long" (16:9, 1920x1080).');
   return problems;

@@ -3,7 +3,8 @@
 
 A brief may carry
     "parts": {"at": 14, "tease": {beat}, "opener": {beat}}
-"at" is the beat that opens part 2. "tease" is one extra beat that closes part 1
+"at" is the beat that opens part 2; an optional "publish": [{...}, {...}] gives
+each part its own publish fields (thumbnails with "at" in that part's seconds). "tease" is one extra beat that closes part 1
 (a one-line pull into part 2) and "opener" one extra beat that opens part 2 (a
 "Part 2" card and a one-line hook recap, so a viewer who missed part 1 is not
 dropped into the middle of the story). Both are ordinary beats with narration,
@@ -149,6 +150,12 @@ def join(brief_path, full_work, tease_work, opener_work, film, base):
         pub = b.setdefault('publish', {})
         title = pub.get('title') or b.get('title') or b.get('name', '')
         pub['title'] = f'{title} (Part {n})'
+        # Thumbnail words picked for the whole film may belong to the other part:
+        # let kit.py pick them from this part's own cards.
+        pub.pop('thumbnails', None)
+        extra = (brief['parts'].get('publish') or [{}, {}])[n - 1] or {}
+        pub.update(extra)
+        b['part'] = n
         return b
 
     pieces1 = [(full, 0, split, 0), (tease, 0, tease['end'], split)]
