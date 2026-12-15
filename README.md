@@ -218,6 +218,19 @@ Brief có thêm mục `comic` (các ô bản đồ, sự kiện dán giấy, tem
 python3 (numpy, scipy, Pillow), node và ffmpeg; không dùng Remotion hay Blender. QA chấm độ
 sáng theo dải riêng của giấy (120–190). Chi tiết định dạng: `docs/comic-history.md`.
 
+Nhân vật con rối giấy: thêm `"puppet": {"look": "..."}` cho từng phe trong `comic.sides`,
+rồi chạy với key Gemini đặt trong biến môi trường (không ghi key vào file):
+
+```bash
+export GEMINI_API_KEY=...        # hoặc GOOGLE_API_KEY; GEMINI_IMAGE_MODEL để đổi model
+bash make-comic.sh examples/comic-history/cannae.json
+```
+
+Gemini vẽ một tờ nhân vật nền xanh `#00FF00` cho mỗi phe; pipeline tách nền, cắt thành đầu
+(4 biểu cảm), mũ, thân, tay, chân, gắn khớp rồi cho nhân vật nhảy lên bản đồ và diễn theo sự
+kiện `puppet`. Có tờ vẽ sẵn thì đặt `A.png`, `B.png` vào một thư mục và chạy với
+`PUPPET_SHEETS=<thư mục>`. Không có key và không có tờ nào thì phim dựng như cũ, không có nhân vật.
+
 ## 2. Kiến trúc
 
 ```

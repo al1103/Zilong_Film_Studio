@@ -195,6 +195,13 @@ def main(timeline_path, voice_path, out_path):
                 x += 1 / 6
         elif kind == 'tear':
             fx += tear(at, 0.5, 0.22)
+        elif kind == 'puppet':                   # card feet tapping on the paper, a slap on landing
+            if e.get('hop', True):
+                fx += slap(at - 0.6, 0.25 * q) + slap(at - 0.2, 0.3 * q) + slap(at, 0.55 * q)
+            for x in e.get('act_times', [])[1:]:
+                fx += slap(x, 0.3 * q)
+            if e.get('t_end') is not None:
+                fx += slap(e['t_end'] + 0.2, 0.25 * q) + slap(e['t_end'] + 0.6, 0.2 * q)
         elif kind == 'rain':
             fx += 0.06 * bandnoise(1500, 9000) * window(at, e.get('t_end', at + 2), 0.3)
     for tr in TL.get('transitions', []):

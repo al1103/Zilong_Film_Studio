@@ -5,6 +5,11 @@
 # Steps: narration (narrate-brief) -> captions (chunkCaption) -> map shapes
 # (Natural Earth) -> frames (tools/comic-history/render.py) -> sound
 # (tools/comic-history/audio.py, -14 LUFS) -> grade.sh STYLE=comic-history -> QA.
+# Paper-puppet characters (optional): sides with "puppet": {"look": ...} get a
+# character sheet from Gemini when GEMINI_API_KEY is set (tools/comic-history/
+# sheets.py), or from PUPPET_SHEETS=<dir with A.png, B.png, ...>; each sheet is
+# keyed, cut into parts and rigged (extract.py, puppet.py). With neither, the
+# film renders without puppets, as before.
 # Needs python3 with numpy, scipy and Pillow, and ffmpeg.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -31,7 +36,27 @@ node --input-type=module -e '
 ' "$NARRATED" "$WORK/chunks.json"
 
 python3 tools/comic-history/region.py "$NARRATED" "$WORK/region.json" ${NATURAL_EARTH:+"$NATURAL_EARTH"}
-python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK"
+
+# Puppets: sheets you supply win, then Gemini fills in the rest; no sheet, no puppet.
+SHEETS=$WORK/sheets
+mkdir -p "$SHEETS"
+if [ -n "${PUPPET_SHEETS:-}" ]; then
+  for f in "$PUPPET_SHEETS"/*.png "$PUPPET_SHEETS"/*.roles.json; do
+    [ -e "$f" ] && cp "$f" "$SHEETS/"
+  done
+fi
+python3 tools/comic-history/sheets.py "$NARRATED" "$SHEETS" >&2 || echo "[comic] puppet sheets failed; going on without the missing ones" >&2
+PUPPET_ARGS=()
+for sheet in "$SHEETS"/*.png; do
+  [ -e "$sheet" ] || continue
+  side=$(basename "$sheet" .png)
+  if python3 tools/comic-history/extract.py "$sheet" "$WORK/puppets/$side" >&2; then
+    PUPPET_ARGS=(--puppets "$WORK/puppets")
+  else
+    echo "[comic] could not cut puppet $side; it is left out" >&2
+  fi
+done
+python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
 python3 tools/comic-history/audio.py "$WORK/timeline.json" "$TRACK" "$WORK/mix-raw.wav"
 bash tools/comic-history/loudness.sh "$WORK/mix-raw.wav" "$WORK/mix.wav" -14
 
