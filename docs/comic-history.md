@@ -97,7 +97,7 @@ lengths change.
 
 ## Brief format
 
-The brief is an ordinary brief (`name`, `genre`, `beats[].narration`, `role`; a `story` brief also has `premise` and `beats[].story` = `proof` / `human`, see `docs/retention-rules.md`) plus `comic`. `genre` is `history` (default) or `story` and picks the rules QA scores against.
+The brief is an ordinary brief (`name`, `genre`, `beats[].narration`, `role`; a `story` brief also has `premise` and `beats[].story` = `proof` / `human`, see `docs/retention-rules.md`) plus `comic`. `genre` is `history` (default), `story` or `longform` and picks the rules QA scores against. `"format": "long"` renders 1920x1080 for long-form films (`docs/longform.md`); the default is the 1080x1920 Short.
 Set `"brief": {"shot": 1}` so short beats are not padded.
 
 ```jsonc
@@ -115,14 +115,18 @@ Instruments: `tuba`, `reed`, `horn`, `drum`, `pipe`, `bell`.
 
 ### Panels
 
-Laid out two to a row on the page. Every panel has `id`, `kind` (`atlas` or
-`field`), `center` [lon, lat] and `spanDeg` (width in degrees). Optional:
+Laid out two to a row on the page. Every panel has `id`, `kind` (`atlas`,
+`field` or `scene`), `center` [lon, lat] and `spanDeg` (width in degrees). Optional:
 `dark` (night or defeat grade), `compass` and `scaleBar` (screen px).
 A panel with `copyOf` repeats another panel, with that panel's paper already pasted.
 
 - **atlas**: `owners` {ADM0_A3: side}, `labels` [[text, size, [lon, lat]]],
   `towns` [[name, [lon, lat], "above"|"below"|"right"]]. Across the 180th meridian,
   write longitudes as 0..360 (Midway is 182.6).
+- **scene** (a flat stage for people, rooms and title cards; no `center`): positions are
+  fractions of the panel. `image` (a backdrop the owner drew, looked up in `$BACKDROPS`),
+  `horizon`, `indoor`, `sky`, `ground`, `props` [{kind: hill|water|wheat|bush|fence|desk|screen|shelf|window, at, w, h}].
+  The side key is shown on map panels only.
 - **field** (a battlefield drawn as a paper map): `rivers`, `woods`, `roads`
   {path, width}, `ridges` {path, slope}, `villages` [name, at, n], `farms`,
   `placeNames`, `water`.
@@ -151,9 +155,14 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 | `cut`, `tear` | scissors along `poly`; tear `target` into `pieces` |
 | `route` | `path`, `side`, `style` (`march` or `trail`) |
 | `rain` | `until` |
-| `puppet` | `side`, `where` (feet), `act`, `target`, `then`, `until`, `face`, `size`, `enter` |
+| `puppet` | `side` or `who` (a `comic.cast` member), `where` (feet), `act`, `target`, `then`, `until`, `face`, `size`, `enter` |
 
 ## Puppets
+
+A side's puppet sheet is `<side>.png` (`A.png`). A long film with several characters a side lists
+them in `comic.cast` ({`side`, `name`, `kind`: `bird` for an animal, `puppet.look`}); each gets its own
+sheet `<name>.png` and puppet events pick one with `who`. Limb pieces must be cut straight across at the
+joints (see `docs/puppet-sheet-guide.md`), or the arm grows when the pieces are joined.
 
 Paper puppets in the STYLE.md section 7 sense: a head with four expressions, a hat,
 a torso, arms and legs, each part a cut card turning on a brass pin. They hop onto

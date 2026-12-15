@@ -41,6 +41,13 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   một tiền đề mỗi video (`premise`), ví dụ nhỏ trước (`"story": "proof"`), rồi một con người chịu
   hậu quả (`"story": "human"`), hài trước cảm xúc sau, kết bằng câu cảm xúc ≤12 từ, dàn nhân vật
   quay lại, 43 giây đến 3 phút. Không sao chép làng, nhân vật hay luật của kênh khác.
+- **`longform`** (phim lịch sử dài 16:9, 8–25 phút): theo [docs/longform.md](docs/longform.md). Brief có
+  `"format": "long"`, mỗi beat có `scene` T1–T8 và `act`, dàn nhân vật qua `comic.cast` + `who`, cảnh sân
+  khấu (`kind: "scene"`, ảnh nền tuỳ chọn). Vẫn giao bản không lời + `.srt`; nhân vật mới đưa prompt trước;
+  kiểm sự thật và ghi chỗ sửa; tư liệu thật chỉ từ file chủ repo đưa kèm giấy phép, không thì vẽ.
+  Phim đầu: `examples/longform/emu-war.json` (sự thật đã kiểm: `emu-war.facts.md`), đang chờ 8 tờ nhân vật.
+- **Tờ nhân vật: cắt thẳng ở khớp** (vai, khuỷu, hông), không bo tròn hay vẽ thừa quá khớp, để nối vào
+  tay không dài ra; prompt trong `sheets.py` và guide đã ghi rõ độ dài từng mảnh.
 - **Tầng chung cho cả hai:** một ý mỗi nhịp, số lớn có so sánh đời thường, chữ to, không để gì
   ở ~20% dưới cùng và cột nút bên phải, nhân vật dạng sticker viền dày, một khuôn hình mỗi làn,
   kit và 3 thumbnail, xen kẽ trận đánh / biên giới / chuyện lạ, mỗi kênh một ngôn ngữ (kênh bản đồ
@@ -57,7 +64,8 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   kết quả (VIDEO.md, report) bỏ vào `docs/references/` làm tài liệu nền.
 - Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story`.
 - Bản phân tích gốc trong [docs/references/](docs/references/) (OverSimplified, GeoGlobeTales,
-  `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`, `oversimplified-cach-ve-tranh-chi-tiet.md`)
+  `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`, `oversimplified-cach-ve-tranh-chi-tiet.md`,
+  `longform/` cho phim dài)
   chỉ là tài liệu nền.
 
 ## Trạng thái pipeline

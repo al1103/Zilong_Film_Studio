@@ -4,7 +4,7 @@
 (`tools/retention-rules.mjs`), QA (`tools/qa-video.mjs`) và [CLAUDE.md](../CLAUDE.md) đều trỏ về đây.
 Các con số máy đọc được nằm trong `shotcraft/retention-rules.json`.
 
-## Hai thể loại
+## Ba thể loại
 
 Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc theo trường này.
 
@@ -12,16 +12,18 @@ Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc the
 |---|---|---|---|---|
 | `history` (mặc định) | Lịch sử, địa lý, trận đánh, biên giới | Kênh lịch sử: OverSimplified, GeoGlobeTales | 43–65 s | Câu chốt ≤12 từ quay về hook |
 | `story` | Truyện hư cấu | Phong cách truyện "Ở cái làng này" | 43 s–3 phút, chỉ dài khi hậu quả cần | Một câu cảm xúc ≤12 từ |
+| `longform` | Phim lịch sử dài 16:9 | Bản đồ giải thích + rối giấy, cảnh T1–T8 ([longform.md](longform.md)) | 8–25 phút | Câu chốt, không cần quay vòng |
 
 Brief không có `genre` được tính là `history`; bốn phim comic mẫu đều ghi rõ `"genre": "history"`.
 Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (hoặc `GENRE=story bash make-title.sh ...`).
 
-Cả hai thể loại dùng chung tầng điện thoại và đóng gói và tầng hình ảnh. Các bản phân tích gốc trong
+`history` và `story` dùng chung tầng điện thoại và đóng gói và tầng hình ảnh; `longform` dùng tầng hình ảnh với cỡ feed 1/2 và vùng an toàn 16:9 (`formats.long` trong file JSON). Các bản phân tích gốc trong
 [`docs/references/`](references/) chỉ là tài liệu nền; khi chúng khác file này thì theo file này.
 
 ## Thứ tự ưu tiên khi va nhau
 
 - **history:** sự thật, rồi đọc rõ trên điện thoại, rồi nhịp, rồi cách kể. Cảm xúc chỉ đến sau khi sự thật đã rõ.
+- **longform:** sự thật, rồi nhịp, rồi cách kể. Gag dựng thêm phải lộ rõ là gag.
 - **story:** đọc rõ trên điện thoại, rồi câu chuyện (tiền đề, hậu quả, cảm xúc), rồi nhịp. Nhịp phục vụ truyện, không cắt truyện cho vừa khung.
 
 ## Tầng chung: điện thoại và đóng gói (cả hai thể loại)
@@ -97,6 +99,14 @@ Nguồn: phân tích series "Ở cái làng này" (`o-cai-lang-nay-kham-pha.md`)
 10. **Tốc độ đọc:** khoảng 150–200 từ/phút.
 11. **Độ dài:** 43 giây đến 3 phút, chỉ dài khi hậu quả cần.
 12. **Là truyện hư cấu:** ghi rõ trong mô tả; không dùng người thật; không sao chép làng, nhân vật hay luật của kênh khác.
+
+## Thể loại longform: phim dài 16:9
+
+Chi tiết ở [longform.md](longform.md). Tóm tắt: khung 1920x1080 30 fps; mỗi beat có `scene` (T1–T8) và
+`act`; bắt buộc có T2 (dẫn chuyện), T3 (bản đồ) và T7 (thẻ tiêu đề); hook ≤12 từ, 8–80 nhịp, twist ở
+50–85%, 140–190 từ/phút, 8–25 phút; nhiều nhân vật mỗi phe qua `comic.cast` và `who`; tư liệu thật (T8)
+chỉ từ file chủ repo đưa kèm giấy phép, không thì vẽ. `checkScenes` kiểm loại cảnh, số màn, giấy phép
+tư liệu và `format: "long"`.
 
 ## Cách được áp dụng
 

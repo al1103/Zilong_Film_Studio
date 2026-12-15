@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """render.py — frames for a film in the Lemo-Opuscar "comic-history" style
-(shotcraft/lemo-opuscar/styles/comic-history/STYLE.md), 1080x1920, 30 fps.
+(shotcraft/lemo-opuscar/styles/comic-history/STYLE.md), 30 fps: 1080x1920 for
+Shorts, or 1920x1080 for long-form films with COMIC_FORMAT=long (make-comic.sh
+sets it from the brief's "format"; docs/longform.md).
 
 The film is one comic page on a table. Each panel is a printed map (an atlas
 map cut from Natural Earth, or a local "field" map drawn from the brief's roads,
@@ -14,6 +16,14 @@ Puppets: with --puppets DIR (DIR/<side>/index.json from extract.py, cut from
 part sheets an image generator made: sheets.py) "puppet" events put rigged paper
 puppets on the map. Without a rig for a side its puppet events are skipped: the
 guide forbids stand-in puppets drawn in code, so nothing is drawn in their place.
+A film with more characters than sides lists them in comic.cast ({"meredith":
+{"side": "A", ...}}); a puppet event with "who": "meredith" uses DIR/meredith/.
+
+Scenes: a panel with "kind": "scene" is a flat stage instead of a map (a
+classroom, an office, a dam): the user's own backdrop picture ("image", looked
+up beside the brief or in $BACKDROPS), or flat colour with a ground strip and a
+few simple props. Points on a scene panel are [x, y] fractions of the panel
+(0..1 from the top left); "...Km" sizes there are percent of the panel height.
 
 Usage:
   python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--puppets DIR] [--only 0,30] [--every N] [--missing] [--layout]
@@ -41,7 +51,9 @@ from puppet import Puppet, has_rig, pose_at  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
 FPS = 30
-W, H = 1080, 1920
+FORMATS = {'short': (1080, 1920), 'long': (1920, 1080)}   # Shorts; long-form (docs/longform.md)
+FORMAT = os.environ.get('COMIC_FORMAT', 'short')
+W, H = FORMATS.get(FORMAT, FORMATS['short'])
 S = 1.15                                   # world px per screen px at 1:1: room for a slow push
 PW, PH = round(W * S), round(H * S)        # one panel
 NARRATION_LEAD = 0.25                      # src/briefVideoUtils.js
@@ -70,7 +82,7 @@ _fonts = {}
 LABEL_SCALE = 1.2
 LABEL_MIN = 30
 HALO = 0.09                                 # halo width as a share of the font size
-CAPTION_Y = 0.745                           # caption centre, above the bottom 20% (buttons, title)
+CAPTION_Y = 0.745 if FORMAT != 'long' else 0.86   # caption centre: above the phone's bottom 20%; low centre in 16:9
 CAPTION_SIZE = 56
 CAPTION_CLEAR = 0.04                        # cards end this far above the caption centre
 
@@ -92,6 +104,16 @@ def deeper(c, k=0.14):
 
 def side_colour(side):
     return SIDES.get(side, SIDES['D'])
+
+
+def safe_zone(rules):
+    """The safe zone of this film's format: the phone's for Shorts, a wider one for 16:9 long-form."""
+    return rules.get('formats', {}).get(FORMAT, {}).get('safeZone') or rules.get('safeZone', {})
+
+
+def rig_key(e):
+    """Which puppet rig a puppet event uses: its cast member ("who") or its side."""
+    return e.get('who') or e.get('side')
 
 
 # ------------------------------------------------------------------ paper texture
@@ -255,6 +277,18 @@ class Proj:
 
     def km_px(self, km):
         return km * self.km
+
+
+class Stage:
+    """A scene panel: [x, y] fractions of the panel, 0..1 from the top left; a "km" is 1% of its height."""
+
+    def __call__(self, x, y=None):
+        if y is None:
+            x, y = x
+        return (x * PW, y * PH)
+
+    def km_px(self, km):
+        return km * PH / 100
 
 
 # ------------------------------------------------------------------ printed maps
@@ -433,6 +467,92 @@ def build_field(panel, proj, seed):
         tracked(d, text, (x, y), size, track=0.1)
     print_labels(d, proj, panel)
     map_furniture(d, proj, panel)
+    return textured(img, seed)
+
+
+SKY = (205, 222, 214)
+GROUND = (196, 170, 118)
+WHEAT = (222, 190, 110)
+WALL = (226, 208, 170)
+
+
+def backdrop_path(name, brief_dir):
+    for base in (os.environ.get('BACKDROPS'), brief_dir):
+        if base and os.path.exists(os.path.join(base, name)):
+            return os.path.join(base, name)
+    return None
+
+
+def build_scene(panel, proj, seed, brief_dir=None):
+    """A flat stage: the user's backdrop picture if there is one, else flat colour, a ground strip and props.
+    Props are setting only (fence, wheat, water, bush, hill, desk, screen, shelf, window); characters are
+    always the user's puppets, never drawn here."""
+    found = backdrop_path(panel['image'], brief_dir) if panel.get('image') else None
+    if found:
+        pic = Image.open(found).convert('RGB')
+        k = max(PW / pic.width, PH / pic.height)
+        pic = pic.resize((math.ceil(pic.width * k), math.ceil(pic.height * k)), Image.LANCZOS)
+        x0, y0 = (pic.width - PW) // 2, (pic.height - PH) // 2
+        return textured(pic.crop((x0, y0, x0 + PW, y0 + PH)), seed, 0.3)
+    if panel.get('image'):
+        print(f"[comic-history] backdrop {panel['image']} not found: flat stage for panel {panel['id']}", file=sys.stderr)
+    indoor = panel.get('indoor', False)
+    sky = tuple(panel.get('sky', WALL if indoor else SKY))
+    ground = tuple(panel.get('ground', (150, 112, 78) if indoor else GROUND))
+    horizon = float(panel.get('horizon', 0.78 if indoor else 0.6))
+    img = Image.new('RGB', (PW, PH), sky)
+    d = ImageDraw.Draw(img)
+    hy = horizon * PH
+    d.rectangle((0, hy, PW, PH), fill=ground)
+    d.line([(0, hy), (PW, hy)], fill=INK, width=int(4 * S))
+    rng = np.random.default_rng(seed)
+    line = max(2, int(3 * S))
+    for prop in panel.get('props', []):
+        kind = prop['kind']
+        x, y = proj(prop.get('at', [0.5, horizon]))
+        w = float(prop.get('w', 0.2)) * PW
+        h = float(prop.get('h', 0.12)) * PH
+        if kind == 'hill':
+            d.ellipse((x - w / 2, y - h, x + w / 2, y + h), fill=lighter(ground, 0.12), outline=INK, width=line)
+        elif kind == 'water':
+            d.ellipse((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=SEA, outline=INK, width=line)
+        elif kind == 'wheat':
+            d.rectangle((x - w / 2, y - h, x + w / 2, y), fill=WHEAT)
+            for _ in range(int(w / (9 * S))):
+                sx = rng.uniform(x - w / 2, x + w / 2)
+                d.line([(sx, y), (sx + rng.uniform(-6, 6) * S, y - h * rng.uniform(0.7, 1.0))], fill=(176, 140, 70), width=max(1, int(2 * S)))
+        elif kind == 'bush':
+            for k in range(3):
+                r = h * (0.5 + 0.2 * k % 2)
+                cx = x - w / 3 + k * w / 3
+                d.ellipse((cx - r, y - r * 1.6, cx + r, y + r * 0.2), fill=(128, 140, 96), outline=INK, width=line)
+        elif kind == 'fence':
+            n = max(2, int(prop.get('posts', 6)))
+            for k in range(n):
+                px = x - w / 2 + k * w / (n - 1)
+                d.rectangle((px - 6 * S, y - h, px + 6 * S, y), fill=(150, 116, 80), outline=INK, width=max(1, line - 1))
+            for f in (0.35, 0.7):
+                d.line([(x - w / 2, y - h * f), (x + w / 2, y - h * f)], fill=INK, width=line)
+        elif kind == 'desk':
+            d.rectangle((x - w / 2, y - h, x + w / 2, y - h * 0.82), fill=(140, 100, 66), outline=INK, width=line)
+            d.rectangle((x - w / 2 + 10 * S, y - h * 0.82, x - w / 2 + 30 * S, y), fill=(120, 86, 58), outline=INK, width=line)
+            d.rectangle((x + w / 2 - 30 * S, y - h * 0.82, x + w / 2 - 10 * S, y), fill=(120, 86, 58), outline=INK, width=line)
+        elif kind == 'screen':
+            d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=(236, 232, 218), outline=INK, width=line * 2)
+        elif kind == 'shelf':
+            d.rectangle((x - w / 2, y - h, x + w / 2, y), fill=(140, 100, 66), outline=INK, width=line)
+            for r in range(1, 4):
+                yy = y - h * r / 4
+                d.line([(x - w / 2, yy), (x + w / 2, yy)], fill=INK, width=line)
+                bx = x - w / 2 + 8 * S
+                while bx < x + w / 2 - 20 * S:
+                    bw = rng.uniform(10, 22) * S
+                    d.rectangle((bx, yy - h / 4 * rng.uniform(0.6, 0.9), bx + bw, yy), fill=NEIGHBOURS[rng.integers(4)], outline=INK)
+                    bx += bw + 2 * S
+        elif kind == 'window':
+            d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=SKY, outline=INK, width=line * 2)
+            d.line([(x, y - h / 2), (x, y + h / 2)], fill=INK, width=line)
+            d.line([(x - w / 2, y), (x + w / 2, y)], fill=INK, width=line)
     return textured(img, seed)
 
 
@@ -704,9 +824,9 @@ class Film:
         self.brief = brief
         self.rigs = {}
         if puppets:
-            for side in brief['comic'].get('sides', {}):
-                if has_rig(os.path.join(puppets, side)):
-                    self.rigs[side] = os.path.join(puppets, side)
+            for key in list(brief['comic'].get('sides', {})) + list(brief['comic'].get('cast', {})):
+                if has_rig(os.path.join(puppets, key)):
+                    self.rigs[key] = os.path.join(puppets, key)
         comic = brief['comic']
         beats = brief['beats']
         starts, frame = [], 0                 # beats start on whole frames, as in src/briefVideoUtils.js
@@ -730,7 +850,7 @@ class Film:
         self.proj = {}
         for p in comic['panels']:
             src = self.panels[p['copyOf']] if p.get('copyOf') else p
-            self.proj[p['id']] = Proj(src['center'], src['spanDeg'])
+            self.proj[p['id']] = Stage() if src.get('kind') == 'scene' else Proj(src['center'], src['spanDeg'])
         self.layout()
         # events, timed
         self.events = []
@@ -746,10 +866,10 @@ class Film:
                 e['seed'] = 100 + i * 20 + k
                 e['beat'] = i
                 self.events.append(e)
-        skipped = sorted({e.get('side', '?') for e in self.events if e['do'] == 'puppet' and e.get('side') not in self.rigs})
+        skipped = sorted({rig_key(e) or '?' for e in self.events if e['do'] == 'puppet' and rig_key(e) not in self.rigs})
         if skipped:
-            print(f'[comic-history] no puppet rig for side {", ".join(skipped)}: its puppet events are left out', file=sys.stderr)
-        self.events = [e for e in self.events if e['do'] != 'puppet' or e.get('side') in self.rigs]
+            print(f'[comic-history] no puppet rig for {", ".join(skipped)}: its puppet events are left out', file=sys.stderr)
+        self.events = [e for e in self.events if e['do'] != 'puppet' or rig_key(e) in self.rigs]
         self.events.sort(key=lambda e: e['t'])
         self.by_id = {e['id']: e for e in self.events if 'id' in e}
         for e in self.events:
@@ -877,7 +997,11 @@ class Film:
             if p.get('copyOf'):
                 continue
             proj = self.proj[pid]
-            self.statics[pid] = build_atlas(p, proj, self.region, 20 + n) if p.get('kind', 'atlas') == 'atlas' else build_field(p, proj, 20 + n)
+            kind = p.get('kind', 'atlas')
+            if kind == 'scene':
+                self.statics[pid] = build_scene(p, proj, 20 + n, self.brief.get('_dir'))
+            else:
+                self.statics[pid] = build_atlas(p, proj, self.region, 20 + n) if kind == 'atlas' else build_field(p, proj, 20 + n)
         for pid in self.order:
             p = self.panels[pid]
             if p.get('copyOf'):
@@ -964,7 +1088,7 @@ class Film:
         on their places; the layout report flags them instead."""
         if rules is None:
             rules = json.load(open(RULES_PATH)) if os.path.exists(RULES_PATH) else {}
-        zone = rules.get('safeZone', {})
+        zone = safe_zone(rules)
         bottom, right = zone.get('bottom', 0.8), zone.get('right', 0.88)
         rail = zone.get('rightRail', [0.45, 0.85])
         top, margin = 0.13, 24                        # under the colour key; off the screen edge
@@ -1018,7 +1142,7 @@ class Film:
         e['xy'] = (fx, fy)
         face = e.get('face') or ('right' if fx < PW / 2 else 'left')
         height = float(e.get('size', 380)) * S
-        pup = Puppet(self.rigs[e['side']], height, face)
+        pup = Puppet(self.rigs[rig_key(e)], height, face)
         e['puppet'] = pup
         root = (fx, fy - pup.leg_len)
         rest = (pup.sign * height * 0.3, -height * 0.1)
@@ -1317,6 +1441,10 @@ class Film:
             return
         if t < self.B[0] + 0.8 or (self.pull and t >= self.pull[0]):
             return
+        # a scene panel (classroom, title card, field) needs no side key: it is for the map
+        i = max(0, sum(1 for b in self.B if b <= t) - 1)
+        if isinstance(self.proj.get(self.plan[min(i, len(self.plan) - 1)]['panel']), Stage):
+            return
         if self._legend is None:
             f = ImageFont.truetype(os.path.join(FONTS, SC), 40)
             items = [(side_colour(k), str(v.get('name', k)).upper()) for k, v in sides.items()]
@@ -1353,7 +1481,7 @@ class Film:
         """Where each text card sits on the phone screen while it is read (0.5-2.5 s after it lands):
         cards in the bottom zone or the right button rail, cards that cover each other, and the smallest
         word on screen. Transitions and the closing pullback are left out."""
-        zone = rules.get('safeZone', {})
+        zone = safe_zone(rules)
         bottom, right = zone.get('bottom', 0.8), zone.get('right', 0.88)
         rail = zone.get('rightRail', [0.45, 0.85])
         min_px = zone.get('minLabelPx', 30)
@@ -1446,12 +1574,12 @@ class Film:
                 'captionY': CAPTION_Y, 'cardBottom': card_bottom, 'safeZone': {'bottom': bottom, 'right': right, 'rightRail': rail}}
 
     def timeline(self):
-        keep = ('do', 't', 't_end', 'panel', 'side', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped')
+        keep = ('do', 't', 't_end', 'panel', 'side', 'who', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped')
         return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
                 'pull': self.pull, 'captions': self.captions,
                 'transitions': [{'t': s['t0'], 'enter': s['enter']} for s in self.plan],
                 'dark': [i for i, s in enumerate(self.plan) if self.panels[s['panel']].get('dark')],
-                'sides': self.brief['comic'].get('sides', {}), 'puppets': sorted(self.rigs),
+                'sides': self.brief['comic'].get('sides', {}), 'puppets': sorted(self.rigs), 'format': FORMAT,
                 'events': [{k: e[k] for k in keep if k in e} for e in self.events]}
 
 
@@ -1474,6 +1602,7 @@ def main(argv):
     def flag(name):
         return argv[argv.index(name) + 1] if name in argv else None
     brief = json.load(open(brief_path))
+    brief.setdefault('_dir', os.path.dirname(os.path.abspath(brief_path)))
     chunks = json.load(open(chunks_path))
     region = json.load(open(region_path))
     FRAMES_DIR = os.path.join(out_dir, 'frames')

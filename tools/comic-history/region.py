@@ -19,7 +19,9 @@ URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geo
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
-def panel_bbox(panel, aspect=1080 / 1920):
+def panel_bbox(panel, aspect=None):
+    if aspect is None:                       # width / height of the frame: 16:9 for long-form (COMIC_FORMAT=long)
+        aspect = 1920 / 1080 if os.environ.get('COMIC_FORMAT') == 'long' else 1080 / 1920
     lon, lat = panel['center']
     half_h = panel['spanDeg'] / 2
     half_w = half_h * aspect / max(0.2, math.cos(math.radians(lat)))
