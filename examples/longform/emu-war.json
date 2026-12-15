@@ -1995,7 +1995,29 @@
      "target": [
       119.5,
       -30.5
+     ],
+     "then": [
+      {
+       "at": 14.5,
+       "act": "angry"
+      },
+      {
+       "at": 17.5,
+       "act": "shrug"
+      }
      ]
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      119.6,
+      -31.9
+     ],
+     "at": 16.0,
+     "act": "cheer",
+     "size": 220,
+     "face": "left"
     }
    ]
   },
@@ -2119,6 +2141,35 @@
        -32.4
       ]
      ]
+    },
+    {
+     "do": "puppet",
+     "who": "farmer",
+     "where": [
+      117.2,
+      -31.9
+     ],
+     "at": 12.0,
+     "act": "angry",
+     "size": 240,
+     "then": [
+      {
+       "at": 15.0,
+       "act": "shrug"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "who": "emu",
+     "where": [
+      119.8,
+      -31.9
+     ],
+     "at": 13.5,
+     "act": "cheer",
+     "size": 220,
+     "face": "left"
     }
    ]
   },
