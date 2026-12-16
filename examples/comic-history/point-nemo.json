@@ -1,0 +1,842 @@
+{
+ "name": "point-nemo",
+ "title": "The Loneliest Spot in the Ocean",
+ "genre": "history",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "comic": {
+  "legend": false,
+  "hook": {
+   "text": "Nearest people: in space"
+  },
+  "sides": {
+   "C": {
+    "name": "Empty ocean",
+    "instrument": "reed"
+   },
+   "D": {
+    "name": "Spacecraft",
+    "instrument": "horn"
+   }
+  },
+  "credits": "Coastlines: Natural Earth. Equirectangular map, so distances on screen are not to scale.",
+  "panels": [
+   {
+    "id": "ocean",
+    "kind": "atlas",
+    "center": [
+     -122.5,
+     -60.7
+    ],
+    "spanDeg": 95,
+    "labels": [
+     [
+      "South Pacific Ocean",
+      34,
+      [
+       -122.5,
+       -60
+      ]
+     ],
+     [
+      "Antarctica",
+      40,
+      [
+       -122,
+       -79
+      ]
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "far",
+    "kind": "atlas",
+    "center": [
+     -112,
+     -36
+    ],
+    "spanDeg": 110,
+    "labels": [
+     [
+      "Pacific Ocean",
+      40,
+      [
+       -128,
+       -8
+      ]
+     ],
+     [
+      "Antarctica",
+      40,
+      [
+       -110,
+       -80
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Easter Island",
+      [
+       -109.35,
+       -27.12
+      ],
+      "right"
+     ],
+     [
+      "Pitcairn",
+      [
+       -130.1,
+       -25.07
+      ],
+      "left"
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "close",
+    "kind": "atlas",
+    "center": [
+     -123.393,
+     -48.877
+    ],
+    "spanDeg": 20,
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   }
+  ],
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.2
+  }
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "narration": "At this spot, the nearest humans are sometimes in space.",
+   "camera": {
+    "panel": "ocean",
+    "enter": "punch",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.4
+     ],
+     [
+      0.5,
+      0.4
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "pin",
+     "text": "Point Nemo",
+     "where": [
+      -123.393,
+      -48.877
+     ],
+     "at": 0.4,
+     "until": 4.0
+    },
+    {
+     "do": "stamp",
+     "text": "Nearest people: up there",
+     "where": [
+      -123.4,
+      -33
+     ],
+     "at": 2.2,
+     "size": 56,
+     "until": 4.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "This is Point Nemo, in the South Pacific. No spot on the ocean is farther from land.",
+   "camera": {
+    "panel": "far",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.4,
+      0.55
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "pin",
+     "text": "Point Nemo",
+     "where": [
+      -123.393,
+      -48.877
+     ],
+     "at": 0.5
+    },
+    {
+     "do": "slip",
+     "text": "South Pacific",
+     "at": 1.6,
+     "until": 3.4
+    },
+    {
+     "do": "slip",
+     "text": "Farthest from any land",
+     "at": 3.4,
+     "until": 6.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "The nearest land is 2,688 kilometres away, farther than London to Moscow. And it's that far in three directions: a Pitcairn islet, an islet off Easter Island, and Antarctica.",
+   "say": "The nearest land is two thousand six hundred eighty eight kilometres away, farther than London to Moscow. And it's that far in three directions: a Pitcairn islet, an islet off Easter Island, and Antarctica.",
+   "camera": {
+    "panel": "ocean",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "focus": [
+     [
+      0.5,
+      0.4
+     ],
+     [
+      0.5,
+      0.4
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "pin",
+     "text": "Point Nemo",
+     "where": [
+      -123.393,
+      -48.877
+     ],
+     "at": 0.3,
+     "until": 11.5
+    },
+    {
+     "do": "number",
+     "text": "2,688 km",
+     "sub": "to the nearest land",
+     "compare": "farther than London to Moscow",
+     "where": [
+      -150,
+      -38
+     ],
+     "at": 0.8,
+     "until": 5.6
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      -123.393,
+      -48.877
+     ],
+     "to": [
+      -124.6,
+      -27.2
+     ],
+     "widthKm": 120,
+     "at": 5.4
+    },
+    {
+     "do": "pin",
+     "text": "Ducie Island",
+     "where": [
+      -124.79,
+      -24.66
+     ],
+     "at": 6.6,
+     "until": 7.4
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      -123.393,
+      -48.877
+     ],
+     "to": [
+      -110.6,
+      -29.2
+     ],
+     "widthKm": 120,
+     "at": 6.9
+    },
+    {
+     "do": "pin",
+     "text": "Motu Nui",
+     "where": [
+      -109.45,
+      -27.2
+     ],
+     "at": 8.0,
+     "until": 9.5,
+     "label": "left"
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      -123.393,
+      -48.877
+     ],
+     "to": [
+      -126.1,
+      -70.6
+     ],
+     "widthKm": 120,
+     "at": 8.6
+    },
+    {
+     "do": "pin",
+     "text": "Maher Island",
+     "where": [
+      -126.37,
+      -72.97
+     ],
+     "at": 9.5,
+     "until": 11.5
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "A surveyor pinned it down in 1992 and named it after Captain Nemo, Jules Verne's sailor. In Latin, nemo means nobody.",
+   "say": "A surveyor pinned it down in nineteen ninety two and named it after Captain Nemo, Jules Verne's sailor. In Latin, nemo means nobody.",
+   "camera": {
+    "panel": "close",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1992",
+     "at": 0.2,
+     "until": 3.6
+    },
+    {
+     "do": "pin",
+     "text": "Point Nemo",
+     "where": [
+      -123.393,
+      -48.877
+     ],
+     "at": 0.6,
+     "until": 7.9
+    },
+    {
+     "do": "slip",
+     "text": "Captain Nemo, 1870",
+     "at": 2.6,
+     "until": 5.6
+    },
+    {
+     "do": "title",
+     "text": "Nemo",
+     "sub": "Latin for nobody",
+     "at": 5.6,
+     "y": 0.3,
+     "until": 8.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "No regular ships or planes come within four hundred kilometres. But the space station flies about four hundred kilometres up.",
+   "camera": {
+    "panel": "close",
+    "enter": "stay",
+    "zoom": [
+     1.08,
+     1.0
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "patch",
+     "id": "zone",
+     "side": "C",
+     "poly": [
+      [
+       -117.9295,
+       -48.877
+      ],
+      [
+       -117.9967,
+       -48.3149
+      ],
+      [
+       -118.1969,
+       -47.7666
+      ],
+      [
+       -118.525,
+       -47.2457
+      ],
+      [
+       -118.9729,
+       -46.7649
+      ],
+      [
+       -119.5297,
+       -46.3362
+      ],
+      [
+       -120.1816,
+       -45.97
+      ],
+      [
+       -120.9126,
+       -45.6754
+      ],
+      [
+       -121.7047,
+       -45.4596
+      ],
+      [
+       -122.5383,
+       -45.328
+      ],
+      [
+       -123.393,
+       -45.2838
+      ],
+      [
+       -124.2477,
+       -45.328
+      ],
+      [
+       -125.0813,
+       -45.4596
+      ],
+      [
+       -125.8734,
+       -45.6754
+      ],
+      [
+       -126.6044,
+       -45.97
+      ],
+      [
+       -127.2563,
+       -46.3362
+      ],
+      [
+       -127.8131,
+       -46.7649
+      ],
+      [
+       -128.261,
+       -47.2457
+      ],
+      [
+       -128.5891,
+       -47.7666
+      ],
+      [
+       -128.7893,
+       -48.3149
+      ],
+      [
+       -128.8565,
+       -48.877
+      ],
+      [
+       -128.7893,
+       -49.4391
+      ],
+      [
+       -128.5891,
+       -49.9874
+      ],
+      [
+       -128.261,
+       -50.5083
+      ],
+      [
+       -127.8131,
+       -50.9891
+      ],
+      [
+       -127.2563,
+       -51.4178
+      ],
+      [
+       -126.6044,
+       -51.784
+      ],
+      [
+       -125.8734,
+       -52.0786
+      ],
+      [
+       -125.0813,
+       -52.2944
+      ],
+      [
+       -124.2477,
+       -52.426
+      ],
+      [
+       -123.393,
+       -52.4702
+      ],
+      [
+       -122.5383,
+       -52.426
+      ],
+      [
+       -121.7047,
+       -52.2944
+      ],
+      [
+       -120.9126,
+       -52.0786
+      ],
+      [
+       -120.1816,
+       -51.784
+      ],
+      [
+       -119.5297,
+       -51.4178
+      ],
+      [
+       -118.9729,
+       -50.9891
+      ],
+      [
+       -118.525,
+       -50.5083
+      ],
+      [
+       -118.1969,
+       -49.9874
+      ],
+      [
+       -117.9967,
+       -49.4391
+      ]
+     ],
+     "at": 0.4,
+     "label": "No routes",
+     "labelSize": 34
+    },
+    {
+     "do": "number",
+     "text": "400 km",
+     "sub": "no ships or planes",
+     "where": [
+      -123.4,
+      -43.4
+     ],
+     "at": 1.6,
+     "until": 3.8
+    },
+    {
+     "do": "number",
+     "text": "400 km",
+     "sub": "up: the space station",
+     "where": [
+      -123.4,
+      -43.4
+     ],
+     "at": 4.4,
+     "until": 7.0
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "narration": "And that empty water makes it perfect for one job: a graveyard for old spacecraft.",
+   "camera": {
+    "panel": "close",
+    "enter": "stay",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      -124.6,
+      -47.9
+     ],
+     "radiusKm": 60,
+     "at": 1.4
+    },
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      -121.6,
+      -49.6
+     ],
+     "radiusKm": 50,
+     "at": 1.9
+    },
+    {
+     "do": "blot",
+     "colour": "smoke",
+     "where": [
+      -125.1,
+      -50.1
+     ],
+     "radiusKm": 55,
+     "at": 2.4
+    },
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      -122.2,
+      -47.6
+     ],
+     "radiusKm": 45,
+     "at": 2.9
+    },
+    {
+     "do": "stamp",
+     "text": "Spacecraft graveyard",
+     "where": [
+      -123.4,
+      -43.6
+     ],
+     "at": 3.2,
+     "size": 50,
+     "until": 5.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Over two hundred and sixty have been sunk here, including Russia's Mir station. Around 2031, the International Space Station itself is due to follow.",
+   "say": "Over two hundred and sixty have been sunk here, including Russia's Mir station. Around twenty thirty one, the International Space Station itself is due to follow.",
+   "camera": {
+    "panel": "ocean",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.4
+     ],
+     [
+      0.5,
+      0.4
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "number",
+     "text": "260+",
+     "sub": "spacecraft sunk",
+     "where": [
+      -150,
+      -38
+     ],
+     "at": 0.6,
+     "until": 3.6
+    },
+    {
+     "do": "slip",
+     "text": "Mir space station, 2001",
+     "at": 2.6,
+     "until": 4.2
+    },
+    {
+     "do": "tag",
+     "text": "2031",
+     "at": 5.0,
+     "until": 8.0
+    },
+    {
+     "do": "arrow",
+     "side": "D",
+     "from": [
+      -123.4,
+      -22
+     ],
+     "to": [
+      -123.4,
+      -46.5
+     ],
+     "widthKm": 90,
+     "at": 5.4
+    },
+    {
+     "do": "slip",
+     "text": "Space station, due about 2031",
+     "at": 5.8,
+     "until": 8.0
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "narration": "So Nemo's nearest neighbours live on the station that will land here.",
+   "camera": {
+    "panel": "ocean",
+    "enter": "stay",
+    "zoom": [
+     1.08,
+     1.0
+    ],
+    "focus": [
+     [
+      0.5,
+      0.4
+     ],
+     [
+      0.5,
+      0.4
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "pin",
+     "text": "Point Nemo",
+     "where": [
+      -123.393,
+      -48.877
+     ],
+     "at": 0.4
+    },
+    {
+     "do": "title",
+     "text": "In space",
+     "sub": "Nemo's nearest people",
+     "at": 2.4,
+     "y": 0.18
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "title": "The Loneliest Spot in the Ocean",
+  "description": "Point Nemo is the place in the ocean farthest from land, 2,688 km from the nearest islands and Antarctica. Ships and planes don't pass nearby, so the nearest people can be astronauts on the space station, and it is where space agencies sink old spacecraft. Told on a paper map in under a minute.",
+  "tags": [
+   "point nemo",
+   "pacific ocean",
+   "space station",
+   "spacecraft cemetery",
+   "geography",
+   "map facts",
+   "curiosity",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "Nearest people: in space",
+    "at": 2.5
+   },
+   {
+    "text": "2,688 km from land",
+    "at": 7.0
+   },
+   {
+    "text": "Spacecraft graveyard",
+    "at": 36.0
+   }
+  ]
+ },
+ "series": {
+  "kind": "curiosity",
+  "era": "modern",
+  "subject": "Point Nemo",
+  "lang": "en"
+ }
+}
