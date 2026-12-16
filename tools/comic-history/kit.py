@@ -128,7 +128,7 @@ def thumbnail(frame_path, text, out_path, look='paper'):
     white and yellow heavy sans on an ink card with rounded corners."""
     img = Image.open(frame_path).convert('RGB')
     W, H = img.size
-    kinetic = look == 'kinetic'
+    kinetic = look in ('kinetic', '3d')
     face = 'Inter-Black.otf' if kinetic else 'OldStandard-Bold.ttf'
     lines = wrap(text, 2 if len(text) > 12 else 1)
     f = min((fit_font(line, W * 0.8, face=face) for line in lines), key=lambda x: x.size)

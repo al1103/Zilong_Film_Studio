@@ -5,7 +5,13 @@ narration, captions, sound, kit and QA as the paper look (docs/comic-history.md,
 "Look: kinetic"); only the picture differs.
 
 Usage: python3 tools/comic-history/kinetic.py BRIEF.json CHUNKS.json OUT_DIR
-           [--only 0,30,90] [--every N] [--layout]
+           [--only 0,30,90] [--every N] [--layout] [--plan] [--plate DIR]
+
+The "3d" look (comic.look: "3d") uses this file twice around Blender: --plan
+writes OUT_DIR/plan3d.json (the fold count and 3D set per frame) for fold3d.py,
+and --plate DIR draws the cards, numbers, labels and captions over the frames
+Blender rendered in DIR (plate-00001.jpg ..., proj.json) instead of the flat
+colour and the 2D gauge.
 
 BRIEF is the narrated brief (beats carry durationSeconds and narrationSeconds).
 Writes OUT_DIR/frames/frame-00001.png ... and OUT_DIR/timeline.json in the same
@@ -159,6 +165,40 @@ class Film:
             text = ' '.join((beats[0].get('narration') or '').split()[:4])
         self.hook = {'text': text, 'until': float((hook or {}).get('until', 1.8)) if isinstance(hook, dict) else 1.8} if text else None
         self._cache = {}
+        self.look = comic.get('look', 'kinetic')
+        self.plate = None                        # 3d look: Blender's frames and where things land on them
+        self.proj = {}
+        self.fold3 = None
+
+    def set3d(self, i):
+        return self.kin[i].get('set3d', 'climb')
+
+    def plan3d(self):
+        """Per frame for fold3d.py: the fold count, the beat's 3D set, the time into
+        the beat, and whether the count races too fast to show each fold."""
+        gauges = [e for e in self.events if e['do'] == 'gauge']
+        spans = []
+        for g in gauges:
+            a = int(round(g['t'] * FPS))
+            b = int(round(g.get('t_end', g['t'] + 1.0) * FPS))
+            a, b = max(0, min(a, self.frames - 1)), max(0, min(b, self.frames - 1))
+            rate = abs(self.fold[b] - self.fold[a]) / max(1e-3, (b - a) / FPS)
+            spans.append((a, b, rate))
+        restart = {}
+        for g in gauges:                         # a beat that restarts the count shows it from its first frame
+            if 'from' in g and g['beat'] not in restart:
+                restart[g['beat']] = (g['t'], float(g['from']))
+        frames = []
+        for n in range(self.frames):
+            t = n / FPS
+            i = self.beat_at(t)
+            race = any(a <= n <= b and rate > 6.0 for a, b, rate in spans)
+            fv = self.fold[n]
+            if i in restart and t < restart[i][0]:
+                fv = restart[i][1]
+            frames.append({'f': round(fv, 5), 'set': self.set3d(i), 'tb': round(t - self.seg[i], 4),
+                           'beat': i, **({'race': True} if race else {})})
+        return {'fps': FPS, 'size': [W, H], 'frames': frames}
 
     # ------------------------------------------------------------ timing
     def beat_at(self, t):
@@ -512,9 +552,66 @@ class Film:
             spr.putalpha(spr.getchannel('A').point(lambda v: int(v * a)))
         out.alpha_composite(spr, (int(W / 2 - spr.width / 2), int(0.40 * H - spr.height / 2 - (1 - a) * 120)))
 
+    def draw_3d_labels(self, out, n, t, i):
+        """3d look: the height read-out over the top of the stack, a label on each
+        landmark the camera is framing, and the fold counter, all placed where
+        Blender says they land on screen."""
+        p = self.proj.get(str(n + 1))
+        st = self.set3d(i)
+        if not p or st not in ('climb', 'orbit'):
+            return
+        d = ImageDraw.Draw(out)
+        f = self.fold3[n] if self.fold3 else self.fold[n]
+        T = METRE * 2 ** f
+        V = min(max(0.55, T * 1.75), 9e7)
+        fm = font(BOLD, 42)
+        for m in self.marks:
+            q = (p.get('marks') or {}).get(m['text'])
+            if not q or q[2] <= 0 or not (0.06 <= m['h'] / V <= 1.4) or st == 'orbit' and m['text'] != 'The Moon':
+                continue
+            x, y = q[0] * W, q[1] * H
+            if not (-0.02 * W < x < 1.02 * W and 0.1 * H < y < 0.7 * H):
+                continue
+            pop = 0.0
+            for pt in m.get('passes', []):
+                pop = max(pop, spring(t - pt, 0.3, 0.25, 2.5) if t >= pt else 0)
+            label = f"{m['text']}  {human(m['h'])}"
+            lw = text_w(label, fm) * (1 + pop)
+            cx = min(max(x, 0.05 * W + lw / 2 + 18), 0.82 * W - lw / 2 - 18)
+            cy = y - 52
+            d.line((x, y, cx, cy + 30), fill=WHITE, width=4)
+            d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=WHITE, outline=INK, width=3)
+            passed = T >= m['h']
+            h2 = 30 * (1 + pop)
+            d.rounded_rectangle((cx - lw / 2 - 18, cy - h2, cx + lw / 2 + 18, cy + h2), 14,
+                                fill=WHITE if passed else INK, outline=INK if passed else WHITE, width=4)
+            d.text((cx, cy), label, font=font(BOLD, int(42 * (1 + pop))), fill=INK if passed else WHITE, anchor='mm')
+        if st == 'climb':
+            sx, sy = p['stack'][0] * W, p['stack'][1] * H
+            fr = font(BLACK, 58)
+            label = human(T)
+            lw = text_w(label, fr)
+            cx = min(max(sx, 0.06 * W + lw / 2 + 22), 0.8 * W - lw / 2 - 22)
+            cy = min(max(sy - 60, 0.3 * H), 0.66 * H)
+            d.rounded_rectangle((cx - lw / 2 - 22, cy - 38, cx + lw / 2 + 22, cy + 38), 18, fill=INK, outline=WHITE, width=4)
+            d.text((cx, cy), label, font=fr, fill=WHITE, anchor='mm')
+            k = int(f + 1e-6)
+            last = max([tt for tt in self.ticks if tt <= t] or [-9])
+            pop = spring(t - last, 0.25, 0.18, 3) if t - last < 1 else 0
+            fl = font(BLACK, 62)
+            fnum = font(BLACK, int(150 * (1 + pop)))
+            d.text((0.07 * W, 0.055 * H), 'FOLDS', font=fl, fill=WHITE, anchor='lt', stroke_width=6, stroke_fill=INK)
+            d.text((0.07 * W + text_w('FOLDS', fl) + 30, 0.055 * H + 66), str(k), font=fnum, fill=WHITE,
+                   anchor='ls', stroke_width=8, stroke_fill=INK)
+
     def transition(self, out, i, t):
         """Wipes and tears into beat i, drawn over the new beat's picture."""
         if i == 0:
+            return
+        if self.plate:                           # 3d: the camera cuts; a tear flashes white
+            if self.enter[i] in ('tear', 'whip') and t - self.seg[i] < 0.16:
+                a = int(255 * (1 - (t - self.seg[i]) / 0.16) * (0.85 if self.enter[i] == 'tear' else 0.4))
+                out.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, a)))
             return
         kind = self.enter[i]
         t0 = self.seg[i]
@@ -543,10 +640,17 @@ class Film:
         t = n / FPS
         i = self.beat_at(t)
         bg = colour(self.kin[i].get('bg'))
-        out = Image.new('RGBA', (W, H), bg + (255,))
-        self.background(out, bg, t)
-        if self.kin[i].get('stage') == 'gauge':
-            self.draw_gauge(out, n, t, bg)
+        if self.plate:
+            out = Image.open(os.path.join(self.plate, f'plate-{n + 1:05d}.jpg')).convert('RGBA')
+            if out.size != (W, H):
+                out = out.resize((W, H), Image.LANCZOS)
+            bg = INK
+            self.draw_3d_labels(out, n, t, i)
+        else:
+            out = Image.new('RGBA', (W, H), bg + (255,))
+            self.background(out, bg, t)
+            if self.kin[i].get('stage') == 'gauge':
+                self.draw_gauge(out, n, t, bg)
         for e in self.events:
             if e['do'] == 'strip' and e['beat'] == i:
                 self.draw_strip(out, e, t)
@@ -630,7 +734,7 @@ class Film:
                 'opening': {'enter': self.enter[0], 'hook': (self.hook or {}).get('text'), 'until': (self.hook or {}).get('until')},
                 'transitions': [{'t': self.seg[i], 'enter': {'tear': 'cut'}.get(k, k)} for i, k in enumerate(self.enter)],
                 'dark': [], 'sides': self.brief['comic'].get('sides', {}), 'music': self.brief['comic'].get('music', 'march'),
-                'puppets': [], 'format': 'short', 'look': 'kinetic', 'events': events}
+                'puppets': [], 'format': 'short', 'look': self.look, 'events': events}
 
 
 FILM = None
@@ -647,7 +751,7 @@ def main(argv):
 
     def flag(name):
         return argv[argv.index(name) + 1] if name in argv else None
-    for name in ('--only', '--every'):
+    for name in ('--only', '--every', '--plate'):
         if name in argv:
             args.remove(flag(name))
     if len(args) < 3:
@@ -659,6 +763,17 @@ def main(argv):
     FRAMES_DIR = os.path.join(out_dir, 'frames')
     os.makedirs(FRAMES_DIR, exist_ok=True)
     FILM = Film(brief, chunks)
+    if '--plan' in argv:
+        json.dump(FILM.plan3d(), open(os.path.join(out_dir, 'plan3d.json'), 'w'))
+        print(json.dumps({'plan': os.path.join(out_dir, 'plan3d.json'), 'frames': FILM.frames}))
+        return 0
+    if flag('--plate'):
+        FILM.plate = flag('--plate')
+        FILM.proj = {}
+        FILM.fold3 = [fr['f'] for fr in FILM.plan3d()['frames']]
+        for name in sorted(os.listdir(FILM.plate)):
+            if name.startswith('proj') and name.endswith('.json'):
+                FILM.proj.update(json.load(open(os.path.join(FILM.plate, name))))
     timeline = FILM.timeline()
     rules = json.load(open(RULES_PATH)) if os.path.exists(RULES_PATH) else {}
     timeline['layout'] = FILM.layout_report(rules)
