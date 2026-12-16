@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """audio.py — the sound of a comic-history film (STYLE.md §7), made from the
 events in timeline.json that render.py wrote:
-- a light comic march under the comic beats; low strings and slow timpani under
-  dark panels (no comic sounds there);
+- a score chosen by comic.music: "march" (the default), a light comic march
+  under the comic beats, or "mystery", a low minor drone with a slow heartbeat,
+  sonar pings and a distant wash, for curiosities and quiet places; low strings
+  and slow timpani under dark panels either way (no comic sounds there);
 - one instrument per side, played when that side's paper lands
   (comic.sides.X.instrument: tuba, reed, horn, drum, pipe, bell);
 - paper foley: slaps, rubbing flat, stamps, a brass pin click, scissors on every
@@ -26,6 +28,11 @@ import wave
 import numpy as np
 
 SR = 48000
+# comic.music: the score's name -> (music-box line, held chord) for the pull back
+SCORES = {
+    'march': ((523.3, 659.3, 784.0, 659.3, 587.3, 523.3, 392.0, 523.3), (130.8, 196.0, 261.6, 329.6)),
+    'mystery': ((587.3, 698.5, 880.0, 698.5, 659.3, 587.3, 440.0, 587.3), (73.4, 146.8, 220.0, 349.2)),
+}
 
 
 def main(timeline_path, voice_path, out_path, with_voice=True):
@@ -85,20 +92,53 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
     pull = TL.get('pull')
     last_comic = pull[0] if pull else END
 
-    # the comic march: bass on every beat, glockenspiel ticks on the off beats
-    beat = 60 / 112
-    notes = [98.0, 146.8, 110.0, 146.8, 98.0, 146.8, 123.5, 146.8]
     opening = TL.get('opening') or {}
     punch = opening.get('enter') == 'punch'
-    x, k = (0.0 if punch else 0.4), 0             # a Short's march is already playing on frame 0
-    march = np.zeros(N)
-    while x < last_comic - 0.3:
-        march += 0.22 * tone(notes[k % 8], x, beat * 0.45, (1, 0.6, 0.35, 0.2), 0.01, 0.12)
-        if k % 2:
-            march += 0.05 * tone(784.0 if (k // 2) % 2 else 659.3, x, 0.05, (1, 0.2), 0.002, 0.4)
-        x += beat
-        k += 1
-    music += march * window(-1.0 if punch else 0, last_comic, 0.4) * comic_mask
+    style = TL.get('music', 'march')
+    if style not in SCORES:
+        print(f'[audio] unknown comic.music "{style}"; using march', file=sys.stderr)
+        style = 'march'
+    x0 = 0.0 if punch else 0.4                    # a Short's score is already playing on frame 0
+    if style == 'march':
+        # the comic march: bass on every beat, glockenspiel ticks on the off beats
+        beat = 60 / 112
+        notes = [98.0, 146.8, 110.0, 146.8, 98.0, 146.8, 123.5, 146.8]
+        x, k = x0, 0
+        score = np.zeros(N)
+        while x < last_comic - 0.3:
+            score += 0.22 * tone(notes[k % 8], x, beat * 0.45, (1, 0.6, 0.35, 0.2), 0.01, 0.12)
+            if k % 2:
+                score += 0.05 * tone(784.0 if (k // 2) % 2 else 659.3, x, 0.05, (1, 0.2), 0.002, 0.4)
+            x += beat
+            k += 1
+    else:
+        # mystery: a D minor drone that swells and breathes, a soft heartbeat,
+        # a sonar ping with its echo, high bell notes now and then, a far wash
+        beat = 60 / 64
+        swell = 0.7 + 0.3 * np.sin(2 * np.pi * t / 8.0 - np.pi / 2)
+        score = np.zeros(N)
+        for f0, a in ((73.4, 1.0), (110.0, 0.55), (146.8, 0.45), (174.6, 0.3), (220.0, 0.18)):
+            for detune in (-0.0025, 0.0025):     # two voices a hair apart: a slow chorus
+                ph = 2 * np.pi * np.cumsum(f0 * (1 + detune + 0.002 * np.sin(2 * np.pi * 0.3 * t))) / SR
+                score += 0.05 * a * (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph))
+        score *= swell
+        x, k = x0, 0
+        bells = (587.3, 698.5, 880.0, 1046.5, 784.0)
+        while x < last_comic - 0.3:
+            if k % 2 == 0:                        # heartbeat: two soft low thumps
+                for d, g in ((0.0, 1.0), (0.24, 0.6)):
+                    w = x + d
+                    ph = 2 * np.pi * np.cumsum(48 + 30 * np.exp(-np.maximum(0, t - w) / 0.05)) / SR
+                    score += 0.22 * g * np.sin(ph) * env(w, 0.004, 0.22)
+            if k % 4 == 1:                        # sonar ping and its echo
+                for d, g in ((0.0, 1.0), (0.62, 0.35), (1.24, 0.12)):
+                    score += 0.045 * g * tone(1174.7, x + d, 0.02, (1, 0.1), 0.002, 1.6)
+            if k % 6 == 3:                        # a far bell from the minor pentatonic
+                score += 0.03 * tone(bells[(k // 6) % len(bells)], x, 0.05, (1, 0.3, 0.1), 0.004, 2.2)
+            x += beat
+            k += 1
+        score += 0.05 * bandnoise(150, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 6.5)) ** 2
+    music += score * window(-1.0 if punch else 0, last_comic, 0.4) * comic_mask
 
     # serious register under dark panels
     if dark:
@@ -116,9 +156,10 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
 
     # payoff: music box and a held chord over the pull back
     if pull:
-        for i, f in enumerate((523.3, 659.3, 784.0, 659.3, 587.3, 523.3, 392.0, 523.3)):
+        box, chord = SCORES[style]
+        for i, f in enumerate(box):
             music += 0.05 * tone(f, B[-1] + 0.5 + i * 0.42, 0.06, (1, 0.25), 0.002, 0.6)
-        for f in (130.8, 196.0, 261.6, 329.6):
+        for f in chord:
             music += 0.06 * tone(f, pull[0], END - pull[0] - 0.6, (1, 0.4, 0.2), 0.6, 0.6)
 
     # tremolo near-silence before the biggest slap

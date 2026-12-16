@@ -138,6 +138,21 @@ focus is a fraction of the panel. `punch` (the default for beat 1 of a Short) st
 inside the panel and pushes in for 0.45 s with a small shake, so frame 0 is a full, moving map
 and never an empty page (docs/retention-rules.md, Khung mở đầu). Long films keep `page`.
 
+### Music
+
+`comic.music` picks the score under the comic beats; paper foley, side instruments and the
+ducking under the voice stay the same:
+
+| value | sound | for |
+|---|---|---|
+| `march` (default) | light comic march, bass on the beat, glockenspiel ticks | battles, borders, anything played for laughs |
+| `mystery` | low D minor drone that swells, a soft heartbeat, sonar pings, far bells, a distant wash | curiosities, empty or quiet places (Point Nemo) |
+
+Dark panels keep their low strings with either. To change only the music of a film already
+rendered, set `"music"` in its `timeline.json`, run `audio.py` (and `--no-voice`) and
+`loudness.sh` again, and copy the new audio onto the existing mp4 with ffmpeg; the picture
+is not drawn again.
+
 ### Hook card
 
 `comic.hook` puts a big card on frame 0 of a Short: `{"text": "Outnumbered. Still won.",
