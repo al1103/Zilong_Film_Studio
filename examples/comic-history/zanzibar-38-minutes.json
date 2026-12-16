@@ -1,0 +1,1142 @@
+{
+ "name": "zanzibar-38-minutes",
+ "title": "The Shortest War in History: 38 Minutes",
+ "genre": "history",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "comic": {
+  "hook": {
+   "text": "A war of 38 minutes"
+  },
+  "sides": {
+   "A": {
+    "name": "Britain",
+    "instrument": "horn"
+   },
+   "B": {
+    "name": "Khalid",
+    "instrument": "drum"
+   }
+  },
+  "credits": "Coastlines: Natural Earth, modern. Harbour shore, ship and palace positions simplified.",
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.5
+  },
+  "panels": [
+   {
+    "id": "harbour",
+    "kind": "field",
+    "center": [
+     39.184,
+     -6.159
+    ],
+    "spanDeg": 0.03,
+    "water": [
+     [
+      [
+       39.15,
+       -6.13
+      ],
+      [
+       39.215,
+       -6.13
+      ],
+      [
+       39.215,
+       -6.145
+      ],
+      [
+       39.201,
+       -6.152
+      ],
+      [
+       39.1935,
+       -6.158
+      ],
+      [
+       39.1895,
+       -6.1607
+      ],
+      [
+       39.1868,
+       -6.1618
+      ],
+      [
+       39.1845,
+       -6.164
+      ],
+      [
+       39.1805,
+       -6.17
+      ],
+      [
+       39.17,
+       -6.185
+      ],
+      [
+       39.15,
+       -6.2
+      ]
+     ]
+    ],
+    "placeNames": [
+     [
+      "Zanzibar Town",
+      40,
+      [
+       39.196,
+       -6.166
+      ]
+     ],
+     [
+      "Harbour",
+      30,
+      [
+       39.174,
+       -6.165
+      ]
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "africa",
+    "kind": "atlas",
+    "center": [
+     36.5,
+     -4.5
+    ],
+    "spanDeg": 26,
+    "owners": {},
+    "labels": [
+     [
+      "Africa",
+      48,
+      [
+       33.5,
+       -3.0
+      ]
+     ],
+     [
+      "Indian Ocean",
+      34,
+      [
+       41.5,
+       -10.5
+      ]
+     ]
+    ],
+    "towns": [],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "island",
+    "kind": "atlas",
+    "center": [
+     39.2,
+     -6.1
+    ],
+    "spanDeg": 0.9,
+    "owners": {},
+    "labels": [
+     [
+      "Zanzibar",
+      44,
+      [
+       39.33,
+       -6.22
+      ]
+     ]
+    ],
+    "towns": [],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "harbour2",
+    "copyOf": "harbour"
+   },
+   {
+    "id": "harbour3",
+    "copyOf": "harbour",
+    "dark": true
+   },
+   {
+    "id": "island2",
+    "kind": "atlas",
+    "center": [
+     39.13,
+     -6.1
+    ],
+    "spanDeg": 0.9,
+    "owners": {},
+    "labels": [
+     [
+      "Zanzibar",
+      44,
+      [
+       39.3,
+       -6.22
+      ]
+     ]
+    ],
+    "towns": [],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   }
+  ],
+  "music": "march"
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "say": "The shortest war in history lasted thirty eight minutes. One side had five hundred killed or wounded. The other, one wounded sailor.",
+   "narration": "The shortest war in history lasted thirty eight minutes. One side had five hundred killed or wounded. The other, one wounded sailor.",
+   "camera": {
+    "panel": "harbour",
+    "enter": "punch",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.52,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "patch",
+     "id": "palace0",
+     "side": "B",
+     "at": 0.0,
+     "poly": [
+      [
+       39.1875,
+       -6.163
+      ],
+      [
+       39.189899999999994,
+       -6.163
+      ],
+      [
+       39.189899999999994,
+       -6.1616
+      ],
+      [
+       39.1875,
+       -6.1616
+      ]
+     ],
+     "label": "Palace",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "stgeorge0",
+     "side": "A",
+     "at": 0.0,
+     "poly": [
+      [
+       39.1779,
+       -6.1537999999999995
+      ],
+      [
+       39.1821,
+       -6.1537999999999995
+      ],
+      [
+       39.1821,
+       -6.1522
+      ],
+      [
+       39.1779,
+       -6.1522
+      ]
+     ],
+     "label": "St George",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "philomel0",
+     "side": "A",
+     "at": 0.15,
+     "poly": [
+      [
+       39.1837,
+       -6.1537999999999995
+      ],
+      [
+       39.1879,
+       -6.1537999999999995
+      ],
+      [
+       39.1879,
+       -6.1522
+      ],
+      [
+       39.1837,
+       -6.1522
+      ]
+     ],
+     "label": "Philomel",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "thrush0",
+     "side": "A",
+     "at": 0.3,
+     "poly": [
+      [
+       39.185700000000004,
+       -6.1575999999999995
+      ],
+      [
+       39.1899,
+       -6.1575999999999995
+      ],
+      [
+       39.1899,
+       -6.156
+      ],
+      [
+       39.185700000000004,
+       -6.156
+      ]
+     ],
+     "label": "Thrush",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "racoon0",
+     "side": "A",
+     "at": 0.45,
+     "poly": [
+      [
+       39.1784,
+       -6.1575999999999995
+      ],
+      [
+       39.1826,
+       -6.1575999999999995
+      ],
+      [
+       39.1826,
+       -6.156
+      ],
+      [
+       39.1784,
+       -6.156
+      ]
+     ],
+     "label": "Racoon",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "sparrow0",
+     "side": "A",
+     "at": 0.6,
+     "poly": [
+      [
+       39.1794,
+       -6.1613999999999995
+      ],
+      [
+       39.1836,
+       -6.1613999999999995
+      ],
+      [
+       39.1836,
+       -6.1598
+      ],
+      [
+       39.1794,
+       -6.1598
+      ]
+     ],
+     "label": "Sparrow",
+     "labelSize": 30
+    },
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      39.1887,
+      -6.1623
+     ],
+     "radiusKm": 0.12,
+     "at": 0.5
+    },
+    {
+     "do": "number",
+     "text": "38",
+     "sub": "minutes",
+     "where": [
+      39.1905,
+      -6.15
+     ],
+     "at": 0.6,
+     "until": 3.4
+    },
+    {
+     "do": "stamp",
+     "text": "500 vs 1",
+     "where": [
+      39.183,
+      -6.1495
+     ],
+     "at": 4.2,
+     "size": 64,
+     "until": 7.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "say": "August, eighteen ninety six. Zanzibar, an island off East Africa, under British protection.",
+   "narration": "August 1896. Zanzibar, an island off East Africa, under British protection.",
+   "camera": {
+    "panel": "africa",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.55,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1896",
+     "at": 0.1,
+     "until": 5.0
+    },
+    {
+     "do": "pin",
+     "text": "Zanzibar",
+     "where": [
+      39.19,
+      -6.16
+     ],
+     "at": 1.4,
+     "until": 5.0
+    },
+    {
+     "do": "slip",
+     "text": "British protectorate",
+     "at": 3.0,
+     "until": 5.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "say": "Its sultan dies suddenly. Within hours, a rival heir, Khalid, moves into the palace, without the British consul's permission.",
+   "narration": "Its sultan dies suddenly. Within hours, a rival heir, Khalid, moves into the palace, without the British consul's permission.",
+   "camera": {
+    "panel": "island",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.42,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "25 August",
+     "at": 0.1,
+     "until": 7.0
+    },
+    {
+     "do": "pin",
+     "text": "Palace",
+     "where": [
+      39.1887,
+      -6.1623
+     ],
+     "at": 1.2,
+     "until": 7.0,
+     "label": "left"
+    },
+    {
+     "do": "patch",
+     "id": "town",
+     "side": "B",
+     "at": 2.0,
+     "poly": [
+      [
+       39.186,
+       -6.167999999999999
+      ],
+      [
+       39.198,
+       -6.167999999999999
+      ],
+      [
+       39.198,
+       -6.16
+      ],
+      [
+       39.186,
+       -6.16
+      ]
+     ],
+     "label": "Khalid",
+     "labelSize": 34
+    },
+    {
+     "do": "stamp",
+     "text": "No permission",
+     "where": [
+      39.24,
+      -5.93
+     ],
+     "at": 4.6,
+     "size": 52,
+     "until": 7.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "say": "Khalid gathers about two thousand eight hundred men, a few old cannons, and the royal yacht. Britain brings five warships.",
+   "narration": "Khalid gathers about 2,800 men, a few old cannons, and the royal yacht. Britain brings five warships.",
+   "camera": {
+    "panel": "harbour2",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.48,
+      0.48
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "patch",
+     "id": "palace",
+     "side": "B",
+     "at": 0.0,
+     "poly": [
+      [
+       39.1875,
+       -6.163
+      ],
+      [
+       39.189899999999994,
+       -6.163
+      ],
+      [
+       39.189899999999994,
+       -6.1616
+      ],
+      [
+       39.1875,
+       -6.1616
+      ]
+     ],
+     "label": "Palace",
+     "labelSize": 30
+    },
+    {
+     "do": "number",
+     "text": "2,800",
+     "sub": "Khalid's men",
+     "compare": "about seven jumbo jets full",
+     "where": [
+      39.194,
+      -6.17
+     ],
+     "at": 0.8,
+     "until": 4.2
+    },
+    {
+     "do": "patch",
+     "id": "glasgow",
+     "side": "B",
+     "at": 3.0,
+     "poly": [
+      [
+       39.184599999999996,
+       -6.1606000000000005
+      ],
+      [
+       39.1878,
+       -6.1606000000000005
+      ],
+      [
+       39.1878,
+       -6.1594
+      ],
+      [
+       39.184599999999996,
+       -6.1594
+      ]
+     ],
+     "label": "Glasgow",
+     "labelSize": 28
+    },
+    {
+     "do": "patch",
+     "id": "stgeorge",
+     "side": "A",
+     "at": 4.4,
+     "poly": [
+      [
+       39.1779,
+       -6.1537999999999995
+      ],
+      [
+       39.1821,
+       -6.1537999999999995
+      ],
+      [
+       39.1821,
+       -6.1522
+      ],
+      [
+       39.1779,
+       -6.1522
+      ]
+     ],
+     "label": "St George",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "philomel",
+     "side": "A",
+     "at": 4.7,
+     "poly": [
+      [
+       39.1837,
+       -6.1537999999999995
+      ],
+      [
+       39.1879,
+       -6.1537999999999995
+      ],
+      [
+       39.1879,
+       -6.1522
+      ],
+      [
+       39.1837,
+       -6.1522
+      ]
+     ],
+     "label": "Philomel",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "thrush",
+     "side": "A",
+     "at": 5.0,
+     "poly": [
+      [
+       39.185700000000004,
+       -6.1575999999999995
+      ],
+      [
+       39.1899,
+       -6.1575999999999995
+      ],
+      [
+       39.1899,
+       -6.156
+      ],
+      [
+       39.185700000000004,
+       -6.156
+      ]
+     ],
+     "label": "Thrush",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "racoon",
+     "side": "A",
+     "at": 5.3,
+     "poly": [
+      [
+       39.1784,
+       -6.1575999999999995
+      ],
+      [
+       39.1826,
+       -6.1575999999999995
+      ],
+      [
+       39.1826,
+       -6.156
+      ],
+      [
+       39.1784,
+       -6.156
+      ]
+     ],
+     "label": "Racoon",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "sparrow",
+     "side": "A",
+     "at": 5.6,
+     "poly": [
+      [
+       39.1794,
+       -6.1613999999999995
+      ],
+      [
+       39.1836,
+       -6.1613999999999995
+      ],
+      [
+       39.1836,
+       -6.1598
+      ],
+      [
+       39.1794,
+       -6.1598
+      ]
+     ],
+     "label": "Sparrow",
+     "labelSize": 30
+    },
+    {
+     "do": "number",
+     "text": "5",
+     "sub": "British warships",
+     "where": [
+      39.176,
+      -6.144
+     ],
+     "at": 5.4,
+     "until": 8.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "say": "Britain's deadline: leave the palace by nine a.m. Khalid's reply: we do not believe you would open fire on us.",
+   "narration": "Britain's deadline: leave the palace by nine a.m. Khalid's reply: we do not believe you would open fire on us.",
+   "camera": {
+    "panel": "harbour2",
+    "enter": "stay",
+    "zoom": [
+     1.08,
+     1.2
+    ],
+    "focus": [
+     [
+      0.48,
+      0.48
+     ],
+     [
+      0.5,
+      0.52
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "27 August",
+     "at": 0.1,
+     "until": 6.4
+    },
+    {
+     "do": "slip",
+     "text": "Deadline 9:00",
+     "at": 1.0,
+     "until": 6.4
+    },
+    {
+     "do": "stamp",
+     "text": "You won't fire",
+     "where": [
+      39.1935,
+      -6.167
+     ],
+     "at": 4.6,
+     "size": 56,
+     "until": 6.6
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "say": "Nine oh two. The ships open fire. The royal yacht fires back, and is sunk.",
+   "narration": "Nine oh two. The ships open fire. The royal yacht fires back, and is sunk.",
+   "camera": {
+    "panel": "harbour2",
+    "enter": "stay",
+    "zoom": [
+     1.2,
+     1.35
+    ],
+    "focus": [
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.52,
+      0.55
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "9:02 am",
+     "at": 0.1,
+     "until": 5.0
+    },
+    {
+     "do": "arrow",
+     "id": "f1",
+     "side": "A",
+     "from": [
+      39.1805,
+      -6.1568
+     ],
+     "to": [
+      39.1883,
+      -6.1621
+     ],
+     "widthKm": 0.06,
+     "at": 0.9,
+     "big": true
+    },
+    {
+     "do": "arrow",
+     "id": "f2",
+     "side": "A",
+     "from": [
+      39.1878,
+      -6.1568
+     ],
+     "to": [
+      39.1887,
+      -6.1619
+     ],
+     "widthKm": 0.06,
+     "at": 1.2
+    },
+    {
+     "do": "arrow",
+     "id": "f3",
+     "side": "A",
+     "from": [
+      39.1815,
+      -6.1606
+     ],
+     "to": [
+      39.1881,
+      -6.1625000000000005
+     ],
+     "widthKm": 0.06,
+     "at": 1.5
+    },
+    {
+     "do": "blot",
+     "colour": "fire",
+     "where": [
+      39.1887,
+      -6.1623
+     ],
+     "radiusKm": 0.15,
+     "at": 1.9
+    },
+    {
+     "do": "arrow",
+     "id": "g1",
+     "side": "B",
+     "from": [
+      39.1862,
+      -6.16
+     ],
+     "to": [
+      39.18,
+      -6.153
+     ],
+     "widthKm": 0.05,
+     "at": 2.6,
+     "until": 3.4
+    },
+    {
+     "do": "tear",
+     "target": "glasgow",
+     "at": 3.6,
+     "pieces": 3,
+     "dir": [
+      0,
+      1
+     ],
+     "distance": 900
+    },
+    {
+     "do": "blot",
+     "colour": "smoke",
+     "where": [
+      39.1862,
+      -6.16
+     ],
+     "radiusKm": 0.1,
+     "at": 3.8
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "say": "By nine forty, the flag is down. About five hundred dead or wounded on Khalid's side. On Britain's, one wounded sailor.",
+   "narration": "By nine forty, the flag is down. About five hundred dead or wounded on Khalid's side. On Britain's, one wounded sailor.",
+   "camera": {
+    "panel": "harbour3",
+    "enter": "drop",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.52
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "slip",
+     "text": "9:40 am",
+     "at": 0.1,
+     "until": 7.4
+    },
+    {
+     "do": "patch",
+     "id": "palace2",
+     "side": "A",
+     "at": 0.9,
+     "poly": [
+      [
+       39.1875,
+       -6.163
+      ],
+      [
+       39.189899999999994,
+       -6.163
+      ],
+      [
+       39.189899999999994,
+       -6.1616
+      ],
+      [
+       39.1875,
+       -6.1616
+      ]
+     ],
+     "label": "Flag down",
+     "labelSize": 28
+    },
+    {
+     "do": "blot",
+     "colour": "smoke",
+     "where": [
+      39.189699999999995,
+      -6.1631
+     ],
+     "radiusKm": 0.15,
+     "at": 1.2
+    },
+    {
+     "do": "number",
+     "text": "500",
+     "sub": "Khalid's side",
+     "where": [
+      39.188,
+      -6.1488
+     ],
+     "at": 2.0,
+     "until": 7.4
+    },
+    {
+     "do": "number",
+     "text": "1",
+     "sub": "British wounded",
+     "where": [
+      39.18,
+      -6.1488
+     ],
+     "at": 5.0,
+     "until": 7.4
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "say": "Khalid ran to the German consulate. His supporters were made to pay for the shells. The whole war: thirty eight minutes.",
+   "narration": "Khalid ran to the German consulate. His supporters were made to pay for the shells. The whole war: thirty eight minutes.",
+   "camera": {
+    "panel": "island2",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.52,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "pin",
+     "text": "German consulate",
+     "where": [
+      39.1905,
+      -6.164
+     ],
+     "at": 0.6,
+     "until": 3.0,
+     "label": "left"
+    },
+    {
+     "do": "stamp",
+     "text": "Pay for the shells",
+     "where": [
+      39.26,
+      -6.12
+     ],
+     "at": 2.6,
+     "size": 48,
+     "until": 4.8
+    },
+    {
+     "do": "title",
+     "text": "38 minutes",
+     "sub": "27 August 1896",
+     "at": 5.0,
+     "y": 0.28
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "title": "The Shortest War in History Lasted 38 Minutes",
+  "description": "27 August 1896: Khalid bin Barghash takes Zanzibar's palace without British consent, Britain sends five warships, and the war is over in about 38 minutes. Told on a paper map.",
+  "tags": [
+   "anglo-zanzibar war",
+   "shortest war",
+   "zanzibar",
+   "1896",
+   "british empire",
+   "naval history",
+   "battle",
+   "history map",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "Over before breakfast"
+   },
+   {
+    "text": "500 vs 1"
+   },
+   {
+    "text": "Pay for the shells"
+   }
+  ]
+ },
+ "series": {
+  "kind": "battle",
+  "era": "modern",
+  "subject": "Zanzibar",
+  "lang": "en"
+ }
+}
