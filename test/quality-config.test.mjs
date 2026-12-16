@@ -19,6 +19,20 @@ test('NO_VOICE turns the music-only cut off or on for one run', () => {
   assert.equal(loadQualityConfig({ env: {}, file: {} }).narration.noVoiceCut, false);
 });
 
+test('the reference voice speed: config defaults, a custom file, the env override and its limits', () => {
+  const q = loadQualityConfig({ env: {} });
+  assert.equal(q.narration.shortTempo, 1.23);
+  assert.equal(q.narration.longTempo, 1.06);
+  const fallback = loadQualityConfig({ env: {}, file: {} }).narration;
+  assert.deepEqual([fallback.shortTempo, fallback.longTempo], [1.23, 1.06]);
+  const custom = loadQualityConfig({ env: {}, file: { narration: { shortTempo: 1.15, longTempo: 1 } } }).narration;
+  assert.deepEqual([custom.shortTempo, custom.longTempo], [1.15, 1]);
+  const forced = loadQualityConfig({ env: { OPUSCRAFT_FLITE_TEMPO: '1.4' } }).narration;
+  assert.deepEqual([forced.shortTempo, forced.longTempo], [1.4, 1.4]);
+  assert.throws(() => loadQualityConfig({ env: { OPUSCRAFT_FLITE_TEMPO: '3' } }), /between 0.5 and 2/);
+  assert.throws(() => loadQualityConfig({ env: {}, file: { narration: { shortTempo: 0.2 } } }), /shortTempo/);
+});
+
 test('environment variables override one run', () => {
   const q = loadQualityConfig({
     env: {
