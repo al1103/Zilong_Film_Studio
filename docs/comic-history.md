@@ -89,8 +89,8 @@ than two of a kind in a row; one language.
 ## Voice
 
 Without `OPUSCRAFT_TTS_CMD` the voice is ffmpeg's flite. `make-comic.sh` picks
-`OPUSCRAFT_FLITE_VOICE=rms` and `OPUSCRAFT_FLITE_TEMPO=1.36` (about 180 words a
-minute). Any `OPUSCRAFT_TTS_CMD` from `docs/narration.md` works too and sounds
+`OPUSCRAFT_FLITE_VOICE=rms` and, for Shorts, `OPUSCRAFT_FLITE_TEMPO=1.23` (about 185 words a
+minute while talking). Any `OPUSCRAFT_TTS_CMD` from `docs/narration.md` works too and sounds
 far better. A beat's `say` field is what the voice reads (`"nineteen forty two"`);
 captions keep `narration`. Keep the same voice settings between runs, or beat
 lengths change.
