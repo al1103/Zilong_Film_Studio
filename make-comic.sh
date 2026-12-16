@@ -77,14 +77,40 @@ node --input-type=module -e '
   fs.writeFileSync(process.argv[2], JSON.stringify(brief.beats.map((b) => chunkCaption(b.narration || ""))));
 ' "$NARRATED" "$WORK/chunks.json"
 
-# The look (comic.look): "paper" (default, the paper map and puppets) or "kinetic"
-# (big moving type and a live infographic, tools/comic-history/kinetic.py: no map, no puppets).
+# The look (comic.look): "paper" (default, the paper map and puppets), "kinetic"
+# (big moving type and a live infographic, tools/comic-history/kinetic.py: no map, no puppets)
+# or "3d" (the kinetic film rendered as a real 3D scene in Blender, tools/comic-history/fold3d.py,
+# with the captions and readouts composited on top; slow: ~4 s a frame on CPU).
 LOOK=$(node -e 'console.log((JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).comic || {}).look || "paper")' "$NARRATED")
 echo "[comic] look: $LOOK"
 GRADE_STYLE=comic-history
 if [ "$LOOK" = kinetic ]; then
   python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK"
   GRADE_STYLE=kinetic
+elif [ "$LOOK" = 3d ]; then
+  # 1) per-frame plan, 2) Blender plates (BLENDER_JOBS processes in parallel, plates already
+  # rendered are kept unless PLATES_FRESH=1), 3) captions and readouts composited on top.
+  python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK" --plan
+  PLATES=$WORK/plate
+  [ "${PLATES_FRESH:-0}" = 1 ] && rm -rf "$PLATES"
+  mkdir -p "$PLATES"
+  N3=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).frames.length)' "$WORK/plan3d.json")
+  if [ "$(ls "$PLATES" | grep -c '^plate-')" -lt "$N3" ]; then
+    JOBS=${BLENDER_JOBS:-2}
+    STEP=$(( (N3 + JOBS - 1) / JOBS ))
+    PIDS=()
+    for j in $(seq 0 $((JOBS - 1))); do
+      A=$((j * STEP + 1)); B=$(( (j + 1) * STEP )); [ "$B" -gt "$N3" ] && B=$N3
+      [ "$A" -gt "$B" ] && continue
+      ${BLENDER:-blender} -b --factory-startup --python tools/comic-history/fold3d.py -- \
+        "$WORK/plan3d.json" "$PLATES" --range "$A-$B" --scale "${PLATE_SCALE:-0.75}" \
+        --samples "${PLATE_SAMPLES:-10}" --skip-existing > "$WORK/blender-$j.log" 2>&1 &
+      PIDS+=($!)
+    done
+    for p in "${PIDS[@]}"; do wait "$p" || { echo "[comic] Blender failed, see $WORK/blender-*.log" >&2; exit 1; }; done
+  fi
+  python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK" --plate "$PLATES"
+  GRADE_STYLE=3d
 else
 python3 tools/comic-history/region.py "$NARRATED" "$WORK/region.json" ${NATURAL_EARTH:+"$NATURAL_EARTH"}
 

@@ -178,6 +178,33 @@ so no map and no puppets. Example: `examples/comic-history/paper-fold-moon.json`
 - `strip` is a paper strip that keeps getting longer, with a line under it.
 - Everything sits in the phone's safe zone; the layout check in `timeline.json` covers it.
 
+### Look: 3d
+
+`"look": "3d"` renders the same gauge film as a real 3D scene in Blender
+(`tools/comic-history/fold3d.py`, EEVEE): a sheet on a garden table that really folds (a hinged
+flap up to fold 10), then a stack that grows past a coffee mug, a house, the Burj Khalifa,
+Everest, the edge of space and the Moon while the camera pulls out in one continuous move,
+with depth of field, sky turning to space, clouds and a glowing beam at the end. Captions,
+cards, the fold counter, height readouts and landmark labels are composited on top by
+`kinetic.py --plate`, so narration, captions, `.srt`, sound, kit and QA (`--style 3d`,
+brightness 60-200) stay as in the kinetic look. Example:
+`examples/comic-history/paper-fold-moon-3d.json`.
+
+- Per beat, `"kinetic": {"set3d": "climb" | "desk" | "ribbon" | "orbit"}` picks the shot:
+  `climb` (default; the stack and the pull-out), `desk` (close on a sheet straining at fold 7),
+  `ribbon` (one fold-strip running off down the road), `orbit` (above the Moon, looking back
+  down the beam to Earth). Entries are cuts or a short white flash; `slide`/`whip`/`tear` read
+  as a flash.
+- The world is real scale (metres, Earth radius 6371 km, Moon at 384,400 km); each frame
+  scales it so the framed height is about one unit, which keeps EEVEE precise from 0.1 mm to
+  the Moon. Past fold 31 the stack is drawn at least 9% as wide as it is tall (capped at
+  500 km) and glows, or it would be thinner than a pixel.
+- Speed: about 4 s a frame at 0.75 of 1080x1920 with 10 samples on 4 CPU cores (software GL),
+  so a 50 s Short takes about 1.5 hours. `make-comic.sh` runs `BLENDER_JOBS` (default 2)
+  Blender processes over halves of the film, `PLATE_SCALE` (0.75) and `PLATE_SAMPLES` (10)
+  trade time for detail, and plates already on disk are kept (`PLATES_FRESH=1` starts over).
+- Like the gauge, it is built for doubling paper; another subject needs its own scene script.
+
 ### Hook card
 
 `comic.hook` puts a big card on frame 0 of a Short: `{"text": "Outnumbered. Still won.",

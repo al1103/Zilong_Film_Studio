@@ -22,7 +22,8 @@
     "brightness": {
       "default": [35, 90],
       "comic-history": [120, 190],
-      "kinetic": [70, 200]
+      "kinetic": [70, 200],
+      "3d": [60, 200]
     }
   }
 }
