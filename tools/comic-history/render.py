@@ -1662,8 +1662,9 @@ class Film:
             if e['do'] not in self.READ_KINDS or 'sprite' not in e:
                 continue
             label = e.get('text', e['do'])
+            leave = e.get('t_end', self.end)     # a card that has lifted off is no longer read
             for ts in (e['t'] + 0.5, e['t'] + 1.5, e['t'] + 2.5):
-                if ts >= self.end or not steady(ts):
+                if ts >= min(leave, self.end) or not steady(ts):
                     continue
                 b, k = screen_box(e, ts)
                 if not on_screen(b):
