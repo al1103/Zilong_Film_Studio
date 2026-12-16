@@ -24,7 +24,7 @@ cần ~35 GB đĩa trống). Video dài mã hoá ở `GRADE_CRF=23` để mỗi 
   `then[].at` được co giãn cùng tỉ lệ, nên hình vẫn khớp chữ. `"fitBeats": false` giữ lưới cũ.
 - **Nhịp dừng có chủ ý:** `"hold": true` giữ nguyên `durationSeconds` (vd. "Never forget" ở cuối).
 - **Tốc độ giọng mẫu:** video dài đọc ~165–175 từ/phút khi nói (flite rms, `OPUSCRAFT_FLITE_TEMPO=1.06`),
-  Shorts giữ 1.36. `.srt` theo đúng nhịp này để chủ repo tự thu giọng.
+  Shorts dùng 1.23 (~185 từ/phút khi nói). `.srt` theo đúng nhịp này để chủ repo tự thu giọng.
 - **QA `silence`:** `qa-video` (khi có brief đã đọc) trượt nếu giữa hai câu thoại có khoảng lặng quá
   `narration.maxGapSeconds` (3 s), trừ nhịp `hold`; ghi chú báo luôn số từ/phút lúc đang nói.
 - **Màn chiếu lớp học (T2) không để trống:** đặt thẻ `number`/`stamp` lên vùng màn (toạ độ panel) đúng

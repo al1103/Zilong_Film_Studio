@@ -34,6 +34,12 @@ function resolution(value, name) {
 
 // file: the parsed config (defaults to opuscraft.config.json, or the file named
 // by OPUSCRAFT_CONFIG); env: overrides for this run.
+function tempo(value, name) {
+  const n = Number(value);
+  if (!(n >= 0.5 && n <= 2)) throw new Error(`${name} must be between 0.5 and 2`);
+  return n;
+}
+
 export function loadQualityConfig({ env = process.env, file } = {}) {
   const config = file || JSON.parse(fs.readFileSync(env.OPUSCRAFT_CONFIG || DEFAULT_CONFIG_PATH, 'utf8'));
   const scenes = config.scenes || {};
@@ -56,6 +62,10 @@ export function loadQualityConfig({ env = process.env, file } = {}) {
       // Also deliver <out>-no-voice.mp4 (music and effects only) beside the .srt,
       // for a voice recorded by hand. NO_VOICE=0 or 1 overrides it for one run.
       noVoiceCut: env.NO_VOICE === '0' ? false : env.NO_VOICE === '1' ? true : config.narration?.noVoiceCut === true,
+      // Speed of the built-in reference voice (flite rms, ffmpeg atempo): Shorts ~185 words
+      // a minute while talking, long-form ~165-175. OPUSCRAFT_FLITE_TEMPO overrides both.
+      shortTempo: tempo(pick('OPUSCRAFT_FLITE_TEMPO', config.narration?.shortTempo ?? 1.23), 'narration.shortTempo (OPUSCRAFT_FLITE_TEMPO)'),
+      longTempo: tempo(pick('OPUSCRAFT_FLITE_TEMPO', config.narration?.longTempo ?? 1.06), 'narration.longTempo (OPUSCRAFT_FLITE_TEMPO)'),
     },
     qa: {
       minScore: Number(pick('OPUSCRAFT_QA_MIN', config.qa?.minScore ?? 8)),

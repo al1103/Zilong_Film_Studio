@@ -176,6 +176,8 @@ backend hiện chỉ áp dụng cho brief lịch sử; biểu đồ và nội du
 | `grade.targetLuma` | `55` | `OPUSCRAFT_TARGET_LUMA` | độ sáng trung bình mà `grade.sh` nâng tới (`EXPOSURE=off` giữ nguyên ảnh render) |
 | `narration.enabled` | `true` | `OPUSCRAFT_TTS` (`off`/`on`) | lồng tiếng; giọng đặt bằng `OPUSCRAFT_TTS_CMD` (xem `docs/narration.md`) |
 | `narration.noVoiceCut` | `true` | `NO_VOICE` (`0`/`1`) | phim comic-history có thêm `<tên>-no-voice.mp4` (chỉ nhạc và hiệu ứng) để tự thu giọng theo `.srt` |
+| `narration.shortTempo` | `1.23` | `OPUSCRAFT_FLITE_TEMPO` | tốc độ giọng mẫu cho Shorts comic-history, ~185 từ/phút khi nói; thẻ hình và `.srt` canh theo nhịp này |
+| `narration.longTempo` | `1.06` | `OPUSCRAFT_FLITE_TEMPO` | tốc độ giọng mẫu cho video dài, ~165–175 từ/phút |
 | `qa.minScore` | `8` | `OPUSCRAFT_QA_MIN` | điểm tối thiểu mỗi tiêu chí; `make:title` báo lỗi nếu video dưới mức này |
 
 Video luôn ra khung dọc 1080x1920, 30 fps, có phụ đề theo lời dẫn. `OPUSCRAFT_CONFIG=<file>`
