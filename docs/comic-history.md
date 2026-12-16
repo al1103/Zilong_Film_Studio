@@ -152,7 +152,7 @@ writes `layout.opening` in timeline.json, and QA scores **opening**.
 
 Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 `until`, `side`, `big` (a drum roll before it). A card (`number`, `pin`, `stamp`,
-`slip`, ...) with `until` lifts off the map at that time, so later cards can use its spot.
+`slip`, `title`, ...) with `until` lifts off the map at that time, so later cards can use its spot. A card on a panel the film comes back to stays there until its `until`, so give one to every card that should not be seen on the next visit.
 
 | `do` | fields |
 |---|---|
