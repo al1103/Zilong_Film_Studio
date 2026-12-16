@@ -23,7 +23,8 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
 - Bản **không lời** `<tên>-no-voice.mp4`: chỉ nhạc và hiệu ứng kịch tính, nhạc hạ nhỏ đúng chỗ có
   lời. Chủ repo **tự thu giọng** theo file `.srt`. Đây là mặc định (`narration.noVoiceCut` trong
   `opuscraft.config.json`, PR #13); `NO_VOICE=0` để bỏ cho một lần chạy.
-- Nhạc nền chọn bằng `comic.music`: `march` (mặc định, hành khúc vui) hoặc `mystery` (trầm, bí ẩn, cho chủ đề tò mò). User chọn làm kiểu nhạc mới bằng code (16/12); đổi nhạc chỉ cần trộn lại âm thanh, không dựng lại hình.
+- Nhạc nền chọn bằng `comic.music`: `march` (mặc định, hành khúc vui), `mystery` (trầm, bí ẩn, cho chủ đề tò mò) hoặc `pulse` (nhạc điện tử sáng, cho look kinetic). User chọn làm kiểu nhạc mới bằng code (16/12); đổi nhạc chỉ cần trộn lại âm thanh, không dựng lại hình.
+- Hình chọn bằng `comic.look`: `paper` (mặc định, bản đồ giấy) hoặc `kinetic` (chữ động + đồ hoạ thông tin trên nền màu phẳng, cho chủ đề khoa học/con số không cần bản đồ; `tools/comic-history/kinetic.py`, nhạc hợp là `pulse`). Chủ repo muốn thử style khác ngoài lịch sử (16/12); video đầu: `examples/comic-history/paper-fold-moon.json`.
 - Kèm `.srt`, `.kit.md` (tiêu đề, mô tả, tag) và 3 thumbnail chữ to (`tools/comic-history/kit.py`).
 - Bản có giọng máy vẫn được dựng để căn nhịp; phụ đề in trên hình đi theo nhịp đó.
 

@@ -1,0 +1,354 @@
+{
+ "name": "paper-fold-moon",
+ "title": "Fold Paper 42 Times and It Reaches the Moon",
+ "genre": "history",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "comic": {
+  "look": "kinetic",
+  "music": "pulse",
+  "hook": {
+   "text": "42 folds to the Moon"
+  },
+  "sides": {
+   "A": {
+    "name": "Paper",
+    "instrument": "pipe"
+   }
+  },
+  "marks": [
+   {
+    "text": "Coffee mug",
+    "h": 0.1
+   },
+   {
+    "text": "House",
+    "h": 9
+   },
+   {
+    "text": "Burj Khalifa",
+    "h": 828
+   },
+   {
+    "text": "Everest",
+    "h": 8849
+   },
+   {
+    "text": "Space",
+    "h": 100000
+   },
+   {
+    "text": "The Moon",
+    "h": 384400000
+   }
+  ],
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.2
+  }
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "narration": "Fold this paper forty-two times, and it reaches the Moon.",
+   "camera": {
+    "enter": "punch"
+   },
+   "kinetic": {
+    "bg": "yellow",
+    "stage": "gauge"
+   },
+   "events": [
+    {
+     "do": "gauge",
+     "to": 42,
+     "at": 0.0,
+     "until": 2.6799999999999997
+    },
+    {
+     "do": "stamp",
+     "text": "Moon",
+     "at": 2.78
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "A sheet is about a tenth of a millimetre thick. But every fold doubles it. Ten folds, and the stack is as tall as a coffee mug.",
+   "camera": {
+    "enter": "slide"
+   },
+   "kinetic": {
+    "bg": "blue",
+    "stage": "gauge"
+   },
+   "events": [
+    {
+     "do": "gauge",
+     "from": 0,
+     "to": 0,
+     "at": 0.0,
+     "until": 0.2
+    },
+    {
+     "do": "number",
+     "text": "0.1 mm",
+     "compare": "one sheet of paper",
+     "at": 0.97
+    },
+    {
+     "do": "stamp",
+     "text": "x2 every fold",
+     "at": 2.67
+    },
+    {
+     "do": "gauge",
+     "to": 4,
+     "at": 2.67,
+     "until": 3.64
+    },
+    {
+     "do": "gauge",
+     "to": 10,
+     "at": 3.64,
+     "until": 5.82
+    },
+    {
+     "do": "number",
+     "text": "10 cm",
+     "compare": "a coffee mug",
+     "at": 6.06
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Seventeen folds: taller than a house. Twenty-three folds, and your paper beats the Burj Khalifa.",
+   "camera": {
+    "enter": "slide"
+   },
+   "kinetic": {
+    "bg": "green",
+    "stage": "gauge"
+   },
+   "events": [
+    {
+     "do": "gauge",
+     "to": 17,
+     "at": 0.0,
+     "until": 1.54
+    },
+    {
+     "do": "number",
+     "text": "13 m",
+     "compare": "taller than a house",
+     "at": 1.54
+    },
+    {
+     "do": "gauge",
+     "to": 23,
+     "at": 2.31,
+     "until": 4.23
+    },
+    {
+     "do": "number",
+     "text": "839 m",
+     "compare": "Burj Khalifa: 828 m",
+     "at": 4.61
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Twenty-seven folds, it passes Mount Everest. Thirty folds, and it's already in space.",
+   "camera": {
+    "enter": "slide"
+   },
+   "kinetic": {
+    "bg": "purple",
+    "stage": "gauge"
+   },
+   "events": [
+    {
+     "do": "gauge",
+     "to": 27,
+     "at": 0.0,
+     "until": 1.57
+    },
+    {
+     "do": "number",
+     "text": "13 km",
+     "compare": "Everest: 8.8 km",
+     "at": 1.57
+    },
+    {
+     "do": "gauge",
+     "to": 30,
+     "at": 2.36,
+     "until": 3.93
+    },
+    {
+     "do": "number",
+     "text": "107 km",
+     "compare": "space starts at 100 km",
+     "at": 4.32
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "Keep going. At forty-two folds, the stack is four hundred and forty thousand kilometres tall. The Moon is closer than that.",
+   "camera": {
+    "enter": "whip"
+   },
+   "kinetic": {
+    "bg": "ink",
+    "stage": "gauge"
+   },
+   "events": [
+    {
+     "do": "gauge",
+     "to": 42,
+     "at": 0.0,
+     "until": 2.6
+    },
+    {
+     "do": "number",
+     "text": "440,000 km",
+     "compare": "Moon: 384,400 km away",
+     "at": 2.92,
+     "big": true
+    },
+    {
+     "do": "stamp",
+     "text": "Past the Moon",
+     "at": 5.19
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "narration": "But here's the catch. Nobody can fold paper anywhere near that. Each fold needs a much longer sheet than the last.",
+   "camera": {
+    "enter": "cut"
+   },
+   "kinetic": {
+    "bg": "coral",
+    "stage": "plain"
+   },
+   "events": [
+    {
+     "do": "tear",
+     "at": 0.0
+    },
+    {
+     "do": "stamp",
+     "text": "You can't",
+     "at": 1.16,
+     "slot": "top"
+    },
+    {
+     "do": "strip",
+     "at": 2.91,
+     "until": 6.5,
+     "text": "Each fold needs a longer sheet"
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "In two thousand two, a high school student, Britney Gallivan, folded one long strip twelve times. It was over a kilometre of toilet paper.",
+   "camera": {
+    "enter": "slide"
+   },
+   "kinetic": {
+    "bg": "blue",
+    "stage": "plain"
+   },
+   "events": [
+    {
+     "do": "title",
+     "text": "Britney Gallivan, 2002",
+     "at": 0.1,
+     "slot": "top"
+    },
+    {
+     "do": "stamp",
+     "text": "12 folds",
+     "at": 4.56
+    },
+    {
+     "do": "number",
+     "text": "1.2 km",
+     "compare": "about 11 football pitches",
+     "at": 6.08
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "narration": "Twelve folds on Earth. Forty-two to reach the Moon.",
+   "camera": {
+    "enter": "slide"
+   },
+   "kinetic": {
+    "bg": "yellow",
+    "stage": "plain"
+   },
+   "events": [
+    {
+     "do": "stamp",
+     "text": "Earth: 12",
+     "at": 0.1,
+     "slot": "top"
+    },
+    {
+     "do": "stamp",
+     "text": "Moon: 42",
+     "at": 1.12
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "title": "Fold Paper 42 Times and It Reaches the Moon",
+  "description": "A sheet of paper is about 0.1 mm thick, and every fold doubles it. 42 folds would make a stack about 440,000 km tall, past the Moon. But nobody can fold that far: the record is 12 folds, set by Britney Gallivan with over a kilometre of toilet paper. Told in kinetic type in under a minute.",
+  "tags": [
+   "paper folding",
+   "exponential growth",
+   "math facts",
+   "moon",
+   "britney gallivan",
+   "science",
+   "curiosity",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "440,000 km tall",
+    "at": 2.6
+   },
+   {
+    "text": "Higher than Everest",
+    "at": 19.3
+   },
+   {
+    "text": "But you can't",
+    "at": 31.9
+   }
+  ]
+ },
+ "series": {
+  "kind": "curiosity",
+  "era": "modern",
+  "subject": "Paper folding",
+  "lang": "en"
+ }
+}

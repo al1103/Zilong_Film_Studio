@@ -75,7 +75,7 @@
   },
   "length": {
     "seconds": [43, 65],
-    "styles": ["comic-history"]
+    "styles": ["comic-history", "kinetic"]
   },
   "safeZone": {
     "bottom": 0.8,

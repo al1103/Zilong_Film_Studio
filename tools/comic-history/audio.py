@@ -3,7 +3,8 @@
 events in timeline.json that render.py wrote:
 - a score chosen by comic.music: "march" (the default), a light comic march
   under the comic beats, or "mystery", a low minor drone with a slow heartbeat,
-  sonar pings and a distant wash, for curiosities and quiet places; low strings
+  sonar pings and a distant wash, for curiosities and quiet places, or "pulse",
+  a bright electronic loop (kick, hats, bass arpeggio) for the kinetic look; low strings
   and slow timpani under dark panels either way (no comic sounds there);
 - one instrument per side, played when that side's paper lands
   (comic.sides.X.instrument: tuba, reed, horn, drum, pipe, bell);
@@ -32,6 +33,7 @@ SR = 48000
 SCORES = {
     'march': ((523.3, 659.3, 784.0, 659.3, 587.3, 523.3, 392.0, 523.3), (130.8, 196.0, 261.6, 329.6)),
     'mystery': ((587.3, 698.5, 880.0, 698.5, 659.3, 587.3, 440.0, 587.3), (73.4, 146.8, 220.0, 349.2)),
+    'pulse': ((880.0, 1046.5, 1318.5, 1046.5, 987.8, 880.0, 659.3, 880.0), (110.0, 220.0, 261.6, 329.6)),
 }
 
 
@@ -109,6 +111,25 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
             score += 0.22 * tone(notes[k % 8], x, beat * 0.45, (1, 0.6, 0.35, 0.2), 0.01, 0.12)
             if k % 2:
                 score += 0.05 * tone(784.0 if (k // 2) % 2 else 659.3, x, 0.05, (1, 0.2), 0.002, 0.4)
+            x += beat
+            k += 1
+    elif style == 'pulse':
+        # pulse: a bright electronic loop for kinetic type: four-on-the-floor kick,
+        # off-beat hats, an A minor bass arpeggio and a chord stab every two bars
+        beat = 60 / 118
+        bass = [110.0, 110.0, 130.8, 110.0, 164.8, 110.0, 196.0, 164.8]
+        x, k = x0, 0
+        score = np.zeros(N)
+        while x < last_comic - 0.3:
+            ph = 2 * np.pi * np.cumsum(50 + 110 * np.exp(-np.maximum(0, t - x) / 0.035)) / SR
+            score += 0.30 * np.sin(ph) * env(x, 0.002, 0.16)
+            score += 0.035 * bandnoise(6000, 12000) * env(x + beat / 2, 0.001, 0.03)
+            for h in (0, 1):                       # two bass plucks a beat, a little square
+                f = bass[(2 * k + h) % 8]
+                score += 0.06 * tone(f, x + h * beat / 2, beat * 0.3, (1, 0.0, 0.33, 0.0, 0.2), 0.004, 0.06)
+            if k % 8 == 0:
+                for f in (440.0, 523.3, 659.3):
+                    score += 0.025 * tone(f, x, beat * 0.5, (1, 0.5, 0.3), 0.005, 0.3)
             x += beat
             k += 1
     else:

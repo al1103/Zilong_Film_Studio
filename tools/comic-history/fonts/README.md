@@ -8,5 +8,6 @@ and redistribution with software; the fonts themselves may not be sold alone.
 |---|---|---|
 | `IMFeENsc28P.ttf` | IM Fell English SC | Igino Marini |
 | `OldStandard-Regular.ttf`, `-Bold`, `-Italic` | Old Standard TT | Alexey Kryukov |
+| `Inter-Black.otf`, `Inter-ExtraBold.otf` | Inter (for the kinetic look) | The Inter Project Authors (Rasmus Andersson) |
 
 They stand in for the hand-lettered faces the comic-history style describes.
