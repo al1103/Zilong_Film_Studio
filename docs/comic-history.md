@@ -147,11 +147,36 @@ ducking under the voice stay the same:
 |---|---|---|
 | `march` (default) | light comic march, bass on the beat, glockenspiel ticks | battles, borders, anything played for laughs |
 | `mystery` | low D minor drone that swells, a soft heartbeat, sonar pings, far bells, a distant wash | curiosities, empty or quiet places (Point Nemo) |
+| `pulse` | bright electronic loop: kick on the beat, off-beat hats, A minor bass arpeggio, a chord stab every two bars | science and number facts, the kinetic look |
 
 Dark panels keep their low strings with either. To change only the music of a film already
 rendered, set `"music"` in its `timeline.json`, run `audio.py` (and `--no-voice`) and
 `loudness.sh` again, and copy the new audio onto the existing mp4 with ffmpeg; the picture
 is not drawn again.
+
+### Look: kinetic
+
+`comic.look` picks the picture: `"paper"` (default: the paper map, cards and puppets, all of
+this page) or `"kinetic"`: big moving type and a live infographic on flat colour, for
+science, numbers and everyday facts with no map. Same brief, narration, captions, sound,
+kit (thumbnails in a heavy sans on an ink card) and QA (`--style kinetic`, brightness band
+70-200); `tools/comic-history/kinetic.py` draws it in place of `region.py` and `render.py`,
+so no map and no puppets. Example: `examples/comic-history/paper-fold-moon.json`.
+
+- Each beat sets `"kinetic": {"bg": "yellow" | "blue" | "coral" | "green" | "purple" |
+  "orange" | "ink" | "cream", "stage": "gauge" | "plain"}` and enters by `camera.enter`:
+  `punch` (frame 0), `cut`, `slide` (colour wipe), `whip` (fast wipe); a `tear` event makes
+  the old colour rip apart (the twist).
+- Cards slam in one at a time: `stamp` (a word or two), `number` (a big figure, `compare`
+  under it), `title`, `tag`. Over a gauge they share one slot above the stage; on a plain
+  beat `"slot": "top"` or `"mid"` (default) lets two stand together.
+- `"stage": "gauge"` shows a live quantity: the fold counter, a stack whose height is read
+  out in everyday units, and `comic.marks` (`[{"text": "Everest", "h": 8849}]`, metres)
+  sliding past as the camera zooms out three times at a step. `gauge` events move it:
+  `{"do": "gauge", "to": 23, "at": 0.2, "until": 1.6}` (`"from"` restarts it). It is
+  built for doubling (0.1 mm x 2^n); other quantities need a new stage in `kinetic.py`.
+- `strip` is a paper strip that keeps getting longer, with a line under it.
+- Everything sits in the phone's safe zone; the layout check in `timeline.json` covers it.
 
 ### Hook card
 

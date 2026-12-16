@@ -1,0 +1,690 @@
+#!/usr/bin/env python3
+"""kinetic.py — the "kinetic" look for a comic brief (comic.look: "kinetic"): bold
+kinetic type and a live infographic instead of the paper map. Same brief, same
+narration, captions, sound, kit and QA as the paper look (docs/comic-history.md,
+"Look: kinetic"); only the picture differs.
+
+Usage: python3 tools/comic-history/kinetic.py BRIEF.json CHUNKS.json OUT_DIR
+           [--only 0,30,90] [--every N] [--layout]
+
+BRIEF is the narrated brief (beats carry durationSeconds and narrationSeconds).
+Writes OUT_DIR/frames/frame-00001.png ... and OUT_DIR/timeline.json in the same
+shape render.py writes, so audio.py, kit.py and qa-video.mjs read it unchanged.
+
+The picture, 1080x1920 at 30 fps:
+  - a flat colour field per beat (beat "kinetic": {"bg": "yellow"}) with slow
+    diagonal stripes, so nothing is ever a still; beats change by "cut", "slide"
+    (a colour wipe), "whip" (a fast wipe), "tear" (the old colour rips apart) or
+    "punch" (frame 0 pops in);
+  - big words that slam in one at a time in one card slot: "stamp" (a word or
+    two), "number" (a big figure with its everyday comparison under it),
+    "title" (a name and a date), "tag" (a small label). On a plain beat a card
+    sits in the "top" or "mid" slot ("slot", mid by default) and only a card in
+    the same slot replaces it, so two can stand together;
+  - on beats with "stage": "gauge", a live stack of paper: the fold counter, the
+    stack (every sheet drawn while they still fit), its height read out at the
+    top, and comic.marks (everyday heights: a mug, a house, a mountain) sliding
+    past as the camera zooms out by tens. "gauge" events grow it to a fold count
+    ({"do": "gauge", "to": 23, "at": 0.2, "until": 1.6}; "from" restarts it);
+  - "strip": a paper strip that keeps getting longer, for "it needs more paper";
+  - captions low centre, white on an ink pill, and the hook card on frame 0.
+Needs Pillow.
+"""
+import json
+import math
+import os
+import sys
+from multiprocessing import Pool
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, 'fonts')
+RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
+BLACK, BOLD = 'Inter-Black.otf', 'Inter-ExtraBold.otf'
+W, H, FPS = 1080, 1920, 30
+NARRATION_LEAD = 0.25                       # src/briefVideoUtils.js
+PALETTE = {
+    'yellow': (255, 207, 51), 'blue': (52, 120, 246), 'coral': (255, 94, 91), 'green': (16, 190, 140),
+    'purple': (124, 77, 230), 'orange': (255, 140, 40), 'ink': (24, 24, 36), 'cream': (250, 242, 222),
+}
+INK = (20, 20, 30)
+WHITE = (255, 255, 255)
+PAPER = (252, 250, 244)
+CAPTION_Y = 0.745                           # caption centre, above the phone's bottom 20%
+CAPTION_SIZE = 60
+CARD_Y = 0.215                              # card slot centre over a gauge
+CARD_Y_TOP, CARD_Y_PLAIN = 0.22, 0.43       # the two card slots on a plain beat
+STAGE_TOP, GROUND = 0.315, 0.665            # the gauge stage, as a share of the height
+BAR_X = (0.08, 0.30)
+ZOOM_STEP = 3                               # the camera zooms out three times at a step
+MARK_RIGHT = 0.86
+HOOK_SIZE, HOOK_MIN = 150, 96
+STAMP_SIZE, NUMBER_SIZE = 150, 170
+SAFE_BOTTOM, SAFE_RIGHT, RAIL = 0.8, 0.88, (0.45, 0.85)
+METRE = 1e-4                                # one sheet: a tenth of a millimetre
+
+
+def font(name, size):
+    return ImageFont.truetype(os.path.join(FONTS, name), int(size))
+
+
+_MEASURE = ImageDraw.Draw(Image.new('L', (1, 1)))
+
+
+def text_w(text, f):
+    return _MEASURE.textlength(text, font=f)
+
+
+def fit(text, name, size, width, least):
+    while size > least and text_w(text, font(name, size)) > width:
+        size -= 4
+    return font(name, max(size, least))
+
+
+def ease(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def spring(dt, dur=0.35, amp=0.25, freq=3.2):
+    """Overshoot for a slam: 0 at rest, a damped wobble after dt=0."""
+    if dt < 0 or dt > dur * 3:
+        return 0.0
+    return amp * math.exp(-dt / dur * 3) * math.cos(dt * freq * 2 * math.pi)
+
+
+def colour(name):
+    return PALETTE.get(name, PALETTE['yellow']) if isinstance(name, str) else tuple(name)
+
+
+def human(m):
+    """A height in the unit a viewer would say."""
+    if m < 0.01:
+        return f'{m * 1000:.1f} mm'
+    if m < 1:
+        return f'{m * 100:.0f} cm' if m >= 0.1 else f'{m * 1000:.0f} mm'
+    if m < 1000:
+        return f'{m:.0f} m'
+    km = m / 1000
+    return f'{km:,.1f} km' if km < 100 else f'{km:,.0f} km'
+
+
+def lum(c):
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+
+class Film:
+    def __init__(self, brief, chunks):
+        self.brief = brief
+        comic = brief['comic']
+        beats = brief['beats']
+        starts, frame = [], 0
+        for beat in beats:
+            starts.append(frame / FPS)
+            frame += max(1, round(float(beat['durationSeconds']) * FPS))
+        t = frame / FPS
+        self.seg = starts
+        self.B = [s + NARRATION_LEAD for s in starts]
+        self.vo = [float(b.get('narrationSeconds', b['durationSeconds'] - 0.7)) for b in beats]
+        ending = comic.get('ending', {})
+        self.pull = None
+        if ending.get('do', 'pullback') == 'pullback':
+            at = self.B[-1] + self.vo[-1] + float(ending.get('at', -0.6))
+            self.pull = (at, at + 1.5)
+        self.end = max(t, (self.pull[1] if self.pull else 0) + 0.6) + float(ending.get('hold', 0.8))
+        self.frames = int(round(self.end * FPS))
+        self.kin = [b.get('kinetic', {}) for b in beats]
+        self.enter = [b.get('camera', {}).get('enter', 'cut' if i else 'punch') for i, b in enumerate(beats)]
+        self.events = []
+        for i, beat in enumerate(beats):
+            for k, ev in enumerate(beat.get('events', [])):
+                e = dict(ev)
+                e['t'] = self.B[i] + float(e.get('at', 0))
+                if 'until' in e:
+                    e['t_end'] = self.B[i] + float(e['until'])
+                e['beat'] = i
+                e['seed'] = 100 + i * 20 + k
+                self.events.append(e)
+            if any(e.get('do') == 'tear' for e in beat.get('events', [])):
+                self.enter[i] = 'tear'
+        self.events.sort(key=lambda e: e['t'])
+        self.cards = self.card_plan()
+        self.marks = [dict(m) for m in comic.get('marks', [])]
+        self.fold_plan()
+        self.captions = self.caption_times(chunks)
+        hook = comic.get('hook')
+        text = hook if isinstance(hook, str) else (hook or {}).get('text')
+        if hook is not False and not text:
+            text = ' '.join((beats[0].get('narration') or '').split()[:4])
+        self.hook = {'text': text, 'until': float((hook or {}).get('until', 1.8)) if isinstance(hook, dict) else 1.8} if text else None
+        self._cache = {}
+
+    # ------------------------------------------------------------ timing
+    def beat_at(self, t):
+        i = 0
+        for k, s in enumerate(self.seg):
+            if t >= s:
+                i = k
+        return i
+
+    def caption_times(self, chunks):
+        out = []
+        for i, lines in enumerate(chunks):
+            words = [len(c.split()) for c in lines]
+            total = sum(words) or 1
+            t = self.B[i]
+            for c, n in zip(lines, words):
+                d = self.vo[i] * n / total
+                out.append([t, t + d, c])
+                t += d
+        if out:
+            out[0][0] = 0.0
+        for k in range(len(out)):
+            nxt = out[k + 1][0] if k + 1 < len(out) else self.end
+            if nxt - out[k][1] < 0.8:
+                out[k][1] = nxt
+            else:
+                out[k][1] += 0.3
+        return out
+
+    def card_plan(self):
+        """One card slot: a card stays until the next card of its beat lands, its
+        own "until", or the end of its beat."""
+        kinds = ('stamp', 'number', 'title', 'tag')
+        cards = [e for e in self.events if e['do'] in kinds]
+        for e in cards:
+            gauge = self.kin[e['beat']].get('stage') == 'gauge'
+            e['slot'] = 'gauge' if gauge else e.get('slot', 'mid')
+        for n, e in enumerate(cards):
+            beat_end = self.seg[e['beat'] + 1] if e['beat'] + 1 < len(self.seg) else self.end
+            nxt = next((c['t'] for c in cards[n + 1:] if c['beat'] == e['beat'] and c['slot'] == e['slot']), beat_end)
+            e['t_end'] = min(e.get('t_end', nxt), nxt, beat_end)
+        return cards
+
+    def fold_plan(self):
+        """The fold count over time, sampled per frame, and the camera's scale
+        (metres per pixel), which zooms out by tens with a short ease."""
+        gauges = [e for e in self.events if e['do'] == 'gauge']
+        f = [0.0] * self.frames
+        cur = 0.0
+        gi = 0
+        start_val = 0.0
+        for n in range(self.frames):
+            t = n / FPS
+            while gi < len(gauges) and t >= gauges[gi]['t']:
+                g = gauges[gi]
+                start_val = float(g['from']) if 'from' in g else cur
+                gi += 1
+            g = gauges[gi - 1] if gi else None
+            if g is None:
+                cur = 0.0
+            else:
+                end = g.get('t_end', g['t'] + 1.0)
+                u = (t - g['t']) / max(1e-3, end - g['t'])
+                cur = start_val + (float(g['to']) - start_val) * ease(u)
+            f[n] = cur
+        self.fold = f
+        stage_px = (GROUND - STAGE_TOP) * H
+        level = []
+        for n in range(self.frames):
+            T = METRE * 2 ** f[n]
+            level.append(math.ceil(math.log(T / (0.82 * stage_px), ZOOM_STEP) + 1e-9))
+        # ease the zoom: log scale follows the level at about 8 per second
+        s = []
+        cur = level[0] if level else 0
+        for n in range(self.frames):
+            target = level[n]
+            if abs(target - cur) > 6:            # a restart jumps, a climb glides
+                cur = target
+            cur += (target - cur) * min(1.0, 9.0 / FPS)
+            s.append(ZOOM_STEP ** cur)
+        self.scale = s
+        # marks: when the top of the stack passes each one
+        for m in self.marks:
+            m['passed'] = None
+            for n in range(1, self.frames):
+                if METRE * 2 ** f[n - 1] < m['h'] <= METRE * 2 ** f[n] and self.kin[self.beat_at(n / FPS)].get('stage') == 'gauge':
+                    if m['passed'] is None or n / FPS - m['passed'] > 1.0:
+                        m.setdefault('passes', []).append(n / FPS)
+                    m['passed'] = n / FPS
+        # fold ticks for the sound, only when the count climbs slowly enough to hear each one
+        self.ticks = []
+        last = None
+        for n in range(1, self.frames):
+            if int(f[n] + 1e-6) != int(f[n - 1] + 1e-6) and f[n] > f[n - 1]:
+                t = n / FPS
+                if last is None or t - last > 0.28:
+                    self.ticks.append(t)
+                    last = t
+
+    # ------------------------------------------------------------ pieces
+    def stripes(self, bg):
+        key = ('stripes', bg)
+        if key not in self._cache:
+            S = int(H * 1.6)
+            img = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            dark = lum(bg) > 90
+            fill = (0, 0, 0, 16) if dark else (255, 255, 255, 14)
+            for x in range(-S, S * 2, 120):
+                d.polygon([(x, 0), (x + 48, 0), (x + 48 - S, S), (x - S, S)], fill=fill)
+            self._cache[key] = img
+        return self._cache[key]
+
+    def background(self, out, bg, t):
+        out.paste(bg, (0, 0, W, H))
+        st = self.stripes(bg)
+        off = int((t * 40) % 120)
+        out.alpha_composite(st, (-int(H * 0.3) + off, -int(H * 0.3)))
+
+    def card_sprite(self, e, plain):
+        key = ('card', e['seed'], plain)
+        if key in self._cache:
+            return self._cache[key]
+        width = W * (0.74 if plain else 0.80)     # clear of the button rail on the right
+        kind = e['do']
+        text = str(e.get('text', ''))
+        if kind == 'number':
+            f = fit(text, BLACK, NUMBER_SIZE + (20 if plain else 0), width - 80, 96)
+            sub = e.get('compare')
+            fs = fit(sub, BOLD, 58, width - 80, 44) if sub else None
+            tw = max(text_w(text, f), text_w(sub, fs) if sub else 0)
+            bw, bh = int(tw + 90), int(f.size * 1.12 + (fs.size * 1.5 if sub else 0) + 60)
+            fill, ink = WHITE, INK
+        elif kind == 'stamp':
+            f = fit(text.upper(), BLACK, STAMP_SIZE + (10 if plain else 0), width - 110, 90)
+            text = text.upper()
+            fs, sub = None, None
+            bw, bh = int(text_w(text, f) + 80), int(f.size * 1.2 + 40)
+            fill, ink = INK, WHITE
+        elif kind == 'title':
+            f = fit(text, BLACK, 96, width - 70, 60)
+            fs, sub = None, None
+            bw, bh = int(text_w(text, f) + 80), int(f.size * 1.3 + 40)
+            fill, ink = WHITE, INK
+        else:                                    # tag
+            f = fit(text, BOLD, 64, width - 60, 44)
+            fs, sub = None, None
+            bw, bh = int(text_w(text, f) + 60), int(f.size * 1.4 + 24)
+            fill, ink = INK, WHITE
+        pad = 22
+        img = Image.new('RGBA', (bw + pad, bh + pad), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((pad, pad, bw + pad - 1, bh + pad - 1), 26, fill=(0, 0, 0, 120))
+        d.rounded_rectangle((0, 0, bw - 1, bh - 1), 26, fill=fill, outline=INK, width=8)
+        if kind == 'number' and sub:
+            d.text((bw / 2, 30 + f.size * 0.56), text, font=f, fill=ink, anchor='mm')
+            d.text((bw / 2, 30 + f.size * 1.12 + fs.size * 0.75), sub, font=fs, fill=(90, 90, 105), anchor='mm')
+        else:
+            d.text((bw / 2, bh / 2), text, font=f, fill=ink, anchor='mm')
+        sizes = [f.size] + ([fs.size] if fs else [])
+        self._cache[key] = (img, min(sizes))
+        return self._cache[key]
+
+    def card_box(self, e, at):
+        """Where a card sits on screen (x0, y0, x1, y1), for drawing and the layout check."""
+        plain = self.kin[e['beat']].get('stage') != 'gauge'
+        img, _ = self.card_sprite(e, plain)
+        cy = {'gauge': CARD_Y, 'top': CARD_Y_TOP, 'mid': CARD_Y_PLAIN}[e['slot']] * H
+        x0 = int(W / 2 - img.width / 2)
+        y0 = int(cy - img.height / 2)
+        return x0, y0, x0 + img.width, y0 + img.height
+
+    def draw_cards(self, out, t):
+        for e in self.cards:
+            if not (e['t'] <= t < e['t_end'] + 0.18):
+                continue
+            plain = self.kin[e['beat']].get('stage') != 'gauge'
+            img, _ = self.card_sprite(e, plain)
+            dt = t - e['t']
+            s = 1.0
+            if dt < 0.12:                        # slam: from big to size
+                s = 1.6 - 0.6 * ease(dt / 0.12)
+            else:
+                s = 1.0 + spring(dt - 0.12, 0.3, 0.06, 3.0)
+            lift = t - e['t_end']
+            alpha = 1.0
+            dy = 0
+            if lift > 0:                         # lifts away
+                alpha = max(0.0, 1 - lift / 0.18)
+                dy = -int(160 * ease(lift / 0.18))
+            sprite = img
+            if abs(s - 1) > 1e-3:
+                sprite = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
+            if alpha < 1:
+                a = sprite.getchannel('A').point(lambda v: int(v * alpha))
+                sprite = sprite.copy()
+                sprite.putalpha(a)
+            x0, y0, x1, y1 = self.card_box(e, t)
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + dy
+            rot = e.get('tilt', (-2.5 if e['seed'] % 2 else 2.0) if e['do'] == 'stamp' else 0)
+            if rot:
+                sprite = sprite.rotate(rot, Image.BICUBIC, expand=True)
+            out.alpha_composite(sprite, (int(cx - sprite.width / 2), int(cy - sprite.height / 2)))
+
+    def draw_gauge(self, out, n, t, bg):
+        d = ImageDraw.Draw(out)
+        f = self.fold[n]
+        T = METRE * 2 ** f
+        s = self.scale[n]
+        top_y, ground = STAGE_TOP * H, GROUND * H
+        x0, x1 = BAR_X[0] * W, BAR_X[1] * W
+        ink_on = INK if lum(bg) > 90 else WHITE
+        # ground
+        d.rectangle((0, ground, W, ground + 10), fill=ink_on)
+        # marks: a dashed line and a label chip, sliding down as the camera zooms out
+        fm = font(BOLD, 44)
+        for m in self.marks:
+            y = ground - m['h'] / s
+            if y < top_y - 10 or ground - y < 18:
+                continue
+            fade = min(1.0, (ground - y - 18) / 60)
+            col = ink_on
+            for xx in range(int(x1 + 20), int(MARK_RIGHT * W), 34):
+                d.line((xx, y, xx + 18, y), fill=col, width=5)
+            label = f"{m['text']}  {human(m['h'])}"
+            lw = text_w(label, fm)
+            bx1 = MARK_RIGHT * W
+            bx0 = bx1 - lw - 36
+            pop = 0.0
+            for p in m.get('passes', []):
+                pop = max(pop, spring(t - p, 0.3, 0.25, 2.5) if t >= p else 0)
+            sc = 1 + pop
+            h2 = 60 * sc
+            chip = (bx0 - (sc - 1) * lw / 2, y - 8 - h2, bx1 + (sc - 1) * lw / 2, y - 8)
+            passed = T >= m['h']
+            fill = WHITE if passed else (lum(bg) > 90 and (255, 255, 255) or (60, 60, 80))
+            if fade < 1:
+                fill = tuple(int(c * fade + b * (1 - fade)) for c, b in zip(fill, bg))
+            d.rounded_rectangle(chip, 14, fill=fill, outline=INK if passed else None, width=4)
+            d.text(((chip[0] + chip[2]) / 2, (chip[1] + chip[3]) / 2), label, font=fm, fill=INK if passed or lum(bg) > 90 else WHITE, anchor='mm')
+        # the stack
+        bh = T / s
+        y_top = ground - bh
+        d.rectangle((x0 + 12, y_top + 12, x1 + 12, ground), fill=(0, 0, 0))
+        d.rectangle((x0, y_top, x1, ground), fill=PAPER, outline=INK, width=6)
+        sheets = 2 ** f
+        gap = bh / sheets if sheets > 0 else bh
+        if gap >= 5 and sheets > 1:
+            k = 1
+            while ground - k * gap > y_top + 2:
+                yy = ground - k * gap
+                d.line((x0 + 6, yy, x1 - 6, yy), fill=(190, 185, 170), width=2)
+                k += 1
+        elif sheets > 1:
+            for yy in range(int(y_top) + 6, int(ground), 7):
+                d.line((x0 + 6, yy, x1 - 6, yy), fill=(232, 228, 215), width=2)
+        # height read-out above the stack
+        fr = font(BLACK, 58)
+        label = human(T)
+        lw = text_w(label, fr)
+        cx = max(x0 + lw / 2, (x0 + x1) / 2)
+        ry = y_top - 54
+        chip, txt = (INK, WHITE) if lum(bg) > 90 else (WHITE, INK)
+        d.rounded_rectangle((cx - lw / 2 - 22, ry - 38, cx + lw / 2 + 22, ry + 38), 18, fill=chip)
+        d.text((cx, ry), label, font=fr, fill=txt, anchor='mm')
+        # fold counter, top left
+        k = int(f + 1e-6)
+        last = max([tt for tt in self.ticks if tt <= t] or [-9])
+        pop = spring(t - last, 0.25, 0.18, 3) if t - last < 1 else 0
+        fl = font(BLACK, 62)
+        fnum = font(BLACK, int(150 * (1 + pop)))
+        d.text((0.07 * W, 0.055 * H), 'FOLDS', font=fl, fill=ink_on, anchor='lt', stroke_width=0)
+        d.text((0.07 * W + text_w('FOLDS', fl) + 30, 0.055 * H + 66), str(k), font=fnum, fill=WHITE,
+               anchor='ls', stroke_width=8, stroke_fill=INK)
+
+    def draw_strip(self, out, e, t):
+        if not (e['t'] <= t < e.get('t_end', e['t'] + 3) + 1.2):
+            return
+        d = ImageDraw.Draw(out)
+        u = ease((t - e['t']) / max(0.1, e.get('t_end', e['t'] + 3) - e['t']))
+        y = 0.52 * H
+        length = 0.2 * W * (16 ** u)            # grows far past the edge of the screen
+        x0 = 0.08 * W
+        d.rectangle((x0 + 10, y - 50, x0 + length + 10, y + 70), fill=(0, 0, 0))
+        d.rectangle((x0, y - 60, x0 + length, y + 60), fill=PAPER, outline=INK, width=6)
+        creases = int(2 + 30 * u)
+        for k in range(1, creases):
+            xx = x0 + length * k / creases
+            if xx < W:
+                d.line((xx, y - 54, xx, y + 54), fill=(200, 194, 178), width=3)
+        if e.get('text'):
+            ft = fit(e['text'], BOLD, 62, W * 0.84, 44)
+            d.text((W / 2, y + 140), e['text'], font=ft, fill=WHITE, anchor='mm', stroke_width=6, stroke_fill=INK)
+
+    def caption(self, out, t):
+        for a, b, text in self.captions:
+            if a <= t < b:
+                key = ('cap', text)
+                if key not in self._cache:
+                    f = fit(text, BOLD, CAPTION_SIZE, W * 0.80, 44)
+                    tw = text_w(text, f)
+                    img = Image.new('RGBA', (int(tw + 64), int(f.size * 1.75)), (0, 0, 0, 0))
+                    dd = ImageDraw.Draw(img)
+                    dd.rounded_rectangle((0, 0, img.width - 1, img.height - 1), img.height // 2, fill=INK + (235,))
+                    dd.text((img.width / 2, img.height / 2 + 2), text, font=f, fill=WHITE, anchor='mm')
+                    self._cache[key] = (img, f.size)
+                img, _ = self._cache[key]
+                s = 1 + spring(t - a, 0.06, 0.08, 6)
+                if abs(s - 1) > 1e-3:
+                    img = img.resize((int(img.width * s), int(img.height * s)), Image.BICUBIC)
+                out.alpha_composite(img, (int(W / 2 - img.width / 2), int(H * CAPTION_Y - img.height / 2)))
+                return
+
+    def hook_sprite(self):
+        key = ('hook',)
+        if key not in self._cache:
+            words = self.hook['text'].upper().split()
+            best = None
+            for size in range(HOOK_SIZE, HOOK_MIN - 1, -6):
+                f = font(BLACK, size)
+                for cut in range(1, len(words)):
+                    lines = [' '.join(words[:cut]), ' '.join(words[cut:])]
+                    wid = max(text_w(x, f) for x in lines)
+                    if wid <= W * 0.78 and (best is None or best[0] < size):
+                        best = (size, lines, wid)
+                if best:
+                    break
+            size, lines, wid = best or (HOOK_MIN, [' '.join(words)], text_w(' '.join(words), font(BLACK, HOOK_MIN)))
+            f = font(BLACK, size)
+            lh = size * 1.08
+            bw, bh = int(wid + 100), int(lh * len(lines) + 70)
+            img = Image.new('RGBA', (bw + 24, bh + 24), (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            d.rounded_rectangle((24, 24, bw + 23, bh + 23), 30, fill=(0, 0, 0, 150))
+            d.rounded_rectangle((0, 0, bw - 1, bh - 1), 30, fill=INK, outline=WHITE, width=8)
+            for k, line in enumerate(lines):
+                d.text((bw / 2, 35 + lh * k + lh / 2), line, font=f, fill=(255, 214, 60) if k == len(lines) - 1 else WHITE, anchor='mm')
+            self._cache[key] = (img, size)
+        return self._cache[key]
+
+    def draw_hook(self, out, t):
+        if not self.hook or t >= self.hook['until'] + 0.2:
+            return
+        img, _ = self.hook_sprite()
+        s = 1.0 + spring(t, 0.3, 0.12, 2.2) if t > 0 else 1.12
+        lift = t - self.hook['until']
+        a = 1.0 if lift < 0 else max(0, 1 - lift / 0.2)
+        spr = img.resize((int(img.width * s), int(img.height * s)), Image.BICUBIC) if abs(s - 1) > 1e-3 else img
+        if a < 1:
+            spr = spr.copy()
+            spr.putalpha(spr.getchannel('A').point(lambda v: int(v * a)))
+        out.alpha_composite(spr, (int(W / 2 - spr.width / 2), int(0.40 * H - spr.height / 2 - (1 - a) * 120)))
+
+    def transition(self, out, i, t):
+        """Wipes and tears into beat i, drawn over the new beat's picture."""
+        if i == 0:
+            return
+        kind = self.enter[i]
+        t0 = self.seg[i]
+        old = colour(self.kin[i - 1].get('bg'))
+        dur = {'slide': 0.32, 'whip': 0.18, 'tear': 0.45}.get(kind)
+        if not dur or t - t0 >= dur:
+            return
+        u = ease((t - t0) / dur)
+        d = ImageDraw.Draw(out)
+        if kind == 'tear':                       # the old colour rips down the middle and falls apart
+            gap = u * W * 0.7
+            pts = []
+            for k in range(25):
+                y = H * k / 24
+                pts.append((W / 2 + (28 if k % 2 else -28), y))
+            left = [(0, 0)] + [(x - gap / 2, y) for x, y in pts] + [(0, H)]
+            right = [(W, 0)] + [(x + gap / 2, y) for x, y in pts] + [(W, H)]
+            d.polygon(left, fill=old)
+            d.polygon(right, fill=old)
+        else:                                    # a diagonal wipe in the new colour: the old colour shrinks away
+            edge = -0.3 * W + u * 1.6 * W
+            d.polygon([(edge, 0), (W + 400, 0), (W + 400, H), (edge - 400, H)], fill=old)
+
+    # ------------------------------------------------------------ frames
+    def render(self, n, frames_dir):
+        t = n / FPS
+        i = self.beat_at(t)
+        bg = colour(self.kin[i].get('bg'))
+        out = Image.new('RGBA', (W, H), bg + (255,))
+        self.background(out, bg, t)
+        if self.kin[i].get('stage') == 'gauge':
+            self.draw_gauge(out, n, t, bg)
+        for e in self.events:
+            if e['do'] == 'strip' and e['beat'] == i:
+                self.draw_strip(out, e, t)
+        self.draw_cards(out, t)
+        self.transition(out, i, t)
+        self.draw_hook(out, t)
+        self.caption(out, t)
+        img = out.convert('RGB')
+        # shake on each slam
+        amp = 0.0
+        for e in self.cards:
+            if e['do'] in ('stamp', 'number') and 0 <= t - e['t'] < 0.3:
+                amp = max(amp, (16 if e.get('big') else 9) * (1 - (t - e['t']) / 0.3))
+        if t < 0.3:
+            amp = max(amp, 10 * (1 - t / 0.3))
+        if amp > 0.5:
+            dx = int(amp * math.sin(t * 91))
+            dy = int(amp * math.cos(t * 77))
+            img = img.transform(img.size, Image.AFFINE, (1, 0, -dx, 0, 1, -dy), resample=Image.BILINEAR, fillcolor=bg)
+        if self.pull and t >= self.pull[0]:      # the closing pull back: the whole frame steps back
+            u = ease((t - self.pull[0]) / (self.pull[1] - self.pull[0]))
+            s = 1 - 0.14 * u
+            small = img.resize((int(W * s), int(H * s)), Image.BICUBIC)
+            frame = Image.new('RGB', (W, H), INK)
+            frame.paste(small, ((W - small.width) // 2, int((H - small.height) * 0.42)))
+            img = frame
+        img.save(os.path.join(frames_dir, f'frame-{n + 1:05d}.png'), compress_level=1)
+
+    # ------------------------------------------------------------ reports
+    def layout_report(self, rules):
+        safe = rules.get('safeZone', {})
+        bottom = safe.get('bottom', SAFE_BOTTOM)
+        right = safe.get('right', SAFE_RIGHT)
+        rail = safe.get('rightRail', list(RAIL))
+        issues = []
+        smallest = [CAPTION_SIZE, 44]
+        card_bottom = 0.0
+        for e in self.cards:
+            x0, y0, x1, y1 = self.card_box(e, e['t'])
+            _, px = self.card_sprite(e, self.kin[e['beat']].get('stage') != 'gauge')
+            smallest.append(px)
+            card_bottom = max(card_bottom, y1 / H)
+            if y1 / H > bottom:
+                issues.append({'kind': 'bottom', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s reaches into the bottom zone'})
+            if x1 / W > right and y1 / H > rail[0] and y0 / H < rail[1]:
+                issues.append({'kind': 'rail', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s runs under the button rail'})
+        for a, b, text in self.captions:
+            f = fit(text, BOLD, CAPTION_SIZE, W * 0.80, 44)
+            smallest.append(f.size)
+        hook_px = self.hook_sprite()[1] if self.hook else None
+        o_issues = []
+        if not self.hook:
+            o_issues.append({'kind': 'opening', 'text': 'no hook card on frame 0: give comic.hook a 2-5 word hook'})
+        elif hook_px < rules.get('opening', {}).get('hookTextMinPx', HOOK_MIN):
+            o_issues.append({'kind': 'opening', 'text': f'the hook card text is {hook_px}px: use fewer words'})
+        if self.enter[0] not in ('punch', 'cut'):
+            o_issues.append({'kind': 'opening', 'text': f'the first beat enters with "{self.enter[0]}": a Short opens on its first picture'})
+        cap0 = self.captions[0][0] if self.captions else None
+        return {'issues': issues + o_issues,
+                'opening': {'hook': (self.hook or {}).get('text'), 'hookTextPx': hook_px,
+                            'hookUntil': (self.hook or {}).get('until'), 'enter': self.enter[0], 'captionStart': cap0},
+                'smallestTextPx': float(min(smallest)), 'smallestPuppetPx': None,
+                'captionY': CAPTION_Y, 'cardBottom': round(card_bottom, 3),
+                'safeZone': {'bottom': bottom, 'right': right, 'rightRail': rail}}
+
+    def timeline(self):
+        sound = {'stamp': 'stamp', 'number': 'number', 'title': 'title', 'tag': 'tag', 'tear': 'tear'}
+        events = []
+        for e in self.events:
+            if e['do'] in sound:
+                events.append({'do': sound[e['do']], 't': e['t'], 'beat': e['beat'], 'text': e.get('text'),
+                               **({'t_end': e['t_end']} if 't_end' in e else {}), **({'big': True} if e.get('big') else {})})
+            elif e['do'] in ('gauge', 'strip'):
+                events.append({'do': 'arrow', 'advance': True, 't': e['t'], 't_end': e.get('t_end', e['t'] + 1), 'beat': e['beat']})
+        for m in self.marks:
+            for p in m.get('passes', []):
+                events.append({'do': 'pin', 't': p, 'beat': self.beat_at(p), 'text': m['text']})
+        events.sort(key=lambda e: e['t'])
+        return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
+                'pull': self.pull, 'captions': self.captions,
+                'opening': {'enter': self.enter[0], 'hook': (self.hook or {}).get('text'), 'until': (self.hook or {}).get('until')},
+                'transitions': [{'t': self.seg[i], 'enter': {'tear': 'cut'}.get(k, k)} for i, k in enumerate(self.enter)],
+                'dark': [], 'sides': self.brief['comic'].get('sides', {}), 'music': self.brief['comic'].get('music', 'march'),
+                'puppets': [], 'format': 'short', 'look': 'kinetic', 'events': events}
+
+
+FILM = None
+FRAMES_DIR = None
+
+
+def _render(i):
+    return FILM.render(i, FRAMES_DIR)
+
+
+def main(argv):
+    global FILM, FRAMES_DIR
+    args = [a for a in argv if not a.startswith('--')]
+
+    def flag(name):
+        return argv[argv.index(name) + 1] if name in argv else None
+    for name in ('--only', '--every'):
+        if name in argv:
+            args.remove(flag(name))
+    if len(args) < 3:
+        print(__doc__)
+        return 1
+    brief_path, chunks_path, out_dir = args[:3]
+    brief = json.load(open(brief_path))
+    chunks = json.load(open(chunks_path))
+    FRAMES_DIR = os.path.join(out_dir, 'frames')
+    os.makedirs(FRAMES_DIR, exist_ok=True)
+    FILM = Film(brief, chunks)
+    timeline = FILM.timeline()
+    rules = json.load(open(RULES_PATH)) if os.path.exists(RULES_PATH) else {}
+    timeline['layout'] = FILM.layout_report(rules)
+    for issue in timeline['layout']['issues']:
+        print(f"[kinetic] layout: {issue['text']}", file=sys.stderr)
+    json.dump(timeline, open(os.path.join(out_dir, 'timeline.json'), 'w'), indent=1)
+    if '--layout' in argv:
+        print(json.dumps({'layout': timeline['layout']}))
+        return 0
+    frames = list(range(FILM.frames))
+    if flag('--only'):
+        frames = [int(x) for x in flag('--only').split(',')]
+    elif flag('--every'):
+        frames = frames[::int(flag('--every'))]
+    else:
+        for f in os.listdir(FRAMES_DIR):
+            if f.startswith('frame-') and int(f[6:11]) > FILM.frames:
+                os.remove(os.path.join(FRAMES_DIR, f))
+    workers = int(os.environ.get('COMIC_WORKERS', os.cpu_count() or 2))
+    with Pool(workers) as pool:
+        for n, _ in enumerate(pool.imap_unordered(_render, frames, chunksize=4)):
+            if n % 150 == 0:
+                print(f'[kinetic] frame {n}/{len(frames)}', file=sys.stderr, flush=True)
+    print(json.dumps({'frames': FILM.frames, 'seconds': round(FILM.end, 3)}))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -77,6 +77,15 @@ node --input-type=module -e '
   fs.writeFileSync(process.argv[2], JSON.stringify(brief.beats.map((b) => chunkCaption(b.narration || ""))));
 ' "$NARRATED" "$WORK/chunks.json"
 
+# The look (comic.look): "paper" (default, the paper map and puppets) or "kinetic"
+# (big moving type and a live infographic, tools/comic-history/kinetic.py: no map, no puppets).
+LOOK=$(node -e 'console.log((JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).comic || {}).look || "paper")' "$NARRATED")
+echo "[comic] look: $LOOK"
+GRADE_STYLE=comic-history
+if [ "$LOOK" = kinetic ]; then
+  python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK"
+  GRADE_STYLE=kinetic
+else
 python3 tools/comic-history/region.py "$NARRATED" "$WORK/region.json" ${NATURAL_EARTH:+"$NATURAL_EARTH"}
 
 # Puppets: sheets you supply win, then Gemini fills in the rest; no sheet, no puppet.
@@ -99,13 +108,14 @@ for sheet in "$SHEETS"/*.png; do
   fi
 done
 python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
+fi
 python3 tools/comic-history/audio.py "$WORK/timeline.json" "$TRACK" "$WORK/mix-raw.wav"
 bash tools/comic-history/loudness.sh "$WORK/mix-raw.wav" "$WORK/mix.wav" -14
 
-AUDIO="$WORK/mix.wav" STYLE=comic-history bash grade.sh "$WORK/frames/frame-%05d.png" "$OUT"
+AUDIO="$WORK/mix.wav" STYLE=$GRADE_STYLE bash grade.sh "$WORK/frames/frame-%05d.png" "$OUT"
 # Publishing kit beside the video: .srt, .kit.md (title, description, tags), 3 thumbnails.
 python3 tools/comic-history/kit.py "$NARRATED" "$WORK/timeline.json" "$OUT" >&2
-node tools/qa-video.mjs --script "$NARRATED" --style comic-history --layout "$WORK/timeline.json" --kit auto "$OUT"
+node tools/qa-video.mjs --script "$NARRATED" --style "$GRADE_STYLE" --layout "$WORK/timeline.json" --kit auto "$OUT"
 if [ "$(node tools/quality-config.mjs narration.noVoiceCut)" = true ]; then
   python3 tools/comic-history/audio.py --no-voice "$WORK/timeline.json" "$TRACK" "$WORK/bed-raw.wav"
   bash tools/comic-history/loudness.sh "$WORK/bed-raw.wav" "$WORK/bed.wav" -20

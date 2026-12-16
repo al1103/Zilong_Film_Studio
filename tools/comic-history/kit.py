@@ -105,14 +105,14 @@ def plan_thumbnails(brief, timeline, count):
     return plans
 
 
-def fit_font(text, width, start=190, least=90):
+def fit_font(text, width, start=190, least=90, face='OldStandard-Bold.ttf'):
     size = start
     while size > least:
-        f = ImageFont.truetype(os.path.join(FONTS, 'OldStandard-Bold.ttf'), size)
+        f = ImageFont.truetype(os.path.join(FONTS, face), size)
         if ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f) <= width:
             return f
         size -= 6
-    return ImageFont.truetype(os.path.join(FONTS, 'OldStandard-Bold.ttf'), least)
+    return ImageFont.truetype(os.path.join(FONTS, face), least)
 
 
 def wrap(text, n):
@@ -123,20 +123,29 @@ def wrap(text, n):
     return [' '.join(w[:cut]), ' '.join(w[cut:])]
 
 
-def thumbnail(frame_path, text, out_path):
+def thumbnail(frame_path, text, out_path, look='paper'):
+    """The paper look: ink words on a cream card. The kinetic look (comic.look):
+    white and yellow heavy sans on an ink card with rounded corners."""
     img = Image.open(frame_path).convert('RGB')
     W, H = img.size
+    kinetic = look == 'kinetic'
+    face = 'Inter-Black.otf' if kinetic else 'OldStandard-Bold.ttf'
     lines = wrap(text, 2 if len(text) > 12 else 1)
-    f = min((fit_font(line, W * 0.8) for line in lines), key=lambda x: x.size)
+    f = min((fit_font(line, W * 0.8, face=face) for line in lines), key=lambda x: x.size)
     d = ImageDraw.Draw(img)
     lh = int(f.size * 1.08)
     box_w = max(d.textlength(line, font=f) for line in lines) + 90
     box_h = lh * len(lines) + 70
     x0, y0 = (W - box_w) / 2, H * 0.24
-    d.rectangle((x0 + 14, y0 + 14, x0 + box_w + 14, y0 + box_h + 14), fill=(40, 30, 22))
-    d.rectangle((x0, y0, x0 + box_w, y0 + box_h), fill=CARD, outline=INK, width=8)
+    if kinetic:
+        d.rounded_rectangle((x0 + 16, y0 + 16, x0 + box_w + 16, y0 + box_h + 16), 30, fill=(0, 0, 0))
+        d.rounded_rectangle((x0, y0, x0 + box_w, y0 + box_h), 30, fill=(20, 20, 30), outline=(255, 255, 255), width=8)
+    else:
+        d.rectangle((x0 + 14, y0 + 14, x0 + box_w + 14, y0 + box_h + 14), fill=(40, 30, 22))
+        d.rectangle((x0, y0, x0 + box_w, y0 + box_h), fill=CARD, outline=INK, width=8)
     for n, line in enumerate(lines):
-        d.text((W / 2, y0 + 35 + lh * n + lh / 2), line, font=f, fill=INK, anchor='mm')
+        fill = ((255, 214, 60) if n == len(lines) - 1 else (255, 255, 255)) if kinetic else INK
+        d.text((W / 2, y0 + 35 + lh * n + lh / 2), line, font=f, fill=fill, anchor='mm')
     img.save(out_path)
     return {'path': out_path, 'textPx': f.size, 'lines': len(lines)}
 
@@ -199,7 +208,7 @@ def main(argv):
         for n, p in enumerate(plans, start=1):
             frame = os.path.join(tmp, f'f{n}.png')
             frame_at(video, p['at'], frame)
-            info = thumbnail(frame, p['text'], f'{base}-thumb-{n}.png')
+            info = thumbnail(frame, p['text'], f'{base}-thumb-{n}.png', timeline.get('look', 'paper'))
             info.update(p)
             n_words = len(p['text'].split())
             if not 1 <= n_words <= 4:

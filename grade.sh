@@ -7,7 +7,7 @@ IN=${1:-out/frames/element-%03d.jpeg}
 OUT=${2:-out/opuscraft.mp4}
 STYLE=${STYLE:-lowpoly-island}
 # Paper styles are a cream page by design: never pull them toward the dark band.
-[ "$STYLE" = comic-history ] && EXPOSURE=off
+{ [ "$STYLE" = comic-history ] || [ "$STYLE" = kinetic ]; } && EXPOSURE=off
 # Lift dark renders toward the rubric's brightness band (avg luma 35-90).
 # EXPOSURE=off keeps the render as it is; EXPOSURE=<gamma> forces a value.
 case "${EXPOSURE:-auto}" in
@@ -35,8 +35,8 @@ format=rgb24,${LIFT}split=3[base][h1][h2];
     noise=alls=5:allf=t+u,
     format=yuv420p[v]"
     ;;
-  comic-history)
-    # The paper texture is baked into every frame by tools/comic-history/render.py.
+  comic-history|kinetic)
+    # The paper texture (or the kinetic look's flat colour) is baked into every frame.
     FILTER="format=rgb24,eq=contrast=1.02:saturation=1.0,format=yuv420p[v]"
     ;;
   *)

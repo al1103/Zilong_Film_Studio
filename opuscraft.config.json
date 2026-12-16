@@ -21,7 +21,8 @@
     "minScore": 8,
     "brightness": {
       "default": [35, 90],
-      "comic-history": [120, 190]
+      "comic-history": [120, 190],
+      "kinetic": [70, 200]
     }
   }
 }
