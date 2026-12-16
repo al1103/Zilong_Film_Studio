@@ -11,6 +11,7 @@
   "shot": 1
  },
  "comic": {
+  "hook": {"text": "6 minutes", "sub": "to turn a war"},
   "sides": {
    "A": {
     "name": "United States",
@@ -123,7 +124,7 @@
    "narration": "Six minutes. That's how long it took to turn the war in the Pacific.",
    "camera": {
     "panel": "pacific",
-    "enter": "page",
+    "enter": "punch",
     "zoom": [
      1.0,
      1.1
@@ -153,7 +154,7 @@
       186.5,
       31.0
      ],
-     "at": 0.6,
+     "at": 1.3,
      "until": 9.5
     },
     {

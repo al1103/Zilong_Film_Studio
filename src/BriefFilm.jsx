@@ -160,7 +160,9 @@ const BriefFilmBody = ({ script, style, variant, pickedStyle, theme: themeProp, 
     active.end - active.start,
     SCENE_FRAME_COUNT
   );
-  const enter = interpolate(active.localFrame, [0, Math.min(18, active.end - active.start)], [0, 1], {
+  // Frame 0 of the film is the feed thumbnail (docs/retention-rules.md, Khung mở đầu):
+  // the first beat's title is already on screen, no fade in.
+  const enter = active.index === 0 ? 1 : interpolate(active.localFrame, [0, Math.min(18, active.end - active.start)], [0, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic),
   });
   const progress = interpolate(active.localFrame, [0, active.end - active.start], [0, 1], {

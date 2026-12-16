@@ -35,8 +35,10 @@ describes it. OUT_DIR gets frames/frame-00001.png ... and timeline.json, which
 tools/comic-history/audio.py reads.
 Needs numpy, scipy and Pillow.
 """
+import itertools
 import json
 import math
+import re
 import os
 import sys
 from multiprocessing import Pool
@@ -85,6 +87,16 @@ HALO = 0.09                                 # halo width as a share of the font 
 CAPTION_Y = 0.745 if FORMAT != 'long' else 0.86   # caption centre: above the phone's bottom 20%; low centre in 16:9
 CAPTION_SIZE = 56
 CAPTION_CLEAR = 0.04                        # cards end this far above the caption centre
+# Frame 0 of a Short (docs/retention-rules.md, Khung mở đầu): the film opens already
+# inside the first panel with a punch-in, a shake and a big bright hook card centred
+# in the safe zone, so a viewer scrolling the feed sees colour, motion and the hook
+# in the very first frame instead of an empty page.
+HOOK_Y = 0.40                               # hook card centre, share of the height
+HOOK_SIZE = 150                             # hook text size in screen px; shrinks to fit, never under HOOK_MIN
+HOOK_MIN = 96
+HOOK_MAX_WORDS = 5
+PUNCH = 0.45                                # seconds of the opening punch-in
+PUNCH_ZOOM = 1.14                           # frame 0 starts this much tighter, then settles
 
 
 def font(name, size, scale=S):
@@ -881,6 +893,7 @@ class Film:
         self.enter = {}
         self.camera_plan()
         self.captions = self.caption_times(chunks)
+        self.hook = self.hook_plan()
         self.region = region
 
     def leave_panels(self, beats):
@@ -926,6 +939,39 @@ class Film:
         w = h * W / H
         return (x0 + min(max(PW * focus[0], w / 2), PW - w / 2), y0 + min(max(PH * focus[1], h / 2), PH - h / 2), h)
 
+    def first_enter(self):
+        """A Short opens inside its first panel with a punch-in; long form keeps the page."""
+        return 'punch' if FORMAT == 'short' else 'page'
+
+    def hook_plan(self):
+        """The hook card on frame 0 (comic.hook: {"text", "sub", "until"}, a string, or false).
+        Without one, a Short uses the hook's first sentence when it is short, else the first
+        thumbnail text, else the title."""
+        hook = self.brief['comic'].get('hook')
+        if hook is False or (hook is None and FORMAT != 'short'):
+            return None
+        if isinstance(hook, str):
+            hook = {'text': hook}
+        hook = dict(hook or {})
+        if not hook.get('text'):
+            first = re.split(r'(?<=[.!?])\s+', (self.brief['beats'][0].get('narration') or '').strip())[0]
+            thumbs = (self.brief.get('publish') or {}).get('thumbnails') or []
+            if first and len(first.split()) <= HOOK_MAX_WORDS:
+                hook['text'] = first
+            elif thumbs and thumbs[0].get('text'):
+                hook['text'] = thumbs[0]['text']
+            else:
+                hook['text'] = self.brief.get('title', '')
+        if not hook['text'].strip():
+            return None
+        if 'until' in hook:
+            until = float(hook['until'])
+        else:                                     # leave before the first big card of the hook beat lands
+            big = [e['t'] for e in self.events if e['beat'] == 0 and e['do'] in ('number', 'title', 'stamp')]
+            until = min([1.8] + [t - 0.1 for t in big])
+        hook['until'] = max(1.0, until)
+        return hook
+
     def camera_plan(self):
         """Per beat: a page move into the beat's panel, then a slow push or drift inside it."""
         plan = []
@@ -940,7 +986,7 @@ class Film:
                 focus = [focus, focus]
             start_v = self.panel_view(pid, zoom[0], focus[0])
             end_v = self.panel_view(pid, zoom[1], focus[1])
-            enter = cam.get('enter', 'page' if i == 0 else ('stay' if pid == prev_panel else 'slide'))
+            enter = cam.get('enter', self.first_enter() if i == 0 else ('stay' if pid == prev_panel else 'slide'))
             if pid != prev_panel and pid not in self.enter:
                 self.enter[pid] = self.seg[i]
             plan.append({'panel': pid, 'enter': enter, 'from': prev_end, 'start': start_v, 'end': end_v,
@@ -956,9 +1002,14 @@ class Film:
         return self.view_in(step, t)
 
     def view_in(self, step, t):
-        dur = {'page': 1.2, 'slide': 0.55, 'drop': 0.7, 'whip': 0.35, 'cut': 0.0, 'stay': 0.0}[step['enter']]
+        dur = {'page': 1.2, 'slide': 0.55, 'drop': 0.7, 'whip': 0.35, 'punch': PUNCH, 'cut': 0.0, 'stay': 0.0}[step['enter']]
         k = t - step['t0']
-        if step['enter'] == 'page':
+        if step['enter'] == 'punch':
+            if k < dur:                           # starts tighter and snaps back out: motion from frame 0
+                s0 = step['start']
+                u = 1 - (1 - max(0.0, k) / dur) ** 3
+                return self.lerp((s0[0], s0[1], s0[2] / PUNCH_ZOOM), s0, u)
+        elif step['enter'] == 'page':
             if k < 0.3:
                 return self.page_view
             if k < dur:
@@ -989,6 +1040,8 @@ class Film:
                 d = self.vo[i] * n / total
                 out.append([t, t + d, c])
                 t += d
+        if out:                                   # the first line is on screen (and in the .srt) from frame 0
+            out[0][0] = 0.0
         for k in range(len(out)):
             nxt = out[k + 1][0] if k + 1 < len(out) else self.end
             if nxt - out[k][1] < 0.8:
@@ -1005,6 +1058,8 @@ class Film:
                 amp = max(amp, 13)
             if amp:
                 out.append((e['t'], amp))
+        if self.plan and self.plan[0]['enter'] == 'punch':
+            out.append((0.0, 10))                 # the opening hit lands on frame 0
         return out
 
     # -------------------------------------------------------------- assets
@@ -1415,6 +1470,7 @@ class Film:
                 x = rng.uniform(-200, W)
                 d.line([(x, y), (x + rng.uniform(200, 600) * amount, y)], fill=INK, width=int(rng.uniform(2, 5)))
         self.legend(out, t)
+        self.hook_card(out, t)
         self.caption(out, t)
         out.save(os.path.join(frames_dir, f'frame-{i + 1:05d}.png'), compress_level=1)
         return i
@@ -1449,6 +1505,80 @@ class Film:
                 out.paste((40, 30, 22), (x - 8, y - 8), sh.filter(ImageFilter.GaussianBlur(3)))
                 out.paste(cimg, (x, y))
                 return
+
+    _hook = None
+
+    def hook_sprite(self):
+        """Big bright hook card in screen px: bold upper-case words (modern figures, so a 1 never reads as an I) on the pale card, thick ink border,
+        a brass band on top; one or two lines, as big as fits the safe width."""
+        if self._hook is None:
+            words = self.hook['text'].upper().split()
+            meas = ImageDraw.Draw(Image.new('L', (1, 1)))
+
+            def split(f, n):
+                """The most even split of the words into n lines: (widest line px, lines)."""
+                best = None
+                for cut in itertools.combinations(range(1, len(words)), n - 1):
+                    edges = (0,) + cut + (len(words),)
+                    lines = [' '.join(words[edges[k]:edges[k + 1]]) for k in range(n)]
+                    wid = max(meas.textlength(x, font=f) for x in lines)
+                    if best is None or wid < best[0]:
+                        best = (wid, lines)
+                return best
+            fits = None
+            for size in range(HOOK_SIZE, HOOK_MIN - 1, -6):
+                f = ImageFont.truetype(os.path.join(FONTS, NUM_B), size)
+                for n in range(1, min(3, len(words)) + 1):
+                    wid, lines = split(f, n)
+                    if wid <= W * 0.8:
+                        fits = (size, f, lines)
+                        break
+                if fits:
+                    break
+            if fits is None:                      # too many letters: smallest size, three lines; the layout report flags it
+                size = HOOK_MIN
+                f = ImageFont.truetype(os.path.join(FONTS, NUM_B), size)
+                lines = split(f, min(3, len(words)))[1]
+                self.hook['tooLong'] = True
+            else:
+                size, f, lines = fits
+            sub = self.hook.get('sub')
+            fs = ImageFont.truetype(os.path.join(FONTS, NUM_I), 56) if sub else None
+            pad, band, lh = 54, 22, int(size * 1.08)
+            wid = max([meas.textlength(x, font=f) for x in lines] + ([meas.textlength(sub, font=fs)] if sub else []))
+            w = int(wid + pad * 2)
+            h = int(band + pad * 0.8 + lh * len(lines) + (80 if sub else 0) + pad * 0.7)
+            img = Image.new('RGB', (w, h), CARD)
+            d = ImageDraw.Draw(img)
+            d.rectangle((0, 0, w - 1, band), fill=BRASS)
+            y = band + pad * 0.8 + lh / 2
+            for x in lines:
+                d.text((w / 2, y), x, font=f, fill=INK, anchor='mm')
+                y += lh
+            if sub:
+                d.text((w / 2, y - lh / 2 + 70), sub, font=fs, fill=INK, anchor='mm')
+            d.rectangle((0, 0, w - 1, h - 1), outline=INK, width=8)
+            self._hook = (textured(img, 11, 0.35), size)
+        return self._hook
+
+    def hook_card(self, out, t):
+        """On screen from frame 0: already full size, settling from a slight pop; flies up and out at 'until'."""
+        if not self.hook or t >= self.hook['until'] + 0.2:
+            return
+        img, _ = self.hook_sprite()
+        s = 1.08 - 0.08 * min(1.0, 1 - (1 - min(1.0, t / 0.3)) ** 3)
+        angle, dy, alpha = -2.0 + 1.0 * min(1.0, t / 0.3), 0.0, 1.0
+        if t > self.hook['until']:
+            u = (t - self.hook['until']) / 0.2
+            s *= 1 - 0.25 * u
+            dy, alpha = -H * 0.12 * u * u, 1 - u
+        im = img.resize((int(img.width * s), int(img.height * s)), Image.BICUBIC).convert('RGBA')
+        im = im.rotate(angle, resample=Image.BICUBIC, expand=True)
+        x, y = int(W / 2 - im.width / 2), int(H * HOOK_Y + dy - im.height / 2)
+        a = im.getchannel('A').point(lambda v: int(v * alpha))
+        sh = a.filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.5))
+        out.paste((40, 30, 22), (x + 10, y + 14), sh)
+        out.paste(im.convert('RGB'), (x, y), a)
 
     _legend = None
 
@@ -1587,14 +1717,42 @@ class Film:
                                        'text': f'"{a.get("text", a["do"])}" and "{c.get("text", c["do"])}" cover each other at {ts:.1f}s'})
         if smallest is not None and smallest < min_px:
             issues.append({'kind': 'small', 'text': f'the smallest card text is {smallest:.0f}px on screen: keep it at {min_px}px or more'})
-        return {'issues': issues, 'smallestTextPx': None if smallest is None else round(smallest, 1),
+        opening = self.opening_report(rules)
+        issues += opening.pop('issues')
+        return {'issues': issues, 'opening': opening, 'smallestTextPx': None if smallest is None else round(smallest, 1),
                 'smallestPuppetPx': None if puppet_px is None else round(puppet_px, 1),
                 'captionY': CAPTION_Y, 'cardBottom': card_bottom, 'safeZone': {'bottom': bottom, 'right': right, 'rightRail': rail}}
+
+    def opening_report(self, rules):
+        """What frame 0 shows (Khung mở đầu): the hook card's text and size, how the camera
+        enters, when the first caption starts."""
+        rule = rules.get('opening', {})
+        issues = []
+        hook_px = self.hook_sprite()[1] if self.hook else None
+        enter = self.plan[0]['enter'] if self.plan else None
+        cap0 = self.captions[0][0] if self.captions else None
+        if FORMAT == 'short':
+            if not self.hook:
+                issues.append({'kind': 'opening', 'text': 'no hook card on frame 0: give comic.hook a 2-5 word hook'})
+            elif hook_px < rule.get('hookTextMinPx', HOOK_MIN):
+                issues.append({'kind': 'opening', 'text': f'the hook card text is {hook_px}px on frame 0: keep it at {rule.get("hookTextMinPx", HOOK_MIN)}px or more (fewer words)'})
+            elif self.hook.get('tooLong'):
+                issues.append({'kind': 'opening', 'text': f'the hook card "{self.hook["text"]}" does not fit the width at {HOOK_MIN}px: use fewer or shorter words'})
+            elif len(self.hook['text'].split()) > rule.get('hookMaxWords', HOOK_MAX_WORDS):
+                issues.append({'kind': 'opening', 'text': f'the hook card has {len(self.hook["text"].split())} words: keep it to {rule.get("hookMaxWords", HOOK_MAX_WORDS)}'})
+            if enter in ('page', 'slide', 'drop', 'whip'):
+                issues.append({'kind': 'opening', 'text': f'the first beat enters with "{enter}": a Short opens inside its first panel ("punch" or "cut")'})
+            if cap0 is not None and cap0 > rule.get('captionStartsBy', 0.1):
+                issues.append({'kind': 'opening', 'text': f'the first caption starts at {cap0:.2f}s: start it on frame 0'})
+        return {'issues': issues, 'hook': (self.hook or {}).get('text'), 'hookTextPx': hook_px,
+                'hookUntil': (self.hook or {}).get('until'), 'enter': enter, 'captionStart': cap0}
 
     def timeline(self):
         keep = ('do', 't', 't_end', 'panel', 'side', 'who', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped')
         return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
                 'pull': self.pull, 'captions': self.captions,
+                'opening': {'enter': self.plan[0]['enter'] if self.plan else None,
+                            'hook': (self.hook or {}).get('text'), 'until': (self.hook or {}).get('until')},
                 'transitions': [{'t': s['t0'], 'enter': s['enter']} for s in self.plan],
                 'dark': [i for i, s in enumerate(self.plan) if self.panels[s['panel']].get('dark')],
                 'sides': self.brief['comic'].get('sides', {}), 'puppets': sorted(self.rigs), 'format': FORMAT,

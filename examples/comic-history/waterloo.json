@@ -47,6 +47,7 @@
   "lang": "en"
  },
  "comic": {
+  "hook": {"text": "Empire lost in 1 afternoon"},
   "sides": {
    "A": {
     "name": "France",
@@ -366,7 +367,7 @@
    "narration": "Napoleon lost an empire in one afternoon. Blame the rain?",
    "camera": {
     "panel": "europe",
-    "enter": "page",
+    "enter": "punch",
     "zoom": [
      1.0,
      1.15

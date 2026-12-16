@@ -65,6 +65,13 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   mỗi khung; chuyển động giới hạn (trượt, xoay, phóng, đổi mặt, rung, đổi màu); thu nhỏ cỡ feed vẫn
   biết ai là ai; thumbnail vẽ riêng; cảnh mới dựng trong một khung (ở đâu, thời nào, phe nào) trên
   nền màu phẳng, cắt cứng theo nhịp, zoom cắt cho câu chốt. QA chấm mục **visual**.
+- **Khung mở đầu của Shorts** (chủ repo, 16/12, sau khi 3 Short đầu chỉ giữ ~20% người xem): khung 0
+  sáng và đầy hình, thẻ hook 2–5 từ chữ to giữa khung (`comic.hook`), beat 1 vào bằng `punch` chứ không
+  lật trang, nhạc và tiếng đập từ 0 s, phụ đề và `.srt` từ 0 s, không fade-in (cả Remotion). QA mục
+  **opening** chấm khung 0, 0,25 s và 1 s. Video cũ không dựng lại; chỉ video mới theo luật này.
+- **Agent review kịch bản** (chủ repo, 16/12): `node tools/review-script.mjs brief.json --fix out.json`
+  chấm kịch bản có giữ chân người xem không, chỉ đúng beat và câu yếu, rồi sửa đúng chỗ đó và chấm lại.
+  Tự chạy sau `title-to-brief` và trong `make-comic.sh`; báo cáo `.review.md`; tắt bằng `REVIEW=0`.
 - **Bóc tách video mẫu:** dùng rea-video trên máy chủ repo theo [docs/reference-breakdown.md](docs/reference-breakdown.md);
   kết quả (VIDEO.md, report) bỏ vào `docs/references/` làm tài liệu nền.
 - Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story`.

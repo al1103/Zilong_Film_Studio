@@ -237,6 +237,44 @@ export function checkVisual(script, allRules = loadRetentionRules()) {
   return problems;
 }
 
+// Frame 0 of a Short (docs/retention-rules.md, Khung mở đầu), from the brief: a comic
+// Short opens inside its first panel (no page move) and its hook card is 2-5 words.
+export function checkOpening(script, allRules = loadRetentionRules()) {
+  const opening = allRules.opening || {};
+  const comic = script?.comic;
+  const beats = script?.beats || [];
+  if (!comic || !beats.length || script?.format === 'long' || genreOf(script) === 'longform') return [];
+  const problems = [];
+  const enter = beats[0]?.camera?.enter;
+  if (['page', 'slide', 'drop', 'whip'].includes(enter)) {
+    problems.push(`Beat 1 enters with "${enter}": a Short opens inside its first panel, so frame 0 shows the map, not an empty page (use "punch", the default, or "cut").`);
+  }
+  if (comic.hook === false) problems.push('comic.hook is off: a Short needs a big hook card on frame 0.');
+  const text = typeof comic.hook === 'string' ? comic.hook : comic.hook?.text;
+  const most = opening.hookMaxWords ?? 5;
+  if (text && wordCount(text) > most) problems.push(`The hook card "${text}" has ${wordCount(text)} words: keep it to ${most} so it reads in one glance.`);
+  return problems;
+}
+
+// Frame 0 and the first second, measured on the video (any renderer): bright
+// enough, no fade-in, moving at once and still moving through the first second.
+export function checkOpeningFrames(m, allRules = loadRetentionRules()) {
+  const opening = allRules.opening || {};
+  const o = m?.opening;
+  if (!o) return [];
+  if (opening.verticalOnly !== false && !(m.height > m.width)) return [];
+  const problems = [];
+  const minLuma = opening.frameZeroMinLuma ?? 100;
+  if (o.luma0 < minLuma) problems.push(`frame 0 is dark (luma ${o.luma0.toFixed(0)}, keep ${minLuma} or more): open on a bright, coloured picture`);
+  const ratio = opening.minFadeRatio ?? 0.8;
+  if (o.luma1 > 0 && o.luma0 < o.luma1 * ratio) problems.push(`the film fades in (frame 0 luma ${o.luma0.toFixed(0)}, ${o.luma1.toFixed(0)} at 1s): start at full picture`);
+  const start = opening.minMotionStart ?? 6;
+  if (o.motionStart < start) problems.push(`frame 0 barely moves in the first ${opening.motionStartSeconds ?? 0.25}s (${o.motionStart.toFixed(1)}, keep ${start} or more): move from the first frame`);
+  const second = opening.minMotionFirstSecond ?? 12;
+  if (o.motionSecond < second) problems.push(`little changes in the first second (${o.motionSecond.toFixed(1)}, keep ${second} or more)`);
+  return problems;
+}
+
 // Feed-size legibility from the renderer's layout report: card text and the
 // smallest puppet, shrunk to the size a frame has in a feed or channel grid.
 export function checkFeedLegibility(layout, allRules = loadRetentionRules()) {
