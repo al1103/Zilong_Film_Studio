@@ -12,6 +12,7 @@
  },
  "comic": {
   "legend": false,
+  "music": "mystery",
   "hook": {
    "text": "Nearest people: in space"
   },

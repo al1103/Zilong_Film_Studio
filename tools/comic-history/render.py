@@ -1756,7 +1756,7 @@ class Film:
                             'hook': (self.hook or {}).get('text'), 'until': (self.hook or {}).get('until')},
                 'transitions': [{'t': s['t0'], 'enter': s['enter']} for s in self.plan],
                 'dark': [i for i, s in enumerate(self.plan) if self.panels[s['panel']].get('dark')],
-                'sides': self.brief['comic'].get('sides', {}), 'puppets': sorted(self.rigs), 'format': FORMAT,
+                'sides': self.brief['comic'].get('sides', {}), 'music': self.brief['comic'].get('music', 'march'), 'puppets': sorted(self.rigs), 'format': FORMAT,
                 'events': [{k: e[k] for k in keep if k in e} for e in self.events]}
 
 
