@@ -1,0 +1,1335 @@
+{
+ "name": "pheasant-island",
+ "title": "The Island That Changes Country Every 6 Months",
+ "genre": "history",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "comic": {
+  "legend": false,
+  "hook": {
+   "text": "New country every 6 months"
+  },
+  "sides": {
+   "C": {
+    "name": "France",
+    "instrument": "horn"
+   },
+   "D": {
+    "name": "Spain",
+    "instrument": "reed"
+   }
+  },
+  "credits": "Coastlines and borders: Natural Earth, modern. River banks and island shape simplified.",
+  "panels": [
+   {
+    "id": "river",
+    "kind": "field",
+    "center": [
+     -1.7658,
+     43.3428
+    ],
+    "spanDeg": 0.009,
+    "water": [
+     [
+      [
+       -1.7745,
+       43.34405
+      ],
+      [
+       -1.7705,
+       43.34395
+      ],
+      [
+       -1.7658,
+       43.34395
+      ],
+      [
+       -1.761,
+       43.3442
+      ],
+      [
+       -1.757,
+       43.3446
+      ],
+      [
+       -1.757,
+       43.3426
+      ],
+      [
+       -1.761,
+       43.34215
+      ],
+      [
+       -1.7658,
+       43.34175
+      ],
+      [
+       -1.7705,
+       43.3419
+      ],
+      [
+       -1.7745,
+       43.34215
+      ]
+     ]
+    ],
+    "placeNames": [
+     [
+      "FRANCE",
+      44,
+      [
+       -1.77,
+       43.3462
+      ]
+     ],
+     [
+      "SPAIN",
+      44,
+      [
+       -1.77,
+       43.3395
+      ]
+     ],
+     [
+      "Bidasoa River",
+      26,
+      [
+       -1.76,
+       43.3433
+      ]
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "border",
+    "kind": "atlas",
+    "center": [
+     -1.7,
+     43.25
+    ],
+    "spanDeg": 3.2,
+    "owners": {
+     "FRA": "C",
+     "ESP": "D"
+    },
+    "labels": [
+     [
+      "France",
+      46,
+      [
+       -0.9,
+       43.75
+      ]
+     ],
+     [
+      "Spain",
+      46,
+      [
+       -2.2,
+       42.75
+      ]
+     ],
+     [
+      "Bay of Biscay",
+      28,
+      [
+       -2.6,
+       43.75
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Bayonne",
+      [
+       -1.475,
+       43.493
+      ],
+      "right"
+     ],
+     [
+      "San Sebastián",
+      [
+       -1.981,
+       43.318
+      ],
+      "below"
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "realm",
+    "kind": "atlas",
+    "center": [
+     -0.6,
+     44.6
+    ],
+    "spanDeg": 14,
+    "owners": {
+     "FRA": "C",
+     "ESP": "D"
+    },
+    "labels": [
+     [
+      "France",
+      50,
+      [
+       2.4,
+       46.6
+      ]
+     ],
+     [
+      "Spain",
+      50,
+      [
+       -3.6,
+       39.6
+      ]
+     ]
+    ],
+    "towns": [
+     [
+      "Paris",
+      [
+       2.35,
+       48.86
+      ],
+      "above"
+     ],
+     [
+      "Madrid",
+      [
+       -3.7,
+       40.42
+      ],
+      "below"
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   }
+  ],
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.5
+  }
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "narration": "This island changes country every six months. Nobody lives there.",
+   "camera": {
+    "panel": "river",
+    "enter": "punch",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "patch",
+     "id": "fr",
+     "side": "C",
+     "at": 0.0,
+     "poly": [
+      [
+       -1.7745,
+       43.34405
+      ],
+      [
+       -1.757,
+       43.3446
+      ],
+      [
+       -1.757,
+       43.348
+      ],
+      [
+       -1.7745,
+       43.348
+      ]
+     ],
+     "label": "France",
+     "labelSize": 44
+    },
+    {
+     "do": "patch",
+     "id": "es",
+     "side": "D",
+     "at": 0.0,
+     "poly": [
+      [
+       -1.7745,
+       43.34215
+      ],
+      [
+       -1.757,
+       43.3426
+      ],
+      [
+       -1.757,
+       43.3378
+      ],
+      [
+       -1.7745,
+       43.3378
+      ]
+     ],
+     "label": "Spain",
+     "labelSize": 44
+    },
+    {
+     "do": "patch",
+     "id": "i1",
+     "side": "D",
+     "at": 0.0,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "i2",
+     "side": "C",
+     "at": 1.2,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ]
+    },
+    {
+     "do": "patch",
+     "id": "i3",
+     "side": "D",
+     "at": 2.2,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Population: 0",
+     "where": [
+      -1.7658,
+      43.345
+     ],
+     "at": 2.6,
+     "size": 54,
+     "until": 5.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "It's Pheasant Island, in the Bidasoa River, right on the border. France is on one bank, Spain on the other.",
+   "camera": {
+    "panel": "border",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "pin",
+     "text": "Pheasant Island",
+     "where": [
+      -1.7658,
+      43.3428
+     ],
+     "at": 0.6
+    },
+    {
+     "do": "slip",
+     "text": "Bidasoa River",
+     "at": 2.2,
+     "until": 5.6
+    },
+    {
+     "do": "slip",
+     "text": "Between Hendaye and Irun",
+     "at": 3.4,
+     "until": 5.6
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "The whole island is about 200 metres long and 40 wide. Smaller than a football pitch, and the world's smallest shared territory.",
+   "say": "The whole island is about two hundred metres long and forty wide. Smaller than a football pitch, and the world's smallest shared territory.",
+   "camera": {
+    "panel": "river",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "patch",
+     "id": "i4",
+     "side": "C",
+     "at": 0.0,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ]
+    },
+    {
+     "do": "number",
+     "text": "200 m",
+     "sub": "long",
+     "where": [
+      -1.7658,
+      43.3452
+     ],
+     "at": 0.6,
+     "until": 3.6
+    },
+    {
+     "do": "number",
+     "text": "40 m",
+     "sub": "wide",
+     "where": [
+      -1.7658,
+      43.3404
+     ],
+     "at": 1.6,
+     "until": 3.6
+    },
+    {
+     "do": "stamp",
+     "text": "Smaller than a football pitch",
+     "where": [
+      -1.7658,
+      43.3452
+     ],
+     "at": 4.0,
+     "size": 40,
+     "until": 7.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "From February to July, Spain runs it. On the first of August, France takes over until January.",
+   "camera": {
+    "panel": "river",
+    "enter": "stay",
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1 February",
+     "at": 0.1,
+     "until": 2.7
+    },
+    {
+     "do": "patch",
+     "id": "i5",
+     "side": "D",
+     "at": 0.4,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ],
+     "label": "Spain",
+     "labelSize": 30
+    },
+    {
+     "do": "slip",
+     "text": "Feb to July: Spain",
+     "at": 1.0,
+     "until": 2.7
+    },
+    {
+     "do": "tag",
+     "text": "1 August",
+     "at": 2.9,
+     "until": 5.8
+    },
+    {
+     "do": "patch",
+     "id": "i6",
+     "side": "C",
+     "at": 3.1,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ],
+     "label": "France",
+     "labelSize": 30
+    },
+    {
+     "do": "slip",
+     "text": "Aug to Jan: France",
+     "at": 3.8,
+     "until": 5.8
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "The public can't land there. Town workers cross over to cut the grass, and France calls its governor a viceroy.",
+   "camera": {
+    "panel": "river",
+    "enter": "stay",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "stamp",
+     "text": "No landing",
+     "where": [
+      -1.768,
+      43.344
+     ],
+     "at": 0.5,
+     "size": 56,
+     "until": 3.2
+    },
+    {
+     "do": "pin",
+     "text": "Grass cut",
+     "where": [
+      -1.7662,
+      43.3428
+     ],
+     "at": 3.0,
+     "until": 4.6
+    },
+    {
+     "do": "title",
+     "text": "Viceroy",
+     "sub": "of Pheasant Island",
+     "at": 4.6,
+     "y": 0.3,
+     "until": 6.0
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "narration": "So why share a tiny island? Because a 24-year war between France and Spain ended right here.",
+   "say": "So why share a tiny island? Because a twenty four year war between France and Spain ended right here.",
+   "camera": {
+    "panel": "realm",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1635",
+     "at": 0.1,
+     "until": 5.2
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      2.35,
+      48.6
+     ],
+     "to": [
+      -1.4,
+      43.55
+     ],
+     "widthKm": 40,
+     "at": 1.4,
+     "until": 3.2
+    },
+    {
+     "do": "arrow",
+     "side": "D",
+     "from": [
+      -3.7,
+      40.7
+     ],
+     "to": [
+      -1.9,
+      43.1
+     ],
+     "widthKm": 40,
+     "at": 1.9,
+     "until": 3.6
+    },
+    {
+     "do": "number",
+     "text": "24",
+     "sub": "years of war",
+     "where": [
+      0.8,
+      45.6
+     ],
+     "at": 2.4
+    },
+    {
+     "do": "pin",
+     "text": "Ended here",
+     "where": [
+      -1.7658,
+      43.3428
+     ],
+     "at": 4.2
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "narration": "In 1659, both kingdoms signed peace on this island, after 24 meetings. The deal even married the French king to Spain's princess.",
+   "say": "In sixteen fifty nine, both kingdoms signed peace on this island, after twenty four meetings. The deal even married the French king to Spain's princess.",
+   "camera": {
+    "panel": "river",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "1659",
+     "at": 0.1,
+     "until": 8.0
+    },
+    {
+     "do": "slip",
+     "text": "7 November",
+     "at": 0.6,
+     "until": 8.0
+    },
+    {
+     "do": "stamp",
+     "text": "Peace signed here",
+     "where": [
+      -1.7658,
+      43.3452
+     ],
+     "at": 1.0,
+     "size": 50,
+     "until": 4.6
+    },
+    {
+     "do": "number",
+     "text": "24",
+     "sub": "meetings",
+     "where": [
+      -1.7658,
+      43.3404
+     ],
+     "at": 2.6,
+     "until": 4.6
+    },
+    {
+     "do": "title",
+     "text": "Wedding",
+     "sub": "Louis XIV, 1660",
+     "at": 5.3,
+     "y": 0.3,
+     "until": 8.0
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "narration": "So the peace is still split in half. Every six months, a new country.",
+   "camera": {
+    "panel": "river",
+    "enter": "stay",
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "patch",
+     "id": "i7",
+     "side": "D",
+     "at": 0.8,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ],
+     "label": "Spain",
+     "labelSize": 30
+    },
+    {
+     "do": "patch",
+     "id": "i8",
+     "side": "C",
+     "at": 2.2,
+     "poly": [
+      [
+       -1.764562,
+       43.342974
+      ],
+      [
+       -1.764669,
+       43.343049
+      ],
+      [
+       -1.764947,
+       43.34308
+      ],
+      [
+       -1.765353,
+       43.343057
+      ],
+      [
+       -1.765826,
+       43.342988
+      ],
+      [
+       -1.766296,
+       43.342891
+      ],
+      [
+       -1.766691,
+       43.342787
+      ],
+      [
+       -1.766951,
+       43.342695
+      ],
+      [
+       -1.767038,
+       43.342626
+      ],
+      [
+       -1.766936,
+       43.342584
+      ],
+      [
+       -1.76666,
+       43.342567
+      ],
+      [
+       -1.766252,
+       43.342576
+      ],
+      [
+       -1.765774,
+       43.342612
+      ],
+      [
+       -1.7653,
+       43.342676
+      ],
+      [
+       -1.764903,
+       43.342766
+      ],
+      [
+       -1.764644,
+       43.342872
+      ]
+     ],
+     "label": "France",
+     "labelSize": 30
+    },
+    {
+     "do": "title",
+     "text": "Split in half",
+     "sub": "Pheasant Island",
+     "at": 2.6,
+     "y": 0.42
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "title": "The Island That Changes Country Every 6 Months",
+  "description": "Pheasant Island sits in the Bidasoa River between France and Spain. Spain runs it from 1 February to 31 July, France from 1 August to 31 January, because a 24-year war ended there with the Treaty of the Pyrenees in 1659. Told on a paper map in under a minute.",
+  "tags": [
+   "pheasant island",
+   "france",
+   "spain",
+   "border",
+   "treaty of the pyrenees",
+   "geography",
+   "history map",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "Spain, then France",
+    "at": 5.0
+   },
+   {
+    "text": "Nobody lives here",
+    "at": 2.0
+   },
+   {
+    "text": "A war ended here",
+    "at": 32.0
+   }
+  ]
+ },
+ "series": {
+  "kind": "border",
+  "era": "modern",
+  "subject": "France-Spain",
+  "lang": "en"
+ }
+}

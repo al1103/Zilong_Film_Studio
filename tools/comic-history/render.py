@@ -1372,7 +1372,7 @@ class Film:
         for e, landed in cards:
             kind = e['do']
             end = e.get('t_end')
-            if end is not None and kind != 'title' and tp >= end:
+            if end is not None and tp >= end:
                 # 'until': the card is lifted off the way it came, then gone
                 if tp < end + 0.6 and not landed:
                     carried(img, e['sprite'], e['xy'], t, e['t'] - (tp - end), e['t'], 650, DIRS['up'], False)
