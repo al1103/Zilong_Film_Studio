@@ -37,6 +37,24 @@ Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre sto
 7. **Bộ đăng bài:** mỗi video kèm tiêu đề, mô tả, tag, file `.srt` và 3 thumbnail chữ to 2–4 từ, bổ sung cho tiêu đề chứ không lặp lại.
 8. **Trộn chủ đề:** xen kẽ trận đánh, biên giới, chuyện lạ; không hai video cùng loại và cùng thời kỳ liền nhau (ví dụ hai thảm họa La Mã); mỗi kênh một ngôn ngữ.
 
+## Khung mở đầu (Shorts dọc, mọi thể loại)
+
+Ba Short đầu tiên (Cannae, Thermopylae, "Why NO Country Wants This Land") chỉ giữ được khoảng 20%
+người xem qua giây đầu. Khung 0 chính là ảnh người ta thấy khi lướt feed, nên nó phải tự kéo người xem lại.
+
+1. **Khung 0 sáng, đầy hình:** không mở bằng màn tối, trang giấy trống hay fade-in. Độ sáng khung 0
+   ≥ 100 (thang 0–255) và không thấp hơn 80% độ sáng ở giây 1.
+2. **Thẻ hook to ngay khung 0:** 2–5 từ, chữ cao ≥ 96 px ở 1080 ngang, giữa vùng an toàn (cao ~40%).
+   Trong brief comic là `comic.hook` (`{text, sub, until}`, chuỗi, hoặc `false` để tắt). Không ghi thì
+   renderer tự lấy câu đầu của beat 1 (nếu ≤5 từ), hoặc chữ thumbnail 1, hoặc tiêu đề. Thẻ bay đi trước
+   thẻ số đầu tiên (mặc định ở 1,8 s).
+3. **Chuyển động và tiếng ngay từ khung đầu:** beat 1 vào bằng `punch` (đẩy máy quay vào trong
+   0,45 s, kèm rung nhẹ), không lật trang. Nhạc vào từ 0 s, có một tiếng "đập" ở khung 0.
+4. **Lời và phụ đề từ 0 s:** dòng phụ đề đầu và `.srt` bắt đầu ở 0 s; Remotion không fade beat đầu.
+5. **QA mục `opening`:** đo khung 0, khung 0,25 s và khung 1 s của mọi video dọc. Trượt nếu khung 0 tối,
+   có fade-in, chuyển động 0→0,25 s dưới 6 hoặc 0→1 s dưới 12, brief comic lật trang ở beat 1 hay thẻ hook
+   quá 5 từ, `.srt` bắt đầu sau 0,1 s. Ngưỡng ở `opening` trong `shotcraft/retention-rules.json`.
+
 ## Tầng hình ảnh: bản đồ, chuyển động, khung (cả hai thể loại)
 
 Học hệ ký hiệu của OverSimplified ("vẽ ít để kể nhiều"), không mượn thiết kế của họ. Nguồn nền:
@@ -115,6 +133,7 @@ tư liệu và `format: "long"`.
 | `title-to-brief` | `--genre history\|story` (mặc định history, hoặc biến `GENRE`). Prompt gồm tầng chung và quy tắc của thể loại; brief có `genre`, `premise`, mỗi beat có `role` (`hook`, `reveal`, `twist`, `payoff`) và `story` (`proof`, `human` hoặc không). Brief vi phạm bị trả lại để viết lại một lần. |
 | Kiểm brief | `checkBriefRetention` chọn quy tắc theo `genre`: hook, vị trí twist, số nhịp, một ý mỗi nhịp, so sánh cho số lớn. history kiểm thêm kết quay về hook; story kiểm tiền đề (có, ≤20 từ, nằm trong tiêu đề hoặc hook), nhịp `proof` trước nhịp `human` và trước twist, câu cuối ≤12 từ. |
 | Phụ đề | `chunkCaption` tách tối đa 4 từ mỗi dòng. |
+| `tools/review-script.mjs` | **Agent review kịch bản** (chạy sau `title-to-brief` và trong `make-comic.sh`, trước khi dựng). Một Claude thứ hai đọc kịch bản như người đang lướt, chấm 6 mục giữ chân (hook, opening, escalation, twist, ending, clarity, đạt từ 8/10), chỉ ra beat người xem dễ bỏ đi nhất và từng chỗ yếu (beat nào, trường nào, vì sao, câu thay thế). Với `--fix`, cho viết lại **chỉ đúng những chỗ đó** (lời đọc, tiêu đề beat, thẻ hook, premise, tiêu đề đăng, chữ thumbnail), giữ nguyên sự thật, rồi review lại (tối đa 2 vòng). Bản sửa nào làm hỏng kiểm tra tự động thì bỏ. Góp ý về phần hình (`events`) ghi vào báo cáo để sửa tay. Báo cáo: `<brief>.review.md` hoặc `out/<tên>.review.md`. Tắt: `REVIEW=0` hoặc `--no-review`; `REVIEW_STRICT=1` dừng dựng khi chưa đạt. Không có thông tin đăng nhập Claude thì bỏ qua và dùng brief gốc. |
 | `qa-video` | Lấy thể loại từ `--script brief.json` (hoặc `--genre`). **hook**: giọng bắt đầu trong 1 giây, 3 giây đầu không đứng hình. `--script` thêm **story** (kết quả kiểm brief) và **speech** (từ/phút theo thể loại). **pacing** phạt đoạn đứng hình ≥1.5 s. Style có dải độ dài (comic-history) thêm **length** theo thể loại; `--layout timeline.json` thêm **layout**; `--kit <base>` thêm **kit** (srt, kit.md, 3 thumbnail). Brief comic hoặc `--layout` thêm **visual** (tầng hình ảnh): phe khai báo và màu cố định, mỗi nhịp có event, thẻ số, điểm nhìn, twist đổi bản đồ (`checkVisual`); cỡ feed của chữ và nhân vật (`checkFeedLegibility`, dùng `smallestPuppetPx` trong báo cáo layout); không đứng hình quá 3 s. |
 | `make-comic.sh` | Phụ đề to ở 74,5% chiều cao; nhãn bản đồ có viền giấy; bảng màu phe ở góc trên phải; thẻ tự dịch khỏi vùng nút; `kit.py` xuất `.srt`, `.kit.md`, 3 thumbnail; QA đọc `genre` trong brief. |
 | `tools/series-check.mjs` | Kiểm thứ tự đăng một loạt brief theo trường `series` (`kind`, `era`, `subject`, `lang`). |

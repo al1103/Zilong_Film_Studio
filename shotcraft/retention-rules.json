@@ -1,10 +1,22 @@
 {
-  "version": 7,
+  "version": 8,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
     "maxWords": 10,
     "speechStartsWithinSeconds": 1
+  },
+  "opening": {
+    "doc": "docs/retention-rules.md (Khung mở đầu)",
+    "verticalOnly": true,
+    "frameZeroMinLuma": 100,
+    "minFadeRatio": 0.8,
+    "minMotionStart": 6,
+    "motionStartSeconds": 0.25,
+    "minMotionFirstSecond": 12,
+    "hookTextMinPx": 96,
+    "hookMaxWords": 5,
+    "captionStartsBy": 0.1
   },
   "beats": {
     "reveals": [4, 6],
@@ -40,6 +52,7 @@
   },
   "promptRules": [
     "The picture is already moving under the first word: the first beat's camera and action start at frame one.",
+    "Frame 0 is the thumbnail of the feed: it already shows a bright, coloured picture (the first map or character, never an empty page or a dark fade-in), a big hook card of 2 to 5 words centred in the safe zone (in a comic brief: comic.hook), motion and a sound hit from the first frame, and the first caption line from 0 s.",
     "One fact per beat: at most two numbers (dates, counts, distances) in a beat's narration; never cram several dates or borders into one cue.",
     "Every big number (1,000 or more) gets one everyday scale comparison the viewer can feel: a stadium crowd, football pitches, a city-to-city distance. In a comic brief put it in the number event's \"compare\" field.",
     "Phone first: big unit blocks and big labels, one fixed colour per side or border for the whole video, no tiny whole-map overview while the story runs, no label on top of another, nothing important in the bottom 20% or the right edge where the app's buttons sit.",

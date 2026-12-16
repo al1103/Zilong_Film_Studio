@@ -11,6 +11,7 @@
   "shot": 1
  },
  "comic": {
+  "hook": {"text": "Outnumbered. Still won."},
   "sides": {
    "A": {
     "name": "Rome",
@@ -319,7 +320,7 @@
    "narration": "The smaller army surrounded the bigger one. How?",
    "camera": {
     "panel": "med",
-    "enter": "page",
+    "enter": "punch",
     "zoom": [
      1.0,
      1.12

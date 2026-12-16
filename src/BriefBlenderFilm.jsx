@@ -33,7 +33,8 @@ export const BriefBlenderFilm = ({ script, blenderScenes }) => {
   // A hand-built shot is a rendered frame sequence with its own camera move, so
   // it plays as film: no fade in, no extra zoom or pan, cut straight to the next.
   const sequence = blenderScenes.sequences?.[beatIndex];
-  const localTransition = sequence || localFrame >= 8 ? 1 : interpolate(localFrame, [0, 8], [0, 1]);
+  // The first beat starts at full picture: a fade from black makes frame 0 dark in the feed.
+  const localTransition = sequence || beatIndex === 0 || localFrame >= 8 ? 1 : interpolate(localFrame, [0, 8], [0, 1]);
   const plate = sequence
     ? (
       <Img

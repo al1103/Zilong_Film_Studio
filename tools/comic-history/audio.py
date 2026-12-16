@@ -7,6 +7,8 @@ events in timeline.json that render.py wrote:
   (comic.sides.X.instrument: tuba, reed, horn, drum, pipe, bell);
 - paper foley: slaps, rubbing flat, stamps, a brass pin click, scissors on every
   snip, tears, page slides on every transition, rain;
+- a Short opens on a hit: a stamp, a low boom and a paper slap on frame 0, with
+  the march already playing (no fade-in);
 - a thin tremolo near-silence before the biggest slap (an event with "big": true);
 - a music-box line and a held chord over the pull back to the page.
 The narration (narrate-brief's narration.wav) sits about 10 dB over the bed,
@@ -86,7 +88,9 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
     # the comic march: bass on every beat, glockenspiel ticks on the off beats
     beat = 60 / 112
     notes = [98.0, 146.8, 110.0, 146.8, 98.0, 146.8, 123.5, 146.8]
-    x, k = 0.4, 0
+    opening = TL.get('opening') or {}
+    punch = opening.get('enter') == 'punch'
+    x, k = (0.0 if punch else 0.4), 0             # a Short's march is already playing on frame 0
     march = np.zeros(N)
     while x < last_comic - 0.3:
         march += 0.22 * tone(notes[k % 8], x, beat * 0.45, (1, 0.6, 0.35, 0.2), 0.01, 0.12)
@@ -94,7 +98,7 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
             march += 0.05 * tone(784.0 if (k // 2) % 2 else 659.3, x, 0.05, (1, 0.2), 0.002, 0.4)
         x += beat
         k += 1
-    music += march * window(0, last_comic, 0.4) * comic_mask
+    music += march * window(-1.0 if punch else 0, last_comic, 0.4) * comic_mask
 
     # serious register under dark panels
     if dark:
@@ -206,6 +210,9 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
                 fx += slap(e['t_end'] + 0.2, 0.25 * q) + slap(e['t_end'] + 0.6, 0.2 * q)
         elif kind == 'rain':
             fx += 0.06 * bandnoise(1500, 9000) * window(at, e.get('t_end', at + 2), 0.3)
+    if punch:                                    # the opening hit on frame 0: a stamp, a low boom and a paper slap
+        fx += stamp(0.0, 0.7) + slap(0.0, 0.6)
+        fx += 0.3 * np.sin(2 * np.pi * np.cumsum(48 + 70 * np.exp(-t / 0.06)) / SR) * env(0.0, 0.001, 0.35)
     for tr in TL.get('transitions', []):
         dur = {'page': 1.2, 'slide': 0.55, 'drop': 0.7, 'whip': 0.35}.get(tr['enter'])
         if dur:

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
 import { narrationGaps } from '../src/briefVideoUtils.js';
-import { checkBriefRetention, checkFeedLegibility, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
+import { checkBriefRetention, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ALL_RULES = loadRetentionRules();
 
@@ -96,6 +96,26 @@ export function scoreMeasurements(m, script, options = {}) {
     }
   }
 
+  // Frame 0 and the first second (Khung mở đầu): measured on the picture for any
+  // vertical video, plus the brief's opening and the renderer's report when given.
+  if (m.opening || script?.comic || options.layout?.opening || options.kit?.srtStart != null) {
+    const opening = ALL_RULES.opening || {};
+    const vertical = m.height > m.width || (!m.width && !m.height);
+    const problems = vertical ? [
+      ...checkOpeningFrames(m, ALL_RULES),
+      ...checkOpening(script, ALL_RULES),
+      ...((options.layout?.issues || []).filter((issue) => issue.kind === 'opening').map((issue) => issue.text)),
+      ...(options.kit?.srtStart != null && options.kit.srtStart > (opening.captionStartsBy ?? 0.1)
+        ? [`the .srt starts at ${options.kit.srtStart.toFixed(2)}s: start the first line at 0s so the voice starts on frame 0`] : []),
+    ] : [];
+    if (vertical) {
+      scores.opening = clampScore(10 - problems.length * 3);
+      const o = m.opening;
+      notes.opening = problems.length ? problems.join('; ')
+        : `frame 0 bright and moving${o ? ` (luma ${o.luma0.toFixed(0)}, motion ${o.motionStart.toFixed(1)} in ${opening.motionStartSeconds ?? 0.25}s, ${o.motionSecond.toFixed(1)} in 1s)` : ''}${options.layout?.opening?.hook ? `; hook card "${options.layout.opening.hook}" ${options.layout.opening.hookTextPx}px` : ''}`;
+    }
+  }
+
   // Shorts lessons: length band for the styles that keep one, phone layout, publishing kit.
   // A part of a film cut in two ("part" in the brief) has its own, shorter band.
   const lengthRule = script?.part && RULES.parts?.length ? { ...RULES.length, ...RULES.parts.length } : RULES.length;
@@ -106,7 +126,7 @@ export function scoreMeasurements(m, script, options = {}) {
     notes.length = `${m.duration.toFixed(1)}s (target ${shortest}–${longest}s; clarity first)`;
   }
   if (options.layout) {
-    const issues = options.layout.issues || [];
+    const issues = (options.layout.issues || []).filter((issue) => issue.kind !== 'opening');
     const heavy = issues.filter((issue) => issue.kind !== 'small').length;
     scores.layout = clampScore(10 - heavy * 1.5 - (issues.length - heavy) * 2);
     notes.layout = issues.length ? issues.map((issue) => issue.text).join('; ')
@@ -157,19 +177,40 @@ const segments = (text, startKey, endKey) => {
 // OUT_BASE-thumb-N.png and OUT_BASE.kit.json (its own problems).
 export function readKit(base) {
   const srtFile = `${base}.srt`;
-  const srt = fs.existsSync(srtFile) && /\d\d:\d\d:\d\d,\d{3} --> /.test(fs.readFileSync(srtFile, 'utf8'));
+  const srtText = fs.existsSync(srtFile) ? fs.readFileSync(srtFile, 'utf8') : '';
+  const srt = /\d\d:\d\d:\d\d,\d{3} --> /.test(srtText);
+  const first = srtText.match(/(\d\d):(\d\d):(\d\d),(\d{3}) --> /);
+  const srtStart = first ? Number(first[1]) * 3600 + Number(first[2]) * 60 + Number(first[3]) + Number(first[4]) / 1000 : null;
   const text = fs.existsSync(`${base}.kit.md`) && /## Title\n\S/.test(fs.readFileSync(`${base}.kit.md`, 'utf8'));
   let thumbnails = 0;
   while (fs.existsSync(`${base}-thumb-${thumbnails + 1}.png`)) thumbnails += 1;
   const report = fs.existsSync(`${base}.kit.json`) ? JSON.parse(fs.readFileSync(`${base}.kit.json`, 'utf8')) : {};
-  return { srt, text, thumbnails, problems: report.problems || [] };
+  return { srt, srtStart, text, thumbnails, problems: report.problems || [] };
+}
+
+// Frame 0, the frame at opening.motionStartSeconds and the frame at 1 s, as small
+// grey pictures: brightness of frame 0 and at 1 s, and the mean change in luma
+// between frame 0 and each (0-255).
+export function measureOpening(file, width, height, rules = ALL_RULES.opening || {}) {
+  const [w, h] = height > width ? [108, 192] : [192, 108];
+  const grab = (t) => {
+    const result = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(t), '-i', file, '-frames:v', '1',
+      '-vf', `scale=${w}:${h},format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: 1 << 24 });
+    return result.status === 0 && result.stdout?.length === w * h ? result.stdout : null;
+  };
+  const frames = [0, rules.motionStartSeconds ?? 0.25, 1].map(grab);
+  if (frames.some((frame) => !frame)) return null;
+  const mean = (frame) => frame.reduce((sum, v) => sum + v, 0) / frame.length;
+  const change = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+  return { luma0: mean(frames[0]), luma1: mean(frames[2]), motionStart: change(frames[0], frames[1]), motionSecond: change(frames[0], frames[2]) };
 }
 
 export function measureVideo(file) {
-  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', file], { encoding: 'utf8' });
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,width,height:format=duration', '-of', 'json', file], { encoding: 'utf8' });
   if (probe.status !== 0) throw new Error(`ffprobe failed for ${file}: ${probe.stderr}`);
   const info = JSON.parse(probe.stdout);
   const hasAudio = (info.streams || []).some((stream) => stream.codec_type === 'audio');
+  const picture = (info.streams || []).find((stream) => stream.codec_type === 'video') || {};
 
   const video = run(['-i', file, '-an', '-vf',
     'signalstats,metadata=print:key=lavfi.signalstats.YAVG,blackdetect=d=0.1:pix_th=0.06,freezedetect=n=0.001:d=1',
@@ -195,7 +236,9 @@ export function measureVideo(file) {
     const opening = audio.match(/silence_start:\s*(-?[0-9.]+)[\s\S]*?silence_end:\s*([0-9.]+)/);
     speechStart = opening && Number(opening[1]) <= 0.05 ? Number(opening[2]) : 0;
   }
-  return { file, duration, hasAudio, loudnessLufs, speechStart, avgLuma, blackSegments, freezeSegments };
+  const opening = measureOpening(file, Number(picture.width) || 0, Number(picture.height) || 0);
+  return { file, duration, width: Number(picture.width) || 0, height: Number(picture.height) || 0,
+    hasAudio, loudnessLufs, speechStart, avgLuma, blackSegments, freezeSegments, opening };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

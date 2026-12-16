@@ -133,8 +133,20 @@ A panel with `copyOf` repeats another panel, with that panel's paper already pas
 
 ### Camera
 
-`{panel, enter: page|slide|drop|whip|stay, zoom: [z0, z1], focus: [[x, y], [x, y]]}`;
-focus is a fraction of the panel.
+`{panel, enter: punch|page|slide|drop|whip|cut|stay, zoom: [z0, z1], focus: [[x, y], [x, y]]}`;
+focus is a fraction of the panel. `punch` (the default for beat 1 of a Short) starts already
+inside the panel and pushes in for 0.45 s with a small shake, so frame 0 is a full, moving map
+and never an empty page (docs/retention-rules.md, Khung mở đầu). Long films keep `page`.
+
+### Hook card
+
+`comic.hook` puts a big card on frame 0 of a Short: `{"text": "Outnumbered. Still won.",
+"sub": "optional second line", "until": 1.6}`, a plain string, or `false` to turn it off.
+2 to 5 words, set in capitals at 96–150 px and centred at 40% of the height; it flies off at
+`until` (default: 1.8 s, or just before beat 1's first number, title or stamp card). Without
+`comic.hook` the card uses beat 1's first sentence when it has 5 words or fewer, else the
+first thumbnail text, else the title. The march and a hit start at 0 s with it. The render
+writes `layout.opening` in timeline.json, and QA scores **opening**.
 
 ### Events
 

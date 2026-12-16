@@ -4,7 +4,9 @@
 // The result is checked by tools/analyze-brief.mjs; one corrected retry is
 // asked for if the analyzer rejects it.
 //
-// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story]
+// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story] [--no-review]
+// After writing, the retention reviewer (tools/review-script.mjs) reads the brief, fixes the
+// weak lines it names and leaves its feedback in <out>.review.md. --no-review or REVIEW=0 skips it.
 // Credentials: `ant auth login` or ANTHROPIC_API_KEY (read by the SDK; never
 // stored in the repo). OPUSCRAFT_MODEL overrides the model.
 import fs from 'node:fs';
@@ -257,14 +259,30 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const beats = Number(flag('--beats') || 7);
   const language = flag('--lang');
   const genre = flag('--genre') || process.env.GENRE || 'history';
+  const noReview = args.includes('--no-review') || process.env.REVIEW === '0';
+  if (args.includes('--no-review')) args.splice(args.indexOf('--no-review'), 1);
   const [title, outArg] = args;
   if (!title) {
-    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story]');
+    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story] [--no-review]');
     process.exit(1);
   }
   const out = outArg || path.join('out', 'briefs', `${slugify(title)}.json`);
-  generateBrief(title, { beats, language, genre, model: process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL })
-    .then((script) => {
+  const model = process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL;
+  generateBrief(title, { beats, language, genre, model })
+    .then(async (generated) => {
+      let script = generated;
+      if (!noReview) {
+        try {
+          const { reviewLoop, reviewReport } = await import('./review-script.mjs');
+          const result = await reviewLoop(script, { model, rounds: Number(process.env.REVIEW_ROUNDS || 2), lang: process.env.REVIEW_LANG || 'vi' });
+          script = result.script;
+          fs.mkdirSync(path.dirname(out), { recursive: true });
+          fs.writeFileSync(out.replace(/\.json$/, '') + '.review.md', reviewReport(result, { name: script.name }));
+          if (!result.pass) console.error(`[brief] the reviewer still has notes; see ${out.replace(/\.json$/, '')}.review.md`);
+        } catch (error) {
+          console.error(`[brief] review skipped: ${error.message}`);
+        }
+      }
       fs.mkdirSync(path.dirname(out), { recursive: true });
       fs.writeFileSync(out, `${JSON.stringify(script, null, 2)}\n`);
       console.log(out);

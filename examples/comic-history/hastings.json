@@ -11,6 +11,7 @@
   "shot": 1
  },
  "comic": {
+  "hook": {"text": "3 kings, 1 year"},
   "sides": {
    "A": {
     "name": "English",
@@ -297,7 +298,7 @@
    "narration": "England had three kings in one year. The last one came by boat.",
    "camera": {
     "panel": "isles",
-    "enter": "page",
+    "enter": "punch",
     "zoom": [
      1.0,
      1.08
