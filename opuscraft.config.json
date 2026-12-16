@@ -13,7 +13,9 @@
   },
   "narration": {
     "enabled": true,
-    "noVoiceCut": true
+    "noVoiceCut": true,
+    "shortTempo": 1.23,
+    "longTempo": 1.06
   },
   "qa": {
     "minScore": 8,

@@ -58,7 +58,8 @@ export function probeSeconds(file) {
 
 // Speech for one beat, trimmed of leading/trailing silence, as 48 kHz mono wav.
 // The built-in voice can be changed for a style: OPUSCRAFT_FLITE_VOICE (slt, rms,
-// kal, awb) and OPUSCRAFT_FLITE_TEMPO (1 = as spoken; 1.3 brings rms to ~185 wpm).
+// kal, awb) and OPUSCRAFT_FLITE_TEMPO (1 = as spoken; measured: 1.23 brings rms to ~185 wpm while talking,
+// 1.06 to ~165-175; make-comic.sh reads both from opuscraft.config.json).
 export function fliteSettings(env = process.env) {
   const voice = env.OPUSCRAFT_FLITE_VOICE || 'slt';
   if (!['slt', 'rms', 'kal', 'kal16', 'awb'].includes(voice)) throw new Error(`Unknown flite voice "${voice}".`);

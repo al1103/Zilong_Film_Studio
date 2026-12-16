@@ -53,16 +53,17 @@ if [ "${REVIEW:-1}" != 0 ] && ! { [ -f "$REVIEW_NOTE" ] && [ "$REVIEW_NOTE" -nt 
   fi
 fi
 
-# The built-in voice for this style: flite "rms". Shorts run it at tempo 1.23, about 185
-# words a minute while talking (the user's choice, Dec 16: 1.36 read too fast); long-form films slow it to about 165 words a
-# minute (tempo 1.06) so the user's own read can follow the .srt.
+# The built-in voice for this style: flite "rms", at the speed in opuscraft.config.json:
+# narration.shortTempo 1.23 (Shorts, about 185 words a minute while talking; the user's
+# choice on Dec 16, 1.36 read too fast) and narration.longTempo 1.06 (long-form, about 165),
+# so the user's own read can follow the .srt. OPUSCRAFT_FLITE_TEMPO overrides both.
 export OPUSCRAFT_FLITE_VOICE=${OPUSCRAFT_FLITE_VOICE:-rms}
 if [ "$COMIC_FORMAT" = long ]; then
-  export OPUSCRAFT_FLITE_TEMPO=${OPUSCRAFT_FLITE_TEMPO:-1.06}
+  export OPUSCRAFT_FLITE_TEMPO=${OPUSCRAFT_FLITE_TEMPO:-$(node tools/quality-config.mjs narration.longTempo)}
   # Long films: a lighter encode so a 7-10 minute file stays under 100 MB.
   export GRADE_CRF=${GRADE_CRF:-23}
 else
-  export OPUSCRAFT_FLITE_TEMPO=${OPUSCRAFT_FLITE_TEMPO:-1.23}
+  export OPUSCRAFT_FLITE_TEMPO=${OPUSCRAFT_FLITE_TEMPO:-$(node tools/quality-config.mjs narration.shortTempo)}
 fi
 NARRATED=$WORK/narrated.json
 TRACK=$(node tools/narrate-brief.mjs "$BRIEF" "$NARRATED" "$WORK/narration" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).track||""))')

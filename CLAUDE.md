@@ -50,7 +50,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   ~165–175 từ/phút (chậm hơn Shorts) để tự thu giọng theo `.srt`; màn chiếu lớp học luôn có nội dung;
   QA `silence` trượt nếu lặng quá 3 s giữa hai câu (trừ nhịp `hold`). Chi tiết: docs/longform.md.
 - **Giọng mẫu Shorts ~185 từ/phút khi nói** (chủ repo, 16/12: "giọng có nhanh quá không", "lưu config đó lại"):
-  `make-comic.sh` mặc định `OPUSCRAFT_FLITE_TEMPO=1.23` cho Shorts (trước là 1.36, ~205 từ/phút). Thẻ hình và `.srt`
+  `narration.shortTempo: 1.23` trong `opuscraft.config.json` (make-comic.sh đọc từ đó) (trước là 1.36, ~205 từ/phút). Thẻ hình và `.srt`
   canh theo nhịp này để chủ repo tự thu giọng thong thả.
 - **Mỗi file giao dưới 100 MB** (chủ repo, 15/12). Phim dài giao cả bản đầy đủ và 2 phần (`parts`):
   phần 1 kết bằng câu nhử, phần 2 mở bằng thẻ "Part 2" + câu hook ≤12 từ.
