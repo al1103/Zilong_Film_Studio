@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
@@ -68,6 +68,11 @@
     "premiseMaxWords": 20,
     "closingMaxWords": 12,
     "beatTags": ["proof", "human"],
+    "required": false
+  },
+  "explainer": {
+    "doc": "docs/explainer.md",
+    "steps": [3, 5],
     "required": false
   },
   "numbers": {
@@ -198,12 +203,45 @@
           "required": false
         }
       }
+    },
+    "explainer": {
+      "label": "science and hidden-mechanism explainer (object in hand + a widening question chain)",
+      "doc": "docs/explainer.md",
+      "promptRules": [
+        "Object in hand: the hook opens on one concrete everyday object the viewer knows (a phone, a key, a coin, a glass of water) already doing the surprising thing. No promise, no greeting; the first sentence (at most 10 words) names the object and the puzzle. Put the object in \"explainer.object\".",
+        "Question chain: every beat answers the question the beat before opened and ends by opening a bigger one; only the last beat closes the chain. Write each beat's open question in its \"ask\" field, ending with a question mark; the last beat has none.",
+        "Three to five numbered steps, said aloud (\"Step one: ...\"), each tied to one visible action. Tag each beat with its \"step\" number and name the steps in \"explainer.steps\" (one or two words each). A step graphic stays on screen: the current step big in the accent colour, the done ones ticked, the next ones small and grey.",
+        "The last step is the final boss: it is the twist beat, and it overturns the first assumption the viewer made (often something an earlier step took for granted).",
+        "Say the viewer's doubt aloud and turn it into a visible test: two results side by side in one frame, and the viewer gets a beat to guess before the answer. Tag that beat \"test\": true; it comes before the twist or is the twist.",
+        "Give the invisible a container: one object that stands for the idea (a clock for time, rings for a signal, a lock for encryption, a stamp for a signature) and keep the same container every time the idea comes back.",
+        "Show size with something familiar before the number (a body, a room, a city, a known building); every big number keeps its everyday comparison.",
+        "The words carry numbers and causes; the picture carries size, shape and feeling. One accent colour per frame and one constant anchor (the object or the step graphic) on screen.",
+        "Draw only what cannot be shown, then come back to the object; a drawing is never the proof itself.",
+        "The payoff comes back to the object of the hook (repeat its key word) so the Short loops, and the viewer now sees the object differently.",
+        "Facts are checked like history: put the source of every number in the description, and leave out a figure you cannot source.",
+        "Learn only the structure: never copy another creator's characters, catchphrases, logos, thumbnails or channel look. Captions stay burned in."
+      ],
+      "overrides": {
+        "beats": {
+          "reveals": [4, 7]
+        },
+        "twist": {
+          "at": [0.55, 0.8]
+        },
+        "explainer": {
+          "required": true
+        },
+        "visual": {
+          "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot", "versus", "ring"]
+        }
+      }
     }
   },
   "precedence": {
     "history": ["facts", "phone", "pacing", "story"],
     "story": ["phone", "story", "pacing"],
-    "longform": ["facts", "pacing", "story"]
+    "longform": ["facts", "pacing", "story"],
+    "explainer": ["facts", "phone", "pacing", "story"]
   },
   "formats": {
     "doc": "docs/longform.md",

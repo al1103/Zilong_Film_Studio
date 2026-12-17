@@ -78,9 +78,15 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Agent review kịch bản** (chủ repo, 16/12): `node tools/review-script.mjs brief.json --fix out.json`
   chấm kịch bản có giữ chân người xem không, chỉ đúng beat và câu yếu, rồi sửa đúng chỗ đó và chấm lại.
   Tự chạy sau `title-to-brief` và trong `make-comic.sh`; báo cáo `.review.md`; tắt bằng `REVIEW=0`.
+- **`explainer`** (khoa học, cơ chế ẩn; chủ repo 17/12 "HỌC HỎI CHO 1 CHỦ ĐỀ KHÁC" kèm bản phân tích
+  video thịt gà nuôi cấy): theo [docs/explainer.md](docs/explainer.md). Vật cầm tay ở giây 0
+  (`explainer.object`, event `prop`), mỗi beat mở câu hỏi lớn hơn (`ask`), 3–5 bước đánh số (`step`,
+  thanh bước trên hình), bước cuối là twist, một phép thử cạnh nhau (`test`, event `versus`), kết quay về
+  vật. Chỉ học cấu trúc, không chép nhân vật/thương hiệu/câu chốt kênh mẫu; phụ đề cháy vẫn giữ. Mặc định
+  khác không đổi. Video đầu: `examples/comic-history/gps-einstein.json` (look kinetic, nhạc pulse).
 - **Bóc tách video mẫu:** dùng rea-video trên máy chủ repo theo [docs/reference-breakdown.md](docs/reference-breakdown.md);
   kết quả (VIDEO.md, report) bỏ vào `docs/references/` làm tài liệu nền.
-- Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story`.
+- Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (giải thích: `--genre explainer`).
 - Bản phân tích gốc trong [docs/references/](docs/references/) (OverSimplified, GeoGlobeTales,
   `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`, `oversimplified-cach-ve-tranh-chi-tiet.md`,
   `longform/` cho phim dài)

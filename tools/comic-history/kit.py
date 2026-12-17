@@ -36,6 +36,12 @@ STOP = {'the', 'a', 'an', 'of', 'at', 'in', 'on', 'to', 'and', 'or', 'how', 'did
         'is', 'was', 'its', 'it', 'one', 'by', 'for', 'with', 'vs'}
 
 
+
+def caps(text):
+    """Upper-case for cards and thumbnails, but keep micro units: "µs".upper() is "ΜS"."""
+    # a unit written after the micro sign stays as written: "38 µs" -> "38 µs", not "38 µS" (siemens)
+    return ' '.join(w if w.startswith('\u00b5') else w.upper() for w in str(text).split(' '))
+
 def srt_time(t):
     ms = int(round(max(0.0, t) * 1000))
     h, ms = divmod(ms, 3600000)
@@ -98,10 +104,10 @@ def plan_thumbnails(brief, timeline, count):
         text = spec.get('text')
         if not text:
             pool = card_words(brief, beat) + [w for b in range(len(beats)) for w in card_words(brief, b)]
-            text = next((t for t in pool if t.upper() not in used and title_overlap(t, title) <= 0.5), None)
+            text = next((t for t in pool if caps(t) not in used and title_overlap(t, title) <= 0.5), None)
             text = text or ['HOW?', 'THE TRAP', 'THE END'][k % 3]
-        used.add(text.upper())
-        plans.append({'at': round(at, 2), 'text': text.upper()})
+        used.add(caps(text))
+        plans.append({'at': round(at, 2), 'text': caps(text)})
     return plans
 
 

@@ -1,0 +1,487 @@
+{
+  "name": "gps-einstein",
+  "title": "Your Phone's GPS Only Works Because of Einstein",
+  "genre": "explainer",
+  "style": "comic-history",
+  "brief": {
+    "rhythm": "vo",
+    "format": "9:16",
+    "orientation": "vertical",
+    "style": "comic-history",
+    "shot": 1
+  },
+  "explainer": {
+    "object": "your phone",
+    "steps": [
+      "Time",
+      "Distance",
+      "Einstein"
+    ]
+  },
+  "comic": {
+    "look": "kinetic",
+    "music": "pulse",
+    "hook": {
+      "text": "How does it know?"
+    },
+    "sides": {
+      "A": {
+        "name": "Ground",
+        "instrument": "pipe"
+      },
+      "B": {
+        "name": "Orbit",
+        "instrument": "pipe"
+      }
+    },
+    "ending": {
+      "do": "pullback",
+      "at": -0.2,
+      "hold": 0.2
+    }
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "ask": "How does a phone find itself?",
+      "narration": "Your phone knows where you stand, to about five metres. But how?",
+      "camera": {
+        "enter": "punch"
+      },
+      "kinetic": {
+        "bg": "blue"
+      },
+      "events": [
+        {
+          "do": "prop",
+          "prop": "phone",
+          "x": 0.5,
+          "y": 0.49,
+          "size": 0.3,
+          "at": 0.0
+        },
+        {
+          "do": "stamp",
+          "text": "Within 5 m",
+          "slot": "top",
+          "at": 2.0
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "step": 1,
+      "ask": "But how does a time become a place?",
+      "narration": "Step one: the sky is talking. About thirty satellites circle twenty thousand kilometres up, and each one broadcasts the exact time, nonstop.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "ink"
+      },
+      "events": [
+        {
+          "do": "prop",
+          "prop": "earth",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 1.0,
+          "at": 0.0
+        },
+        {
+          "do": "prop",
+          "prop": "satellite",
+          "x": 0.28,
+          "y": 0.41,
+          "size": 0.28,
+          "bob": true,
+          "at": 0.9
+        },
+        {
+          "do": "prop",
+          "prop": "satellite",
+          "x": 0.5,
+          "y": 0.36,
+          "size": 0.28,
+          "bob": true,
+          "at": 1.25
+        },
+        {
+          "do": "prop",
+          "prop": "satellite",
+          "x": 0.72,
+          "y": 0.41,
+          "size": 0.28,
+          "bob": true,
+          "at": 1.6
+        },
+        {
+          "do": "number",
+          "text": "20,200 km",
+          "compare": "50x higher than the Space Station",
+          "slot": "top",
+          "at": 2.6
+        },
+        {
+          "do": "ring",
+          "x": 0.28,
+          "y": 0.42,
+          "r": 0.16,
+          "pulse": true,
+          "at": 5.6
+        },
+        {
+          "do": "ring",
+          "x": 0.5,
+          "y": 0.37,
+          "r": 0.16,
+          "pulse": true,
+          "at": 5.6
+        },
+        {
+          "do": "ring",
+          "x": 0.72,
+          "y": 0.42,
+          "r": 0.16,
+          "pulse": true,
+          "at": 5.6
+        },
+        {
+          "do": "stamp",
+          "text": "Exact time",
+          "slot": "top",
+          "at": 6.2
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "step": 2,
+      "ask": "One distance, but which spot?",
+      "narration": "Step two: late means far. The signal flies at light speed, thirty centimetres every billionth of a second. So each delay is a distance.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "purple"
+      },
+      "events": [
+        {
+          "do": "prop",
+          "prop": "satellite",
+          "x": 0.29,
+          "y": 0.39,
+          "size": 0.34,
+          "bob": true,
+          "at": 0.0
+        },
+        {
+          "do": "prop",
+          "prop": "phone",
+          "x": 0.7,
+          "y": 0.54,
+          "size": 0.23,
+          "at": 0.2
+        },
+        {
+          "do": "beam",
+          "from": [
+            0.36,
+            0.42
+          ],
+          "to": [
+            0.65,
+            0.51
+          ],
+          "period": 1.1,
+          "at": 1.0
+        },
+        {
+          "do": "number",
+          "text": "30 cm",
+          "compare": "every billionth of a second",
+          "slot": "top",
+          "at": 2.6
+        },
+        {
+          "do": "stamp",
+          "text": "Delay = distance",
+          "slot": "top",
+          "at": 5.2
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "step": 2,
+      "ask": "So if every clock is exact, are we done?",
+      "narration": "One distance puts you on a giant sphere. Three of them cross at one point. A fourth satellite fixes your phone's cheap clock.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "green"
+      },
+      "events": [
+        {
+          "do": "prop",
+          "prop": "phone",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.16,
+          "at": 0.0
+        },
+        {
+          "do": "prop",
+          "prop": "satellite",
+          "x": 0.5,
+          "y": 0.33,
+          "size": 0.21,
+          "at": 0.1
+        },
+        {
+          "do": "ring",
+          "x": 0.5,
+          "y": 0.33,
+          "r": 0.391,
+          "at": 0.6,
+          "grow": 0.9
+        },
+        {
+          "do": "prop",
+          "prop": "satellite",
+          "x": 0.18,
+          "y": 0.36,
+          "size": 0.21,
+          "at": 2.3
+        },
+        {
+          "do": "prop",
+          "prop": "satellite",
+          "x": 0.8,
+          "y": 0.36,
+          "size": 0.21,
+          "at": 2.5
+        },
+        {
+          "do": "ring",
+          "x": 0.18,
+          "y": 0.36,
+          "r": 0.465,
+          "at": 2.5,
+          "grow": 0.9
+        },
+        {
+          "do": "ring",
+          "x": 0.8,
+          "y": 0.36,
+          "r": 0.452,
+          "at": 2.8,
+          "grow": 0.9
+        },
+        {
+          "do": "stamp",
+          "text": "One point",
+          "slot": "top",
+          "at": 3.6
+        },
+        {
+          "do": "prop",
+          "prop": "clock",
+          "x": 0.78,
+          "y": 0.62,
+          "size": 0.16,
+          "label": "cheap clock",
+          "at": 4.5
+        },
+        {
+          "do": "stamp",
+          "text": "+1 for the clock",
+          "slot": "top",
+          "at": 4.9
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "step": 3,
+      "test": true,
+      "ask": "Which clock is ahead?",
+      "narration": "Here's the test. Two perfect clocks: one on your desk, one in orbit. After one day, which one is ahead?",
+      "camera": {
+        "enter": "whip"
+      },
+      "kinetic": {
+        "bg": "yellow"
+      },
+      "events": [
+        {
+          "do": "versus",
+          "left": {
+            "label": "On your desk"
+          },
+          "right": {
+            "label": "In orbit"
+          },
+          "at": 0.6
+        },
+        {
+          "do": "stamp",
+          "text": "Which is ahead?",
+          "slot": "top",
+          "at": 4.0
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "step": 3,
+      "ask": "Can millionths of a second really matter?",
+      "narration": "The one in orbit. Weaker gravity speeds it up, its speed slows it down, and it gains thirty eight millionths of a second. Every day.",
+      "camera": {
+        "enter": "cut"
+      },
+      "kinetic": {
+        "bg": "coral"
+      },
+      "events": [
+        {
+          "do": "tear",
+          "at": 0.0
+        },
+        {
+          "do": "versus",
+          "left": {
+            "label": "On your desk",
+            "result": "+0"
+          },
+          "right": {
+            "label": "In orbit",
+            "result": "+38 µs"
+          },
+          "ahead": "right",
+          "reveal": 0.2,
+          "at": 0.0
+        },
+        {
+          "do": "tag",
+          "text": "Gravity +45 · speed −7",
+          "slot": "top",
+          "at": 1.6
+        },
+        {
+          "do": "stamp",
+          "text": "Every day",
+          "slot": "top",
+          "at": 5.7
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "ask": "So what is really in your pocket?",
+      "narration": "Light covers eleven kilometres in that time. Uncorrected, positions would drift about ten kilometres a day. So the clocks are tuned slow before launch.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "orange"
+      },
+      "events": [
+        {
+          "do": "number",
+          "text": "11 km",
+          "compare": "light's trip in 38 µs",
+          "slot": "top",
+          "at": 0.3,
+          "until": 3.4
+        },
+        {
+          "do": "prop",
+          "prop": "phone",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.26,
+          "at": 0.1,
+          "drift": {
+            "at": 2.3,
+            "until": 5.4,
+            "to": 1.0
+          }
+        },
+        {
+          "do": "stamp",
+          "text": "10 km a day",
+          "slot": "top",
+          "at": 3.6
+        },
+        {
+          "do": "stamp",
+          "text": "Pre-tuned slow",
+          "slot": "top",
+          "at": 6.0
+        }
+      ]
+    },
+    {
+      "role": "payoff",
+      "narration": "That's Einstein's relativity, working in your pocket. Every time your phone knows where you stand.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "blue"
+      },
+      "events": [
+        {
+          "do": "prop",
+          "prop": "phone",
+          "x": 0.5,
+          "y": 0.49,
+          "size": 0.3,
+          "at": 0.0
+        },
+        {
+          "do": "stamp",
+          "text": "Einstein inside",
+          "slot": "top",
+          "at": 0.6
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "title": "Your Phone's GPS Only Works Because of Einstein",
+    "description": "GPS satellites about 20,200 km up broadcast the time; your phone turns each signal's delay into a distance and needs four satellites for a fix. Their clocks gain about 38 microseconds a day (45 from weaker gravity, minus 7 from their speed), so they are tuned slow before launch. Sources: gps.gov (Space Segment; GPS Accuracy: phones about 4.9 m under open sky), R. Pogge, Ohio State University, 'Real-World Relativity: The GPS Navigation System', Penn State GEOG 862 'The Navigation Solution', NASA (Space Station altitude about 250 miles).",
+    "tags": [
+      "gps",
+      "einstein",
+      "relativity",
+      "how it works",
+      "science",
+      "physics",
+      "smartphone",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "Faster up there",
+        "at": 35.65
+      },
+      {
+        "text": "38 µs a day",
+        "at": 31.0
+      },
+      {
+        "text": "10 km off",
+        "at": 45.49
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "GPS relativity",
+    "lang": "en"
+  }
+}
