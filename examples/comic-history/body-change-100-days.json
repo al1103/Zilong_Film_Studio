@@ -1,0 +1,254 @@
+{
+  "name": "body-change-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "What 100 Days of Walking Does Inside Your Body",
+  "habit": {
+    "daily": "11-minute brisk walk",
+    "days": 100,
+    "session": 660,
+    "bpm": 140,
+    "shots": [
+      {
+        "text": "11 MINUTES?",
+        "tone": "pain",
+        "scene": "street",
+        "sky": "day",
+        "mood": "tired",
+        "day": 1
+      },
+      {
+        "text": "TOO HARD.",
+        "tone": "pain",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 0,
+        "label": "HEART · DAY 1",
+        "orbit": 8,
+        "push": 0.2
+      },
+      {
+        "text": "QUIT AT / MINUTE 3.",
+        "tone": "pain",
+        "scene": "body3d",
+        "set": "muscle",
+        "zoom": 1.0,
+        "state": 0,
+        "label": "LEG MUSCLE · DAY 1"
+      },
+      {
+        "text": "DAY 3",
+        "scene": "calendar",
+        "flash": true,
+        "day": 3
+      },
+      {
+        "text": "NOPE.",
+        "tone": "pain",
+        "scene": "street",
+        "rain": true,
+        "walk": false,
+        "mood": "tired"
+      },
+      {
+        "text": "FINE. / SHOES ON.",
+        "scene": "feet",
+        "sky": "night",
+        "mood": "steady"
+      },
+      {
+        "text": "DAY 7",
+        "scene": "calendar",
+        "flash": true,
+        "day": 7
+      },
+      {
+        "text": "MADE IT / 11 MINUTES.",
+        "tone": "mechanism",
+        "scene": "street",
+        "sky": "dusk",
+        "mood": "steady"
+      },
+      {
+        "text": "FLOW PICKS UP.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "vessel",
+        "zoom": 1.0,
+        "state": 0.3,
+        "label": "BLOOD VESSEL"
+      },
+      {
+        "text": "DAY 21",
+        "scene": "calendar",
+        "flash": true,
+        "day": 21
+      },
+      {
+        "text": "STILL SLOW.",
+        "tone": "pain",
+        "scene": "street",
+        "sky": "dusk",
+        "mood": "tired"
+      },
+      {
+        "text": "DAY 30",
+        "scene": "calendar",
+        "flash": true,
+        "day": 30
+      },
+      {
+        "text": "ALMOST QUIT.",
+        "tone": "pain",
+        "scene": "street",
+        "rain": true,
+        "walk": false,
+        "mood": "tired"
+      },
+      {
+        "text": "NOTHING CHANGED?",
+        "tone": "pain",
+        "scene": "xray",
+        "mood": "tired",
+        "labels": [
+          "heart",
+          "thigh"
+        ]
+      },
+      {
+        "text": "ONE MORE DAY.",
+        "scene": "feet",
+        "sky": "day",
+        "mood": "steady"
+      },
+      {
+        "text": "BUT INSIDE...",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 0.55,
+        "label": "HEART",
+        "orbit": 16
+      },
+      {
+        "text": "VESSELS OPENED.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "vessel",
+        "zoom": 1.0,
+        "state": 0.85,
+        "label": "BLOOD VESSEL"
+      },
+      {
+        "text": "LEGS ADAPTED.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "muscle",
+        "zoom": 1.0,
+        "state": 0.85,
+        "label": "LEG MUSCLE"
+      },
+      {
+        "text": "DAY 100",
+        "scene": "calendar",
+        "flash": true,
+        "day": 100
+      },
+      {
+        "text": "NOT SLOW / ANYMORE.",
+        "tone": "reward",
+        "scene": "street",
+        "sky": "day",
+        "mood": "strong"
+      },
+      {
+        "text": "SAME HEART. / STRONGER.",
+        "tone": "reward",
+        "beats": 3,
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "morph": [
+          0,
+          1
+        ],
+        "label": "DAY 1 TO DAY 100",
+        "orbit": 30,
+        "push": -0.15
+      },
+      {
+        "text": "23% LOWER / RISK.",
+        "tone": "reward",
+        "scene": "bars",
+        "drop": 23,
+        "title": "RISK OF EARLY DEATH"
+      },
+      {
+        "text": "1,100 MINUTES.",
+        "tone": "reward",
+        "scene": "feet",
+        "sky": "day",
+        "mood": "strong",
+        "hud": {
+          "total": [
+            0,
+            1100
+          ],
+          "unit": "MIN"
+        }
+      },
+      {
+        "text": "11 MINUTES? / TOO EASY.",
+        "tone": "reward",
+        "scene": "street",
+        "sky": [
+          "dusk",
+          "day"
+        ],
+        "fade": 0.8,
+        "mood": "strong",
+        "zoom": 1.12,
+        "beats": 3
+      }
+    ]
+  },
+  "publish": {
+    "title": "100 Days of Walking: Inside Your Body",
+    "description": "What 11 minutes of brisk walking a day for 100 days is linked to inside the body, shown as 3D close-ups of the heart, a blood vessel and a leg muscle on day 1 and day 100. Regular aerobic exercise like brisk walking is linked to a lower resting heart rate, better blood-vessel function and more leg endurance; how much changes differs from person to person. A 2023 review of 196 studies (over 30 million people, Garcia et al., British Journal of Sports Medicine) linked about 11 minutes a day of moderate activity to a 23% lower risk of early death. These are links seen across studies, not a promise for one person, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a health condition.\n\nSource: University of Cambridge, 'Just 11 minutes a day of physical activity enough to reduce risk of early death', 1 March 2023.",
+    "tags": [
+      "100 days",
+      "walking",
+      "brisk walk",
+      "body change",
+      "heart",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "DAY 1 VS 100",
+        "at": 18.34,
+        "clean": true
+      },
+      {
+        "text": "ALMOST QUIT",
+        "at": 10.69,
+        "clean": true
+      },
+      {
+        "text": "BUT INSIDE...",
+        "at": 13.26,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "brisk walking body change",
+    "lang": "en"
+  }
+}

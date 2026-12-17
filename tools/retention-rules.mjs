@@ -455,6 +455,72 @@ export function checkScenes(script, allRules = loadRetentionRules()) {
   return problems;
 }
 
+// Story arc (QA area "arc", docs/retention-rules.md "Mạch truyện"): a challenge or
+// habit Short can pass every countable rule and still tell no story. It needs
+// the character struggling (at least two pain moments, the last of them late,
+// a near-quit and not only the hook), one clear turn (the first mechanism or
+// reward moment after the last pain) inside the twist window, an ending that
+// repeats a key word of the hook, and in a habit Short every inside view tied to
+// a moment of the walker: each run of inside views starts right after a walker
+// shot (calendar cards don't count) and holds at most a few views.
+export function checkArc(script, rules = rulesFor(genreOf(script))) {
+  const arc = rules.arc || {};
+  const habit = script?.habit?.shots;
+  const units = habit
+    ? habit.map((shot) => ({ text: String(shot.text || '').replace(/\//g, ' '), tone: shot.tone || 'neutral', scene: shot.scene, weight: Number(shot.beats) || 2 }))
+    : (script?.beats || []).map((beat) => ({ text: String(beat.narration || ''), tone: beat.tone || 'neutral', weight: wordCount(beat.narration) || 1 }));
+  if (units.length < 4) return ['The story needs a hook, a struggle, a turn and an ending (too few shots or beats).'];
+  const issues = [];
+  const total = units.reduce((sum, unit) => sum + unit.weight, 0);
+  const starts = [];
+  units.reduce((at, unit) => { starts.push(at / total); return at + unit.weight; }, 0);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const what = habit ? 'Shot' : 'Beat';
+
+  const pains = units.map((unit, i) => (unit.tone === 'pain' ? i : -1)).filter((i) => i >= 0);
+  const lastPain = pains.length ? pains[pains.length - 1] : -1;
+  const need = arc.struggle ?? 2;
+  if (pains.length < need) {
+    issues.push(`Struggle: show the character having a hard time at least ${need} times (tone "pain"; found ${pains.length}).`);
+  } else if (starts[lastPain] < (arc.dipFrom ?? 0.35)) {
+    issues.push(`Struggle: the last hard moment is at ${pct(starts[lastPain])}; add a low point later (a day they almost quit) from ${pct(arc.dipFrom ?? 0.35)} on, not only in the hook.`);
+  }
+
+  const turn = units.findIndex((unit, i) => i > lastPain && ['mechanism', 'reward'].includes(unit.tone));
+  const [from, to] = arc.turnAt || [0.55, 0.78];
+  if (lastPain >= 0 && turn < 0) issues.push('Turn: after the last hard moment, show what changed (tone "mechanism" or "reward").');
+  else if (turn >= 0 && (starts[turn] < from || starts[turn] > to)) {
+    issues.push(`Turn: the change after the last hard moment (${what.toLowerCase()} ${turn + 1}) starts at ${pct(starts[turn])}; move it to ${pct(from)}–${pct(to)}.`);
+  }
+
+  const hook = keyWords(units.slice(0, habit ? 2 : 1).map((unit) => unit.text).join(' '));
+  const end = keyWords(habit ? units[units.length - 1].text : lastSentence(units[units.length - 1].text));
+  if (hook.size && ![...end].some((word) => hook.has(word))) {
+    issues.push(`Ending: the last ${what.toLowerCase()} should loop back to the hook; repeat one of its words (${[...hook].slice(0, 4).join(', ')}).`);
+  }
+
+  if (habit) {
+    const inside = new Set(rules.habit?.insideScenes || []);
+    const character = new Set(arc.characterScenes || ['street', 'feet', 'split']);
+    const skip = new Set(arc.skipScenes || ['calendar']);
+    const most = arc.insideRun ?? 3;
+    let run = 0;
+    let first = 0;
+    let before = null;
+    units.forEach((unit, i) => {
+      if (skip.has(unit.scene)) return;
+      if (inside.has(unit.scene)) {
+        if (run === 0) first = i;
+        if (run === 0 && !character.has(before)) issues.push(`Inside view: shot ${i + 1} ("${unit.text}") follows no walker shot; show the moment it belongs to first.`);
+        run += 1;
+        if (run === most + 1) issues.push(`Inside view: ${run} body views in a row from shot ${first + 1}; cut back to the walker after ${most}.`);
+      } else run = 0;
+      before = unit.scene;
+    });
+  }
+  return issues;
+}
+
 // The "habit" genre (docs/habit.md): a 20-second Short of 18-30 shots, 1-4 big
 // words each and no voice, the day counted on screen up to the last day, with
 // inside views (x-ray, vessel, muscle, brain, a chart) between the walker shots.
