@@ -73,6 +73,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import props as PROPS  # noqa: E402
 import figure as FIG  # noqa: E402
 
+# WALKER_SHEETS=<dir with walker.png and walker_xray.png> swaps the code-drawn walker for the owner's
+# drawn character in every scene (tools/comic-history/sheetwalker.py). Set before the worker pool forks.
+if os.environ.get('WALKER_SHEETS'):
+    import sheetwalker as SHEET  # noqa: E402
+    SHEET.from_dir(os.environ['WALKER_SHEETS']).use()
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, 'fonts')
 RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
@@ -531,7 +537,13 @@ class Film:
         cy = {'gauge': CARD_Y, 'top': CARD_Y_TOP, 'mid': CARD_Y_PLAIN}[e['slot']] * H
         x0 = int(W / 2 - img.width / 2)
         y0 = int(cy - img.height / 2)
+        if self.challenge and e['slot'] == 'top':   # a tall card (a number with its comparison) clears the HUD
+            y0 = max(y0, int(self.hud_bottom() + 0.012 * H))
         return x0, y0, x0 + img.width, y0 + img.height
+
+    def hud_bottom(self):
+        """Lowest pixel of the challenge HUD box, shadow included (same sizes as draw_hud)."""
+        return HUD_Y * H + 150 + (74 if (self.challenge or {}).get('per') else 0) + 10
 
     def draw_cards(self, out, t):
         for e in self.cards:
@@ -1251,6 +1263,8 @@ class Film:
                 issues.append({'kind': 'bottom', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s reaches into the bottom zone'})
             if x1 / W > right and y1 / H > rail[0] and y0 / H < rail[1]:
                 issues.append({'kind': 'rail', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s runs under the button rail'})
+            if self.challenge and x0 < (HUD_X * W + 520) and y0 < self.hud_bottom():
+                issues.append({'kind': 'hud', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s covers the DAY counter: use slot "top" or "mid"'})
             if x0 < 0.03 * W or x1 > 0.97 * W:
                 issues.append({'kind': 'wide', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s is wider than the frame: shorten it'})
         for e in self.props:

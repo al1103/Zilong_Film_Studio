@@ -75,6 +75,8 @@ biểu đồ trên nền phẳng, đổi hình ~2–3 s. Nên thể loại `chal
   gọn trong đường viền người. Nên cảnh X-quang và dải quét luôn trùng người ở mọi khung. Bàn chân xương nằm dưới
   ống chân, tay sau vẽ đè lên chân, vết cắt thân/đùi/ống chân/cánh tay được làm mềm; dải quét có mép mờ và vệt
   sáng. Kiểm tra bằng ảnh chồng người và xương 50% ở vài khung đi bộ.
+  Dựng cả video với tờ vẽ: `WALKER_SHEETS=<thư mục có walker.png và walker_xray.png> bash make-comic.sh <brief>`
+  (kinetic.py tự tách mảnh nếu chưa có `rig.json`). Ví dụ: `steps-100-days-sheet.json`, `walk-after-meals-100-days.json`.
 - Card đặt `"slot": "top"` để không che nhân vật; hook card tự lên 0.26H khi beat đầu có cảnh.
 
 

@@ -116,6 +116,8 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Nhân vật rối giấy:** mỗi phe một tờ ảnh nền `#00FF00`, đặt tên `A.png`, `B.png`, `C.png`
   theo mã phe trong brief, chạy với `PUPPET_SHEETS=<thư mục>`. Cách vẽ và prompt mẫu:
   [docs/puppet-sheet-guide.md](docs/puppet-sheet-guide.md). Mũ sắt hở mặt được hỗ trợ.
+- **Nhân vật đi bộ tự vẽ (challenge):** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker`
+  khi dựng brief `look: kinetic` có `kinetic.shots`. Xem [docs/challenge.md](docs/challenge.md).
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ
   tờ nhân vật và gửi ảnh.
