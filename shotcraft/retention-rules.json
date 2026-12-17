@@ -85,7 +85,17 @@
     "shots": [18, 30],
     "maxWords": 4,
     "insideViews": 3,
-    "insideScenes": ["xray", "vessel", "muscle", "brain", "bars"],
+    "insideScenes": ["xray", "vessel", "muscle", "brain", "bars", "body3d"],
+    "required": false
+  },
+  "arc": {
+    "doc": "docs/retention-rules.md",
+    "struggle": 2,
+    "dipFrom": 0.35,
+    "turnAt": [0.55, 0.78],
+    "insideRun": 3,
+    "characterScenes": ["street", "feet", "split", "route", "retro"],
+    "skipScenes": ["calendar"],
     "required": false
   },
   "numbers": {
@@ -273,6 +283,9 @@
         "challenge": {
           "required": true
         },
+        "arc": {
+          "required": true
+        },
         "visual": {
           "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot", "versus", "ring", "calendar", "curve"]
         }
@@ -295,6 +308,9 @@
           "styles": ["habit"]
         },
         "habit": {
+          "required": true
+        },
+        "arc": {
           "required": true
         }
       }

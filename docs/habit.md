@@ -73,4 +73,4 @@ không qua luật 18–30 shot).
   nhãn ở 0,405H; không có chữ nào dưới 80% chiều cao.
 - Khoa học trung thực: biểu đồ ghi "linked", tên nghiên cứu ở mô tả, không hứa chữa bệnh hay thay đổi
   cơ thể; bảng nguồn ở `<brief>.facts.md`.
-- QA: 15–25 giây, không chấm lời đọc/khoảng lặng (không có giọng), chấm `story` bằng `checkHabit`.
+- QA: 15–25 giây, không chấm lời đọc/khoảng lặng (không có giọng), chấm `story` bằng `checkHabit` và `arc` (mạch truyện: vật lộn, lúc suýt bỏ, twist 55–78%, kết quay lại hook, cảnh bên trong đi sau cảnh walker; xem docs/retention-rules.md).

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
 import { narrationGaps } from '../src/briefVideoUtils.js';
-import { checkBriefRetention, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
+import { checkArc, checkBriefRetention, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ALL_RULES = loadRetentionRules();
 
@@ -99,6 +99,15 @@ export function scoreMeasurements(m, script, options = {}) {
         ? `${long.length} silent gap(s) over ${maxGap}s: ${long.slice(0, 6).map((gap) => `${gap.start.toFixed(1)}–${gap.end.toFixed(1)}s before beat ${gap.beat + 1}`).join(', ')}`
         : `no silence over ${maxGap}s between lines`) + `; voice ${Math.round(talkingWpm)} words per minute while talking`;
     }
+  }
+
+  // Story arc: a struggle, one turn in the twist window, an ending that loops
+  // to the hook, inside views tied to the walker (checkArc). Each gap costs 3,
+  // so one missing piece fails the area.
+  if (RULES.arc?.required && (script?.habit?.shots || script?.beats?.length)) {
+    const issues = checkArc(script, RULES);
+    scores.arc = clampScore(10 - issues.length * 3);
+    notes.arc = issues.length ? issues.join(' ') : 'story arc: struggle, a late low point, a turn in the twist window, the ending loops to the hook';
   }
 
   // Frame 0 and the first second (Khung mở đầu): measured on the picture for any

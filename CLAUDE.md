@@ -129,6 +129,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Short habit:** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-habit.sh <brief>`
   (~1,5 phút cho 21 s). Không có giọng: mp4 có nhạc + tiếng động, .srt là chữ trên màn hình.
   Shot `"scene": "body3d"` là cận cảnh 3D Blender (tim, mạch máu, cơ chân; ngày 1 với ngày 100), xem docs/habit.md.
+- **Mạch truyện (17/12, chủ repo "Thêm mục chấm truyện"):** Short challenge/habit qua QA mục `arc` (`checkArc`): nhân vật vật lộn ≥2 lần với một lúc suýt bỏ từ 35%, twist 55–78%, câu cuối lặp từ của hook, mỗi chuỗi cảnh bên trong đi sau cảnh walker (≤3 liền). Viết beat list, gửi chủ repo duyệt mạch kể trước khi render 3D. Mẫu: `examples/comic-history/body-change-100-days.json`.
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ
   tờ nhân vật và gửi ảnh.
