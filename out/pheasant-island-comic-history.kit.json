@@ -1,0 +1,28 @@
+{
+ "srt": "out/pheasant-island-comic-history.srt",
+ "kit": "out/pheasant-island-comic-history.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/pheasant-island-comic-history-thumb-1.png",
+   "textPx": 124,
+   "lines": 2,
+   "at": 5.0,
+   "text": "SPAIN, THEN FRANCE"
+  },
+  {
+   "path": "out/pheasant-island-comic-history-thumb-2.png",
+   "textPx": 106,
+   "lines": 2,
+   "at": 2.0,
+   "text": "NOBODY LIVES HERE"
+  },
+  {
+   "path": "out/pheasant-island-comic-history-thumb-3.png",
+   "textPx": 124,
+   "lines": 2,
+   "at": 32.0,
+   "text": "A WAR ENDED HERE"
+  }
+ ],
+ "problems": []
+}

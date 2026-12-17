@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:01,388
+Your phone knows where
+
+2
+00:00:01,388 --> 00:00:02,242
+you stand, to
+
+3
+00:00:02,242 --> 00:00:03,095
+about five metres.
+
+4
+00:00:03,095 --> 00:00:04,383
+But how?
+
+5
+00:00:04,383 --> 00:00:05,087
+Step one:
+
+6
+00:00:05,087 --> 00:00:06,493
+the sky is talking.
+
+7
+00:00:06,493 --> 00:00:07,900
+About thirty satellites circle
+
+8
+00:00:07,900 --> 00:00:09,306
+twenty thousand kilometres up,
+
+9
+00:00:09,306 --> 00:00:10,713
+and each one broadcasts
+
+10
+00:00:10,713 --> 00:00:12,850
+the exact time, nonstop.
+
+11
+00:00:12,850 --> 00:00:13,462
+Step two:
+
+12
+00:00:13,462 --> 00:00:14,381
+late means far.
+
+13
+00:00:14,381 --> 00:00:15,606
+The signal flies at
+
+14
+00:00:15,606 --> 00:00:16,524
+light speed, thirty
+
+15
+00:00:16,524 --> 00:00:17,443
+centimetres every billionth
+
+16
+00:00:17,443 --> 00:00:18,362
+of a second.
+
+17
+00:00:18,362 --> 00:00:19,280
+So each delay
+
+18
+00:00:19,280 --> 00:00:20,917
+is a distance.
+
+19
+00:00:20,917 --> 00:00:22,034
+One distance puts you
+
+20
+00:00:22,034 --> 00:00:23,151
+on a giant sphere.
+
+21
+00:00:23,151 --> 00:00:24,269
+Three of them cross
+
+22
+00:00:24,269 --> 00:00:25,107
+at one point.
+
+23
+00:00:25,107 --> 00:00:26,224
+A fourth satellite fixes
+
+24
+00:00:26,224 --> 00:00:28,050
+your phone's cheap clock.
+
+25
+00:00:28,050 --> 00:00:28,858
+Here's the test.
+
+26
+00:00:28,858 --> 00:00:29,666
+Two perfect clocks:
+
+27
+00:00:29,666 --> 00:00:30,744
+one on your desk,
+
+28
+00:00:30,744 --> 00:00:31,552
+one in orbit.
+
+29
+00:00:31,552 --> 00:00:32,630
+After one day, which
+
+30
+00:00:32,630 --> 00:00:34,150
+one is ahead?
+
+31
+00:00:34,150 --> 00:00:35,281
+The one in orbit.
+
+32
+00:00:35,281 --> 00:00:36,411
+Weaker gravity speeds it
+
+33
+00:00:36,411 --> 00:00:37,542
+up, its speed slows
+
+34
+00:00:37,542 --> 00:00:38,672
+it down, and it
+
+35
+00:00:38,672 --> 00:00:39,803
+gains thirty eight millionths
+
+36
+00:00:39,803 --> 00:00:40,651
+of a second.
+
+37
+00:00:40,651 --> 00:00:41,917
+Every day.
+
+38
+00:00:41,917 --> 00:00:43,234
+Light covers eleven kilometres
+
+39
+00:00:43,234 --> 00:00:44,222
+in that time.
+
+40
+00:00:44,222 --> 00:00:45,210
+Uncorrected, positions would
+
+41
+00:00:45,210 --> 00:00:46,197
+drift about ten
+
+42
+00:00:46,197 --> 00:00:47,185
+kilometres a day.
+
+43
+00:00:47,185 --> 00:00:48,503
+So the clocks are
+
+44
+00:00:48,503 --> 00:00:50,550
+tuned slow before launch.
+
+45
+00:00:50,550 --> 00:00:51,965
+That's Einstein's relativity, working
+
+46
+00:00:51,965 --> 00:00:53,027
+in your pocket.
+
+47
+00:00:53,027 --> 00:00:54,443
+Every time your phone
+
+48
+00:00:54,443 --> 00:00:56,158
+knows where you stand.

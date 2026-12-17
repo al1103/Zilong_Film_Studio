@@ -1,0 +1,28 @@
+{
+ "srt": "out/cannae.srt",
+ "kit": "out/cannae.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/cannae-thumb-1.png",
+   "textPx": 178,
+   "lines": 2,
+   "at": 2.4,
+   "text": "86,000 VS 50,000"
+  },
+  {
+   "path": "out/cannae-thumb-2.png",
+   "textPx": 154,
+   "lines": 2,
+   "at": 30.5,
+   "text": "THE TRAP CLOSES"
+  },
+  {
+   "path": "out/cannae-thumb-3.png",
+   "textPx": 178,
+   "lines": 2,
+   "at": 41.5,
+   "text": "STILL STUDIED"
+  }
+ ],
+ "problems": []
+}
