@@ -21,8 +21,9 @@ export function loadRetentionRules(file = RULES_PATH) {
 // "longform" (16:9 history films of 5-25 minutes, docs/longform.md) and
 // "explainer" (science and hidden mechanisms: object in hand + a widening
 // question chain, docs/explainer.md) and "challenge" (a small daily action kept
-// for N days, counted on screen day by day, docs/challenge.md).
-export const GENRES = ['history', 'story', 'longform', 'explainer', 'challenge'];
+// for N days, counted on screen day by day, docs/challenge.md) and "habit" (the same
+// promise as a 20-second Short with words instead of a voice, docs/habit.md).
+export const GENRES = ['history', 'story', 'longform', 'explainer', 'challenge', 'habit'];
 export const genreOf = (script) => (GENRES.includes(script?.genre) ? script.genre : 'history');
 
 const isPlain = (value) => value && typeof value === 'object' && !Array.isArray(value);
@@ -54,6 +55,7 @@ const firstSentence = (text = '') => String(text).trim().split(/(?<=[.!?…])\s+
 // Problems with a brief, as plain sentences; an empty list means it follows the rules.
 export function checkBriefRetention(script, allRules = loadRetentionRules()) {
   const rules = rulesFor(genreOf(script), allRules);
+  if (rules.habit?.required) return checkHabit(script, rules.habit);
   const beats = script?.beats || [];
   const issues = [];
   if (beats.length < 3) return ['A brief needs at least a hook, a reveal and a payoff beat.'];
@@ -451,4 +453,43 @@ export function checkScenes(script, allRules = loadRetentionRules()) {
   if (missing.length) problems.push(`A long-form film uses ${missing.join(', ')} at least once (${missing.map((type) => scenes.types[type]).join('; ')}).`);
   if (script?.format !== 'long') problems.push('A long-form brief needs "format": "long" (16:9, 1920x1080).');
   return problems;
+}
+
+// The "habit" genre (docs/habit.md): a 20-second Short of 18-30 shots, 1-4 big
+// words each and no voice, the day counted on screen up to the last day, with
+// inside views (x-ray, vessel, muscle, brain, a chart) between the walker shots.
+export function checkHabit(script, habit = {}) {
+  const issues = [];
+  const info = script?.habit || {};
+  const shots = info.shots || [];
+  const days = Number(info.days);
+  if (!info.daily) issues.push('A habit brief needs "habit.daily": the small action done every day ("11-minute brisk walk").');
+  if (!Number.isInteger(days) || days < 2) issues.push('A habit brief needs "habit.days": how many days it runs (30, 100).');
+  const [least, most] = habit.shots || [18, 30];
+  if (shots.length < least || shots.length > most) issues.push(`Use ${least} to ${most} shots (found ${shots.length}).`);
+  const maxWords = habit.maxWords ?? 4;
+  shots.forEach((shot, index) => {
+    const n = wordCount(String(shot.text || '').replace(/\//g, ' '));
+    if (n === 0) issues.push(`Shot ${index + 1} has no words.`);
+    else if (n > maxWords) issues.push(`Shot ${index + 1} "${shot.text}" has ${n} words: keep 1-${maxWords}.`);
+  });
+  let day = 1;
+  let back = false;
+  for (const shot of shots) {
+    if (shot.day !== undefined) {
+      if (Number(shot.day) < day) back = true;
+      day = Number(shot.day);
+    }
+  }
+  if (back) issues.push('The days go backwards: count up shot by shot (1, 7, 30, 60, 100).');
+  if (Number.isInteger(days) && shots.length && day !== days) issues.push(`The shots stop on day ${day}: reach day ${days} before the end.`);
+  const inside = shots.filter((shot) => (habit.insideScenes || []).includes(shot.scene)).length;
+  if (inside < (habit.insideViews ?? 3)) issues.push(`Show the body from inside at least ${habit.insideViews ?? 3} times (x-ray, vessel, muscle, brain or a chart; found ${inside}).`);
+  const tones = new Set(shots.map((shot) => shot.tone || 'neutral'));
+  if (!tones.has('pain') || !tones.has('reward')) issues.push('Colour the words by meaning: some shots need tone "pain" (red) and some "reward" (gold).');
+  if (!shots.some((shot) => shot.hud?.total)) issues.push('One shot near the end turns the clock into the running total ("hud": {"total": [0, N]}).');
+  const hook = wordCount(String(shots[0]?.text || '').replace(/\//g, ' ')) + wordCount(String(shots[1]?.text || '').replace(/\//g, ' '));
+  if (shots.length > 1 && !/\d/.test(`${shots[0].text} ${shots[1].text}`)) issues.push('The first two shots name the daily action and the days as numbers ("11 MIN BRISK WALK." "FOR 100 DAYS.").');
+  if (hook > 8) issues.push(`The first two shots hold ${hook} words: keep the hook to 8 or fewer.`);
+  return issues;
 }

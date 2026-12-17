@@ -107,7 +107,10 @@ def plan_thumbnails(brief, timeline, count):
             text = next((t for t in pool if caps(t) not in used and title_overlap(t, title) <= 0.5), None)
             text = text or ['HOW?', 'THE TRAP', 'THE END'][k % 3]
         used.add(caps(text))
-        plans.append({'at': round(at, 2), 'text': caps(text)})
+        plan = {'at': round(at, 2), 'text': caps(text)}
+        if spec.get('frame'):                   # a clean frame the renderer saved (habit.py: no words, no HUD)
+            plan['frame'] = spec['frame']
+        plans.append(plan)
     return plans
 
 
@@ -212,10 +215,11 @@ def main(argv):
     thumbs = []
     with tempfile.TemporaryDirectory() as tmp:
         for n, p in enumerate(plans, start=1):
-            frame = os.path.join(tmp, f'f{n}.png')
-            frame_at(video, p['at'], frame)
+            frame = p.get('frame') if p.get('frame') and os.path.isfile(p['frame']) else os.path.join(tmp, f'f{n}.png')
+            if frame.startswith(tmp):
+                frame_at(video, p['at'], frame)
             info = thumbnail(frame, p['text'], f'{base}-thumb-{n}.png', timeline.get('look', 'paper'))
-            info.update(p)
+            info.update({k: v for k, v in p.items() if k != 'frame'})
             n_words = len(p['text'].split())
             if not 1 <= n_words <= 4:
                 problems.append(f'thumbnail {n} has {n_words} words: keep it to 2-4 big words')

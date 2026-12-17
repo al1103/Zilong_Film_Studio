@@ -80,6 +80,14 @@
     "milestones": [2, 4],
     "required": false
   },
+  "habit": {
+    "doc": "docs/habit.md",
+    "shots": [18, 30],
+    "maxWords": 4,
+    "insideViews": 3,
+    "insideScenes": ["xray", "vessel", "muscle", "brain", "bars"],
+    "required": false
+  },
   "numbers": {
     "compareFrom": 1000
   },
@@ -269,6 +277,27 @@
           "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot", "versus", "ring", "calendar", "curve"]
         }
       }
+    },
+    "habit": {
+      "label": "20-second N-day habit Short: words on screen instead of a voice, one shot a beat",
+      "doc": "docs/habit.md",
+      "promptRules": [
+        "No voice: 1 to 4 big words per shot carry the story, in caps, coloured by meaning (white neutral, red pain, cyan how it works, gold reward). The .srt holds the same words for a voice recorded later.",
+        "One shot per two music beats (about 0.85 s at 140 BPM), 18 to 30 shots, 15 to 25 seconds; cut on the beat, a white flash on each new day.",
+        "The HUD never leaves: DAY x/N with a days bar, and a session clock (0:00 / 11:00) that runs within each day; near the end it turns into the running total.",
+        "Alternate the walker (street, feet, split), an inside view with a small label (x-ray, blood vessel, leg muscle, brain, a bar chart) and a crossed-off calendar for each milestone day (1, 7, 30, 60, 100).",
+        "Spine: hook (the daily action and the days) -> shock (what is hard on day 1) -> grind (milestones and how it works) -> payoff (the evidence, the total, same street / new you) -> a hard stop that loops to day 1.",
+        "Honest science on screen: say 'linked' for a study result, name the study in the description, never promise a cure or a body change. Learn only the format of the reference: our character, colours, sets and music."
+      ],
+      "overrides": {
+        "length": {
+          "seconds": [15, 25],
+          "styles": ["habit"]
+        },
+        "habit": {
+          "required": true
+        }
+      }
     }
   },
   "precedence": {
@@ -276,7 +305,8 @@
     "story": ["phone", "story", "pacing"],
     "longform": ["facts", "pacing", "story"],
     "explainer": ["facts", "phone", "pacing", "story"],
-    "challenge": ["facts", "phone", "pacing", "story"]
+    "challenge": ["facts", "phone", "pacing", "story"],
+    "habit": ["facts", "phone", "pacing", "story"]
   },
   "formats": {
     "doc": "docs/longform.md",

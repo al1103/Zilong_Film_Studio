@@ -1,0 +1,28 @@
+{
+ "srt": "out/brisk-walk-11-min-100-days.srt",
+ "kit": "out/brisk-walk-11-min-100-days.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/brisk-walk-11-min-100-days-thumb-1.png",
+   "textPx": 172,
+   "lines": 1,
+   "at": 20.6,
+   "text": "NEW YOU"
+  },
+  {
+   "path": "out/brisk-walk-11-min-100-days-thumb-2.png",
+   "textPx": 136,
+   "lines": 2,
+   "at": 16.1,
+   "text": "23% LOWER RISK"
+  },
+  {
+   "path": "out/brisk-walk-11-min-100-days-thumb-3.png",
+   "textPx": 154,
+   "lines": 2,
+   "at": 11.9,
+   "text": "LEGS GET STRONGER"
+  }
+ ],
+ "problems": []
+}

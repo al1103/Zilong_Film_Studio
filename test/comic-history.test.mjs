@@ -15,7 +15,7 @@ test('comic-history examples follow the retention rules', () => {
   for (const file of examples) {
     const brief = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
     assert.deepEqual(checkBriefRetention(brief), [], file);
-    if (['kinetic', '3d'].includes(brief.comic?.look)) continue; // kinetic and 3d looks have no map panels
+    if (['kinetic', '3d'].includes(brief.comic?.look) || brief.genre === 'habit') continue; // kinetic, 3d and habit Shorts have no map panels
     assert.ok(brief.comic?.panels?.length, `${file} has panels`);
     const ids = new Set(brief.comic.panels.map((p) => p.id));
     for (const beat of brief.beats) assert.ok(ids.has(beat.camera.panel), `${file}: ${beat.camera.panel}`);

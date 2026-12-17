@@ -265,6 +265,7 @@ function responseText(message) {
 
 export async function generateBrief(title, { client, model = DEFAULT_MODEL, beats = 7, language, genre = 'history', log = console.error } = {}) {
   if (!GENRES.includes(genre)) throw new Error(`Unknown genre "${genre}"; use ${GENRES.join(' or ')}.`);
+  if (genre === "habit") throw new Error("Habit briefs are written by hand as shot lists (docs/habit.md, examples/comic-history/brisk-walk-11-min-100-days.json).");
   if (!title || !String(title).trim()) throw new Error('A title is required.');
   if (!client) {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');

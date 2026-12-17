@@ -100,6 +100,14 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   đăng một), giữ nhịp đăng đều; agent review chấm thêm mục `idea` (góc kể có khác các kênh khác không);
   `series-check` báo lời trùng ≥8 từ; mỗi `.facts.md` ghi một dòng "khác ở đâu"; khi view đứng một mức
   thì thử niche bending. Không đưa số liệu quảng cáo của video gốc vào repo.
+- **`habit`** (Short 20 giây "N ngày", chữ thay lời đọc; chủ repo 17/12 "sử dụng và làm 1 cái y hệt đươc
+  không style khascd đi tí" kèm video mẫu 100 ngày): theo [docs/habit.md](docs/habit.md), dựng bằng
+  `bash make-habit.sh <brief>`. 18–30 shot ~0,85 s cắt theo nhạc 140 BPM của mình, 1–4 chữ hoa tô màu theo nghĩa,
+  HUD DAY x/N + đồng hồ, cảnh bên trong cơ thể (x-ray, mạch máu, cơ chân, não, biểu đồ) có chuyển động,
+  lịch gạch X mỗi mốc, nhạc dừng gắt để lặp. Brief viết tay (shot list). Chủ repo hỏi 17/12 "dopamin thì lên
+  não cơ thì tăng": cảnh bên trong phải sinh động, nhưng chữ chỉ ghi điều có nguồn (không ghi "dopamine",
+  không hứa cơ to). Video đầu: `examples/comic-history/brisk-walk-11-min-100-days.json`. Tài liệu mẫu:
+  `docs/references/ironpep-100-days-shorts/` (chỉ học khuôn; bỏ phần AI trả phí/quảng cáo trong skill đó).
 - **Bóc tách video mẫu:** dùng rea-video trên máy chủ repo theo [docs/reference-breakdown.md](docs/reference-breakdown.md);
   kết quả (VIDEO.md, report) bỏ vào `docs/references/` làm tài liệu nền.
 - Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (giải thích: `--genre explainer`; thử thách N ngày: `--genre challenge`).
@@ -118,6 +126,8 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   [docs/puppet-sheet-guide.md](docs/puppet-sheet-guide.md). Mũ sắt hở mặt được hỗ trợ.
 - **Nhân vật đi bộ tự vẽ (challenge):** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker`
   khi dựng brief `look: kinetic` có `kinetic.shots`. Xem [docs/challenge.md](docs/challenge.md).
+- **Short habit:** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-habit.sh <brief>`
+  (~1,5 phút cho 21 s). Không có giọng: mp4 có nhạc + tiếng động, .srt là chữ trên màn hình.
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ
   tờ nhân vật và gửi ảnh.
