@@ -70,6 +70,11 @@ biểu đồ trên nền phẳng, đổi hình ~2–3 s. Nên thể loại `chal
   chéo; mảnh trên vẽ đè mảnh dưới. Cổ thân áo bị bỏ, đầu nằm dưới thân để cổ áo phủ lên cổ, góc sau của cổ nối
   vào mép sau cổ áo. Hai chân vẽ trước thân để vạt áo phủ cạp quần. Vai lấy theo mảng tròn xám trên tờ (sau đó
   tô lại màu áo). Mép xanh lá sót lại được gọt 2 px. Kiểm tra bằng ảnh đứng phóng to từng khớp và vài khung đi bộ.
+  Xương X-quang không có dáng riêng: mỗi mảnh xương được vẽ lại lên đúng mảnh người tương ứng (chi theo
+  khoảng khớp–khớp và bề ngang, thân theo hông–vai, bàn chân theo đế, sọ theo góc sau cổ và đầu mũi), rồi cắt
+  gọn trong đường viền người. Nên cảnh X-quang và dải quét luôn trùng người ở mọi khung. Bàn chân xương nằm dưới
+  ống chân, tay sau vẽ đè lên chân, vết cắt thân/đùi/ống chân/cánh tay được làm mềm; dải quét có mép mờ và vệt
+  sáng. Kiểm tra bằng ảnh chồng người và xương 50% ở vài khung đi bộ.
 - Card đặt `"slot": "top"` để không che nhân vật; hook card tự lên 0.26H khi beat đầu có cảnh.
 
 
