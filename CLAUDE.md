@@ -84,6 +84,11 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   thanh bước trên hình), bước cuối là twist, một phép thử cạnh nhau (`test`, event `versus`), kết quay về
   vật. Chỉ học cấu trúc, không chép nhân vật/thương hiệu/câu chốt kênh mẫu; phụ đề cháy vẫn giữ. Mặc định
   khác không đổi. Video đầu: `examples/comic-history/gps-einstein.json` (look kinetic, nhạc pulse).
+- **Ba loại kẹt view** (chủ repo 17/12 "đọc và làm theo"): theo [docs/view-jail.md](docs/view-jail.md).
+  Không chép kịch bản viral, không đăng cùng một kịch bản hai lần trên một kênh (bản 2D và 3D gấp giấy chỉ
+  đăng một), giữ nhịp đăng đều; agent review chấm thêm mục `idea` (góc kể có khác các kênh khác không);
+  `series-check` báo lời trùng ≥8 từ; mỗi `.facts.md` ghi một dòng "khác ở đâu"; khi view đứng một mức
+  thì thử niche bending. Không đưa số liệu quảng cáo của video gốc vào repo.
 - **Bóc tách video mẫu:** dùng rea-video trên máy chủ repo theo [docs/reference-breakdown.md](docs/reference-breakdown.md);
   kết quả (VIDEO.md, report) bỏ vào `docs/references/` làm tài liệu nền.
 - Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (giải thích: `--genre explainer`).

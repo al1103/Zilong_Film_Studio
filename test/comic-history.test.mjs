@@ -96,3 +96,17 @@ test('kit.py writes captions, the kit text and three thumbnails', { skip: spawnS
     rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('series check: a brief that reuses another brief\'s wording is flagged as reused content', () => {
+  const b = (name, kind, subject, narration) => ({ name, series: { kind, era: 'modern', subject, lang: 'en' }, beats: [{ narration }] });
+  const fresh = checkSeries([
+    b('nemo', 'curiosity', 'Point Nemo', 'The loneliest spot in the ocean is closer to astronauts than to any person.'),
+    b('zanzibar', 'battle', 'Zanzibar', 'The shortest war in history was over before most people finished breakfast.'),
+  ]);
+  assert.deepEqual(fresh, []);
+  const copied = checkSeries([
+    b('nemo', 'curiosity', 'Point Nemo', 'The loneliest spot in the ocean is closer to astronauts than to any person.'),
+    b('nemo-2', 'battle', 'Ocean', 'Fun fact: the loneliest spot in the ocean is closer to astronauts than to anyone.'),
+  ]);
+  assert.match(copied.join(' '), /nemo-2 repeats 8\+ words of nemo/);
+});
