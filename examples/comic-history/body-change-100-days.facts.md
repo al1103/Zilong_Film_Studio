@@ -15,4 +15,9 @@
   and only then shows what changed inside.
 - No bigger legs: brisk walking is a light, endurance load, so the walker's body keeps its size; the 3D leg
   muscle fires stronger but does not grow. The change on the outside is the walk itself (split: day-1 tired
-  pose against the day-100 upright, longer stride), "SAME BODY. / NEW WALK."
+  pose against the day-100 upright, longer stride), "UPRIGHT. / LONGER STRIDE." after "SAME SIZE. / SAME BODY?"
+- The heartbeat sound (fast and light on day 1, slower and stronger on day 100) and the cold-to-warm colour are
+  storytelling, matching the general link between regular aerobic exercise and a lower resting heart rate; they
+  are not a measurement of anyone's heart.
+- The opening ("11 MIN. / THIS HEART?") shows the day-100 illustration first, then rewinds to day 1; the
+  ending ("WHICH HEART / IS YOURS?") asks the viewer, it does not tell them what their heart is like.

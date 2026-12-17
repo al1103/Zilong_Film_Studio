@@ -1,10 +1,27 @@
 # Review (by hand, 17/12): body-change-100-days
 
-- Hook: "11 MINUTES?" "TOO HARD." with the heart racing: a question and a struggle in under 2 s.
-- Struggle: quits at minute 3 (leg muscle burning), a funny proof first ("NOPE." on a rainy day 3), a small
-  win on day 7, then "STILL SLOW." and "ALMOST QUIT." on day 30, "NOTHING CHANGED?" on the x-ray (52%).
-- Turn: "ONE MORE DAY." then "BUT INSIDE..." at 60%: the heart, vessel and leg muscle at their day-60 state.
-- Payoff: "SAME BODY. / NEW WALK." (split, day-1 pose against day 100; the body keeps its size, user asked 17/12), the heart morphing from day 1 to day 100, 23% lower risk, 1,100 minutes.
-- Ending loops to the hook: "11 MINUTES? / TOO EASY."
-- Every inside view follows a walker shot (checkArc passes). Weakest spot: shots 16-18 are three body views
-  in a row; keep each under a second so the walker comes back fast.
+- Hook: opens on the result. The glowing day-100 3D heart, camera circling, "11 MIN. / THIS HEART?", then
+  "BACK TO / DAY 1..." rewinds to the cold grey street. The viewer stays to see how one heart became the other.
+- Struggle: the camera dives into the walker's chest ("WHAT CHANGES / INSIDE?"), the day-1 heart races and the leg
+  muscle gives out at minute 3, "RAIN. / NOPE." on day 3, a first win on day 7, "STILL / SLOW." on day 21 and
+  "ALMOST / QUIT." on day 30 (near-quit at 53%).
+- Turn: "ONE MORE / DAY.", DAY 100, "SAME SIZE. / SAME BODY?" then the camera dives again: "BUT INSIDE..." (68%),
+  heart, vessels and leg muscle at day 100, flown through without hard cuts, and "emerge" back out to the split
+  "UPRIGHT. / LONGER STRIDE." (body keeps its size, user asked 17/12).
+- Payoff: the heart morphing day 1 to day 100 in a full orbit, "23% LOWER / RISK.", "1,100 MINUTES / TOTAL.".
+- Ending loops to the hook: the same heart from the same angle, "WHICH HEART / IS YOURS?" (asks for a comment).
+- Colour goes from cold grey (day 1) to warm gold (day 100); the heartbeat goes from fast and light to slow and strong.
+- Camera: 10 kinds of move, an orbit on every heart, no three shots in a row with the same move (checkCamera passes).
+- Weakest spot: shots 19-21 are three inside views in a row; each is under a second and they are flown through,
+  so they read as one move.
+
+## Gợi ý nâng cấp (chưa dùng, cho lần sau)
+
+1. Tiếng bước chân theo ngày (lê dép ngày 1, bước dứt khoát ngày 100), khớp nhịp nhạc: nghe được thay đổi; thêm
+   một lớp âm thanh để cân.
+2. Đồng hồ bấm giờ 11:00 đếm ngược ở góc trên trong các cảnh đi bộ: thêm áp lực thời gian; một chi tiết nữa
+   trên màn hình điện thoại.
+3. Khung chia đôi ngày 1 / ngày 100 chạy song song cùng một góc máy ở đoạn kết: so sánh rõ nhất; thêm khoảng 1 giây.
+4. Hạt bụi vàng bay từ bước chân vào ngực ở cảnh "BUT INSIDE...": nối cảnh ngoài và trong mượt hơn; thêm vài phút render.
+5. Ánh sáng giờ trong ngày theo tiến độ (sáng sớm ngày 1 → hoàng hôn vàng ngày 100) ở cảnh phố: màu kể chuyện mạnh hơn;
+   phải dựng lại plate phố.
