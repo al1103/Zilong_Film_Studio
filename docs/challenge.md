@@ -43,12 +43,36 @@ khoá của hook. `checkChallenge` trong `tools/retention-rules.mjs` kiểm các
   muốn giữ biểu đồ thì lặp lại event với `"settled": true, "delay": 0, "grow": 0.01`.
 - **`prop: "pedometer"`**: điện thoại hiện máy đếm bước, `count: {from, to, at, until, goal, unit}`.
 
+## Cảnh động có nhân vật (`kinetic.shots`, `tools/comic-history/figure.py`)
+
+Chủ repo 17/12: "dạng card này không sinh động không thu hút". Kênh mẫu giữ người xem bằng một nhân vật
+làm đúng động tác thử thách, lớp nhìn xuyên cơ thể, và hình đổi mỗi ~0,4 s; bản card chỉ có chữ, lịch và
+biểu đồ trên nền phẳng, đổi hình ~2–3 s. Nên thể loại `challenge` dùng cảnh động:
+
+- Mỗi beat có `"kinetic": {"shots": [{"scene": "street", "at": 0}, {"scene": "feet", "at": 1.0}, ...]}`.
+  Mỗi shot kéo tới shot sau (hoặc hết beat), máy quay đẩy vào chậm (`zoom`, mặc định 1.06, tâm `fx`/`fy`),
+  mỗi lần cắt trong beat có cú dập + chớp trắng. Giữa hai beat có cảnh: chớp trắng thay cho lau màu.
+- Nhân vật "walker" vẽ bằng code (thân kem, băng đô, giày cam, mặt cười), không cần ảnh. Tâm trạng
+  `mood`: `tired` (cúi, mồ hôi), `steady`, `strong` (thẳng, sáng vàng).
+- Cảnh: `street` (phố, `sky` night/dusk/day hoặc `["dusk","night"]` chuyển dần, `rain`, `dim` làm tối
+  dưới lịch, `walk: false` đứng yên), `feet` (cận bàn chân, bụi), `xray` (nhìn xuyên: xương, tim đập, cơ
+  đùi/bắp chân, nhãn `labels`), `route` (đường dài với `flags` cờ marathon trong `until` giây), `retro`
+  (phim cũ nâu, `dial: true` hiện máy đếm 1965 từ `dialAt`), `split` (ngày 1 mệt dưới mưa | ngày cuối
+  khoẻ), `flat` (nền màu cũ, cho biểu đồ).
+- `count: {from, to, at, until}` trên shot: ô đếm bước sống cạnh nhân vật.
+- Trên `curve`: `"walker": true` cho nhân vật đi theo đầu đường đang mọc; `"walkers": [{"to": 7000,
+  "at": 0.4, "hair": "grey"}, ...]` cho từng người đi tới vùng của mình rồi dừng.
+- Card đặt `"slot": "top"` để không che nhân vật; hook card tự lên 0.26H khi beat đầu có cảnh.
+
+
 ## Không chép
 
-Chỉ học định dạng. Không dùng nhân vật que, hình giải phẫu X-quang, nhạc hardtekk hay tiêu đề của kênh
-mẫu; không hứa thay đổi cơ thể hay chữa bệnh; nói kết quả sức khoẻ là "liên quan" và ghi nghiên cứu ở mô
-tả; không ghi số ngày mà video không cho thấy; không sản xuất hàng loạt video thử thách gần giống nhau
-(nguy cơ bị coi là nội dung tái sử dụng, xem [view-jail.md](view-jail.md)).
+Chỉ học định dạng và thủ pháp (nhân vật làm động tác, lớp nhìn xuyên, cắt nhanh). Nhân vật, cảnh và hình
+nhìn xuyên là của mình (walker trong `figure.py`): không vẽ lại người que trắng, phòng tối hay hình giải phẫu
+của kênh mẫu; không dùng nhạc hardtekk hay tiêu đề của họ. Không hứa thay đổi cơ thể hay chữa bệnh; nói kết
+quả sức khoẻ là "liên quan" và ghi nghiên cứu ở mô tả; không ghi số ngày mà video không cho thấy; không sản
+xuất hàng loạt video thử thách gần giống nhau (nguy cơ bị coi là nội dung tái sử dụng, xem
+[view-jail.md](view-jail.md)).
 
 ## Ví dụ
 
@@ -56,5 +80,9 @@ tả; không ghi số ngày mà video không cho thấy; không sản xuất hà
 100 phút đi bộ mỗi ngày (pain), lịch ngày 30, lịch ngày 100 và một triệu bước ≈ 800 km (reward), twist
 "10.000 là tên một máy đếm bước Nhật năm 1965", biểu đồ Lancet 2022 phẳng lại ở 6–8 nghìn (60+) và 8–10
 nghìn (dưới 60), kết "Same ten thousand steps, new reason". Nguồn ở `steps-100-days.facts.md`.
+
+`examples/comic-history/steps-100-days-walk.json`: cùng lời, bản cảnh động có walker (phố đêm + ô đếm,
+bàn chân, nhìn xuyên, mưa, đường marathon 19 cờ, phim 1965 + máy đếm, người đi trên biểu đồ, ngày 1 | ngày
+100). Đây là mẫu cho video thử thách mới; bản card giữ lại để so sánh, chỉ đăng một trong hai trên một kênh.
 
 Tạo brief mới: `node tools/title-to-brief.mjs "<tiêu đề>" --genre challenge`.

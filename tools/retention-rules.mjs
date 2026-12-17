@@ -364,7 +364,10 @@ export function checkVisual(script, allRules = loadRetentionRules()) {
     if (landings.some((t, i) => i > 0 && t - landings[i - 1] < gap)) {
       problems.push(`${label} lands two big cards within ${gap}s: one main focal point at a time.`);
     }
-    if (beat.role === 'twist' && !events.some((e) => mapChanges.includes(e.do))) {
+    // A moving set (kinetic.shots) that cuts to a scene the beat before didn't end on is a new visual state too.
+    const lastScene = (b) => (b?.kinetic?.shots || []).at(-1)?.scene;
+    const newScene = (beat.kinetic?.shots || []).length > 0 && beat.kinetic.shots[0].scene !== lastScene(beats[index - 1]);
+    if (beat.role === 'twist' && !newScene && !events.some((e) => mapChanges.includes(e.do))) {
       problems.push(`${label} is the twist but the map doesn't change: recolour land, grow an arrow or close a band.`);
     }
   });

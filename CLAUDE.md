@@ -91,6 +91,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   twist kiểm tra bằng chứng (event `curve`), kết quay về ngày 1, 30–60 s. Không chép nhân vật que, nhạc,
   tiêu đề kênh mẫu; không hứa thay đổi cơ thể; không làm hàng loạt video thử thách gần giống nhau.
   Video đầu: `examples/comic-history/steps-100-days.json` (look kinetic, nhạc pulse).
+  Chủ repo 17/12 "dạng card này không sinh động không thu hút": video thử thách mới dùng cảnh động
+  `kinetic.shots` với nhân vật walker vẽ bằng code (`tools/comic-history/figure.py`: phố, bàn chân, nhìn
+  xuyên, đường dài, phim cũ, ngày 1 | ngày N), cắt mỗi 1–2 s, card ở slot top. Mẫu:
+  `examples/comic-history/steps-100-days-walk.json`. Chỉ đăng một trong hai bản 10,000 steps trên một kênh.
 - **Ba loại kẹt view** (chủ repo 17/12 "đọc và làm theo"): theo [docs/view-jail.md](docs/view-jail.md).
   Không chép kịch bản viral, không đăng cùng một kịch bản hai lần trên một kênh (bản 2D và 3D gấp giấy chỉ
   đăng một), giữ nhịp đăng đều; agent review chấm thêm mục `idea` (góc kể có khác các kênh khác không);
