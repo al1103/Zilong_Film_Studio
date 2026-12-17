@@ -15,6 +15,11 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   viết sẵn prompt để chủ repo dán vào app vẽ, chờ họ gửi ảnh về rồi mới render. Không render
   bằng hình thay thế vẽ bằng code. Với nhân vật rối giấy, chạy
   `python3 tools/comic-history/sheets.py <brief> <thư mục>` không có key để lấy `prompts.json`.
+- **Kể cuốn hút nhất, tò mò từ khung đầu, hình đẹp nhất** cho mọi video (chủ repo 17/12): mở bằng câu hỏi
+  hoặc kết quả, leo thang, twist mạnh, khung cuối khớp khung đầu. Chi tiết docs/retention-rules.md.
+- **Tự đưa 3–5 gợi ý nâng cấp trước mỗi lần gửi duyệt** (beat list, mô tả hình, ảnh xem trước): camera, hook,
+  chuyển cảnh, âm thanh, màu, nhịp; mỗi gợi ý được gì, đánh đổi gì. Chủ repo 17/12: "tại sao không gợi ý
+  mấy cái đó cho tôi đến khi tôi nói mới bảo".
 - **Không bao giờ để API key trong chat, trong repo hay trong log.** Key chỉ đọc từ biến môi
   trường hoặc secret của repo. Không xin key qua chat.
 
@@ -130,6 +135,9 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   (~1,5 phút cho 21 s). Không có giọng: mp4 có nhạc + tiếng động, .srt là chữ trên màn hình.
   Shot `"scene": "body3d"` là cận cảnh 3D Blender (tim, mạch máu, cơ chân; ngày 1 với ngày 100), xem docs/habit.md.
 - **Mô tả hình trước khi render (17/12, chủ repo):** mỗi shot habit có `"see"` (tả khung hình); `make-habit.sh` render một khung mỗi shot và `tools/review-look.mjs` chấm (code + agent Claude ≥8; không có khoá thì người duyệt `sheet.jpg` rồi `LOOK_APPROVED=1`) trước bản đầy đủ. Video 100 ngày mặc định 3D (≥3 shot `body3d`), đầu phải gây tò mò, cắt lớp 3D có nhãn bộ phận và so sánh ngày 1/ngày 100, cuối cho thấy cơ thể ngày 100 bằng `"change"` có nguồn (dáng, bước, thở, tim, mạch, sức bền cơ; không chân to). Chi tiết docs/habit.md. Gửi chủ repo mô tả hình để duyệt trước khi render.
+- **Video 100 ngày 3D (17/12, chủ repo "dựng 3d", "tất", "lưu hết quy tắc"):** nhân vật 3D Blender theo bản vẽ
+  của chủ repo, camera chuyển động mỗi shot, mở bằng tim ngày 100 rồi tua về ngày 1, một cú máy liền xuyên vào
+  cơ thể, màu xám lạnh sang vàng ấm, tiếng tim theo ngày, khung cuối khớp khung đầu + câu hỏi. Chi tiết docs/habit.md.
 - **Mạch truyện (17/12, chủ repo "Thêm mục chấm truyện"):** Short challenge/habit qua QA mục `arc` (`checkArc`): nhân vật vật lộn ≥2 lần với một lúc suýt bỏ từ 35%, twist 55–78%, câu cuối lặp từ của hook, mỗi chuỗi cảnh bên trong đi sau cảnh walker (≤3 liền). Viết beat list, gửi chủ repo duyệt mạch kể trước khi render 3D. Mẫu: `examples/comic-history/body-change-100-days.json`.
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ

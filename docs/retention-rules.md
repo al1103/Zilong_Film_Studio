@@ -164,6 +164,23 @@ nhịp, chữ và nguồn. Từ nay Short challenge và habit chấm thêm mục
 Ví dụ đạt: `examples/comic-history/body-change-100-days.json`. Các brief 100 ngày cũ không đạt mục này
 (giữ nguyên, không dựng lại video).
 
+## Cuốn hút nhất, tò mò từ khung đầu (mọi video, chủ repo 17/12)
+
+Chủ repo: "đổi style kể đi cho cuốn hút hơn siêu siêu cuốn hút ... đẹp nhất có thể ... gây tò mò ngay từ đầu",
+rồi "lưu quy tắc này lại". Áp cho mọi thể loại, trên các quy tắc riêng:
+
+1. **Khung đầu là một câu hỏi người xem muốn biết đáp án:** mở bằng kết quả hoặc nghịch lý ("11 MIN. / DID THIS?"
+   trên trái tim ngày 100), không mở bằng giới thiệu. Một vòng mở phải được đóng ở cuối.
+2. **Leo thang rõ:** mỗi nhịp sau phải lớn hơn hoặc khó hơn nhịp trước; một lúc suýt bỏ; twist mạnh ở 55–78%.
+3. **Kết nối vòng:** khung cuối khớp khung đầu (cùng cảnh, cùng góc máy) để video tự lặp liền, kèm một câu hỏi
+   kéo bình luận ("DAY 1 / OR DAY 100?").
+4. **Hình đẹp nhất có thể:** 3D khi chủ đề là cơ thể hay vật thể, camera luôn chuyển động có chủ đích, màu kể
+   chuyện (xem [habit.md](habit.md)). Chữ không bao giờ chuyển động theo camera.
+5. **Tự đưa gợi ý nâng cấp trước mỗi lần duyệt (bắt buộc):** chủ repo 17/12: "vậy tại sao không gợi ý mấy cái
+   đó cho tôi đến khi tôi nói mới bảo". Mỗi lần gửi beat list, mô tả hình hay ảnh xem trước, kèm 3–5 gợi ý cụ thể
+   mà bản hiện tại chưa dùng (camera, hook, chuyển cảnh, âm thanh, màu, nhịp), mỗi gợi ý một dòng: được gì và
+   phải đánh đổi gì (thời gian render, độ dài). Ghi vào `<brief>.review.md` mục "Gợi ý nâng cấp".
+
 ## Ba loại kẹt view (mọi Short)
 
 Chi tiết ở [view-jail.md](view-jail.md). Tóm tắt: (1) **không tái sử dụng**: kịch bản viết mới, không chép

@@ -64,7 +64,7 @@ rồi mới render, có sự khác biệt cơ thể thì biểu diễn vào hìn
    (đi bộ nhanh là bài sức bền: chân dai hơn, không to ra).
 4. **100 ngày mặc định 3D:** brief ≥100 ngày cần ít nhất 3 shot `body3d`, trừ khi ghi `"habit": {"look": "2d"}`.
 5. **Đầu tò mò:** một trong 2 shot đầu là câu hỏi hoặc bỏ lửng ("11 MINUTES?", "..."); bên trong cơ thể
-   ở trạng thái ngày 100 chỉ lộ ra từ nửa sau video.
+   ở trạng thái ngày 100 chỉ lộ ra từ nửa sau video, trừ shot 1 "mở bằng kết quả" có shot 2 tua về ngày 1 (mục dưới).
 6. **Cắt lớp 3D dễ hiểu:** mỗi cận cảnh có nhãn gọi tên bộ phận (≤5 chữ, kèm ngày), một ý một cảnh,
    mỗi bộ phận xuất hiện cả lúc đầu (state ≤0,35) và lúc cuối (≥0,8) để thấy so sánh.
 
@@ -100,3 +100,28 @@ không qua luật 18–30 shot).
 - Khoa học trung thực: biểu đồ ghi "linked", tên nghiên cứu ở mô tả, không hứa chữa bệnh hay thay đổi
   cơ thể; bảng nguồn ở `<brief>.facts.md`.
 - QA: 15–25 giây, không chấm lời đọc/khoảng lặng (không có giọng), chấm `story` bằng `checkHabit` và `arc` (mạch truyện: vật lộn, lúc suýt bỏ, twist 55–78%, kết quay lại hook, cảnh bên trong đi sau cảnh walker; xem docs/retention-rules.md).
+
+## Video 100 ngày 3D: nhân vật, camera và năm kỹ thuật (chủ repo 17/12)
+
+Chủ repo: "dựng 3d và chuyển sang 100day", "nếu đổi góc quay thì có gây tò mò thêm không kiểu di cam", chọn "tất"
+cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuyện". Mặc định cho mọi video 100 ngày:
+
+1. **Nhân vật 3D:** walker dựng bằng Blender theo đúng bản vẽ của chủ repo (băng đô đỏ, áo kem, quần xanh đậm,
+   giày cam, tất trắng), tô kiểu hoạt hình có viền mực. Ngày 1 lom khom bước ngắn, ngày 100 đứng thẳng bước dài,
+   cùng cỡ người. `habit.walker` `"3d"` (mặc định khi `days` ≥ 100), `"2d"` để dùng tờ vẽ. Cảnh x-ray vẫn dùng tờ vẽ.
+2. **Camera chuyển động (`"cam"`):** mỗi shot một chuyển động rõ, êm, không rung ngẫu nhiên: `push`, `pull`,
+   `pan-left`/`pan-right`, `tilt-up`/`tilt-down`, `dive` (lao vào ngực nhân vật, khung chuyển đỏ), `emerge`
+   (từ trong ngực kéo ra), `still`; cận cảnh 3D dùng `orbit` (độ xoay) và `push`. Không quá 2 shot liền cùng
+   một kiểu, ít nhất 4 kiểu trong một video, ít nhất một lần xoay quanh bộ phận (orbit ≥25°). Chữ đứng yên.
+3. **Mở bằng kết quả rồi tua về:** shot 1 là trái tim ngày 100 đang sáng với câu hỏi ("11 MIN. / DID THIS?"),
+   shot 2 `"rewind": true` tua ngược về ngày 1. Người xem ở lại để biết chuyện gì xảy ra.
+4. **Một cú máy liền xuyên vào cơ thể:** cảnh phố → `dive` vào ngực → tim → mạch máu → cơ chân → `emerge` ra
+   thấy nhân vật đi, nối bằng `"through": true` (cuối shot bay xuyên vào shot sau) thay vì cắt cứng.
+5. **Màu kể chuyện:** ngày 1 xám lạnh, đổi dần sang vàng ấm ở ngày 100 theo số ngày của shot (tự động).
+6. **Âm thanh nhịp tim theo ngày:** tiếng tim khớp nhạc 140 BPM: ngày 1 nhanh và yếu (mỗi phách), ngày 100
+   chậm và mạnh (mỗi 2 phách), to hơn ở cảnh tim. Nghe được thay đổi kể cả khi không đọc chữ.
+7. **Kết nối vòng:** shot cuối là đúng cảnh và góc máy của shot 1 (tim ngày 100, orbit ngược chiều để khung cuối
+   trùng khung đầu) với câu hỏi kéo bình luận ("DAY 1 / OR DAY 100?"); nhạc dừng gắt để lặp liền.
+8. **Gợi ý nâng cấp:** mỗi lần gửi duyệt kèm 3–5 gợi ý chưa dùng (docs/retention-rules.md).
+
+Kiểm tra trong QA mục `look` (camera, mở bằng kết quả, kết vòng) đi cùng code dựng 3D.
