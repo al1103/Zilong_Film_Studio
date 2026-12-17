@@ -117,7 +117,7 @@ cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuy
    shot 2 `"rewind": true` tua ngược về ngày 1. Người xem ở lại để biết chuyện gì xảy ra.
 4. **Một cú máy liền xuyên vào cơ thể:** cảnh phố → `dive` vào ngực → tim → mạch máu → cơ chân → `emerge` ra
    thấy nhân vật đi, nối bằng `"through": true` (cuối shot bay xuyên vào shot sau) thay vì cắt cứng.
-5. **Màu kể chuyện:** ngày 1 xám lạnh, đổi dần sang vàng ấm ở ngày 100 theo số ngày của shot (tự động).
+5. **Màu kể chuyện:** ngày 1 xám lạnh và hơi tối, đổi dần sang vàng ấm, sáng hơn ở ngày 100 theo số ngày của shot (tự động), nên khung đầu mở bằng kết quả cũng sáng.
 6. **Âm thanh nhịp tim theo ngày:** tiếng tim khớp nhạc 140 BPM: ngày 1 nhanh và yếu (mỗi phách), ngày 100
    chậm và mạnh (mỗi 2 phách), to hơn ở cảnh tim. Nghe được thay đổi kể cả khi không đọc chữ.
 7. **Kết nối vòng:** shot cuối là đúng cảnh và góc máy của shot 1 (tim ngày 100, orbit ngược chiều để khung cuối

@@ -551,7 +551,8 @@ def grade(layer, s, plan):
     sat = 0.72 + 0.43 * f
     rgb = lum[..., None] + (rgb - lum[..., None]) * sat
     tint = np.array([0.93, 0.98, 1.08], dtype=np.float32) * (1 - f) + np.array([1.07, 1.0, 0.88], dtype=np.float32) * f
-    rgb = np.clip(rgb * tint, 0, 255)
+    expo = 0.95 + 0.25 * f            # day 1 a little dim, day 100 in warm, bright light (the opening frame too)
+    rgb = np.clip(rgb * tint * expo, 0, 255)
     a[..., :3] = rgb
     layer.paste(Image.fromarray(a.astype(np.uint8), 'RGBA'))
 
