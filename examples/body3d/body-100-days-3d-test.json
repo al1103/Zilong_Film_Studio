@@ -1,0 +1,22 @@
+{
+  "name": "body-100-days-3d-test",
+  "genre": "habit",
+  "style": "habit",
+  "series": {"kind": "curiosity", "era": "modern", "topic": "brisk walking body change", "language": "en"},
+  "habit": {
+    "daily": "11-minute brisk walk",
+    "days": 100,
+    "session": 660,
+    "bpm": 140,
+    "shots": [
+      {"text": "100 DAYS / OF WALKING.", "tone": "neutral", "day": 1, "scene": "body3d", "set": "heart", "state": 0, "label": "HEART", "beats": 2, "zoom": 1.0},
+      {"text": "HEART RACES.", "tone": "pain", "day": 1, "scene": "body3d", "set": "heart", "state": 0, "label": "HEART", "beats": 2, "orbit": 6, "push": 0.2, "zoom": 1.0},
+      {"text": "CALMER HEART.", "tone": "reward", "day": 100, "scene": "body3d", "set": "heart", "state": 1, "label": "HEART", "beats": 2, "flash": true, "zoom": 1.0},
+      {"text": "SLOW FLOW.", "tone": "pain", "day": 1, "scene": "body3d", "set": "vessel", "state": 0, "label": "BLOOD VESSEL", "beats": 2, "zoom": 1.0},
+      {"text": "VESSELS OPEN.", "tone": "reward", "day": 100, "scene": "body3d", "set": "vessel", "state": 1, "label": "BLOOD VESSEL", "beats": 2, "flash": true, "zoom": 1.0},
+      {"text": "WEAK LEGS.", "tone": "pain", "day": 1, "scene": "body3d", "set": "muscle", "state": 0, "label": "LEG MUSCLE", "beats": 2, "zoom": 1.0},
+      {"text": "LEGS GET / STRONGER.", "tone": "reward", "day": 100, "scene": "body3d", "set": "muscle", "state": 1, "label": "LEG MUSCLE", "beats": 2, "flash": true, "zoom": 1.0},
+      {"text": "YOUR BODY / CHANGED.", "tone": "reward", "day": 100, "scene": "body3d", "set": "heart", "morph": [0, 1], "label": "DAY 1 TO DAY 100", "beats": 3, "orbit": 30, "push": -0.15, "zoom": 1.0}
+    ]
+  }
+}

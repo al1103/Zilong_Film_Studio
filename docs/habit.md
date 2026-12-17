@@ -44,6 +44,24 @@ Viết tay (title-to-brief không sinh được loại này). Xem ví dụ `exam
   - `sfx`: `heart` (tiếng tim đập).
 - `publish.thumbnails[].clean: true`: thumbnail lấy khung sạch (không chữ, không HUD) ở giây `at`.
 
+## Cận cảnh 3D trong cơ thể (`"scene": "body3d"`)
+
+Chủ repo 17/12: "làm thử 3d tôi xem và mục đích video là sự thay đổi của cơ thể sau 100 ngày".
+`tools/comic-history/body3d.py` (Blender EEVEE) vẽ 3 cảnh, mỗi cảnh có trạng thái ngày 1 (0) và ngày 100 (1):
+
+- `heart`: tim đập nhanh, run ở ngày 1; đập chậm, mạnh, mạch vành sáng vàng ở ngày 100.
+- `vessel`: camera trong lòng mạch, hồng cầu trôi qua; ngày 1 hẹp và chậm, ngày 100 rộng và nhanh.
+- `muscle`: bó sợi cơ chân; ngày 1 xỉn, ngày 100 có xung vàng chạy dọc sợi.
+
+Một shot: `"scene": "body3d", "set": "heart"|"vessel"|"muscle", "state": 0|1` hoặc
+`"morph": [0, 1]` (đổi trong lúc shot chạy), `"orbit"` (độ quay camera, mặc định 10), `"push"`
+(tiến vào, âm là lùi ra), `"label"` (nhãn nhỏ), nên đặt `"zoom": 1.0`. `make-habit.sh` tự render plate
+trước (2 tiến trình, ~8 giây/khung ở 1080×1920, 12 sample) vào `PLATES` (mặc định `WORK/plates`).
+Nhân vật walker vẫn là 2D của chủ repo; 3D chỉ dùng cho cận cảnh bên trong cơ thể.
+Lời trên màn hình vẫn trung thực: "linked"/"có liên quan", không hứa thay đổi cơ thể chắc chắn.
+Thử: `examples/body3d/body-100-days-3d-test.json` (8 shot, ~7 giây, chỉ là đoạn thử nên
+không qua luật 18–30 shot).
+
 ## Luật (shotcraft/retention-rules.json, genre `habit`)
 
 - Hook trong 2 shot đầu: việc nhỏ có số và số ngày, tối đa 8 chữ, khung 0 sáng.
