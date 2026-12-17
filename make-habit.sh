@@ -4,7 +4,8 @@
 # frames and our own 140 BPM track -> loudness.sh (-14 LUFS) -> grade.sh
 # STYLE=kinetic -> kit.py (.srt from the shots' words, .kit.md, 3 thumbnails from
 # clean frames) -> tools/qa-video.mjs --genre habit.
-# WALKER_SHEETS=<dir with walker.png and walker_xray.png> draws the owner's walker.
+# WALKER_SHEETS=<dir with walker.png and walker_xray.png> draws the owner's walker;
+# 100-day briefs draw it in 3D (WALKER3D, see below), x-ray shots stay on the sheet.
 # Shots with "scene": "body3d" are 3D close-ups (heart, vessel, muscle) that Blender
 # renders first with tools/comic-history/body3d.py into PLATES (default WORK/plates).
 # Before any of it, the look check (review-look.mjs) must pass; PREVIEW_ONLY=1 stops after it.
@@ -23,6 +24,16 @@ if grep -q '"body3d"' "$BRIEF"; then
   mkdir -p "$PLATES"
   blender -b --factory-startup --python tools/comic-history/body3d.py -- "$BRIEF" "$PLATES" \
     --only "$(python3 tools/comic-history/habit.py --frames "$BRIEF")" --samples "${SAMPLES:-12}" --skip-existing > "$PLATES/render-preview.log" 2>&1
+fi
+# The 3D walker (docs/habit.md): brief habit.walker "3d" — the default for 100-day
+# briefs unless habit.walker is "2d" — renders the owner's character as a cel-shaded
+# Blender model (tools/comic-history/walker3d.py) into WALKER3D once, then reuses it.
+W3D=$(python3 -c 'import json,sys; h=json.load(open(sys.argv[1])).get("habit",{}); w=h.get("walker"); print(1 if w=="3d" or (w is None and h.get("days",0)>=100) else 0)' "$BRIEF")
+if [ "$W3D" = 1 ]; then
+  export WALKER3D=${WALKER3D:-$WORK/walker3d}
+  mkdir -p "$WALKER3D"
+  blender -b --factory-startup --python tools/comic-history/walker3d.py -- "$WALKER3D" \
+    --samples "${SAMPLES:-8}" --skip-existing > "$WALKER3D/render.log" 2>&1
 fi
 python3 tools/comic-history/habit.py --preview "$BRIEF" "$WORK/preview"
 set +e

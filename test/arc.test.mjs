@@ -29,6 +29,8 @@ test('inside views with no walker moment before them are caught', () => {
   const b = structuredClone(body);
   b.habit.shots.splice(0, 1);
   b.habit.shots.unshift({ text: '11 MINUTES?', tone: 'pain', scene: 'vessel', day: 1 });
+  assert.doesNotMatch(checkArc(b).join(' '), /follows no walker shot/);   // an opening on the result, then the rewind
+  b.habit.shots[1].rewind = false;
   assert.match(checkArc(b).join(' '), /shot 1 .* follows no walker shot/);
 });
 

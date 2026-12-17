@@ -511,7 +511,7 @@ export function checkArc(script, rules = rulesFor(genreOf(script))) {
       if (skip.has(unit.scene)) return;
       if (inside.has(unit.scene)) {
         if (run === 0) first = i;
-        if (run === 0 && !character.has(before)) issues.push(`Inside view: shot ${i + 1} ("${unit.text}") follows no walker shot; show the moment it belongs to first.`);
+        if (run === 0 && !character.has(before) && !(i === 0 && habit[1]?.rewind)) issues.push(`Inside view: shot ${i + 1} ("${unit.text}") follows no walker shot; show the moment it belongs to first.`);
         run += 1;
         if (run === most + 1) issues.push(`Inside view: ${run} body views in a row from shot ${first + 1}; cut back to the walker after ${most}.`);
       } else run = 0;
@@ -562,7 +562,10 @@ export function checkLook(script, rules = rulesFor(genreOf(script))) {
     issues.push(`Opening: one of the first ${hookN} shots asks a question or trails off ("11 MINUTES?", "WATCH INSIDE..."), so the viewer wants to see what happens.`);
   }
   const revealAt = Math.ceil(shots.length * (look.revealFrom ?? 0.5));
+  // One exception: shot 1 may open on the result (the day-100 inside) when shot 2
+  // rewinds to day 1 ("rewind": true), so the opening is a question the video answers.
   shots.slice(0, revealAt).forEach((shot, i) => {
+    if (i === 0 && shots[1]?.rewind) return;
     if (shot.scene === 'body3d' && (shot.morph || Number(shot.state) >= 0.5)) issues.push(`Shot ${i + 1} shows the changed inside too early: keep body3d at day-1 states before shot ${revealAt + 1}, so the reveal comes after the struggle.`);
   });
   // 3D cross-sections read at once: each names its organ in a short label, and
@@ -586,7 +589,50 @@ export function checkLook(script, rules = rulesFor(genreOf(script))) {
   if (days >= (look.body3dFromDays ?? 100) && script?.habit?.look !== '2d') {
     const n = shots.filter((shot) => shot.scene === 'body3d').length;
     if (n < (look.minBody3d ?? 3)) issues.push(`A ${days}-day Short shows the inside of the body in 3D: use at least ${look.minBody3d ?? 3} "body3d" shots (found ${n}), or set "habit.look": "2d".`);
+    issues.push(...checkCamera(shots, look));
+    const a = shots[0];
+    const z = shots[shots.length - 1];
+    if (shots.length > 2 && (a.scene !== z.scene || (a.set || '') !== (z.set || ''))) {
+      issues.push(`Loop: end on the same scene as shot 1 (${a.scene}${a.set ? ` ${a.set}` : ''}), so the Short repeats without a seam.`);
+    }
+    if (shots.length > 2 && !/\?/.test(String(z.text))) issues.push(`Loop: the last shot asks the viewer something ("DAY 1 / OR DAY 100?"), so they answer in the comments.`);
   }
+  return issues;
+}
+
+// Camera rules for 3D Shorts (docs/habit.md): every shot moves one clear, eased way
+// (push, pull, pan, tilt, a dive into the body, an orbit round an organ), never a
+// random shake; the camera flies into the body on the cut to the first close-up, and
+// no three shots in a row move the same way. Captions never move.
+export function cameraOf(shot) {
+  if (shot.scene === 'body3d') {
+    if (Math.abs(Number(shot.orbit ?? 10)) >= 25) return 'orbit';
+    return Number(shot.push ?? 0.12) < 0 ? 'pull' : 'fly-in';
+  }
+  return shot.cam || 'push';
+}
+
+export function checkCamera(shots, look = {}) {
+  const issues = [];
+  const allowed = new Set(look.cams || ['push', 'pull', 'pan-left', 'pan-right', 'tilt-up', 'tilt-down', 'dive', 'emerge', 'still']);
+  shots.forEach((shot, i) => {
+    if (shot.cam && !allowed.has(shot.cam)) issues.push(`Shot ${i + 1}: camera "${shot.cam}" is not a move; use ${[...allowed].join(', ')}.`);
+  });
+  const from = shots[1]?.rewind ? 2 : 0;          // after an opening on the result, the story's first close-up
+  const first3d = shots.findIndex((shot, i) => i >= from && shot.scene === 'body3d');
+  if (first3d > 0 && shots[first3d - 1].cam !== 'dive') {
+    issues.push(`Shot ${first3d}: the cut into the first 3D close-up should be a "cam": "dive" into the walker's body, so the viewer flies inside instead of jumping.`);
+  }
+  const moves = shots.map(cameraOf);
+  if (new Set(moves).size < (look.minCams ?? 4)) issues.push(`Camera: only ${new Set(moves).size} kinds of move (${[...new Set(moves)].join(', ')}); mix at least ${look.minCams ?? 4} (dive, orbit, pan, tilt, pull, push).`);
+  for (let i = 2; i < moves.length; i += 1) {
+    const run = [shots[i - 2], shots[i - 1], shots[i]];
+    if (moves[i] === moves[i - 1] && moves[i] === moves[i - 2] && !run.some((shot) => shot.scene === 'calendar')) {
+      issues.push(`Shots ${i - 1}-${i + 1} all ${moves[i]}: change the camera move at least every two shots.`);
+      break;
+    }
+  }
+  if (!moves.includes('orbit')) issues.push('Camera: circle an organ at least once ("orbit" of 25 degrees or more on a body3d shot), so the 3D reads as 3D.');
   return issues;
 }
 
@@ -610,12 +656,12 @@ export function checkHabit(script, habit = {}) {
   });
   let day = 1;
   let back = false;
-  for (const shot of shots) {
+  shots.forEach((shot, i) => {
     if (shot.day !== undefined) {
-      if (Number(shot.day) < day) back = true;
+      if (Number(shot.day) < day && !(i === 1 && shot.rewind)) back = true;
       day = Number(shot.day);
     }
-  }
+  });
   if (back) issues.push('The days go backwards: count up shot by shot (1, 7, 30, 60, 100).');
   if (Number.isInteger(days) && shots.length && day !== days) issues.push(`The shots stop on day ${day}: reach day ${days} before the end.`);
   const inside = shots.filter((shot) => (habit.insideScenes || []).includes(shot.scene)).length;
