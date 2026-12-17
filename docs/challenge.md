@@ -62,6 +62,10 @@ biểu đồ trên nền phẳng, đổi hình ~2–3 s. Nên thể loại `chal
 - `count: {from, to, at, until}` trên shot: ô đếm bước sống cạnh nhân vật.
 - Trên `curve`: `"walker": true` cho nhân vật đi theo đầu đường đang mọc; `"walkers": [{"to": 7000,
   "at": 0.4, "hair": "grey"}, ...]` cho từng người đi tới vùng của mình rồi dừng.
+- **Nhân vật tự vẽ:** tờ `walker.png` (nhìn nghiêng, chân 3 mảnh) và `walker_xray.png`, prompt ở
+  `steps-100-days-walk/prompts-nhan-vat.md`. `python3 tools/comic-history/sheetwalker.py cut <tờ.png> <thư mục>`
+  tách mảnh, tìm khớp, ghi `rig.json` và `debug.png`; `SheetWalker(parts, xray_parts).use()` thay walker vẽ
+  bằng code ở mọi cảnh, cùng dáng đi. Tờ X-quang vẽ ngực nhìn thẳng thì code ép hẹp lại cho giống nhìn nghiêng.
 - Card đặt `"slot": "top"` để không che nhân vật; hook card tự lên 0.26H khi beat đầu có cảnh.
 
 
