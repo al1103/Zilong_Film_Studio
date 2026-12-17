@@ -603,6 +603,19 @@ class SheetWalker:
         return self
 
 
+
+def from_dir(d):
+    """A SheetWalker from a folder holding walker.png (and walker_xray.png). The pieces are cut
+    into walker-parts/ and walker_xray-parts/ beside them the first time."""
+    parts = {}
+    for stem in ('walker', 'walker_xray'):
+        out = os.path.join(d, stem + '-parts')
+        if not os.path.isfile(os.path.join(out, 'rig.json')) and os.path.isfile(os.path.join(d, stem + '.png')):
+            cut(os.path.join(d, stem + '.png'), out)
+        parts[stem] = out
+    return SheetWalker(parts['walker'], parts['walker_xray'])
+
+
 if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == 'cut':
         r = cut(sys.argv[2], sys.argv[3])

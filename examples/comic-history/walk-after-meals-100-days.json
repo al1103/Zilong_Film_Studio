@@ -1,0 +1,401 @@
+{
+  "name": "walk-after-meals-100-days",
+  "title": "A 10-Minute Walk After Every Meal for 100 Days",
+  "genre": "challenge",
+  "style": "comic-history",
+  "brief": {
+    "rhythm": "vo",
+    "format": "9:16",
+    "orientation": "vertical",
+    "style": "comic-history",
+    "shot": 1
+  },
+  "challenge": {
+    "daily": "3 ten-minute walks",
+    "days": 100,
+    "per": 3,
+    "unit": "walks"
+  },
+  "comic": {
+    "look": "kinetic",
+    "music": "pulse",
+    "hook": {
+      "text": "After every meal. 100 days."
+    },
+    "sides": {
+      "A": {
+        "name": "Walker",
+        "instrument": "pipe"
+      }
+    },
+    "ending": {
+      "do": "pullback",
+      "at": -0.2,
+      "hold": 0.4
+    }
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "day": 1,
+      "narration": "Three short walks a day, for one hundred days. Ten minutes after every meal. Does the timing even matter?",
+      "camera": {
+        "enter": "punch"
+      },
+      "kinetic": {
+        "bg": "ink",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": "day"
+          },
+          {
+            "scene": "feet",
+            "at": 1.2
+          },
+          {
+            "scene": "street",
+            "at": 2.2,
+            "sky": "dusk",
+            "zoom": 1.1
+          },
+          {
+            "scene": "street",
+            "at": 3.4,
+            "sky": "night",
+            "fx": 0.45,
+            "fy": 0.55,
+            "zoom": 1.12
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "After every meal",
+          "slot": "top",
+          "at": 2.4
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 1,
+      "tone": "pain",
+      "narration": "Day one feels silly. Get up from the table, shoes on, out the door. Then do it again at lunch, and again after dinner.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "coral",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": "day",
+            "mood": "steady"
+          },
+          {
+            "scene": "feet",
+            "at": 1.9
+          },
+          {
+            "scene": "street",
+            "at": 3.3,
+            "sky": [
+              "dusk",
+              "night"
+            ],
+            "fade": 2.0,
+            "zoom": 1.1
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "stamp",
+          "text": "Breakfast",
+          "slot": "top",
+          "at": 0.3
+        },
+        {
+          "do": "stamp",
+          "text": "Lunch",
+          "slot": "top",
+          "at": 3.3
+        },
+        {
+          "do": "stamp",
+          "text": "Dinner",
+          "slot": "top",
+          "at": 4.6
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 30,
+      "tone": "pain",
+      "narration": "By day thirty, that's ninety walks. Some nights it rains. The couch looks very comfortable.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "violet",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": "night",
+            "dim": 0.55,
+            "mood": "tired"
+          },
+          {
+            "scene": "street",
+            "at": 2.6,
+            "rain": true,
+            "mood": "tired",
+            "zoom": 1.12,
+            "fy": 0.6
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "calendar",
+          "day": 30,
+          "at": 0.2,
+          "until": 2.5
+        },
+        {
+          "do": "tag",
+          "text": "90 walks so far",
+          "slot": "top",
+          "at": 2.6
+        }
+      ],
+      "milestone": 30
+    },
+    {
+      "role": "reveal",
+      "day": 100,
+      "tone": "reward",
+      "narration": "Day one hundred. Three hundred walks, fifty hours on foot, around three hundred thousand steps.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "teal",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": "day",
+            "dim": 0.5,
+            "mood": "strong"
+          },
+          {
+            "scene": "street",
+            "at": 2.4,
+            "sky": "dusk",
+            "mood": "strong",
+            "zoom": 1.1
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "calendar",
+          "day": 100,
+          "at": 0.0,
+          "until": 2.3
+        },
+        {
+          "do": "number",
+          "text": "50 hours",
+          "compare": "about 300,000 steps",
+          "slot": "top",
+          "at": 2.4
+        }
+      ],
+      "milestone": 100,
+      "total": "300 walks"
+    },
+    {
+      "role": "reveal",
+      "day": 100,
+      "tone": "mechanism",
+      "narration": "But why split it up? One thirty minute walk takes exactly the same time.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "yellow",
+        "shots": []
+      },
+      "events": [
+        {
+          "do": "versus",
+          "left": {
+            "label": "1 walk x 30 min"
+          },
+          "right": {
+            "label": "3 walks x 10 min"
+          },
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 100,
+      "tone": "mechanism",
+      "narration": "After a meal, sugar pours into your blood. Working leg muscles, your thighs and calves, help pull it back out.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "ink",
+        "shots": [
+          {
+            "scene": "xray",
+            "at": 0,
+            "mood": "steady",
+            "labels": [
+              "thigh",
+              "calf"
+            ]
+          },
+          {
+            "scene": "feet",
+            "at": 3.6
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "Muscles use the sugar",
+          "slot": "top",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "day": 100,
+      "tone": "reward",
+      "narration": "A 2016 trial in people with type 2 diabetes tested both. Walks after meals cut blood sugar after eating by twelve percent. After dinner, twenty two.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "yellow",
+        "shots": []
+      },
+      "events": [
+        {
+          "do": "versus",
+          "left": {
+            "label": "1 walk x 30 min",
+            "result": "0%"
+          },
+          "right": {
+            "label": "3 walks x 10 min",
+            "result": "-12%"
+          },
+          "ahead": "right",
+          "reveal": 0.2,
+          "at": 0.0,
+          "until": 7.4
+        },
+        {
+          "do": "number",
+          "text": "-22%",
+          "compare": "after dinner",
+          "slot": "mid",
+          "at": 7.5
+        }
+      ]
+    },
+    {
+      "role": "payoff",
+      "day": 100,
+      "tone": "reward",
+      "narration": "A 2022 review found even two to five minutes beat standing still. Same thirty minutes. Same walk, smarter timing.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "teal",
+        "shots": [
+          {
+            "scene": "split",
+            "at": 0
+          },
+          {
+            "scene": "street",
+            "at": 3.2,
+            "sky": "night",
+            "mood": "strong"
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "7 studies, 2022",
+          "slot": "top",
+          "at": 0.3
+        },
+        {
+          "do": "stamp",
+          "text": "Same 30 minutes",
+          "slot": "top",
+          "at": 3.3
+        },
+        {
+          "do": "stamp",
+          "text": "Smarter timing",
+          "slot": "top",
+          "big": true,
+          "at": 5.0
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "title": "A 10-Minute Walk After Every Meal for 100 Days",
+    "description": "Three 10-minute walks a day, one after each meal, for 100 days: 300 walks, 50 hours, roughly 300,000 steps at a moderate 100 steps a minute. In a 2016 crossover trial (Reynolds et al., Diabetologia; 41 adults with type 2 diabetes, 14 days per regime), walking for 10 minutes after each main meal lowered post-meal blood sugar by 12% compared with one 30-minute walk a day, and by 22% after the evening meal. A 2022 meta-analysis of 7 studies (Buffey et al., Sports Medicine) found that breaking up sitting with light walking lowered post-meal glucose and insulin more than standing; breaks were as short as 2-5 minutes. These are short-term findings, not medical advice; ask your doctor before changing a diabetes plan. Sources: Reynolds et al. 2016, Diabetologia; University of Otago news release, Oct 2016; Buffey et al. 2022, Sports Medicine; UMass Amherst on 100 steps a minute.",
+    "tags": [
+      "walk after eating",
+      "blood sugar",
+      "100 day challenge",
+      "health science",
+      "walking",
+      "fitness facts",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "300 walks",
+        "at": 46.8
+      },
+      {
+        "text": "-22% after dinner",
+        "at": 31.0
+      },
+      {
+        "text": "Timing, not time",
+        "at": 29.0
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "walking after meals",
+    "lang": "en"
+  }
+}

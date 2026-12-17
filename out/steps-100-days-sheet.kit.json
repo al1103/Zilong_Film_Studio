@@ -1,0 +1,28 @@
+{
+ "srt": "out/steps-100-days-sheet.srt",
+ "kit": "out/steps-100-days-sheet.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/steps-100-days-sheet-thumb-1.png",
+   "textPx": 160,
+   "lines": 2,
+   "at": 19.6,
+   "text": "1,000,000 STEPS"
+  },
+  {
+   "path": "out/steps-100-days-sheet-thumb-2.png",
+   "textPx": 184,
+   "lines": 2,
+   "at": 28.9,
+   "text": "A BRAND NAME?"
+  },
+  {
+   "path": "out/steps-100-days-sheet-thumb-3.png",
+   "textPx": 124,
+   "lines": 2,
+   "at": 51.0,
+   "text": "SAME STEPS, NEW REASON"
+  }
+ ],
+ "problems": []
+}

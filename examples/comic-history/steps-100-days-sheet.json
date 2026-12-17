@@ -1,0 +1,545 @@
+{
+  "name": "steps-100-days-sheet",
+  "title": "10,000 Steps a Day for 100 Days",
+  "genre": "challenge",
+  "style": "comic-history",
+  "brief": {
+    "rhythm": "vo",
+    "format": "9:16",
+    "orientation": "vertical",
+    "style": "comic-history",
+    "shot": 1
+  },
+  "challenge": {
+    "daily": "10,000 steps",
+    "days": 100,
+    "per": 10000,
+    "unit": "steps"
+  },
+  "comic": {
+    "look": "kinetic",
+    "music": "pulse",
+    "hook": {
+      "text": "10,000 steps. 100 days."
+    },
+    "sides": {
+      "A": {
+        "name": "Walker",
+        "instrument": "pipe"
+      }
+    },
+    "ending": {
+      "do": "pullback",
+      "at": -0.2,
+      "hold": 0.4
+    }
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "day": 1,
+      "narration": "Ten thousand steps a day, for a hundred days. What does that really add up to?",
+      "camera": {
+        "enter": "punch"
+      },
+      "kinetic": {
+        "bg": "ink",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": "day",
+            "count": {
+              "from": 0,
+              "to": 10000,
+              "at": 0.1,
+              "until": 2.9
+            }
+          },
+          {
+            "scene": "feet",
+            "at": 1.0
+          },
+          {
+            "scene": "xray",
+            "at": 1.8,
+            "labels": [
+              "heart",
+              "thigh",
+              "calf"
+            ]
+          },
+          {
+            "scene": "street",
+            "at": 2.7,
+            "sky": "day",
+            "fx": 0.45,
+            "fy": 0.55,
+            "zoom": 1.12,
+            "count": {
+              "from": 10000,
+              "to": 10000,
+              "at": 0,
+              "until": 0.1
+            }
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "Every single day",
+          "slot": "top",
+          "at": 3.0
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 1,
+      "tone": "pain",
+      "narration": "Day one is easy. Ten thousand steps is about a hundred minutes of walking. Every day. Rain or not.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "coral",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": [
+              "dusk",
+              "night"
+            ],
+            "fade": 2.2
+          },
+          {
+            "scene": "feet",
+            "at": 2.3
+          },
+          {
+            "scene": "street",
+            "at": 3.7,
+            "rain": true,
+            "mood": "steady",
+            "zoom": 1.1
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "number",
+          "text": "100 min",
+          "compare": "of walking, every day",
+          "slot": "top",
+          "at": 1.0,
+          "until": 3.6
+        },
+        {
+          "do": "stamp",
+          "text": "Rain or not",
+          "slot": "top",
+          "big": true,
+          "at": 4.0
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 30,
+      "milestone": 30,
+      "tone": "pain",
+      "narration": "By day thirty, the calendar is a wall of red crosses. And nobody hands you a medal.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "ink",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": "night",
+            "dim": 0.55,
+            "mood": "tired"
+          },
+          {
+            "scene": "street",
+            "at": 3.0,
+            "rain": true,
+            "mood": "tired",
+            "zoom": 1.12,
+            "fy": 0.6
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "calendar",
+          "day": 30,
+          "at": 0.2,
+          "until": 2.9
+        },
+        {
+          "do": "tag",
+          "text": "300,000 steps so far",
+          "slot": "top",
+          "at": 3.0
+        },
+        {
+          "do": "stamp",
+          "text": "No medal",
+          "slot": "top",
+          "at": 4.2
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 100,
+      "milestone": 100,
+      "total": "1,000,000 steps",
+      "tone": "reward",
+      "narration": "Then the last cross. One million steps. Roughly eight hundred kilometres on foot, about nineteen marathons.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "green",
+        "shots": [
+          {
+            "scene": "street",
+            "at": 0,
+            "sky": "day",
+            "dim": 0.5,
+            "mood": "strong"
+          },
+          {
+            "scene": "route",
+            "at": 2.3,
+            "flags": 19,
+            "until": 3.6
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "calendar",
+          "day": 100,
+          "at": 0.0,
+          "until": 2.2
+        },
+        {
+          "do": "number",
+          "text": "1,000,000",
+          "compare": "about 800 km, 19 marathons",
+          "slot": "top",
+          "big": true,
+          "at": 2.5
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "day": 100,
+      "tone": "mechanism",
+      "narration": "But who picked ten thousand? Not a doctor. A 1965 Japanese pedometer called manpo-kei: the ten thousand step meter.",
+      "camera": {
+        "enter": "cut"
+      },
+      "kinetic": {
+        "bg": "purple",
+        "shots": [
+          {
+            "scene": "retro",
+            "at": 0,
+            "walk": false
+          },
+          {
+            "scene": "retro",
+            "at": 2.1,
+            "walk": false,
+            "dial": true,
+            "dialAt": 0.2,
+            "zoom": 1.04
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "stamp",
+          "text": "Not a doctor",
+          "slot": "top",
+          "at": 1.0
+        },
+        {
+          "do": "title",
+          "text": "Japan, 1965",
+          "slot": "top",
+          "at": 2.2
+        },
+        {
+          "do": "number",
+          "text": "Manpo-kei",
+          "compare": "\"10,000-step meter\"",
+          "slot": "top",
+          "at": 3.3
+        },
+        {
+          "do": "stamp",
+          "text": "A brand name",
+          "slot": "top",
+          "big": true,
+          "at": 5.6
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 100,
+      "tone": "mechanism",
+      "narration": "Is it just marketing? A 2022 review of fifteen studies found more steps, fewer early deaths, until the line went flat.",
+      "camera": {
+        "enter": "whip"
+      },
+      "kinetic": {
+        "bg": "yellow",
+        "shots": [
+          {
+            "scene": "xray",
+            "at": 0,
+            "mood": "strong",
+            "labels": [
+              "heart"
+            ]
+          },
+          {
+            "scene": "flat",
+            "at": 1.4
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "15 studies, 2022",
+          "slot": "top",
+          "at": 0.8
+        },
+        {
+          "do": "curve",
+          "at": 1.6,
+          "grow": 3.0,
+          "xRange": [
+            2000,
+            12500
+          ],
+          "yRange": [
+            30,
+            112
+          ],
+          "ticks": [
+            4000,
+            8000,
+            12000
+          ],
+          "xLabel": "Steps a day",
+          "yLabel": "Risk of early death",
+          "points": [
+            [
+              3553,
+              100,
+              "100%"
+            ],
+            [
+              5801,
+              60,
+              "60%"
+            ],
+            [
+              7842,
+              55,
+              "55%"
+            ],
+            [
+              10901,
+              47,
+              "47%"
+            ]
+          ],
+          "walker": true
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "day": 100,
+      "tone": "reward",
+      "narration": "Past sixty, the line flattened between six and eight thousand. Younger adults kept gaining until eight to ten thousand.",
+      "camera": {
+        "enter": "cut"
+      },
+      "kinetic": {
+        "bg": "yellow",
+        "shots": [
+          {
+            "scene": "flat",
+            "at": 0
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "curve",
+          "settled": true,
+          "at": 0.0,
+          "delay": 0,
+          "grow": 0.01,
+          "xRange": [
+            2000,
+            12500
+          ],
+          "yRange": [
+            30,
+            112
+          ],
+          "ticks": [
+            4000,
+            8000,
+            12000
+          ],
+          "xLabel": "Steps a day",
+          "yLabel": "Risk of early death",
+          "points": [
+            [
+              3553,
+              100,
+              "100%"
+            ],
+            [
+              5801,
+              60,
+              "60%"
+            ],
+            [
+              7842,
+              55,
+              "55%"
+            ],
+            [
+              10901,
+              47,
+              "47%"
+            ]
+          ],
+          "bands": [
+            {
+              "from": 6000,
+              "to": 8000,
+              "text": "60+",
+              "at": 0.6
+            },
+            {
+              "from": 8000,
+              "to": 10000,
+              "text": "Under 60",
+              "at": 3.6
+            }
+          ],
+          "walkers": [
+            {
+              "to": 7000,
+              "at": 0.4,
+              "time": 1.4,
+              "hair": "grey"
+            },
+            {
+              "to": 9000,
+              "at": 3.4,
+              "time": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "payoff",
+      "day": 100,
+      "tone": "reward",
+      "narration": "So the magic number began as marketing, and science mostly backed it. Same ten thousand steps, new reason.",
+      "camera": {
+        "enter": "slide"
+      },
+      "kinetic": {
+        "bg": "ink",
+        "shots": [
+          {
+            "scene": "split",
+            "at": 0
+          },
+          {
+            "scene": "street",
+            "at": 2.8,
+            "sky": "dusk",
+            "mood": "strong",
+            "count": {
+              "from": 10000,
+              "to": 10000,
+              "at": 2.8,
+              "until": 2.9
+            }
+          }
+        ]
+      },
+      "events": [
+        {
+          "do": "stamp",
+          "text": "Same steps",
+          "slot": "top",
+          "at": 3.2
+        },
+        {
+          "do": "stamp",
+          "text": "New reason",
+          "slot": "top",
+          "big": true,
+          "at": 4.9
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "title": "10,000 Steps a Day for 100 Days",
+    "description": "Ten thousand steps a day for 100 days is one million steps, roughly 800 km (Tudor-Locke et al. 2011: about 1,936 steps per mile), and about 100 minutes of walking a day at a moderate 100 steps a minute. The number started as the name of a 1965 Japanese pedometer, manpo-kei ('10,000-step meter'). A 2022 meta-analysis of 15 cohorts (Paluch et al., Lancet Public Health) found risk of early death fell as steps rose, levelling off at about 6,000-8,000 steps a day for adults 60 and over and 8,000-10,000 for younger adults. These are associations, not medical advice. Sources: Paluch et al. 2022, Lancet Public Health; Harvard Health Publishing, '10,000 steps a day - or fewer?'; Tudor-Locke et al. 2011, IJBNPA; UMass Amherst on 100 steps a minute.",
+    "tags": [
+      "10000 steps",
+      "walking",
+      "100 day challenge",
+      "health science",
+      "fitness facts",
+      "steps a day",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "1,000,000 steps",
+        "at": 19.6
+      },
+      {
+        "text": "A brand name?",
+        "at": 28.9
+      },
+      {
+        "text": "Same steps, new reason",
+        "at": 51.0
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "10,000 steps a day",
+    "lang": "en"
+  }
+}
