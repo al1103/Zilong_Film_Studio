@@ -128,6 +128,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   khi dựng brief `look: kinetic` có `kinetic.shots`. Xem [docs/challenge.md](docs/challenge.md).
 - **Short habit:** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-habit.sh <brief>`
   (~1,5 phút cho 21 s). Không có giọng: mp4 có nhạc + tiếng động, .srt là chữ trên màn hình.
+  Shot `"scene": "body3d"` là cận cảnh 3D Blender (tim, mạch máu, cơ chân; ngày 1 với ngày 100), xem docs/habit.md.
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ
   tờ nhân vật và gửi ảnh.

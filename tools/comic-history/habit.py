@@ -26,7 +26,8 @@ Brief: {"name", "genre": "habit", "style": "habit",
         "publish": {...}}
 A shot: "text" (1-4 words; "/" breaks the line), "tone" neutral|pain|mechanism|
 reward, "day" (carried over when left out), "scene" (street, feet, xray, split,
-vessel, muscle, brain, calendar, bars, plus the set's own keys), "beats" (music
+vessel, muscle, brain, calendar, bars, body3d, plus the set's own keys; body3d
+is a Blender close-up from body3d.py, read from PLATES=<dir>), "beats" (music
 beats it lasts, 2 by default), "label" (a small tag on an inside view),
 "flash" (a white flash on the cut), "hud": {"total": [0, 1100], "unit": "MIN"}
 (the clock becomes a running total).
@@ -466,7 +467,14 @@ def draw_set(out, s, t, lt, plan):
     p = dict(s)
     p['dur'] = s['dur']
     fn = getattr(INSIDE, scene, None) if scene in ('vessel', 'muscle', 'brain', 'calendar', 'bars') else None
-    if fn:
+    if scene == 'body3d':                       # a Blender plate from body3d.py (PLATES=<its OUT_DIR>)
+        n = int(round(t * FPS))
+        path = os.path.join(os.environ.get('PLATES', ''), f'plate-{n + 1:05d}.jpg')
+        if not os.path.exists(path):
+            raise SystemExit(f'missing 3D plate {path}: run body3d.py first (docs/habit.md)')
+        layer.alpha_composite(Image.open(path).convert('RGBA').resize((W, H), Image.LANCZOS))
+        fn = None
+    elif fn:
         if scene == 'calendar':
             p.setdefault('from', s['prev_day'] if s['prev_day'] != s['day'] else s['day'] - 1)
             p.setdefault('upto', s['day'])
@@ -492,6 +500,8 @@ def draw_set(out, s, t, lt, plan):
         x0, y0 = min(max(0, x0), W - cw), min(max(0, y0), H - ch)
         layer = layer.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
     out.alpha_composite(layer)
+    if scene == 'body3d' and s.get('label'):
+        tag(out, s['label'], TAG_Y * H, GOLD if s.get('tone') == 'reward' else CYAN)
 
 
 def render_frame(args):
