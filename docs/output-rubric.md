@@ -12,6 +12,7 @@ Chấm trên file .mp4 cuối cùng, xem trên điện thoại (9:16, 1080×1920
 | 6 | Nội dung khớp chủ đề | Hình minh hoạ đúng nội dung từng beat, có thông tin ngoài tiêu đề | review người + kiểm tra research/beat |
 | 5b | Giữ chân (docs/retention-rules.md) | Giọng bắt đầu trong 1s, 3s đầu không đứng hình; brief có hook ≤10 từ, twist ở 60–75%, câu hỏi kết; 180–200 từ/phút | `silencedetect`, `freezedetect`, `--script` |
 | 5c | Mạch truyện (`arc`, challenge và habit) | Nhân vật vật lộn ≥2 lần, có một lúc suýt bỏ từ 35% trở đi; một biến chuyển rõ (cảnh mechanism/reward đầu tiên sau lúc khó cuối) ở 55–78%; câu cuối lặp một từ của hook; mỗi chuỗi cảnh bên trong cơ thể đi ngay sau một cảnh walker, tối đa 3 cảnh liền | `checkArc` trên brief (`--script`); thiếu một ý là dưới 8 |
+| 5d | Hình đúng mô tả (`look`, habit) | Mỗi shot có `see`; đầu gây tò mò; cắt lớp 3D có nhãn và so sánh ngày 1/100; cơ thể ngày 100 hiện ra với thay đổi có nguồn; 100 ngày dùng 3D; khung xem trước khớp mô tả (agent ≥8 hoặc người duyệt) | `checkLook` + `tools/review-look.mjs` trước render |
 | 7 | Render ổn định | `make:brief` chạy hết không lỗi trên máy sạch; test pass; có smoke test render | CI + test |
 
 Chạy `node tools/qa-video.mjs out/<video>.mp4` (thêm `--script <brief.json>`) để đo các mục 1, 3, 5, 5b tự động; lệnh trả về lỗi khi một mục dưới 8.

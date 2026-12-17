@@ -16,7 +16,8 @@
         "scene": "street",
         "sky": "day",
         "mood": "tired",
-        "day": 1
+        "day": 1,
+        "see": "Side view of the walker on a sunny street, leaning forward, short steps, tired face, arms barely swinging."
       },
       {
         "text": "TOO HARD.",
@@ -27,7 +28,8 @@
         "state": 0,
         "label": "HEART · DAY 1",
         "orbit": 8,
-        "push": 0.2
+        "push": 0.2,
+        "see": "3D close-up of a dull red heart beating fast against a dark glow, coronary vessels faint, camera pushing in."
       },
       {
         "text": "QUIT AT / MINUTE 3.",
@@ -36,13 +38,15 @@
         "set": "muscle",
         "zoom": 1.0,
         "state": 0,
-        "label": "LEG MUSCLE · DAY 1"
+        "label": "LEG MUSCLE · DAY 1",
+        "see": "3D close-up of a leg muscle, fibres dull and dim, weak slow pulses, warm rim light, shallow focus."
       },
       {
         "text": "DAY 3",
         "scene": "calendar",
         "flash": true,
-        "day": 3
+        "day": 3,
+        "see": "Calendar card with day 3 crossed off in red, white flash on the cut."
       },
       {
         "text": "NOPE.",
@@ -50,26 +54,30 @@
         "scene": "street",
         "rain": true,
         "walk": false,
-        "mood": "tired"
+        "mood": "tired",
+        "see": "The walker stands still in the rain on the street, tired face, grey sky, rain streaks."
       },
       {
         "text": "FINE. / SHOES ON.",
         "scene": "feet",
         "sky": "night",
-        "mood": "steady"
+        "mood": "steady",
+        "see": "Close view of the walker's feet stepping out on a night street, street lights, steady pace."
       },
       {
         "text": "DAY 7",
         "scene": "calendar",
         "flash": true,
-        "day": 7
+        "day": 7,
+        "see": "Calendar card with day 7 crossed off, red crosses on the first week, white flash."
       },
       {
         "text": "MADE IT / 11 MINUTES.",
         "tone": "mechanism",
         "scene": "street",
         "sky": "dusk",
-        "mood": "steady"
+        "mood": "steady",
+        "see": "The walker on a dusk street at a steady pace, calm face, orange sky behind."
       },
       {
         "text": "FLOW PICKS UP.",
@@ -78,26 +86,30 @@
         "set": "vessel",
         "zoom": 1.0,
         "state": 0.3,
-        "label": "BLOOD VESSEL"
+        "label": "BLOOD VESSEL · DAY 7",
+        "see": "3D flight inside a blood vessel, red blood cells moving faster than day 1, soft glow on the walls."
       },
       {
         "text": "DAY 21",
         "scene": "calendar",
         "flash": true,
-        "day": 21
+        "day": 21,
+        "see": "Calendar card with day 21 crossed off, three weeks of red crosses."
       },
       {
         "text": "STILL SLOW.",
         "tone": "pain",
         "scene": "street",
         "sky": "dusk",
-        "mood": "tired"
+        "mood": "tired",
+        "see": "The walker on a dusk street, leaning forward again, tired face, short steps."
       },
       {
         "text": "DAY 30",
         "scene": "calendar",
         "flash": true,
-        "day": 30
+        "day": 30,
+        "see": "Calendar card with day 30 crossed off, a full month of red crosses."
       },
       {
         "text": "ALMOST QUIT.",
@@ -105,7 +117,8 @@
         "scene": "street",
         "rain": true,
         "walk": false,
-        "mood": "tired"
+        "mood": "tired",
+        "see": "The walker stopped in the rain, head down, tired face, dark street."
       },
       {
         "text": "NOTHING CHANGED?",
@@ -115,13 +128,15 @@
         "labels": [
           "heart",
           "thigh"
-        ]
+        ],
+        "see": "X-ray view of the walker in a tired pose, heart and thigh bones labelled, cold blue light."
       },
       {
         "text": "ONE MORE DAY.",
         "scene": "feet",
         "sky": "day",
-        "mood": "steady"
+        "mood": "steady",
+        "see": "The walker's feet stepping out again on a bright day street, steady stride."
       },
       {
         "text": "BUT INSIDE...",
@@ -130,8 +145,12 @@
         "set": "heart",
         "zoom": 1.0,
         "state": 0.55,
-        "label": "HEART",
-        "orbit": 16
+        "label": "HEART · DAY 30",
+        "orbit": 16,
+        "see": "3D close-up of the heart, brighter red, coronary vessels starting to glow gold, slower stronger beat.",
+        "change": [
+          "heart"
+        ]
       },
       {
         "text": "VESSELS OPENED.",
@@ -140,7 +159,11 @@
         "set": "vessel",
         "zoom": 1.0,
         "state": 0.85,
-        "label": "BLOOD VESSEL"
+        "label": "BLOOD VESSEL · DAY 30",
+        "see": "3D flight inside a wider blood vessel, cells streaming fast, walls glowing warm, open space ahead.",
+        "change": [
+          "vessel"
+        ]
       },
       {
         "text": "LEGS LAST / LONGER.",
@@ -149,18 +172,29 @@
         "set": "muscle",
         "zoom": 1.0,
         "state": 0.85,
-        "label": "LEG MUSCLE"
+        "label": "LEG MUSCLE · DAY 30",
+        "see": "3D close-up of the leg muscle, fibres firing bright gold pulses along their length, same size as day 1.",
+        "change": [
+          "muscle-endurance"
+        ]
       },
       {
         "text": "DAY 100",
         "scene": "calendar",
         "flash": true,
-        "day": 100
+        "day": 100,
+        "see": "Calendar card with all 100 days crossed off, gold flash on the cut."
       },
       {
         "text": "SAME BODY. / NEW WALK.",
         "tone": "reward",
-        "scene": "split"
+        "scene": "split",
+        "see": "Split screen: left the day-1 walker leaning forward with short steps, right the day-100 walker upright with a long stride and wide arm swing, same body size.",
+        "change": [
+          "posture",
+          "stride",
+          "breathing"
+        ]
       },
       {
         "text": "SAME HEART. / STRONGER.",
@@ -173,16 +207,21 @@
           0,
           1
         ],
-        "label": "DAY 1 TO DAY 100",
+        "label": "HEART · DAY 1 TO 100",
         "orbit": 30,
-        "push": -0.15
+        "push": -0.15,
+        "see": "3D heart turning slowly while it morphs from the dull fast day-1 beat to the bright gold-vessel day-100 beat.",
+        "change": [
+          "heart"
+        ]
       },
       {
         "text": "23% LOWER / RISK.",
         "tone": "reward",
         "scene": "bars",
         "drop": 23,
-        "title": "RISK OF EARLY DEATH"
+        "title": "RISK OF EARLY DEATH",
+        "see": "Bar chart titled risk of early death, the second bar drops by 23 percent in gold."
       },
       {
         "text": "1,100 MINUTES.",
@@ -196,7 +235,8 @@
             1100
           ],
           "unit": "MIN"
-        }
+        },
+        "see": "The walker's feet on a sunny street, strong stride, the clock turning into a running total of 1,100 minutes."
       },
       {
         "text": "11 MINUTES? / TOO EASY.",
@@ -209,7 +249,8 @@
         "fade": 0.8,
         "mood": "strong",
         "zoom": 1.12,
-        "beats": 3
+        "beats": 3,
+        "see": "The walker upright and smiling on a street going from dusk to day, long stride, camera slowly zooming in."
       }
     ]
   },

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
 import { narrationGaps } from '../src/briefVideoUtils.js';
-import { checkArc, checkBriefRetention, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
+import { checkArc, checkBriefRetention, checkLook, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ALL_RULES = loadRetentionRules();
 
@@ -99,6 +99,14 @@ export function scoreMeasurements(m, script, options = {}) {
         ? `${long.length} silent gap(s) over ${maxGap}s: ${long.slice(0, 6).map((gap) => `${gap.start.toFixed(1)}–${gap.end.toFixed(1)}s before beat ${gap.beat + 1}`).join(', ')}`
         : `no silence over ${maxGap}s between lines`) + `; voice ${Math.round(talkingWpm)} words per minute while talking`;
     }
+  }
+
+  // Look plan (habit): every shot described, a curious opening, 3D close-ups that
+  // read at once, the day-100 body shown with sourced changes (checkLook).
+  if (RULES.look?.required && script?.habit?.shots) {
+    const issues = checkLook(script, RULES);
+    scores.look = clampScore(10 - issues.length * 2);
+    notes.look = issues.length ? issues.join(' ') : 'look plan: every shot described, curious opening, labelled 3D comparisons, day-100 body shown';
   }
 
   // Story arc: a struggle, one turn in the twist window, an ending that loops

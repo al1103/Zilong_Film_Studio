@@ -7,14 +7,34 @@
 # WALKER_SHEETS=<dir with walker.png and walker_xray.png> draws the owner's walker.
 # Shots with "scene": "body3d" are 3D close-ups (heart, vessel, muscle) that Blender
 # renders first with tools/comic-history/body3d.py into PLATES (default WORK/plates).
+# Before any of it, the look check (review-look.mjs) must pass; PREVIEW_ONLY=1 stops after it.
 set -euo pipefail
 BRIEF=${1:?usage: make-habit.sh BRIEF.json [OUT.mp4]}
 NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).name)' "$BRIEF")
 OUT=${2:-out/$NAME.mp4}
 WORK=${WORK:-out/work/$NAME}
 mkdir -p "$WORK" "$(dirname "$OUT")"
+# Look check first (docs/habit.md): one frame per shot, checked against each shot's
+# "see" by tools/review-look.mjs (code checks, then a Claude reviewer). The full
+# render runs only when it passes; without Claude credentials a person looks at
+# $WORK/preview/sheet.jpg and $WORK/look.md and reruns with LOOK_APPROVED=1.
+export PLATES=${PLATES:-$WORK/plates}
+if grep -q '"body3d"' "$BRIEF"; then
+  mkdir -p "$PLATES"
+  blender -b --factory-startup --python tools/comic-history/body3d.py -- "$BRIEF" "$PLATES" \
+    --only "$(python3 tools/comic-history/habit.py --frames "$BRIEF")" --samples "${SAMPLES:-12}" --skip-existing > "$PLATES/render-preview.log" 2>&1
+fi
+python3 tools/comic-history/habit.py --preview "$BRIEF" "$WORK/preview"
+set +e
+node tools/review-look.mjs "$BRIEF" "$WORK/preview" --report "$WORK/look.md" > /dev/null
+LOOK=$?
+set -e
+if [ "$LOOK" = 1 ]; then echo "look check failed: see $WORK/look.md" >&2; exit 1; fi
+if [ "$LOOK" != 0 ] && [ "${LOOK_APPROVED:-}" != 1 ]; then
+  echo "look check needs a person: look at $WORK/preview/sheet.jpg and $WORK/look.md, then rerun with LOOK_APPROVED=1" >&2; exit 3
+fi
+[ "${PREVIEW_ONLY:-}" = 1 ] && exit 0
 if grep -q '"body3d"' "$BRIEF"; then          # 3D close-ups: Blender plates first, two halves side by side
-  export PLATES=${PLATES:-$WORK/plates}
   mkdir -p "$PLATES"
   N=$(python3 -c 'import json,sys; h=json.load(open(sys.argv[1]))["habit"]; print(round(sum(s.get("beats",2) for s in h["shots"])*60/h.get("bpm",140)*30))' "$BRIEF")
   for half in "1 2" "2 2"; do
