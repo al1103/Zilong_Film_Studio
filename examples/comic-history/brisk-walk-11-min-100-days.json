@@ -1,0 +1,232 @@
+{
+ "name": "brisk-walk-11-min-100-days",
+ "genre": "habit",
+ "style": "habit",
+ "kind": "curiosity",
+ "title": "11-Minute Brisk Walk Every Day for 100 Days",
+ "habit": {
+  "daily": "11-minute brisk walk",
+  "days": 100,
+  "session": 660,
+  "bpm": 140,
+  "shots": [
+   {
+    "text": "11 MIN / BRISK WALK.",
+    "scene": "street",
+    "sky": "day",
+    "mood": "steady",
+    "day": 1
+   },
+   {
+    "text": "FOR 100 DAYS.",
+    "scene": "feet",
+    "sky": "day",
+    "mood": "steady"
+   },
+   {
+    "text": "HEART RACES.",
+    "tone": "pain",
+    "scene": "xray",
+    "mood": "tired",
+    "labels": [
+     "heart"
+    ],
+    "sfx": "heart"
+   },
+   {
+    "text": "OUT OF BREATH.",
+    "tone": "pain",
+    "scene": "street",
+    "sky": "night",
+    "mood": "tired"
+   },
+   {
+    "text": "VESSELS OPEN.",
+    "tone": "mechanism",
+    "scene": "vessel",
+    "open": true,
+    "label": "LEG MUSCLES \u00b7 BLOOD FLOW"
+   },
+   {
+    "text": "DAY 1",
+    "scene": "calendar",
+    "flash": true
+   },
+   {
+    "text": "NOPE.",
+    "tone": "pain",
+    "scene": "street",
+    "rain": true,
+    "walk": false,
+    "mood": "tired",
+    "day": 3
+   },
+   {
+    "text": "SHOES ON.",
+    "scene": "feet",
+    "sky": "night",
+    "mood": "steady"
+   },
+   {
+    "text": "EVERY DAY.",
+    "scene": "street",
+    "sky": "dusk",
+    "mood": "steady"
+   },
+   {
+    "text": "DAY 7",
+    "scene": "calendar",
+    "flash": true,
+    "day": 7
+   },
+   {
+    "text": "MOOD LIFTS.",
+    "tone": "mechanism",
+    "scene": "brain",
+    "lift": 0.7,
+    "label": "BRAIN \u00b7 MOOD"
+   },
+   {
+    "text": "YOUR BODY / LEARNS.",
+    "tone": "mechanism",
+    "scene": "xray",
+    "mood": "steady",
+    "labels": [
+     "heart",
+     "thigh",
+     "calf"
+    ]
+   },
+   {
+    "text": "DAY 30",
+    "scene": "calendar",
+    "flash": true,
+    "day": 30
+   },
+   {
+    "text": "LEGS GET / STRONGER.",
+    "tone": "mechanism",
+    "scene": "muscle",
+    "strength": 0.45,
+    "grow": 0.35,
+    "label": "LEG MUSCLES"
+   },
+   {
+    "text": "MORE FLOW.",
+    "tone": "reward",
+    "scene": "vessel",
+    "wide": true,
+    "warm": 0.8,
+    "label": "BLOOD FLOW"
+   },
+   {
+    "text": "NO EXCUSES.",
+    "scene": "street",
+    "rain": true,
+    "mood": "steady"
+   },
+   {
+    "text": "DAY 60",
+    "scene": "calendar",
+    "flash": true,
+    "day": 60
+   },
+   {
+    "text": "EASY BREATHING.",
+    "tone": "reward",
+    "scene": "xray",
+    "mood": "strong",
+    "labels": [
+     "heart"
+    ]
+   },
+   {
+    "text": "23% LOWER / RISK.",
+    "tone": "reward",
+    "scene": "bars",
+    "drop": 23,
+    "title": "RISK OF EARLY DEATH"
+   },
+   {
+    "text": "DAY 100",
+    "scene": "calendar",
+    "flash": true,
+    "day": 100
+   },
+   {
+    "text": "1,100 MINUTES.",
+    "tone": "reward",
+    "scene": "street",
+    "sky": "day",
+    "mood": "strong",
+    "hud": {
+     "total": [
+      0,
+      1100
+     ],
+     "unit": "MIN"
+    }
+   },
+   {
+    "text": "18 HOURS / WALKED.",
+    "tone": "reward",
+    "scene": "feet",
+    "sky": "day",
+    "mood": "strong"
+   },
+   {
+    "text": "SAME STREET.",
+    "scene": "split"
+   },
+   {
+    "text": "NEW YOU.",
+    "tone": "reward",
+    "scene": "street",
+    "sky": [
+     "dusk",
+     "day"
+    ],
+    "fade": 0.8,
+    "mood": "strong",
+    "zoom": 1.12,
+    "beats": 3
+   }
+  ]
+ },
+ "publish": {
+  "title": "11-Minute Brisk Walk for 100 Days",
+  "description": "11 minutes of brisk walking a day for 100 days: 1,100 minutes, about 18 hours. A 2023 review of 196 studies (over 30 million people, Garcia et al., British Journal of Sports Medicine) linked 75 minutes a week of moderate activity, about 11 minutes a day, to a 23% lower risk of early death. It is a link seen across studies, not a promise for one person, and this video is not medical advice. Ask a doctor before starting if you have a health condition.\n\nSource: University of Cambridge, 'Just 11 minutes a day of physical activity enough to reduce risk of early death', 1 March 2023.",
+  "tags": [
+   "100 days",
+   "walking",
+   "brisk walk",
+   "habit",
+   "challenge",
+   "health",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "NEW YOU",
+    "at": 20.6,
+    "clean": true
+   },
+   {
+    "text": "23% LOWER RISK",
+    "at": 16.1,
+    "clean": true
+   },
+   {
+    "text": "LEGS GET STRONGER",
+    "at": 11.9,
+    "clean": true
+   }
+  ]
+ },
+ "series": {
+  "kind": "curiosity",
+  "era": "modern",
+  "subject": "brisk walking",
+  "lang": "en"
+ }
+}

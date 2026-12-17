@@ -69,7 +69,12 @@ export function scoreMeasurements(m, script, options = {}) {
   scores.hook = clampScore(10 - lateStart * 3 - Math.max(0, earlyFreeze - 0.5) * 3);
   notes.hook = `${speechStart === null ? 'no voice' : `voice starts at ${speechStart.toFixed(2)}s`}; still ${earlyFreeze.toFixed(2)}s in the first ${hookWindow}s`;
 
-  if (script?.beats?.length) {
+  if (RULES.genre === 'habit' && script?.habit) {
+    // No voice in a habit Short: the words on screen are the story, so only the brief's shape is scored.
+    const issues = checkBriefRetention(script, ALL_RULES);
+    scores.story = clampScore(10 - issues.length * 2);
+    notes.story = issues.length ? issues.join(' ') : 'habit rules followed (shots, words per shot, days counted up, inside views, total, hook)';
+  } else if (script?.beats?.length) {
     const issues = checkBriefRetention(script, ALL_RULES);
     scores.story = clampScore(10 - issues.length * 2);
     notes.story = issues.length ? issues.join(' ') : `${RULES.genre} rules followed (hook, twist position, beats, ending)`;
@@ -255,7 +260,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const kitBase = kitAt === -1 ? undefined : args.splice(kitAt, 2)[1];
   const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform|explainer|challenge] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform|explainer|challenge|habit] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;

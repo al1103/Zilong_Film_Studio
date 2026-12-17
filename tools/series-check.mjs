@@ -15,7 +15,8 @@ const norm = (value) => String(value ?? '').trim().toLowerCase();
 
 // Everything the voice says in a brief, as one lower-case word list.
 export function spoken(brief) {
-  const beats = brief.beats || brief.scenes || [];
+  // a habit brief (docs/habit.md) has no narration: its shots' words are what it says
+  const beats = brief.beats || brief.scenes || (brief.habit?.shots || []).map((shot) => ({ narration: String(shot.text || '').replace(/\//g, ' ') }));
   return beats.map((beat) => `${beat.narration || ''} ${beat.ask || ''}`).join(' ')
     .toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
 }

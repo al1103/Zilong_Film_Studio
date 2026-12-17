@@ -1,0 +1,678 @@
+#!/usr/bin/env python3
+"""habit.py — the 20-second "100 days" Short with words instead of a voice
+(docs/habit.md). One shot every ~0.85 s, cut on the music; each shot carries
+1-3 big words coloured by meaning (white, red for the pain, cyan for how it
+works, gold for the reward), a HUD with the day and a session clock, and a set
+behind it: the walker on the street, an x-ray, a close look inside the body
+(blood vessel, leg muscle, brain), a crossed-off calendar, a bar chart, or day 1
+against day 100. The track is our own 140 BPM loop with a hard stop, so the
+video loops back to day 1.
+
+Learned from the format of a 100-day Short (references/ironpep-cold-shower/):
+only the format. The character is the owner's (WALKER_SHEETS=<dir with
+walker.png and walker_xray.png>), or the code-drawn walker when it isn't set.
+
+Usage: python3 tools/comic-history/habit.py BRIEF.json WORK_DIR
+Writes WORK_DIR/frames/frame-%05d.png, WORK_DIR/music.wav (not normalised),
+WORK_DIR/timeline.json (captions, layout report, the shots' times) and
+WORK_DIR/kit-brief.json (a brief kit.py can read). make-habit.sh runs the rest.
+
+Brief: {"name", "genre": "habit", "style": "habit",
+        "habit": {"daily": "11-minute brisk walk", "days": 100, "session": 660,
+                  "bpm": 140, "shots": [
+           {"text": "11 MIN BRISK WALK.", "tone": "neutral", "day": 1,
+            "scene": "street", "sky": "day", "mood": "steady", "beats": 2},
+           ...]},
+        "publish": {...}}
+A shot: "text" (1-4 words; "/" breaks the line), "tone" neutral|pain|mechanism|
+reward, "day" (carried over when left out), "scene" (street, feet, xray, split,
+vessel, muscle, brain, calendar, bars, plus the set's own keys), "beats" (music
+beats it lasts, 2 by default), "label" (a small tag on an inside view),
+"flash" (a white flash on the cut), "hud": {"total": [0, 1100], "unit": "MIN"}
+(the clock becomes a running total).
+"""
+import json
+import math
+import os
+import random
+import sys
+import wave
+from multiprocessing import Pool
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import figure as FIG  # noqa: E402
+
+if os.environ.get('WALKER_SHEETS'):
+    import sheetwalker as SHEET  # noqa: E402
+    SHEET.from_dir(os.environ['WALKER_SHEETS']).use()
+
+W, H, FPS = FIG.W, FIG.H, 30
+BLACK, BOLD = 'Inter-Black.otf', 'Inter-ExtraBold.otf'
+INK = (14, 14, 22)
+WHITE = (255, 255, 255)
+TONES = {'neutral': WHITE, 'pain': (255, 84, 84), 'mechanism': (90, 220, 255), 'reward': (255, 205, 60)}
+GOLD = (255, 196, 40)
+CYAN = (90, 220, 255)
+SQUEEZE = 0.84                     # a heavy sans pressed narrow, for the condensed caps look
+SAFE_BOTTOM = 0.8                  # nothing written below 80% of the height (the button zone)
+TAG_Y = 0.405                      # an inside view's small label, just under the big words
+font, text_w, ease, mix = FIG.font, FIG.text_w, FIG.ease, FIG.mix
+
+
+def lerp(a, b, u):
+    return a + (b - a) * u
+
+
+# ------------------------------------------------------------------ plan
+class Plan:
+    def __init__(self, brief):
+        h = brief['habit']
+        self.days = int(h.get('days', 100))
+        self.session = float(h.get('session', 60))
+        self.bpm = float(h.get('bpm', 140))
+        self.beat = 60.0 / self.bpm
+        self.shots = []
+        t, day = 0.0, 1
+        for k, s in enumerate(h['shots']):
+            s = dict(s)
+            day = int(s.get('day', day))
+            s['day'] = day
+            s['t'] = t
+            s['dur'] = float(s.get('beats', 2)) * self.beat
+            s['t_end'] = t + s['dur']
+            s['index'] = k
+            t = s['t_end']
+            self.shots.append(s)
+        self.end = t
+        # the clock: within each run of shots on the same day, the session runs 0 -> full
+        runs = {}
+        for s in self.shots:
+            runs.setdefault(s['day'], []).append(s)
+        for day, group in runs.items():
+            a, b = group[0]['t'], group[-1]['t_end']
+            for s in group:
+                s['clock_span'] = (a, b)
+        for k, s in enumerate(self.shots):
+            s['prev_day'] = self.shots[k - 1]['day'] if k else s['day']
+
+    def shot_at(self, t):
+        for s in self.shots:
+            if t < s['t_end']:
+                return s
+        return self.shots[-1]
+
+
+# ------------------------------------------------------------------ words
+def stroke_text(text, size, fill, stroke):
+    f = font(BLACK, size)
+    sw = max(4, int(size * 0.085))
+    tw = int(text_w(text, f)) + 2 * sw + 8
+    th = int(size * 1.25) + 2 * sw
+    img = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.text((tw / 2, th / 2), text, font=f, fill=fill, anchor='mm', stroke_width=sw, stroke_fill=stroke)
+    img = img.resize((max(1, int(tw * SQUEEZE)), th), Image.LANCZOS)
+    return img
+
+
+def word_lines(text):
+    if '/' in text:
+        return [p.strip() for p in text.split('/') if p.strip()]
+    words = text.split()
+    if len(text) <= 13 or len(words) < 2:
+        return [text]
+    best = None
+    for k in range(1, len(words)):
+        a, b = ' '.join(words[:k]), ' '.join(words[k:])
+        score = max(len(a), len(b))
+        if best is None or score < best[0]:
+            best = (score, [a, b])
+    return best[1]
+
+
+def fit_size(lines, width, start=210, least=110):
+    size = start
+    while size > least:
+        if max(text_w(line, font(BLACK, size)) * SQUEEZE + size * 0.17 for line in lines) <= width:
+            break
+        size -= 6
+    return size
+
+
+def draw_words(out, s, lt, first, report):
+    lines = word_lines(s['text'].upper())
+    size = fit_size(lines, 0.90 * W)
+    col = TONES.get(s.get('tone', 'neutral'), WHITE)
+    pop = 1.0 if first and lt < 1e-6 else 1.0 + 0.22 * (1 - ease(lt / 0.12))
+    y = 0.165 * H
+    lh = size * 1.02
+    for k, line in enumerate(lines):
+        img = stroke_text(line, size, col, INK)
+        if pop != 1.0:
+            img = img.resize((int(img.width * pop), int(img.height * pop)), Image.BICUBIC)
+        sh = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        sh.putalpha(img.getchannel('A').point(lambda v: int(v * 0.55)))
+        cy = y + lh * (k + 0.5)
+        out.alpha_composite(sh, (int(W / 2 - img.width / 2 + 10), int(cy - img.height / 2 + 12)))
+        out.alpha_composite(img, (int(W / 2 - img.width / 2), int(cy - img.height / 2)))
+    report['textPx'] = min(report.get('textPx', 999), size)
+    report['wordsBottom'] = max(report.get('wordsBottom', 0), (y + lh * len(lines)) / H)
+
+
+def tag(out, text, cy, col=CYAN, size=38):
+    f = font(BOLD, size)
+    tw = text_w(text, f)
+    d = ImageDraw.Draw(out)
+    x0, x1 = W / 2 - tw / 2 - 26, W / 2 + tw / 2 + 26
+    d.rounded_rectangle((x0, cy - 34, x1, cy + 34), 16, fill=(8, 10, 20, 235), outline=col, width=4)
+    d.text((W / 2, cy), text, font=f, fill=(235, 245, 255), anchor='mm')
+    return cy + 34
+
+
+def clock_text(sec):
+    sec = int(round(sec))
+    return f'{sec // 60}:{sec % 60:02d}'
+
+
+def draw_hud(out, plan, s, t, report):
+    d = ImageDraw.Draw(out)
+    lt = t - s['t']
+    x0, y0 = 0.05 * W, 0.035 * H
+    # day box
+    pop = 1.0 + (0.25 * (1 - ease(lt / 0.18)) if s['day'] != s['prev_day'] else 0)
+    fl, fn, fs = font(BOLD, 38), font(BLACK, int(92 * pop)), font(BOLD, 44)
+    day = str(s['day'])
+    wn = text_w(day, fn)
+    box_w = 46 + text_w('DAY', fl) + 18 + wn + 10 + text_w(f'/{plan.days}', fs) + 40
+    d.rounded_rectangle((x0 + 8, y0 + 8, x0 + box_w + 8, y0 + 128), 26, fill=(0, 0, 0, 120))
+    d.rounded_rectangle((x0, y0, x0 + box_w, y0 + 120), 26, fill=(10, 10, 18, 230), outline=WHITE, width=5)
+    x = x0 + 30
+    d.text((x, y0 + 60), 'DAY', font=fl, fill=(190, 190, 205), anchor='lm')
+    x += text_w('DAY', fl) + 18
+    done = s['day'] >= plan.days
+    d.text((x, y0 + 60), day, font=fn, fill=GOLD if done else WHITE, anchor='lm')
+    x += wn + 10
+    d.text((x, y0 + 72), f'/{plan.days}', font=fs, fill=(170, 170, 185), anchor='lm')
+    # clock (or running total) on the right
+    hud = s.get('hud') or {}
+    if 'total' in hud:
+        a, b = hud['total']
+        val = lerp(a, b, ease(min(1.0, lt / max(0.2, s['dur'] * 0.8))))
+        big, small, col = f'{int(round(val)):,}', 'TOTAL ' + str(hud.get('unit', 'MIN')), GOLD
+    else:
+        a, b = s['clock_span']
+        u = min(1.0, max(0.0, (t - a) / max(0.1, b - a)))
+        big, small, col = clock_text(u * plan.session), f'/ {clock_text(plan.session)}', WHITE
+    fb, fsm = font(BLACK, 84), font(BOLD, 36)
+    bw = max(text_w(big, fb), text_w(small, fsm)) + 64
+    x1 = 0.95 * W
+    d.rounded_rectangle((x1 - bw + 8, y0 + 8, x1 + 8, y0 + 158), 26, fill=(0, 0, 0, 120))
+    d.rounded_rectangle((x1 - bw, y0, x1, y0 + 150), 26, fill=(10, 10, 18, 230), outline=col, width=5)
+    d.text((x1 - bw / 2, y0 + 58), big, font=fb, fill=col, anchor='mm')
+    d.text((x1 - bw / 2, y0 + 120), small, font=fsm, fill=(170, 170, 185), anchor='mm')
+    # days bar under the day box
+    by = y0 + 140
+    bx0, bx1 = x0, x0 + box_w
+    prev = s['prev_day'] / plan.days
+    cur = s['day'] / plan.days
+    u = lerp(prev, cur, ease(lt / 0.4))
+    d.rounded_rectangle((bx0, by, bx1, by + 16), 8, fill=(10, 10, 18, 220), outline=WHITE, width=3)
+    if u > 0.01:
+        d.rounded_rectangle((bx0 + 3, by + 3, bx0 + 3 + (bx1 - bx0 - 6) * u, by + 13), 6, fill=GOLD)
+    report['hudBottom'] = max(report.get('hudBottom', 0), (y0 + 158) / H)
+
+
+# ------------------------------------------------------------------ inside views
+class Inside:
+    def __init__(self):
+        self.cache = {}
+
+    def bg(self, top, bot):
+        key = ('bg', top, bot)
+        if key not in self.cache:
+            img = Image.new('RGB', (1, H))
+            for yy in range(H):
+                img.putpixel((0, yy), mix(top, bot, yy / H))
+            self.cache[key] = img.resize((W, H)).convert('RGBA')
+        return self.cache[key]
+
+    def glow(self, r, col, a=150):
+        key = ('glow', r, col, a)
+        if key not in self.cache:
+            img = Image.new('RGBA', (r * 2, r * 2), (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            for k in range(r, 0, -3):
+                d.ellipse((r - k, r - k, r + k, r + k), fill=col + (int(a * (1 - k / r) ** 2),))
+            self.cache[key] = img
+        return self.cache[key]
+
+    # a blood vessel seen lengthwise: the lumen widens, red cells speed up
+    def vessel(self, out, t, lt, p):
+        out.alpha_composite(self.bg((44, 6, 18), (18, 2, 8)))
+        d = ImageDraw.Draw(out)
+        cy = 0.63 * H
+        u = ease(lt / 0.55) if p.get('open') else (1.0 if p.get('wide') else 0.0)
+        r = lerp(120, 230, u)
+        warm = float(p.get('warm', 0))
+        wall = 95
+        wall_col = mix((210, 96, 112), (255, 170, 90), warm)
+        d.rectangle((0, cy - r - wall, W, cy + r + wall), fill=mix((120, 30, 50), (150, 70, 40), warm))
+        d.rectangle((0, cy - r - wall + 10, W, cy - r), fill=wall_col)
+        d.rectangle((0, cy + r, W, cy + r + wall - 10), fill=wall_col)
+        for k in range(0, W, 46):                          # muscle rings in the wall
+            x = (k - t * 40) % (W + 46) - 23
+            d.line((x, cy - r - wall + 14, x + 16, cy - r - 4), fill=mix(wall_col, (90, 20, 30), 0.4), width=5)
+            d.line((x, cy + r + 4, x + 16, cy + r + wall - 14), fill=mix(wall_col, (90, 20, 30), 0.4), width=5)
+        d.rectangle((0, cy - r, W, cy + r), fill=mix((70, 8, 22), (110, 40, 20), warm))
+        if warm > 0:
+            g = self.glow(int(r * 2.2), (255, 170, 60), int(90 * warm))
+            for gx in (0.25, 0.75):
+                out.alpha_composite(g, (int(gx * W - g.width / 2), int(cy - g.height / 2)))
+        rnd = random.Random(5)
+        speed = lerp(260, 900, u) * (1 + 0.6 * warm)
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(layer)
+        for k in range(58):
+            x0 = rnd.uniform(0, W + 200)
+            yy = cy + rnd.uniform(-0.82, 0.82) * r
+            x = (x0 + t * speed * rnd.uniform(0.8, 1.2)) % (W + 200) - 100
+            rx, ry = 44, 26 + 8 * rnd.random()
+            dl.ellipse((x - rx, yy - ry, x + rx, yy + ry), fill=(225, 40, 50), outline=(120, 10, 20), width=3)
+            dl.ellipse((x - rx * 0.45, yy - ry * 0.4, x + rx * 0.45, yy + ry * 0.4), fill=(190, 25, 38))
+        out.alpha_composite(layer)
+        if p.get('open'):                                   # arrows pushing the walls apart
+            a = int(255 * min(1, lt / 0.2) * (1 - ease(max(0, lt - 0.5) / 0.3)))
+            for side in (-1, 1):
+                for x in (0.3 * W, 0.7 * W):
+                    yy = cy + side * (r + wall + 40)
+                    d.polygon([(x - 30, yy - side * 30), (x + 30, yy - side * 30), (x, yy + side * 20)], fill=(255, 255, 255, max(0, a)))
+        return tag(out, p.get('label', 'BLOOD VESSEL'), TAG_Y * H, GOLD if warm else CYAN)
+
+    # a leg muscle: bundles of fibres that pulse with each step and glow stronger
+    def muscle(self, out, t, lt, p):
+        out.alpha_composite(self.bg((30, 8, 14), (12, 4, 8)))
+        strength = float(p.get('strength', 0.3))
+        grow = ease(lt / 0.6) * float(p.get('grow', 0))
+        s = strength + grow
+        cx, cy = 0.5 * W, 0.62 * H
+        length = 0.90 * W
+        thick = lerp(200, 300, min(1, s))
+        pump = 0.5 + 0.5 * math.sin(t * 2 * math.pi / FIG.CYCLE * 2)
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(layer)
+        n = 9
+        base = mix((170, 40, 50), (240, 110, 80), min(1, s))
+        for k in range(n):
+            v = (k + 0.5) / n * 2 - 1
+            half = thick * (1 + 0.06 * pump * s) * math.sqrt(max(0.0, 1 - v * v * 0.55))
+            yy = cy + v * thick * 0.95
+            fh = thick * 0.23
+            pts = []
+            for j in range(41):
+                x = -0.5 + j / 40
+                bulge = math.cos(x * math.pi) ** 1.5 if abs(x) < 0.5 else 0
+                pts.append((cx + x * length, yy - fh * bulge * (half / thick)))
+            for j in range(40, -1, -1):
+                x = -0.5 + j / 40
+                bulge = math.cos(x * math.pi) ** 1.5 if abs(x) < 0.5 else 0
+                pts.append((cx + x * length, yy + fh * bulge * (half / thick)))
+            col = mix(base, (255, 255, 255), 0.08 * ((k % 3) - 1) + 0.04)
+            dl.polygon(pts, fill=col, outline=(80, 14, 24))
+            for j in range(6):                              # fibre streaks
+                x = cx + (-0.36 + j * 0.14) * length
+                dl.line((x - 40, yy - fh * 0.3, x + 40, yy - fh * 0.3), fill=mix(col, (255, 230, 220), 0.35), width=3)
+        # tendons at both ends
+        for side in (-1, 1):
+            x = cx + side * length * 0.5
+            dl.rounded_rectangle((min(x, x + side * 90), cy - 30, max(x, x + side * 90), cy + 30), 20, fill=(236, 226, 210), outline=(120, 110, 100), width=3)
+        out.alpha_composite(layer)
+        if s > 0.6:
+            g = self.glow(360, (255, 190, 70), int(110 * min(1, s - 0.5)))
+            out.alpha_composite(g, (int(cx - 360), int(cy - 360)))
+        # a power meter: ten bars filling to the muscle's strength
+        d = ImageDraw.Draw(out)
+        bars = int(round(10 * min(1, s)))
+        for k in range(10):
+            x = 0.18 * W + k * 0.066 * W
+            col = (GOLD if s > 0.8 else (255, 120, 90)) if k < bars else (60, 40, 46)
+            d.rounded_rectangle((x, 0.455 * H, x + 0.05 * W, 0.47 * H), 8, fill=col)
+        return tag(out, p.get('label', 'LEG MUSCLE'), TAG_Y * H, GOLD if s > 0.8 else CYAN)
+
+    # the brain: a network whose links light up, cyan to gold
+    def brain(self, out, t, lt, p):
+        out.alpha_composite(self.bg((8, 14, 40), (4, 6, 16)))
+        cx, cy, rw, rh = 0.5 * W, 0.62 * H, 0.46 * W, 0.165 * H
+        lift = float(p.get('lift', 0))
+        u = ease(lt / 0.7)
+        shape = Image.new('L', (W, H), 0)
+        ds = ImageDraw.Draw(shape)
+        for ox, oy, sx, sy in ((-0.45, -0.1, 0.62, 0.92), (0.2, -0.25, 0.7, 0.85), (0.5, 0.15, 0.5, 0.7), (-0.2, 0.35, 0.75, 0.6)):
+            ds.ellipse((cx + ox * rw - sx * rw, cy + oy * rh - sy * rh, cx + ox * rw + sx * rw, cy + oy * rh + sy * rh), fill=255)
+        ds.ellipse((cx + 0.35 * rw - 0.32 * rw, cy + 0.55 * rh, cx + 0.35 * rw + 0.32 * rw, cy + 1.05 * rh), fill=255)  # the cerebellum
+        body = Image.new('RGBA', (W, H), (34, 44, 92, 255))
+        out.paste(body, (0, 0), shape)
+        edge = shape.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(7))
+        col = mix(CYAN, GOLD, lift * u)
+        out.paste(Image.new('RGBA', (W, H), col + (255,)), (0, 0), edge)
+        d = ImageDraw.Draw(out)
+        rnd = random.Random(9)
+        for k in range(9):                                  # folds
+            x = cx + rnd.uniform(-0.85, 0.8) * rw
+            y = cy + rnd.uniform(-0.6, 0.4) * rh
+            d.arc((x - 70, y - 40, x + 70, y + 40), rnd.uniform(0, 180), rnd.uniform(200, 340), fill=(54, 66, 126), width=6)
+        nodes = []
+        while len(nodes) < 28:
+            x, y = cx + rnd.uniform(-1.05, 1.05) * rw, cy + rnd.uniform(-1, 1) * rh
+            if not (0 <= x < W and 0 <= y < H - 21):
+                continue
+            if shape.getpixel((int(x), int(y))) and shape.getpixel((int(x), int(min(H - 1, y + 20)))):
+                nodes.append((x, y))
+        links = [(a, b) for a in range(len(nodes)) for b in range(a + 1, len(nodes))
+                 if math.dist(nodes[a], nodes[b]) < 0.27 * W]
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(layer)
+        on = int(len(links) * (0.25 + 0.75 * u))
+        for k, (a, b) in enumerate(links):
+            lit = k < on
+            c = col if lit else (60, 80, 140)
+            dl.line((nodes[a], nodes[b]), fill=c + ((220,) if lit else (120,)), width=5 if lit else 3)
+            if lit:                                         # a spark travelling along the link
+                f = (t * 1.6 + k * 0.137) % 1
+                x, y = lerp(nodes[a][0], nodes[b][0], f), lerp(nodes[a][1], nodes[b][1], f)
+                dl.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(255, 255, 255, 255))
+        for k, (x, y) in enumerate(nodes):
+            beat = 0.5 + 0.5 * math.sin(t * 6 + k)
+            rr = 10 + 6 * beat * u
+            dl.ellipse((x - rr, y - rr, x + rr, y + rr), fill=col + (255,))
+        out.alpha_composite(layer.filter(ImageFilter.GaussianBlur(1)))
+        g = self.glow(int(rw * 1.3), col, int(70 + 60 * u))
+        out.alpha_composite(g, (int(cx - g.width / 2), int(cy - g.height / 2)))
+        out.alpha_composite(layer)
+        return tag(out, p.get('label', 'BRAIN'), TAG_Y * H, col)
+
+    # a paper calendar of N days, crossed off with red X's
+    def calendar(self, out, t, lt, p, days=100):
+        out.alpha_composite(self.bg((54, 40, 34), (26, 18, 16)))
+        d = ImageDraw.Draw(out)
+        a, b = int(p.get('from', 0)), int(p.get('upto', 1))
+        side = 0.80 * W
+        x0, y0 = (W - side) / 2, 0.415 * H
+        cell = side / 10
+        d.rectangle((x0 - 30 + 14, y0 - 96 + 14, x0 + side + 30 + 14, y0 + side + 30 + 14), fill=(0, 0, 0, 120))
+        d.rectangle((x0 - 30, y0 - 96, x0 + side + 30, y0 + side + 30), fill=(246, 238, 222), outline=INK, width=6)
+        d.rectangle((x0 - 30, y0 - 96, x0 + side + 30, y0 - 20), fill=(220, 60, 60), outline=INK, width=6)
+        d.text((W / 2, y0 - 58), f'{days} DAYS', font=font(BLACK, 54), fill=WHITE, anchor='mm')
+        for k in range(11):
+            d.line((x0 + k * cell, y0, x0 + k * cell, y0 + side), fill=(180, 170, 150), width=3)
+            d.line((x0, y0 + k * cell, x0 + side, y0 + k * cell), fill=(180, 170, 150), width=3)
+        new = max(1, b - a)
+        span = max(0.3, float(p.get('until', 0.75)) * float(p.get('dur', 0.85)))
+        for n in range(1, b + 1):
+            cx = x0 + ((n - 1) % 10 + 0.5) * cell
+            cy = y0 + ((n - 1) // 10 + 0.5) * cell
+            f = 1.0 if n <= a else ease((lt - span * (n - a - 1) / new) / max(0.05, span / new * 2))
+            if f <= 0:
+                continue
+            q = cell * 0.34
+            d.line((cx - q, cy - q, cx - q + 2 * q * min(1, f * 2), cy - q + 2 * q * min(1, f * 2)), fill=(220, 40, 40), width=9)
+            if f > 0.5:
+                g = (f - 0.5) * 2
+                d.line((cx + q, cy - q, cx + q - 2 * q * g, cy - q + 2 * q * g), fill=(220, 40, 40), width=9)
+        if b >= 1:
+            n = b
+            cx = x0 + ((n - 1) % 10 + 0.5) * cell
+            cy = y0 + ((n - 1) // 10 + 0.5) * cell
+            d.rectangle((cx - cell / 2, cy - cell / 2, cx + cell / 2, cy + cell / 2), outline=GOLD, width=8)
+        return None
+
+    # two bars: the risk with no activity against the risk with the habit
+    def bars(self, out, t, lt, p):
+        out.alpha_composite(self.bg((12, 16, 36), (6, 8, 18)))
+        d = ImageDraw.Draw(out)
+        tag(out, p.get('title', 'RISK OF EARLY DEATH'), 0.385 * H, WHITE, 40)
+        base_y, top = 0.70 * H, 0.47 * H
+        full = base_y - top
+        drop = float(p.get('drop', 23)) / 100
+        u = ease((lt - 0.1) / 0.45)
+        cols = [(150, 150, 165), GOLD]
+        names = p.get('names', ['NO EXERCISE', '11 MIN A DAY'])
+        for k, (x, frac) in enumerate(((0.32 * W, 1.0), (0.68 * W, lerp(1.0, 1 - drop, u)))):
+            h = full * frac
+            d.rounded_rectangle((x - 110 + 10, base_y - h + 10, x + 110 + 10, base_y + 10), 18, fill=(0, 0, 0, 120))
+            d.rounded_rectangle((x - 110, base_y - h, x + 110, base_y), 18, fill=cols[k], outline=INK, width=6)
+            d.text((x, base_y + 44), names[k], font=font(BOLD, 40), fill=WHITE, anchor='mm')
+        if u > 0.6:
+            a = int(255 * ease((u - 0.6) / 0.4))
+            x = 0.68 * W
+            yy = base_y - full * (1 - drop) - 70
+            img = stroke_text(f'-{int(round(drop * 100))}%', 120, GOLD + (a,), INK + (a,))
+            out.alpha_composite(img, (int(x - img.width / 2), int(yy - img.height / 2)))
+        d.text((W / 2, base_y + 100), p.get('source', 'LINKED · 196 STUDIES · 30M PEOPLE'), font=font(BOLD, 34), fill=(170, 175, 200), anchor='mm')
+        return None
+
+
+# ------------------------------------------------------------------ frames
+SCENES = FIG.Scenes()
+INSIDE = Inside()
+
+
+def draw_set(out, s, t, lt, plan):
+    scene = s.get('scene', 'street')
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+    p = dict(s)
+    p['dur'] = s['dur']
+    fn = getattr(INSIDE, scene, None) if scene in ('vessel', 'muscle', 'brain', 'calendar', 'bars') else None
+    if fn:
+        if scene == 'calendar':
+            p.setdefault('from', s['prev_day'] if s['prev_day'] != s['day'] else s['day'] - 1)
+            p.setdefault('upto', s['day'])
+            fn(layer, t, lt, p, plan.days)
+        else:
+            fn(layer, t, lt, p)
+    else:
+        if scene == 'xray':
+            p.setdefault('labels', [])
+        SCENES.draw(layer, scene, t, lt, p)
+    z = 1.0 + (float(s.get('zoom', 1.07)) - 1.0) * ease(lt / max(0.3, s['dur']))
+    if s['index'] and lt < 0.12:
+        z *= 1.0 + 0.09 * (1 - ease(lt / 0.12))
+    if s.get('tone') == 'pain' and lt < 0.35:          # a short shake on the hard part
+        k = 1 - lt / 0.35
+        ox, oy = 12 * k * math.sin(lt * 90), 9 * k * math.cos(lt * 77)
+    else:
+        ox = oy = 0
+    if z > 1.001 or ox or oy:
+        cw, ch = W / z, H / z
+        fx, fy = float(s.get('fx', 0.5)), float(s.get('fy', 0.5))
+        x0, y0 = (W - cw) * fx + ox, (H - ch) * fy + oy
+        x0, y0 = min(max(0, x0), W - cw), min(max(0, y0), H - ch)
+        layer = layer.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    out.alpha_composite(layer)
+
+
+def render_frame(args):
+    brief, n, frames_dir = args[:3]
+    clean = args[3] if len(args) > 3 else None
+    plan = Plan(brief)
+    t = n / FPS if clean is None else clean[0]
+    s = plan.shot_at(t)
+    lt = t - s['t']
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+    report = {}
+    draw_set(out, s, t, lt, plan)
+    if clean is not None:                       # a thumbnail's source: the set alone
+        out.convert('RGB').save(clean[1])
+        return report
+    # a soft dark band behind the top so the HUD and the words always read
+    top = Image.new('RGBA', (W, int(0.40 * H)), (0, 0, 0, 0))
+    td = ImageDraw.Draw(top)
+    for yy in range(top.height):
+        td.line((0, yy, W, yy), fill=(0, 0, 0, int(120 * (1 - yy / top.height) ** 1.6)))
+    out.alpha_composite(top)
+    draw_hud(out, plan, s, t, report)
+    draw_words(out, s, lt, s['index'] == 0, report)
+    if s['index'] and lt < 0.08:
+        a = 190 if s.get('flash') else 70
+        out.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(a * (1 - lt / 0.08)))))
+    out.convert('RGB').save(os.path.join(frames_dir, f'frame-{n + 1:05d}.png'))
+    return report
+
+
+# ------------------------------------------------------------------ music
+SR = 48000
+
+
+def music(plan, path):
+    """Our own 140 BPM drive: kick on every beat, a clap on 2 and 4, off-beat hats,
+    an A minor sub bass and a saw stab that opens up by day 30, a riser into day 100,
+    a hit on every new day, and a hard stop on the last downbeat (the loop point)."""
+    N = int(SR * plan.end)
+    t = np.arange(N) / SR
+    rng = np.random.default_rng(7)
+    beat = plan.beat
+
+    def env(start, attack, decay):
+        e = np.zeros(N)
+        i0 = max(0, min(N, int(start * SR)))
+        u = t[i0:] - start
+        e[i0:] = np.minimum(1, u / attack) * np.exp(-u / decay)
+        return e
+
+    def noise_band(lo, hi):
+        x = rng.standard_normal(N)
+        X = np.fft.rfft(x)
+        f = np.fft.rfftfreq(N, 1 / SR)
+        X[(f < lo) | (f > hi)] = 0
+        y = np.fft.irfft(X, N)
+        return y / (np.abs(y).max() + 1e-9)
+
+    hat_n, clap_n, air = noise_band(7000, 14000), noise_band(900, 5000), noise_band(400, 9000)
+    out = np.zeros(N)
+    bass_notes = [55.0, 55.0, 43.65, 43.65, 65.41, 65.41, 49.0, 49.0]   # A F C G, two bars each... per beat pairs
+    chords = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7)]
+    k = 0
+    x = 0.0
+    full_from = None
+    for s in plan.shots:
+        if s['day'] >= 7 and full_from is None:
+            full_from = s['t']
+    full_from = full_from if full_from is not None else 0.0
+    while x < plan.end - 1e-6:
+        ph = 2 * np.pi * np.cumsum(45 + 120 * np.exp(-np.maximum(0, t - x) / 0.03)) / SR
+        out += 0.55 * np.sin(ph) * env(x, 0.002, 0.18)
+        if k % 2 == 1:
+            out += 0.22 * clap_n * env(x, 0.001, 0.07)
+        out += 0.07 * hat_n * env(x + beat / 2, 0.001, 0.035)
+        if x >= full_from:
+            out += 0.04 * hat_n * env(x + beat / 4, 0.001, 0.02) + 0.04 * hat_n * env(x + 3 * beat / 4, 0.001, 0.02)
+        f = bass_notes[(k // 2) % 8]
+        for h in (0, 0.5):
+            w = x + h * beat
+            seg = (t >= w) & (t < w + beat * 0.45)
+            out[seg] += 0.20 * np.tanh(2.5 * np.sin(2 * np.pi * f * (t[seg] - w))) * np.exp(-(t[seg] - w) / 0.25)
+        if k % 4 == 0:                                      # a saw stab, brighter after day 7
+            ch = chords[(k // 8) % 4]
+            g = 0.05 if x < full_from else 0.08
+            for fr in ch:
+                seg = (t >= x) & (t < x + beat * 1.6)
+                tt = t[seg] - x
+                saw = 2 * ((fr * tt) % 1) - 1
+                out[seg] += g * saw * np.exp(-tt / 0.35)
+        x += beat
+        k += 1
+    # a hit and a sub drop on each new day, a whoosh on every cut
+    for s in plan.shots:
+        if s['index'] and s['day'] != s['prev_day']:
+            ph = 2 * np.pi * np.cumsum(38 + 90 * np.exp(-np.maximum(0, t - s['t']) / 0.08)) / SR
+            out += 0.45 * np.sin(ph) * env(s['t'], 0.002, 0.45)
+            out += 0.12 * air * env(s['t'], 0.002, 0.25)
+        elif s['index']:
+            out += 0.05 * air * env(s['t'] - 0.04, 0.03, 0.08)
+        if s.get('sfx') == 'heart':                         # two thumps a beat
+            for d0 in np.arange(0, s['dur'], beat / 1.2):
+                for dd, gg in ((0, 1.0), (0.16, 0.6)):
+                    w = s['t'] + d0 + dd
+                    ph = 2 * np.pi * np.cumsum(50 + 25 * np.exp(-np.maximum(0, t - w) / 0.05)) / SR
+                    out += 0.35 * gg * np.sin(ph) * env(w, 0.003, 0.14)
+    last = [s for s in plan.shots if s['day'] >= plan.days]
+    if last:                                                # a riser into the final day
+        a = last[0]['t']
+        seg = (t > a - 2.2) & (t < a)
+        u = (t[seg] - (a - 2.2)) / 2.2
+        out[seg] += 0.10 * air[seg] * u ** 2 + 0.06 * np.sin(2 * np.pi * (300 + 1500 * u ** 2) * t[seg]) * u ** 2
+    out[-int(0.006 * SR):] *= np.linspace(1, 0, int(0.006 * SR))   # the hard stop
+    out /= np.abs(out).max() * 1.05
+    pcm = (np.repeat(out[:, None], 2, axis=1) * 32767).astype(np.int16)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+
+
+# ------------------------------------------------------------------ main
+def kit_brief(brief, plan):
+    """The shots as beats, so kit.py can write the .srt, the kit and the thumbnails."""
+    beats = []
+    for s in plan.shots:
+        role = 'hook' if s['index'] == 0 else ('payoff' if s['index'] == len(plan.shots) - 1 else 'reveal')
+        beats.append({'role': role, 'narration': s['text'].replace('/', ' ')})
+    out = json.loads(json.dumps({k: v for k, v in brief.items() if k != 'habit'}))
+    out['beats'] = beats
+    return out
+
+
+def main(brief_path, work):
+    brief = json.load(open(brief_path))
+    plan = Plan(brief)
+    frames_dir = os.path.join(work, 'frames')
+    os.makedirs(frames_dir, exist_ok=True)
+    for name in os.listdir(frames_dir):
+        if name.startswith('frame-') and name.endswith('.png'):
+            os.remove(os.path.join(frames_dir, name))
+    count = int(round(plan.end * FPS))
+    with Pool(int(os.environ.get('JOBS', os.cpu_count() or 2))) as pool:
+        reports = pool.map(render_frame, [(brief, n, frames_dir) for n in range(count)], chunksize=4)
+    music(plan, os.path.join(work, 'music.wav'))
+    kb = kit_brief(brief, plan)
+    for k, spec in enumerate(kb.get('publish', {}).get('thumbnails', [])):
+        if spec.get('clean') and 'at' in spec:
+            path = os.path.abspath(os.path.join(work, f'thumbsrc-{k + 1}.png'))
+            render_frame((brief, 0, frames_dir, (float(spec['at']), path)))
+            spec['frame'] = path
+    issues = []
+    text_px = min(r.get('textPx', 999) for r in reports)
+    words_bottom = max(r.get('wordsBottom', 0) for r in reports)
+    if words_bottom > 0.40:
+        issues.append({'kind': 'overlap', 'text': f'big words reach {words_bottom:.2f}H: keep shots to 1-3 words'})
+    for s in plan.shots:
+        n = len(s['text'].replace('/', ' ').split())
+        if n > 4:
+            issues.append({'kind': 'words', 'text': f'shot {s["index"] + 1} "{s["text"]}" has {n} words: keep 1-4'})
+        if s['dur'] > 1.8:
+            issues.append({'kind': 'still', 'text': f'shot {s["index"] + 1} lasts {s["dur"]:.1f}s: cut within 1.8s'})
+    first = plan.shots[0]
+    timeline = {
+        'look': 'kinetic', 'end': plan.end, 'bpm': plan.bpm,
+        'beats': [s['t'] for s in plan.shots],
+        'shots': [{k: s[k] for k in ('t', 't_end', 'text', 'tone', 'day', 'scene') if k in s} for s in plan.shots],
+        'captions': [[s['t'], s['t_end'], s['text'].replace('/', ' ')] for s in plan.shots],
+        'layout': {'issues': issues, 'smallestTextPx': min(text_px, 34),
+                   'opening': {'hook': first['text'], 'hookTextPx': text_px}},
+    }
+    with open(os.path.join(work, 'timeline.json'), 'w') as fh:
+        json.dump(timeline, fh, indent=1)
+    with open(os.path.join(work, 'kit-brief.json'), 'w') as fh:
+        json.dump(kb, fh, indent=1)
+    print(json.dumps({'frames': count, 'seconds': round(plan.end, 3), 'shots': len(plan.shots), 'issues': issues}))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3:
+        print(__doc__)
+        sys.exit(1)
+    main(sys.argv[1], sys.argv[2])
