@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // series-check.mjs — does a run of briefs, in publishing order, mix its topics the
 // way the Shorts lessons ask (docs/retention-rules.md, shotcraft/retention-rules.json
-// "series")? Each brief may carry "series": {"kind": "battle|border|curiosity|...",
+// "series") and does each brief say its own words, not another's (reused content,
+// docs/retention-rules.md "Ba loại kẹt view")? Each brief may carry "series": {"kind": "battle|border|curiosity|...",
 // "era": "ancient|medieval|early-modern|modern", "subject": "Rome", "lang": "en"}.
 //   node tools/series-check.mjs a.json b.json c.json
 // Prints one line per problem and exits 1 when there is any.
@@ -11,6 +12,20 @@ import { fileURLToPath } from 'node:url';
 import { loadRetentionRules } from './retention-rules.mjs';
 
 const norm = (value) => String(value ?? '').trim().toLowerCase();
+
+// Everything the voice says in a brief, as one lower-case word list.
+export function spoken(brief) {
+  const beats = brief.beats || brief.scenes || [];
+  return beats.map((beat) => `${beat.narration || ''} ${beat.ask || ''}`).join(' ')
+    .toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+}
+
+// Every run of n words in a row, so two scripts that share one can be caught.
+export function wordRuns(words, n) {
+  const runs = new Set();
+  for (let i = 0; i + n <= words.length; i += 1) runs.add(words.slice(i, i + n).join(' '));
+  return runs;
+}
 
 // Problems with the order of a series, as plain sentences; [] means it mixes well.
 export function checkSeries(briefs, rules = loadRetentionRules()) {
@@ -34,6 +49,14 @@ export function checkSeries(briefs, rules = loadRetentionRules()) {
     run = items[i].kind && norm(items[i].kind) === norm(items[i - 1].kind) ? run + 1 : 1;
     if (run === cfg.maxSameKindInRow + 1) {
       issues.push(`${items[i].name} makes ${run} ${items[i].kind}s in a row: alternate battles, borders and curiosities.`);
+    }
+  }
+  const run8 = cfg.maxSharedWords ?? 8;
+  const said = briefs.map((brief, i) => ({ name: items[i].name, grams: wordRuns(spoken(brief), run8) }));
+  for (let i = 0; i < said.length; i += 1) {
+    for (let j = i + 1; j < said.length; j += 1) {
+      const shared = [...said[j].grams].find((g) => said[i].grams.has(g));
+      if (shared) issues.push(`${said[j].name} repeats ${run8}+ words of ${said[i].name} ("${shared}…"): write it fresh, reused wording reads as reused content.`);
     }
   }
   const langs = [...new Set(items.map((item) => norm(item.lang)).filter(Boolean))];

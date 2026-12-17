@@ -24,11 +24,12 @@ import { loadQualityConfig } from './quality-config.mjs';
 import { checkBriefRetention, checkOpening, checkVisual, genreOf, loadRetentionRules, promptRules, wordCount } from './retention-rules.mjs';
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
-export const AREAS = ['hook', 'opening', 'escalation', 'twist', 'ending', 'clarity'];
+export const AREAS = ['idea', 'hook', 'opening', 'escalation', 'twist', 'ending', 'clarity'];
 export const TEXT_FIELDS = ['narration', 'title', 'hook', 'premise', 'publishTitle', 'thumbnail'];
 const FIELDS = [...TEXT_FIELDS, 'events'];
 
 const AREA_TEXT = {
+  idea: 'the topic and the angle: a stranger in the feed would stop for this idea, and this take is not the same video other channels already made on it (a new angle, a format brought over from another niche for the first time, or the fact most versions skip); a copy of a viral script scores 0',
   hook: 'the first sentence: a paradox, question or flat rule in at most 10 words that makes a scroller stop',
   opening: 'frame 0 and the first second: the hook card text (comic.hook), what the first beat shows at once, nothing to wait for',
   escalation: 'each beat raises the stakes over the last; no beat repeats or stalls; one fact per beat',

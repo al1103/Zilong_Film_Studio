@@ -94,6 +94,7 @@
   },
   "series": {
     "maxSameKindInRow": 2,
+    "maxSharedWords": 8,
     "kinds": ["battle", "border", "curiosity"]
   },
   "genres": {
