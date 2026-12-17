@@ -33,6 +33,20 @@ The picture, 1080x1920 at 30 fps:
     past as the camera zooms out by tens. "gauge" events grow it to a fold count
     ({"do": "gauge", "to": 23, "at": 0.2, "until": 1.6}; "from" restarts it);
   - "strip": a paper strip that keeps getting longer, for "it needs more paper";
+  - explainer props (docs/explainer.md, drawn by props.py): "prop" puts an
+    everyday object on screen ({"do": "prop", "prop": "phone" | "satellite" |
+    "clock" | "earth", "x": 0.5, "y": 0.48, "size": 0.3, "label": "...",
+    "bob": true, "drift": {"at": 1, "until": 4, "to": 1}}; x, y are the centre as
+    a share of the frame, size the width as a share of the frame width); "ring"
+    draws a circle growing to "r" around a point ("pulse": true repeats it, for
+    a signal); "beam" a dashed line "from" one point "to" another with a pulse
+    running along it; "versus" two panels side by side, each with a clock and a
+    read-out, for a test the viewer guesses ("ahead": "left" | "right" names the
+    winner and counts its "result" up). Props stay until their "until" or the
+    end of their beat;
+  - a step rail at the top when the brief has "explainer.steps" and beats carry
+    "step": the current step big in the accent colour, the done ones ticked, the
+    next ones small and grey;
   - captions low centre, white on an ink pill, and the hook card on frame 0.
 Needs Pillow.
 """
@@ -43,6 +57,9 @@ import sys
 from multiprocessing import Pool
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import props as PROPS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, 'fonts')
@@ -68,8 +85,18 @@ MARK_RIGHT = 0.86
 HOOK_SIZE, HOOK_MIN = 150, 96
 STAMP_SIZE, NUMBER_SIZE = 150, 170
 SAFE_BOTTOM, SAFE_RIGHT, RAIL = 0.8, 0.88, (0.45, 0.85)
+STEP_Y = 0.07                               # the step rail of an explainer
+VS_TOP, VS_BOTTOM = 0.31, 0.665             # the two panels of a "versus" test
+ACCENT = (235, 64, 64)
+ACCENT_ON = {'coral': (24, 24, 36)}         # the accent on a background of the same colour
 METRE = 1e-4                                # one sheet: a tenth of a millimetre
 
+
+
+def caps(text):
+    """Upper-case for cards and thumbnails, but keep micro units: "µs".upper() is "ΜS"."""
+    # a unit written after the micro sign stays as written: "38 µs" -> "38 µs", not "38 µS" (siemens)
+    return ' '.join(w if w.startswith('\u00b5') else w.upper() for w in str(text).split(' '))
 
 def font(name, size):
     return ImageFont.truetype(os.path.join(FONTS, name), int(size))
@@ -156,6 +183,9 @@ class Film:
                 self.enter[i] = 'tear'
         self.events.sort(key=lambda e: e['t'])
         self.cards = self.card_plan()
+        self.props = self.prop_plan()
+        self.step_names = list((brief.get('explainer') or {}).get('steps') or [])
+        self.step = [int(b['step']) if isinstance(b.get('step'), int) and b['step'] > 0 else 0 for b in beats]
         self.marks = [dict(m) for m in comic.get('marks', [])]
         self.fold_plan()
         self.captions = self.caption_times(chunks)
@@ -241,6 +271,17 @@ class Film:
             nxt = next((c['t'] for c in cards[n + 1:] if c['beat'] == e['beat'] and c['slot'] == e['slot']), beat_end)
             e['t_end'] = min(e.get('t_end', nxt), nxt, beat_end)
         return cards
+
+    def prop_plan(self):
+        """Explainer props stay until their own "until" or the end of their beat."""
+        out = []
+        for e in self.events:
+            if e['do'] not in ('prop', 'ring', 'beam', 'versus'):
+                continue
+            beat_end = self.seg[e['beat'] + 1] if e['beat'] + 1 < len(self.seg) else self.end
+            e['t_end'] = min(e.get('t_end', beat_end), beat_end)
+            out.append(e)
+        return out
 
     def fold_plan(self):
         """The fold count over time, sampled per frame, and the camera's scale
@@ -333,8 +374,8 @@ class Film:
             bw, bh = int(tw + 90), int(f.size * 1.12 + (fs.size * 1.5 if sub else 0) + 60)
             fill, ink = WHITE, INK
         elif kind == 'stamp':
-            f = fit(text.upper(), BLACK, STAMP_SIZE + (10 if plain else 0), width - 110, 90)
-            text = text.upper()
+            f = fit(caps(text), BLACK, STAMP_SIZE + (10 if plain else 0), width - 110, 90)
+            text = caps(text)
             fs, sub = None, None
             bw, bh = int(text_w(text, f) + 80), int(f.size * 1.2 + 40)
             fill, ink = INK, WHITE
@@ -474,6 +515,197 @@ class Film:
         d.text((0.07 * W + text_w('FOLDS', fl) + 30, 0.055 * H + 66), str(k), font=fnum, fill=WHITE,
                anchor='ls', stroke_width=8, stroke_fill=INK)
 
+    # ------------------------------------------------------------ explainer props
+    def prop_sprite(self, e, t):
+        kind = e.get('prop', 'phone')
+        size = float(e.get('size', 0.3)) * W
+        lt = t - e['t']
+        if kind == 'phone':
+            drift = 0.0
+            dr = e.get('drift')
+            if dr:
+                a, b = self.B[e['beat']] + float(dr.get('at', 0)), self.B[e['beat']] + float(dr.get('until', 3))
+                drift = float(dr.get('to', 1)) * ease((t - a) / max(0.1, b - a))
+            return PROPS.phone(size, lt, drift, truth=bool(dr))
+        if kind == 'satellite':
+            return PROPS.satellite(size, lt + e['seed'] * 0.37)
+        if kind == 'clock':
+            return PROPS.clock(size / 2, lt, float(e.get('rate', 1)))
+        key = ('earth', int(size))
+        if key not in self._cache:
+            self._cache[key] = PROPS.earth(size)
+        return self._cache[key]
+
+    def pop(self, e, t):
+        """Scale and alpha for a prop: pops in with a little overshoot, shrinks away."""
+        dt = t - e['t']
+        s = 0.55 + 0.45 * ease(dt / 0.16) + (spring(dt - 0.16, 0.3, 0.08, 2.5) if dt > 0.16 else 0)
+        a = 1.0
+        left = e['t_end'] - t
+        if left < 0.15:
+            a = max(0.0, left / 0.15)
+            s *= 0.85 + 0.15 * a
+        return s, a
+
+    def put(self, out, spr, cx, cy, s=1.0, a=1.0):
+        if abs(s - 1) > 1e-3:
+            spr = spr.resize((max(1, int(spr.width * s)), max(1, int(spr.height * s))), Image.BICUBIC)
+        if a < 1:
+            spr = spr.copy()
+            spr.putalpha(spr.getchannel('A').point(lambda v: int(v * a)))
+        out.alpha_composite(spr, (int(cx - spr.width / 2), int(cy - spr.height / 2)))
+
+    def chip(self, out, text, cx, cy, size=42, fill=INK, ink=WHITE):
+        f = font(BOLD, size)
+        tw = text_w(text, f)
+        d = ImageDraw.Draw(out)
+        d.rounded_rectangle((cx - tw / 2 - 24, cy - size * 0.85, cx + tw / 2 + 24, cy + size * 0.85), int(size * 0.8), fill=fill)
+        d.text((cx, cy), text, font=f, fill=ink, anchor='mm')
+
+    def prop_box(self, e):
+        """Where a prop sits at rest (x0, y0, x1, y1), for the layout check."""
+        if e['do'] == 'versus':
+            return 0.07 * W, VS_TOP * H, 0.87 * W, VS_BOTTOM * H
+        x, y = float(e.get('x', 0.5)) * W, float(e.get('y', 0.48)) * H
+        if e['do'] == 'ring':
+            r = float(e.get('r', 0.2)) * W
+            return x - r, y - r, x + r, y + r
+        if e['do'] == 'beam':
+            (ax, ay), (bx, by) = e.get('from', [0.3, 0.3]), e.get('to', [0.6, 0.6])
+            return min(ax, bx) * W, min(ay, by) * H, max(ax, bx) * W, max(ay, by) * H
+        size = float(e.get('size', 0.3)) * W
+        hgt = {'phone': 1.92, 'satellite': 0.62, 'clock': 1.0, 'earth': 0.34}.get(e.get('prop', 'phone'), 1.0) * size
+        y1 = y + hgt / 2 + (70 if e.get('label') else 0)
+        return x - size / 2, y - hgt / 2, x + size / 2, y1
+
+    def draw_props(self, out, t, bg):
+        ink_on = INK if lum(bg) > 90 else WHITE
+        for e in self.props:
+            if not (e['t'] <= t < e['t_end']):
+                continue
+            s, a = self.pop(e, t)
+            x, y = float(e.get('x', 0.5)) * W, float(e.get('y', 0.48)) * H
+            if e['do'] == 'prop':
+                if e.get('bob'):
+                    y += 10 * math.sin(2 * math.pi * t / 2.6 + e['seed'])
+                spr = self.prop_sprite(e, t)
+                self.put(out, spr, x, y, s, a)
+                if e.get('label') and a > 0.5:
+                    self.chip(out, str(e['label']), x, y + spr.height / 2 + 34, 40,
+                              *((INK, WHITE) if lum(bg) > 90 else (WHITE, INK)))
+            elif e['do'] == 'ring':
+                r = float(e.get('r', 0.2)) * W
+                d = ImageDraw.Draw(out)
+                col = tuple(e.get('colour', ink_on))
+                if e.get('pulse'):
+                    for k in range(3):
+                        ph = ((t - e['t']) / 1.2 + k / 3) % 1
+                        rr = r * (0.15 + 0.85 * ph)
+                        layer = Image.new('RGBA', out.size, (0, 0, 0, 0))
+                        ImageDraw.Draw(layer).ellipse((x - rr, y - rr, x + rr, y + rr), outline=col + (int(220 * (1 - ph) * a),), width=7)
+                        out.alpha_composite(layer)
+                else:
+                    rr = r * ease((t - e['t']) / float(e.get('grow', 0.8)))
+                    if rr > 4:
+                        d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=col, width=8)
+            elif e['do'] == 'beam':
+                (ax, ay), (bx, by) = e.get('from', [0.3, 0.3]), e.get('to', [0.6, 0.6])
+                ax, ay, bx, by = ax * W, ay * H, bx * W, by * H
+                d = ImageDraw.Draw(out)
+                n = int(math.hypot(bx - ax, by - ay) / 36)
+                for k in range(n):
+                    u0, u1 = k / n, (k + 0.55) / n
+                    d.line((ax + (bx - ax) * u0, ay + (by - ay) * u0, ax + (bx - ax) * u1, ay + (by - ay) * u1),
+                           fill=(255, 214, 80), width=8)
+                u = ((t - e['t']) / float(e.get('period', 1.2))) % 1
+                px, py = ax + (bx - ax) * u, ay + (by - ay) * u
+                d.ellipse((px - 22, py - 22, px + 22, py + 22), fill=(255, 236, 140), outline=INK, width=5)
+            elif e['do'] == 'versus':
+                self.draw_versus(out, e, t)
+
+    def draw_versus(self, out, e, t):
+        dt = t - e['t']
+        slide = 1 - ease(dt / 0.3)
+        d = ImageDraw.Draw(out)
+        top, bottom = VS_TOP * H, VS_BOTTOM * H
+        ahead = e.get('ahead')
+        win = ease((dt - float(e.get('reveal', 0.4))) / 1.2) if ahead else 0
+        for side, (x0, x1) in (('left', (0.07, 0.45)), ('right', (0.49, 0.87))):
+            off = (-1 if side == 'left' else 1) * slide * W * 0.6
+            x0, x1 = x0 * W + off, x1 * W + off
+            spec = e.get(side, {})
+            lead = ahead == side
+            edge = ACCENT if lead and win > 0 else INK
+            d.rounded_rectangle((x0 + 14, top + 14, x1 + 14, bottom + 14), 30, fill=(0, 0, 0, 120))
+            d.rounded_rectangle((x0, top, x1, bottom), 30, fill=WHITE, outline=edge, width=14 if lead and win > 0 else 8)
+            cx = (x0 + x1) / 2
+            fl = fit(caps(spec.get('label', '')), BLACK, 52, x1 - x0 - 50, 34)
+            d.text((cx, top + 62), caps(spec.get('label', '')), font=fl, fill=INK, anchor='mm')
+            self.put(out, PROPS.clock(0.135 * W, dt + (0.4 if side == 'right' else 0), accent=ACCENT if lead and win > 0 else None),
+                     cx, (top + bottom) / 2 + 10)
+            fr = font(BLACK, 72)
+            if ahead:
+                res = str(spec.get('result', '+0'))
+                num = ''.join(c for c in res if c.isdigit() or c == '.')
+                if lead and num:
+                    val = float(num) * win
+                    res = res.replace(num, f'{val:.0f}' if '.' not in num else f'{val:.1f}')
+                d.text((cx, bottom - 64), res, font=fr, fill=ACCENT if lead else (140, 140, 150), anchor='mm')
+            else:
+                bounce = 1 + spring(t - e['t'] - 0.5 - (0.15 if side == 'right' else 0), 0.3, 0.3, 2.5)
+                self.chip(out, '?', cx, bottom - 64, int(62 * bounce), ACCENT, WHITE)
+
+    def draw_steps(self, out, t, i):
+        """The step rail: every step in order, the current one big."""
+        if not self.step_names or not any(self.step):
+            return
+        first = next(k for k, s in enumerate(self.step) if s)
+        if i < first:
+            return
+        cur = self.step[i] or (len(self.step_names) + 1 if i > first else 1)
+        prev = self.step[i - 1] if i > 0 and self.step[i - 1] else (cur if i == first else len(self.step_names) + 1)
+        u = ease((t - self.seg[i]) / 0.35) if prev != cur else 1.0
+        n = len(self.step_names)
+        x0, x1, gap = 0.05 * W, 0.95 * W, 16
+        avail = x1 - x0 - gap * (n - 1)
+
+        def widths(c):
+            if 1 <= c <= n:
+                big = avail * (0.56 if n > 2 else 0.6)
+                small = (avail - big) / (n - 1) if n > 1 else 0
+                return [big if k + 1 == c else small for k in range(n)]
+            return [avail / n] * n
+        wa, wb = widths(prev), widths(cur)
+        ws = [a + (b - a) * u for a, b in zip(wa, wb)]
+        d = ImageDraw.Draw(out)
+        cy = STEP_Y * H
+        x = x0
+        for k, wdt in enumerate(ws):
+            num = k + 1
+            now = num == cur
+            hgt = 112 if now else 84
+            pop = 1 + (spring(t - self.seg[i] - 0.1, 0.3, 0.12, 2.5) if now and prev != cur else 0)
+            hh = hgt * pop
+            box = (x, cy - hh / 2, x + wdt, cy + hh / 2)
+            d.rounded_rectangle((box[0] + 8, box[1] + 8, box[2] + 8, box[3] + 8), 22, fill=(0, 0, 0, 110))
+            if now:
+                fill, ink = ACCENT_ON.get(self.kin[i].get('bg'), ACCENT), WHITE
+            elif num < cur:
+                fill, ink = INK, WHITE
+            else:
+                fill, ink = (214, 214, 222), (120, 120, 132)
+            d.rounded_rectangle(box, 22, fill=fill, outline=INK, width=5)
+            if now:
+                label = f'{num}  {caps(self.step_names[k])}'
+                f = fit(label, BLACK, 58, wdt - 40, 34)
+                d.text(((box[0] + box[2]) / 2, cy), label, font=f, fill=ink, anchor='mm')
+            elif num < cur:                      # a tick, drawn, so no font needs the glyph
+                cx = (box[0] + box[2]) / 2
+                d.line((cx - 20, cy + 2, cx - 6, cy + 16, cx + 22, cy - 16), fill=ink, width=9, joint='curve')
+            else:
+                d.text(((box[0] + box[2]) / 2, cy), str(num), font=font(BLACK, 46), fill=ink, anchor='mm')
+            x += wdt + gap
+
     def draw_strip(self, out, e, t):
         if not (e['t'] <= t < e.get('t_end', e['t'] + 3) + 1.2):
             return
@@ -515,7 +747,7 @@ class Film:
     def hook_sprite(self):
         key = ('hook',)
         if key not in self._cache:
-            words = self.hook['text'].upper().split()
+            words = caps(self.hook['text']).split()
             best = None
             for size in range(HOOK_SIZE, HOOK_MIN - 1, -6):
                 f = font(BLACK, size)
@@ -651,6 +883,8 @@ class Film:
             self.background(out, bg, t)
             if self.kin[i].get('stage') == 'gauge':
                 self.draw_gauge(out, n, t, bg)
+            self.draw_props(out, t, bg)
+            self.draw_steps(out, t, i)
         for e in self.events:
             if e['do'] == 'strip' and e['beat'] == i:
                 self.draw_strip(out, e, t)
@@ -697,6 +931,18 @@ class Film:
                 issues.append({'kind': 'bottom', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s reaches into the bottom zone'})
             if x1 / W > right and y1 / H > rail[0] and y0 / H < rail[1]:
                 issues.append({'kind': 'rail', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s runs under the button rail'})
+            if x0 < 0.03 * W or x1 > 0.97 * W:
+                issues.append({'kind': 'wide', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s is wider than the frame: shorten it'})
+        for e in self.props:
+            if e['do'] not in ('prop', 'versus'):    # rings and beams are thin lines that may leave the frame
+                continue
+            x0, y0, x1, y1 = self.prop_box(e)
+            card_bottom = max(card_bottom, y1 / H)
+            name = e.get('prop') or e['do']
+            if y1 / H > bottom:
+                issues.append({'kind': 'bottom', 'text': f'the {name} at {e["t"]:.1f}s reaches into the bottom zone'})
+            if name != 'earth' and x1 / W > right and y1 / H > rail[0] and y0 / H < rail[1]:   # the globe is a backdrop
+                issues.append({'kind': 'rail', 'text': f'the {name} at {e["t"]:.1f}s runs under the button rail'})
         for a, b, text in self.captions:
             f = fit(text, BOLD, CAPTION_SIZE, W * 0.80, 44)
             smallest.append(f.size)
@@ -725,6 +971,14 @@ class Film:
                                **({'t_end': e['t_end']} if 't_end' in e else {}), **({'big': True} if e.get('big') else {})})
             elif e['do'] in ('gauge', 'strip'):
                 events.append({'do': 'arrow', 'advance': True, 't': e['t'], 't_end': e.get('t_end', e['t'] + 1), 'beat': e['beat']})
+            elif e['do'] in ('prop', 'ring'):
+                events.append({'do': 'pin', 't': e['t'], 'beat': e['beat'], 'text': e.get('prop') or 'ring'})
+            elif e['do'] == 'versus':
+                events.append({'do': 'title', 't': e['t'], 'beat': e['beat'], 'text': 'versus'})
+                if e.get('ahead'):
+                    events.append({'do': 'stamp', 't': e['t'] + float(e.get('reveal', 0.4)) + 1.2, 'beat': e['beat'], 'text': 'ahead'})
+            elif e['do'] == 'beam':
+                events.append({'do': 'arrow', 'advance': True, 't': e['t'], 't_end': e['t'] + float(e.get('period', 1.2)), 'beat': e['beat']})
         for m in self.marks:
             for p in m.get('passes', []):
                 events.append({'do': 'pin', 't': p, 'beat': self.beat_at(p), 'text': m['text']})

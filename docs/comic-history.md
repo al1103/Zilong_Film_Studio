@@ -177,6 +177,14 @@ so no map and no puppets. Example: `examples/comic-history/paper-fold-moon.json`
   built for doubling (0.1 mm x 2^n); other quantities need a new stage in `kinetic.py`.
 - `strip` is a paper strip that keeps getting longer, with a line under it.
 - Everything sits in the phone's safe zone; the layout check in `timeline.json` covers it.
+- Explainer props (genre `explainer`, see [explainer.md](explainer.md)): `prop` draws a coded
+  object (`"prop": "phone" | "satellite" | "clock" | "earth"`, `x`, `y`, `size`, `label`,
+  `bob`; a phone's `drift: {at, until}` slides its dot off the road and marks the true spot),
+  `ring` sends waves from a point (`pulse`, or `grow` once to `r`), `beam` runs a dashed signal
+  `from` → `to`, and `versus` puts two panels side by side (`left`/`right` `{label, result}`,
+  `ahead` reveals the winner, whose result counts up). With `explainer.steps` a step rail at the
+  top shows which numbered step the beat is on (`step` per beat). `tools/comic-history/props.py`
+  draws the objects; example `examples/comic-history/gps-einstein.json`.
 
 ### Look: 3d
 

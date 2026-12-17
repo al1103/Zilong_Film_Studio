@@ -4,7 +4,7 @@
 // The result is checked by tools/analyze-brief.mjs; one corrected retry is
 // asked for if the analyzer rejects it.
 //
-// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story] [--no-review]
+// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer] [--no-review]
 // After writing, the retention reviewer (tools/review-script.mjs) reads the brief, fixes the
 // weak lines it names and leaves its feedback in <out>.review.md. --no-review or REVIEW=0 skips it.
 // Credentials: `ant auth login` or ANTHROPIC_API_KEY (read by the SDK; never
@@ -44,10 +44,10 @@ export function briefVocabulary() {
   };
 }
 
-export function briefSchema(vocab = briefVocabulary()) {
+export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {}) {
   const text = { type: 'string' };
   const list = { type: 'array', items: { type: 'string' } };
-  return {
+  const schema = {
     type: 'object',
     additionalProperties: false,
     required: ['premise', 'brief', 'beats', 'publish'],
@@ -95,11 +95,27 @@ export function briefSchema(vocab = briefVocabulary()) {
       },
     },
   };
+  if (genre === 'explainer') {
+    // docs/explainer.md: the object in hand, named steps, and per beat its step,
+    // the question it opens and whether it is the side-by-side test.
+    schema.required.push('explainer');
+    schema.properties.explainer = {
+      type: 'object',
+      additionalProperties: false,
+      required: ['object', 'steps'],
+      properties: { object: text, steps: list },
+    };
+    const beat = schema.properties.beats.items;
+    beat.required.push('step', 'ask', 'test');
+    Object.assign(beat.properties, { step: { type: 'integer' }, ask: text, test: { type: 'boolean' } });
+  }
+  return schema;
 }
 
 export function buildPrompt(title, { beats = 7, language, genre = 'history', rules: allRules = loadRetentionRules() } = {}) {
   const rules = rulesFor(genre, allRules);
   const story = rules.genre === 'story';
+  const explainer = rules.genre === 'explainer';
   const lang = language || narrationLanguage(title);
   const spoken = lang === 'vi' ? 'Vietnamese' : 'English';
   const [minWpm, maxWpm] = rules.narration.wordsPerMinute;
@@ -113,7 +129,9 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
     '',
     story
       ? 'Genre: story. It is a short piece of fiction built on one strange rule, told like a village tale.'
-      : 'Genre: history. It explains a real event, place or border; every fact must be true.',
+      : explainer
+        ? 'Genre: explainer. It explains how a real everyday object or mechanism works, starting from the object in hand; every fact must be true.'
+        : 'Genre: history. It explains a real event, place or border; every fact must be true.',
     '',
     'Follow the house retention rules (docs/retention-rules.md):',
     ...promptRules(allRules, rules.genre),
@@ -124,7 +142,14 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
     `- role: "hook" for beat 1, "payoff" for the last beat, exactly one "twist" between ${rules.twist.at[0] * 100}% and ${rules.twist.at[1] * 100}% of the narration, and "reveal" for the rest.`,
     story
       ? `- story: "proof" for the one early beat (before the twist) that proves the premise with a small concrete example, "human" for the later beat where a person has to live with the consequence, "none" for the rest.`
-      : '- story: "none" for every beat (history briefs do not use story tags).',
+      : '- story: "none" for every beat (history and explainer briefs do not use story tags).',
+    ...(explainer ? [
+      `- step: the number of the step this beat explains (0 for the hook and the payoff), counting up from 1 to ${rules.explainer?.steps?.[1] || 5}; the twist is the last step.`,
+      '- ask: the bigger question this beat opens for the next one, ending with "?"; "" for the last beat.',
+      '- test: true for the one beat that shows two results side by side for the viewer to guess, false for the rest.',
+      '',
+      'explainer: object (the everyday object the hook holds up, a few words) and steps (one or two words per step, in order).',
+    ] : []),
     `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
     `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the premise (as a paradox, a question or a flat statement of the rule); each reveal or twist is ${revealWords} words; ${story
       ? `the payoff ends on one short emotional line, at most ${rules.story?.closingMaxWords || 12} words, that recasts the opening.`
@@ -151,6 +176,9 @@ export function toScript(title, generated, { genre = 'history' } = {}) {
     id: `${String(index + 1).padStart(2, '0')}-${slugify(beat.title).slice(0, 32)}`,
     ...(beat.role ? { role: beat.role } : {}),
     ...(STORY_TAGS.includes(beat.story) ? { story: beat.story } : {}),
+    ...(Number.isInteger(beat.step) && beat.step > 0 ? { step: beat.step } : {}),
+    ...(beat.ask && String(beat.ask).trim() ? { ask: String(beat.ask).trim() } : {}),
+    ...(beat.test === true ? { test: true } : {}),
     title: beat.title.trim(),
     narration: beat.narration.trim(),
     focus: beat.focus.slice(0, 4),
@@ -164,6 +192,7 @@ export function toScript(title, generated, { genre = 'history' } = {}) {
     title,
     genre: GENRES.includes(genre) ? genre : 'history',
     ...(generated.premise ? { premise: generated.premise.trim() } : {}),
+    ...(generated.explainer ? { explainer: { object: generated.explainer.object.trim(), steps: generated.explainer.steps.map((step) => step.trim()) } } : {}),
     brief: { ...generated.brief, rhythm: 'vo', shot: 4, format: '9:16', vertical: true },
     beats,
     ...(generated.publish ? {
@@ -206,7 +235,7 @@ export async function generateBrief(title, { client, model = DEFAULT_MODEL, beat
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
     client = new Anthropic();
   }
-  const schema = briefSchema();
+  const schema = briefSchema(briefVocabulary(), { genre });
   const prompt = buildPrompt(title, { beats, language, genre });
   let messages = [{ role: 'user', content: prompt }];
   let lastError = '';
@@ -263,7 +292,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (args.includes('--no-review')) args.splice(args.indexOf('--no-review'), 1);
   const [title, outArg] = args;
   if (!title) {
-    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story] [--no-review]');
+    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer] [--no-review]');
     process.exit(1);
   }
   const out = outArg || path.join('out', 'briefs', `${slugify(title)}.json`);

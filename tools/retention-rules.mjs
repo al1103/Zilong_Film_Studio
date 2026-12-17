@@ -16,10 +16,12 @@ export function loadRetentionRules(file = RULES_PATH) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-// Three genres, each with its own rule profile on top of the shared layer:
-// "history" (history and geography Shorts, the default), "story" (fiction) and
-// "longform" (16:9 history films of 5-25 minutes, docs/longform.md).
-export const GENRES = ['history', 'story', 'longform'];
+// Four genres, each with its own rule profile on top of the shared layer:
+// "history" (history and geography Shorts, the default), "story" (fiction),
+// "longform" (16:9 history films of 5-25 minutes, docs/longform.md) and
+// "explainer" (science and hidden mechanisms: object in hand + a widening
+// question chain, docs/explainer.md).
+export const GENRES = ['history', 'story', 'longform', 'explainer'];
 export const genreOf = (script) => (GENRES.includes(script?.genre) ? script.genre : 'history');
 
 const isPlain = (value) => value && typeof value === 'object' && !Array.isArray(value);
@@ -110,6 +112,72 @@ export function checkBriefRetention(script, allRules = loadRetentionRules()) {
 
   if (rules.numbers?.compareFrom) issues.push(...missingComparisons(script, rules.numbers.compareFrom));
   if (rules.story?.required) issues.push(...checkStory(script, rules.story));
+  if (rules.explainer?.required) issues.push(...checkExplainer(script, rules.explainer));
+  return issues;
+}
+
+// The "explainer" genre (docs/explainer.md): the hook names an object in hand,
+// 3-5 numbered steps in order with the last one as the twist (the "final boss"),
+// a question chain where every beat but the last opens a question, and a visible
+// side-by-side test the viewer can guess before the answer.
+export function checkExplainer(script, explainer = {}) {
+  const beats = script?.beats || [];
+  const issues = [];
+  const info = script?.explainer || {};
+  const object = String(info.object || '').trim();
+  if (!object) issues.push('An explainer brief needs "explainer.object": the everyday object the hook holds up.');
+  else {
+    const hook = script?.comic?.hook;
+    const hookText = typeof hook === 'string' ? hook : hook?.text || '';
+    const said = keyWords(`${firstSentence(beats[0]?.narration)} ${hookText}`);
+    const objectKeys = keyWords(object);
+    if (objectKeys.size && ![...objectKeys].some((word) => said.has(word))) {
+      issues.push(`The hook should hold up the object: name "${object}" in its first sentence or on the hook card.`);
+    }
+  }
+
+  const [minSteps, maxSteps] = explainer.steps || [3, 5];
+  const stepped = beats.map((beat, i) => ({ i, step: Number(beat.step) })).filter((s) => Number.isInteger(s.step) && s.step > 0);
+  const count = stepped.length ? Math.max(...stepped.map((s) => s.step)) : 0;
+  if (count < minSteps || count > maxSteps) {
+    issues.push(`Number ${minSteps} to ${maxSteps} steps ("step": 1, 2, 3 on the beats; found ${count}).`);
+  }
+  let last = 0;
+  for (const { i, step } of stepped) {
+    if (step !== last && step !== last + 1) {
+      issues.push(`Beat ${i + 1} jumps to step ${step} after step ${last}: count the steps up one at a time.`);
+      break;
+    }
+    last = step;
+  }
+  if (Array.isArray(info.steps) && count && info.steps.length !== count) {
+    issues.push(`"explainer.steps" names ${info.steps.length} steps but the beats count ${count}.`);
+  }
+  const twist = beats.findIndex((beat) => beat.role === 'twist');
+  if (twist >= 0 && count && Number(beats[twist].step) !== count) {
+    issues.push(`The twist (beat ${twist + 1}) should be the last step (${count}), the final boss that overturns the first guess.`);
+  }
+
+  beats.forEach((beat, i) => {
+    const ask = String(beat.ask || '').trim();
+    if (i < beats.length - 1 && !/[?？]$/.test(ask)) {
+      issues.push(`Beat ${i + 1} needs an "ask": the bigger question it opens for the next beat, ending with "?".`);
+    }
+    if (i === beats.length - 1 && ask) issues.push('The last beat closes the question chain: leave its "ask" empty.');
+  });
+
+  const test = beats.findIndex((beat) => beat.test === true);
+  if (test < 0) issues.push('Tag one beat "test": true: the viewer\'s doubt turned into two results side by side.');
+  else if (twist >= 0 && test > twist) issues.push(`The test (beat ${test + 1}) should come before the twist or be the twist (beat ${twist + 1}).`);
+
+  if (beats.some((beat) => Array.isArray(beat.events))) {
+    if (beats[0] && !(beats[0].events || []).some((e) => e.do === 'prop')) {
+      issues.push('Beat 1 should show the object in hand from frame 0: add a "prop" event.');
+    }
+    if (test >= 0 && !(beats[test].events || []).some((e) => e.do === 'versus')) {
+      issues.push(`The test (beat ${test + 1}) should show both results in one frame: add a "versus" event.`);
+    }
+  }
   return issues;
 }
 
