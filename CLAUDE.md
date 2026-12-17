@@ -84,6 +84,13 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   thanh bước trên hình), bước cuối là twist, một phép thử cạnh nhau (`test`, event `versus`), kết quay về
   vật. Chỉ học cấu trúc, không chép nhân vật/thương hiệu/câu chốt kênh mẫu; phụ đề cháy vẫn giữ. Mặc định
   khác không đổi. Video đầu: `examples/comic-history/gps-einstein.json` (look kinetic, nhạc pulse).
+- **`challenge`** (thử thách N ngày; chủ repo 17/12 "học thêm 1 nghách làm video chủ đề 100 ngày" kèm
+  bản phân tích kênh 100 ngày): theo [docs/challenge.md](docs/challenge.md). Tùy chọn, mặc định không đổi.
+  Hook hứa việc nhỏ có số + số ngày (`challenge.daily`, `days`), HUD DAY x/N và tổng cộng dồn luôn trên
+  hình, 2–4 mốc ngày (`milestone`, event `calendar` gạch X), một beat `total`, `tone` tô màu phụ đề,
+  twist kiểm tra bằng chứng (event `curve`), kết quay về ngày 1, 30–60 s. Không chép nhân vật que, nhạc,
+  tiêu đề kênh mẫu; không hứa thay đổi cơ thể; không làm hàng loạt video thử thách gần giống nhau.
+  Video đầu: `examples/comic-history/steps-100-days.json` (look kinetic, nhạc pulse).
 - **Ba loại kẹt view** (chủ repo 17/12 "đọc và làm theo"): theo [docs/view-jail.md](docs/view-jail.md).
   Không chép kịch bản viral, không đăng cùng một kịch bản hai lần trên một kênh (bản 2D và 3D gấp giấy chỉ
   đăng một), giữ nhịp đăng đều; agent review chấm thêm mục `idea` (góc kể có khác các kênh khác không);
@@ -91,7 +98,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   thì thử niche bending. Không đưa số liệu quảng cáo của video gốc vào repo.
 - **Bóc tách video mẫu:** dùng rea-video trên máy chủ repo theo [docs/reference-breakdown.md](docs/reference-breakdown.md);
   kết quả (VIDEO.md, report) bỏ vào `docs/references/` làm tài liệu nền.
-- Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (giải thích: `--genre explainer`).
+- Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (giải thích: `--genre explainer`; thử thách N ngày: `--genre challenge`).
 - Bản phân tích gốc trong [docs/references/](docs/references/) (OverSimplified, GeoGlobeTales,
   `kenh-shorts-phan-tich.md`, `o-cai-lang-nay-kham-pha.md`, `oversimplified-cach-ve-tranh-chi-tiet.md`,
   `longform/` cho phim dài)

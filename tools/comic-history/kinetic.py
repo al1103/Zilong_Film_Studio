@@ -35,7 +35,7 @@ The picture, 1080x1920 at 30 fps:
   - "strip": a paper strip that keeps getting longer, for "it needs more paper";
   - explainer props (docs/explainer.md, drawn by props.py): "prop" puts an
     everyday object on screen ({"do": "prop", "prop": "phone" | "satellite" |
-    "clock" | "earth", "x": 0.5, "y": 0.48, "size": 0.3, "label": "...",
+    "clock" | "earth" | "pedometer", "x": 0.5, "y": 0.48, "size": 0.3, "label": "...",
     "bob": true, "drift": {"at": 1, "until": 4, "to": 1}}; x, y are the centre as
     a share of the frame, size the width as a share of the frame width); "ring"
     draws a circle growing to "r" around a point ("pulse": true repeats it, for
@@ -47,6 +47,17 @@ The picture, 1080x1920 at 30 fps:
   - a step rail at the top when the brief has "explainer.steps" and beats carry
     "step": the current step big in the accent colour, the done ones ticked, the
     next ones small and grey;
+  - the challenge lane (docs/challenge.md), when the brief has "challenge":
+    a live HUD top left, "DAY x/N" over the running count ("challenge.per" times
+    the day, in "challenge.unit"), counting up to each beat's "day" and back to
+    day 1 in the closing pull back; "calendar" crosses the days off a grid of N
+    with red X marks up to its "day" ({"do": "calendar", "day": 30, "at": 0.3,
+    "until": 2.4}), milestone days outlined in gold; "curve" draws a line chart
+    that grows point by point ({"do": "curve", "points": [[3500, 100, "100%"],
+    ...], "xRange": [2000, 12000], "yRange": [0, 110], "xLabel": "...", "yLabel": "...",
+    "ticks": [4000, 8000, 12000], "bands": [{"from": 6000, "to": 8000,
+    "text": "60+"}]}), for the evidence beat. A beat's "tone" (pain, mechanism,
+    reward) colours its captions red, cyan or gold;
   - captions low centre, white on an ink pill, and the hook card on frame 0.
 Needs Pillow.
 """
@@ -90,6 +101,10 @@ VS_TOP, VS_BOTTOM = 0.31, 0.665             # the two panels of a "versus" test
 ACCENT = (235, 64, 64)
 ACCENT_ON = {'coral': (24, 24, 36)}         # the accent on a background of the same colour
 METRE = 1e-4                                # one sheet: a tenth of a millimetre
+TONES = {'pain': (255, 92, 92), 'mechanism': (90, 220, 255), 'reward': (255, 205, 60)}
+GOLD = (255, 196, 40)
+HUD_X, HUD_Y = 0.06, 0.045                  # the challenge HUD, top left
+CAL_TOP, CAL_W = 0.295, 0.70                # the calendar grid of a challenge
 
 
 
@@ -187,6 +202,9 @@ class Film:
         self.step_names = list((brief.get('explainer') or {}).get('steps') or [])
         self.step = [int(b['step']) if isinstance(b.get('step'), int) and b['step'] > 0 else 0 for b in beats]
         self.marks = [dict(m) for m in comic.get('marks', [])]
+        self.challenge = brief.get('challenge') if isinstance(brief.get('challenge'), dict) else None
+        self.tone = [b.get('tone', 'neutral') for b in beats]
+        self.day_plan()
         self.fold_plan()
         self.captions = self.caption_times(chunks)
         hook = comic.get('hook')
@@ -276,12 +294,44 @@ class Film:
         """Explainer props stay until their own "until" or the end of their beat."""
         out = []
         for e in self.events:
-            if e['do'] not in ('prop', 'ring', 'beam', 'versus'):
+            if e['do'] not in ('prop', 'ring', 'beam', 'versus', 'calendar', 'curve'):
                 continue
             beat_end = self.seg[e['beat'] + 1] if e['beat'] + 1 < len(self.seg) else self.end
             e['t_end'] = min(e.get('t_end', beat_end), beat_end)
             out.append(e)
         return out
+
+    def day_plan(self):
+        """The challenge counter: for each beat, when the day count climbs from the
+        day the last beat reached to this beat's "day" (with its calendar when the
+        beat has one, else over the first part of its narration)."""
+        self.days = []
+        if not self.challenge:
+            return
+        prev = 1
+        for i, beat in enumerate(self.brief['beats']):
+            day = int(beat.get('day') or prev)
+            cal = next((e for e in self.events if e['beat'] == i and e['do'] == 'calendar'), None)
+            if cal:
+                a, b = cal['t'] + 0.15, cal.get('t_end', cal['t'] + 2.4) - 0.4
+            else:
+                a = self.B[i] + 0.1
+                b = a + max(0.6, min(2.2, 0.55 * self.vo[i]))
+            self.days.append((a, max(a + 0.3, b), prev, day))
+            prev = day
+
+    def day_at(self, t):
+        if not self.days:
+            return 0
+        val = self.days[0][2]
+        for a, b, d0, d1 in self.days:
+            if t < a:
+                break
+            val = d0 + (d1 - d0) * ease((t - a) / (b - a))
+        if self.pull and t > self.pull[0] + 0.3:      # the loop: back to day one
+            u = ease((t - self.pull[0] - 0.3) / 0.9)
+            val = val + (1 - val) * u
+        return max(1, int(round(val)))
 
     def fold_plan(self):
         """The fold count over time, sampled per frame, and the camera's scale
@@ -527,6 +577,11 @@ class Film:
                 a, b = self.B[e['beat']] + float(dr.get('at', 0)), self.B[e['beat']] + float(dr.get('until', 3))
                 drift = float(dr.get('to', 1)) * ease((t - a) / max(0.1, b - a))
             return PROPS.phone(size, lt, drift, truth=bool(dr))
+        if kind == 'pedometer':
+            c = e.get('count', {})
+            a, b = self.B[e['beat']] + float(c.get('at', 0)), self.B[e['beat']] + float(c.get('until', 2))
+            val = float(c.get('from', 0)) + (float(c.get('to', 0)) - float(c.get('from', 0))) * ease((t - a) / max(0.1, b - a))
+            return PROPS.pedometer(size, lt, round(val / 10) * 10, float(c.get('goal', 10000)), str(c.get('unit', 'steps')))
         if kind == 'satellite':
             return PROPS.satellite(size, lt + e['seed'] * 0.37)
         if kind == 'clock':
@@ -564,8 +619,11 @@ class Film:
 
     def prop_box(self, e):
         """Where a prop sits at rest (x0, y0, x1, y1), for the layout check."""
-        if e['do'] == 'versus':
+        if e['do'] in ('versus', 'curve'):
             return 0.07 * W, VS_TOP * H, 0.87 * W, VS_BOTTOM * H
+        if e['do'] == 'calendar':
+            _, _, _, _, x0, y0, gw, gh = self.cal_geom()
+            return x0 - 30, y0 - 30, x0 + gw + 30, y0 + gh + 30
         x, y = float(e.get('x', 0.5)) * W, float(e.get('y', 0.48)) * H
         if e['do'] == 'ring':
             r = float(e.get('r', 0.2)) * W
@@ -574,7 +632,7 @@ class Film:
             (ax, ay), (bx, by) = e.get('from', [0.3, 0.3]), e.get('to', [0.6, 0.6])
             return min(ax, bx) * W, min(ay, by) * H, max(ax, bx) * W, max(ay, by) * H
         size = float(e.get('size', 0.3)) * W
-        hgt = {'phone': 1.92, 'satellite': 0.62, 'clock': 1.0, 'earth': 0.34}.get(e.get('prop', 'phone'), 1.0) * size
+        hgt = {'phone': 1.92, 'pedometer': 1.92, 'satellite': 0.62, 'clock': 1.0, 'earth': 0.34}.get(e.get('prop', 'phone'), 1.0) * size
         y1 = y + hgt / 2 + (70 if e.get('label') else 0)
         return x - size / 2, y - hgt / 2, x + size / 2, y1
 
@@ -622,6 +680,165 @@ class Film:
                 d.ellipse((px - 22, py - 22, px + 22, py + 22), fill=(255, 236, 140), outline=INK, width=5)
             elif e['do'] == 'versus':
                 self.draw_versus(out, e, t)
+            elif e['do'] == 'calendar':
+                self.draw_calendar(out, e, t)
+            elif e['do'] == 'curve':
+                self.draw_curve(out, e, t)
+
+    def draw_hud(self, out, t):
+        """The challenge HUD, top left: DAY x/N over the running count."""
+        if not self.challenge:
+            return
+        day = self.day_at(t)
+        days = int(self.challenge.get('days', 100))
+        per = self.challenge.get('per')
+        unit = caps(str(self.challenge.get('unit', '')))
+        hits = [b for a, b, d0, d1 in self.days if d1 != d0 and d1 in self.milestones()]
+        pop = max([spring(t - b, 0.3, 0.22, 2.6) for b in hits if 0 <= t - b < 1] or [0])
+        x, y = HUD_X * W, HUD_Y * H
+        d = ImageDraw.Draw(out)
+        fl, fn, fs = font(BLACK, 46), font(BLACK, int(118 * (1 + pop))), font(BLACK, 54)
+        num = str(day)
+        total = f'{per * day:,} {unit}'.strip() if per else ''
+        ft = font(BLACK, 50)
+        w1 = text_w('DAY', fl) + 22 + text_w(num, fn) + 10 + text_w(f'/{days}', fs)
+        bw = max(w1, text_w(total, ft) if total else 0) + 60
+        bh = 150 + (74 if total else 0)
+        d.rounded_rectangle((x + 10, y + 10, x + bw + 10, y + bh + 10), 28, fill=(0, 0, 0, 110))
+        d.rounded_rectangle((x, y, x + bw, y + bh), 28, fill=INK, outline=WHITE, width=5)
+        base = y + 122
+        cx = x + 30
+        d.text((cx, base - 12), 'DAY', font=fl, fill=GOLD, anchor='ls')
+        cx += text_w('DAY', fl) + 22
+        d.text((cx, base), num, font=fn, fill=WHITE, anchor='ls')
+        cx += text_w(num, fn) + 10
+        d.text((cx, base - 4), f'/{days}', font=fs, fill=(150, 150, 165), anchor='ls')
+        if total:
+            d.text((x + 30, y + bh - 26), total, font=ft, fill=TONES['mechanism'], anchor='ls')
+
+    def milestones(self):
+        return [int(b['milestone']) for b in self.brief['beats'] if isinstance(b.get('milestone'), int) and b['milestone'] > 0]
+
+    def cal_geom(self):
+        days = int((self.challenge or {}).get('days', 100))
+        cols = 10 if days > 30 else 7
+        rows = math.ceil(days / cols)
+        cell = min(CAL_W * W / cols, (GROUND - CAL_TOP - 0.03) * H / rows)
+        gw, gh = cell * cols, cell * rows
+        x0 = W * 0.47 - gw / 2
+        return days, cols, rows, cell, x0, CAL_TOP * H + 0.03 * H, gw, gh
+
+    def calendar_times(self, e):
+        """When each newly crossed day gets its X: spread over the event."""
+        prev = 0
+        for f in self.events:
+            if f['do'] == 'calendar' and f['t'] < e['t']:
+                prev = max(prev, int(f.get('day', 0)))
+        day = int(e.get('day', prev))
+        a, b = e['t'] + 0.15, e.get('t_end', e['t'] + 2.4) - 0.4
+        n = max(1, day - prev)
+        return prev, day, [a + (b - a) * ease((k + 1) / n) for k in range(n)]
+
+    def draw_calendar(self, out, e, t):
+        days, cols, rows, cell, x0, y0, gw, gh = self.cal_geom()
+        prev, day, times = self.calendar_times(e)
+        s, a = self.pop(e, t)
+        if e.get('settled'):
+            s = 1.0
+        panel = Image.new('RGBA', (int(gw + 60), int(gh + 60)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(panel)
+        d.rounded_rectangle((0, 0, panel.width - 1, panel.height - 1), 26, fill=WHITE, outline=INK, width=8)
+        gold = set(self.milestones())
+        for k in range(days):
+            r, c = divmod(k, cols)
+            cx0, cy0 = 30 + c * cell, 30 + r * cell
+            box = (cx0 + 4, cy0 + 4, cx0 + cell - 4, cy0 + cell - 4)
+            num = k + 1
+            d.rounded_rectangle(box, 8, fill=(238, 236, 228), outline=GOLD if num in gold else (200, 198, 190), width=6 if num in gold else 2)
+            if num <= prev:
+                u = 1.0
+            elif num <= day:
+                at = times[num - prev - 1]
+                u = 0.0 if t < at else min(1.0, (t - at) / 0.12)
+            else:
+                u = 0.0
+            if u > 0:
+                m = cell * 0.2
+                ax, ay, bx, by = box[0] + m, box[1] + m, box[2] - m, box[3] - m
+                w = max(5, int(cell * 0.11))
+                d.line((ax, ay, ax + (bx - ax) * min(1, u * 2), ay + (by - ay) * min(1, u * 2)), fill=ACCENT, width=w)
+                if u > 0.5:
+                    v = (u - 0.5) * 2
+                    d.line((bx, ay, bx - (bx - ax) * v, ay + (by - ay) * v), fill=ACCENT, width=w)
+        self.put(out, panel, x0 + gw / 2, y0 + gh / 2, s, a)
+
+    def draw_curve(self, out, e, t):
+        s, a = self.pop(e, t)
+        if e.get('settled'):                     # the same chart carried on from the beat before
+            s = 1.0
+        x0, y0, x1, y1 = 0.07 * W, VS_TOP * H, 0.87 * W, VS_BOTTOM * H
+        panel = Image.new('RGBA', (int(x1 - x0), int(y1 - y0)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(panel)
+        pw, ph = panel.size
+        d.rounded_rectangle((0, 0, pw - 1, ph - 1), 30, fill=WHITE, outline=INK, width=8)
+        L, R, T, B = 110, pw - 50, 110, ph - 120
+        (xa, xb), (ya, yb) = e.get('xRange', [0, 1]), e.get('yRange', [0, 1])
+        X = lambda v: L + (R - L) * (v - xa) / (xb - xa)
+        Y = lambda v: B - (B - T) * (v - ya) / (yb - ya)
+        dt = t - e['t']
+        for k, band in enumerate(e.get('bands', [])):
+            u = ease((dt - float(band.get('at', 1.6 + 0.5 * k))) / 0.3)
+            if u <= 0:
+                continue
+            bx0, bx1 = X(band['from']), X(band['to'])
+            col = tuple(band.get('colour', TONES['reward'] if k else TONES['mechanism']))
+            layer = Image.new('RGBA', panel.size, (0, 0, 0, 0))
+            ImageDraw.Draw(layer).rectangle((bx0, T - 10, bx1, B), fill=col + (int(110 * u),))
+            panel.alpha_composite(layer)
+            label = caps(band.get('text', ''))
+            fb = fit(label, BLACK, 42, max(bx1 - bx0 + 120, 160), 30)
+            lx = min(max((bx0 + bx1) / 2, L + text_w(label, fb) / 2 + 10), R - text_w(label, fb) / 2 - 10)
+            ly = T + 30 + k * 62                  # one row per band, so neighbours never overlap
+            tw = text_w(label, fb)
+            d.rounded_rectangle((lx - tw / 2 - 14, ly - 27, lx + tw / 2 + 14, ly + 27), 14, fill=col + (255,), outline=INK, width=4)
+            d.text((lx, ly), label, font=fb, fill=INK, anchor='mm')
+        d.line((L, T - 10, L, B, R, B), fill=INK, width=6)
+        fa = font(BOLD, 40)
+        for v in e.get('ticks', []):
+            d.line((X(v), B, X(v), B + 14), fill=INK, width=5)
+            d.text((X(v), B + 40), f'{v / 1000:g}K' if v >= 1000 else str(v), font=fa, fill=INK, anchor='mm')
+        if e.get('xLabel'):
+            d.text(((L + R) / 2, ph - 34), caps(e['xLabel']), font=fit(caps(e['xLabel']), BOLD, 40, R - L, 30), fill=(90, 90, 105), anchor='mm')
+        if e.get('yLabel'):
+            lab = caps(e['yLabel'])
+            fy = fit(lab, BOLD, 40, B - T, 30)
+            tmp = Image.new('RGBA', (int(text_w(lab, fy) + 20), int(fy.size * 1.4)), (0, 0, 0, 0))
+            ImageDraw.Draw(tmp).text((tmp.width / 2, tmp.height / 2), lab, font=fy, fill=(90, 90, 105), anchor='mm')
+            tmp = tmp.rotate(90, expand=True)
+            panel.alpha_composite(tmp, (int(L / 2 - tmp.width / 2 - 6), int((T + B) / 2 - tmp.height / 2)))
+        pts = e.get('points', [])
+        grow = float(e.get('grow', 1.4))
+        u = max(0.0, min(1.0, (dt - float(e.get('delay', 0.25))) / grow)) * max(1, len(pts) - 1)
+        line = [(X(p[0]), Y(p[1])) for p in pts]
+        shown = line[:int(u) + 1]
+        if int(u) + 1 < len(line):
+            fr = u - int(u)
+            (ax, ay), (bx, by) = line[int(u)], line[int(u) + 1]
+            shown.append((ax + (bx - ax) * fr, ay + (by - ay) * fr))
+        if len(shown) > 1:
+            d.line(shown, fill=ACCENT, width=12, joint='curve')
+        fv = font(BLACK, 44)
+        for k, (px, py) in enumerate(line):
+            if k > u + 1e-6:
+                break
+            d.ellipse((px - 16, py - 16, px + 16, py + 16), fill=ACCENT, outline=INK, width=5)
+            label = pts[k][2] if len(pts[k]) > 2 else ''
+            if label:
+                tw = text_w(label, fv)
+                lx = min(max(px, L + tw / 2 + 20), R - tw / 2 - 10)
+                d.rounded_rectangle((lx - tw / 2 - 16, py - 92, lx + tw / 2 + 16, py - 36), 16, fill=INK)
+                d.text((lx, py - 64), label, font=fv, fill=WHITE, anchor='mm')
+        self.put(out, panel, (x0 + x1) / 2, (y0 + y1) / 2, s, a)
 
     def draw_versus(self, out, e, t):
         dt = t - e['t']
@@ -728,14 +945,15 @@ class Film:
     def caption(self, out, t):
         for a, b, text in self.captions:
             if a <= t < b:
-                key = ('cap', text)
+                ink = TONES.get(self.tone[self.beat_at(a + 0.01)], WHITE)
+                key = ('cap', text, ink)
                 if key not in self._cache:
                     f = fit(text, BOLD, CAPTION_SIZE, W * 0.80, 44)
                     tw = text_w(text, f)
                     img = Image.new('RGBA', (int(tw + 64), int(f.size * 1.75)), (0, 0, 0, 0))
                     dd = ImageDraw.Draw(img)
                     dd.rounded_rectangle((0, 0, img.width - 1, img.height - 1), img.height // 2, fill=INK + (235,))
-                    dd.text((img.width / 2, img.height / 2 + 2), text, font=f, fill=WHITE, anchor='mm')
+                    dd.text((img.width / 2, img.height / 2 + 2), text, font=f, fill=ink, anchor='mm')
                     self._cache[key] = (img, f.size)
                 img, _ = self._cache[key]
                 s = 1 + spring(t - a, 0.06, 0.08, 6)
@@ -885,6 +1103,7 @@ class Film:
                 self.draw_gauge(out, n, t, bg)
             self.draw_props(out, t, bg)
             self.draw_steps(out, t, i)
+            self.draw_hud(out, t)
         for e in self.events:
             if e['do'] == 'strip' and e['beat'] == i:
                 self.draw_strip(out, e, t)
@@ -934,7 +1153,7 @@ class Film:
             if x0 < 0.03 * W or x1 > 0.97 * W:
                 issues.append({'kind': 'wide', 'text': f'"{e.get("text")}" at {e["t"]:.1f}s is wider than the frame: shorten it'})
         for e in self.props:
-            if e['do'] not in ('prop', 'versus'):    # rings and beams are thin lines that may leave the frame
+            if e['do'] not in ('prop', 'versus', 'calendar', 'curve'):    # rings and beams are thin lines that may leave the frame
                 continue
             x0, y0, x1, y1 = self.prop_box(e)
             card_bottom = max(card_bottom, y1 / H)
@@ -977,6 +1196,12 @@ class Film:
                 events.append({'do': 'title', 't': e['t'], 'beat': e['beat'], 'text': 'versus'})
                 if e.get('ahead'):
                     events.append({'do': 'stamp', 't': e['t'] + float(e.get('reveal', 0.4)) + 1.2, 'beat': e['beat'], 'text': 'ahead'})
+            elif e['do'] == 'calendar':
+                _, _, times = self.calendar_times(e)
+                events.append({'do': 'tick', 't': e['t'], 'beat': e['beat'], 'times': times[::math.ceil(len(times) / 24)] if times else []})
+                events.append({'do': 'stamp', 't': (times[-1] if times else e['t']) + 0.15, 'beat': e['beat'], 'text': f"day {e.get('day')}"})
+            elif e['do'] == 'curve' and not e.get('settled'):
+                events.append({'do': 'arrow', 'advance': True, 't': e['t'] + 0.25, 't_end': e['t'] + 0.25 + float(e.get('grow', 1.4)), 'beat': e['beat']})
             elif e['do'] == 'beam':
                 events.append({'do': 'arrow', 'advance': True, 't': e['t'], 't_end': e['t'] + float(e.get('period', 1.2)), 'beat': e['beat']})
         for m in self.marks:

@@ -20,8 +20,9 @@ export function loadRetentionRules(file = RULES_PATH) {
 // "history" (history and geography Shorts, the default), "story" (fiction),
 // "longform" (16:9 history films of 5-25 minutes, docs/longform.md) and
 // "explainer" (science and hidden mechanisms: object in hand + a widening
-// question chain, docs/explainer.md).
-export const GENRES = ['history', 'story', 'longform', 'explainer'];
+// question chain, docs/explainer.md) and "challenge" (a small daily action kept
+// for N days, counted on screen day by day, docs/challenge.md).
+export const GENRES = ['history', 'story', 'longform', 'explainer', 'challenge'];
 export const genreOf = (script) => (GENRES.includes(script?.genre) ? script.genre : 'history');
 
 const isPlain = (value) => value && typeof value === 'object' && !Array.isArray(value);
@@ -113,8 +114,73 @@ export function checkBriefRetention(script, allRules = loadRetentionRules()) {
   if (rules.numbers?.compareFrom) issues.push(...missingComparisons(script, rules.numbers.compareFrom));
   if (rules.story?.required) issues.push(...checkStory(script, rules.story));
   if (rules.explainer?.required) issues.push(...checkExplainer(script, rules.explainer));
+  if (rules.challenge?.required) issues.push(...checkChallenge(script, rules.challenge));
   return issues;
 }
+
+// The "challenge" genre (docs/challenge.md, from the 100-day Shorts analysis): the
+// hook promises a small daily action and a number of days, the beats count the days
+// up ("day" on each beat) through 2-4 milestones to the last day, one beat shows the
+// running total, and the ending loops back to day one.
+export function checkChallenge(script, challenge = {}) {
+  const beats = script?.beats || [];
+  const issues = [];
+  const info = script?.challenge || {};
+  const daily = String(info.daily || '').trim();
+  const days = Number(info.days);
+  if (!daily) issues.push('A challenge brief needs "challenge.daily": the small action done every day ("10,000 steps").');
+  if (!Number.isInteger(days) || days < 2) issues.push('A challenge brief needs "challenge.days": how many days it runs (30, 100).');
+  if (daily && Number.isInteger(days)) {
+    const hook = script?.comic?.hook;
+    const hookText = typeof hook === 'string' ? hook : hook?.text || '';
+    const opening = `${firstSentence(beats[0]?.narration)} ${String(beats[0]?.narration || '').split(/(?<=[.!?])\s+/)[1] || ''} ${hookText}`;
+    const said = keyWords(opening);
+    const dailyKeys = keyWords(daily);
+    if (dailyKeys.size && ![...dailyKeys].some((word) => said.has(word))) {
+      issues.push(`The hook should promise the daily action: say "${daily}" in its first two sentences or on the hook card.`);
+    }
+    const digits = (text) => String(text).replace(/[,.]/g, '');
+    if (!digits(opening).includes(String(days)) && !new RegExp(`\\b${spelled(days)}\\b`, 'i').test(opening)) {
+      issues.push(`The hook should name the length of the challenge: "for ${days} days" in its first two sentences or on the hook card.`);
+    }
+  }
+  const dayed = beats.map((beat, i) => ({ i, day: Number(beat.day) })).filter((b) => Number.isInteger(b.day) && b.day > 0);
+  if (!dayed.length) issues.push('Give the beats a "day" (1 on the hook, then the day each beat reaches) so the counter on screen runs.');
+  let last = 0;
+  for (const { i, day } of dayed) {
+    if (day < last) {
+      issues.push(`Beat ${i + 1} goes back to day ${day} after day ${last}: the counter only moves forward (the loop back to day 1 is the ending's last line).`);
+      break;
+    }
+    last = day;
+  }
+  const milestones = beats.map((beat, i) => ({ i, day: Number(beat.milestone) })).filter((m) => Number.isInteger(m.day) && m.day > 0);
+  const [minM, maxM] = challenge.milestones || [2, 4];
+  if (milestones.length < minM || milestones.length > maxM) {
+    issues.push(`Mark ${minM} to ${maxM} milestone days ("milestone": 30 on the beat that reaches day 30; found ${milestones.length}).`);
+  }
+  milestones.forEach(({ i, day }, k) => {
+    if (k && day <= milestones[k - 1].day) issues.push(`Milestone ${day} (beat ${i + 1}) must come after milestone ${milestones[k - 1].day}.`);
+    if (Number.isInteger(days) && day > days) issues.push(`Milestone ${day} (beat ${i + 1}) is past the last day (${days}).`);
+  });
+  if (Number.isInteger(days) && milestones.length && milestones[milestones.length - 1].day !== days) {
+    issues.push(`The last milestone should be the last day (${days}): the payoff of the count.`);
+  }
+  if (!beats.some((beat) => String(beat.total || '').trim())) {
+    issues.push('One beat should show the running total ("total": "1,000,000 steps"): the daily amount added up over every day.');
+  }
+  if (beats.some((beat) => Array.isArray(beat.events))) {
+    milestones.forEach(({ i, day }) => {
+      if (!(beats[i].events || []).some((e) => e.do === 'calendar')) {
+        issues.push(`Milestone ${day} (beat ${i + 1}) should cross off the days: add a "calendar" event.`);
+      }
+    });
+  }
+  return issues;
+}
+
+const SPELLED = { 7: 'seven', 10: 'ten', 14: 'fourteen', 21: 'twenty-one', 30: 'thirty', 60: 'sixty', 90: 'ninety', 100: 'a hundred', 365: 'a year' };
+const spelled = (n) => SPELLED[n] || String(n);
 
 // The "explainer" genre (docs/explainer.md): the hook names an object in hand,
 // 3-5 numbered steps in order with the last one as the twist (the "final boss"),

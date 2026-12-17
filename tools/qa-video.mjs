@@ -255,7 +255,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const kitBase = kitAt === -1 ? undefined : args.splice(kitAt, 2)[1];
   const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform|explainer] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform|explainer|challenge] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;

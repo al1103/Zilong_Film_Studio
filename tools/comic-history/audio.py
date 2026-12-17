@@ -248,6 +248,9 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
             fx += 0.5 * q * bandnoise(120, 700) * env(at, 0.003, 0.09)
         elif kind == 'stamp':
             fx += stamp(at, q)
+        elif kind == 'tick':                     # a pen crossing off days: one dry click per X
+            for x in e.get('times', []):
+                fx += 0.22 * q * bandnoise(2500, 7000) * env(x, 0.0005, 0.012) + 0.12 * q * bandnoise(1200, 3000) * env(x + 0.03, 0.0005, 0.01)
         elif kind == 'pin':
             fx += slap(at, 0.6 * q) + 0.25 * tone(1567.0, at + 0.01, 0.03, (1, 0.3), 0.001, 0.25)
         elif kind == 'route':
