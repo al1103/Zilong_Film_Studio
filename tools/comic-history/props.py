@@ -8,13 +8,19 @@ drop shadow, like the kinetic cards. No images or fonts from outside the repo.
                                           blue "you are here" dot (drift slides
                                           the dot off along the road; truth
                                           marks where it should be)
+  pedometer(width, t, value, goal, unit)  a phone whose screen is a step counter:
+                                          the count, a ring filling to the goal,
+                                          two footprints that take turns
   satellite(width, t)                     a body with two solar panels and a dish
   clock(radius, t, rate=1, accent=None)   a wall clock whose second hand sweeps
   earth(width)                            the top of the globe, for a horizon
 """
 import math
+import os
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
+
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'Inter-Black.otf')
 
 INK = (20, 20, 30)
 WHITE = (255, 255, 255)
@@ -70,6 +76,45 @@ def phone(width, t, drift=0.0, truth=False):
     r = sw * 0.085
     d.ellipse((dx - r * 1.35, dy - r * 1.35, dx + r * 1.35, dy + r * 1.35), fill=WHITE)
     d.ellipse((dx - r, dy - r, dx + r, dy + r), fill=DOT)
+    return _done(img)
+
+
+def pedometer(width, t, value, goal=10000, unit='steps'):
+    w = width * K
+    h = w * 1.92
+    pad = 16 * K
+    img, d = _canvas(width + 32, width * 1.92 + 32)
+    d.rounded_rectangle((pad + 12 * K, pad + 12 * K, pad + w + 12 * K, pad + h + 12 * K), int(w * 0.16), fill=(0, 0, 0, 120))
+    d.rounded_rectangle((pad, pad, pad + w, pad + h), int(w * 0.16), fill=INK)
+    m = w * 0.065
+    x0, y0, x1, y1 = pad + m, pad + h * 0.06, pad + w - m, pad + h * 0.94
+    d.rounded_rectangle((x0, y0, x1, y1), int(w * 0.09), fill=(30, 32, 46))
+    d.rounded_rectangle((pad + w * 0.38, pad + h * 0.018, pad + w * 0.62, pad + h * 0.042), int(w * 0.03), fill=(60, 60, 75))
+    sw, sh = x1 - x0, y1 - y0
+    cx, cy, r = x0 + sw / 2, y0 + sh * 0.36, sw * 0.38
+    ring = int(sw * 0.075)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(70, 72, 92), width=ring)
+    frac = max(0.0, min(1.0, value / goal)) if goal else 0
+    if frac > 0:
+        d.arc((cx - r, cy - r, cx + r, cy + r), -90, -90 + 360 * frac, fill=GOLD if frac >= 1 else (90, 220, 255), width=ring)
+    text = f'{int(value):,}'
+    size = int(sw * 0.24)
+    f = ImageFont.truetype(FONT, size)
+    while f.getlength(text) > r * 1.55 and size > 10:
+        size -= 2
+        f = ImageFont.truetype(FONT, size)
+    d.text((cx, cy), text, font=f, fill=WHITE, anchor='mm')
+    fu = ImageFont.truetype(FONT, int(sw * 0.1))
+    d.text((cx, cy + r + sh * 0.09), unit.upper(), font=fu, fill=(150, 152, 170), anchor='mm')
+    # two footprints, taking turns
+    for k, side in enumerate((-1, 1)):
+        on = int(t * 2.4) % 2 == k
+        fx, fy = cx + side * sw * 0.16, y0 + sh * (0.83 if side < 0 else 0.76)
+        col = WHITE if on else (90, 92, 110)
+        d.ellipse((fx - sw * 0.07, fy - sh * 0.065, fx + sw * 0.07, fy + sh * 0.05), fill=col)
+        for j in range(4):
+            tx = fx - sw * 0.06 + j * sw * 0.04
+            d.ellipse((tx - sw * 0.017, fy - sh * 0.1, tx + sw * 0.017, fy - sh * 0.075), fill=col)
     return _done(img)
 
 

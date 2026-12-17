@@ -4,7 +4,7 @@
 // The result is checked by tools/analyze-brief.mjs; one corrected retry is
 // asked for if the analyzer rejects it.
 //
-// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer] [--no-review]
+// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--no-review]
 // After writing, the retention reviewer (tools/review-script.mjs) reads the brief, fixes the
 // weak lines it names and leaves its feedback in <out>.review.md. --no-review or REVIEW=0 skips it.
 // Credentials: `ant auth login` or ANTHROPIC_API_KEY (read by the SDK; never
@@ -109,6 +109,25 @@ export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {
     beat.required.push('step', 'ask', 'test');
     Object.assign(beat.properties, { step: { type: 'integer' }, ask: text, test: { type: 'boolean' } });
   }
+  if (genre === 'challenge') {
+    // docs/challenge.md: the daily action and the days, and per beat the day it
+    // reaches, its milestone (0 for none), the running total ("" for none) and its tone.
+    schema.required.push('challenge');
+    schema.properties.challenge = {
+      type: 'object',
+      additionalProperties: false,
+      required: ['daily', 'days'],
+      properties: { daily: text, days: { type: 'integer' } },
+    };
+    const beat = schema.properties.beats.items;
+    beat.required.push('day', 'milestone', 'total', 'tone');
+    Object.assign(beat.properties, {
+      day: { type: 'integer' },
+      milestone: { type: 'integer' },
+      total: text,
+      tone: { type: 'string', enum: ['neutral', 'pain', 'mechanism', 'reward'] },
+    });
+  }
   return schema;
 }
 
@@ -116,6 +135,7 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
   const rules = rulesFor(genre, allRules);
   const story = rules.genre === 'story';
   const explainer = rules.genre === 'explainer';
+  const challenge = rules.genre === 'challenge';
   const lang = language || narrationLanguage(title);
   const spoken = lang === 'vi' ? 'Vietnamese' : 'English';
   const [minWpm, maxWpm] = rules.narration.wordsPerMinute;
@@ -131,7 +151,9 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
       ? 'Genre: story. It is a short piece of fiction built on one strange rule, told like a village tale.'
       : explainer
         ? 'Genre: explainer. It explains how a real everyday object or mechanism works, starting from the object in hand; every fact must be true.'
-        : 'Genre: history. It explains a real event, place or border; every fact must be true.',
+        : challenge
+          ? 'Genre: challenge. It follows one small daily action kept for a number of days, counted day by day to a big total, and checks the promise against real evidence; every fact must be true.'
+          : 'Genre: history. It explains a real event, place or border; every fact must be true.',
     '',
     'Follow the house retention rules (docs/retention-rules.md):',
     ...promptRules(allRules, rules.genre),
@@ -142,13 +164,21 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
     `- role: "hook" for beat 1, "payoff" for the last beat, exactly one "twist" between ${rules.twist.at[0] * 100}% and ${rules.twist.at[1] * 100}% of the narration, and "reveal" for the rest.`,
     story
       ? `- story: "proof" for the one early beat (before the twist) that proves the premise with a small concrete example, "human" for the later beat where a person has to live with the consequence, "none" for the rest.`
-      : '- story: "none" for every beat (history and explainer briefs do not use story tags).',
+      : '- story: "none" for every beat (only story briefs use story tags).',
     ...(explainer ? [
       `- step: the number of the step this beat explains (0 for the hook and the payoff), counting up from 1 to ${rules.explainer?.steps?.[1] || 5}; the twist is the last step.`,
       '- ask: the bigger question this beat opens for the next one, ending with "?"; "" for the last beat.',
       '- test: true for the one beat that shows two results side by side for the viewer to guess, false for the rest.',
       '',
       'explainer: object (the everyday object the hook holds up, a few words) and steps (one or two words per step, in order).',
+    ] : []),
+    ...(challenge ? [
+      '- day: the day of the challenge this beat reaches (1 for the hook), never going back.',
+      `- milestone: the day this beat marks as a milestone (${rules.challenge?.milestones?.[0] || 2} to ${rules.challenge?.milestones?.[1] || 4} beats, in order, the last one on the final day), 0 for the rest.`,
+      '- total: the running total this beat shows (the daily amount times the days, like "1,000,000 steps"), "" for the rest; exactly one beat has it.',
+      '- tone: neutral, pain (what is hard), mechanism (why it works) or reward (the payoff); the captions take its colour.',
+      '',
+      'challenge: daily (the small daily action, a few words with its number) and days (how many days it runs).',
     ] : []),
     `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
     `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the premise (as a paradox, a question or a flat statement of the rule); each reveal or twist is ${revealWords} words; ${story
@@ -179,6 +209,10 @@ export function toScript(title, generated, { genre = 'history' } = {}) {
     ...(Number.isInteger(beat.step) && beat.step > 0 ? { step: beat.step } : {}),
     ...(beat.ask && String(beat.ask).trim() ? { ask: String(beat.ask).trim() } : {}),
     ...(beat.test === true ? { test: true } : {}),
+    ...(Number.isInteger(beat.day) && beat.day > 0 ? { day: beat.day } : {}),
+    ...(Number.isInteger(beat.milestone) && beat.milestone > 0 ? { milestone: beat.milestone } : {}),
+    ...(beat.total && String(beat.total).trim() ? { total: String(beat.total).trim() } : {}),
+    ...(['pain', 'mechanism', 'reward'].includes(beat.tone) ? { tone: beat.tone } : {}),
     title: beat.title.trim(),
     narration: beat.narration.trim(),
     focus: beat.focus.slice(0, 4),
@@ -193,6 +227,7 @@ export function toScript(title, generated, { genre = 'history' } = {}) {
     genre: GENRES.includes(genre) ? genre : 'history',
     ...(generated.premise ? { premise: generated.premise.trim() } : {}),
     ...(generated.explainer ? { explainer: { object: generated.explainer.object.trim(), steps: generated.explainer.steps.map((step) => step.trim()) } } : {}),
+    ...(generated.challenge ? { challenge: { daily: generated.challenge.daily.trim(), days: generated.challenge.days } } : {}),
     brief: { ...generated.brief, rhythm: 'vo', shot: 4, format: '9:16', vertical: true },
     beats,
     ...(generated.publish ? {
@@ -292,7 +327,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (args.includes('--no-review')) args.splice(args.indexOf('--no-review'), 1);
   const [title, outArg] = args;
   if (!title) {
-    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer] [--no-review]');
+    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--no-review]');
     process.exit(1);
   }
   const out = outArg || path.join('out', 'briefs', `${slugify(title)}.json`);

@@ -185,6 +185,15 @@ so no map and no puppets. Example: `examples/comic-history/paper-fold-moon.json`
   `ahead` reveals the winner, whose result counts up). With `explainer.steps` a step rail at the
   top shows which numbered step the beat is on (`step` per beat). `tools/comic-history/props.py`
   draws the objects; example `examples/comic-history/gps-einstein.json`.
+- Challenge pieces (genre `challenge`, see [challenge.md](challenge.md)): with `challenge` in the
+  brief a HUD top left shows `DAY x/N` over the running count (`challenge.per` x day, in
+  `challenge.unit`), counting up to each beat's `day` and back to day 1 in the closing pull back;
+  `calendar` crosses days off a grid of N up to its `day` (milestone days outlined in gold);
+  `curve` draws a line chart point by point (`points` `[x, y, "label"]`, `xRange`, `yRange`,
+  `ticks`, `xLabel`, `yLabel`, `bands`; `settled` carries it into the next beat without a pop);
+  `"prop": "pedometer"` is a phone showing a step counter (`count: {from, to, at, until, goal,
+  unit}`). A beat's `tone` (`pain`, `mechanism`, `reward`) colours its captions red, cyan or gold.
+  Example `examples/comic-history/steps-100-days.json`.
 
 ### Look: 3d
 

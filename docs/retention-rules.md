@@ -14,9 +14,10 @@ Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc the
 | `story` | Truyện hư cấu | Phong cách truyện "Ở cái làng này" | 43 s–3 phút, chỉ dài khi hậu quả cần | Một câu cảm xúc ≤12 từ |
 | `longform` | Phim lịch sử dài 16:9 | Bản đồ giải thích + rối giấy, cảnh T1–T8 ([longform.md](longform.md)) | 5–25 phút | Câu chốt, không cần quay vòng |
 | `explainer` | Khoa học, cơ chế ẩn, công nghệ | Vật cầm tay + chuỗi câu hỏi mở rộng, 3–5 bước đánh số, phép thử nhìn thấy ([explainer.md](explainer.md)) | 43–65 s | Câu chốt quay về vật cầm tay |
+| `challenge` | Thử thách N ngày (một việc nhỏ mỗi ngày) | Lời hứa nhỏ có số, bộ đếm DAY x/N luôn trên hình, 2–4 mốc ngày có lịch gạch X, tổng cộng dồn, twist kiểm tra bằng chứng ([challenge.md](challenge.md)) | 30–60 s | "Same X, new Y" hoặc tổng, quay về ngày 1 |
 
 Brief không có `genre` được tính là `history`; bốn phim comic mẫu đều ghi rõ `"genre": "history"`.
-Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (hoặc `GENRE=story bash make-title.sh ...`); brief giải thích: `--genre explainer`.
+Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (hoặc `GENRE=story bash make-title.sh ...`); brief giải thích: `--genre explainer`; thử thách N ngày: `--genre challenge`.
 
 `history`, `story` và `explainer` dùng chung tầng điện thoại và đóng gói và tầng hình ảnh; `longform` dùng tầng hình ảnh với cỡ feed 1/2 và vùng an toàn 16:9 (`formats.long` trong file JSON). Các bản phân tích gốc trong
 [`docs/references/`](references/) chỉ là tài liệu nền; khi chúng khác file này thì theo file này.
@@ -27,6 +28,7 @@ Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre sto
 - **longform:** sự thật, rồi nhịp, rồi cách kể. Gag dựng thêm phải lộ rõ là gag.
 - **story:** đọc rõ trên điện thoại, rồi câu chuyện (tiền đề, hậu quả, cảm xúc), rồi nhịp. Nhịp phục vụ truyện, không cắt truyện cho vừa khung.
 - **explainer:** sự thật, rồi đọc rõ trên điện thoại, rồi nhịp, rồi cách kể. Mỗi bước phải đúng và có nguồn trước khi được biến thành hình.
+- **challenge:** sự thật, rồi đọc rõ trên điện thoại, rồi nhịp, rồi cách kể. Lời hứa sức khoẻ chỉ nói ở mức nghiên cứu cho phép.
 
 ## Tầng chung: điện thoại và đóng gói (cả hai thể loại)
 
@@ -137,6 +139,14 @@ ban đầu (twist ở 55–80%); một beat `test: true` biến nghi ngờ thàn
 hoặc tại twist; kết quay về vật cầm tay. Nguồn ở mô tả và `.facts.md`; phụ đề cháy vẫn giữ. Chỉ học cấu
 trúc, không sao chép nhân vật, thương hiệu hay câu chốt của kênh mẫu. `checkExplainer` kiểm các điều này.
 
+## Thể loại challenge: thử thách N ngày
+
+Chi tiết ở [challenge.md](challenge.md). Tóm tắt: hook hứa một việc nhỏ có số và số ngày
+(`challenge.daily`, `challenge.days`); mỗi beat có `day` (chỉ tăng); 2–4 `milestone` tăng dần, mốc cuối là
+ngày cuối, mỗi mốc có event `calendar`; một beat có `total`; `tone` tô màu phụ đề (pain đỏ, mechanism xanh
+lơ, reward vàng); HUD DAY x/N luôn trên hình; 30–60 s; kết quay về ngày 1. `checkChallenge` kiểm các điều
+này. Chỉ học định dạng, không chép nhân vật, nhạc hay tiêu đề kênh mẫu; không hứa thay đổi cơ thể.
+
 ## Ba loại kẹt view (mọi Short)
 
 Chi tiết ở [view-jail.md](view-jail.md). Tóm tắt: (1) **không tái sử dụng**: kịch bản viết mới, không chép
@@ -150,8 +160,8 @@ khi view đứng một mức thì thử niche bending (mượn format đã chạ
 
 | Bước | Áp dụng |
 |---|---|
-| `title-to-brief` | `--genre history\|story\|explainer` (mặc định history, hoặc biến `GENRE`). Prompt gồm tầng chung và quy tắc của thể loại; brief có `genre`, `premise`, mỗi beat có `role` (`hook`, `reveal`, `twist`, `payoff`) và `story` (`proof`, `human` hoặc không). Brief vi phạm bị trả lại để viết lại một lần. |
-| Kiểm brief | `checkBriefRetention` chọn quy tắc theo `genre`: hook, vị trí twist, số nhịp, một ý mỗi nhịp, so sánh cho số lớn. history kiểm thêm kết quay về hook; story kiểm tiền đề (có, ≤20 từ, nằm trong tiêu đề hoặc hook), nhịp `proof` trước nhịp `human` và trước twist, câu cuối ≤12 từ; explainer kiểm vật cầm tay, 3–5 bước, chuỗi `ask`, phép thử và twist ở bước cuối (`checkExplainer`). |
+| `title-to-brief` | `--genre history\|story\|explainer\|challenge` (mặc định history, hoặc biến `GENRE`). Prompt gồm tầng chung và quy tắc của thể loại; brief có `genre`, `premise`, mỗi beat có `role` (`hook`, `reveal`, `twist`, `payoff`) và `story` (`proof`, `human` hoặc không). Brief vi phạm bị trả lại để viết lại một lần. |
+| Kiểm brief | `checkBriefRetention` chọn quy tắc theo `genre`: hook, vị trí twist, số nhịp, một ý mỗi nhịp, so sánh cho số lớn. history kiểm thêm kết quay về hook; story kiểm tiền đề (có, ≤20 từ, nằm trong tiêu đề hoặc hook), nhịp `proof` trước nhịp `human` và trước twist, câu cuối ≤12 từ; explainer kiểm vật cầm tay, 3–5 bước, chuỗi `ask`, phép thử và twist ở bước cuối (`checkExplainer`); challenge kiểm lời hứa trong hook, `day` chỉ tăng, 2–4 mốc có lịch, tổng cộng dồn (`checkChallenge`). |
 | Phụ đề | `chunkCaption` tách tối đa 4 từ mỗi dòng. |
 | `tools/review-script.mjs` | **Agent review kịch bản** (chạy sau `title-to-brief` và trong `make-comic.sh`, trước khi dựng). Một Claude thứ hai đọc kịch bản như người đang lướt, chấm 7 mục (idea, hook, opening, escalation, twist, ending, clarity, đạt từ 8/10), chỉ ra beat người xem dễ bỏ đi nhất và từng chỗ yếu (beat nào, trường nào, vì sao, câu thay thế). Với `--fix`, cho viết lại **chỉ đúng những chỗ đó** (lời đọc, tiêu đề beat, thẻ hook, premise, tiêu đề đăng, chữ thumbnail), giữ nguyên sự thật, rồi review lại (tối đa 2 vòng). Bản sửa nào làm hỏng kiểm tra tự động thì bỏ. Góp ý về phần hình (`events`) ghi vào báo cáo để sửa tay. Báo cáo: `<brief>.review.md` hoặc `out/<tên>.review.md`. Tắt: `REVIEW=0` hoặc `--no-review`; `REVIEW_STRICT=1` dừng dựng khi chưa đạt. Không có thông tin đăng nhập Claude thì bỏ qua và dùng brief gốc. |
 | `qa-video` | Lấy thể loại từ `--script brief.json` (hoặc `--genre`). **hook**: giọng bắt đầu trong 1 giây, 3 giây đầu không đứng hình. `--script` thêm **story** (kết quả kiểm brief) và **speech** (từ/phút theo thể loại). **pacing** phạt đoạn đứng hình ≥1.5 s. Style có dải độ dài (comic-history) thêm **length** theo thể loại; `--layout timeline.json` thêm **layout**; `--kit <base>` thêm **kit** (srt, kit.md, 3 thumbnail). Brief comic hoặc `--layout` thêm **visual** (tầng hình ảnh): phe khai báo và màu cố định, mỗi nhịp có event, thẻ số, điểm nhìn, twist đổi bản đồ (`checkVisual`); cỡ feed của chữ và nhân vật (`checkFeedLegibility`, dùng `smallestPuppetPx` trong báo cáo layout); không đứng hình quá 3 s. |

@@ -75,6 +75,11 @@
     "steps": [3, 5],
     "required": false
   },
+  "challenge": {
+    "doc": "docs/challenge.md",
+    "milestones": [2, 4],
+    "required": false
+  },
   "numbers": {
     "compareFrom": 1000
   },
@@ -236,13 +241,42 @@
           "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot", "versus", "ring"]
         }
       }
+    },
+    "challenge": {
+      "label": "N-day challenge (one small daily action, counted day by day to a big total)",
+      "doc": "docs/challenge.md",
+      "promptRules": [
+        "Small daily promise: the hook names one small, concrete action and how long it runs, as numbers (\"10,000 steps a day. For 100 days.\"). Put them in \"challenge.daily\" and \"challenge.days\". The action is the kind a viewer could start today; no greeting, no 'I tried'.",
+        "The counter is the anchor: every beat carries the \"day\" it reaches, and a live DAY x/N read-out with the running count stays on screen the whole video (top left, clear of the bottom 20% and the button rail).",
+        "Count, don't just state: 2 to 4 milestone days in order (\"milestone\": 30, 60, 100), the last one the final day. Each milestone shows the days crossed off on a calendar and says what changed by then; the picture stays the same scene with a new state, not a new setting.",
+        "One beat gives the running total (\"total\": the daily amount times the days) with an everyday comparison, because a big total is the reward of the format.",
+        "Pain and mechanism before the reward: one beat says what is hard about doing it every day, one explains why it works (or whether it does), and one short light line breaks the rhythm. Each beat's \"tone\" is neutral, pain, mechanism or reward, and the captions take its colour (white, red, cyan, gold).",
+        "The twist checks the promise against real evidence: where the number comes from, whether the benefit holds, where it stops growing. Say what is known as an association and name the study in the description; never promise a body change or a cure.",
+        "End on 'same X, new Y' or on the total, then loop: the last line sends the viewer back to day one (repeat the hook's key word).",
+        "Learn only the format: never copy another channel's character, anatomy drawings, music or titles. Never promise a number of days the video does not show, and never mass-produce near-identical challenge videos (one per idea, one script each)."
+      ],
+      "overrides": {
+        "beats": {
+          "reveals": [4, 7]
+        },
+        "length": {
+          "seconds": [30, 60]
+        },
+        "challenge": {
+          "required": true
+        },
+        "visual": {
+          "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot", "versus", "ring", "calendar", "curve"]
+        }
+      }
     }
   },
   "precedence": {
     "history": ["facts", "phone", "pacing", "story"],
     "story": ["phone", "story", "pacing"],
     "longform": ["facts", "pacing", "story"],
-    "explainer": ["facts", "phone", "pacing", "story"]
+    "explainer": ["facts", "phone", "pacing", "story"],
+    "challenge": ["facts", "phone", "pacing", "story"]
   },
   "formats": {
     "doc": "docs/longform.md",
