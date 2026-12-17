@@ -83,3 +83,34 @@ test('brief schema, prompt and toScript carry the challenge fields', () => {
   assert.equal(script.beats[1].total, '30 minutes');
   assert.equal(script.beats[1].tone, 'reward');
 });
+
+const walk = JSON.parse(fs.readFileSync(new URL('../examples/comic-history/steps-100-days-walk.json', import.meta.url), 'utf8'));
+const figureSrc = fs.readFileSync(new URL('../tools/comic-history/figure.py', import.meta.url), 'utf8');
+
+test('the walk version keeps the script and passes every brief check', () => {
+  assert.notEqual(walk.name, steps.name);
+  assert.deepEqual(walk.beats.map((b) => b.narration), steps.beats.map((b) => b.narration));
+  assert.deepEqual(checkBriefRetention(walk), []);
+  assert.deepEqual(checkVisual(walk), []);
+  assert.deepEqual(checkChallenge(walk), []);
+});
+
+test('every beat of the walk version has moving shots the figure module can draw', () => {
+  for (const [i, beat] of walk.beats.entries()) {
+    const shots = beat.kinetic?.shots ?? [];
+    assert.ok(shots.length >= 1, `beat ${i + 1} has no shots`);
+    for (const shot of shots) {
+      if (shot.scene === 'flat') continue;
+      assert.match(figureSrc, new RegExp(`def ${shot.scene}\\(self, out, t, lt, p`), `unknown scene ${shot.scene}`);
+    }
+  }
+  const total = walk.beats.reduce((n, b) => n + b.kinetic.shots.length, 0);
+  assert.ok(total >= 16, 'the picture should change every one or two seconds');
+  assert.ok(walk.beats.some((b) => b.kinetic.shots.some((s) => s.scene === 'xray')), 'a see-through shot');
+});
+
+test('a twist on a moving set still has to change the picture', () => {
+  const b = structuredClone(walk);
+  b.beats[4].kinetic.shots[0].scene = b.beats[3].kinetic.shots.at(-1).scene;
+  assert.ok(checkVisual(b).some((p) => /twist/.test(p)));
+});

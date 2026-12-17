@@ -71,6 +71,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import props as PROPS  # noqa: E402
+import figure as FIG  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, 'fonts')
@@ -197,6 +198,8 @@ class Film:
             if any(e.get('do') == 'tear' for e in beat.get('events', [])):
                 self.enter[i] = 'tear'
         self.events.sort(key=lambda e: e['t'])
+        self.shots = self.shot_plan()
+        self.scenes = FIG.Scenes()
         self.cards = self.card_plan()
         self.props = self.prop_plan()
         self.step_names = list((brief.get('explainer') or {}).get('steps') or [])
@@ -217,6 +220,74 @@ class Film:
         self.plate = None                        # 3d look: Blender's frames and where things land on them
         self.proj = {}
         self.fold3 = None
+
+    def shot_plan(self):
+        """A beat's "kinetic": {"shots": [{"scene": "street", "at": 0}, ...]}: moving sets
+        drawn by figure.py, each until the next shot of its beat. The first shot
+        starts at the cut, not after the narration lead."""
+        out = []
+        for i, k in enumerate(self.kin):
+            shots = k.get('shots') or []
+            beat_end = self.seg[i + 1] if i + 1 < len(self.seg) else self.end
+            row = []
+            for n, sh in enumerate(sorted(shots, key=lambda x: float(x.get('at', 0)))):
+                e = dict(sh)
+                e['t'] = self.seg[i] if n == 0 else self.B[i] + float(e.get('at', 0))
+                row.append(e)
+            for n, e in enumerate(row):
+                e['t_end'] = row[n + 1]['t'] if n + 1 < len(row) else beat_end
+                e['first'] = n == 0
+            out.append(row)
+        return out
+
+    def shot_at(self, i, t):
+        for e in self.shots[i]:
+            if e['t'] <= t < e['t_end'] + 1e-6:
+                return e
+        return self.shots[i][-1] if self.shots[i] else None
+
+    def draw_shot(self, out, i, t, bg):
+        """The moving set behind a beat with shots: a slow push in, a punch and a
+        flash on each cut inside the beat."""
+        e = self.shot_at(i, t)
+        lt = t - e['t']
+        scene = e.get('scene', 'street')
+        if scene == 'flat':
+            self.background(out, bg, t)
+            return
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        marks = self.scenes.draw(layer, scene, t, lt, e)
+        z = 1.0 + (float(e.get('zoom', 1.06)) - 1.0) * ease(lt / max(0.5, e['t_end'] - e['t']))
+        if not e['first'] and lt < 0.14:
+            z *= 1.0 + 0.08 * (1 - ease(lt / 0.14))
+        if z > 1.001:
+            cw, ch = W / z, H / z
+            fx, fy = float(e.get('fx', 0.5)), float(e.get('fy', 0.5))
+            x0, y0 = (W - cw) * fx, (H - ch) * fy
+            layer = layer.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+        out.alpha_composite(layer)
+        if e.get('count'):
+            self.draw_count(out, e['count'], i, t)
+        if not e['first'] and lt < 0.09:
+            out.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(110 * (1 - lt / 0.09)))))
+        return marks
+
+    def draw_count(self, out, c, i, t):
+        """A live step counter beside the walker: {"from": 0, "to": 10000, "at": 0.2, "until": 2.8}."""
+        a, b = self.B[i] + float(c.get('at', 0)), self.B[i] + float(c.get('until', 2))
+        val = float(c.get('from', 0)) + (float(c.get('to', 0)) - float(c.get('from', 0))) * ease((t - a) / max(0.1, b - a))
+        val = int(round(val / 10) * 10)
+        done = t >= b
+        fn, fu = font(BLACK, 92), font(BOLD, 40)
+        text = f'{val:,}'
+        unit = caps(str(c.get('unit', 'steps')))
+        bw = max(text_w(text, fn), text_w(unit, fu)) + 70
+        cx, cy = float(c.get('x', 0.70)) * W, float(c.get('y', 0.44)) * H
+        d = ImageDraw.Draw(out)
+        d.rounded_rectangle((cx - bw / 2 + 10, cy - 80 + 10, cx + bw / 2 + 10, cy + 80 + 10), 28, fill=(0, 0, 0, 110))
+        d.rounded_rectangle((cx - bw / 2, cy - 80, cx + bw / 2, cy + 80), 28, fill=INK, outline=GOLD if done else WHITE, width=6)
+        d.text((cx, cy - 18), text, font=fn, fill=GOLD if done else WHITE, anchor='mm')
+        d.text((cx, cy + 50), unit, font=fu, fill=(170, 170, 185), anchor='mm')
 
     def set3d(self, i):
         return self.kin[i].get('set3d', 'climb')
@@ -838,7 +909,28 @@ class Film:
                 lx = min(max(px, L + tw / 2 + 20), R - tw / 2 - 10)
                 d.rounded_rectangle((lx - tw / 2 - 16, py - 92, lx + tw / 2 + 16, py - 36), 16, fill=INK)
                 d.text((lx, py - 64), label, font=fv, fill=WHITE, anchor='mm')
+        hf = 0.085 * H
+        if e.get('walker') and len(shown) > 1 and dt < float(e.get('grow', 1.4)) + float(e.get('delay', 0.25)) + 3:
+            px, py = shown[-1]                   # the walker rides the head of the growing line
+            FIG.walker(panel, px - 20, py - 8, hf, t / FIG.CYCLE, 'steady', True, sweat_t=t)
+        for k, wk in enumerate(e.get('walkers', [])):
+            st = float(wk.get('at', 0.6))
+            if dt < st:
+                continue
+            go = ease((dt - st) / float(wk.get('time', 1.6)))
+            xv = xa + (float(wk['to']) - xa) * go
+            px, py = X(xv), self.curve_y(line, X(xv))
+            FIG.walker(panel, px, py - 8 - 2 * k, hf, t / FIG.CYCLE + 0.3 * k, 'steady', go < 1, hair=FIG.GREY_HAIR if wk.get('hair') == 'grey' else None, sweat_t=t)
         self.put(out, panel, (x0 + x1) / 2, (y0 + y1) / 2, s, a)
+
+    @staticmethod
+    def curve_y(line, x):
+        if x <= line[0][0]:
+            return line[0][1]
+        for (ax, ay), (bx, by) in zip(line, line[1:]):
+            if ax <= x <= bx:
+                return ay + (by - ay) * (x - ax) / max(1e-6, bx - ax)
+        return line[-1][1]
 
     def draw_versus(self, out, e, t):
         dt = t - e['t']
@@ -1000,7 +1092,8 @@ class Film:
         if a < 1:
             spr = spr.copy()
             spr.putalpha(spr.getchannel('A').point(lambda v: int(v * a)))
-        out.alpha_composite(spr, (int(W / 2 - spr.width / 2), int(0.40 * H - spr.height / 2 - (1 - a) * 120)))
+        hy = 0.26 if self.shots and self.shots[0] else 0.40   # over a moving set, clear of the walker
+        out.alpha_composite(spr, (int(W / 2 - spr.width / 2), int(hy * H - spr.height / 2 - (1 - a) * 120)))
 
     def draw_3d_labels(self, out, n, t, i):
         """3d look: the height read-out over the top of the stack, a label on each
@@ -1065,6 +1158,11 @@ class Film:
             return
         kind = self.enter[i]
         t0 = self.seg[i]
+        if self.shots[i] or self.shots[i - 1]:   # moving sets cut on a white flash, the tear a little longer
+            dur = 0.16 if kind == 'tear' else 0.1
+            if t - t0 < dur:
+                out.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(200 * (1 - (t - t0) / dur)))))
+            return
         old = colour(self.kin[i - 1].get('bg'))
         dur = {'slide': 0.32, 'whip': 0.18, 'tear': 0.45}.get(kind)
         if not dur or t - t0 >= dur:
@@ -1098,7 +1196,10 @@ class Film:
             self.draw_3d_labels(out, n, t, i)
         else:
             out = Image.new('RGBA', (W, H), bg + (255,))
-            self.background(out, bg, t)
+            if self.shots[i]:
+                self.draw_shot(out, i, t, bg)
+            else:
+                self.background(out, bg, t)
             if self.kin[i].get('stage') == 'gauge':
                 self.draw_gauge(out, n, t, bg)
             self.draw_props(out, t, bg)
