@@ -44,6 +44,32 @@ Viết tay (title-to-brief không sinh được loại này). Xem ví dụ `exam
   - `sfx`: `heart` (tiếng tim đập).
 - `publish.thumbnails[].clean: true`: thumbnail lấy khung sạch (không chữ, không HUD) ở giây `at`.
 
+## Mô tả hình trước khi render (bắt buộc, chủ repo 17/12)
+
+Chủ repo: "miêu tả render hình ảnh như thế nào trước rồi thêm 1 con agent chấm điểm theo mô tả đó đã đạt chưa
+rồi mới render, có sự khác biệt cơ thể thì biểu diễn vào hình ảnh sau 100 ngày và lưu quy tắc này vào render
+100 ngày là dạng 3d", và "đoạn đầu thì tò mò, cắt lớp 3d thì dễ hiểu". Từ đó:
+
+1. **Mỗi shot có `"see"`:** 4–30 từ tả khung hình sẽ thấy (nhân vật, góc máy, ánh sáng, thay đổi cơ thể).
+   Viết xong gửi chủ repo duyệt mô tả trước.
+2. **Chấm trước khi render đầy đủ:** `make-habit.sh` tự render một khung giữa mỗi shot (`habit.py --preview`,
+   plate 3D dùng lại cho bản đầy đủ), rồi `node tools/review-look.mjs <brief> <preview>`:
+   - code: `checkLook` + độ sáng từng khung + khung ngày 100 phải khác rõ khung ngày 1 cùng bộ phận;
+   - agent: một Claude xem từng khung cạnh dòng `see`, chấm 0–10, mọi shot phải ≥8.
+   Không có khoá Claude (máy cloud này): người xem `preview/sheet.jpg` và `look.md`, duyệt thì chạy lại
+   với `LOOK_APPROVED=1`. `PREVIEW_ONLY=1` dừng sau bước chấm. Giữ `look.md` cạnh brief (`<brief>.look.md`).
+3. **Thay đổi cơ thể vẽ ra ở cuối:** sau ngày cuối phải có shot cho thấy cơ thể ngày 100 (split hai dáng đi,
+   body3d ở state 1 hoặc morph) với `"change"` chỉ lấy từ danh sách có nguồn: posture, stride, breathing,
+   heart, vessel, muscle-endurance. Không vẽ hay ghi chân to, cơ to, sáu múi, giảm cân khi không có nguồn
+   (đi bộ nhanh là bài sức bền: chân dai hơn, không to ra).
+4. **100 ngày mặc định 3D:** brief ≥100 ngày cần ít nhất 3 shot `body3d`, trừ khi ghi `"habit": {"look": "2d"}`.
+5. **Đầu tò mò:** một trong 2 shot đầu là câu hỏi hoặc bỏ lửng ("11 MINUTES?", "..."); bên trong cơ thể
+   ở trạng thái ngày 100 chỉ lộ ra từ nửa sau video.
+6. **Cắt lớp 3D dễ hiểu:** mỗi cận cảnh có nhãn gọi tên bộ phận (≤5 chữ, kèm ngày), một ý một cảnh,
+   mỗi bộ phận xuất hiện cả lúc đầu (state ≤0,35) và lúc cuối (≥0,8) để thấy so sánh.
+
+QA mục `look` chấm 1–6 trên brief. Mẫu: `examples/comic-history/body-change-100-days.json`.
+
 ## Cận cảnh 3D trong cơ thể (`"scene": "body3d"`)
 
 Chủ repo 17/12: "làm thử 3d tôi xem và mục đích video là sự thay đổi của cơ thể sau 100 ngày".

@@ -521,6 +521,75 @@ export function checkArc(script, rules = rulesFor(genreOf(script))) {
   return issues;
 }
 
+// Look plan (docs/habit.md "Mô tả hình trước khi render"): before a full render
+// every shot says in one line what the frame shows ("see": the character, the
+// camera, the light, the body change), the shots after the last day show the
+// day-100 body (a split of the two walks, a body3d morph or a day-100 state)
+// and name the changes ("change") from a list that has sources, nothing on
+// screen claims a change without one (bigger legs, a six-pack, weight loss),
+// and a 100-day Short shows the inside of the body in 3D (body3d) unless the
+// brief says "habit.look": "2d". tools/review-look.mjs then checks one rendered
+// frame per shot against its "see" before the full render.
+export function checkLook(script, rules = rulesFor(genreOf(script))) {
+  const look = rules.look || {};
+  const shots = script?.habit?.shots || [];
+  const issues = [];
+  const [least, most] = look.seeWords || [4, 30];
+  const allowed = new Set(look.changes || []);
+  const banned = (look.noSource || []).map((w) => new RegExp(`\\b${w.replace(/[-]/g, '[- ]?')}\\b`, 'i'));
+  shots.forEach((shot, i) => {
+    const n = wordCount(shot.see || '');
+    if (!n) issues.push(`Shot ${i + 1} ("${shot.text}") has no "see": say in one line what the frame shows (character, camera, light, body change).`);
+    else if (n < least || n > most) issues.push(`Shot ${i + 1} "see" has ${n} words: keep ${least}-${most}.`);
+    for (const c of [].concat(shot.change || [])) {
+      if (!allowed.has(c)) issues.push(`Shot ${i + 1} shows the change "${c}", which has no source; use ${[...allowed].join(', ')}.`);
+    }
+    const said = `${shot.text || ''} ${shot.see || ''}`;
+    const hit = banned.find((re) => re.test(said));
+    if (hit) issues.push(`Shot ${i + 1} claims a body change without a source ("${said.match(hit)[0]}"): show only ${[...allowed].join(', ')}.`);
+  });
+  const days = Number(script?.habit?.days);
+  let lastDay = -1;
+  shots.forEach((shot, i) => { if (Number(shot.day) === days) lastDay = i; });
+  const after = lastDay >= 0 ? shots.slice(lastDay) : [];
+  const shows = after.filter((shot) => [].concat(shot.change || []).length
+    && (shot.scene === 'split' || (shot.scene === 'body3d' && (shot.morph || Number(shot.state) >= 0.9))));
+  if (shots.length && !shows.length) issues.push(`After day ${days || 'N'}, show the body on the last day: a split of the day-1 and day-${days || 'N'} walk or a body3d shot at state 1 or a morph, with "change" naming what differs.`);
+  // Curious opening: the first shots ask (a "?" or "...") and the day-100 inside
+  // stays hidden until the second half, so the viewer wants to see it.
+  const hookN = look.hookShots ?? 2;
+  if (shots.length && !shots.slice(0, hookN).some((shot) => /[?…]|\.\.\./.test(String(shot.text)))) {
+    issues.push(`Opening: one of the first ${hookN} shots asks a question or trails off ("11 MINUTES?", "WATCH INSIDE..."), so the viewer wants to see what happens.`);
+  }
+  const revealAt = Math.ceil(shots.length * (look.revealFrom ?? 0.5));
+  shots.slice(0, revealAt).forEach((shot, i) => {
+    if (shot.scene === 'body3d' && (shot.morph || Number(shot.state) >= 0.5)) issues.push(`Shot ${i + 1} shows the changed inside too early: keep body3d at day-1 states before shot ${revealAt + 1}, so the reveal comes after the struggle.`);
+  });
+  // 3D cross-sections read at once: each names its organ in a short label, and
+  // each set is seen on day 1 and on a late day, so the change is a comparison.
+  const organs = look.organWords || [];
+  const sets = {};
+  shots.forEach((shot, i) => {
+    if (shot.scene !== 'body3d') return;
+    const label = String(shot.label || '');
+    if (!label || !organs.some((w) => label.toLowerCase().includes(w))) issues.push(`Shot ${i + 1}: a 3D close-up needs a label naming the organ (${organs.join(', ')}).`);
+    else if (wordCount(label.replace(/[·\-]/g, ' ')) > (look.labelWords ?? 5)) issues.push(`Shot ${i + 1}: label "${label}" is long; keep ${look.labelWords ?? 5} words.`);
+    if ([].concat(shot.change || []).length > 1) issues.push(`Shot ${i + 1}: one idea per 3D close-up; show one change.`);
+    const st = shot.morph ? shot.morph : [Number(shot.state) || 0];
+    sets[shot.set] = sets[shot.set] || { low: false, high: false, first: i };
+    if (Math.min(...st) <= (look.dayOne ?? 0.35)) sets[shot.set].low = true;
+    if (Math.max(...st) >= (look.dayLast ?? 0.8)) sets[shot.set].high = true;
+  });
+  for (const [name, s] of Object.entries(sets)) {
+    if (!s.low || !s.high) issues.push(`The ${name} is not shown both early (state ≤ ${look.dayOne ?? 0.35}) and late (state ≥ ${look.dayLast ?? 0.8}): show it on day 1 and on the last day so the change reads as a comparison.`);
+  }
+  if (days >= (look.body3dFromDays ?? 100) && script?.habit?.look !== '2d') {
+    const n = shots.filter((shot) => shot.scene === 'body3d').length;
+    if (n < (look.minBody3d ?? 3)) issues.push(`A ${days}-day Short shows the inside of the body in 3D: use at least ${look.minBody3d ?? 3} "body3d" shots (found ${n}), or set "habit.look": "2d".`);
+  }
+  return issues;
+}
+
 // The "habit" genre (docs/habit.md): a 20-second Short of 18-30 shots, 1-4 big
 // words each and no voice, the day counted on screen up to the last day, with
 // inside views (x-ray, vessel, muscle, brain, a chart) between the walker shots.

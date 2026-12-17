@@ -13,6 +13,8 @@ only the format. The character is the owner's (WALKER_SHEETS=<dir with
 walker.png and walker_xray.png>), or the code-drawn walker when it isn't set.
 
 Usage: python3 tools/comic-history/habit.py BRIEF.json WORK_DIR
+       python3 tools/comic-history/habit.py --preview BRIEF.json OUT_DIR   (one frame per shot)
+       python3 tools/comic-history/habit.py --frames BRIEF.json            (their plate numbers)
 Writes WORK_DIR/frames/frame-%05d.png, WORK_DIR/music.wav (not normalised),
 WORK_DIR/timeline.json (captions, layout report, the shots' times) and
 WORK_DIR/kit-brief.json (a brief kit.py can read). make-habit.sh runs the rest.
@@ -30,7 +32,10 @@ vessel, muscle, brain, calendar, bars, body3d, plus the set's own keys; body3d
 is a Blender close-up from body3d.py, read from PLATES=<dir>), "beats" (music
 beats it lasts, 2 by default), "label" (a small tag on an inside view),
 "flash" (a white flash on the cut), "hud": {"total": [0, 1100], "unit": "MIN"}
-(the clock becomes a running total).
+(the clock becomes a running total), "see" (one line: what the frame shows,
+checked by tools/review-look.mjs before the full render), "change" (the body
+changes a day-100 shot shows: posture, stride, breathing, heart, vessel,
+muscle-endurance).
 """
 import json
 import math
@@ -681,8 +686,30 @@ def main(brief_path, work):
     print(json.dumps({'frames': count, 'seconds': round(plan.end, 3), 'shots': len(plan.shots), 'issues': issues}))
 
 
+def preview_frames(brief):
+    """The frame number (0-based) in the middle of each shot: one still per shot for the look check."""
+    plan = Plan(brief)
+    return [int(round((s['t'] + s['t_end']) / 2 * FPS)) for s in plan.shots]
+
+
+def preview(brief_path, out_dir):
+    """One finished frame (HUD and words included) from the middle of each shot,
+    as OUT_DIR/shot-NN.png, for tools/review-look.mjs to check against each shot's "see"."""
+    brief = json.load(open(brief_path))
+    os.makedirs(out_dir, exist_ok=True)
+    for k, n in enumerate(preview_frames(brief)):
+        render_frame((brief, n, out_dir))
+        os.replace(os.path.join(out_dir, f'frame-{n + 1:05d}.png'), os.path.join(out_dir, f'shot-{k + 1:02d}.png'))
+    print(json.dumps({'preview': out_dir, 'shots': len(preview_frames(brief))}))
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if len(sys.argv) == 3 and sys.argv[1] == '--frames':      # plate numbers to render for a preview
+        print(','.join(str(n + 1) for n in preview_frames(json.load(open(sys.argv[2])))))
+    elif len(sys.argv) == 4 and sys.argv[1] == '--preview':
+        preview(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) == 3:
+        main(sys.argv[1], sys.argv[2])
+    else:
         print(__doc__)
         sys.exit(1)
-    main(sys.argv[1], sys.argv[2])

@@ -647,7 +647,7 @@ class Scenes:
         f = font('Inter-Black.otf', 64)
         for text, cx, col in (('DAY 1', 0.25 * W, (200, 200, 210)), ('DAY 100', 0.73 * W, GOLD)):
             tw = text_w(text, f)
-            cy = 0.36 * H
+            cy = 0.73 * H  # under the feet, clear of a two-line caption
             d.rounded_rectangle((cx - tw / 2 - 26, cy - 50, cx + tw / 2 + 26, cy + 50), 24, fill=INK, outline=col, width=6)
             d.text((cx, cy), text, font=f, fill=col, anchor='mm')
         return {}

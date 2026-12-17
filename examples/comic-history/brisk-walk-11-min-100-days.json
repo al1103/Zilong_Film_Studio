@@ -7,6 +7,7 @@
  "habit": {
   "daily": "11-minute brisk walk",
   "days": 100,
+    "look": "2d",
   "session": 660,
   "bpm": 140,
   "shots": [
