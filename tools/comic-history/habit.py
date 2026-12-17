@@ -55,6 +55,9 @@ import figure as FIG  # noqa: E402
 if os.environ.get('WALKER_SHEETS'):
     import sheetwalker as SHEET  # noqa: E402
     SHEET.from_dir(os.environ['WALKER_SHEETS']).use()
+if os.environ.get('WALKER3D'):        # the 3D walker (walker3d.py sprites); x-rays stay on the sheet
+    import walker3dsprite as W3D  # noqa: E402
+    W3D.Walker3D(os.environ['WALKER3D']).use()
 
 W, H, FPS = FIG.W, FIG.H, 30
 BLACK, BOLD = 'Inter-Black.otf', 'Inter-ExtraBold.otf'
@@ -95,9 +98,11 @@ class Plan:
             self.shots.append(s)
         self.end = t
         # the clock: within each run of shots on the same day, the session runs 0 -> full
-        runs = {}
-        for s in self.shots:
-            runs.setdefault(s['day'], []).append(s)
+        runs, seg = {}, 0                  # contiguous runs: an opening on day 100 is its own run
+        for k, s in enumerate(self.shots):
+            if k and s['day'] != self.shots[k - 1]['day']:
+                seg += 1
+            runs.setdefault(seg, []).append(s)
         for day, group in runs.items():
             a, b = group[0]['t'], group[-1]['t_end']
             for s in group:
@@ -471,6 +476,8 @@ def draw_set(out, s, t, lt, plan):
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 255))
     p = dict(s)
     p['dur'] = s['dur']
+    if s.get('rewind'):                         # time runs backwards, twice as fast
+        t = s['t'] - 2.0 * lt
     fn = getattr(INSIDE, scene, None) if scene in ('vessel', 'muscle', 'brain', 'calendar', 'bars') else None
     if scene == 'body3d':                       # a Blender plate from body3d.py (PLATES=<its OUT_DIR>)
         n = int(round(t * FPS))
@@ -490,7 +497,7 @@ def draw_set(out, s, t, lt, plan):
         if scene == 'xray':
             p.setdefault('labels', [])
         SCENES.draw(layer, scene, t, lt, p)
-    z = 1.0 + (float(s.get('zoom', 1.07)) - 1.0) * ease(lt / max(0.3, s['dur']))
+    z, fx, fy, at = camera_move(s, lt)
     if s['index'] and lt < 0.12:
         z *= 1.0 + 0.09 * (1 - ease(lt / 0.12))
     if s.get('tone') == 'pain' and lt < 0.35:          # a short shake on the hard part
@@ -500,14 +507,98 @@ def draw_set(out, s, t, lt, plan):
         ox = oy = 0
     if z > 1.001 or ox or oy:
         cw, ch = W / z, H / z
-        fx, fy = float(s.get('fx', 0.5)), float(s.get('fy', 0.5))
-        x0, y0 = (W - cw) * fx + ox, (H - ch) * fy + oy
+        if at:                                          # a point to fly into (the "dive")
+            x0, y0 = at[0] * W - cw / 2 + ox, at[1] * H - ch / 2 + oy
+        else:
+            x0, y0 = (W - cw) * fx + ox, (H - ch) * fy + oy
         x0, y0 = min(max(0, x0), W - cw), min(max(0, y0), H - ch)
         layer = layer.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    u = lt / max(0.3, s['dur'])
+    if s.get('cam') == 'dive' and u > 0.7:              # the last frames glow red: the cut lands inside
+        layer.alpha_composite(Image.new('RGBA', (W, H), (190, 30, 40, int(235 * ((u - 0.7) / 0.3) ** 1.5))))
+    if s.get('cam') == 'emerge' and u < 0.3:            # coming out of the body: the red clears
+        layer.alpha_composite(Image.new('RGBA', (W, H), (190, 30, 40, int(235 * (1 - u / 0.3) ** 1.5))))
+    if s.get('through') and s['dur'] - lt < 0.2:       # fly on through into the next shot (one move)
+        k = 1 - (s['dur'] - lt) / 0.2
+        zt = 1 + 0.6 * k ** 2
+        cw, ch = W / zt, H / zt
+        layer = layer.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+        layer.alpha_composite(Image.new('RGBA', (W, H), (255, 120, 110, int(150 * k))))
+    prev = plan.shots[s['index'] - 1] if s['index'] else None
+    if prev is not None and prev.get('through') and lt < 0.15:   # ... and arrive out of the same glow
+        layer.alpha_composite(Image.new('RGBA', (W, H), (255, 120, 110, int(150 * (1 - lt / 0.15)))))
+    if s.get('rewind'):
+        rewind_overlay(layer, lt)
+    grade(layer, s, plan)
     out.alpha_composite(layer)
     if scene == 'body3d' and s.get('label'):
         tag(out, s['label'], TAG_Y * H, GOLD if s.get('tone') == 'reward' else CYAN)
 
+
+
+CAMS = ('push', 'pull', 'pan-left', 'pan-right', 'tilt-up', 'tilt-down', 'dive', 'emerge', 'still')
+
+
+def grade(layer, s, plan):
+    """Colour that tells the story (docs/habit.md): day 1 cold and grey, warming shot by shot
+    to a gold day 100. Only the picture is graded; the HUD and the words stay as they are."""
+    if plan.days < 2 or s.get('grade') is False:
+        return
+    f = min(1.0, max(0.0, (s['day'] - 1) / (plan.days - 1)))
+    a = np.asarray(layer, dtype=np.float32)
+    rgb = a[..., :3]
+    lum = rgb @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+    sat = 0.72 + 0.43 * f
+    rgb = lum[..., None] + (rgb - lum[..., None]) * sat
+    tint = np.array([0.93, 0.98, 1.08], dtype=np.float32) * (1 - f) + np.array([1.07, 1.0, 0.88], dtype=np.float32) * f
+    expo = 0.95 + 0.25 * f            # day 1 a little dim, day 100 in warm, bright light (the opening frame too)
+    rgb = np.clip(rgb * tint * expo, 0, 255)
+    a[..., :3] = rgb
+    layer.paste(Image.fromarray(a.astype(np.uint8), 'RGBA'))
+
+
+def rewind_overlay(layer, lt):
+    """The tape running back: scan lines, a tear band and a big rewind sign."""
+    d = ImageDraw.Draw(layer, 'RGBA')
+    for y in range(0, H, 6):
+        d.line((0, y, W, y), fill=(0, 0, 0, 40))
+    band = int((lt * 2.3 % 1) * H)
+    d.rectangle((0, band, W, band + 26), fill=(255, 255, 255, 50))
+    cx, cy, r = W * 0.80, H * 0.40, 46            # beside the walker, under the words
+    if int(lt * 6) % 2 == 0:
+        for k in (0, 1):
+            x0 = cx - r + k * r
+            d.polygon([(x0 + r, cy - r), (x0 + r, cy + r), (x0, cy)], fill=(255, 255, 255, 215))
+
+
+
+def camera_move(s, lt):
+    """The 2D camera of one shot (docs/habit.md, camera rules): each shot moves one clear way,
+    eased, never shaken at random. Captions are drawn after, so they never move.
+    Returns zoom, the crop's x/y anchor (0..1) and an optional point to fly into."""
+    cam = s.get('cam', 'push')
+    u = ease(lt / max(0.3, s['dur']))
+    zoom = float(s.get('zoom', 1.07 if cam == 'push' else 1.16))
+    fx, fy = float(s.get('fx', 0.5)), float(s.get('fy', 0.5))
+    if cam == 'push':
+        return 1.0 + (zoom - 1.0) * u, fx, fy, None
+    if cam == 'pull':
+        return zoom - (zoom - 1.0) * u, fx, fy, None
+    if cam in ('pan-left', 'pan-right'):
+        a = 0.1 + 0.8 * (u if cam == 'pan-right' else 1 - u)
+        return zoom, a, fy, None
+    if cam in ('tilt-up', 'tilt-down'):
+        a = 0.1 + 0.8 * (u if cam == 'tilt-down' else 1 - u)
+        return zoom, fx, a, None
+    if cam == 'emerge':                                 # the dive played backwards: out of the chest
+        k = 1 - (1 - min(1.0, lt / max(0.3, s['dur']))) ** 2.2
+        z = float(s.get('zoom', 3.2)) - (float(s.get('zoom', 3.2)) - 1.0) * k
+        return z, fx, fy, s.get('at', [0.47, 0.51])
+    if cam == 'dive':                                   # speeds up into the point, like falling in
+        k = min(1.0, lt / max(0.3, s['dur'])) ** 2.2
+        z = 1.0 + (float(s.get('zoom', 3.2)) - 1.0) * k
+        return z, fx, fy, s.get('at', [0.47, 0.51])
+    return 1.0, fx, fy, None
 
 def render_frame(args):
     brief, n, frames_dir = args[:3]
@@ -613,7 +704,23 @@ def music(plan, path):
                     w = s['t'] + d0 + dd
                     ph = 2 * np.pi * np.cumsum(50 + 25 * np.exp(-np.maximum(0, t - w) / 0.05)) / SR
                     out += 0.35 * gg * np.sin(ph) * env(w, 0.003, 0.14)
-    last = [s for s in plan.shots if s['day'] >= plan.days]
+    # The heartbeat by day (docs/habit.md): on the beat grid, day 1 fast and weak (every beat),
+    # day 100 slow and strong (every other beat), louder on the heart close-ups.
+    if plan.days >= 2:
+        for s in plan.shots:
+            f = min(1.0, max(0.0, (s['day'] - 1) / (plan.days - 1)))
+            every = 1 if f < 0.5 else 2
+            gain = (0.10 + 0.16 * f) * (2.0 if s.get('set') == 'heart' else 1.0)
+            k0 = int(np.ceil(s['t'] / beat - 1e-6))
+            for kk in range(k0, int(s['t_end'] / beat - 1e-6) + 1):
+                w = kk * beat
+                if kk % every or w >= s['t_end']:
+                    continue
+                for dd, gg in ((0.0, 1.0), (0.14 + 0.04 * f, 0.55 + 0.2 * f)):
+                    ph = 2 * np.pi * np.cumsum(46 + 30 * np.exp(-np.maximum(0, t - (w + dd)) / 0.04)) / SR
+                    out += gain * gg * np.sin(ph) * env(w + dd, 0.003, 0.10 + 0.06 * f)
+    low = next((s['index'] for s in plan.shots if s['day'] < plan.days), 0)   # skip an opening on the result
+    last = [s for s in plan.shots[low:] if s['day'] >= plan.days]
     if last:                                                # a riser into the final day
         a = last[0]['t']
         seg = (t > a - 2.2) & (t < a)

@@ -141,6 +141,9 @@ def _capsule(d, pts, width, fill):
         d.ellipse((x - r, y - r, x + r, y + r), fill=fill)
 
 
+FEET_HF, FEET_X = 1.6, 0.40   # shoe close-up: figure height (frame heights) and x (frame widths)
+
+
 def walker(out, x, y, hf, phase, mood='steady', walk=True, xray=False, hair=None, flip=False, alpha=1.0, sweat_t=0.0):
     """Draw the walker onto out (RGBA) with the ground point under the hip at (x, y)
     and a height of hf pixels. Returns frame points for labels."""
@@ -452,11 +455,11 @@ class Scenes:
 
     # ---------------------------------------------------------- feet
     def feet(self, out, t, lt, p):
-        hf = 1.6 * H
+        hf = FEET_HF * H
         foot_y = 0.62 * H
         p = dict(p)
         p.setdefault('sky', 'night')
-        self.street(out, t, lt, p, hf=hf, foot_y=foot_y, walker_x=0.40 * W)
+        self.street(out, t, lt, p, hf=hf, foot_y=foot_y, walker_x=FEET_X * W)
         # a puff of dust on each heel strike: the near foot at phase .25, the far one at .75
         ph = (t / CYCLE) % 1
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -466,7 +469,7 @@ class Scenes:
             age = (ph - strike) % 1 * CYCLE
             if age < 0.35:
                 heel = lg[3]
-                hx, hy = 0.40 * W + heel[0] * hf, foot_y + 0.01 * H
+                hx, hy = FEET_X * W + heel[0] * hf, foot_y + 0.01 * H
                 for k in range(5):
                     r = 20 + age * 260 * (0.6 + 0.15 * k)
                     cx = hx - 60 + k * 34 - age * 120

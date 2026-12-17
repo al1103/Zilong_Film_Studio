@@ -78,6 +78,9 @@ import figure as FIG  # noqa: E402
 if os.environ.get('WALKER_SHEETS'):
     import sheetwalker as SHEET  # noqa: E402
     SHEET.from_dir(os.environ['WALKER_SHEETS']).use()
+if os.environ.get('WALKER3D'):        # the 3D walker (walker3d.py sprites); x-rays stay on the sheet
+    import walker3dsprite as W3D  # noqa: E402
+    W3D.Walker3D(os.environ['WALKER3D']).use()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, 'fonts')

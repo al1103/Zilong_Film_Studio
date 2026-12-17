@@ -83,7 +83,7 @@ Một shot: `"scene": "body3d", "set": "heart"|"vessel"|"muscle", "state": 0|1` 
 `"morph": [0, 1]` (đổi trong lúc shot chạy), `"orbit"` (độ quay camera, mặc định 10), `"push"`
 (tiến vào, âm là lùi ra), `"label"` (nhãn nhỏ), nên đặt `"zoom": 1.0`. `make-habit.sh` tự render plate
 trước (2 tiến trình, ~8 giây/khung ở 1080×1920, 12 sample) vào `PLATES` (mặc định `WORK/plates`).
-Nhân vật walker vẫn là 2D của chủ repo; 3D chỉ dùng cho cận cảnh bên trong cơ thể.
+Từ 17/12 video 100 ngày dùng cả nhân vật 3D (mục cuối file); cảnh x-ray vẫn dùng tờ vẽ của chủ repo.
 Lời trên màn hình vẫn trung thực: "linked"/"có liên quan", không hứa thay đổi cơ thể chắc chắn.
 Thử: `examples/body3d/body-100-days-3d-test.json` (8 shot, ~7 giây, chỉ là đoạn thử nên
 không qua luật 18–30 shot).
@@ -113,15 +113,35 @@ cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuy
    `pan-left`/`pan-right`, `tilt-up`/`tilt-down`, `dive` (lao vào ngực nhân vật, khung chuyển đỏ), `emerge`
    (từ trong ngực kéo ra), `still`; cận cảnh 3D dùng `orbit` (độ xoay) và `push`. Không quá 2 shot liền cùng
    một kiểu, ít nhất 4 kiểu trong một video, ít nhất một lần xoay quanh bộ phận (orbit ≥25°). Chữ đứng yên.
-3. **Mở bằng kết quả rồi tua về:** shot 1 là trái tim ngày 100 đang sáng với câu hỏi ("11 MIN. / DID THIS?"),
+3. **Mở bằng kết quả rồi tua về:** shot 1 là trái tim ngày 100 đang sáng với câu hỏi ("11 MIN. / THIS HEART?"),
    shot 2 `"rewind": true` tua ngược về ngày 1. Người xem ở lại để biết chuyện gì xảy ra.
 4. **Một cú máy liền xuyên vào cơ thể:** cảnh phố → `dive` vào ngực → tim → mạch máu → cơ chân → `emerge` ra
    thấy nhân vật đi, nối bằng `"through": true` (cuối shot bay xuyên vào shot sau) thay vì cắt cứng.
-5. **Màu kể chuyện:** ngày 1 xám lạnh, đổi dần sang vàng ấm ở ngày 100 theo số ngày của shot (tự động).
+5. **Màu kể chuyện:** ngày 1 xám lạnh và hơi tối, đổi dần sang vàng ấm, sáng hơn ở ngày 100 theo số ngày của shot (tự động), nên khung đầu mở bằng kết quả cũng sáng.
 6. **Âm thanh nhịp tim theo ngày:** tiếng tim khớp nhạc 140 BPM: ngày 1 nhanh và yếu (mỗi phách), ngày 100
    chậm và mạnh (mỗi 2 phách), to hơn ở cảnh tim. Nghe được thay đổi kể cả khi không đọc chữ.
 7. **Kết nối vòng:** shot cuối là đúng cảnh và góc máy của shot 1 (tim ngày 100, orbit ngược chiều để khung cuối
-   trùng khung đầu) với câu hỏi kéo bình luận ("DAY 1 / OR DAY 100?"); nhạc dừng gắt để lặp liền.
+   trùng khung đầu) với câu hỏi kéo bình luận ("WHICH HEART / IS YOURS?"), dùng lại từ của hook; nhạc dừng gắt để lặp liền.
 8. **Gợi ý nâng cấp:** mỗi lần gửi duyệt kèm 3–5 gợi ý chưa dùng (docs/retention-rules.md).
 
-Kiểm tra trong QA mục `look` (camera, mở bằng kết quả, kết vòng) đi cùng code dựng 3D.
+QA mục `look` kiểm tra tự động (`checkCamera` trong tools/retention-rules.mjs): kiểu camera hợp lệ, `dive`
+ngay trước cận cảnh 3D đầu tiên sau đoạn tua, ≥4 kiểu, không 3 shot liền cùng kiểu (trừ khi có lịch ngày xen giữa),
+ít nhất một orbit; shot cuối cùng cảnh và set với shot 1, chữ cuối có "?". Mở bằng kết quả chỉ hợp lệ khi shot 2
+có `"rewind": true`.
+
+### Cách chạy
+
+```bash
+WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker \
+  bash make-habit.sh examples/comic-history/body-change-100-days.json out/body-change-100-days.mp4
+```
+
+- `make-habit.sh` tự dựng sprite nhân vật 3D bằng Blender (`tools/comic-history/walker3d.py`, 7 bộ: toàn thân
+  tired/steady/strong + đứng, cận giày tired/steady/strong, 32 khung mỗi bước) vào `$WORK/walker3d`; đặt
+  `WALKER3D=<thư mục>` để dùng lại bộ đã dựng (`--skip-existing` bỏ qua bộ đã có `meta.json`).
+- `tools/comic-history/walker3dsprite.py` thay `walker()` của figure.py bằng sprite 3D: mood theo ngày,
+  khung theo nhịp bước, cỡ người `SIZE` 0,82 so với tờ vẽ, cảnh cận giày dùng bộ `feet-*`.
+- Trường shot mới: `"cam"`, `"zoom"`, `"fx"`/`"fy"` (điểm tâm khung), `"at"` (điểm lao vào / kéo ra, [x, y] theo
+  tỉ lệ khung), `"rewind"`, `"through"`. Màu theo ngày và tiếng tim theo ngày là tự động (habit.py `grade()`,
+  `music()`).
+- Mẫu: `examples/comic-history/body-change-100-days.json` (27 shot, ~23,6 giây).
