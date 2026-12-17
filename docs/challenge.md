@@ -66,6 +66,10 @@ biểu đồ trên nền phẳng, đổi hình ~2–3 s. Nên thể loại `chal
   `steps-100-days-walk/prompts-nhan-vat.md`. `python3 tools/comic-history/sheetwalker.py cut <tờ.png> <thư mục>`
   tách mảnh, tìm khớp, ghi `rig.json` và `debug.png`; `SheetWalker(parts, xray_parts).use()` thay walker vẽ
   bằng code ở mọi cảnh, cùng dáng đi. Tờ X-quang vẽ ngực nhìn thẳng thì code ép hẹp lại cho giống nhìn nghiêng.
+  Cách ghép khớp (để không lệch): gối, khuỷu, cổ chân nối ở hàng mà hai mảnh đủ bề ngang ngay trong vết cắt
+  chéo; mảnh trên vẽ đè mảnh dưới. Cổ thân áo bị bỏ, đầu nằm dưới thân để cổ áo phủ lên cổ, góc sau của cổ nối
+  vào mép sau cổ áo. Hai chân vẽ trước thân để vạt áo phủ cạp quần. Vai lấy theo mảng tròn xám trên tờ (sau đó
+  tô lại màu áo). Mép xanh lá sót lại được gọt 2 px. Kiểm tra bằng ảnh đứng phóng to từng khớp và vài khung đi bộ.
 - Card đặt `"slot": "top"` để không che nhân vật; hook card tự lên 0.26H khi beat đầu có cảnh.
 
 

@@ -1,0 +1,28 @@
+{
+ "srt": "out/gps-einstein.srt",
+ "kit": "out/gps-einstein.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/gps-einstein-thumb-1.png",
+   "textPx": 154,
+   "lines": 2,
+   "at": 35.65,
+   "text": "FASTER UP THERE"
+  },
+  {
+   "path": "out/gps-einstein-thumb-2.png",
+   "textPx": 136,
+   "lines": 1,
+   "at": 31.0,
+   "text": "38 \u00b5s A DAY"
+  },
+  {
+   "path": "out/gps-einstein-thumb-3.png",
+   "textPx": 160,
+   "lines": 1,
+   "at": 45.49,
+   "text": "10 KM OFF"
+  }
+ ],
+ "problems": []
+}

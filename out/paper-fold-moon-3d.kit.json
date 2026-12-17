@@ -1,0 +1,28 @@
+{
+ "srt": "out/paper-fold-moon-3d.srt",
+ "kit": "out/paper-fold-moon-3d.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/paper-fold-moon-3d-thumb-1.png",
+   "textPx": 130,
+   "lines": 2,
+   "at": 2.6,
+   "text": "440,000 KM TALL"
+  },
+  {
+   "path": "out/paper-fold-moon-3d-thumb-2.png",
+   "textPx": 118,
+   "lines": 2,
+   "at": 19.3,
+   "text": "HIGHER THAN EVEREST"
+  },
+  {
+   "path": "out/paper-fold-moon-3d-thumb-3.png",
+   "textPx": 190,
+   "lines": 2,
+   "at": 31.9,
+   "text": "BUT YOU CAN'T"
+  }
+ ],
+ "problems": []
+}

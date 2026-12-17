@@ -81,14 +81,30 @@ def end_centre(mask, top=True, frac=0.04):
 
 
 def grey_mark(rgb, mask):
-    """The round grey patch some sheets draw where the arm meets the torso."""
-    a = rgb.astype(np.int16)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    grey = mask & (np.abs(r - g) < 14) & (np.abs(g - b) < 22) & (r > 120) & (r < 205)
-    if grey.sum() < 0.01 * mask.sum():
+    """The round grey patch some sheets draw where the arm meets the torso: a flat area clearly
+    darker and greyer than the shirt around it. Returns its centre and its pixels, or None."""
+    from scipy import ndimage
+    a = rgb.astype(np.int32)
+    luma = (a[..., 0] * 3 + a[..., 1] * 6 + a[..., 2]) // 10
+    chroma = a.max(axis=2) - a.min(axis=2)
+    shirt = np.median(luma[mask])
+    cand = mask & (luma < shirt - 25) & (luma > 120) & (chroma < 70)
+    cand = ndimage.binary_opening(cand, iterations=3)
+    lab, n = ndimage.label(cand)
+    if not n:
         return None
-    ys, xs = np.nonzero(grey)
-    return (float(xs.mean()), float(ys.mean())), grey
+    sizes = ndimage.sum(cand, lab, range(1, n + 1))
+    k = int(np.argmax(sizes)) + 1
+    blob = ndimage.binary_fill_holes(lab == k)
+    if blob.sum() < 0.03 * mask.sum():
+        return None
+    ys, xs = np.nonzero(blob)
+    # a filled circle: about as wide as tall and fills most of its box
+    w, h = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+    if not (0.6 < w / h < 1.6) or blob.sum() < 0.55 * w * h:
+        return None
+    blob = ndimage.binary_dilation(blob, iterations=4) & mask
+    return (float(xs.mean()), float(ys.mean())), blob
 
 
 def cut(sheet, out_dir):
@@ -117,14 +133,18 @@ def cut(sheet, out_dir):
             g = grey_mark(rgb[y0:y1, x0:x1], p['mask'])
             if g:                                                 # paint the grey patch over with the shirt colour
                 (sx, sy), grey = g
-                shirt = np.median(a[p['mask'] & ~grey][..., :3], axis=0)
+                ring = np.zeros_like(grey)
+                from scipy import ndimage
+                ring = ndimage.binary_dilation(grey, iterations=10) & ~grey & p['mask']
+                shirt = np.median(a[ring][..., :3], axis=0)
                 a[grey, :3] = shirt.astype(np.uint8)
         Image.fromarray(a, 'RGBA').save(os.path.join(out_dir, name + '.png'))
         mask = p['mask']
         info = {'size': [x1 - x0, y1 - y0], 'top': end_centre(mask, True), 'bot': end_centre(mask, False)}
         if name == 'torso':
             g = grey_mark(rgb[y0:y1, x0:x1], mask)
-            info['shoulder'] = list(g[0]) if g else [info['top'][0], 0.16 * (y1 - y0)]
+            if g:
+                info['shoulder'] = list(g[0])                     # the drawn mark is where the arm goes
             info['front'] = (x1 - x0) > 0.85 * (y1 - y0)          # a front view is about as wide as tall
         rig['pieces'][name] = info
     json.dump(rig, open(os.path.join(out_dir, 'rig.json'), 'w'), indent=1)
@@ -144,6 +164,151 @@ def cut(sheet, out_dir):
 
 
 # ------------------------------------------------------------------ posing
+def mid(alpha, f0, f1):
+    """Centre of a piece across a band of rows (fractions of its height): the middle of each
+    row's left and right edge, averaged. Returns (x, y) at the band's middle row."""
+    h = alpha.shape[0]
+    r0, r1 = int(f0 * h), max(int(f0 * h) + 1, int(f1 * h))
+    xs = []
+    for r in range(r0, min(r1, h)):
+        on = np.nonzero(alpha[r] > 128)[0]
+        if len(on):
+            xs.append((on[0] + on[-1]) / 2)
+    x = float(np.mean(xs)) if xs else alpha.shape[1] / 2
+    return (x, (r0 + r1) / 2)
+
+
+def edges(alpha, r):
+    on = np.nonzero(alpha[r] > 128)[0]
+    return (int(on[0]), int(on[-1])) if len(on) else None
+
+
+def cut_end(alpha, top, frac=0.08, inset=3):
+    """Joint at a straight cut: the sheet's cuts are slanted, so the piece tapers over a few rows.
+    Walk in from the cut until the piece reaches its full width near the end, and put the joint
+    there, at the middle of that row (a few rows further in, so the two pieces overlap)."""
+    h = alpha.shape[0]
+    n = max(6, int(h * frac))
+    order = list(range(0, n)) if top else list(range(h - 1, h - 1 - n, -1))
+    ws = {r: (e[1] - e[0]) for r in order for e in [edges(alpha, r)] if e}
+    full = max(ws.values())
+    for r in order:
+        if ws.get(r, 0) >= 0.93 * full:
+            r = r + inset if top else r - inset
+            e = edges(alpha, r)
+            return ((e[0] + e[1]) / 2, float(r))
+    return mid(alpha, 0.0, 0.08) if top else mid(alpha, 0.92, 1.0)
+
+
+def neck_of_head(alpha):
+    """The back corner of the head's neck cut, which goes just inside the shirt's back collar.
+    Characters face right, so the back of the neck is the left edge."""
+    h = alpha.shape[0]
+    # back corner of the cut: going up from the bottom, the back edge moves back along the slanted
+    # cut and stops where the back-of-neck line starts
+    corner, r = None, h - 1
+    while r > int(0.7 * h):
+        e = edges(alpha, r)
+        if e:
+            if corner is not None and e[0] > corner[0] + 1:
+                break
+            if corner is None or e[0] <= corner[0]:
+                corner = (e[0], r)
+        r -= 2
+    return (float(corner[0]), float(corner[1]))
+
+
+def collar(alpha):
+    """Row where the torso's neck stub ends and the shirt starts: the back edge jumps back there
+    (the back of the neck turns into the shoulder)."""
+    h = alpha.shape[0]
+    prev = None
+    for r in range(0, int(0.25 * h)):
+        e = edges(alpha, r)
+        if not e:
+            continue
+        if prev is not None and prev - e[0] >= 2:
+            return r
+        prev = e[0]
+    return int(0.07 * h)
+
+
+def neck_of_torso(alpha):
+    """Just inside the back of the collar, where the head's back-of-neck corner goes: the head's
+    neck then runs down under the collar, which the shirt drawn on top covers."""
+    r = collar(alpha)
+    e = edges(alpha, r)
+    return (float(e[0] + 8), float(r + 16))
+
+
+def drop_neck(im):
+    """Take the torso's own neck stub off (the skin above the collar and its outline), so the
+    head's neck, drawn under the shirt, is the only neck and the collar lies over it."""
+    from scipy import ndimage
+    a = np.asarray(im).copy()
+    rgb = a[..., :3].astype(np.int32)
+    on = a[..., 3] > 128
+    h = a.shape[0]
+    top = int(0.3 * h)
+    skin = on & (rgb[..., 0] - rgb[..., 2] > 55) & (rgb.sum(axis=2) > 330)
+    skin[top:] = False
+    lab, n = ndimage.label(skin)
+    hit = set(np.unique(lab[:6][skin[:6]])) - {0}
+    if not hit:
+        return im
+    stub = np.isin(lab, list(hit))
+    stub = ndimage.binary_closing(stub, iterations=3) & on
+    # each column's lowest stub row; dark outline pixels at or above it (nearby columns) go too
+    low = np.full(a.shape[1], -1)
+    ys, xs = np.nonzero(stub)
+    np.maximum.at(low, xs, ys)
+    low = ndimage.maximum_filter1d(low, 9)
+    dark = on & (rgb.sum(axis=2) < 330)
+    rows = np.arange(h)[:, None]
+    gone = stub | (dark & (rows <= low[None, :] + 1) & (low[None, :] >= 0))
+    gone[top:] = False
+    # the soft rim round what was taken off would show as a faint line: take it too
+    rim = ndimage.binary_dilation(gone, iterations=3) & (a[..., 3] < 230)
+    rim[top:] = False
+    a[gone | rim, 3] = 0
+    return Image.fromarray(a, 'RGBA')
+
+
+def joints(name, im, info):
+    """Where each piece joins the next, in the piece's own pixels. Straight cuts are joined at the
+    row where both pieces reach full width (knee, elbow, ankle), the head's neck continues the
+    torso's back-of-neck line, the shorts' waistband sits under the shirt's hem."""
+    al = np.asarray(im)[..., 3]
+    if name.startswith('head_'):
+        # 'neck' for a side-view torso (head under the collar), 'neck_mid' for a front-view one
+        return {'neck': neck_of_head(al), 'neck_mid': mid(al, 0.90, 0.97)}
+    if name == 'torso':
+        if info.get('front'):                       # a front view has no back-of-neck line: use the middle
+            neck = mid(al, 0.02, 0.08)
+        else:
+            neck = neck_of_torso(al)
+        J = {'neck': neck, 'hip': mid(al, 0.84, 0.92), 'top': mid(al, 0.08, 0.14)}   # top: for the torso's own lean
+        J['shoulder'] = tuple(info['shoulder']) if info.get('shoulder') else (mid(al, 0.14, 0.26)[0], 0.20 * al.shape[0])
+        return J
+    if name == 'uarm':
+        return {'a': mid(al, 0.10, 0.22), 'b': cut_end(al, False)}
+    if name == 'thigh':
+        return {'a': mid(al, 0.03, 0.10), 'b': cut_end(al, False)}
+    if name == 'shin':
+        return {'a': cut_end(al, True), 'b': cut_end(al, False)}
+    return {'a': cut_end(al, True)}                 # forearm, foot
+
+
+def trim_edge(im, px=2):
+    """Pull the alpha in by a couple of pixels: the green screen leaves a thin yellow-green
+    rim along straight cuts, which shows as a line at the neck, elbow and knee."""
+    from PIL import ImageFilter
+    a = im.split()[3].filter(ImageFilter.MinFilter(2 * px + 1)).filter(ImageFilter.GaussianBlur(0.6))
+    out = im.copy()
+    out.putalpha(a)
+    return out
+
+
 class SheetWalker:
     """Draws the sheet's pieces at figure.gait's angles. Same call as figure.walker."""
 
@@ -155,22 +320,22 @@ class SheetWalker:
     @staticmethod
     def _load(d, squeeze_front):
         rig = json.load(open(os.path.join(d, 'rig.json')))
-        imgs = {}
+        imgs, J = {}, {}
         for name, info in rig['pieces'].items():
             im = Image.open(os.path.join(d, name + '.png')).convert('RGBA')
             if name == 'torso' and info.get('front'):
                 # a front-view torso on a side-view figure: narrow it so it reads as side on
                 w = max(1, int(im.width * squeeze_front))
-                k = w / im.width
                 im = im.resize((w, im.height), Image.LANCZOS)
-                for j in ('top', 'bot', 'shoulder'):
-                    info[j] = [info[j][0] * k, info[j][1]]
-                info['shoulder'][0] = info['top'][0]
+                info = dict(info, shoulder=None, front=True)
+            im = trim_edge(im)
+            J[name] = joints(name, im, info)
+            if name == 'torso' and not info.get('front'):
+                im = drop_neck(im)
             imgs[name] = im
-        rig['img'] = imgs
-        P = rig['pieces']
-        L = lambda n: math.dist(P[n]['top'], P[n]['bot'])
-        rig['len'] = {'torso': math.dist(P['torso']['bot'], P['torso']['top']), 'thigh': L('thigh'),
+        rig['img'], rig['j'] = imgs, J
+        L = lambda n: math.dist(J[n]['a'], J[n]['b'])
+        rig['len'] = {'torso': math.dist(J['torso']['hip'], J['torso']['neck']), 'thigh': L('thigh'),
                       'shin': L('shin'), 'uarm': L('uarm')}
         return rig
 
@@ -195,98 +360,96 @@ class SheetWalker:
         layer.alpha_composite(rot, (int(round(at[0] - rx - rot.width / 2)), int(round(at[1] - ry - rot.height / 2))))
 
     @staticmethod
-    def _axis(info):
-        (tx, ty), (bx, by) = info['top'], info['bot']
-        return math.atan2(bx - tx, by - ty)
+    def _axis(a, b):
+        return math.atan2(b[0] - a[0], b[1] - a[1])
 
     def pose(self, rig, phase, mood, walk):
         """World joints in sheet pixels, hip at (0, 0), y down; angles from figure.gait's formulas."""
         m = FIG.MOODS.get(mood, FIG.MOODS['steady'])
-        P, Ln = rig['pieces'], rig['len']
+        P, J, Ln = rig['pieces'], rig['j'], rig['len']
         legs = []
         for off in (0.0, 0.5):
             f = 2 * math.pi * (phase + off)
             if walk:
                 th, kn = m['stride'] * math.sin(f), 4 + 55 * max(0.0, math.cos(f + 0.5)) ** 1.6
             else:
-                th, kn = (5 if off == 0 else -5), 3
+                th, kn = (4 if off == 0 else -3), 2
             t, k = math.radians(th), math.radians(th - kn)
             knee = (Ln['thigh'] * math.sin(t), Ln['thigh'] * math.cos(t))
             ankle = (knee[0] + Ln['shin'] * math.sin(k), knee[1] + Ln['shin'] * math.cos(k))
             foot = -0.6 * k if walk else 0.0                       # radians, + tips the toe down
             legs.append({'th': t, 'k': k, 'knee': knee, 'ankle': ankle, 'foot': foot})
         # ground: the lowest sole point of either shoe
-        fi = P['foot']
-        fw, fh = fi['size']
+        fw, fh = P['foot']['size']
+        ja = J['foot']['a']
         low = -1e9
         for leg in legs:
             for cx in (0.05 * fw, 0.95 * fw):
-                vx, vy = cx - fi['top'][0], fh - fi['top'][1]
+                vx, vy = cx - ja[0], fh - ja[1]
                 a = -leg['foot']
                 c, s = math.cos(a), math.sin(a)
-                y = leg['ankle'][1] + (-vx * s + vy * c)
-                low = max(low, y)
+                low = max(low, leg['ankle'][1] + (-vx * s + vy * c))
         lean = math.radians(m['lean'])
-        T = P['torso']
-        ax = math.atan2(T['top'][0] - T['bot'][0], T['bot'][1] - T['top'][1])   # piece's own hip-to-neck tilt
+        T = J['torso']
+        ax = math.atan2(T['top'][0] - T['hip'][0], T['hip'][1] - T['top'][1])     # piece's own hip-to-shoulders tilt
         d_torso = -(lean - ax)
+
         def on_torso(pt):
-            vx, vy = pt[0] - T['bot'][0], pt[1] - T['bot'][1]
+            vx, vy = pt[0] - T['hip'][0], pt[1] - T['hip'][1]
             c, s = math.cos(d_torso), math.sin(d_torso)
             return (vx * c + vy * s, -vx * s + vy * c)
         arms = []
         for off in (0.5, 0.0):
             f = 2 * math.pi * (phase + off)
-            a = math.radians((m['swing'] * math.sin(f) if walk else 0) + m['lean'] * 0.4)
-            arms.append({'a': a, 'b': a + math.radians(32 if walk else 12)})
+            a = math.radians((m['swing'] * math.sin(f) if walk else -2) + m['lean'] * 0.4)
+            arms.append({'a': a, 'b': a + math.radians(32 if walk else 10)})
         return {'legs': legs, 'arms': arms, 'ground': low, 'd_torso': d_torso,
-                'neck': on_torso(T['top']), 'shoulder': on_torso(T['shoulder']),
+                'neck': on_torso(T['neck']), 'shoulder': on_torso(T['shoulder']),
                 'd_head': -math.radians(m['lean'] + m['head'])}
 
     def _figure(self, rig, layer, origin, scale, q, mood, far_dark=0.18, head=None):
-        P, I = rig['pieces'], rig['img']
+        J, I = rig['j'], rig['img']
         hip = origin
         W = lambda p: (hip[0] + p[0] * scale, hip[1] + p[1] * scale)
 
-        def inset(name, k):
-            # the child piece reaches a little inside its parent, so no gap opens at the joint
-            (x, y), h = P[name]['top'], P[name]['size'][1]
-            return (x, y + k * h)
-
         def leg(L, dark):
-            # lower leg and foot first, the thigh last: its straight cut sits over the knee
-            self._put(layer, I['shin'], inset('shin', 0.05), L['k'] - self._axis(P['shin']), W(L['knee']), scale, dark)
-            self._put(layer, I['foot'], inset('foot', 0.12), -L['foot'], W(L['ankle']), scale, dark)
-            self._put(layer, I['thigh'], P['thigh']['top'], L['th'] - self._axis(P['thigh']), hip, scale, dark)
+            # lower leg and foot first, the thigh last: its rounded knee sits over the shin's straight cut
+            self._put(layer, I['shin'], J['shin']['a'], L['k'] - self._axis(J['shin']['a'], J['shin']['b']), W(L['knee']), scale, dark)
+            self._put(layer, I['foot'], J['foot']['a'], -L['foot'], W(L['ankle']), scale, dark)
+            self._put(layer, I['thigh'], J['thigh']['a'], L['th'] - self._axis(J['thigh']['a'], J['thigh']['b']), hip, scale, dark)
 
         def arm(A, dark):
             sh = W(q['shoulder'])
-            ua = math.dist(P['uarm']['top'], P['uarm']['bot']) * scale
+            ua = rig['len']['uarm'] * scale
             el = (sh[0] + ua * math.sin(A['a']), sh[1] + ua * math.cos(A['a']))
-            self._put(layer, I['farm'], inset('farm', 0.04), A['b'] - self._axis(P['farm']), el, scale, dark)
-            self._put(layer, I['uarm'], P['uarm']['top'], A['a'] - self._axis(P['uarm']), sh, scale, dark)   # elbow cut over the forearm
+            self._put(layer, I['farm'], J['farm']['a'], A['b'] - self._axis(J['farm']['a'], mid(np.asarray(I['farm'])[..., 3], 0.80, 0.86)), el, scale, dark)
+            self._put(layer, I['uarm'], J['uarm']['a'], A['a'] - self._axis(J['uarm']['a'], J['uarm']['b']), sh, scale, dark)   # elbow cut over the forearm
 
         see_through = rig is self.xray
         arm(q['arms'][0], far_dark)
         leg(q['legs'][1], far_dark)
-        if see_through:                      # on the scan the near arm passes behind the ribs, so the heart shows
-            arm(q['arms'][1], 0.0)
-        self._put(layer, I['torso'], P['torso']['bot'], q['d_torso'], hip, scale)
-        leg(q['legs'][0], 0.0)
+        leg(q['legs'][0], 0.0)               # both legs under the shirt: its hem covers the waistband
         hname = head if head in I else ('head_' + MOOD_HEAD.get(mood, 'calm'))
         if hname not in I:
             hname = next(n for n in I if n.startswith('head_'))
-        neck = W(q['neck'])
-        H = P[hname]
-        self._put(layer, I[hname], (H['bot'][0], H['bot'][1] - 0.04 * H['size'][1]), q['d_head'], (neck[0], neck[1] + 0.04 * H['size'][1] * scale), scale)
+        under = not rig['pieces']['torso'].get('front')
+        if under:                            # the head goes under the torso, so the shirt's collar lies over the neck
+            self._put(layer, I[hname], J[hname]['neck'], q['d_head'], W(q['neck']), scale)
+        if see_through:                      # on the scan the near arm passes behind the ribs, so the heart shows
+            arm(q['arms'][1], 0.0)
+        self._put(layer, I['torso'], J['torso']['hip'], q['d_torso'], hip, scale)
+        if not under:                        # a front-view torso keeps its own neck top: the head's neck sits over it
+            self._put(layer, I[hname], J[hname]['neck_mid'], q['d_head'], W(q['neck']), scale)
         if not see_through:
             arm(q['arms'][1], 0.0)
         return hname
 
     def height(self, rig):
-        P = rig['pieces']
+        P, J = rig['pieces'], rig['j']
         head = next(n for n in P if n.startswith('head_'))
-        return rig['len']['torso'] + rig['len']['thigh'] + rig['len']['shin'] + P['foot']['size'][1] * 0.6 + P[head]['size'][1] * 0.92
+        fh = P['foot']['size'][1]
+        nk = J[head]['neck' if not P['torso'].get('front') else 'neck_mid'][1]
+        return rig['len']['torso'] + rig['len']['thigh'] + rig['len']['shin'] + (fh - J['foot']['a'][1]) + nk
 
     def draw(self, out, x, y, hf, phase, mood='steady', walk=True, xray=False, hair=None, flip=False, alpha=1.0, sweat_t=0.0, head=None, scan=None):
         """Like figure.walker: ground point under the hip at (x, y), figure height hf.

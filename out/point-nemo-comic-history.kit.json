@@ -1,0 +1,28 @@
+{
+ "srt": "out/point-nemo-comic-history.srt",
+ "kit": "out/point-nemo-comic-history.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/point-nemo-comic-history-thumb-1.png",
+   "textPx": 90,
+   "lines": 2,
+   "at": 2.5,
+   "text": "NEAREST PEOPLE: IN SPACE"
+  },
+  {
+   "path": "out/point-nemo-comic-history-thumb-2.png",
+   "textPx": 136,
+   "lines": 2,
+   "at": 7.0,
+   "text": "2,688 KM FROM LAND"
+  },
+  {
+   "path": "out/point-nemo-comic-history-thumb-3.png",
+   "textPx": 124,
+   "lines": 2,
+   "at": 36.0,
+   "text": "SPACECRAFT GRAVEYARD"
+  }
+ ],
+ "problems": []
+}
