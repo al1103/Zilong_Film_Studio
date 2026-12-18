@@ -26,7 +26,7 @@
    "Na phồng má như con cá nóc",
    "bác Lâm cầm loa mà chỉ dám nói suỵt",
    "bà Sáu đi xin lỗi cái xe buýt",
-   "con gà đứng trên nóc xe y như bác tài"
+   "con gà đứng trên nóc xe ưỡn ngực như ông tướng"
   ],
   "exception": "Xe chạy khuất rồi thì cả bến được cười thoải mái.",
   "cost": "Ai cười to ở bến, xe buýt sẽ giận, không chịu chạy.",
@@ -65,7 +65,7 @@
   "board": {
    "head": "TIẾNG CƯỜI ĐỂ DÀNH",
    "count": "1.247 TIẾNG",
-   "reveal": "ĐỂ DÀNH CHO BÁC TÀI",
+   "reveal": "DÀNH CHO BÁC TÀI",
    "tick": [
     "1.246 TIẾNG",
     "1.247 TIẾNG"
@@ -81,7 +81,12 @@
      2.2
     ],
     "scale": 1.2,
-    "hidden": true
+    "hidden": true,
+    "color": [
+     0.9,
+     0.25,
+     0.2
+    ]
    },
    {
     "id": "dien-thoai",
@@ -103,17 +108,19 @@
     ],
     "z": 6.8,
     "scale": 1.4,
-    "hidden": true
+    "hidden": true,
+    "yaw": 180
    },
    {
     "id": "dong-ho",
     "kind": "clock",
     "at": "bus",
     "off": [
-     -11,
+     -15,
      2.5
     ],
-    "scale": 1.6
+    "scale": 1.6,
+    "yaw": -105
    }
   ]
  },
@@ -126,19 +133,24 @@
      "id": "hook",
      "see": "Hàng người đứng chờ trước chiếc xe buýt xanh, ai cũng lấy tay che miệng, mặt đỏ au vì nhịn cười, quay về máy",
      "cam": {
-      "on": "bus",
+      "on": [
+       46.5,
+       -14
+      ],
       "size": "mid",
       "az": 90,
-      "move": "push"
+      "move": "push",
+      "h": 4.0,
+      "aimz": 3.5
      },
      "crowd": {
-      "n": 6,
+      "n": 5,
       "place": "bus",
       "box": [
-       -8.5,
-       2.8,
+       -3,
+       1.2,
        3.5,
-       6.5
+       5
       ],
       "do": "cover",
       "face": "blush",
@@ -152,14 +164,48 @@
      ]
     },
     {
-     "id": "sign",
-     "see": "Cận biển CẤM CƯỜI TO dưới hai phễu loa, trời xanh",
+     "id": "tun",
+     "see": "Cận Tun áo đỏ ở bến xe, quay về máy, hai tay bịt miệng, má đỏ bừng, mắt cười híp, sắp bật cười",
      "cam": {
-      "on": "loa",
-      "size": "sign",
-      "az": -90,
+      "on": "be-tun",
+      "size": "xclose",
+      "az": 90,
       "move": "push"
-     }
+     },
+     "actors": [
+      {
+       "id": "be-tun",
+       "extra": {
+        "shirt": [
+         0.9,
+         0.32,
+         0.3
+        ],
+        "pants": [
+         0.22,
+         0.25,
+         0.4
+        ],
+        "hair": [
+         0.08,
+         0.06,
+         0.05
+        ],
+        "wear": [
+         "hair"
+        ],
+        "kid": true
+       },
+       "at": "bus",
+       "off": [
+        1.5,
+        4.2
+       ],
+       "yaw": 90,
+       "do": "cover",
+       "face": "blush"
+      }
+     ]
     }
    ]
   },
@@ -200,7 +246,7 @@
      "cam": {
       "on": "co-tu",
       "size": "mid",
-      "az": 20,
+      "az": -8,
       "move": "push"
      },
      "actors": [
@@ -211,7 +257,7 @@
         -8.5,
         5
        ],
-       "yaw": 20,
+       "yaw": 0,
        "do": "laugh",
        "face": "happy"
       }
@@ -265,11 +311,11 @@
    "text": "Bác Lâm cầm loa, mà chỉ dám nói: *suỵt*.",
    "shots": [
     {
-     "see": "Bác Lâm tóc bạc đứng ở bến xe, quay về máy, ghé loa sát miệng, mặt nghiêm",
+     "see": "Bác Lâm tóc bạc đứng ở bến xe, quay về máy, giơ loa lên ngang mặt, mặt nghiêm",
      "cam": {
       "on": "bac-lam",
       "size": "close",
-      "az": 90,
+      "az": 120,
       "move": "push"
      },
      "actors": [
@@ -280,8 +326,8 @@
         3.5,
         3.8
        ],
-       "yaw": 90,
-       "do": "stand",
+       "yaw": 100,
+       "do": "shout",
        "face": "sly"
       }
      ],
@@ -296,10 +342,10 @@
   },
   {
    "beat": "canh-bao",
-   "text": "Người ta đồn: ai cười to ở bến, xe buýt sẽ *giận*, không chịu chạy.",
+   "text": "Người lớn dặn bọn trẻ: ai cười to ở bến, xe buýt sẽ *giận*, không chịu chạy.",
    "shots": [
     {
-     "see": "Bà Sáu tóc bạc đứng trước ghế đá, quay về máy, giơ ngón tay kể chuyện; ba đứa trẻ đứng bên tròn mắt nghe",
+     "see": "Bà Sáu tóc bạc đứng trước ghế đá, quay về máy, giơ ngón tay kể chuyện; ba đứa trẻ đứng sát bên tròn mắt nghe",
      "cam": {
       "on": "sau",
       "size": "mid",
@@ -324,13 +370,39 @@
       "n": 3,
       "place": "bench",
       "box": [
-       2.4,
-       0.6,
-       5.4,
-       3.4
+       1.2,
+       0.4,
+       4.2,
+       3.0
       ],
       "do": "stand",
       "look": "sau",
+      "face": "shock",
+      "seed": 3,
+      "kids": true
+     }
+    },
+    {
+     "see": "Cận ba đứa trẻ đứng cạnh ghế đá, quay về máy, tròn mắt, miệng há hốc vì sợ",
+     "cam": {
+      "on": [
+       -41.3,
+       -11.3
+      ],
+      "size": "close",
+      "az": 110,
+      "move": "push"
+     },
+     "crowd": {
+      "n": 3,
+      "place": "bench",
+      "box": [
+       1.2,
+       0.4,
+       4.2,
+       3.0
+      ],
+      "do": "stand",
       "face": "shock",
       "seed": 3,
       "kids": true
@@ -343,9 +415,12 @@
    "text": "Ngày đầu đi học, tôi đứng chờ xe giữa *cả bến*.",
    "shots": [
     {
-     "see": "Bi đeo balo cam đứng giữa hàng người chờ xe, quay về máy, cười tươi; xe buýt xanh đỗ phía sau",
+     "see": "Bi đeo balo cam đứng hàng đầu giữa những người chờ xe, quay về máy, cười tươi; xe buýt xanh đỗ ngay sau",
      "cam": {
-      "on": "bi",
+      "on": [
+       42.5,
+       -13.5
+      ],
       "size": "mid",
       "az": 90,
       "move": "push"
@@ -356,7 +431,7 @@
        "at": "bus",
        "off": [
         -3.5,
-        3.6
+        3.4
        ],
        "yaw": 90,
        "do": "stand",
@@ -367,10 +442,10 @@
       "n": 5,
       "place": "bus",
       "box": [
-       0,
-       3,
-       4,
-       6.5
+       -8,
+       1.6,
+       1,
+       3.2
       ],
       "do": "cover",
       "face": "calm",
@@ -381,10 +456,10 @@
   },
   {
    "beat": "den",
-   "text": "Một con gà nhảy lên nóc xe, đứng y như *bác tài*.",
+   "text": "Một con gà nhảy lên nóc xe, ưỡn ngực như *ông tướng*.",
    "shots": [
     {
-     "see": "Một con gà trắng đứng trên nóc xe buýt xanh, ưỡn ngực, trời xanh phía sau",
+     "see": "Một con gà trắng mào đỏ đứng trên nóc xe buýt xanh, quay mặt về máy, ưỡn ngực, trời xanh phía sau",
      "cam": {
       "on": "ga",
       "size": "close",
@@ -443,11 +518,14 @@
    "text": "Cả bến quay lại nhìn. Xe buýt *đứng im*.",
    "shots": [
     {
-     "see": "Bi đứng ở bến, mọi người quanh đó khựng lại, quay đầu nhìn Bi; xe buýt xanh đứng im phía sau",
+     "see": "Bi đứng trước hàng người chờ xe, quay về máy, đỏ mặt; mấy người phía sau khựng lại, quay đầu nhìn Bi; xe buýt xanh đứng im",
      "cam": {
-      "on": "bi",
+      "on": [
+       42.5,
+       -12.5
+      ],
       "size": "mid",
-      "az": 75,
+      "az": 100,
       "move": "push"
      },
      "actors": [
@@ -456,21 +534,21 @@
        "at": "bus",
        "off": [
         -3.5,
-        3.6
+        4.6
        ],
-       "yaw": 75,
+       "yaw": 100,
        "do": "freeze",
        "face": "blush"
       }
      ],
      "crowd": {
-      "n": 5,
+      "n": 4,
       "place": "bus",
       "box": [
+       -7,
+       1.6,
        0,
-       3,
-       4,
-       6.5
+       3.2
       ],
       "do": "freeze",
       "look": "bi",
@@ -518,7 +596,7 @@
    "text": "Rồi tôi để ý: bác tài luôn cầm cuốn sổ, *gạch gạch* gì đó.",
    "shots": [
     {
-     "see": "Bác tài đội mũ lưỡi trai, áo xanh, đứng cạnh đầu xe buýt, quay về máy, tay phải cầm cuốn sổ nhỏ, mắt liếc xuống",
+     "see": "Bác tài đội mũ lưỡi trai, áo xanh, đứng cạnh đầu xe buýt, quay về máy, tay phải cầm cuốn sổ đỏ nhỏ, mặt tủm tỉm",
      "cam": {
       "on": "bac-tai",
       "size": "close",
@@ -555,7 +633,7 @@
        ],
        "yaw": 90,
        "do": "hold",
-       "face": "calm"
+       "face": "sly"
       }
      ],
      "props": {
@@ -571,9 +649,12 @@
    "text": "Xe khuất rồi, từ xa vọng lại một tràng *cười rất to*.",
    "shots": [
     {
-     "see": "Nhìn qua cổng thị trấn ra con đường đất vắng, gió thổi qua, không một bóng người",
+     "see": "Con đường đất vắng ngoài cổng thị trấn chạy về phía đồi xanh, gió thổi qua, không một bóng người",
      "cam": {
-      "on": "gate",
+      "on": [
+       86,
+       0
+      ],
       "size": "mid",
       "az": 180,
       "move": "push"
@@ -597,7 +678,9 @@
       "on": "board",
       "size": "sign",
       "az": -90,
-      "move": "push"
+      "move": "push",
+      "h": 5.2,
+      "aimz": 3.3
      },
      "props": {
       "calendar_tick": true
@@ -650,12 +733,14 @@
    "text": "Xe buýt đứng im re, suốt *cả tiếng đồng hồ*.",
    "shots": [
     {
-     "see": "Cận chiếc đồng hồ ở bến xe, kim quay vùn vụt, xe buýt xanh mờ phía sau",
+     "see": "Cận chiếc đồng hồ trên cột ở bến xe, mặt đồng hồ quay về máy, kim quay vùn vụt, xe buýt xanh đứng im mờ phía sau",
      "cam": {
       "on": "dong-ho",
       "size": "close",
-      "az": 70,
-      "move": "push"
+      "az": 165,
+      "move": "push",
+      "h": 10.5,
+      "aimz": 10
      },
      "props": {
       "anim": {
@@ -725,43 +810,47 @@
   },
   {
    "beat": "cai-gia",
-   "text": "Cả bến tưởng cái xe *giận thật* rồi.",
+   "text": "Bọn trẻ tưởng cái xe *giận thật* rồi.",
    "shots": [
     {
-     "see": "Hàng người chờ xe đứng nhìn chiếc xe buýt, mặt lo lắng, nhìn nghiêng về máy",
+     "see": "Mấy đứa trẻ đứng trước đầu xe buýt, nhìn chiếc xe, mặt lo lắng, nghiêng ba phần tư về máy",
      "cam": {
-      "on": "bus",
-      "size": "mid",
-      "az": 60,
+      "on": [
+       36,
+       -10.5
+      ],
+      "size": "close",
+      "az": 30,
       "move": "drift"
      },
      "crowd": {
-      "n": 6,
+      "n": 4,
       "place": "bus",
       "box": [
-       -8.5,
-       2.8,
-       3.5,
-       6.5
+       -12,
+       -1.5,
+       -8,
+       1.5
       ],
       "do": "stand",
       "look": "bus",
       "face": "sweat",
-      "seed": 7
+      "seed": 7,
+      "kids": true
      }
     }
    ]
   },
   {
    "beat": "cai-gia",
-   "text": "Bà Sáu ra tận đầu xe, *xoa xoa* nó, xin lỗi rối rít.",
+   "text": "Bà Sáu ra tận đầu xe, *cúi đầu* xin lỗi rối rít.",
    "shots": [
     {
-     "see": "Bà Sáu đứng ở đầu xe buýt xanh, một tay xoa lên thân xe, mặt áy náy, nghiêng ba phần tư về máy",
+     "see": "Bà Sáu đứng ở góc đầu xe buýt xanh, cúi gập người xin lỗi cái xe, mặt áy náy, nghiêng ba phần tư về máy",
      "cam": {
       "on": "sau",
-      "size": "mid",
-      "az": 70,
+      "size": "close",
+      "az": 10,
       "move": "push"
      },
      "actors": [
@@ -770,11 +859,11 @@
        "extra": "granny",
        "at": "bus",
        "off": [
-        -7.8,
-        0
+        -8,
+        1.7
        ],
-       "yaw": 10,
-       "do": "wipe",
+       "yaw": -30,
+       "do": "bow",
        "face": "sad"
       }
      ]
@@ -786,9 +875,12 @@
    "text": "Hôm sau, tôi ra bến sớm, đứng *ngay cạnh* bác tài.",
    "shots": [
     {
-     "see": "Bi và bác tài đứng cạnh đầu xe buýt, cùng quay về máy; bác tài cầm cuốn sổ",
+     "see": "Bi và bác tài đứng cạnh đầu xe buýt, cùng quay về máy; bác tài cầm cuốn sổ đỏ",
      "cam": {
-      "on": "bac-tai",
+      "on": [
+       39.6,
+       -12.5
+      ],
       "size": "mid",
       "az": 90,
       "move": "push"
@@ -798,8 +890,8 @@
        "id": "bi",
        "at": "bus",
        "off": [
-        -3.8,
-        2.6
+        -7.4,
+        3.0
        ],
        "yaw": 95,
        "do": "stand",
@@ -850,11 +942,11 @@
    "text": "Tôi hỏi về cuốn sổ. Bác chưa kịp đáp, đã *phì cười*.",
    "shots": [
     {
-     "see": "Cận bác tài đội mũ, quay về máy, bật cười, cuốn sổ trên tay",
+     "see": "Cận bác tài đội mũ, nghiêng ba phần tư về máy, bật cười, cuốn sổ đỏ trên tay",
      "cam": {
       "on": "bac-tai",
       "size": "close",
-      "az": 90,
+      "az": 40,
       "move": "push"
      },
      "actors": [
@@ -885,7 +977,7 @@
         -5.4,
         2.3
        ],
-       "yaw": 90,
+       "yaw": 55,
        "do": "laugh",
        "face": "happy"
       }
@@ -905,10 +997,13 @@
     {
      "see": "Bác tài ôm bụng cười, nước mắt chảy, Bi đứng cạnh tròn mắt nhìn, cả hai quay về máy",
      "cam": {
-      "on": "bac-tai",
+      "on": [
+       41.5,
+       -12.5
+      ],
       "size": "mid",
-      "az": 90,
-      "move": "shake"
+      "az": 60,
+      "move": "orbit-l"
      },
      "actors": [
       {
@@ -938,7 +1033,7 @@
         -5.4,
         2.3
        ],
-       "yaw": 90,
+       "yaw": 75,
        "do": "laugh",
        "face": "cry"
       },
@@ -946,10 +1041,10 @@
        "id": "bi",
        "at": "bus",
        "off": [
-        -3.8,
-        2.6
+        -1.6,
+        3.4
        ],
-       "yaw": 95,
+       "yaw": 75,
        "do": "shock",
        "face": "shock"
       }
@@ -1010,11 +1105,11 @@
    "text": "Cười như thế, thì không lái xe *an toàn* được.",
    "shots": [
     {
-     "see": "Bác tài đứng nghiêm cạnh xe buýt, quay về máy, giơ ngón tay lên, mặt nghiêm túc",
+     "see": "Nhìn từ dưới lên, bác tài đứng nghiêm cạnh xe buýt, nghiêng về máy, giơ ngón tay lên, mặt nghiêm túc",
      "cam": {
       "on": "bac-tai",
-      "size": "mid",
-      "az": 90,
+      "size": "low",
+      "az": 60,
       "move": "push"
      },
      "actors": [
@@ -1045,7 +1140,7 @@
         -5.4,
         2.3
        ],
-       "yaw": 90,
+       "yaw": 70,
        "do": "point",
        "face": "calm"
       }
@@ -1058,11 +1153,11 @@
    "text": "Nên ai cười, bác phải *đỗ xe*, chờ cười xong mới chạy.",
    "shots": [
     {
-     "see": "Toàn cảnh chiếc xe buýt xanh đỗ im ở bến, bác tài đứng cạnh đầu xe, cười ngặt nghẽo một mình",
+     "see": "Chiếc xe buýt xanh đỗ im ở bến, bác tài đứng trước đầu xe, nghiêng về máy, cười ngặt nghẽo một mình",
      "cam": {
-      "on": "bus",
+      "on": "bac-tai",
       "size": "mid",
-      "az": 120,
+      "az": 30,
       "move": "drift"
      },
      "actors": [
@@ -1093,7 +1188,7 @@
         -5.4,
         2.3
        ],
-       "yaw": 120,
+       "yaw": 40,
        "do": "laugh",
        "face": "happy"
       }
@@ -1103,14 +1198,17 @@
   },
   {
    "beat": "lat",
-   "text": "Cả thị trấn biết, nên nhịn cười ở bến, để bác *lái đúng giờ*.",
+   "text": "Người lớn biết, nên bảo trẻ là xe giận, để bác *lái đúng giờ*.",
    "shots": [
     {
-     "see": "Hàng người chờ xe tay che miệng, mắt cười híp, cùng quay về máy; bác tài đứng ở đầu xe giơ tay vẫy",
+     "see": "Mấy người chờ xe tay che miệng, mặt đỏ vì nhịn cười, quay về máy; bác tài đứng ở đầu xe giơ tay vẫy",
      "cam": {
-      "on": "bus",
+      "on": [
+       43.5,
+       -13
+      ],
       "size": "mid",
-      "az": 90,
+      "az": 85,
       "move": "orbit-r"
      },
      "actors": [
@@ -1138,25 +1236,25 @@
        },
        "at": "bus",
        "off": [
-        -5.4,
-        2.3
+        -5,
+        1.8
        ],
-       "yaw": 90,
+       "yaw": 85,
        "do": "wave",
        "face": "happy"
       }
      ],
      "crowd": {
-      "n": 6,
+      "n": 3,
       "place": "bus",
       "box": [
-       -3,
-       2.8,
-       4,
-       6.5
+       -1.5,
+       2.4,
+       1.5,
+       4.2
       ],
       "do": "cover",
-      "face": "happy",
+      "face": "blush",
       "seed": 8
      }
     }
@@ -1167,12 +1265,17 @@
    "text": "Mỗi tiếng cười bị nhịn, bác *gạch một vạch* vào sổ.",
    "shots": [
     {
-     "see": "Cận cuốn sổ trên tay bác tài, bác cúi nhìn, mỉm cười hiền",
+     "see": "Cận cuốn sổ đỏ trên tay bác tài, phía trên là mặt bác quay về máy, mỉm cười hiền",
      "cam": {
-      "on": "bac-tai",
-      "size": "close",
-      "az": 70,
-      "move": "push"
+      "on": [
+       41.6,
+       -8.1
+      ],
+      "size": "xclose",
+      "az": 32,
+      "move": "push",
+      "h": 4.3,
+      "aimz": 4.1
      },
      "actors": [
       {
@@ -1268,12 +1371,14 @@
    "text": "Số trên bảng tin, là tiếng cười cả thị trấn *để dành cho bác*.",
    "shots": [
     {
-     "see": "Bảng tin vàng: dòng đầu đổi thành ĐỂ DÀNH CHO BÁC TÀI, số đỏ 1.247 TIẾNG",
+     "see": "Bảng tin vàng: dòng đầu đổi thành DÀNH CHO BÁC TÀI, số đỏ 1.247 TIẾNG",
      "cam": {
       "on": "board",
       "size": "sign",
       "az": -90,
-      "move": "push"
+      "move": "push",
+      "h": 5.2,
+      "aimz": 3.3
      },
      "props": {
       "board_reveal": true

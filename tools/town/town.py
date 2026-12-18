@@ -117,7 +117,7 @@ def build_town(rng):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.0))
     st = bpy.context.active_object
     st.scale = (150, 36, 1)
-    st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.95, 0.88, 0.85), 0.35))
+    st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.76, 0.52, 0.5), 0.35))
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=17.5, depth=0.12, location=(0, 0, 0.0))
     pl = bpy.context.active_object
     pl.data.materials.append(brick_mat('plaza', (0.96, 0.7, 0.68), (0.9, 0.62, 0.62), (0.98, 0.93, 0.9), 0.45))

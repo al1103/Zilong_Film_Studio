@@ -183,8 +183,14 @@
           0.12,
           0.1
         ],
-        "scale": 4.5,
-        "hidden": true
+        "scale": 2,
+        "hidden": true,
+        "z": 0.0,
+        "color2": [
+          0.9,
+          0.12,
+          0.1
+        ]
       },
       {
         "id": "noi-1",
@@ -253,6 +259,219 @@
         "hidden": true,
         "yaw": 160,
         "scale": 0.7
+      },
+      {
+        "id": "bang-cham-bi",
+        "kind": "banner",
+        "at": "school",
+        "off": [
+          0,
+          11.9
+        ],
+        "color": [
+          0.2,
+          0.5,
+          0.9
+        ],
+        "text": "TÔ CHẤM BI XANH",
+        "hidden": true,
+        "z": 1.6
+      },
+      {
+        "id": "bong-ve",
+        "kind": "balloon",
+        "at": "school",
+        "off": [
+          3.2,
+          11.0
+        ],
+        "color": [
+          0.92,
+          0.12,
+          0.12
+        ],
+        "hidden": true,
+        "z": 1.6
+      },
+      {
+        "id": "cham-1",
+        "kind": "ball",
+        "at": "school",
+        "off": [
+          3.05,
+          10.45
+        ],
+        "z": 4.75,
+        "scale": 0.3,
+        "color": [
+          0.2,
+          0.45,
+          0.95
+        ],
+        "color2": [
+          0.2,
+          0.45,
+          0.95
+        ],
+        "hidden": true
+      },
+      {
+        "id": "cham-2",
+        "kind": "ball",
+        "at": "school",
+        "off": [
+          3.4,
+          10.45
+        ],
+        "z": 5.15,
+        "scale": 0.3,
+        "color": [
+          0.2,
+          0.45,
+          0.95
+        ],
+        "color2": [
+          0.2,
+          0.45,
+          0.95
+        ],
+        "hidden": true
+      },
+      {
+        "id": "cham-3",
+        "kind": "ball",
+        "at": "school",
+        "off": [
+          3.0,
+          10.45
+        ],
+        "z": 5.4,
+        "scale": 0.3,
+        "color": [
+          0.2,
+          0.45,
+          0.95
+        ],
+        "color2": [
+          0.2,
+          0.45,
+          0.95
+        ],
+        "hidden": true
+      },
+      {
+        "id": "noi-4",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          3.9,
+          5.6
+        ],
+        "z": 1.1,
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160
+      },
+      {
+        "id": "noi-5",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          2.4,
+          6.1
+        ],
+        "z": 0,
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160
+      },
+      {
+        "id": "noi-6",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          5.3,
+          6.3
+        ],
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160
+      },
+      {
+        "id": "noi-7",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          3.9,
+          5.6
+        ],
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160,
+        "z": 2.2
+      },
+      {
+        "id": "noi-8",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          5.3,
+          6.3
+        ],
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160,
+        "z": 1.1
       }
     ]
   },
@@ -411,20 +630,34 @@
       "text": "Học sinh vẽ bóng đỏ, phải tô thêm *chấm bi xanh*.",
       "shots": [
         {
-          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao chăm chú tô vẽ",
+          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao chăm chú tô vẽ, sau lưng băng rôn TÔ CHẤM BI XANH và quả bóng đỏ có chấm bi xanh",
           "cam": {
-            "on": "school",
-            "size": "wide",
-            "az": -60,
-            "move": "push"
+            "on": [
+              -44,
+              18
+            ],
+            "size": "mid",
+            "az": -100,
+            "move": "push",
+            "h": 6,
+            "aimz": 4.4
           },
           "crowd": {
             "n": 6,
             "grid": "desks",
-            "do": "think",
+            "do": "knit",
             "face": "happy",
             "seed": 80,
             "kids": true
+          },
+          "props": {
+            "show": [
+              "bang-cham-bi",
+              "bong-ve",
+              "cham-1",
+              "cham-2",
+              "cham-3"
+            ]
           }
         }
       ]
@@ -434,7 +667,7 @@
       "text": "Quả cà chua nào lăn ra đường, *cả phố* ngoái nhìn.",
       "shots": [
         {
-          "see": "Hàng của cô Tư lăn ra đường lát gạch, người qua đường quay lại nhìn chằm chằm",
+          "see": "Quả cà chua đỏ tròn lăn ra đường lát gạch trước tiệm cô Tư, người qua đường quay lại nhìn chằm chằm",
           "cam": {
             "on": "shop",
             "size": "mid",
@@ -460,8 +693,11 @@
             "show": [
               "ca-chua"
             ],
-            "anim": {
-              "ca-chua": "roll"
+            "move": {
+              "ca-chua": [
+                -3,
+                -2
+              ]
             }
           }
         }
@@ -543,22 +779,27 @@
       "text": "Tay ai cũng *ôm quà*.",
       "shots": [
         {
-          "see": "Người đi theo ôm hộp quà trước ngực, mặt háo hức",
+          "see": "Đám người đi về phía máy dưới cây đa, ai cũng ôm hộp quà đỏ buộc nơ vàng trước ngực, mặt háo hức",
           "cam": {
-            "on": "square",
-            "size": "wide",
-            "az": 120,
-            "move": "push"
+            "on": [
+              0,
+              -9
+            ],
+            "size": "mid",
+            "az": -110,
+            "move": "pull"
           },
           "crowd": {
-            "n": 18,
+            "n": 12,
             "place": "square",
-            "r": [
-              11,
-              17
+            "box": [
+              -6,
+              -14,
+              6,
+              -5
             ],
             "do": "carry",
-            "look": "loa",
+            "look": "cam",
             "face": "happy",
             "seed": 5
           }
@@ -691,7 +932,7 @@
       "text": "Rồi *ùn ùn* chạy về nhà.",
       "shots": [
         {
-          "see": "Người trên phố quay lưng chạy tán loạn về các nhà, Bi đứng ngơ ngác",
+          "see": "Sau lưng Bi, người trên phố chạy tán loạn về các nhà, Bi đứng ngơ ngác cầm bóng đỏ",
           "cam": {
             "on": "bi",
             "size": "mid",
@@ -715,10 +956,10 @@
             "n": 10,
             "place": "gate",
             "box": [
-              -32,
-              -12,
-              -22,
-              12
+              -15,
+              -10,
+              -5,
+              10
             ],
             "do": "run",
             "look": "pho",
@@ -789,9 +1030,12 @@
       "text": "Ai cũng ôm quà: tã, cháo, *gấu bông*.",
       "shots": [
         {
-          "see": "Cận bác Lâm và cô Tư ôm hộp quà trước ngực, cười toe",
+          "see": "Bác Lâm và cô Tư đứng cạnh nhau, ôm hộp quà đỏ buộc nơ vàng trước ngực, cười toe",
           "cam": {
-            "on": "bac-lam",
+            "on": [
+              40.2,
+              -5.7
+            ],
             "size": "mid",
             "az": 190,
             "move": "push"
@@ -806,18 +1050,20 @@
               ],
               "yaw": 190,
               "do": "carry",
-              "face": "happy"
+              "face": "happy",
+              "gift": true
             },
             {
               "id": "co-tu",
               "at": "cafe",
               "off": [
-                15.6,
-                10.6
+                14.45,
+                6.0
               ],
               "yaw": 190,
               "do": "carry",
-              "face": "happy"
+              "face": "happy",
+              "gift": true
             }
           ]
         }
@@ -1007,7 +1253,7 @@
           "see": "Đám đông ôm hộp quà ùn ùn kéo tới trước tiệm tạp hoá",
           "cam": {
             "on": "shop",
-            "size": "mid",
+            "size": "wide",
             "az": -70,
             "move": "push",
             "h": 10,
@@ -1077,9 +1323,12 @@
       "text": "Cô ngồi phịch xuống, *dở khóc dở cười*.",
       "shots": [
         {
-          "see": "Cô Tư ngồi phịch lên thùng hàng, mặt vừa mếu vừa cười",
+          "see": "Cô Tư ngồi phịch lên thùng gỗ BÓNG ĐỎ, cười trừ, dở khóc dở cười",
           "cam": {
-            "on": "co-tu",
+            "on": [
+              23.6,
+              8.8
+            ],
             "size": "close",
             "az": -86,
             "move": "still"
@@ -1089,12 +1338,12 @@
               "id": "co-tu",
               "at": "shop",
               "off": [
-                1.5,
-                -2.5
+                -2.4,
+                -4.2
               ],
               "yaw": -90,
               "do": "sit",
-              "face": "sweat"
+              "face": "happy"
             }
           ]
         }
@@ -1154,7 +1403,7 @@
       "text": "Bác bảo: ở Gạch Hồng, bóng đỏ chỉ có *một nghĩa*.",
       "shots": [
         {
-          "see": "Cận bác Lâm giơ một ngón tay, mặt hiền",
+          "see": "Đêm, cận bác Lâm gật đầu chậm rãi, mặt hiền",
           "cam": {
             "on": "bac-lam",
             "size": "close",
@@ -1171,7 +1420,7 @@
                 -2.0
               ],
               "yaw": -60,
-              "do": "point",
+              "do": "nod",
               "face": "calm"
             }
           ]
@@ -1183,7 +1432,7 @@
       "text": "Nhà nào có *em bé mới sinh*, nhà ấy treo bóng đỏ.",
       "shots": [
         {
-          "see": "Bảng tin vàng: dòng đầu đổi thành CÓ EM BÉ MỚI, dưới là 3 QUẢ",
+          "see": "Đêm, bảng tin vàng sáng đèn: dòng đầu đổi thành CÓ EM BÉ MỚI, dưới là 3 QUẢ",
           "cam": {
             "on": "board",
             "size": "sign",
@@ -1198,7 +1447,8 @@
               "kind": "whoosh",
               "at": 0
             }
-          ]
+          ],
+          "light": "night"
         }
       ]
     },
@@ -1207,25 +1457,30 @@
       "text": "Cả thị trấn thấy, là *ôm quà* tới mừng.",
       "shots": [
         {
-          "see": "Hồi tưởng ánh vàng: bóng bay đỏ buộc ở bậc thềm một nhà ống, hàng xóm ôm quà xếp hàng trước cửa",
+          "see": "Hồi tưởng ánh vàng: bóng bay đỏ buộc ở bậc thềm một nhà ống, hàng xóm ôm hộp quà cười tươi tới cửa",
           "cam": {
-            "on": "bong-do",
+            "on": [
+              -26.4,
+              -14.6
+            ],
             "size": "mid",
             "az": 80,
-            "move": "push"
+            "move": "push",
+            "h": 5,
+            "aimz": 2.8
           },
           "light": "flash",
           "crowd": {
-            "n": 8,
+            "n": 3,
             "place": "steps",
             "box": [
-              -8,
-              3.4,
-              8,
-              7
+              -3.6,
+              -0.6,
+              -2.2,
+              4.0
             ],
             "do": "carry",
-            "look": "bong-do",
+            "look": "cam",
             "face": "happy",
             "seed": 10
           },
@@ -1276,11 +1531,14 @@
       "text": "Bác hỏi: thế sao mẹ cháu lại *mua bóng đỏ*?",
       "shots": [
         {
-          "see": "Bác Lâm cúi xuống hỏi, Bi đứng cạnh ôm bóng đỏ",
+          "see": "Đêm, cận bác Lâm cúi xuống hỏi, mặt ngạc nhiên; Bi đứng cạnh cầm bóng đỏ",
           "cam": {
-            "on": "bac-lam",
-            "size": "mid",
-            "az": -100,
+            "on": [
+              -12.5,
+              11.2
+            ],
+            "size": "close",
+            "az": -60,
             "move": "push"
           },
           "light": "night",
@@ -1292,7 +1550,7 @@
                 2.6,
                 -2.0
               ],
-              "yaw": -60,
+              "yaw": -75,
               "do": "nod",
               "face": "shock"
             },
@@ -1300,10 +1558,10 @@
               "id": "bi",
               "at": "board",
               "off": [
-                4.4,
-                -3.6
+                1.4,
+                -2.9
               ],
-              "yaw": -120,
+              "yaw": -60,
               "do": "hold",
               "face": "calm"
             }
@@ -1485,10 +1743,10 @@
           "cam": {
             "on": "bong-do",
             "size": "mid",
-            "az": 80,
+            "az": 100,
             "move": "push",
             "h": 7,
-            "aimz": 2
+            "aimz": 2.2
           },
           "actors": [
             {
@@ -1515,13 +1773,13 @@
             }
           ],
           "crowd": {
-            "n": 9,
+            "n": 8,
             "place": "steps",
             "box": [
               5,
-              -0.5,
-              10,
-              3
+              -1,
+              15,
+              4
             ],
             "do": "carry",
             "look": "bi",
@@ -1541,12 +1799,14 @@
       "text": "Bác Lâm ôm tới *mười cái nôi*, cô Tư lấy lại một cái.",
       "shots": [
         {
-          "see": "Bác Lâm cười hớn hở cạnh chồng thùng NÔI to, cô Tư đứng cạnh cầm lại một thùng, cả hai cười",
+          "see": "Bác Lâm ôm một thùng NÔI, cười hớn hở cạnh chồng thùng NÔI to, cô Tư đứng cạnh cầm lại một thùng, cả hai cười",
           "cam": {
             "on": "bac-lam",
             "size": "mid",
             "az": 70,
-            "move": "push"
+            "move": "push",
+            "h": 4.6,
+            "aimz": 3.0
           },
           "actors": [
             {
@@ -1557,17 +1817,17 @@
                 4.4
               ],
               "yaw": 70,
-              "do": "laugh",
+              "do": "hold",
               "face": "happy"
             },
             {
               "id": "co-tu",
               "at": "steps",
               "off": [
-                7.8,
-                4.6
+                8.4,
+                3.3
               ],
-              "yaw": 110,
+              "yaw": 60,
               "do": "hold",
               "face": "happy"
             }
@@ -1575,9 +1835,14 @@
           "props": {
             "show": [
               "noi-1",
-              "noi-2"
+              "noi-4",
+              "noi-7",
+              "noi-5",
+              "noi-6",
+              "noi-8"
             ],
             "hold": {
+              "bac-lam": "noi-2",
               "co-tu": "noi-3"
             }
           }
@@ -1592,7 +1857,7 @@
           "see": "Bi đứng trên bậc thềm cạnh quả bóng đỏ, giơ ngón cái, cười",
           "cam": {
             "on": "bi",
-            "size": "close",
+            "size": "mid",
             "az": 85,
             "move": "push"
           },

@@ -53,7 +53,7 @@
    },
    {
     "id": "bong-hoa",
-    "plant": 20,
+    "plant": 18,
     "pay": 24,
     "what": "chai lăn về có một bông hoa ở miệng chai"
    }
@@ -118,7 +118,7 @@
      1.2
     ],
     "z": 0.5,
-    "scale": 1.8,
+    "scale": 2.6,
     "hidden": true,
     "color": [
      0.98,
@@ -150,7 +150,7 @@
      -10,
      1
     ],
-    "scale": 3.2,
+    "scale": 4.5,
     "color": [
      0.55,
      0.85,
@@ -162,15 +162,117 @@
     "kind": "pile",
     "at": "square",
     "off": [
-     -10,
-     -4
+     -12,
+     -2
     ],
-    "scale": 3.6,
+    "scale": 2.6,
     "hidden": true,
     "color": [
      0.6,
      0.9,
      0.98
+    ]
+   },
+   {
+    "id": "hoa-lam",
+    "kind": "flower",
+    "at": "square",
+    "off": [
+     -12,
+     21.4
+    ],
+    "z": 0.5,
+    "scale": 1.6,
+    "hidden": true,
+    "color": [
+     0.98,
+     0.82,
+     0.15
+    ]
+   },
+   {
+    "id": "hoa-2",
+    "kind": "flower",
+    "at": "square",
+    "off": [
+     -13.0,
+     -1.4
+    ],
+    "z": 1.2,
+    "scale": 2.2,
+    "hidden": true,
+    "color": [
+     0.98,
+     0.82,
+     0.15
+    ]
+   },
+   {
+    "id": "hoa-3",
+    "kind": "flower",
+    "at": "square",
+    "off": [
+     -11.0,
+     -2.6
+    ],
+    "z": 1.2,
+    "scale": 2.2,
+    "hidden": true,
+    "color": [
+     0.95,
+     0.35,
+     0.4
+    ]
+   },
+   {
+    "id": "hoa-4",
+    "kind": "flower",
+    "at": "square",
+    "off": [
+     -12.3,
+     -3.2
+    ],
+    "z": 1.2,
+    "scale": 2.2,
+    "hidden": true,
+    "color": [
+     0.98,
+     0.6,
+     0.75
+    ]
+   },
+   {
+    "id": "hoa-5",
+    "kind": "flower",
+    "at": "square",
+    "off": [
+     -10.6,
+     -1.2
+    ],
+    "z": 1.2,
+    "scale": 2.2,
+    "hidden": true,
+    "color": [
+     0.98,
+     0.98,
+     0.95
+    ]
+   },
+   {
+    "id": "hoa-6",
+    "kind": "flower",
+    "at": "square",
+    "off": [
+     -13.6,
+     -2.9
+    ],
+    "z": 1.2,
+    "scale": 2.2,
+    "hidden": true,
+    "color": [
+     0.98,
+     0.55,
+     0.2
     ]
    }
   ]
@@ -182,7 +284,7 @@
    "shots": [
     {
      "id": "hook",
-     "see": "Cận thùng rác xanh trống trơn trên nền gạch hồng sạch bong, cây đa phía sau",
+     "see": "Cận thùng rác xanh trống trơn trên nền gạch hồng sạch bong, bảng tin vàng phía sau",
      "cam": {
       "on": "thung",
       "size": "close",
@@ -286,7 +388,10 @@
     {
      "see": "Bác Lâm cầm loa đứng nghiêm cạnh thùng rác xanh, quay về máy, mắt láo liên",
      "cam": {
-      "on": "bac-lam",
+      "on": [
+       -5,
+       -9.8
+      ],
       "size": "mid",
       "az": -40,
       "move": "drift"
@@ -346,11 +451,14 @@
    "text": "Người ta đồn: ai vứt chai, ba ngày sau chai sẽ *tự lăn về* nhà.",
    "shots": [
     {
-     "see": "Na áo mưa vàng ghé tai cô Tư thì thầm, tay che miệng, cả hai quay về máy",
+     "see": "Na áo mưa vàng đứng trước, nghiêng về cô Tư thì thầm, tay che miệng; cô Tư đội nón lá gật gù, mặt hốt hoảng",
      "cam": {
-      "on": "na",
-      "size": "mid",
-      "az": -90,
+      "on": [
+       25.1,
+       8.0
+      ],
+      "size": "close",
+      "az": -75,
       "move": "push"
      },
      "actors": [
@@ -358,10 +466,10 @@
        "id": "na",
        "at": "shop",
        "off": [
-        -2,
-        -4
+        -2.2,
+        -5.2
        ],
-       "yaw": -80,
+       "yaw": -60,
        "do": "cover",
        "face": "sly"
       },
@@ -373,7 +481,7 @@
         -4.6
        ],
        "yaw": -100,
-       "do": "shock",
+       "do": "nod",
        "face": "shock"
       }
      ]
@@ -383,7 +491,7 @@
      "cam": {
       "on": "chai-lam",
       "size": "close",
-      "az": -90,
+      "az": -60,
       "move": "push"
      },
      "props": {
@@ -538,10 +646,10 @@
        "id": "na",
        "at": "square",
        "off": [
-        -3,
-        -11.6
+        -3.4,
+        -11.2
        ],
-       "yaw": 60,
+       "yaw": 110,
        "do": "hand-shoulder",
        "face": "sweat"
       },
@@ -594,7 +702,12 @@
        "kind": "tick",
        "at": 1.0
       }
-     ]
+     ],
+     "props": {
+      "hide": [
+       "chai"
+      ]
+     }
     }
    ]
   },
@@ -603,7 +716,7 @@
    "text": "Rồi tôi để ý: đêm nào ngoài phố cũng có tiếng *lạch cạch*.",
    "shots": [
     {
-     "see": "Đêm, một bóng người xách túi lưới to đầy chai đi xa dần dưới đèn đường, quay lưng về máy",
+     "see": "Đêm, một bóng người tay phải xách chai nhựa đi xa dần dưới đèn đường, quay lưng về máy",
      "cam": {
       "on": "ong-ba",
       "size": "mid",
@@ -658,7 +771,74 @@
        "kind": "clink",
        "at": 1.1
       }
-     ]
+     ],
+     "props": {
+      "hold": {
+       "ong-ba": "chai"
+      }
+     },
+     "w": 1.4
+    },
+    {
+     "see": "Đêm, góc thấp sát mặt đường: bóng người tóc bạc sải bước qua ghế đá, đống chai xanh phía sau",
+     "cam": {
+      "on": "ong-ba",
+      "size": "low",
+      "az": 30,
+      "aimz": 1.6,
+      "move": "still"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "ong-ba",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
+       "at": "bench",
+       "off": [
+        6,
+        3
+       ],
+       "to": [
+        0,
+        3
+       ],
+       "yaw": 180,
+       "do": "walk-hold",
+       "face": "calm"
+      }
+     ],
+     "sfx": [
+      {
+       "kind": "clink",
+       "at": 0.3
+      }
+     ],
+     "props": {
+      "hold": {
+       "ong-ba": "chai"
+      }
+     },
+     "w": 1.0
     }
    ]
   },
@@ -691,10 +871,10 @@
    "text": "Và cuối phố có một đống chai *cao hơn* đầu người.",
    "shots": [
     {
-     "see": "Cận một đống chai nhựa xanh chất cao trước một ngôi nhà cuối phố",
+     "see": "Một đống chai nhựa xanh chất cao hơn cửa trước một ngôi nhà cuối phố",
      "cam": {
       "on": "dong-chai",
-      "size": "close",
+      "size": "mid",
       "az": 80,
       "move": "crane-up"
      }
@@ -708,7 +888,10 @@
     {
      "see": "Bác Lâm cầm loa một tay, tay phải chìa chai nhựa trên miệng thùng rác, mặt lơ đãng",
      "cam": {
-      "on": "bac-lam",
+      "on": [
+       -5,
+       -9.8
+      ],
       "size": "mid",
       "az": -40,
       "move": "push"
@@ -748,8 +931,8 @@
      "see": "Cận chai nhựa xanh lăn tới, dừng ngay trước cánh cửa gỗ nhà bác Lâm",
      "cam": {
       "on": "chai-lam",
-      "size": "close",
-      "az": -90,
+      "size": "xclose",
+      "az": -40,
       "move": "push"
      },
      "props": {
@@ -763,7 +946,7 @@
        ]
       },
       "anim": {
-       "chai-lam": "roll"
+       "chai-lam": "shake"
       }
      }
     }
@@ -790,18 +973,18 @@
         19.6
        ],
        "yaw": -30,
-       "do": "shock",
+       "do": "stand",
        "face": "blush"
       }
      ],
      "crowd": {
-      "n": 6,
+      "n": 5,
       "place": "square",
       "box": [
-       -20,
-       10,
-       -14,
-       16.5
+       -16.5,
+       17.6,
+       -12.5,
+       21.2
       ],
       "do": "laugh",
       "look": "bac-lam",
@@ -818,10 +1001,10 @@
   },
   {
    "beat": "cai-gia",
-   "text": "Bác ôm chai vào nhà, lẩm bẩm: *lần thứ ba* rồi.",
+   "text": "Bác giấu bông hoa vào túi, lẩm bẩm: *lần thứ ba* rồi.",
    "shots": [
     {
-     "see": "Cận bác Lâm ôm chai nhựa xanh trước ngực, mặt ngượng, liếc sang bên",
+     "see": "Cận bác Lâm cầm bông hoa vàng nhỏ trước ngực, mặt ngượng, liếc sang bên; chai nhựa xanh dưới chân",
      "cam": {
       "on": "bac-lam",
       "size": "close",
@@ -843,8 +1026,11 @@
      ],
      "props": {
       "hold": {
-       "bac-lam": "chai-lam"
-      }
+       "bac-lam": "hoa-lam"
+      },
+      "show": [
+       "chai-lam"
+      ]
      }
     }
    ]
@@ -856,8 +1042,11 @@
     {
      "see": "Bi đứng cạnh thùng rác xanh, nhìn vào trong thùng, mặt lo lắng, quay về máy",
      "cam": {
-      "on": "bi",
-      "size": "close",
+      "on": [
+       -5,
+       -9.8
+      ],
+      "size": "mid",
       "az": -50,
       "move": "push"
      },
@@ -882,7 +1071,7 @@
    "text": "Sáng nay, chai của tôi cũng về. Miệng chai có một *bông hoa*.",
    "shots": [
     {
-     "see": "Bi đứng trên bậc thềm nhà ống, quay về máy, mắt tròn xoe; bên cạnh là chai nhựa xanh cắm một bông hoa vàng",
+     "see": "Bi đứng trên bậc thềm nhà ống, quay về máy, hai tay giơ lên, mắt tròn xoe; bên cạnh là chai nhựa xanh",
      "cam": {
       "on": "bi",
       "size": "mid",
@@ -906,7 +1095,31 @@
       "show": [
        "hoa"
       ]
-     }
+     },
+     "w": 1.6
+    },
+    {
+     "see": "Cận chai nhựa xanh trước bậc thềm, miệng chai cắm một bông hoa vàng to",
+     "w": 1.8,
+     "cam": {
+      "on": "hoa",
+      "size": "close",
+      "az": 60,
+      "move": "push",
+      "aimz": 2.5,
+      "h": 3.4
+     },
+     "props": {
+      "show": [
+       "hoa"
+      ]
+     },
+     "sfx": [
+      {
+       "kind": "pop",
+       "at": 0.2
+      }
+     ]
     }
    ]
   },
@@ -948,7 +1161,7 @@
      "cam": {
       "on": "ong-ba",
       "size": "mid",
-      "az": 80,
+      "az": 120,
       "move": "push"
      },
      "light": "night",
@@ -982,7 +1195,7 @@
         0.8
        ],
        "yaw": 80,
-       "do": "hold",
+       "do": "bow",
        "face": "calm"
       }
      ],
@@ -1009,7 +1222,7 @@
      "cam": {
       "on": "ong-ba",
       "size": "close",
-      "az": 90,
+      "az": 120,
       "move": "push"
      },
      "light": "night",
@@ -1055,11 +1268,11 @@
    "text": "Mỗi chai bị vứt, ông trồng vào *một cây hoa*, rồi trả về.",
    "shots": [
     {
-     "see": "Đêm, ông Ba giơ bông hoa vàng lên trước mặt, quay về máy, mắt lấp lánh",
+     "see": "Đêm, ông Ba giơ cao bông hoa vàng, quay về máy, mắt lấp lánh",
      "cam": {
       "on": "ong-ba",
       "size": "close",
-      "az": 80,
+      "az": 100,
       "move": "push"
      },
      "light": "night",
@@ -1093,7 +1306,7 @@
         0.8
        ],
        "yaw": 80,
-       "do": "hold",
+       "do": "hold-high",
        "face": "happy"
       }
      ],
@@ -1145,7 +1358,7 @@
        "at": "bench",
        "off": [
         -10,
-        3.6
+        6
        ],
        "yaw": 70,
        "do": "point",
@@ -1175,7 +1388,8 @@
        "kind": "whoosh",
        "at": 0
       }
-     ]
+     ],
+     "light": "night"
     }
    ]
   },
@@ -1187,8 +1401,8 @@
      "see": "Đêm, cận ông Ba gật gù, tay phải cầm chai nhựa xanh",
      "cam": {
       "on": "ong-ba",
-      "size": "close",
-      "az": 60,
+      "size": "low",
+      "az": 40,
       "move": "push"
      },
      "light": "night",
@@ -1219,7 +1433,7 @@
        "at": "bench",
        "off": [
         -10,
-        3.6
+        6
        ],
        "yaw": 60,
        "do": "hold",
@@ -1339,7 +1553,7 @@
        "at": "bench",
        "off": [
         -10,
-        3.6
+        6
        ],
        "yaw": 70,
        "do": "think",
@@ -1358,7 +1572,7 @@
      "cam": {
       "on": "bi",
       "size": "mid",
-      "az": 20,
+      "az": -60,
       "move": "push"
      },
      "actors": [
@@ -1405,8 +1619,8 @@
       "n": 16,
       "place": "square",
       "r": [
-       12.5,
-       17
+       15.3,
+       17.3
       ],
       "do": "walk-hold",
       "look": "vuon",
@@ -1426,12 +1640,14 @@
    "text": "Chiều đó, cả thị trấn cùng ông Ba *trồng hoa* vào chai.",
    "shots": [
     {
-     "see": "Ông Ba đứng cạnh đống chai giữa quảng trường, tay phải giơ bông hoa vàng, mọi người quây quanh cười",
+     "see": "Ông Ba đứng cạnh đống chai cắm đầy hoa giữa quảng trường, tay phải giơ bông hoa vàng, mọi người vỗ tay phía sau",
      "cam": {
       "on": "ong-ba",
       "size": "mid",
       "az": -70,
-      "move": "orbit-r"
+      "move": "orbit-r",
+      "h": 9.5,
+      "aimz": 3.0
      },
      "light": "dusk",
      "actors": [
@@ -1461,7 +1677,7 @@
        "at": "square",
        "off": [
         -8,
-        -6.5
+        -5.6
        ],
        "yaw": -70,
        "do": "hold",
@@ -1469,13 +1685,13 @@
       }
      ],
      "crowd": {
-      "n": 8,
+      "n": 6,
       "place": "square",
       "box": [
-       -18,
-       -2,
-       -13,
-       5
+       -19.5,
+       -1,
+       -15.6,
+       4.5
       ],
       "do": "clap",
       "look": "vuon",
@@ -1484,11 +1700,17 @@
      },
      "props": {
       "show": [
-       "vuon"
+       "vuon",
+       "hoa-2",
+       "hoa-3",
+       "hoa-4",
+       "hoa-5",
+       "hoa-6"
       ],
       "hold": {
        "ong-ba": "hoa"
-      }
+      },
+      "board_reveal": true
      }
     }
    ]
@@ -1498,12 +1720,14 @@
    "text": "Giờ nhà nào cũng tự trồng một *chai hoa*.",
    "shots": [
     {
-     "see": "Ông Ba, Bi và Na đứng cạnh nhau trước đống chai, quay về máy, cùng cười lớn",
+     "see": "Ông Ba vỗ tay, Bi và Na hai bên cười lớn, quay về máy; phía sau là đống chai cắm đầy hoa",
      "cam": {
       "on": "ong-ba",
       "size": "mid",
       "az": -80,
-      "move": "push"
+      "move": "push",
+      "h": 9.5,
+      "aimz": 3.0
      },
      "light": "dusk",
      "actors": [
@@ -1512,7 +1736,7 @@
        "at": "square",
        "off": [
         -9.6,
-        -7.4
+        -5.6
        ],
        "yaw": -80,
        "do": "laugh",
@@ -1543,19 +1767,19 @@
        },
        "at": "square",
        "off": [
-        -8,
-        -7.6
+        -7.4,
+        -5.6
        ],
        "yaw": -80,
-       "do": "laugh",
+       "do": "clap",
        "face": "happy"
       },
       {
        "id": "na",
        "at": "square",
        "off": [
-        -6.4,
-        -7.4
+        -5.2,
+        -5.6
        ],
        "yaw": -100,
        "do": "laugh",
@@ -1564,19 +1788,25 @@
      ],
      "props": {
       "show": [
-       "vuon"
-      ]
+       "vuon",
+       "hoa-2",
+       "hoa-3",
+       "hoa-4",
+       "hoa-5",
+       "hoa-6"
+      ],
+      "board_reveal": true
      }
     }
    ]
   },
   {
    "beat": "chot",
-   "text": "Ở thị trấn này, giờ vứt chai là để *trồng hoa*.",
+   "text": "Ở thị trấn này, giờ *chai nào* cũng nở hoa.",
    "shots": [
     {
      "id": "loop",
-     "see": "Giống khung đầu: thùng rác xanh trống trơn trên nền gạch, nhưng phía sau là đống chai lớn giữa quảng trường",
+     "see": "Giống khung đầu: thùng rác xanh trống trơn trên nền gạch, nhưng phía sau là đống chai cắm đầy hoa giữa quảng trường",
      "cam": {
       "on": "thung",
       "size": "close",
@@ -1585,8 +1815,14 @@
      },
      "props": {
       "show": [
-       "vuon"
-      ]
+       "vuon",
+       "hoa-2",
+       "hoa-3",
+       "hoa-4",
+       "hoa-5",
+       "hoa-6"
+      ],
+      "board_reveal": true
      }
     }
    ]

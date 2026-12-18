@@ -128,7 +128,8 @@
      0.98,
      0.96
     ],
-    "hidden": true
+    "hidden": true,
+    "scale": 2.5
    },
    {
     "id": "cay-non",
@@ -151,6 +152,32 @@
     ],
     "yaw": 10,
     "hidden": true
+   },
+   {
+    "id": "den",
+    "kind": "lantern",
+    "at": "square",
+    "off": [
+     3,
+     22.7
+    ],
+    "z": 4.7,
+    "hidden": true
+   },
+   {
+    "id": "chau-goc",
+    "kind": "flowerpot",
+    "at": "square",
+    "off": [
+     2.2,
+     -4.2
+    ],
+    "color": [
+     0.3,
+     0.68,
+     0.3
+    ],
+    "hidden": true
    }
   ]
  },
@@ -161,24 +188,26 @@
    "shots": [
     {
      "id": "hook",
-     "see": "Góc thấp từ gốc đa nhìn ra: ba người quay về phía cây đa, cúi gập người chào, nắng sớm",
+     "see": "Nắng sớm, nhìn chéo ba phần tư: mấy người đứng trước gốc đa cúi gập người chào cây, con gà trống bên cạnh; thân cây đa nâu bên phải khung, tán lá xanh phía trên",
      "cam": {
       "on": [
-       0,
-       -12.5
+       1,
+       -5.5
       ],
-      "size": "low",
-      "az": 90,
+      "size": "mid",
+      "az": 30,
+      "h": 4.5,
+      "aimz": 4,
       "move": "drift"
      },
      "crowd": {
       "n": 3,
       "place": "square",
       "box": [
-       -4,
-       -14.5,
-       4,
-       -11.5
+       -2,
+       -7.5,
+       2,
+       -5.8
       ],
       "do": "bow",
       "look": "banyan",
@@ -242,11 +271,11 @@
    "text": "Cô Tư vội quá, chào luôn *hai lần*.",
    "shots": [
     {
-     "see": "Cô Tư đội nón lá cúi gập người, mặt hướng về máy đứng phía gốc đa, mồ hôi lấm tấm",
+     "see": "Cô Tư đội nón lá cúi gập người về phía gốc đa, máy nhìn nghiêng thấy rõ dáng cúi, mặt lấm tấm mồ hôi",
      "cam": {
       "on": "co-tu",
       "size": "mid",
-      "az": 100,
+      "az": 30,
       "move": "push"
      },
      "actors": [
@@ -329,7 +358,7 @@
      "cam": {
       "on": "co-tu",
       "size": "mid",
-      "az": 90,
+      "az": 70,
       "move": "push"
      },
      "actors": [
@@ -359,14 +388,11 @@
      ]
     },
     {
-     "see": "Dưới gốc đa, một người đàn ông đứng cúi chào liên tục từng người đi qua, mặt mỏi nhừ",
+     "see": "Cận một người đàn ông mũ lưỡi trai đứng dưới gốc đa, cúi chào về phía máy, mặt buồn ngủ mỏi nhừ",
      "cam": {
-      "on": [
-       2,
-       -6
-      ],
-      "size": "mid",
-      "az": -60,
+      "on": "nguoi-phat",
+      "size": "close",
+      "az": 150,
       "move": "shake"
      },
      "actors": [
@@ -389,10 +415,10 @@
        },
        "at": "square",
        "off": [
-        2,
-        -6
+        -4.5,
+        2.5
        ],
-       "yaw": -60,
+       "yaw": 150,
        "do": "bow",
        "face": "sleepy"
       }
@@ -405,11 +431,14 @@
    "text": "Hôm đầu tiên, tôi đuổi theo quả bóng *ngang qua* cây đa.",
    "shots": [
     {
-     "see": "Bi đeo balo cam chạy trên nền gạch hồng, quả bóng đỏ lăn phía trước, cây đa sau lưng",
+     "see": "Bi đeo balo cam chạy vào khung trên nền gạch hồng, đuổi theo quả bóng đỏ trắng lăn phía trước; cây đa lớn phía sau, con gà trống đứng xa bên phải",
      "cam": {
-      "on": "bi",
+      "on": [
+       2,
+       -8
+      ],
       "size": "mid",
-      "az": 30,
+      "az": -95,
       "move": "drift"
      },
      "actors": [
@@ -417,14 +446,14 @@
        "id": "bi",
        "at": "square",
        "off": [
-        -4,
-        -13
+        -3.5,
+        -11
        ],
        "to": [
-        3,
-        -12
+        1.5,
+        -10.6
        ],
-       "yaw": 10,
+       "yaw": 5,
        "do": "run",
        "face": "happy"
       }
@@ -435,12 +464,12 @@
       ],
       "move": {
        "bong": [
-        6,
+        4,
         0.5
        ]
       },
       "anim": {
-       "bong": "roll"
+       "bong": "spin"
       }
      }
     }
@@ -451,11 +480,13 @@
    "text": "Tôi quên chào. Con gà trống gáy vang *một tiếng*.",
    "shots": [
     {
-     "see": "Cận con gà trống ngẩng cổ gáy to, máy rung",
+     "see": "Góc thấp sát đất: con gà trống ngẩng cổ gáy ở tiền cảnh, phía sau Bi đứng khựng nhìn về máy, máy rung",
      "cam": {
       "on": "ga",
       "size": "close",
-      "az": -40,
+      "az": 66,
+      "h": 1.2,
+      "aimz": 1.8,
       "move": "shake"
      },
      "props": {
@@ -467,6 +498,19 @@
       {
        "kind": "squeak",
        "at": 0.05
+      }
+     ],
+     "actors": [
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        3,
+        -12
+       ],
+       "yaw": 70,
+       "do": "stand",
+       "face": "shock"
       }
      ]
     },
@@ -574,15 +618,16 @@
    "text": "Na kéo tôi lại, cúi đầu: *Chào ông Đa* ạ.",
    "shots": [
     {
-     "see": "Na áo mưa vàng và Bi đứng cạnh nhau cúi đầu về phía gốc đa, máy đứng phía cây nhìn ra thấy mặt hai đứa",
+     "see": "Na áo mưa vàng và Bi đứng cạnh nhau, cách nhau một bước, cúi đầu về phía gốc đa; máy đứng phía cây nhìn ra thấy mặt hai đứa",
      "cam": {
       "on": [
-       5.55,
-       -11.15
+       5.35,
+       -11.4
       ],
-      "size": "close",
-      "az": 121,
-      "move": "push"
+      "size": "mid",
+      "az": 150,
+      "move": "push",
+      "aimz": 3
      },
      "actors": [
       {
@@ -600,10 +645,10 @@
        "id": "bi",
        "at": "square",
        "off": [
-        4.6,
-        -11.6
+        4.2,
+        -12.1
        ],
-       "yaw": 112,
+       "yaw": 110,
        "do": "bow",
        "face": "sad"
       }
@@ -708,7 +753,7 @@
   },
   {
    "beat": "cai-gia",
-   "text": "Thứ Năm, chú đưa thư vội quá, đi qua mà *quên chào*.",
+   "text": "Sáng thứ Hai, chú đưa thư vội quá, đi qua mà *quên chào*.",
    "shots": [
     {
      "see": "Chú đưa thư áo xanh lá bước vội qua gốc đa, mặt lấm tấm mồ hôi, không nhìn cây",
@@ -744,11 +789,11 @@
    "text": "Chú phải đứng dưới gốc đa, chào hộ *cả phố* tới trưa.",
    "shots": [
     {
-     "see": "Chú đưa thư áo xanh lá đứng dưới gốc đa, cúi chào từng người đi ngang, túi thư vẫn đeo trên vai",
+     "see": "Chú đưa thư áo xanh lá đứng cạnh thân cây đa, cúi chào mấy người đi ngang bên phải khung, túi thư vẫn đeo trên vai, mặt buồn",
      "cam": {
       "on": "chu-thu",
       "size": "mid",
-      "az": 60,
+      "az": 10,
       "move": "drift"
      },
      "actors": [
@@ -757,10 +802,10 @@
        "extra": "postman",
        "at": "square",
        "off": [
-        3,
-        -6
+        2.5,
+        -5
        ],
-       "yaw": -40,
+       "yaw": -32,
        "do": "bow",
        "face": "sad"
       }
@@ -769,14 +814,15 @@
       "n": 4,
       "place": "square",
       "box": [
-       -6,
-       -12,
-       0,
-       -8
+       5,
+       -9,
+       8,
+       -6
       ],
       "do": "walk",
       "face": "happy",
-      "seed": 12
+      "seed": 12,
+      "look": "chu-thu"
      }
     }
    ]
@@ -857,11 +903,16 @@
    "text": "Tối đó, tôi lần theo tiếng *leng keng*.",
    "shots": [
     {
-     "see": "Đêm, Bi đi vòng qua gốc đa sáng đèn, nghiêng đầu nghe ngóng",
+     "see": "Đêm, Bi rón rén đi trên phố sau cây đa, nghiêng đầu nghe ngóng; trời tối xanh trên mái nhà, xa xa một đèn lồng đỏ trước cửa",
      "cam": {
-      "on": "bi",
+      "on": [
+       8.5,
+       12.5
+      ],
       "size": "mid",
       "az": -60,
+      "h": 3,
+      "aimz": 4,
       "move": "push"
      },
      "light": "night",
@@ -887,7 +938,12 @@
        "kind": "ding",
        "at": 0.6
       }
-     ]
+     ],
+     "props": {
+      "show": [
+       "den"
+      ]
+     }
     }
    ]
   },
@@ -896,7 +952,7 @@
    "text": "Sau cây đa, một cô bé tóc mái bằng đang *rung chuông*.",
    "shots": [
     {
-     "see": "Đêm, một cô bé áo xanh lá tóc mái bằng đứng trước cánh cửa gỗ, quay về máy, tay giơ cao; cái chuông đồng bên cạnh đung đưa",
+     "see": "Đêm, cô bé áo xanh lá tóc mái bằng đứng sát cái chuông đồng trước cánh cửa gỗ, quay về máy, tay giơ cao rung chuông; đèn lồng đỏ trên cửa",
      "cam": {
       "on": "mam",
       "size": "mid",
@@ -925,7 +981,7 @@
        },
        "at": "square",
        "off": [
-        4,
+        6.2,
         21.6
        ],
        "yaw": -80,
@@ -936,7 +992,10 @@
      "props": {
       "anim": {
        "chuong": "sway"
-      }
+      },
+      "show": [
+       "den"
+      ]
      },
      "sfx": [
       {
@@ -952,14 +1011,19 @@
    "text": "Bé Mầm. Trong chậu là *cây đa con*, mọc từ hạt cây lớn.",
    "shots": [
     {
-     "see": "Đêm, cận chậu đất nung với cây đa con lá xanh mướt, phía trên xa là tán cây đa lớn",
+     "see": "Đêm, cận chậu đất nung với cây đa con lá xanh mướt trước cửa gỗ, đèn lồng đỏ sáng ấm phía trên",
      "cam": {
       "on": "hoa",
       "size": "close",
       "az": -110,
       "move": "crane-up"
      },
-     "light": "night"
+     "light": "night",
+     "props": {
+      "show": [
+       "den"
+      ]
+     }
     }
    ]
   },
@@ -968,7 +1032,7 @@
    "text": "Mầm tin: cây nghe tiếng người chào thì *lớn nhanh*.",
    "shots": [
     {
-     "see": "Đêm, cận bé Mầm ngồi xổm bên chậu cây, ghé sát thì thầm với cây con, mắt sáng",
+     "see": "Đêm, cận bé Mầm ngồi xổm bên chậu cây con, ghé sát thì thầm, mắt sáng; đèn lồng đỏ trên cửa phía sau",
      "cam": {
       "on": "mam",
       "size": "close",
@@ -1004,7 +1068,12 @@
        "do": "sit-low",
        "face": "happy"
       }
-     ]
+     ],
+     "props": {
+      "show": [
+       "den"
+      ]
+     }
     }
    ]
   },
@@ -1038,18 +1107,21 @@
    "text": "Mỗi tiếng chào, Mầm *rung chuông* cảm ơn thay cây.",
    "shots": [
     {
-     "see": "Đêm, cận cái chuông đồng đung đưa trước cửa nhà bé Mầm, đèn vàng",
+     "see": "Đêm, cận cái chuông đồng đung đưa trước cửa nhà bé Mầm, đèn lồng đỏ sáng ấm phía trên",
      "cam": {
       "on": "chuong",
       "size": "close",
-      "az": -60,
+      "az": -20,
       "move": "push"
      },
      "light": "night",
      "props": {
       "anim": {
        "chuong": "sway"
-      }
+      },
+      "show": [
+       "den"
+      ]
      },
      "sfx": [
       {
@@ -1119,11 +1191,13 @@
    "text": "Còn cây đa lớn thì đứng đó, *che nắng* cho cây con.",
    "shots": [
     {
-     "see": "Đêm, nhìn từ sau gốc đa: tán đa lớn trùm lên mái nhà bé Mầm, Mầm đứng ở cửa ngước nhìn, mỉm cười",
+     "see": "Đêm, nhìn từ sau gốc đa: tán đa lớn trùm phía trên khung, xa xa bé Mầm nhỏ xíu đứng ở cửa dưới đèn lồng đỏ, ngước nhìn cây",
      "cam": {
       "on": "mam",
-      "size": "mid",
-      "az": -60,
+      "size": "wide",
+      "az": -80,
+      "h": 5,
+      "aimz": 7,
       "move": "drift"
      },
      "light": "night",
@@ -1155,7 +1229,12 @@
        "do": "look-up",
        "face": "happy"
       }
-     ]
+     ],
+     "props": {
+      "show": [
+       "den"
+      ]
+     }
     }
    ]
   },
@@ -1164,11 +1243,14 @@
    "text": "Sáng hôm sau, tôi đi qua cây đa, và *không chào*.",
    "shots": [
     {
-     "see": "Bi đi thẳng qua gốc đa, mắt nhìn về phía trước, mọi người quanh quảng trường sững sờ",
+     "see": "Bi đi thẳng qua gốc đa, mắt nhìn về phía trước, sau lưng Bi mấy người đứng dưới cây đa sững sờ nhìn theo",
      "cam": {
-      "on": "bi",
+      "on": [
+       5,
+       8
+      ],
       "size": "mid",
-      "az": 30,
+      "az": 45,
       "move": "drift"
      },
      "actors": [
@@ -1183,7 +1265,7 @@
         6.5,
         11
        ],
-       "yaw": 60,
+       "yaw": 80,
        "do": "walk",
        "face": "calm"
       }
@@ -1192,10 +1274,10 @@
       "n": 8,
       "place": "square",
       "box": [
-       8,
-       -6,
-       16,
-       4
+       2.5,
+       3,
+       5,
+       5.5
       ],
       "do": "shock",
       "look": "bi",
@@ -1216,11 +1298,14 @@
    "text": "Tôi vòng ra sau, cúi đầu: *Chào cây đa con* ạ!",
    "shots": [
     {
-     "see": "Bi đứng trước chậu cây đa con, cúi đầu chào; bé Mầm đứng cạnh quay về máy, ngạc nhiên rồi cười tít mắt",
+     "see": "Bi đứng cạnh chậu cây đa con, cúi đầu chào cây; bé Mầm đứng bên phải quay về máy, ngạc nhiên rồi cười tít mắt",
      "cam": {
-      "on": "mam",
+      "on": [
+       2.6,
+       21
+      ],
       "size": "mid",
-      "az": -60,
+      "az": -70,
       "move": "push"
      },
      "actors": [
@@ -1255,10 +1340,10 @@
        "id": "bi",
        "at": "square",
        "off": [
-        2.6,
-        19.6
+        0,
+        20.6
        ],
-       "yaw": 45,
+       "yaw": 35,
        "do": "bow",
        "face": "happy"
       }
@@ -1329,11 +1414,11 @@
        "id": "bi",
        "at": "square",
        "off": [
-        5.6,
+        6.0,
         16
        ],
        "to": [
-        5.6,
+        6.0,
         10
        ],
        "yaw": -90,
@@ -1354,12 +1439,15 @@
    "text": "Hôm đó, cả thị trấn chào *hai cây*, một lớn một nhỏ.",
    "shots": [
     {
-     "see": "Chậu cây đa con đặt cạnh gốc đa lớn, bé Mầm đứng cạnh vẫy tay, quay về máy; mọi người đứng quanh cúi đầu chào cả hai cây",
+     "see": "Chậu cây đa con đặt cạnh gốc đa lớn, bé Mầm đứng cạnh vẫy tay, quay về máy; bên trái mấy người cúi đầu chào cả hai cây",
      "cam": {
-      "on": "mam",
+      "on": [
+       2,
+       -6
+      ],
       "size": "mid",
-      "az": -40,
-      "move": "orbit-l"
+      "az": -10,
+      "move": "drift"
      },
      "actors": [
       {
@@ -1382,8 +1470,8 @@
        },
        "at": "square",
        "off": [
-        3,
-        -6
+        3.2,
+        -7
        ],
        "yaw": -50,
        "do": "wave",
@@ -1394,10 +1482,10 @@
       "n": 7,
       "place": "square",
       "box": [
-       -7,
-       -14,
+       -4,
+       -10.5,
        1,
-       -9
+       -8.5
       ],
       "do": "bow",
       "look": "mam",
@@ -1405,12 +1493,12 @@
       "seed": 6
      },
      "props": {
-      "move": {
-       "hoa": [
-        -0.4,
-        -27.2
-       ]
-      }
+      "show": [
+       "chau-goc"
+      ],
+      "hide": [
+       "hoa"
+      ]
      }
     }
    ]
@@ -1474,12 +1562,12 @@
       "seed": 1
      },
      "props": {
-      "move": {
-       "hoa": [
-        -0.4,
-        -27.2
-       ]
-      }
+      "show": [
+       "chau-goc"
+      ],
+      "hide": [
+       "hoa"
+      ]
      }
     }
    ]

@@ -55,7 +55,7 @@ Người phạm luật = người chịu cái giá ở nhịp `cai-gia`.
 | bong-bay-do | Cấm bán bóng đỏ | Bóng đỏ chỉ để báo tin em bé mới sinh | Treo bóng đỏ, cả thị trấn ôm quà tới mừng | Cả thị trấn ôm quà đi theo | cô Tư (bóng bay mất) | quả bóng đỏ | bóng đỏ bay là có em bé |
 | buu-dien | Chỉ nhận thư viết tay | Bà Chín đọc thư bằng ngón tay | Nét bút hằn lên giấy | Loa đọc to thư in | cô Tư | phong bì viết tay | thư in cũng được, miễn thật to |
 | cau-giat-lui | Qua cầu đi giật lùi | Bốn tổ én trên cổng cầu | Én mẹ chỉ thấy lưng người, không bay khỏi tổ | Chuông reo, cả thị trấn đứng yên | ông bán phở | tổ én, 12 quả trứng | mùa én bay thì qua cầu đi thẳng |
-| chai-nhua | Không vứt chai | Ông Ba trồng hoa vào chai bị vứt | Chai "lăn về" cửa là chậu hoa | Chai tự về trước cửa | bác Lâm | chai có bông hoa | giờ vứt chai là để trồng hoa |
+| chai-nhua | Không vứt chai | Ông Ba trồng hoa vào chai bị vứt | Chai "lăn về" cửa là chậu hoa | Chai tự về trước cửa | bác Lâm | chai có bông hoa | giờ chai nào cũng nở hoa |
 | chao-cay-da | Qua cây đa phải chào | Bé Mầm ươm cây đa con | Cây con "nghe" tiếng chào thì lớn | Đứng dưới gốc đa chào hộ tới trưa | chú đưa thư | chậu cây đa con | đi qua cây đa là chào hai cây |
 | cua-khac-mau | Mỗi cửa một màu | Bà Sáu hay quên nhưng nhớ màu | Màu cửa thay số nhà | Hai nhà trùng màu đổi nhà một tuần | nhà Bi | cửa màu của bà Sáu | chỉ có hai cửa cùng màu |
 | cuoi-ben-xe | Cấm cười to ở bến | Bác tài bị cười lây | Cười lây thì không lái an toàn | Xe "giận", không chạy | bà Sáu | cuốn sổ gạch tiếng cười | có một ngày bến xe cười to nhất |

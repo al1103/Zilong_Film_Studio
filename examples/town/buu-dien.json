@@ -172,6 +172,17 @@
         ],
         "hidden": true,
         "scale": 2.5
+      },
+      {
+        "id": "ghe-quay",
+        "kind": "crate",
+        "at": "board",
+        "off": [
+          -13,
+          2.2
+        ],
+        "scale": 0.6,
+        "hidden": true
       }
     ]
   },
@@ -238,10 +249,10 @@
             "n": 3,
             "place": "board",
             "box": [
-              -15.5,
-              -9,
-              -14.3,
-              -2
+              -10.4,
+              -4.5,
+              -9.6,
+              -1.6
             ],
             "do": "hold",
             "look": "quay",
@@ -411,8 +422,8 @@
                 0.4
               ],
               "yaw": -90,
-              "do": "hold-high",
-              "face": "calm"
+              "do": "phone",
+              "face": "sly"
             }
           ],
           "props": {
@@ -831,8 +842,8 @@
               "id": "co-tu",
               "at": "board",
               "off": [
-                -9.2,
-                -4.2
+                -9.6,
+                -2.2
               ],
               "yaw": -70,
               "do": "hold-high",
@@ -975,7 +986,12 @@
               "do": "sit",
               "face": "calm"
             }
-          ]
+          ],
+          "props": {
+            "show": [
+              "ghe-quay"
+            ]
+          }
         }
       ]
     },
@@ -984,11 +1000,11 @@
       "text": "Bà Chín nhắm mắt, *vuốt* từng lá thư.",
       "shots": [
         {
-          "see": "Cận bà Chín nhắm mắt, cầm lá thư sát ngực, đèn ấm",
+          "see": "Cận bà Chín nhắm mắt, cầm lá thư trước người, đèn ấm",
           "cam": {
             "on": "ba-chin",
             "size": "close",
-            "az": -90,
+            "az": -130,
             "move": "push"
           },
           "light": "dusk",
@@ -1045,11 +1061,11 @@
       "text": "Nét bút *hằn* xuống giấy, bà sờ là đọc được.",
       "shots": [
         {
-          "see": "Cận lá thư trắng tem đỏ trên tay bà Chín, đèn vàng chiếu nghiêng",
+          "see": "Cận bà Chín đưa lá thư trắng tem đỏ lên sát mặt, đèn vàng chiếu nghiêng",
           "cam": {
             "on": "ba-chin",
-            "size": "close",
-            "az": -60,
+            "size": "xclose",
+            "az": -120,
             "move": "push"
           },
           "light": "dusk",
@@ -1088,8 +1104,8 @@
                 -13,
                 0.4
               ],
-              "yaw": -60,
-              "do": "hold",
+              "yaw": -90,
+              "do": "phone",
               "face": "happy"
             }
           ],
@@ -1110,7 +1126,7 @@
           "cam": {
             "on": "ba-chin",
             "size": "close",
-            "az": -100,
+            "az": -50,
             "move": "drift"
           },
           "light": "dusk",
@@ -1149,7 +1165,7 @@
                 -13,
                 0.4
               ],
-              "yaw": -100,
+              "yaw": -90,
               "do": "hold",
               "face": "sad"
             }
@@ -1167,11 +1183,11 @@
       "text": "Bà Chín *mắt kém* đã mười năm.",
       "shots": [
         {
-          "see": "Cận mặt bà Chín sau cặp kính dày, mắt mờ, mỉm cười hiền",
+          "see": "Cận mặt bà Chín sau cặp kính dày, mỉm cười hiền, đèn chạng vạng",
           "cam": {
             "on": "ba-chin",
             "size": "xclose",
-            "az": -80,
+            "az": -90,
             "move": "push"
           },
           "light": "dusk",
@@ -1210,7 +1226,7 @@
                 -13,
                 0.4
               ],
-              "yaw": -80,
+              "yaw": -90,
               "do": "stand",
               "face": "calm"
             }
@@ -1242,25 +1258,28 @@
           ]
         },
         {
-          "see": "Hồi tưởng ánh vàng: cả dãy người xếp hàng trước bưu điện, ai cũng cầm thư tay",
+          "see": "Hồi tưởng ánh vàng: người xếp hàng trước bưu điện dưới băng rôn BƯU ĐIỆN, ai cũng giơ thư tay",
           "cam": {
-            "on": "hom-thu",
+            "on": [
+              -25,
+              11
+            ],
             "size": "mid",
-            "az": -70,
+            "az": -90,
             "move": "pull"
           },
           "light": "flash",
           "crowd": {
-            "n": 7,
+            "n": 3,
             "place": "board",
             "box": [
-              -19,
-              -6.4,
-              -6,
-              -4.4
+              -14,
+              -5,
+              -10.5,
+              -3.5
             ],
             "do": "hold",
-            "look": "quay",
+            "look": "hom-thu",
             "face": "happy",
             "seed": 7
           }
@@ -1298,8 +1317,8 @@
           "see": "Chạng vạng, bà Chín sau quầy gật gù lắng nghe tiếng loa, mỉm cười",
           "cam": {
             "on": "ba-chin",
-            "size": "close",
-            "az": -110,
+            "size": "mid",
+            "az": -120,
             "move": "push"
           },
           "light": "dusk",
@@ -1338,7 +1357,7 @@
                 -13,
                 1.8
               ],
-              "yaw": -110,
+              "yaw": -90,
               "do": "nod",
               "face": "happy"
             }
@@ -1351,7 +1370,7 @@
       "text": "Tôi nghĩ ra một cách: một lá thư *in*, nhưng thật to.",
       "shots": [
         {
-          "see": "Cận Bi đứng dưới đèn đêm, mắt sáng lên, giơ ngón tay",
+          "see": "Cận Bi đứng dưới đèn đêm, mắt sáng lên, giơ một tay lên cao",
           "cam": {
             "on": "bi",
             "size": "close",
@@ -1368,7 +1387,7 @@
                 -5.0
               ],
               "yaw": -80,
-              "do": "point",
+              "do": "hold-high",
               "face": "happy"
             }
           ],
@@ -1428,7 +1447,7 @@
             "on": "ba-chin",
             "size": "ots",
             "az": -100,
-            "move": "push",
+            "move": "crane-up",
             "aimz": 7
           },
           "actors": [
@@ -1463,7 +1482,7 @@
               },
               "at": "square",
               "off": [
-                -1.4,
+                -0.1,
                 -15
               ],
               "yaw": 90,
@@ -1474,8 +1493,8 @@
               "id": "bi",
               "at": "square",
               "off": [
-                1.6,
-                -15
+                -2.3,
+                -14.2
               ],
               "yaw": 90,
               "do": "stand",
@@ -1495,7 +1514,7 @@
       "text": "Cảm ơn bà Chín. Bà *khóc*, rồi bật cười.",
       "shots": [
         {
-          "see": "Cận mặt bà Chín sau cặp kính dày, nước mắt, miệng cười",
+          "see": "Cận mặt bà Chín sau cặp kính dày, nước mắt lăn trên má",
           "cam": {
             "on": "ba-chin",
             "size": "xclose",
@@ -1558,7 +1577,7 @@
             "size": "mid",
             "az": -100,
             "move": "pull",
-            "h": 16,
+            "h": 19,
             "aimz": 2
           },
           "actors": [
@@ -1640,9 +1659,9 @@
       "text": "Đăng ký kênh nhé, viết tay hay *in to* đều được.",
       "shots": [
         {
-          "see": "Na và Bi đứng trước hòm thư vàng, mỗi đứa giơ một lá thư",
+          "see": "Na và Bi đứng hai bên hòm thư vàng, mỗi đứa giơ một lá thư",
           "cam": {
-            "on": "na",
+            "on": "hom-thu",
             "size": "mid",
             "az": -90,
             "move": "push"
@@ -1652,8 +1671,8 @@
               "id": "na",
               "at": "board",
               "off": [
-                -10.8,
-                -4.6
+                -11.0,
+                -4.0
               ],
               "yaw": -90,
               "do": "hold-high",
@@ -1663,8 +1682,8 @@
               "id": "bi",
               "at": "board",
               "off": [
-                -8.0,
-                -4.6
+                -5.8,
+                -4.0
               ],
               "yaw": -90,
               "do": "hold-high",
@@ -1742,10 +1761,10 @@
             "n": 3,
             "place": "board",
             "box": [
-              -15.5,
-              -9,
-              -14.3,
-              -2
+              -10.4,
+              -4.5,
+              -9.6,
+              -1.6
             ],
             "do": "hold",
             "look": "quay",

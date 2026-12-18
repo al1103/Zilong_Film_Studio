@@ -15,10 +15,10 @@
     1080,
     1920
   ],
-  "hook": "ĐẾM ĐẾN MƯỜI",
+  "hook": "ĐẾM SAI, TRỜI TỐI",
   "premise": "Ở thị trấn Gạch Hồng, sáu giờ sáng nào cả thị trấn cũng hô đếm đến mười, vì thị trấn có mười dãy nhà: dãy nào dậy đủ và khoẻ thì hô số của mình, đủ mười tiếng là cả thị trấn bình an.",
   "town": {
-    "rule": "Mỗi sáng, cả thị trấn đếm đến mười.",
+    "rule": "Mỗi sáng, cả thị trấn đếm đúng đến mười.",
     "frame": "Sáu giờ sáng, cả thị trấn đứng kín quảng trường quanh cây đa, há miệng hô cùng một lúc.",
     "gags": [
       "ai cũng hô thật to như thi hét",
@@ -29,7 +29,7 @@
       "cô Tư đếm nhanh như gió thổi"
     ],
     "exception": "Em bé chưa biết đếm được giơ ngón tay thay cho tiếng hô.",
-    "cost": "Ai đếm lệch, sáng hôm đó mặt trời sẽ mọc muộn.",
+    "cost": "Ai đếm thiếu hay đếm quá mười, sáng hôm đó mặt trời sẽ mọc muộn.",
     "reveal": "Gạch Hồng có mười dãy nhà. Sáng nào, dãy nào dậy đủ và khoẻ thì hô số của dãy mình; bác Lâm nghe đủ mười tiếng thì ghi vào sổ, thiếu một tiếng thì cả thị trấn kéo tới gõ cửa dãy đó. Đếm lệch, bác không biết dãy nào cần giúp. Mà nhà Bi mới dọn tới, chưa thuộc dãy nào.",
     "resolve": "Đếm đủ mười mà bác Lâm vẫn nhíu mày; Bi hô MƯỜI MỘT, điều bị cấm, cho nhà mình; Na và cả thị trấn hô theo, bác Lâm ghi thêm dãy mười một vào sổ.",
     "seeds": [
@@ -101,6 +101,23 @@
           0.3,
           0.2
         ]
+      },
+      {
+        "id": "cua",
+        "kind": "door",
+        "at": "shop",
+        "off": [
+          -2,
+          -6.4
+        ],
+        "yaw": 150,
+        "scale": 1.2,
+        "color": [
+          0.3,
+          0.6,
+          0.85
+        ],
+        "hidden": true
       }
     ]
   },
@@ -111,11 +128,11 @@
       "shots": [
         {
           "id": "hook",
-          "see": "Nhìn từ trên cao xuống quảng trường gạch hồng lúc rạng sáng: tán cây đa ở giữa, người đứng kín quanh, ai cũng ngửa mặt hô",
+          "see": "Toàn cảnh quảng trường gạch hồng lúc rạng sáng nhìn chéo từ trên cao dọc con phố: cây đa xanh ở giữa, người đứng kín quanh, ai cũng há miệng hô",
           "cam": {
             "on": "square",
-            "size": "top",
-            "az": -90,
+            "size": "wide",
+            "az": 0,
             "move": "crane-up"
           },
           "light": "dusk",
@@ -233,7 +250,7 @@
       "text": "Con gà nhà bà Sáu, gáy đúng *mười tiếng*.",
       "shots": [
         {
-          "see": "Bà Sáu tóc bạc đứng trước ghế đá, quay về máy, vỗ tay; con gà trắng cạnh ghế nhún nhảy",
+          "see": "Bà Sáu tóc bạc đứng trước ghế đá, quay về máy, vỗ tay; con gà trắng cạnh ghế nhún nhảy theo từng tiếng gáy",
           "cam": {
             "on": "sau",
             "size": "mid",
@@ -262,12 +279,44 @@
           },
           "sfx": [
             {
-              "kind": "squeak",
-              "at": 0.3
+              "kind": "bird",
+              "at": 0.15
             },
             {
-              "kind": "squeak",
-              "at": 0.9
+              "kind": "bird",
+              "at": 0.35
+            },
+            {
+              "kind": "bird",
+              "at": 0.55
+            },
+            {
+              "kind": "bird",
+              "at": 0.75
+            },
+            {
+              "kind": "bird",
+              "at": 0.95
+            },
+            {
+              "kind": "bird",
+              "at": 1.15
+            },
+            {
+              "kind": "bird",
+              "at": 1.35
+            },
+            {
+              "kind": "bird",
+              "at": 1.55
+            },
+            {
+              "kind": "bird",
+              "at": 1.75
+            },
+            {
+              "kind": "bird",
+              "at": 1.95
             }
           ]
         }
@@ -278,7 +327,7 @@
       "text": "Em bé chưa biết đếm, được giơ *ngón tay*.",
       "shots": [
         {
-          "see": "Một bé gái tóc đuôi gà đứng cạnh mẹ trước cây đa, quay về máy, hai tay giơ cao, cười tít mắt",
+          "see": "Một bé gái tóc dài đứng cạnh mẹ trước cây đa, quay về máy, hai tay giơ cao, cười tít mắt",
           "cam": {
             "on": "be",
             "size": "close",
@@ -296,7 +345,7 @@
                 -6
               ],
               "yaw": -90,
-              "do": "hold-up",
+              "do": "hold-high",
               "face": "happy"
             },
             {
@@ -304,8 +353,8 @@
               "extra": "young-woman",
               "at": "square",
               "off": [
-                -1.2,
-                -6.4
+                -0.9,
+                -6.0
               ],
               "yaw": -90,
               "do": "stand",
@@ -317,10 +366,10 @@
     },
     {
       "beat": "canh-bao",
-      "text": "Người ta đồn: ai đếm lệch, mặt trời sẽ *mọc muộn*.",
+      "text": "Người ta đồn: đếm thiếu hay đếm quá, mặt trời sẽ *mọc muộn*.",
       "shots": [
         {
-          "see": "Ông bán phở nghiêng người thì thầm với hai khách bên xe phở, tay che miệng; khách tròn mắt",
+          "see": "Ông bán phở đứng giữa hai khách bên xe phở, quay về máy, tay che miệng thì thầm; hai khách hai bên tròn mắt",
           "cam": {
             "on": "ong-pho",
             "size": "mid",
@@ -342,17 +391,30 @@
             },
             {
               "id": "khach",
-              "extra": "farmer",
+              "extra": "young-woman",
               "at": "pho",
               "off": [
-                0.2,
-                -3.6
+                0.9,
+                -3.2
               ],
-              "yaw": -110,
+              "yaw": -150,
+              "do": "shock",
+              "face": "shock"
+            },
+            {
+              "id": "khach-2",
+              "extra": "boy",
+              "at": "pho",
+              "off": [
+                -4.4,
+                -3.2
+              ],
+              "yaw": -30,
               "do": "shock",
               "face": "shock"
             }
-          ]
+          ],
+          "light": "dusk"
         }
       ]
     },
@@ -396,7 +458,7 @@
       "text": "Cả thị trấn đếm xong, tôi mới chạy ra, hét: *MƯỜI!*",
       "shots": [
         {
-          "see": "Bi chạy trên quảng trường về phía máy, balo nảy lên, mặt hớt hải",
+          "see": "Rạng sáng, Bi chạy trên quảng trường về phía máy, balo nảy lên, mặt hớt hải",
           "cam": {
             "on": "bi",
             "size": "mid",
@@ -429,10 +491,11 @@
               "kind": "step",
               "at": 0.5
             }
-          ]
+          ],
+          "light": "dusk"
         },
         {
-          "see": "Cận Bi đứng giữa quảng trường, quay về máy, há miệng hét thật to",
+          "see": "Rạng sáng, cận Bi đứng giữa quảng trường, quay về máy, há miệng hét thật to",
           "cam": {
             "on": "bi",
             "size": "close",
@@ -451,7 +514,8 @@
               "do": "shout",
               "face": "happy"
             }
-          ]
+          ],
+          "light": "dusk"
         }
       ]
     },
@@ -460,12 +524,12 @@
       "text": "Một mình. *Giữa quảng trường*.",
       "shots": [
         {
-          "see": "Bi đứng một mình giữa quảng trường rộng, người quanh đó khựng lại, quay đầu nhìn Bi",
+          "see": "Rạng sáng, Bi đứng một mình giữa quảng trường rộng, người đứng rải rác quanh đó khựng lại, quay đầu nhìn Bi",
           "cam": {
             "on": "bi",
-            "size": "wide",
-            "az": -70,
-            "move": "pull"
+            "size": "mid",
+            "az": -150,
+            "move": "push"
           },
           "actors": [
             {
@@ -475,23 +539,26 @@
                 -5,
                 -8
               ],
-              "yaw": -70,
+              "yaw": -150,
               "do": "freeze",
               "face": "blush"
             }
           ],
           "crowd": {
-            "n": 10,
+            "n": 8,
             "place": "square",
-            "r": [
-              11,
-              13.8
-            ],
             "do": "freeze",
             "look": "bi",
             "face": "shock",
-            "seed": 3
-          }
+            "seed": 3,
+            "box": [
+              0,
+              -6,
+              9,
+              3
+            ]
+          },
+          "light": "dusk"
         }
       ]
     },
@@ -505,7 +572,9 @@
             "on": "dong-ho",
             "size": "close",
             "az": -66,
-            "move": "push"
+            "move": "push",
+            "h": 11.6,
+            "aimz": 12.4
           },
           "light": "night",
           "props": {
@@ -572,10 +641,10 @@
       "text": "Rồi tôi để ý: bác Lâm đếm, mắt nhìn khắp *các dãy cửa sổ*.",
       "shots": [
         {
-          "see": "Rạng sáng, cận bác Lâm tóc bạc ngước nhìn lên các dãy cửa sổ quanh quảng trường, miệng mấp máy đếm",
+          "see": "Rạng sáng, bác Lâm tóc bạc nhìn từ dưới lên, ngửa mặt nhìn các dãy cửa sổ quanh quảng trường, miệng mấp máy đếm",
           "cam": {
             "on": "bac-lam",
-            "size": "close",
+            "size": "low",
             "az": -80,
             "move": "push"
           },
@@ -606,7 +675,7 @@
             "on": "bac-lam",
             "size": "mid",
             "az": -60,
-            "move": "pull"
+            "move": "push"
           },
           "actors": [
             {
@@ -662,7 +731,7 @@
       "text": "Thứ Năm, cô Tư đếm *nhanh như gió*: một-hai-ba-mười!",
       "shots": [
         {
-          "see": "Rạng sáng, cô Tư đội nón lá đứng trước đám đông, quay về máy, há miệng hô liến thoắng",
+          "see": "Rạng sáng, cô Tư đội nón lá đứng trước đám đông, quay về máy, há miệng hô liến thoắng; người phía sau cũng há miệng hô",
           "cam": {
             "on": "co-tu",
             "size": "close",
@@ -680,7 +749,7 @@
               ],
               "yaw": -90,
               "do": "shout",
-              "face": "sly"
+              "face": "happy"
             }
           ],
           "sfx": [
@@ -696,7 +765,20 @@
               "kind": "pop",
               "at": 0.8
             }
-          ]
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "square",
+            "box": [
+              -6,
+              -5,
+              6,
+              -3.2
+            ],
+            "do": "shout",
+            "face": "happy",
+            "seed": 7
+          }
         }
       ]
     },
@@ -774,11 +856,11 @@
       "text": "Cô Tư phải đi gõ cửa, cúi đầu xin lỗi *từng nhà một*.",
       "shots": [
         {
-          "see": "Trời xám, cô Tư cúi chào trước cửa một ngôi nhà, mặt đỏ ngượng, quay nghiêng về máy",
+          "see": "Trời tối, nhìn từ dưới lên: cô Tư đội nón lá cúi chào trước một cánh cửa xanh, mặt đỏ ngượng, nghiêng ba phần tư về máy",
           "cam": {
             "on": "co-tu",
-            "size": "mid",
-            "az": -50,
+            "size": "low",
+            "az": -60,
             "move": "push"
           },
           "light": "night",
@@ -790,11 +872,16 @@
                 -2,
                 -3.6
               ],
-              "yaw": -60,
+              "yaw": -90,
               "do": "bow",
               "face": "blush"
             }
-          ]
+          ],
+          "props": {
+            "show": [
+              "cua"
+            ]
+          }
         }
       ]
     },
@@ -806,8 +893,8 @@
           "see": "Trời xám, bác Lâm ngồi trên bậc thềm nhà ống, ôm cuốn sổ bìa nâu trước ngực, mặt lo lắng, quay về máy",
           "cam": {
             "on": "bac-lam",
-            "size": "close",
-            "az": 85,
+            "size": "mid",
+            "az": 60,
             "move": "push"
           },
           "light": "night",
@@ -850,7 +937,7 @@
               "id": "bi",
               "at": "steps",
               "off": [
-                -1.2,
+                -1.6,
                 0.6
               ],
               "yaw": 80,
@@ -861,7 +948,7 @@
               "id": "bac-lam",
               "at": "steps",
               "off": [
-                1.2,
+                1.6,
                 0.6
               ],
               "yaw": 95,
@@ -882,12 +969,12 @@
       "text": "Bác chỉ ra phố: Gạch Hồng có *mười dãy nhà*.",
       "shots": [
         {
-          "see": "Cận bác Lâm ngồi trên bậc thềm, quay về máy, một tay chỉ ra phía các dãy nhà, tay kia ôm cuốn sổ",
+          "see": "Bác Lâm ngồi trên bậc thềm nhìn từ dưới lên, một tay chỉ ra phía các dãy nhà, tay kia ôm cuốn sổ",
           "cam": {
             "on": "bac-lam",
-            "size": "close",
-            "az": 95,
-            "move": "push"
+            "size": "low",
+            "az": 120,
+            "move": "drift"
           },
           "light": "night",
           "actors": [
@@ -967,43 +1054,44 @@
       "text": "Thiếu một tiếng, cả thị trấn kéo tới *gõ cửa* dãy đó.",
       "shots": [
         {
-          "see": "Một nhóm người đi nhanh về phía một dãy nhà, bác Lâm đi đầu giơ tay gõ cửa, mặt lo lắng mà ân cần",
+          "see": "Rạng sáng, bác Lâm đi đầu, một nhóm người theo sau, đi nhanh dọc con phố về phía máy, tới gõ cửa một dãy nhà; mặt bác lo lắng mà ân cần",
           "cam": {
             "on": "bac-lam",
             "size": "mid",
-            "az": -140,
+            "az": 0,
             "move": "pull"
           },
           "actors": [
             {
               "id": "bac-lam",
-              "at": "cafe",
+              "at": "square",
               "off": [
-                -3,
-                4
+                16,
+                1
               ],
               "to": [
-                -1,
-                1.5
+                19,
+                1
               ],
-              "yaw": -90,
+              "yaw": 0,
               "do": "walk",
               "face": "calm"
             }
           ],
           "crowd": {
             "n": 5,
-            "place": "cafe",
+            "place": "square",
             "box": [
-              -7,
-              4,
+              10,
               -3,
-              8
+              15,
+              4
             ],
             "do": "walk",
             "face": "calm",
             "seed": 24
-          }
+          },
+          "light": "dusk"
         }
       ]
     },
@@ -1098,7 +1186,7 @@
           "cam": {
             "on": "bac-lam",
             "size": "close",
-            "az": -80,
+            "az": -110,
             "move": "push"
           },
           "actors": [
@@ -1127,12 +1215,12 @@
       "text": "Mà nhà tôi mới dọn tới cuối phố, chưa thuộc *dãy nào*.",
       "shots": [
         {
-          "see": "Ngôi nhà ống của Bi đứng lẻ ở cuối phố, cửa sổ còn dán băng keo dọn nhà, Bi ngồi bậc thềm nhìn về máy",
+          "see": "Bi ngồi một mình chống cằm trên bậc thềm ngôi nhà ống cuối phố, quay về máy",
           "cam": {
-            "on": "steps",
-            "size": "wide",
-            "az": 110,
-            "move": "pull"
+            "on": "bi",
+            "size": "mid",
+            "az": 125,
+            "move": "push"
           },
           "actors": [
             {
@@ -1206,8 +1294,8 @@
               "id": "bi",
               "at": "square",
               "off": [
-                -0.6,
-                -6.2
+                -1.8,
+                -6.6
               ],
               "yaw": -85,
               "do": "shout",
@@ -1227,7 +1315,7 @@
       "text": "Đếm quá mười là cấm. Nhưng Na hô theo: *mười một!*",
       "shots": [
         {
-          "see": "Trời tối, cận Na áo mưa vàng, quay về máy, hai tay giơ cao hô",
+          "see": "Rạng sáng, cận Na áo mưa vàng, quay về máy, hai tay giơ cao hô",
           "cam": {
             "on": "na",
             "size": "close",
@@ -1244,7 +1332,7 @@
                 -6.4
               ],
               "yaw": -80,
-              "do": "hold-up",
+              "do": "hold-high",
               "face": "happy"
             }
           ]
@@ -1256,12 +1344,12 @@
       "text": "Rồi cả thị trấn hô theo: *Mười một!*",
       "shots": [
         {
-          "see": "Rạng sáng, đám đông kín quảng trường đồng loạt giơ tay hô to, máy vòng quanh",
+          "see": "Rạng sáng, đám đông kín quảng trường quanh cây đa đồng loạt giơ tay hô to, máy nâng lên cao",
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -114,
-            "move": "orbit-r"
+            "az": 180,
+            "move": "crane-up"
           },
           "light": "dusk",
           "crowd": {
@@ -1346,11 +1434,11 @@
       "shots": [
         {
           "id": "loop",
-          "see": "Giống khung đầu: nhìn từ trên cao xuống quảng trường và cây đa, nhưng nắng vàng rực, người đứng kín quanh, ai cũng ngửa mặt cười",
+          "see": "Giống khung đầu: toàn cảnh quảng trường và cây đa nhìn chéo từ trên cao, nhưng nắng vàng rực, người đứng kín quanh, ai cũng cười",
           "cam": {
             "on": "square",
-            "size": "top",
-            "az": -90,
+            "size": "wide",
+            "az": 0,
             "move": "crane-up"
           },
           "light": "day",
