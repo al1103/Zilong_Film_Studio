@@ -153,6 +153,7 @@ export function planTimeline(brief, cfg = config(), bible = loadBible()) {
   tl.format = 'blink';
   tl.set = brief.blink?.set || 'kitchen';
   if (brief.blink?.time) tl.time = brief.blink.time;
+  if (brief.blink?.setfx) tl.setfx = [brief.blink.setfx].flat();   // set dressing for every shot of the chapter
   if (brief.blink?.letter?.char) tl.letter = brief.blink.letter.char;
   tl.lang = 'en';
   tl.ruler = bible.series.counter.ruler;
@@ -184,6 +185,7 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
   const places = bible.setPlaces?.[room] || Object.keys(bible.places);
   if (bible.setPlaces && !bible.setPlaces[room]) errors.push(`blink.set "${room}" has no shotcraft/blink-sets/${room}.json`);
   const step = brief.blink?.step ?? C.step;
+  for (const f of [brief.blink?.setfx || []].flat()) if (!(bible.setFx?.[room] || []).includes(f)) errors.push(`blink.setfx "${f}" is not in the ${room} set`);
   const props = Object.keys(bible.props);
   const speakers = Object.keys(bible.speakers);
   if (brief.format !== 'blink') errors.push('format must be "blink"');

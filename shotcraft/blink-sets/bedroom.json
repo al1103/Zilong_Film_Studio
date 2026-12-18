@@ -1,0 +1,223 @@
+{
+  "set": "bedroom",
+  "look": "Toby's bedroom: warm peach walls over a blue wainscot, a tall blue bunk bed on the back-left wall (Toby's orange star quilt on the lower bunk, a bear up top, ladder on the open end), the back window with pink curtains (sky by day, moon and stars at night), a desk with an arched red lamp under a planets poster and a yellow swivel chair turned to the room, a white toy shelf on the right wall (blocks with the gold letter, robot, dino, ball, the framed baby photo on top), the orange door with birthday height marks beside its frame, a tall purple mirror on the left wall that really reflects the actors, a round striped rug, a star nightlight by the bed and a little rocking chair by the window (shown only when used).",
+  "places": {
+    "bedroom-center": {
+      "at": [
+        0.3,
+        -0.4,
+        0
+      ],
+      "yaw": -90,
+      "camAz": -90,
+      "do": "stand",
+      "about": "on the round rug in the middle of the room, bunk bed, window and desk behind"
+    },
+    "bedroom-bed": {
+      "at": [
+        -4.0,
+        3.75,
+        0
+      ],
+      "yaw": -90,
+      "camAz": -80,
+      "do": "sit",
+      "about": "sitting on the edge of the lower bunk (Toby's), quilt top = seat 1.55, upper bunk above his head"
+    },
+    "bedroom-bed-lie": {
+      "at": [
+        -4.6,
+        4.45,
+        0
+      ],
+      "yaw": -90,
+      "camAz": -50,
+      "do": "sleep-lean",
+      "about": "lying on his side in the lower bunk, head on the pillow at the left end, face to the front; camAz -50 looks past Pip at bedroom-pip, quilt over him (do sleep-lean/stand, or setfx lie); the camera target moves to his face"
+    },
+    "bedroom-desk": {
+      "at": [
+        6.2,
+        3.85,
+        0
+      ],
+      "yaw": -90,
+      "camAz": -100,
+      "do": "sit",
+      "about": "on the yellow swivel chair turned to the room, desk, lamp and planets poster behind him, seat 1.55"
+    },
+    "bedroom-mirror": {
+      "at": [
+        -4.6,
+        -2.6,
+        0
+      ],
+      "yaw": 180,
+      "camAz": -30,
+      "do": "stand",
+      "about": "facing the tall purple mirror on the left wall (front half), 3.8 from it; from the front-right camera his mirror twin stands beside him in the glass (every actor in the shot is reflected)"
+    },
+    "bedroom-door": {
+      "at": [
+        7.4,
+        -4.6,
+        0
+      ],
+      "yaw": 180,
+      "camAz": 165,
+      "do": "stand",
+      "about": "in the closed doorway on the right wall; the height-mark strip (birthdays 3, 5, 7, 9) is just beside the door frame on his left, screen left; setfx door-mark draws a new red line there at his head top"
+    },
+    "bedroom-window": {
+      "at": [
+        1.4,
+        4.6,
+        0
+      ],
+      "yaw": -90,
+      "camAz": -90,
+      "do": "stand",
+      "about": "in front of the back window, curtains either side, the moon behind him at night"
+    },
+    "bedroom-shelf": {
+      "at": [
+        6.3,
+        -1.6,
+        0
+      ],
+      "yaw": -150,
+      "camAz": -155,
+      "do": "stand",
+      "about": "at the front end of the toy shelf on the right wall; the blocks with the gold letter and the baby photo on top are behind his left shoulder"
+    },
+    "bedroom-rocker": {
+      "at": [
+        2.9,
+        2.4,
+        0
+      ],
+      "yaw": -110,
+      "camAz": -105,
+      "do": "sit",
+      "about": "little wooden rocking chair by the window with a pink knitted blanket, seat 1.55 (Toby at 70-100); the chair only appears when someone sits here or setfx has rocker"
+    },
+    "bedroom-pip": {
+      "at": [
+        -6.6,
+        1.5,
+        0
+      ],
+      "yaw": -70,
+      "camAz": -80,
+      "do": "stand",
+      "about": "Pip on guard beside the head of the bunk bed, next to the pillow end"
+    },
+    "bedroom-photo": {
+      "at": [
+        7.65,
+        1.35,
+        6.2
+      ],
+      "about": "the framed baby photo standing on top of the toy shelf (aim a prop/close camera here; setfx photo-glow)"
+    },
+    "bedroom-lamp": {
+      "at": [
+        4.2,
+        4.8,
+        5.8
+      ],
+      "about": "the arched desk lamp's shade (setfx lamp-on, lamp-flicker, moth)"
+    }
+  },
+  "placeZ": {
+    "bedroom-center": 2.6,
+    "bedroom-bed": 2.8,
+    "bedroom-bed-lie": 2.6,
+    "bedroom-desk": 3.2,
+    "bedroom-mirror": 3.6,
+    "bedroom-door": 4.4,
+    "bedroom-window": 5.0,
+    "bedroom-shelf": 3.4,
+    "bedroom-rocker": 2.8,
+    "bedroom-pip": 2.4,
+    "bedroom-photo": 6.2,
+    "bedroom-lamp": 5.8
+  },
+  "lowZ": 1.7,
+  "letterPlace": "bedroom-shelf",
+  "world": {
+    "bg": [
+      1.0,
+      0.95,
+      0.88
+    ],
+    "strength": 0.55,
+    "sun": 2.4,
+    "sunColor": [
+      1.0,
+      0.93,
+      0.8
+    ],
+    "fill": 1700
+  },
+  "variants": {
+    "night": {
+      "world": {
+        "bg": [
+          0.16,
+          0.2,
+          0.45
+        ],
+        "strength": 0.36,
+        "sun": 0.35,
+        "sunColor": [
+          0.6,
+          0.7,
+          1.0
+        ],
+        "fill": 1050
+      }
+    },
+    "morning": {
+      "world": {
+        "bg": [
+          1.0,
+          0.88,
+          0.75
+        ],
+        "strength": 0.5,
+        "sun": 2.2,
+        "sunColor": [
+          1.0,
+          0.82,
+          0.62
+        ],
+        "fill": 1500
+      }
+    }
+  },
+  "setfx": [
+    "lamp-on",
+    "lamp-flicker",
+    "nightlight",
+    "curtain-wind",
+    "moon",
+    "door-mark",
+    "photo-glow",
+    "moth",
+    "lie",
+    "rocker"
+  ],
+  "setfxAbout": {
+    "lamp-on": "desk lamp bulb glows and warm light spills on the desk chair",
+    "lamp-flicker": "desk lamp on but flickering",
+    "nightlight": "the star nightlight by the bed glows soft yellow (automatic in the night variant)",
+    "curtain-wind": "curtains ripple and sway into the room",
+    "moon": "night sky in the window: crescent moon and twinkling stars (automatic in the night variant)",
+    "door-mark": "a new red pencil line is drawn across the height strip at the hero's head top",
+    "photo-glow": "the baby photo's gold frame glows and pulses (chapter 29)",
+    "moth": "a moth circles the lamp, then dives at the hero's eyes in the second half (chapter 22)",
+    "lie": "lay whoever is at bedroom-bed-lie down in the bunk whatever their do",
+    "rocker": "show the rocking chair by the window with nobody in it (it shows itself when someone sits at bedroom-rocker)"
+  }
+}

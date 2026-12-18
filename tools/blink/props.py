@@ -122,7 +122,7 @@ class Particles:
     def run(self, spec, u, t, actors, hero):
         """Place the pool for one frame. spec: kind string or {kind, from}. actors: id -> [base, scale, head, ...]."""
         self.off()
-        if not spec or spec in ('flash', 'confetti'):
+        if not spec or spec in ('flash', 'confetti', 'dust'):  # string 'dust' = chapter 1's own dust code in kitchen.py
             return
         if isinstance(spec, str):
             spec = {'kind': spec, 'from': 'pip' if spec in ('dust',) else None}

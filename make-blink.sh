@@ -37,6 +37,7 @@ fi
 FRAMES=$(node -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));console.log(Math.round((t.card?t.card.start:t.duration)*t.fps))' "$WORK/tl.json")
 PER=$(( (FRAMES + JOBS - 1) / JOBS ))
 pids=()
+[ "${REUSE_FRAMES:-0}" = 1 ] && JOBS=0   # REUSE_FRAMES=1: frames already rendered, only redo sound, mux, QA
 for ((j = 0; j < JOBS; j++)); do
   a=$(( j * PER )); b=$(( a + PER - 1 )); [ $b -ge "$FRAMES" ] && b=$(( FRAMES - 1 ))
   blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline "$WORK/tl.json" --faces "$WORK/faces" \
@@ -49,5 +50,6 @@ python3 tools/blink/audio.py "$WORK/tl.json" "$WORK/mix.wav" --stems "$OUT/stems
 bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav" -13.3 0.7   # aim -14, the limiter takes ~1.5 dB back; SFX transients keep the AAC true peak <= -1 dBTP
 python3 tools/blink/compose.py "$WORK/tl.json" "$WORK/frames" "$WORK/mix14.wav" "$OUT" --step "$STEP"
 node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$NAME-no-voice.mp4" | tee "$OUT/qa.txt"
-node tools/policy-check.mjs --write "$OUT/$NAME.policy.md" "$OUT/$NAME-no-voice.mp4"
+FACTS="${BRIEF%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=
+node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "$OUT/$NAME.policy.md" "$OUT/$NAME"
 echo "[make-blink] $OUT"

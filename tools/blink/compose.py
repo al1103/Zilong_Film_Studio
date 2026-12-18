@@ -189,7 +189,7 @@ kids story, 3d animation, family story, blocky animation, funny kids cartoon, gr
 
 ## YouTube upload
 - AI use / altered or synthetic content: No (animation made in code, clearly not real; no real people, places or events)
-- Sound: original ambience, foley and SFX made in code; no music; no licence or credit needed
+- Music and sound: no music; original ambience, foley and SFX made in code; no licence or credit needed
 - Made for kids: the owner chooses. Written for children, so YouTube (COPPA) may treat it as made for kids; Yes turns off comments and personalised ads.
 - Paid promotion: No
 - No Roblox logo or the word Roblox in the title or thumbnail (trademark)

@@ -564,8 +564,25 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
             if a.get(where):
                 S.props.attach(a[where], S.people[a['id']], where)
     S.fx.run(shot.get('fx'), u, t, actors, HERO)
+    dress = W.get('_dress') or []   # chapter-level setfx (brief blink.setfx + the time variant's setfx)
+    if dress:
+        own = shot.get('setfx') or []
+        shot = {**shot, 'setfx': list(dict.fromkeys([*([own] if isinstance(own, str) else own), *dress]))}
     if W.get('_animate'):
         W['_animate'](W, shot, u, t, actors)
+    # a person on the yard swing rocks with the seat (yard.py swing_pose: offset + pitch about the top bar)
+    sfx = shot.get('setfx') or []
+    if W.get('swing_pose') and 'swing' in ([sfx] if isinstance(sfx, str) else sfx):
+        off, pitch = W['swing_pose'](t)
+        for a in shot.get('actors', []):
+            if a.get('at') == 'yard-swing':
+                R = S.people[a['id']].root
+                R.location = R.location + off
+                R.rotation_euler.x += math.radians(pitch)
+                actors[a['id']][0] = actors[a['id']][0] + off
+                if actors[a['id']][2] is not None:
+                    actors[a['id']][2] = actors[a['id']][2] + off
+        bpy.context.view_layer.update()
     # sparkles at the blink, around the hero's head
     show = ev is not None and not ev.get('instant') and 0 <= t_abs - ev['t'] < 0.7 and HERO in actors
     for j, sp in enumerate(W['sparks']):
@@ -778,6 +795,8 @@ def main():
     world = build_world(sc)
     wl = SETS.get(set_name, {}).get('world')
     vt = SETS.get(set_name, {}).get('variants', {}).get(tl.get('time', ''), {})
+    W['_time'] = tl.get('time', '')   # sets may read it (night lamp, moon ...)
+    W['_dress'] = list(dict.fromkeys([*(tl.get('setfx') or []), *(vt.get('setfx') or [])]))
     if vt.get('world'):   # e.g. the bedroom at night
         wl = {**(wl or {}), **vt['world']}
     if wl:   # outdoor sky, night bedroom ...
