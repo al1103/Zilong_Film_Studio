@@ -223,7 +223,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Style reel trên GitHub (18/12, chủ repo "dựng hết sau đó tôi chỉ cầm về trên máy cá nhân"):**
   `.github/workflows/style-reel.yml` (chạy tay) dựng mỗi style Lemo một đoạn 7 s trên máy GitHub, ghép thành
   `style-reel*.mp4` dưới 100 MB + `.srt` chương + `styles.md`, kèm từng đoạn riêng và 8 card shotcraft có code.
-  150 style shotcraft chỉ có mô tả, chưa có code dựng. Chi tiết: [docs/style-reel.md](docs/style-reel.md).
+  Chi tiết: [docs/style-reel.md](docs/style-reel.md).
+- **Shotcraft reel (18/12, chủ repo "tôi muốn dựng hết", chọn "Dùng code gốc"):** `.github/workflows/shotcraft-reel.yml`
+  dựng đủ 150 style shotcraft bằng code Remotion gốc của video-shotcraft (Apache 2.0, chép vào `shotcraft/remotion/`,
+  1920×1080), chấm % giống video mẫu gốc bằng SSIM. Chi tiết: [docs/shotcraft-reel.md](docs/shotcraft-reel.md).
 - **Môi trường cloud của Claude:** Remotion không render được (tải Chrome bị chặn); Blender và
   ffmpeg chạy được. Một lần chạy GitHub Action comic-history mất khoảng 5 phút.
 

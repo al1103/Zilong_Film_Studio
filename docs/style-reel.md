@@ -31,8 +31,8 @@ kéo các đoạn vào phần mềm dựng phim theo thứ tự số.
 
 ## Giới hạn
 
-- 150 style shotcraft (`shotcraft/library.json`) chỉ là mô tả để chọn style, repo chưa có code dựng từng cái;
-  chỉ 8 card trong `ShazamCards` có code. Không tải video mẫu của thư viện shotcraft vào workflow.
+- 150 style shotcraft (`shotcraft/library.json`) dựng bằng workflow riêng **shotcraft reel**, xem
+  [shotcraft-reel.md](shotcraft-reel.md). Workflow này không tải video mẫu của shotcraft.
 - Reel là video tham khảo để xem style, không phải video đăng: không có nhạc, không có giọng.
 - Mỗi lần chạy đủ 99 style tốn phút GitHub Actions của tài khoản (repo private có hạn mức phút miễn phí mỗi tháng).
   Thử trước vài style bằng ô `styles` nếu muốn xem tốc độ.
