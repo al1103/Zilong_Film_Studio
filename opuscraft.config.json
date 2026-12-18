@@ -130,6 +130,21 @@
     "firstMinuteTriggers": 3,
     "blinkTime": 0.35,
     "bible": "shotcraft/blink-bible.json",
-    "note": "owner 18/12 'thêm 1 kênh nũa' + '3D Blender': English kids channel 'Every Time I BLINK, I Get 1 Year OLDER!', 16:9 chapters in Blender, age ruler HUD + wrist counter + scale shot after every blink (docs/blink.md)"
+    "note": "owner 18/12 'thêm 1 kênh nũa' + '3D Blender': English kids channel 'Every Time I BLINK, I Get 1 Year OLDER!', 16:9 chapters in Blender, age ruler HUD + wrist counter + scale shot after every blink (docs/blink.md)",
+    "audio": {
+      "layers": [
+        "ambience",
+        "foley",
+        "sfx"
+      ],
+      "music": false,
+      "voice": false,
+      "stems": true,
+      "deliver": [
+        "<name>-no-voice.mp4",
+        "<name>.srt"
+      ],
+      "note": "owner 18/12: video without voice, only Ambience, Foley, Hard SFX + srt; the owner dubs later"
+    }
   }
 }

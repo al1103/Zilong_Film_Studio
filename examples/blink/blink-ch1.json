@@ -10,10 +10,10 @@
     1080
   ],
   "hook": "ONE BLINK = ONE YEAR?!",
-  "premise": "Every time Toby blinks, he gets one year older; the family must keep him from blinking.",
+  "premise": "On his ninth birthday, Toby learns that every blink makes him one year older; birthday traditions keep making him blink.",
   "blink": {
     "chapter": 1,
-    "chapterTitle": "Every blink, one year",
+    "chapterTitle": "The birthday blink",
     "start": 9,
     "letter": {
       "char": "Y",
@@ -25,12 +25,11 @@
   "lines": [
     {
       "beat": "open",
-      "who": "toby",
-      "text": "Mom, can I have a *cookie*?",
+      "who": "dad",
+      "text": "Birthday boy! Say *cheese*!",
       "shots": [
         {
-          "id": "hook",
-          "see": "Wide breakfast kitchen, warm morning light: Toby (9, green star hoodie) at the table points at the giant cookie jar on the counter; Mom at the stove, Dad reading at the table, Pip with her cereal; hook card ONE BLINK = ONE YEAR?! big in the middle",
+          "see": "Wide birthday kitchen: balloons, bunting, a two-tier cake in front of nine-year-old Toby; Mom and Pip beside him, Dad aims the party camera; the gold Y glints in the cookie jar",
           "cam": {
             "on": "toby",
             "size": "wide",
@@ -40,59 +39,37 @@
             {
               "id": "toby",
               "at": "chair",
-              "do": "point",
+              "do": "sit",
               "face": "happy"
             },
             {
               "id": "mom",
-              "at": "stove",
+              "at": "beside",
               "do": "stand",
-              "face": "calm"
-            },
-            {
-              "id": "dad",
-              "at": "chair-dad",
-              "do": "sit",
-              "face": "calm"
+              "face": "happy"
             },
             {
               "id": "pip",
-              "at": "chair-pip",
-              "do": "sit",
+              "at": "pip-stand",
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "dad",
+              "at": "photo",
+              "do": "stand",
               "face": "happy"
             }
           ],
           "props": [
-            "cookie-jar",
-            "cereal"
+            "cake",
+            "camera"
           ],
-          "letter": true
-        }
-      ]
-    },
-    {
-      "beat": "open",
-      "who": "mom",
-      "text": "After breakfast. Eyes on your *plate*.",
-      "shots": [
-        {
-          "see": "Close on Mom turning from the stove, spoon raised, eyebrows up",
-          "cam": {
-            "on": "mom",
-            "size": "close",
-            "move": "still"
-          },
-          "actors": [
-            {
-              "id": "mom",
-              "at": "stove",
-              "do": "talk",
-              "face": "calm"
-            }
-          ]
+          "letter": true,
+          "id": "hook"
         },
         {
-          "see": "Close on Toby looking at his cereal bowl; his eyes close in one big blink, BLINK! drawn in white letters, a puff of sparkles, he is a little taller",
+          "see": "Close on Toby grinning for the photo; the camera flash pops white, he blinks, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -103,13 +80,24 @@
               "id": "toby",
               "at": "chair",
               "do": "sit",
+              "face": "happy"
+            },
+            {
+              "id": "dad",
+              "at": "photo",
+              "do": "stand",
               "face": "calm"
             }
           ],
           "blink": {
             "to": 10,
             "at": 0.6
-          }
+          },
+          "props": [
+            "cake",
+            "camera"
+          ],
+          "fx": "flash"
         }
       ]
     },
@@ -119,7 +107,7 @@
       "text": "Age: *ten*.",
       "shots": [
         {
-          "see": "Insert of the wrist counter on Toby's left wrist: the yellow face ticks 9 to 10, digits pop",
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
           "cam": {
             "on": "counter",
             "size": "prop"
@@ -130,25 +118,27 @@
     {
       "beat": "first",
       "who": "toby",
-      "text": "Why is the *table* lower?",
+      "text": "Why are my sleeves so *short*?",
       "shots": [
         {
-          "see": "Low angle beside the table: Toby, now 10, sits with his knees above the table edge, the bowl looks small, he frowns at it",
+          "see": "Toby stands up from his chair, sleeves halfway up his arms; low angle, the table and cake look small beside him",
           "cam": {
             "on": "toby",
             "size": "low",
-            "move": "crane-up"
+            "move": "crane-up",
+            "az": -12
           },
           "actors": [
             {
               "id": "toby",
-              "at": "chair",
-              "do": "sit",
-              "face": "shock"
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "shock",
+              "yaw": -30
             }
           ],
           "props": [
-            "cereal"
+            "cake"
           ],
           "compare": "table"
         }
@@ -156,37 +146,40 @@
     },
     {
       "beat": "second",
-      "who": "dad",
-      "text": "Whoa. Did you *grow*?",
+      "who": "pip",
+      "text": "Surprise! *POP!*",
       "shots": [
         {
-          "see": "Two-shot over the table: Dad lowers his newspaper, glasses slide down his nose, Toby blinks again, BLINK!",
+          "see": "Pip jumps up next to Toby with a pink popper; confetti bursts at his face, he blinks, BLINK!",
           "cam": {
-            "on": "dad",
+            "on": "pip",
             "size": "mid",
-            "move": "still"
+            "move": "drift",
+            "az": -128
           },
           "actors": [
             {
-              "id": "dad",
-              "at": "chair-dad",
-              "do": "sit",
-              "face": "shock"
+              "id": "pip",
+              "at": "pip-stand",
+              "do": "wave",
+              "face": "happy"
             },
             {
               "id": "toby",
-              "at": "chair",
-              "do": "sit",
+              "at": "toby-stand",
+              "do": "stand",
               "face": "calm"
             }
           ],
           "blink": {
             "to": 11,
-            "at": 0.75
+            "at": 0.7
           },
           "props": [
-            "paper"
-          ]
+            "popper",
+            "cake"
+          ],
+          "fx": "confetti"
         }
       ]
     },
@@ -196,7 +189,7 @@
       "text": "Age: *eleven*.",
       "shots": [
         {
-          "see": "Insert of the wrist counter: 10 ticks to 11, the yellow face shakes",
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
           "cam": {
             "on": "counter",
             "size": "prop"
@@ -205,66 +198,32 @@
       ]
     },
     {
-      "beat": "third",
-      "who": "pip",
-      "text": "You look like a *big kid* now!",
+      "beat": "second",
+      "who": "mom",
+      "text": "Sweetie... you were *this* small a minute ago!",
       "shots": [
         {
-          "see": "Mid shot: Pip runs over and holds her hand flat over her own head to measure; next to seated Toby, 11, she only reaches his chin",
+          "see": "Toby stands up next to Mom; she holds a flat hand at her shoulder where he used to reach, he is already past it",
           "cam": {
-            "on": "pip",
+            "on": "mom",
             "size": "mid",
-            "move": "drift"
+            "move": "still"
           },
           "actors": [
             {
-              "id": "pip",
-              "at": "pip-stand",
-              "do": "stand",
-              "face": "happy"
+              "id": "mom",
+              "at": "beside",
+              "do": "measure",
+              "face": "shock"
             },
             {
               "id": "toby",
-              "at": "chair",
-              "do": "sit",
+              "at": "toby-stand",
+              "do": "stand",
               "face": "sweat"
             }
           ],
-          "compare": "pip"
-        },
-        {
-          "see": "Close on Toby's face: he cannot stop the blink, BLINK!, sparkles, his face is longer and older",
-          "cam": {
-            "on": "toby",
-            "size": "xclose",
-            "move": "push"
-          },
-          "actors": [
-            {
-              "id": "toby",
-              "at": "chair",
-              "do": "sit",
-              "face": "scared"
-            }
-          ],
-          "blink": {
-            "to": 12,
-            "at": 0.5
-          }
-        }
-      ]
-    },
-    {
-      "beat": "third",
-      "who": "counter",
-      "text": "Age: *twelve*.",
-      "shots": [
-        {
-          "see": "Insert of the wrist counter: 11 ticks to 12, the red marker on the age ruler steps up",
-          "cam": {
-            "on": "counter",
-            "size": "prop"
-          }
+          "compare": "mom"
         }
       ]
     },
@@ -274,7 +233,7 @@
       "text": "Every time I *blink*... I get one year *older*!",
       "shots": [
         {
-          "see": "Wide kitchen: Toby, 12, stands up and is almost as tall as Mom; the whole family stares, Pip's spoon drops",
+          "see": "Wide: the whole family frozen around the cake, staring at Toby",
           "cam": {
             "on": "toby",
             "size": "wide",
@@ -295,28 +254,30 @@
             },
             {
               "id": "dad",
-              "at": "chair-dad",
-              "do": "sit",
+              "at": "photo",
+              "do": "stand",
               "face": "shock"
             },
             {
               "id": "pip",
-              "at": "chair-pip",
-              "do": "sit",
+              "at": "pip-stand",
+              "do": "stand",
               "face": "shock"
             }
           ],
-          "compare": "mom"
+          "props": [
+            "cake"
+          ]
         }
       ]
     },
     {
       "beat": "rule",
       "who": "mom",
-      "text": "Then nobody makes him blink. *Nobody!*",
+      "text": "Okay... cake! Close your eyes and make a *wish*!",
       "shots": [
         {
-          "see": "Mid shot: Mom rushes in and covers Toby's eyes with both hands, looking hard at Dad and Pip",
+          "see": "Mom smiles out of habit and lights the candles",
           "cam": {
             "on": "mom",
             "size": "mid",
@@ -325,9 +286,9 @@
           "actors": [
             {
               "id": "mom",
-              "at": "cover-stand",
-              "do": "cover",
-              "face": "angry"
+              "at": "beside",
+              "do": "talk",
+              "face": "happy"
             },
             {
               "id": "toby",
@@ -335,42 +296,58 @@
               "do": "stand",
               "face": "calm"
             }
+          ],
+          "props": [
+            "cake",
+            "candles"
+          ]
+        },
+        {
+          "see": "Close on Toby leaning over the cake, little flames dancing under his chin",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "props": [
+            "cake",
+            "candles"
           ]
         }
       ]
     },
     {
-      "beat": "rule",
+      "beat": "third",
       "who": "dad",
-      "text": "New rule. No *dust*. No *flashes*. No *surprises*.",
-      "hold": 0.4,
+      "text": "Wait! Not your *eyes*!",
       "shots": [
         {
-          "see": "Dad at the kitchen whiteboard draws an eye and crosses it out in red, then writes NO DUST, NO FLASHES, NO SURPRISES",
+          "see": "Close on Dad, camera dropped, shouting",
           "cam": {
-            "on": "board",
-            "size": "mid",
+            "on": "dad",
+            "size": "close",
             "move": "push",
-            "az": -100,
-            "shift": [
-              1.0,
-              -0.6
-            ]
+            "az": 118
           },
           "actors": [
             {
               "id": "dad",
-              "at": "board-stand",
-              "do": "point",
-              "face": "calm"
+              "at": "photo",
+              "do": "shout",
+              "face": "shock"
             }
-          ],
-          "props": [
-            "board-rules"
           ]
         },
         {
-          "see": "Close on Toby, 12, eyes wide open on purpose, nodding very slowly",
+          "see": "Close on Toby squeezing his eyes shut for the wish, candlelight on his face, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -381,40 +358,94 @@
               "id": "toby",
               "at": "toby-stand",
               "do": "stand",
-              "face": "sweat"
+              "face": "calm"
             }
+          ],
+          "blink": {
+            "to": 12,
+            "at": 0.4
+          },
+          "props": [
+            "cake",
+            "candles"
           ]
         }
       ]
     },
     {
-      "beat": "hook-next",
-      "who": "pip",
-      "text": "Ah... ah... *ACHOO!*",
-      "hold": 0.6,
+      "beat": "third",
+      "who": "counter",
+      "text": "Age: *twelve*.",
       "shots": [
         {
-          "see": "Behind Toby: Pip's face scrunches up, a cloud of cereal dust flies at the back of his head",
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
           "cam": {
-            "on": "pip",
+            "on": "counter",
+            "size": "prop"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "toby",
+      "text": "I wish... I could just stop *blinking*.",
+      "shots": [
+        {
+          "see": "Toby, now twelve, stands as tall as Mom's chin; Pip looks way up at him; the candles still burn",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "mom",
+              "at": "beside",
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "pip",
+              "at": "pip-stand",
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": [
+            "cake",
+            "candles"
+          ],
+          "compare": "mom"
+        }
+      ]
+    },
+    {
+      "beat": "hook-next",
+      "who": "toby",
+      "text": "My eyes... are getting so *dry*...",
+      "shots": [
+        {
+          "see": "Close on Toby trying hard not to blink, eyes wide and watering",
+          "cam": {
+            "on": "toby",
             "size": "close",
             "move": "push"
           },
           "actors": [
             {
-              "id": "pip",
-              "at": "pip-stand",
-              "do": "stand",
-              "face": "sly"
-            },
-            {
               "id": "toby",
               "at": "toby-stand",
               "do": "stand",
-              "face": "calm"
+              "face": "sweat"
             }
-          ],
-          "fx": "dust"
+          ]
         },
         {
           "see": "Extreme close on Toby's eyes, both eyelids starting to drop, frame shakes, cut to black with the chapter 2 card",
@@ -430,24 +461,24 @@
               "do": "stand",
               "face": "blink"
             }
-          ],
-          "fx": "dust"
+          ]
         }
-      ]
+      ],
+      "hold": 0.6
     }
   ],
   "thumbnails": [
     {
-      "line": 5,
+      "line": 2,
       "text": "EVERY BLINK = +1 YEAR?!"
     },
     {
-      "line": 9,
-      "text": "I'M 12 NOW?!"
+      "line": 7,
+      "text": "DON'T MAKE A WISH!"
     },
     {
-      "line": 11,
-      "text": "NO BLINKING!"
+      "line": 10,
+      "text": "I'M 12 NOW?!"
     }
   ]
 }

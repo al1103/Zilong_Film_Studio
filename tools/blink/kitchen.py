@@ -1,6 +1,7 @@
 """kitchen.py — render an "Every Time I BLINK" chapter (docs/blink.md) in Blender.
 
-The Blink family's kitchen is built once in code (breakfast table, four chairs, cereal, a giant cookie
+The Blink family's kitchen is built once in code (Toby's birthday morning: a table with a two-tier cake
+and candles, balloons, bunting, four chairs, a giant cookie
 jar with the hidden gold letter, stove, fridge, a kitchen whiteboard for house rules) and the cast from
 shotcraft/blink-bible.json as blocky R6 people (tools/blocky/kit.py, shared with the Vietnamese
 blocky channel). The counter is Toby's age: the timeline's `ages` events grow him in place, and his
@@ -163,21 +164,47 @@ def build_kitchen():
     chair('chair_dad', dx_, dy_, 1, 0, (0.85, 0.35, 0.3))
     px, py = PLACES['chair-pip']['at'][:2]
     chair('chair_pip', px, py, -1, 0, (0.3, 0.7, 0.75))
-    # breakfast: cereal bowls, milk, juice, a plate of toast
+    # birthday morning: a two-tier cake in front of Toby, plates, party cups
     tz = TABLE_Z
-    bowl = mat('bowl', (0.95, 0.95, 0.98), 0.3)
-    flakes = mat('flakes', (0.95, 0.72, 0.3), 0.8)
-    for k, (bx2, by2) in enumerate([(0.0, 0.75), (1.4, 0.2), (-1.4, 0.2)]):
-        cyl(f'bowl{k}', 0.42, 0.3, (bx2, by2, tz + 0.15), bowl, 18)
-        cyl(f'flakes{k}', 0.38, 0.1, (bx2, by2, tz + 0.3), flakes, 18)
-        box(f'spoon{k}', (0.08, 0.7, 0.05), (bx2 + 0.4, by2 - 0.2, tz + 0.08), mat('steel', (0.8, 0.8, 0.85), 0.2), bevel=0.02)
-    cyl('milk', 0.3, 0.9, (1.6, -0.8, tz + 0.45), white, 16)
-    box('milk_label', (0.62, 0.06, 0.3), (1.6, -1.1, tz + 0.55), mat('milkblue', (0.3, 0.55, 0.95), 0.4), bevel=0.02)
-    cyl('juice', 0.2, 0.55, (-0.6, -0.5, tz + 0.28), mat('juice', (1.0, 0.65, 0.15), 0.2), 16)
-    cyl('plate', 0.55, 0.05, (-1.0, -0.6, tz + 0.03), white, 24)
-    for k in range(2):
-        box(f'toast{k}', (0.55, 0.12, 0.55), (-1.1 + k * 0.25, -0.6, tz + 0.32), mat('toast', (0.88, 0.62, 0.32), 0.7), bevel=0.06,
-            rot=(math.radians(80), 0, math.radians(10 * k)))
+    cx2, cy2 = 0.0, 0.55
+    cyl('cake_plate', 1.05, 0.06, (cx2, cy2, tz + 0.03), white, 32)
+    cyl('cake_low', 0.9, 0.4, (cx2, cy2, tz + 0.26), mat('cake', (0.98, 0.86, 0.9), 0.6), 32)
+    cyl('cake_top', 0.6, 0.32, (cx2, cy2, tz + 0.62), mat('cake2', (0.55, 0.85, 0.98), 0.6), 32)
+    for k in range(10):
+        ang = k / 10 * 2 * math.pi
+        cyl(f'sprinkle{k}', 0.07, 0.04, (cx2 + 0.92 * math.cos(ang), cy2 + 0.92 * math.sin(ang), tz + 0.36),
+            mat(f'spr{k % 3}', [(1, 0.8, 0.2), (0.9, 0.25, 0.3), (0.3, 0.7, 0.4)][k % 3], 0.5), 8,
+            rot=(0, math.radians(90), ang))
+    W['flames'] = []
+    flame = mat('flame', (1.0, 0.75, 0.2), 0.3, emit=6.0, emit_color=(1.0, 0.7, 0.2))
+    for k in range(5):
+        ang = k / 5 * 2 * math.pi + 0.3
+        x, y = cx2 + 0.38 * math.cos(ang), cy2 + 0.38 * math.sin(ang)
+        cyl(f'candle{k}', 0.06, 0.3, (x, y, tz + 0.93), mat(f'cand{k % 2}', [(0.98, 0.98, 1.0), (0.95, 0.3, 0.35)][k % 2], 0.4), 8)
+        W['flames'].append(cone(f'flame{k}', 0.08, 0.0, 0.22, (x, y, tz + 1.19), flame, 8))
+    for k, (px2, py2) in enumerate([(-1.5, 0.3), (1.5, 0.3), (-1.4, -0.7), (1.4, -0.7)]):
+        cyl(f'plate{k}', 0.4, 0.05, (px2, py2, tz + 0.03), white, 20)
+        cyl(f'cup{k}', 0.18, 0.4, (px2 + 0.45, py2 + 0.3, tz + 0.2), mat(f'cupc{k}', [(0.95, 0.4, 0.5), (0.35, 0.6, 0.95), (1, 0.8, 0.25), (0.4, 0.8, 0.5)][k], 0.5), 12)
+    # balloons and a bunting string on the back wall
+    bcols = [(0.95, 0.3, 0.35), (0.35, 0.6, 0.95), (1.0, 0.8, 0.2), (0.45, 0.82, 0.5), (0.85, 0.45, 0.9)]
+    for k, (bx3, by3, bz3) in enumerate([(-7.4, 5.2, 6.6), (-6.6, 5.6, 7.2), (7.2, 5.3, 6.4), (6.4, 5.6, 7.0), (7.6, -3.2, 6.8)]):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.55, location=(bx3, by3, bz3), segments=20, ring_count=12)
+        o = bpy.context.active_object
+        o.name = f'balloon{k}'
+        o.scale = (1, 1, 1.2)
+        o.data.materials.append(mat(f'balloon{k}', bcols[k], 0.25))
+        bpy.ops.object.shade_smooth()
+        box(f'string{k}', (0.03, 0.03, 2.6), (bx3, by3, bz3 - 1.95), white, bevel=0)
+    for k in range(9):
+        x = -4.0 + k * 1.0
+        box(f'flag{k}', (0.6, 0.05, 0.7), (x, 6.15, 7.6 - 0.25 * math.sin(k / 8 * math.pi)), mat(f'flagc{k % 5}', bcols[k % 5], 0.6),
+            bevel=0.02, rot=(0, math.radians(45), 0))
+    # the party camera (Dad) and the confetti popper (Pip)
+    W['camera'] = box('camera', (0.5, 0.9, 0.6), (0, 0, -50), mat('cam', (0.15, 0.15, 0.18), 0.4), bevel=0.08)
+    W['camflash'] = box('camflash', (0.1, 0.4, 0.2), (0, 0, -50), mat('camflash', (1, 1, 1), 0.2, emit=0.5, emit_color=(1, 1, 1)), bevel=0.02)
+    W['popper'] = cone('popper', 0.25, 0.08, 0.7, (0, 0, -50), mat('popper', (0.95, 0.35, 0.6), 0.4), 12)
+    W['confetti'] = [box(f'conf{k}', (1, 0.15, 0.6), (0, 0, -50), mat(f'confc{k % 5}', bcols[k % 5], 0.5, emit=0.6), bevel=0.0)
+                     for k in range(24)]
     # newspaper for Dad
     W['paper'] = box('paper', (0.1, 1.5, 1.1), (0, 0, -50), mat('paper', (0.94, 0.93, 0.88), 0.8), bevel=0.02)
     # blink sparkles: small yellow stars around the hero
@@ -515,6 +542,48 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
         o.hide_render = w <= 0
         o.scale = (max(1e-3, w), 1, 1)
     W['letter'].hide_render = not shot.get('letter')
+    # candles lit only when the shot asks for them
+    for fl in W['flames']:
+        fl.hide_render = 'candles' not in props
+        fl.scale = (1, 1, 1 + 0.15 * math.sin(t * 17 + fl.location.x * 9))
+    # Dad's camera in front of his face; the flash pops at the shot's blink
+    if 'camera' in props and 'dad' in actors:
+        D = S.people['dad']
+        yawr = D.root.rotation_euler.z
+        fwd = Vector((math.cos(yawr), math.sin(yawr), 0))
+        c = actors['dad'][2] + fwd * (0.9 * D.scale) + Vector((0, 0, -0.55 * D.scale))
+        W['camera'].location = c
+        W['camera'].rotation_euler = (0, 0, yawr)
+        W['camera'].scale = (D.scale,) * 3
+        W['camflash'].location = c + fwd * 0.3 * D.scale + Vector((0, 0, 0.42 * D.scale))
+        W['camflash'].rotation_euler = (0, 0, yawr)
+        pop = ev is not None and not ev.get('instant') and -0.05 <= t_abs - ev['t'] < 0.2
+        W['camflash'].active_material = mat('camflash_on' if pop else 'camflash', (1, 1, 1), 0.2,
+                                           emit=40.0 if pop else 0.5, emit_color=(1, 1, 1))
+    else:
+        W['camera'].location = (0, 0, -50)
+        W['camflash'].location = (0, 0, -50)
+    # Pip's confetti popper and the burst that flies at Toby
+    if 'popper' in props and 'pip' in actors:
+        Pp = S.people['pip']
+        W['popper'].location = Pp.arm['r'].matrix_world @ Vector((0.6, 0, -2.2))
+        W['popper'].rotation_euler = (math.radians(70), 0, Pp.root.rotation_euler.z + math.radians(90))
+        W['popper'].scale = (Pp.scale * 1.3,) * 3
+    else:
+        W['popper'].location = (0, 0, -50)
+    for j, cf in enumerate(W['confetti']):
+        if shot.get('fx') == 'confetti' and HERO in actors and 'pip' in actors:
+            f = min(1.0, max(0.0, (u - 0.3) / 0.6))
+            src, dst = actors['pip'][2], actors[HERO][2]
+            pp = src.lerp(dst + Vector((0, 0, 1.0)), f)
+            pp += Vector((0.9 * math.sin(j * 2.3), 0.6 * math.cos(j * 1.3), 0.8 * math.sin(j * 3.1))) * (0.3 + f * 2.2)
+            pp.z -= f * f * 1.2 * (j % 3) * 0.4
+            cf.location = pp
+            cf.rotation_euler = (j + t * 6, j * 0.7 + t * 4, j * 1.3)
+            sz = 0.22 if f > 0 else 1e-4
+            cf.scale = (sz, sz, sz)
+        else:
+            cf.location = (0, 0, -50)
     # Dad's newspaper
     if 'paper' in props and 'dad' in actors:
         hand = S.people['dad'].arm['r'].matrix_world @ Vector((0.6, 0, -2.0))

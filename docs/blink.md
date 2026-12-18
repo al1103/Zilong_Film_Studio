@@ -20,7 +20,7 @@ xuất ngày 18/12 ("thêm 1 kênh nũa") và chọn **3D Blender** thay cho 2D 
 ## Nhân vật và tuổi (`shotcraft/blink-bible.json`)
 
 Toby (áo hoodie xanh lá ngôi sao vàng, quần xanh dương, đồng hồ cổ tay vàng), Mom (áo vàng, búi tóc thấp),
-Dad (áo kẻ ô đỏ kem, kính vuông đen), Pip (em gái 6 tuổi, yếm xanh ngọc, đuôi ngựa lệch có nơ đỏ).
+Dad (áo len cam gỉ, mũ lưỡi trai xanh than, không kính; luôn cầm máy ảnh), Pip (em gái 6 tuổi, yếm xanh ngọc, đuôi ngựa lệch có nơ đỏ).
 Dấu hiệu tuổi đi theo `ages.keys`: chiều cao (cm → tỉ lệ), màu tóc (đen → xám → trắng), kính từ 25, râu từ 40,
 lưng còng và gậy từ 70. Bảng màu cảnh nguội và tối dần theo tuổi (`ages.palette`). Ảnh mẫu: `--lineup`.
 
@@ -41,7 +41,7 @@ blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline tl.js
 | `tools/blink/kitchen.py` | bếp 3D, dàn nhân vật, Toby theo tuổi, đồng hồ cổ tay, lấp lánh khi chớp, bụi hắt hơi, bảng luật |
 | `tools/blink/faces.py` | mặt khối + mặt `blink` (mắt nhắm) |
 | `tools/blink/compose.py` | thước tuổi, BLINK!, phụ đề, `.srt`, kit tiếng Anh, thumbnail; `--preview` cho ảnh duyệt |
-| `tools/blink/audio.py` | nhạc và tiếng động bằng code (dùng lại tools/blocky/audio.py) |
+| `tools/blink/audio.py` | âm thanh bằng code: ambience + foley + hard SFX, không nhạc, không lời; `--stems` tách 3 lớp |
 
 Máy cloud: xem trước 16 cảnh ~35 s; bản đầy đủ 45 s ở 960×540, 8 mẫu, vẽ cách khung ~10–15 phút với 2 tiến trình.
 Hỏi chủ repo trước khi dựng bản đầy đủ. Video không lên git.
@@ -49,3 +49,15 @@ Hỏi chủ repo trước khi dựng bản đầy đủ. Video không lên git.
 ## Studio
 
 Hồ sơ `blink` trong `shotcraft/studio-profiles.json` (3D, 1920×1080). Cổng A2: `node tools/blink/episode.mjs <brief>`.
+
+## Đầu ra giao (chủ repo 18/12)
+
+Mỗi chương giao đúng hai file: `<tên>-no-voice.mp4` (không lời, không nhạc; tiếng chỉ có ambience, foley, hard SFX)
+và `<tên>.srt` để chủ repo tự lồng tiếng. `stems/ambience.wav`, `foley.wav`, `sfx.wav` nằm cạnh để trộn lại dưới
+giọng. Kit và thumbnail vẫn được ghi kèm.
+
+## Chương 1: sinh nhật 9 tuổi
+
+Mạch chương 1 không theo bản nháp bữa sáng + bảng luật của bộ hồ sơ, vì quá giống chương 1 truyện Nhà Bin (cùng bộ
+dựng 3D). Ba lần chớp đến từ chính truyền thống sinh nhật: đèn flash máy ảnh của bố, pháo giấy của Pip, mẹ bảo
+"nhắm mắt ước đi". Kết: mắt Toby khô dần, sắp phải chớp, mở sang chương 2 "Tape my eyes open".

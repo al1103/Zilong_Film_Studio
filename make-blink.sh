@@ -6,7 +6,9 @@
 #   2. faces, one preview frame per shot, HUD + captions on top, labelled look sheet (sheet.jpg)
 #      -> stops here until the look is approved (video-reviewer + video-approver, or LOOK_APPROVED=1)
 #   3. full render "on twos" in BLINK_JOBS parallel Blender processes
-#   4. music + SFX in code at -14 LUFS, captions, age ruler, BLINK!, .srt, kit, 3 thumbnails
+#   4. sound in code at -14 LUFS: ambience + foley + hard SFX, no music, no voice (owner 18/12: the owner dubs
+#      the voice from the .srt), stems/ beside it; captions, age ruler, BLINK!, kit, 3 thumbnails
+#   Delivered: <name>-no-voice.mp4 + <name>.srt
 #   5. QA (tools/qa-video.mjs) and the YouTube policy check (tools/policy-check.mjs)
 # Defaults: opuscraft.config.json "blocky" (samples, step, jobs; res under blocky.blink) and "blink".
 set -euo pipefail
@@ -43,9 +45,9 @@ for ((j = 0; j < JOBS; j++)); do
 done
 for p in "${pids[@]}"; do wait "$p"; done
 
-python3 tools/blink/audio.py "$WORK/tl.json" "$WORK/mix.wav"
+python3 tools/blink/audio.py "$WORK/tl.json" "$WORK/mix.wav" --stems "$OUT/stems"
 bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav" -14
 python3 tools/blink/compose.py "$WORK/tl.json" "$WORK/frames" "$WORK/mix14.wav" "$OUT" --step "$STEP"
-node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$NAME.mp4" | tee "$OUT/qa.txt"
-node tools/policy-check.mjs --write "$OUT/$NAME.policy.md" "$OUT/$NAME.mp4"
+node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$NAME-no-voice.mp4" | tee "$OUT/qa.txt"
+node tools/policy-check.mjs --write "$OUT/$NAME.policy.md" "$OUT/$NAME-no-voice.mp4"
 echo "[make-blink] $OUT"

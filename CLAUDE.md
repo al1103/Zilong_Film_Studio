@@ -7,6 +7,11 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
 
 - **Trả lời bằng tiếng Việt**, ngắn gọn, thực tế.
 - **Làm xong thì tự push và tự merge**, không cần hỏi lại.
+- **Tự quyết, không hỏi lại (chủ repo 18/12: "tự suy nghĩ cái nào hơn thay vì hỏi tôi", "tự duyệt chọn phương án tốt
+  nhất ... và render không cần sự can thiệp của tôi"):** hướng truyện, thiết kế nhân vật, phương án nào, có dựng bản đầy
+  đủ không: tự chọn cái tốt hơn, tự duyệt bằng `video-reviewer` + `video-approver`, tự dựng, rồi báo chủ repo một dòng đã
+  chọn gì và vì sao. Approver quá 3 vòng thì tự chọn cách sửa tốt nhất. Chỉ hỏi trước khi tải lên YouTube, việc tốn
+  tiền, đổi tài khoản/bảo mật, xoá không lấy lại được.
 - **Mọi quy tắc, cài đặt và quyết định mới thì tự lưu vào git ngay** (chủ repo 18/12: "lưu hết vào git sau không cần
   nhắc lại"): ghi vào file này hoặc tài liệu liên quan, config vào `opuscraft.config.json`, rồi push và merge
   trong cùng lượt làm, không chờ được nhắc. Video vẫn không bao giờ lên git.
@@ -236,7 +241,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Kênh "Every Time I BLINK" (18/12, chủ repo "thêm 1 kênh nũa", chọn "3D Blender"):** kênh truyện thiếu nhi tiếng
   Anh, 16:9, chương 45–90 s, mỗi lần chớp mắt Toby già thêm một tuổi. `bash make-blink.sh examples/blink/blink-ch1.json`
   (dừng ở sheet.jpg chờ duyệt). Nhân vật, tuổi, chỗ đứng: `shotcraft/blink-bible.json`; bộ kiểm `tools/blink/episode.mjs`;
-  hồ sơ studio `blink`. Chi tiết: [docs/blink.md](docs/blink.md).
+  hồ sơ studio `blink`. Chi tiết: [docs/blink.md](docs/blink.md). Giao (chủ repo 18/12): `<tên>-no-voice.mp4` chỉ có
+  ambience + foley + hard SFX, không nhạc, không lời, kèm `<tên>.srt` để chủ repo tự lồng tiếng (`blink.audio` trong
+  opuscraft.config.json; `stems/` có 3 lớp tách riêng). Chương 1 là sinh nhật 9 tuổi (đèn flash, pháo giấy, ước nến),
+  không dùng mạch bữa sáng + bảng luật để khác truyện Nhà Bin; bố áo len cam gỉ, mũ lưỡi trai xanh than, không kính.
 - **Video Roblox 6 s (18/12, chủ repo "làm 1 video 6s bằng roblox"):** `bash make-roblox.sh examples/roblox/last-jump.json`.
   Blender dựng bản xem trước kiểu khối R6 (EEVEE 720p ~10 s/khung, phóng lên 1080×1920), nhạc + SFX bằng code, `.srt`,
   kit, 3 thumbnail; kèm bộ cutscene `.rbxmx` cho Roblox Studio từ cùng spec để quay bản thật. Không logo/tài sản Roblox.

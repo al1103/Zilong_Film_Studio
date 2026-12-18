@@ -210,7 +210,7 @@
   },
   "sets": {
     "kitchen": {
-      "look": "bright family kitchen: breakfast table with four chairs, cereal bowls, a giant cookie jar on the counter, toaster, fridge, a kitchen whiteboard on the wall, window onto the yard",
+      "look": "bright family kitchen on Toby's birthday morning: table with a two-tier cake and candles, balloons, bunting, four chairs, a giant cookie jar on the counter, toaster, fridge, a whiteboard on the wall, window onto the yard",
       "chapters": [
         1,
         2,
@@ -403,6 +403,16 @@
       ],
       "yaw": -125,
       "about": "just behind Toby on his left, reaching round to cover his eyes"
+    },
+    "photo": {
+      "set": "kitchen",
+      "at": [
+        3.6,
+        -2.4,
+        0
+      ],
+      "yaw": 126,
+      "about": "in front of the table on the right, Dad aims the party camera at Toby"
     }
   },
   "props": {
@@ -410,13 +420,16 @@
     "cereal": "cereal bowl with a spoon; the table is low next to grown Toby",
     "board-rules": "whiteboard: a drawn eye crossed out, 'NO DUST / NO FLASHES / NO SURPRISES'",
     "tape": "roll of tape (chapter 2)",
-    "camera": "photo camera with a big flash (chapters 3, 7)",
+    "camera": "Dad's party camera with a big flash (chapters 1, 3, 7)",
     "briefcase": "brown briefcase (chapter 6)",
     "bench": "park bench (chapter 9)",
     "baby-photo": "framed baby photo (chapter 13)",
     "paper": {
       "about": "Dad's morning newspaper, lowered when he sees Toby grow"
-    }
+    },
+    "cake": "two-tier birthday cake with five candles in front of Toby (chapter 1)",
+    "candles": "the cake candles lit, for the wish",
+    "popper": "Pip's pink confetti popper; the burst flies at Toby"
   },
   "cast": {
     "toby": {
@@ -491,28 +504,23 @@
     },
     "dad": {
       "name": "Dad",
-      "role": "planner, writes everything on the kitchen board",
-      "item": "red-and-cream checked shirt, square black glasses",
+      "role": "family photographer, never without his camera",
+      "item": "rust-orange sweater, navy cap, no glasses",
       "kid": false,
       "wear": [
         "hair",
-        "glasses"
+        "cap"
       ],
       "colors": {
         "shirt": [
-          0.96,
-          0.92,
-          0.82
-        ],
-        "shirt2": [
           0.82,
-          0.25,
-          0.22
+          0.42,
+          0.18
         ],
         "pants": [
-          0.22,
-          0.24,
-          0.3
+          0.26,
+          0.27,
+          0.32
         ],
         "skin": [
           0.9,
@@ -523,6 +531,11 @@
           0.12,
           0.08,
           0.06
+        ],
+        "item": [
+          0.14,
+          0.2,
+          0.4
         ]
       },
       "scale": 1.15

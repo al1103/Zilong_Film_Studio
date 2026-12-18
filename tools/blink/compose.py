@@ -173,11 +173,12 @@ kids story, 3d animation, family story, blocky animation, funny kids cartoon, gr
 ## Thumbnails
 """ + ''.join(f'{i}. "{t["text"]}" (frame at {t["at"]:.1f} s): {tl["name"]}-thumb-{i}.png\n' for i, t in enumerate(thumbs, 1)) + f"""
 ## Captions
-{tl['name']}.srt (one cue per line, speaker in front) for recording the voices. The mp4 has no voice: music and sound effects only.
+{tl['name']}.srt (one cue per line, speaker in front) for recording the voices. {tl['name']}-no-voice.mp4 has no voice and no music: ambience, foley and hard SFX only
+(stems in stems/ to remix under the dub).
 
 ## YouTube upload
 - AI use / altered or synthetic content: No (animation made in code, clearly not real; no real people, places or events)
-- Music and sound: original, made in code; no licence or credit needed
+- Sound: original ambience, foley and SFX made in code; no music; no licence or credit needed
 - Made for kids: the owner chooses. Written for children, so YouTube (COPPA) may treat it as made for kids; Yes turns off comments and personalised ads.
 - Paid promotion: No
 - No Roblox logo or the word Roblox in the title or thumbnail (trademark)
@@ -231,7 +232,7 @@ def main():
                            '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', a.audio,
                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
-                           '-movflags', '+faststart', base + '.mp4'], stdin=subprocess.PIPE)
+                           '-movflags', '+faststart', base + '-no-voice.mp4'], stdin=subprocess.PIPE)
     cache, state = (None, None), [0]
     for i in range(total):
         t = (i + 0.5) / fps
@@ -257,7 +258,7 @@ def main():
         im.save(f'{base}-thumb-{i}.png')
         thumbs.append({'text': th['text'], 'at': at})
     write_kit(tl, base, thumbs)
-    print(f'[blink-compose] {base}.mp4')
+    print(f'[blink-compose] {base}-no-voice.mp4')
 
 
 if __name__ == '__main__':
