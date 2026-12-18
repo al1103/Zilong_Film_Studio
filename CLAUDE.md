@@ -17,9 +17,13 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   `python3 tools/comic-history/sheets.py <brief> <thư mục>` không có key để lấy `prompts.json`.
 - **Kể cuốn hút nhất, tò mò từ khung đầu, hình đẹp nhất** cho mọi video (chủ repo 17/12): mở bằng câu hỏi
   hoặc kết quả, leo thang, twist mạnh, khung cuối khớp khung đầu. Chi tiết docs/retention-rules.md.
-- **Tự đưa 3–5 gợi ý nâng cấp trước mỗi lần gửi duyệt** (beat list, mô tả hình, ảnh xem trước): camera, hook,
-  chuyển cảnh, âm thanh, màu, nhịp; mỗi gợi ý được gì, đánh đổi gì. Chủ repo 17/12: "tại sao không gợi ý
-  mấy cái đó cho tôi đến khi tôi nói mới bảo".
+- **Gợi ý nâng cấp: con gợi ý đề xuất, con chính tự quyết** (chủ repo 17/12 và 18/12: "sau sẽ là 1 con gợi ý nâng cấp
+  và con chính sẽ quyết định thay tôi đẩy config này lên git ko đẩy video lên"): mỗi video chạy
+  `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md`, tự làm các mục "Chọn", lưu thành config mặc định,
+  test, push và merge không hỏi. **Không bao giờ đẩy video lên git** (`.gitignore` chặn `*.mp4`). Báo chủ repo một dòng
+  đã chọn gì. Mục cần ảnh mới vẫn gửi prompt trước.
+- **Video 100 ngày: 5 nâng cấp mặc định (18/12):** tiếng bước chân theo ngày, đồng hồ 11:00 đếm ngược, chia đôi màn
+  hình ở đoạn kết, hạt sáng vàng vào ngực, trời đổi theo tiến độ. Tắt từng cái bằng `habit.upgrades`. Chi tiết docs/habit.md.
 - **Không bao giờ để API key trong chat, trong repo hay trong log.** Key chỉ đọc từ biến môi
   trường hoặc secret của repo. Không xin key qua chat.
 

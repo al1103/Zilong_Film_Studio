@@ -145,3 +145,31 @@ WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker \
   tỉ lệ khung), `"rewind"`, `"through"`. Màu theo ngày và tiếng tim theo ngày là tự động (habit.py `grade()`,
   `music()`).
 - Mẫu: `examples/comic-history/body-change-100-days.json` (27 shot, ~23,6 giây).
+
+## Năm nâng cấp mặc định (chủ repo 18/12)
+
+Chủ repo chọn cả 5 gợi ý sau bản 3D đầu tiên. Mặc định bật cho mọi brief `days` ≥ 100; tắt từng cái bằng
+`"habit": {"upgrades": {"steps": false}}` (khoá: `steps`, `countdown`, `spark`, `sky`, `split`).
+
+1. **Tiếng bước chân theo ngày** (`steps`, habit.py `music()`): mỗi phách khi nhân vật đi (street, feet, split):
+   ngày 1 tiếng lê dép trễ nhịp một chút, ngày 100 tiếng gót giày giòn kèm tiếng dậm trầm đúng phách; cảnh cận giày to hơn.
+2. **Đồng hồ 11:00 đếm ngược** (`countdown`, `draw_hud`): đồng hồ phải đếm từ 11:00 về 0:00 trong mỗi buổi đi,
+   chữ "LEFT", về 0:00 thì chuyển vàng.
+3. **Chia đôi màn hình ở đoạn kết** (`split`, quy tắc brief, QA `look`): một shot `"scene": "split"` trong 4 shot
+   ngay trước shot cuối: ngày 1 và ngày 100 cạnh nhau, cùng một góc máy, bước cùng nhịp.
+4. **Hạt sáng vàng vào ngực** (`spark`, `sparks()`): ở shot `"cam": "dive"` của ngày 100, hạt vàng bay từ bước chân
+   lên điểm `at` (ngực) trước khi máy lao vào.
+5. **Trời đổi theo tiến độ** (`sky`, figure.py `_sky_at`): bầu trời cảnh phố, cận giày và chia đôi theo số ngày, từ
+   sáng sớm (ngày 1) qua giữa trưa đến hoàng hôn vàng (ngày 100), thay cho `"sky"` của brief; cảnh mưa giữ mưa.
+
+## Gợi ý nâng cấp: con gợi ý đề xuất, con chính tự quyết (chủ repo 18/12)
+
+Chủ repo: "sau sẽ là 1 con gợi ý nâng cấp và con chính sẽ quyết định thay tôi đẩy config này lên git ko đẩy video lên".
+
+- `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md` liệt kê 3–5 nâng cấp brief chưa dùng (được gì,
+  đánh đổi gì) và đánh dấu "Chọn" cho mục không thêm độ dài, không cần ảnh mới, không thêm số liệu mới.
+- Con chính (Claude đang làm video) tự quyết thay chủ repo: làm các mục "Chọn", lưu thành config mặc định (code, docs,
+  brief mẫu), chạy test rồi tự push và merge. Mục cần ảnh mới vẫn phải gửi prompt cho chủ repo trước; mục thêm thời
+  lượng hay số liệu chỉ làm khi vẫn trong giới hạn và có nguồn.
+- **Không bao giờ đẩy video lên git** (mp4, khung hình, plate): `.gitignore` chặn `*.mp4`. Video để ở thư mục project.
+- Báo chủ repo một dòng: đã chọn gì, vì sao, PR số mấy.
