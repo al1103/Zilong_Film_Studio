@@ -66,6 +66,7 @@ chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, d�
   lời. Chủ repo **tự thu giọng** theo file `.srt`. Đây là mặc định (`narration.noVoiceCut` trong
   `opuscraft.config.json`, PR #13); `NO_VOICE=0` để bỏ cho một lần chạy.
 - Nhạc nền chọn bằng `comic.music`: `march` (mặc định, hành khúc vui), `mystery` (trầm, bí ẩn, cho chủ đề tò mò) hoặc `pulse` (nhạc điện tử sáng, cho look kinetic). User chọn làm kiểu nhạc mới bằng code (16/12); đổi nhạc chỉ cần trộn lại âm thanh, không dựng lại hình.
+- Look `page` (18/12, chủ repo: "thử sử dụng lemo comic-history cho video lịch sử"): giống phim mẫu Lemo, nhân vật to 1,3×, cãi nhau bằng bong bóng thoại (`bubble`), cao trào đất chồng lớp (`stack`). Mẫu: `examples/comic-history/pheasant-island-page.json` (QA 12/12).
 - Hình chọn bằng `comic.look`: `paper` (mặc định, bản đồ giấy) hoặc `kinetic` (chữ động + đồ hoạ thông tin trên nền màu phẳng, cho chủ đề khoa học/con số không cần bản đồ; `tools/comic-history/kinetic.py`, nhạc hợp là `pulse`). Chủ repo muốn thử style khác ngoài lịch sử (16/12); video đầu: `examples/comic-history/paper-fold-moon.json`.
 - `comic.look` `3d`: cùng phim gấp giấy nhưng dựng cảnh 3D thật bằng Blender (`tools/comic-history/fold3d.py`), chữ và số ghép lên trên. Chậm: ~4 giây/khung trên CPU, một Short ~1,5 giờ. Chủ repo hỏi sao không làm 3D (16/12); ví dụ `examples/comic-history/paper-fold-moon-3d.json`. Mặc định vẫn là `paper`.
 - Kèm `.srt`, `.kit.md` (tiêu đề, mô tả, tag) và 3 thumbnail chữ to (`tools/comic-history/kit.py`).

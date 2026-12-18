@@ -112,3 +112,19 @@ test('series check: a brief that reuses another brief\'s wording is flagged as r
   ]);
   assert.match(copied.join(' '), /nemo-2 repeats 8\+ words of nemo/);
 });
+
+test('page look: a speech bubble fits its text and its tail points at the speaker', { skip: spawnSync('python3', ['-c', 'import PIL']).status !== 0 }, () => {
+  const code = [
+    'import sys; sys.path.insert(0, "tools/comic-history")',
+    'import render as r',
+    'w, h = r.bubble_box("NOW IT IS MINE!", 60)',
+    'spr, (ox, oy) = r.bubble_sprite("NOW IT IS MINE!", (100, 100, w, h), (160, 400), 60, 1)',
+    'print(int(w), int(h), spr.width, spr.height, int(ox), int(oy))',
+  ].join('\n');
+  const out = spawnSync('python3', ['-c', code], { encoding: 'utf8' });
+  assert.equal(out.status, 0, out.stderr);
+  const [w, h, sw, sh, ox, oy] = out.stdout.trim().split(' ').map(Number);
+  assert.ok(w > 200 && h > 60, `box ${w}x${h}`);
+  assert.ok(sw >= w && sh > h, 'the sprite holds the card and its tail');
+  assert.ok(ox <= 100 && oy <= 100 && oy + sh > 100 + h, 'the tail hangs below the card, toward the mouth');
+});
