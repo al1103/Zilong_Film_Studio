@@ -404,7 +404,8 @@ def camera_for(cam_spec, u, t, actors):
                 h, aimz = TABLE_Z + 0.15, head.z - 0.6 * s
     else:
         p = place(on)
-        tx, ty, bz = p.x, p.y, 0.0
+        sh = cam_spec.get('shift', [0, 0])   # aim between a place and who stands at it
+        tx, ty, bz = p.x + sh[0], p.y + sh[1], 0.0
         if size != 'wide':
             aimz = PLACE_Z.get(on, aimz)
             h = aimz + 0.3
@@ -672,6 +673,8 @@ def preview_time(s, A):
         return s['start'] + (s['end'] - s['start']) * 0.15
     if s.get('cam', {}).get('on') == 'counter':
         return s['start'] + 0.75
+    if 'board-rules' in (s.get('props') or []):
+        return s['start'] + (s['end'] - s['start']) * 0.92
     return s['start'] + (s['end'] - s['start']) * 0.6
 
 

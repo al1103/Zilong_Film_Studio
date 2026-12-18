@@ -19,7 +19,7 @@
       "char": "Y",
       "place": "cookie-jar"
     },
-    "music": "nha",
+    "music": "phieu",
     "next": "Tape my eyes open"
   },
   "lines": [
@@ -183,7 +183,10 @@
           "blink": {
             "to": 11,
             "at": 0.75
-          }
+          },
+          "props": [
+            "paper"
+          ]
         }
       ]
     },
@@ -286,7 +289,7 @@
             },
             {
               "id": "mom",
-              "at": "behind",
+              "at": "beside",
               "do": "stand",
               "face": "shock"
             },
@@ -322,7 +325,7 @@
           "actors": [
             {
               "id": "mom",
-              "at": "behind",
+              "at": "cover-stand",
               "do": "cover",
               "face": "angry"
             },
@@ -346,9 +349,13 @@
           "see": "Dad at the kitchen whiteboard draws an eye and crosses it out in red, then writes NO DUST, NO FLASHES, NO SURPRISES",
           "cam": {
             "on": "board",
-            "size": "prop",
+            "size": "mid",
             "move": "push",
-            "az": -112
+            "az": -100,
+            "shift": [
+              1.0,
+              -0.6
+            ]
           },
           "actors": [
             {

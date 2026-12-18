@@ -296,7 +296,7 @@
         0.4,
         0
       ],
-      "yaw": 180,
+      "yaw": -145,
       "about": "Dad's chair at the right end of the table"
     },
     "chair-pip": {
@@ -383,6 +383,26 @@
         4.6
       ],
       "about": "window onto the yard"
+    },
+    "beside": {
+      "set": "kitchen",
+      "at": [
+        -0.9,
+        3.5,
+        0
+      ],
+      "yaw": -80,
+      "about": "standing behind the table on the stove side, clear of Toby in the wide"
+    },
+    "cover-stand": {
+      "set": "kitchen",
+      "at": [
+        2.2,
+        3.1,
+        0
+      ],
+      "yaw": -125,
+      "about": "just behind Toby on his left, reaching round to cover his eyes"
     }
   },
   "props": {
@@ -393,7 +413,10 @@
     "camera": "photo camera with a big flash (chapters 3, 7)",
     "briefcase": "brown briefcase (chapter 6)",
     "bench": "park bench (chapter 9)",
-    "baby-photo": "framed baby photo (chapter 13)"
+    "baby-photo": "framed baby photo (chapter 13)",
+    "paper": {
+      "about": "Dad's morning newspaper, lowered when he sees Toby grow"
+    }
   },
   "cast": {
     "toby": {

@@ -88,14 +88,15 @@ def hud(d, W, H, t, tl):
 
 
 def blink_burst(im, W, H, t, tl):
-    """BLINK! pops in at each blink and leaves after 0.6 s; it sits top-centre, clear of captions."""
+    """BLINK! pops in at each blink and leaves after 0.6 s; top left under the chapter tag, so it never covers
+    the face that blinks (review 18/12) or the captions."""
     sfx = BIBLE['series']['counter'].get('sfx', 'BLINK!')
     for e in tl['ages']['events']:
         if e.get('instant') or not (e['t'] - 0.05 <= t < e['t'] + 0.6):
             continue
         u = (t - e['t'] + 0.05) / 0.65
         pop = 1.25 if u < 0.12 else 1.0
-        size = int(H * 0.13 * pop)
+        size = int(H * 0.1 * pop)
         f = font(size)
         layer = Image.new('RGBA', (int(size * 4.2), int(size * 1.6)), (0, 0, 0, 0))
         dl = ImageDraw.Draw(layer)
@@ -105,7 +106,7 @@ def blink_burst(im, W, H, t, tl):
         dl.text((x0 + size * 0.05, y0 + size * 0.07), sfx, font=f, fill=(0, 0, 0, 255), stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
         dl.text((x0, y0), sfx, font=f, fill=(*YELLOW, 255), stroke_width=stroke, stroke_fill=(*INK, 255))
         layer = layer.rotate(8, resample=Image.BICUBIC, expand=True)
-        im.paste(layer, (int(W * 0.5 - layer.width / 2), int(H * 0.06)), layer)
+        im.paste(layer, (int(W * 0.01), int(H * 0.07)), layer)
 
 
 def overlay(im, tl, t, colors, caps_state):
