@@ -7,20 +7,12 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
 
 - **Trả lời bằng tiếng Việt**, ngắn gọn, thực tế.
 - **Làm xong thì tự push và tự merge**, không cần hỏi lại.
-<<<<<<< ours
-- **Tự quyết, không hỏi lại (chủ repo 18/12: "tự suy nghĩ cái nào hơn thay vì hỏi tôi", "tự duyệt chọn phương án tốt
-  nhất ... và render không cần sự can thiệp của tôi"):** hướng truyện, thiết kế nhân vật, phương án nào, có dựng bản đầy
-  đủ không: tự chọn cái tốt hơn, tự duyệt bằng `video-reviewer` + `video-approver`, tự dựng, rồi báo chủ repo một dòng đã
-  chọn gì và vì sao. Approver quá 3 vòng thì tự chọn cách sửa tốt nhất. Chỉ hỏi trước khi tải lên YouTube, việc tốn
-  tiền, đổi tài khoản/bảo mật, xoá không lấy lại được.
-=======
 - **Tự quyết, tự duyệt, tự dựng (chủ repo 18/12: "tự suy nghĩ cái nào hơn thay vì hỏi tôi", "tự duyệt chọn phương án
   tốt nhất trong đống và render không cần sự can thiệp của tôi"):** agent tự chọn hướng kể, nhân vật, phương án, cách
   sửa; duyệt qua `video-reviewer` + `video-approver`; dựng bản đầy đủ (kể cả 3D lâu) và merge vào main khi CI và
   approver qua, không hỏi chủ repo. Quá 3 vòng TỪ CHỐI thì đạo diễn tự chọn cách sửa tốt nhất và đi tiếp
   (`studio.afterMaxRounds: "director"`), không hạ ngưỡng chấm. **Vẫn hỏi chủ repo chỉ khi:** tải lên YouTube, việc tốn
   tiền (kể cả chạy GitHub Actions khi chưa bảo), đổi tài khoản hay bảo mật, xoá không lấy lại được.
->>>>>>> theirs
 - **Mọi quy tắc, cài đặt và quyết định mới thì tự lưu vào git ngay** (chủ repo 18/12: "lưu hết vào git sau không cần
   nhắc lại"): ghi vào file này hoặc tài liệu liên quan, config vào `opuscraft.config.json`, rồi push và merge
   trong cùng lượt làm, không chờ được nhắc. Video vẫn không bao giờ lên git.
