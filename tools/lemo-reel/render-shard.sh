@@ -56,7 +56,10 @@ while read -r NUM ID T0 T1 KIND <&3; do
   # 1. prep: the start of the demo's build.sh, up to its first voice/music/render step
   if [ "$KIND" != skip ] && [ -f "$DEMO/build.sh" ]; then
     node tools/lemo-reel/prep.mjs "$DEMO/build.sh" > "$DEMO/.reel-prep.sh"
-    ( cd "$LIB" && LIB="$LIB" PY="$PY" timeout 900 sh "$DEMO/.reel-prep.sh" ) > "$WORK/prep-$ID.log" 2>&1 \
+    # folders the upstream prep scripts expect but do not create
+    case "$ID" in caption-news) mkdir -p "$DEMO/raw/report" ;; esac
+    # "python3 tool.py" in the prep steps gets the venv (numpy, scipy, pillow, fonttools)
+    ( cd "$LIB" && PATH="$(dirname "$PY"):$PATH" LIB="$LIB" PY="$PY" timeout 900 sh "$DEMO/.reel-prep.sh" ) > "$WORK/prep-$ID.log" 2>&1 \
       || echo "::warning::$ID prep stopped early (exit $?): $(tail -3 "$WORK/prep-$ID.log" | tr '\n' ' ' | cut -c1-300)"
     tail -5 "$WORK/prep-$ID.log"
   fi

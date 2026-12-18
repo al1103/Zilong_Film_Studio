@@ -18,7 +18,7 @@ on:
         required: false
       shards:
         description: Parallel jobs
-        default: '12'
+        default: '20'
         required: false
       compare:
         description: Score each render, and the current preset clip, against the upstream demo film
@@ -37,8 +37,8 @@ concurrency:
   group: lemo-reel-${{ github.run_id }}
 
 env:
-  STYLES: ${{ github.event_name == 'push' && 'ink-wash,pop-art,caption-news,firefly-pointillism,oscilloscope-math,comic-history' || inputs.styles || 'all' }}
-  SHARDS: ${{ github.event_name == 'push' && '3' || inputs.shards || '12' }}
+  STYLES: ${{ github.event_name == 'push' && 'caption-news,oscilloscope-math' || inputs.styles || 'all' }}
+  SHARDS: ${{ github.event_name == 'push' && '2' || inputs.shards || '20' }}
   COMPARE: ${{ github.event_name != 'workflow_dispatch' || inputs.compare }}
   LOG_PREVIEW: ${{ github.event_name != 'workflow_dispatch' || inputs.log_preview }}
 
