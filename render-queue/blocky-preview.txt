@@ -1,28 +1,8 @@
-# Bản xem trước truyện khối dựng trên GitHub (blocky-preview.yml), mỗi dòng một brief.
-examples/town/buu-dien.json
+# Bản xem trước truyện khối dựng trên GitHub (blocky-preview.yml), mỗi dòng một brief. Lô 2: các tập lỗi máy quay nhắm toạ độ, đã sửa.
 examples/town/cau-giat-lui.json
-examples/town/chai-nhua.json
 examples/town/chao-cay-da.json
 examples/town/cua-khac-mau.json
-examples/town/cuoi-ben-xe.json
-examples/town/dem-den-muoi.json
-examples/town/dieu-chu-nhat.json
-examples/town/dong-ho-cho.json
-examples/town/ga-trong.json
-examples/town/hat-khi-mua.json
-examples/town/hem-meo.json
-examples/town/hoa-vang.json
-examples/town/kem-con-vang.json
-examples/town/khong-chay.json
-examples/town/khong-tat-den.json
-examples/town/ngu-trua.json
-examples/town/nhin-troi.json
-examples/town/o-mau-den.json
-examples/town/qua-nguoi-moi.json
 examples/town/tam-biet.json
-examples/town/tay-trai.json
-examples/town/thap-nuoc.json
-examples/town/thu-ba-toc.json
-examples/town/tram-chu.json
-examples/town/tram-so-7.json
+examples/town/kem-con-vang.json
+examples/town/qua-nguoi-moi.json
 examples/town/trong-sau-nam-gio.json
