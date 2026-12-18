@@ -36,8 +36,9 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
 - **Nhân vật lịch sử đúng người, đúng thời (chủ repo 18/12: "vẽ nhân vật đẹp hơn ... dính liền với thực tế
   trong câu truyện"):** mỗi phe mặc đồ của thời và nơi trong câu chuyện, chọn trong `puppet.flat`:
-  `outfit` (28 bộ: baroque-noble, tricorne-soldier, hessian-grenadier, napoleonic, roman, medieval, viking, king, queen,
-  townsfolk-1518, townswoman-1518, ww1, dai-viet-1288, yuan-lamellar, regency-official, mali-court-1300s, mamluk-1300s, macedonian-326bc, paurava-326bc...;
+  `outfit` (37 bộ: baroque-noble, tricorne-soldier, hessian-grenadier, napoleonic, roman, medieval, viking, king, queen,
+  townsfolk-1518, townswoman-1518, ww1, dai-viet-1288, yuan-lamellar, regency-official, mali-court-1300s, mamluk-1300s, macedonian-326bc, paurava-326bc, us-1835-civilian, us-militia-1835, farmer-1816,
+  regency-lady-1816, mamluk-1260, mongol-1260, iberian-envoy-1494, georgian-townsfolk-1752, georgian-gentleman-1752...;
   mũ thêm `mitre`, `veil`, `lamellar-helmet`; giáp `lamellar`; cổ `round`, `crossover`; `turbanTail`)
   hoặc `figure` cho người nổi tiếng đã mất từ lâu (`tools/comic-history/figures.json`: louis-xiv, philip-iv,
   napoleon, washington, lincoln, julius-caesar, queen-victoria, henry-viii, mansa-musa, alexander), nhận ra qua trang phục, tóc, mũ,

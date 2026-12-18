@@ -220,5 +220,135 @@
       }
     ],
     "unverified": "which sole colour (Arrian says only 'different colours': drawn red); beard dye left out (drawn black); the shoulder cloth takes the side's map colour, the source gives no colour"
+  },
+  "us-1835-civilian": {
+    "era": "United States, about 1830-1840 (governors, officials, townsmen: the Toledo War of 1835-1836)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1830s_in_Western_fashion",
+        "says": "frock coats increasingly replaced tail coats for informal day wear, calf length; Davy Crockett's 1834 portrait shows the fashionable dark cravat worn with a wide turn-over collar; full-length trousers with the modern fly front; crowns of tall hats less curvy; Andrew Jackson in a felted beaver top hat; hair parted to one side, curled hair and sideburns fashionable, with moustaches"
+      },
+      {
+        "url": "https://fashionhistory.fitnyc.edu/1830-1839/",
+        "says": "frock coat for informal daytime wear in plain wools in darker colours (black, browns, blues, greens); the waistcoat the most colourful element; day trousers usually lighter than the coat; the top hat the standard choice for day and evening"
+      }
+    ],
+    "unverified": "waistcoat and trouser colours are picked (the sources give only 'colourful' and 'lighter than the coat'); the coat takes the side's map colour"
+  },
+  "us-militia-1835": {
+    "era": "United States enrolled (common) militia, about 1820-1840 (Ohio and Michigan musters of 1835)",
+    "sources": [
+      {
+        "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/militias-and-militia-service",
+        "says": "the captain inspected the men, who were dressed in their regular clothes; some did not have weapons; no uniformity in their firearms, from rifles to muskets to shotguns; only the volunteer companies drilled in colourful uniforms"
+      },
+      {
+        "url": "https://emuseum.colonialwilliamsburg.org/objects/104417/jacket",
+        "says": "men's jacket, ca. 1825: short jackets were usually considered a working-class garment, worn for sport or physical labour"
+      },
+      {
+        "url": "https://landscape.uvm.edu/landscape_new/dating/farmers_clothing/index.php",
+        "says": "19th-century farmers: soft felt hats, usually wide-brimmed, were frequently worn"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Toledo_War",
+        "says": "about 600 fully armed Ohio militiamen and about 1,000 armed Michigan men in 1835; the article describes no uniforms"
+      }
+    ],
+    "unverified": "no source read on the exact dress of the 1835 Ohio or Michigan militia; drawn as working men in ordinary clothes (short jacket, felt hat), the jacket in the side's map colour; muskets are props"
+  },
+  "farmer-1816": {
+    "era": "New England farm family, about 1810-1820 (the Year Without a Summer, 1816)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1795%E2%80%931820_in_Western_fashion",
+        "says": "trousers came from working-class clothing and were adopted by all classes; pantaloons or trousers replaced breeches for streetwear"
+      },
+      {
+        "url": "https://emuseum.colonialwilliamsburg.org/objects/104417/jacket",
+        "says": "men's jacket, ca. 1825: short jackets were usually considered a working-class garment, worn for physical labour"
+      },
+      {
+        "url": "https://landscape.uvm.edu/landscape_new/dating/farmers_clothing/index.php",
+        "says": "19th-century (Vermont) farmers: soft felt hats, usually wide-brimmed, were frequently worn"
+      }
+    ],
+    "unverified": "the UVM page and the Williamsburg jacket are general 19th-century and ca. 1825, not dated 1816; waistcoat and trouser colours are picked; the jacket takes the side's map colour"
+  },
+  "regency-lady-1816": {
+    "era": "Europe and Britain, later 1810s (a young woman writer at Lake Geneva, 1816; era look only, not a portrait)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1795%E2%80%931820_in_Western_fashion",
+        "says": "the empire silhouette with the waistline directly under the bust; gowns often of white, almost transparent muslin; short high-waisted spencers worn outdoors; by the later 1810s hair parted in the centre with tight ringlets over the ears, the back hair drawn up into loose buns or Psyche knots"
+      }
+    ],
+    "unverified": "hair colour is picked; the ribbon under the bust takes the side's map colour so the side still reads; no bonnet (indoors)"
+  },
+  "mamluk-1260": {
+    "era": "Mamluk (early Bahri) cavalry of Egypt, about 1250-1280 (Ain Jalut, 1260); not the court dress of mamluk-1300s",
+    "sources": [
+      {
+        "url": "https://public.websites.umich.edu/~eng415/topics/war/Islamic_Armour.html",
+        "says": "turbans are often wound around presumably conical helmets; Muslims used mail hauberks as their primary defence in hand-to-hand combat; light cavalry may have worn only a padded overcoat"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Military_of_the_Mamluk_Sultanate",
+        "says": "most mamluks in Ayyubid service were Kipchak Turks from Central Asia; Baybars' force was highly trained in horsemanship, swordsmanship and archery"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Qaba",
+        "says": "the Tatar-style qaba preferred by Mamluk amirs fastened on the wearer's right side and was most commonly worn with a belt"
+      }
+    ],
+    "unverified": "the UMich page gives no exact date for the turban-and-helmet; the exact armour of 1260 is not stated (mail is the common one named); the robe takes the side's map colour; bows, lances and swords are props"
+  },
+  "mongol-1260": {
+    "era": "Mongol (Ilkhanate) cavalry in Syria, about 1250-1270 (Kitbuqa's army at Ain Jalut, 1260); not yuan-lamellar",
+    "sources": [
+      {
+        "url": "https://www.worldhistory.org/article/1455/clothing-in-the-mongol-empire/",
+        "says": "the deel, a one-piece long jacket closed on the left side of the chest with a tie below the right armpit; a wide leather belt; felt or leather boots without heels; the classic hat conical, of felt and fur with ear flaps and an upturned front brim sometimes split in two; the back hair grown long and tied in two braids; armour kept light: plates of metal or hardened leather stitched together, often lacquered black; helmets of iron or hardened leather, sometimes with a neck guard and a top spike or ball and plume"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mongolian_armour",
+        "says": "most Mongolian armour was scale and lamellar of hardened leather and iron laced onto a backing; mail was rare; armour light enough not to hinder riding and archery"
+      }
+    ],
+    "unverified": "felt colour of the hat is picked; the deel takes the side's map colour; the shaved crown is hidden under the hat; bows are props"
+  },
+  "iberian-envoy-1494": {
+    "era": "Castile and Portugal, 1490s (envoys and lawyers at Tordesillas, 1494); no clergy",
+    "sources": [
+      {
+        "url": "https://fashionhistory.fitnyc.edu/1490-1499/",
+        "says": "long straight narrow gowns came into fashion under Spanish influence and were worn on formal occasions (Spanish mongiles, albornices or ropa); doublet and hose laced together, very tight; hose could be parti-coloured; leather belts with attached bags were a Catalan fashion; small round caps called berrettas; shoulder-length hair fashionable; black prized for elegance; red silk and green coats also named"
+      }
+    ],
+    "unverified": "the page does not tell Castilian from Portuguese dress (the sides differ by map colour and hose); beards are not mentioned (drawn clean-shaven)"
+  },
+  "georgian-townsfolk-1752": {
+    "era": "Britain and its colonies, about 1745-1775 (working townsfolk in the calendar change of 1752)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1750%E2%80%931775_in_Western_fashion",
+        "says": "working-class men also wore short jackets; men's felt hats were worn with flat brims rather than cocked or turned up; snug knee breeches; low-heeled buckled leather shoes with silk or woollen stockings; hair worn long and clubbed with a black ribbon at the nape"
+      }
+    ],
+    "unverified": "jacket, breeches and stocking colours are picked (the jacket takes the side's map colour)"
+  },
+  "georgian-gentleman-1752": {
+    "era": "Britain, about 1745-1775 (members of Parliament, merchants, gentlemen in 1752); civilian, not tricorne-soldier",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1750%E2%80%931775_in_Western_fashion",
+        "says": "coat, waistcoat and breeches; waistcoats to mid-thigh to the 1770s; snug knee breeches; wigs worn by middle- and upper-class men; wide-brimmed hats turned up on three sides, cocked hats, worn in the mid-century; low-heeled buckled shoes with silk or woollen stockings"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Tricorne",
+        "says": "popular in Europe through the 18th century in military and naval uniforms and common civilian dress"
+      }
+    ],
+    "unverified": "the white neckcloth (stock) is seen only in picture captions; waistcoat colour is picked; the coat takes the side's map colour"
   }
 }

@@ -30,6 +30,8 @@ also take histprops.py set pieces (wall, tower, ship, boat, tent, house, hill-to
 ice, sea, chain, logs, cannon, sun, moon, fire), a scene panel with "split" shows then
 and now side by side, "prop" events drop a close-up object (letter, coin, cannonball,
 calendar, clock, hourglass, crate, key) and "counter" events tick a big number up.
+A scene prop's "text" is printed on pieces that carry words (sign, slate, poster, form,
+wall-calendar, almanac, archive-box, banner-torn); a patch's "art" prints a set piece on it.
 
 Usage:
   python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--puppets DIR] [--only 0,30] [--every N] [--missing] [--layout]
@@ -390,6 +392,16 @@ def build_atlas(panel, proj, region, seed):
         if mk.any():
             masks[iso] = mk
             land |= mk
+    if panel.get('water'):                   # lakes the country shapes fill in (Natural Earth admin-0 has no lakes)
+        m = Image.new('L', (PW, PH), 0)
+        d = ImageDraw.Draw(m)
+        for water in panel['water']:
+            ring = [proj(*p[:2]) for p in water]
+            d.polygon(ring, fill=255)
+            outlines.append(ring)
+        lake = np.asarray(m) > 127
+        land &= ~lake
+        masks = {iso: mk & ~lake for iso, mk in masks.items()}
     for n, (iso, mk) in enumerate(sorted(masks.items())):
         inside = ndimage.distance_transform_edt(mk)
         k = np.clip(1 - inside / (22 * S), 0, 1)[..., None] * 0.36      # the plate inked thin at the edge
@@ -600,7 +612,8 @@ def build_scene(panel, proj, seed, brief_dir=None):
             d.line([(x, y - h / 2), (x, y + h / 2)], fill=INK, width=line)
             d.line([(x - w / 2, y), (x + w / 2, y)], fill=INK, width=line)
         elif not histprops.setpiece(d, kind, x, y, w, h, line, rng,
-                                    prop.get('colour') or (side_colour(prop['side']) if prop.get('side') else None)):
+                                    prop.get('colour') or (side_colour(prop['side']) if prop.get('side') else None),
+                                    prop.get('text', '')):
             print(f"[comic-history] unknown scene prop {kind!r} on panel {panel['id']}", file=sys.stderr)
     if split:                                     # the divider and a printed label on each half
         d.rectangle((PW / 2 - 7 * S, 0, PW / 2 + 7 * S, PH), fill=INK)
@@ -812,9 +825,11 @@ def bubble_box(text, size=60):
     return lw + 90 * S, size * S * 1.12 * len(lines) + 62 * S
 
 
-def patch_sprite(poly, colour, seed, label=None, label_size=34, dash=True, label_at=None):
+def patch_sprite(poly, colour, seed, label=None, label_size=34, dash=True, label_at=None, art=None):
     """Opaque card cut to a polygon (panel px): a dashed line printed inside the
-    edge and a thin cream rim. Returns the sprite and its top-left in the panel."""
+    edge and a thin cream rim. Returns the sprite and its top-left in the panel.
+    art: a histprops set piece printed on the card instead of the flat colour (a patch
+    {"art": "globe-ball"} over a round poly is a whole globe that a "tear" rips in two)."""
     xs = [p[0] for p in poly]
     ys = [p[1] for p in poly]
     pad = int(12 * S)
@@ -825,6 +840,12 @@ def patch_sprite(poly, colour, seed, label=None, label_size=34, dash=True, label
     ImageDraw.Draw(m).polygon(local, fill=255)
     img = Image.composite(Image.new('RGBA', (w, h), colour + (255,)), Image.new('RGBA', (w, h), (244, 236, 214, 255)),
                           m.filter(ImageFilter.MinFilter(5)))
+    if art:
+        ad = ImageDraw.Draw(img)
+        if not histprops.setpiece(ad, art, w / 2, h - pad, w - 2 * pad, h - 2 * pad, max(2, int(3 * S)),
+                                  np.random.default_rng(seed), colour):
+            print(f'[comic-history] unknown patch art {art!r}', file=sys.stderr)
+        dash = False
     if dash:
         e = np.asarray(m.filter(ImageFilter.MinFilter(int(13 * S) | 1))) > 127
         contour = e & ~ndimage.binary_erosion(e, iterations=2)
@@ -1298,7 +1319,7 @@ class Film:
                     mid = polyline_partial(smooth([proj(p) for p in e['path']], 8), 0.5)[-1]
                     label_at = mid
                 e['sprite'], e['xy'] = patch_sprite(poly, colour, e['seed'], e.get('label'), e.get('labelSize', 34 if kind != 'arrow' else 26),
-                                                    dash=kind != 'blot', label_at=label_at)
+                                                    dash=kind != 'blot', label_at=label_at, art=e.get('art') if kind == 'patch' else None)
             elif kind == 'cut':
                 e['poly'] = [proj(p) for p in e['poly']]
             elif kind == 'route':

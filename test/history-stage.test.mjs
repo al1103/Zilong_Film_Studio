@@ -88,3 +88,44 @@ print(','.join(bad))`;
   assert.equal(run.status, 0, run.stderr);
   assert.equal(run.stdout.trim(), '', `drew nothing: ${run.stdout}`);
 });
+
+test('histprops.py has the batch-2 set pieces (volcano, June snow, globe, caravel, 1752 calendar, survey chain, yurt...)', () => {
+  const kinds = ['volcano', 'corn', 'corn-snow', 'snowfall', 'globe', 'globe-ball', 'caravel', 'caravel-l', 'wall-calendar', 'almanac',
+    'sign', 'slate', 'poster', 'form', 'survey-line', 'survey-row', 'tripod', 'tripod-down', 'wall-map', 'scale-land', 'pines', 'forest',
+    'adit', 'ore-cart', 'musket-stack', 'yurt', 'yurt-frame', 'reeds', 'spring', 'birds', 'riders', 'riders-r', 'riders-many',
+    'riders-many-r', 'scroll-cushion', 'candles', 'papers', 'ox-cart', 'chart', 'chart-table', 'archive-box', 'sundial', 'clock-face',
+    'bed', 'banner-torn', 'painting', 'books', 'ledger', 'barrel'];
+  const code = `import sys, numpy as np
+sys.path.insert(0, ${JSON.stringify(path.join(root, 'tools/comic-history'))})
+import histprops as hp
+from PIL import Image, ImageDraw
+bad = []
+for k in sys.argv[1:]:
+    img = Image.new('RGB', (600, 500), (205, 222, 214))
+    ok = hp.setpiece(ImageDraw.Draw(img), k, 300, 420, 360, 300, 4, np.random.default_rng(1), (110, 147, 214), 'SEPTEMBER 1752/1-2,14-30')
+    if not ok or sum(1 for p in img.getdata() if p != (205, 222, 214)) < 200:
+        bad.append(k)
+print(','.join(bad))`;
+  const run = spawnSync('python3', ['-c', code, ...kinds], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stdout.trim(), '', `drew nothing: ${run.stdout}`);
+});
+
+test('render.py prints a set piece on a patch ("art") and lakes on an atlas ("water")', () => {
+  const code = `import sys, math
+sys.path.insert(0, ${JSON.stringify(path.join(root, 'tools/comic-history'))})
+import render as r
+poly = [(300 + 200 * math.cos(k / 36 * math.tau), 300 + 200 * math.sin(k / 36 * math.tau)) for k in range(36)]
+plain, _ = r.patch_sprite(poly, (168, 112, 88), 1)
+globe, _ = r.patch_sprite(poly, (168, 112, 88), 1, art='globe-ball')
+print(len(set(plain.convert('RGB').getdata())) < len(set(globe.convert('RGB').getdata())))
+proj = r.Proj([-85.4, 42.6], 9.0)
+lake = [[-87.5, 42.0], [-86.5, 42.0], [-86.5, 44.0], [-87.5, 44.0]]
+land = {'USA': {'type': 'Polygon', 'coordinates': [[[-95, 35], [-75, 35], [-75, 50], [-95, 50], [-95, 35]]]}}
+img = r.build_atlas({'water': [lake]}, proj, land, 1)
+x, y = proj(-87.0, 43.0)
+print(img.getpixel((int(x), int(y)))[2] > img.getpixel((int(x), int(y)))[0])`;
+  const run = spawnSync('python3', ['-c', code], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(run.stdout.trim().split('\n'), ['True', 'True']);
+});
