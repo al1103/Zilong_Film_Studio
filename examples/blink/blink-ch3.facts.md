@@ -19,3 +19,8 @@ là của kênh này (danh sách `avoid` trong shotcraft/blink-bible.json).
 Sửa vòng 1 (18/12): chữ U đọc được ở shot 10 (Toby đứng lệch, kệ sau lưng) và shot 27 (Pip ở kệ đồ chơi),
 3,9 s theo `letters.json`. Khung cuối là Toby bật dậy ngồi mép giường, cận mắt như khung đầu (khung cuối khớp
 khung đầu). Pip ngáp bằng mặt `yawn` riêng trước khi cái ngáp lây sang Toby.
+
+Sửa vòng 2 (18/12): cụm giường gọn lại. Shot 25–27 cho Toby ngồi mép giường (Mom đứng cạnh đầu giường), chỉ giữ
+nằm ở 16, 17 (ngủ thiếp, chớp) và 29 (mở mắt), theo dáng nằm ngửa mới của bộ máy, góc máy nhìn thẳng vào mặt
+(az −80/−100/−95). Cái ngáp của Toby tách 2 shot (close rồi xclose chớp). Cảnh cụng đầu: Toby bật khỏi giường, đứng
+trước tầng dưới, hai tay vung lên chạm tầng trên. Thêm tiếng cloth (bò lên giường), step (quay khỏi gương), thud (bật dậy).

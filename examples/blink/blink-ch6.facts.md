@@ -9,6 +9,9 @@ Truyện hư cấu, không có sự thật về người, nơi hay sự kiện c
 - Chiều cao trong câu thoại và hình khớp bảng tuổi của bible: Toby 22 tuổi ~175 cm vẫn cao hơn TV dù Mom bảo cúi xuống
   ("Duck, Toby!", thay câu cũ "You're taller than me!" vì Toby đã cao hơn Mom từ ~16 tuổi, chương 3); Toby 23 tuổi
   ~176 cm, Dad ~173 cm (scale 1,15) nên hai người trông cao ngang nhau, đủ để bà nhầm cháu là Dad.
+- Hình (vòng 3): khi Mom bảo "Duck", Toby cúi rạp (`crouch`) mà vẫn to gần bằng TV; câu "blurry" dùng mặt nheo mắt
+  (`squint`), mồi cho chương 7 "Glasses on" (bible: kính từ 25 tuổi, Toby lúc này 23). Cuộc gọi đứng hình từ
+  "She froze!" tới khi Pip bấm remote (tiếng reconnect ở shot 15, 33,5 s).
 
 **Khác ở đâu:** không có bảng luật, không bếp sáng ba lần chớp liền nhau. Kế hoạch mới là trốn khỏi camera để bà khỏi
 lo; người dẫn cảnh là bà (qua cuộc gọi) và Pip, máy mở ở phòng của bà chứ không ở phòng khách. Lần chớp thứ hai đến từ

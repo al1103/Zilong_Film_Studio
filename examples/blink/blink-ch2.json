@@ -20,7 +20,8 @@
       "char": "O",
       "place": "cookie-jar"
     },
-    "next": "The longest night"
+    "next": "The longest night",
+    "comment": "Cartoon gag: never tape your eyes. Blinking keeps them safe! Did you spot the gold O?"
   },
   "lines": [
     {
@@ -30,7 +31,7 @@
       "shots": [
         {
           "id": "hook",
-          "see": "Close on twelve-year-old Toby at the party table: two strips of clear tape run from his brows down over his lids, his eyes wide open between them, a proud grin",
+          "see": "Close on twelve-year-old Toby at the party table: two strips of clear tape run from his brows down over his lids, his eyes wide open between them, straining proudly to keep them wide",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -51,7 +52,7 @@
           ]
         },
         {
-          "see": "Wide: the party kitchen minutes later, balloons still up; Toby proud at the table with a fat roll of tape, Mom by the counter and Pip in her chair stare; the gold O on the cookie jar",
+          "see": "Wide: the party kitchen minutes later, balloons still up; Toby proud at the table holding a fat roll of tape up, Mom by the counter and Pip in her chair stare; the gold O on the cookie jar",
           "cam": {
             "on": "toby",
             "size": "wide",
@@ -61,7 +62,7 @@
             {
               "id": "toby",
               "at": "chair",
-              "do": "sit",
+              "do": "sit-low-thumb",
               "face": "calm",
               "wear": "tape-eyes",
               "hold": "tape-roll"
@@ -96,7 +97,7 @@
       "text": "Sweetie... is that the *good* tape?",
       "shots": [
         {
-          "see": "Two-shot: Mom by the counter leans in, eyebrows up, eyeing the tape roll in Toby's hand; the cookie jar with the gold O between them",
+          "see": "Two-shot: Mom by the counter leans in, eyebrows up, eyeing the tape roll Toby holds up proudly in his chair",
           "cam": {
             "on": "mom",
             "size": "mid",
@@ -120,13 +121,12 @@
             {
               "id": "toby",
               "at": "chair",
-              "do": "sit",
+              "do": "sit-low-thumb",
               "face": "calm",
               "wear": "tape-eyes",
               "hold": "tape-roll"
             }
-          ],
-          "letter": true
+          ]
         }
       ]
     },
@@ -323,7 +323,7 @@
       "text": "And hot *cocoa* for my brave boy!",
       "shots": [
         {
-          "see": "Two-shot: Mom hands Toby a big steaming mug of cocoa; behind them the cookie jar with the gold O",
+          "see": "Two-shot: Mom has just handed Toby a big steaming mug of cocoa, he holds it out between them; behind them the cookie jar with the gold O",
           "cam": {
             "on": "mom",
             "size": "mid",
@@ -342,16 +342,16 @@
               ],
               "do": "talk",
               "face": "happy",
-              "hold": "mug",
               "yaw": -150
             },
             {
               "id": "toby",
               "at": "toby-stand",
-              "do": "stand",
+              "do": "measure",
               "face": "happy",
               "wear": "goggles",
-              "yaw": -50
+              "yaw": -50,
+              "hold": "mug"
             }
           ],
           "setfx": "steam",
@@ -368,12 +368,12 @@
       "text": "Mmm... wait. I can't *see*!",
       "shots": [
         {
-          "see": "Close on Toby sipping: cocoa steam rolls up over the goggles and fogs them",
+          "see": "Toby sips the cocoa: the steam rolls up from the mug over his goggles",
           "cam": {
             "on": "toby",
-            "size": "close",
+            "size": "mid",
             "move": "push",
-            "az": -80
+            "az": -60
           },
           "actors": [
             {
@@ -382,18 +382,23 @@
               "do": "drink",
               "face": "sweat",
               "wear": "goggles",
-              "hold": "mug"
+              "hold": "mug",
+              "yaw": -70
             }
           ],
           "fx": "steam",
           "setfx": "steam"
         },
         {
-          "see": "Wide: Toby gropes blind towards the counter holding the steaming mug; Dad gasps, Pip giggles in her chair",
+          "see": "Wide: Toby gropes blind towards the counter, one arm out, the steaming mug in hand; Dad gasps behind the table, Pip giggles in front of it",
           "cam": {
             "on": "toby",
             "size": "wide",
-            "move": "still"
+            "move": "still",
+            "shift": [
+              2.0,
+              0
+            ]
           },
           "actors": [
             {
@@ -402,24 +407,29 @@
                 -3.2,
                 3.4
               ],
-              "do": "stand",
+              "do": "point",
               "face": "scared",
               "wear": "goggles",
               "hold": "mug",
-              "yaw": 170,
+              "yaw": -150,
               "from": "toby-stand"
             },
             {
               "id": "dad",
-              "at": "photo",
+              "at": "cover-stand",
               "do": "stand",
-              "face": "shock"
+              "face": "shock",
+              "yaw": -150
             },
             {
               "id": "pip",
-              "at": "chair-pip",
-              "do": "sit",
-              "face": "happy"
+              "at": [
+                -0.8,
+                -2.0
+              ],
+              "do": "stand",
+              "face": "happy",
+              "yaw": -90
             }
           ],
           "setfx": "steam"
@@ -437,18 +447,18 @@
             "on": "toby",
             "size": "mid",
             "move": "still",
-            "az": -95,
+            "az": -85,
             "shift": [
-              -1.0,
-              0.6
+              -1.8,
+              1.0
             ]
           },
           "actors": [
             {
               "id": "toby",
               "at": [
-                -3.2,
-                3.4
+                -2.0,
+                3.0
               ],
               "do": "stand",
               "face": "calm",
@@ -580,6 +590,9 @@
               "face": "shock",
               "yaw": -45
             }
+          ],
+          "sfx": [
+            "cloth"
           ]
         }
       ]
@@ -641,6 +654,12 @@
               "wear": "tape-eyes",
               "yaw": 165
             }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.4
+            }
           ]
         }
       ]
@@ -659,8 +678,8 @@
             "move": "push",
             "az": -95,
             "shift": [
-              0.9,
-              -0.3
+              1.1,
+              -0.45
             ]
           },
           "actors": [
@@ -677,8 +696,8 @@
             {
               "id": "toby",
               "at": [
-                -4.0,
-                3.0
+                -4.6,
+                3.3
               ],
               "do": "hold-up",
               "face": "calm",
@@ -695,27 +714,27 @@
           ]
         },
         {
-          "see": "Two-shot: Toby rests a hand on Pip's shoulder, both faces to camera, Pip smiles with her eyes free",
+          "see": "Side by side, both smiling at each other, Pip blinks freely",
           "cam": {
             "on": "toby",
             "size": "mid",
             "move": "push",
             "az": -80,
             "shift": [
-              0.8,
-              -0.3
+              1.1,
+              -0.45
             ]
           },
           "actors": [
             {
               "id": "toby",
               "at": [
-                -4.0,
-                3.0
+                -4.6,
+                3.3
               ],
-              "do": "hand-shoulder",
-              "face": "calm",
-              "yaw": -30
+              "do": "stand",
+              "face": "happy",
+              "yaw": -60
             },
             {
               "id": "pip",
@@ -724,8 +743,8 @@
                 2.4
               ],
               "do": "stand",
-              "face": "calm",
-              "yaw": -140
+              "face": "happy",
+              "yaw": -110
             }
           ]
         }
@@ -863,5 +882,10 @@
     "kind": "curiosity",
     "topic": "blink aging story",
     "language": "en"
+  },
+  "kit": {
+    "notes": [
+      "Cartoon gag: never tape your eyes open, this is just a cartoon. Blinking keeps eyes safe."
+    ]
   }
 }

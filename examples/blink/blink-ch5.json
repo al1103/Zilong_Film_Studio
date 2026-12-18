@@ -185,7 +185,7 @@
       "text": "Ready... and *smile*!",
       "shots": [
         {
-          "see": "Close on Toby on the stool seen past the tripod camera: eyes forced wide, stiff smile; the softbox and the camera flash pop white, he blinks, BLINK!",
+          "see": "Close on Toby on the stool, the tripod camera at the edge of frame: eyes forced wide, stiff smile; the softbox and the camera flash pop white, he blinks, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -202,12 +202,6 @@
               "at": "school-photo-stool",
               "do": "sit",
               "face": "strain"
-            },
-            {
-              "id": "snap",
-              "at": "school-photographer",
-              "do": "photo",
-              "face": "happy"
             }
           ],
           "blink": {
@@ -238,10 +232,10 @@
     {
       "beat": "first",
       "who": "toby",
-      "text": "Hey! This stool got *tiny*!",
+      "text": "Whoa! Eye to eye with the *camera*!",
       "shots": [
         {
-          "see": "Low camera: nineteen-year-old Toby crammed onto the tiny photo stool, knees jammed up, the stool hidden under him; his head now sits level with the tripod camera",
+          "see": "Low camera: nineteen-year-old Toby crammed onto the tiny photo stool, knees jammed up; his head now sits level with the tripod camera, eye to eye with its lens",
           "cam": {
             "on": "toby",
             "size": "low",
@@ -328,6 +322,13 @@
                 1.1,
                 2.1
               ]
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 1.2,
+              "gain": 0.5
             }
           ]
         },
@@ -478,16 +479,12 @@
       "text": "Um... what about that big *lamp*?",
       "shots": [
         {
-          "see": "Mia points past the camera at the softbox on its stand, eyes wide; Leo beside her",
+          "see": "Close on Mia turning to point across the room at the softbox, eyes wide",
           "cam": {
             "on": "mia",
-            "size": "mid",
+            "size": "close",
             "move": "push",
-            "az": -50,
-            "shift": [
-              -0.5,
-              -0.5
-            ]
+            "az": -50
           },
           "actors": [
             {
@@ -498,13 +495,8 @@
               "off": [
                 1.1,
                 2.1
-              ]
-            },
-            {
-              "id": "leo",
-              "at": "school-front",
-              "do": "stand",
-              "face": "scared"
+              ],
+              "yaw": -107
             }
           ]
         },
@@ -601,31 +593,25 @@
       "text": "But look! Eyes *open*!",
       "shots": [
         {
-          "see": "Mr. Snap turns round holding up the fresh print: a big class photo, eyes open; twenty-year-old Toby beams on the stool",
+          "see": "Insert: Mr. Snap holds the fresh print out to us, the class photo, his eyes wide with delight",
           "cam": {
-            "on": "toby",
+            "on": "snap",
             "size": "close",
             "move": "push",
-            "az": -60,
+            "az": -110,
             "shift": [
-              2.2,
-              -0.2
+              -0.6,
+              0
             ]
           },
           "actors": [
             {
               "id": "snap",
               "at": "school-photographer",
-              "do": "phone",
-              "face": "happy",
+              "do": "point",
+              "face": "calm",
               "hold": "photo-print",
               "yaw": -95
-            },
-            {
-              "id": "toby",
-              "at": "school-photo-stool",
-              "do": "sit",
-              "face": "happy"
             }
           ],
           "setfx": "flash-off",
@@ -636,6 +622,25 @@
               "gain": 0.8
             }
           ]
+        },
+        {
+          "see": "Twenty-year-old Toby on the stool, eyes wide open, grinning with relief",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -60
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-photo-stool",
+              "do": "sit",
+              "face": "calm",
+              "yaw": -30
+            }
+          ],
+          "setfx": "flash-off"
         }
       ],
       "tone": "reward"
@@ -646,18 +651,17 @@
       "text": "I don't even fit the *photo*...",
       "shots": [
         {
-          "see": "Low camera: twenty-year-old Toby stands up in front of the blue backdrop and his head nearly bumps its top edge; the tiny stool beside his knee",
+          "see": "Twenty-year-old Toby stands up in front of the blue backdrop: his head pokes up past its top edge, sweating; the tripod camera in the corner of frame",
           "cam": {
             "on": "toby",
-            "size": "low",
+            "size": "close",
             "move": "crane-up",
-            "az": -75,
+            "az": -45,
             "shift": [
-              1.0,
-              1.0
+              0,
+              1.5
             ],
-            "lift": 1.6,
-            "aimz": 3.9
+            "aimz": 5.4
           },
           "actors": [
             {
@@ -680,28 +684,28 @@
     {
       "beat": "class",
       "who": "mia",
-      "text": "Best class photo *ever*!",
+      "text": "Tallest class photo in the *world*!",
       "shots": [
         {
-          "see": "Class photo from above the camera: tall twenty-year-old Toby on the stool in front of the blue backdrop, Leo and Mia grinning in the front row, Ms. Okafor beside him, gold sparkles burst",
+          "see": "Class photo past the tripod camera: tall twenty-year-old Toby on the stool in front of the blue backdrop, eyes open, Leo and Mia grinning in the front row, Ms. Okafor beside him, gold sparkles burst",
           "cam": {
             "on": "toby",
-            "size": "close",
+            "size": "mid",
             "move": "still",
-            "az": -60,
+            "az": -30,
             "shift": [
-              0.8,
-              1.0
+              2.2,
+              2.2
             ],
-            "lift": 3.8,
-            "aimz": 2.9
+            "lift": 2.0,
+            "aimz": 3.6
           },
           "actors": [
             {
               "id": "toby",
               "at": "school-photo-stool",
               "do": "sit",
-              "face": "happy",
+              "face": "calm",
               "yaw": -45
             },
             {

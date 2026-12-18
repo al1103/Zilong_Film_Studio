@@ -88,7 +88,7 @@
       "text": "It's *me*. Just act normal...",
       "shots": [
         {
-          "see": "Close on Toby squeezed into the kid desk, elbows out, forcing a smile",
+          "see": "Close on Toby, elbows out, sweating, forcing a smile",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -152,7 +152,7 @@
           "setfx": "chalk-write"
         },
         {
-          "see": "Close on Toby at the board: the chalk snaps, a white dust cloud puffs into his face, he blinks, BLINK!",
+          "see": "Close on Toby at the board: a white chalk-dust cloud puffs into his face, he blinks, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -172,8 +172,7 @@
           "blink": {
             "to": 17,
             "at": 0.45
-          },
-          "letter": true
+          }
         }
       ]
     },
@@ -199,10 +198,10 @@
       "text": "Whoa! You're taller than Ms. *Okafor*!",
       "shots": [
         {
-          "see": "Low angle at the board: Toby, seventeen, towers over Ms. Okafor, chalk dust still on his hoodie",
+          "see": "At the board: Toby, seventeen, stands taller than Ms. Okafor beside him; both stare",
           "cam": {
             "on": "toby",
-            "size": "low",
+            "size": "mid",
             "move": "crane-up",
             "az": -50,
             "shift": [
@@ -273,8 +272,11 @@
               "id": "mia",
               "at": "school-desk-1",
               "do": "sit",
-              "face": "sly"
+              "face": "squint"
             }
+          ],
+          "sfx": [
+            "tink"
           ]
         }
       ]
@@ -359,7 +361,8 @@
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "drift"
+            "move": "drift",
+            "az": -140
           },
           "actors": [
             {
@@ -468,7 +471,7 @@
       "text": "Nice try. Uncles don't sit in Toby's *seat*.",
       "shots": [
         {
-          "see": "Ms. Okafor beside the door, hand on her chin, a small knowing smile; tall Toby frozen in the doorway",
+          "see": "Ms. Okafor beside the door nods with a small knowing smile; tall Toby frozen in the doorway",
           "cam": {
             "on": "teacher",
             "size": "mid",
@@ -487,7 +490,7 @@
                 -1.7,
                 0
               ],
-              "do": "chin",
+              "do": "nod",
               "face": "sly",
               "yaw": -110
             },
@@ -497,10 +500,16 @@
               "do": "stand",
               "face": "shock"
             }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
           ]
         },
         {
-          "see": "Close on Toby looking down at his big hands: caught",
+          "see": "Close on Toby, eyes wide, mouth open, hand on his chest: caught",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -511,7 +520,7 @@
             {
               "id": "toby",
               "at": "school-door",
-              "do": "look-hands",
+              "do": "point-self",
               "face": "shock"
             }
           ]
@@ -525,7 +534,7 @@
       "text": "Any age, Toby... you're still in my *class*.",
       "shots": [
         {
-          "see": "Ms. Okafor puts a hand on tall Toby's shoulder; he smiles for the first time",
+          "see": "Ms. Okafor steps close to tall Toby with a warm smile; he smiles for the first time",
           "cam": {
             "on": "toby",
             "size": "mid",
@@ -540,13 +549,13 @@
             {
               "id": "teacher",
               "at": [
-                6.25,
-                -2.1,
+                5.6,
+                -1.6,
                 0
               ],
-              "do": "hand-shoulder",
+              "do": "talk",
               "face": "happy",
-              "yaw": -70
+              "yaw": -100
             },
             {
               "id": "toby",
@@ -556,7 +565,6 @@
             }
           ],
           "sfx": [
-            "cloth",
             "tink"
           ]
         }
@@ -574,7 +582,7 @@
             "on": "toby",
             "size": "mid",
             "move": "push",
-            "az": -135,
+            "az": -110,
             "shift": [
               -0.9,
               0.7
@@ -630,7 +638,8 @@
             "on": "toby",
             "size": "xclose",
             "move": "shake",
-            "az": -155
+            "az": -155,
+            "aimz": 5.25
           },
           "actors": [
             {
