@@ -27,3 +27,5 @@ out/*-comic/
 *.webm
 *.mkv
 out/style-reel/
+out/blocky/
+out/town/

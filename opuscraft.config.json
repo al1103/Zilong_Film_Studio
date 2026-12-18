@@ -42,5 +42,25 @@
     "pickEachVideo": true,
     "noRepeat": { "sounds": 3, "formats": 2, "pairs": 6 },
     "note": "owner 18/12: each 100-day video picks its own habit.sound and habit.format (node tools/variety-check.mjs --pick)"
+  },
+  "blocky": {
+    "town": { "res": [540, 960] },
+    "counter": { "res": [960, 540] },
+    "samples": 8,
+    "step": 2,
+    "jobs": 2,
+    "note": "owner 18/12 'dùng blender để render chứ': blocky stories render in Blender on twos, upscaled by tools/blocky/compose.py; make-blocky.sh stops after the look sheet until LOOK_APPROVED=1"
+  },
+  "town": {
+    "syllablesPerSecond": 4.4,
+    "duration": [60, 100],
+    "note": "Ở thị trấn này: 9:16, one narrator, 7 beats, 3-question rule check (docs/town-stories.md)"
+  },
+  "counter": {
+    "syllablesPerSecond": 3.6,
+    "chapterDuration": [35, 150],
+    "firstTrigger": 15,
+    "firstMinuteTriggers": 3,
+    "note": "mechanic + counter story: 16:9 chapters, HUD + device + scale shot after every trigger (docs/counter-stories.md)"
   }
 }
