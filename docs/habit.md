@@ -126,8 +126,29 @@ phận nó luyện, với màu riêng, theo `shotcraft/body-subjects.json`:
   đầu và cùng bộ cảnh, danh sách shot (cảnh, bộ phận, đường quay) giống từ 60%, cùng thay đổi ngày 100 trên cùng
   bộ phận, hoặc cùng loại thói quen mà cùng màu.
 
+### Thói quen tác động thế nào lên bộ phận đó (chủ repo 18/12)
+
+Chủ repo: "render lại video và làm điều đó nó tác động kiểu gì tới bộ phận đó". Cảnh 3D không chỉ sáng lên mà cho
+thấy cơ chế, và mỗi cảnh nói cơ chế đó bằng một dòng ngắn:
+
+- Mỗi shot body3d của video 100 ngày có `"how"`: thói quen làm gì với bộ phận đó, tối đa 6 từ và 32 ký tự, vẽ
+  dưới nhãn (mũi tên màu của thói quen, chữ gõ dần trong 1/3 đầu shot). Câu `how` chép nguyên văn vào `.facts.md`
+  của brief, ngay cạnh nguồn của nó.
+- `tools/variety-check.mjs` (luật 3) báo FAIL trước Blender khi một shot 3D thiếu `how`, dòng quá dài, hoặc dòng
+  không có trong `.facts.md`.
+- Hình cơ chế đã có trong `body3d.py` (gợi ý cách làm, chi tiết ở `sets.<bộ phận>.how` trong
+  `shotcraft/body-subjects.json`):
+  - tim: động mạch chủ trong suốt, mỗi nhịp đẩy một khúc hồng cầu lên; ngày 100 bóp đầy hơn, đẩy xa hơn, nhịp chậm hơn.
+  - phổi: cùng kích thước, ngày 1 thở nhanh nông, ngày 100 chậm sâu (không bao giờ vẽ phổi to ra).
+  - gối: sụn không có mạch máu; mỗi lần gập dịch khớp bị ép ra, mỗi lần duỗi thấm vào lại; ngày 1 chỉ 1/3 hạt dịch chạy.
+  - xương: tín hiệu tải chạy dọc xương mỗi bước; thanh xương chỉ dày lên rất nhẹ (xương đổi chậm, minh hoạ chứ
+    không phải phim chụp).
+  - cơ: ngày 100 nhiều sợi cơ bắn xung cùng lúc, cùng kích thước.
+- Ví dụ: `examples/comic-history/jogging-100-days.json` (phổi, tim, xương) và `stairs-100-days.json` (gối, cơ
+  đùi, xương), nguồn trong `.facts.md` của từng brief.
+
 Một shot: `"scene": "body3d", "set": "heart"|"vessel"|"muscle"|"lung"|"knee"|"bone"|"brain", "state": 0|1` hoặc
-`"morph": [0, 1]` (đổi trong lúc shot chạy), `"path"` (đường quay, xem trên), `"orbit"` (độ quay camera, mặc định 10), `"push"`
+`"morph": [0, 1]` (đổi trong lúc shot chạy), `"how"` (dòng cơ chế, bắt buộc với video 100 ngày), `"path"` (đường quay, xem trên), `"orbit"` (độ quay camera, mặc định 10), `"push"`
 (tiến vào, âm là lùi ra), `"label"` (nhãn nhỏ, có tên bộ phận), nên đặt `"zoom": 1.0`. `make-habit.sh` tự render plate
 trước (2 tiến trình, ~8 giây/khung ở 1080×1920, 12 sample) vào `PLATES` (mặc định `WORK/plates`).
 Từ 17/12 video 100 ngày dùng cả nhân vật 3D (mục cuối file); cảnh x-ray vẫn dùng tờ vẽ của chủ repo.

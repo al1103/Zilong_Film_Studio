@@ -43,6 +43,10 @@ chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, d�
   bên trong cơ thể theo đúng thói quen (`shotcraft/body-subjects.json`: chạy bộ = phổi, cầu thang = đầu gối, ngủ = não...),
   màu ngày 100 riêng cho mỗi loại, đường quay `path` đổi nhau; `tools/variety-check.mjs` chặn trước Blender brief giống
   6 video gần nhất. Chi tiết docs/habit.md.
+- **Cho thấy thói quen tác động thế nào (chủ repo 18/12: "làm điều đó nó tác động kiểu gì tới bộ phận đó"):** mỗi
+  cảnh 3D của video 100 ngày cho thấy cơ chế (tim đẩy nhiều máu hơn mỗi nhịp, phổi thở chậm sâu hơn, dịch khớp ép
+  ra thấm vào sụn gối, tải chạy dọc xương) và có dòng `how` ngắn (≤ 6 từ) có nguồn trong `.facts.md`;
+  `tools/variety-check.mjs` chặn trước Blender khi thiếu. Chi tiết docs/habit.md.
 - **Công bố AI:** kit ghi câu trả lời cho mục AI use (hoạt hình vẽ bằng code: No). Có ảnh/video AI trông thật về
   người, nơi, sự kiện thật thì đặt `publish.realistic: true` để kit ghi Yes.
 - **Sức khoẻ:** mọi số có trong `.facts.md` (kể cả số tự tính), không hứa chữa/bảo đảm, không xưng bác sĩ,

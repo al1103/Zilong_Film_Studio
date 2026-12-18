@@ -444,8 +444,29 @@ class Heart:
                 ('branch1', [(-0.18, 0.05, 1.7), (-0.2, 0.05, 2.0)], 0.06, art),
                 ('branch2', [(-0.38, 0.06, 1.74), (-0.42, 0.06, 2.04)], 0.055, art),
                 ('branch3', [(-0.58, 0.1, 1.7), (-0.64, 0.1, 1.98)], 0.05, art)):
+            if name == 'aorta':                          # see-through, so the blood pushed up it shows
+                m = self.vessel_material('aorta-wall', (0.62, 0.06, 0.07, 1))
+                set_input(m.node_tree.nodes['Principled BSDF'], ['Alpha'], 0.38)
+                m.blend_method = 'BLEND'
+                m.show_transparent_back = False
             o = tube_along(name, bezier_pts(ctrl, 18), r, m, coll, seg=18)
             o.parent = self.root
+            if name == 'aorta':
+                self.aorta = bezier_pts(ctrl, 60)
+        # what a beat does: a slug of blood cells pushed up the aorta on each squeeze; on day 100
+        # fewer beats push further each (more blood per beat, the slower resting rate it allows)
+        cell = ball_mesh('ejected-cell', 2)
+        self.cell_mat = self.vessel_material('ejected', (0.85, 0.08, 0.08, 1))
+        cell.materials.append(self.cell_mat)
+        self.cells = []
+        for k in range(34):
+            o = bpy.data.objects.new(f'ejected{k}', cell)
+            coll.objects.link(o)
+            o.parent = self.root
+            o['u0'] = k / 34 + rnd_u(k)
+            o['off'] = [rnd_u(k + 50) * 0.16 - 0.08, rnd_u(k + 90) * 0.16 - 0.08]
+            o.scale = (0.055, 0.055, 0.035)
+            self.cells.append(o)
         # coronary vessels: paths raycast onto the surface, glowing at day 100
         self.cor = self.coronary_material()
         rnd = random.Random(3)
@@ -571,6 +592,7 @@ class Heart:
         ph = (t * rate) % 1.0
         squeeze = math.exp(-((ph - 0.08) / 0.07) ** 2) + 0.55 * math.exp(-((ph - 0.3) / 0.06) ** 2)
         k = 1 - amp * squeeze
+        self.push_cells(t, rate, amp)
         self.root.scale = (k * (1 + 0.3 * amp * squeeze), k, k * (1 - 0.15 * amp * squeeze))
         jitter = (1 - state) * 0.012
         self.root.location = self.c + Vector((jitter * math.sin(t * 61), 0, jitter * math.cos(t * 47)))
@@ -586,6 +608,29 @@ class Heart:
         look(self.cam, eye, self.target)
         self.cam.data.dof.focus_distance = (eye - self.c).length - 0.8
         drift(self.motes, t, 0.12)
+
+
+    def push_cells(self, t, rate, amp):
+        """Move the aorta's cells by the blood pushed so far: a jump on each squeeze, still between."""
+        beats = t * rate
+        n, ph = math.floor(beats), beats - math.floor(beats)
+        step = amp * 5.0                                  # how far one beat moves the column (0..1 of the aorta)
+        flow = (n + ease(min(1.0, ph / 0.32))) * step
+        pts = self.aorta
+        for o in self.cells:
+            u = (o['u0'] + flow) % 1.0
+            i = u * (len(pts) - 1)
+            j = min(len(pts) - 2, int(i))
+            p = pts[j].lerp(pts[j + 1], i - j)
+            d = (pts[j + 1] - pts[j]).normalized()
+            side = d.orthogonal().normalized()
+            o.location = p + side * o['off'][0] + d.cross(side) * o['off'][1]
+            o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+
+
+def rnd_u(k):
+    """A fixed pseudo-random number in 0..1 for index k (no shared random state)."""
+    return (math.sin(k * 12.9898 + 78.233) * 43758.5453) % 1.0
 
 
 # ------------------------------------------------------------------ the blood vessel
@@ -1183,6 +1228,22 @@ class Knee:
             o = tube_along(f'quad{k}', pts, 0.1, self.fmat, coll, seg=12, radii=radii)
             o.parent = self.root
             self.fibres.append(o)
+        # what a step does: cartilage has no blood supply; joint fluid is squeezed out when the knee
+        # is loaded and soaks back in when it lets go. Beads of fluid breathe in and out of the gap.
+        drop = ball_mesh('joint-fluid', 2)
+        self.fluid_mat = tissue_material('joint-fluid', (0.45, 0.55, 0.7, 1), (0.75, 0.9, 1.0, 1), rough=0.05,
+                                         sss=0.6, noise_scale=20.0, emit_day100=acc((1.0, 0.78, 0.35, 1)))
+        drop.materials.append(self.fluid_mat)
+        self.fluid = []
+        for k in range(46):
+            o = bpy.data.objects.new(f'fluid{k}', drop)
+            coll.objects.link(o)
+            o.parent = self.root
+            o['a'] = rnd.uniform(0, 2 * math.pi)
+            o['z'] = rnd.uniform(-0.12, 0.2)
+            o['r'] = rnd.uniform(0.0, 1.0)
+            o['day1'] = 1.0 if k % 3 == 0 else 0.0           # day 1: a third of the fluid moving
+            self.fluid.append(o)
         self.cam = camera('knee-cam', coll, lens=46)
         self.cam.data.dof.use_dof = True
         self.cam.data.dof.aperture_fstop = 3.5
@@ -1207,6 +1268,14 @@ class Knee:
         place_rod(self.quad_t, quad, pat + Vector((0, 0.02, 0.3)), 0.11)
         tub = Matrix.Rotation(bend, 3, 'X') @ Vector((0, -0.42, -0.86))
         place_rod(self.pat_t, pat + rot @ Vector((0, 0.02, -0.3)), tub, 0.095)
+        load = 0.5 - 0.5 * math.cos(2 * math.pi * ph)        # 1 = knee bent and loaded, 0 = let go
+        for o in self.fluid:
+            seen = 1.0 if o['day1'] else state
+            r = lerp(0.18, 0.95, o['r'] * 0.3 + 0.7 * load) * (1 + 0.15 * o['r'])   # out when loaded, in on release
+            o.location = (r * 1.25 * math.cos(o['a']), 0.05 + r * math.sin(o['a']), o['z'] - 0.04 * load)
+            o.scale = [lerp(0.0, 0.05, seen) * (0.7 + 0.6 * (1 - load))] * 3
+            o.color = (0.3 + 0.7 * (1 - load), 0, 0, 1)
+        set_mat(self.fluid_mat, warm=state, glow=lerp(0.6, 2.4, state))
         strain = (1 - state) * (0.5 + 0.5 * math.sin(2 * math.pi * ph))
         self.quad_t.color = self.pat_t.color = (strain, 0, 0, 1)
         set_mat(self.bone, warm=state, glow=lerp(0.05, 0.15, state))
@@ -1280,6 +1349,7 @@ class Bone:
                 o.parent = self.root
                 place_rod(o, p, pts[j], rnd.uniform(0.045, 0.07))
                 o['z'] = (p.z + pts[j].z) / 2
+                o['base'] = list(o.scale)
                 self.struts.append(o)
             o = bpy.data.objects.new(f'node{i}', node)
             coll.objects.link(o)
@@ -1287,6 +1357,7 @@ class Bone:
             o.location = p
             o.scale = [0.085] * 3
             o['z'] = p.z
+            o['base'] = list(o.scale)
             self.struts.append(o)
         self.cam = camera('bone-cam', coll, lens=36)
         self.cam.data.dof.use_dof = True
@@ -1319,9 +1390,14 @@ class Bone:
         ph = (t * rate) % 1.0
         front = lerp(-0.6, 0.6, ph) * self.L
         width = lerp(0.35, 0.8, state)
+        thick = lerp(0.9, 1.1, state)                      # what loading does: new bone laid down (kept slight)
         for o in self.struts:
             d = (o['z'] - front) / width
-            o.color = (math.exp(-d * d), 0, 0, 1)
+            hit = math.exp(-d * d)
+            o.color = (hit, 0, 0, 1)
+            b = o['base']
+            k = thick * (1 + 0.12 * hit)
+            o.scale = (b[0] * k, b[1] * k, b[2] if b[2] != b[0] else b[2] * k)
         set_mat(self.strut, warm=state, glow=lerp(0.5, 7.0, state))
         set_mat(self.shell, warm=state, glow=lerp(0.05, 0.6, state))
         self.inner.data.energy = lerp(40, 160, state)

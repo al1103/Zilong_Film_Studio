@@ -2,7 +2,7 @@
 // variety-check.mjs — stops a 100-day 3D Short from looking like the last few.
 //
 // Repo owner, 18 Dec 2026: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu"
-// (the 100-day videos keep repeating the same muscle-and-blood pictures). Two rules:
+// (the 100-day videos keep repeating the same muscle-and-blood pictures). Three rules:
 //
 // 1. Subject: the body3d close-ups show what this habit really trains
 //    (shotcraft/body-subjects.json): jogging opens on the lungs, stairs on the knee,
@@ -14,6 +14,9 @@
 //    the brief opens on the same organ with the same organs, when its shot list
 //    (scene, organ, camera move) is 60% or more the same, when it opens on the same
 //    organ with the same day-100 change, or when the same kind of habit reuses its colour.
+// 3. Mechanism (owner 18/12, "làm điều đó nó tác động kiểu gì tới bộ phận đó"): every
+//    close-up has a short "how" caption (what the habit does to that part, 6 words or
+//    fewer), and each one is copied word for word into <brief>.facts.md with its source.
 //
 //   node tools/variety-check.mjs <brief.json> [--recent a.json,b.json] [--log-file f]
 //   node tools/variety-check.mjs --log <brief.json>     (after a render: remember it)
@@ -97,6 +100,25 @@ export function checkSubjects(brief, table = loadSubjects()) {
   return issues;
 }
 
+// Rule 3 (owner 18/12, "làm điều đó nó tác động kiểu gì tới bộ phận đó"): every inside shot says what
+// the habit does to that body part in a short "how" caption, and the facts file backs it word for word.
+export const HOW_MAX = { words: 6, chars: 32 };
+const norm = (t) => String(t).toUpperCase().replace(/[^A-Z0-9%]+/g, ' ').trim();
+export function checkMechanism(brief, facts) {
+  if (!applies(brief)) return [];
+  const issues = [];
+  const text = facts == null ? null : norm(facts);
+  if (text == null) issues.push(`No ${brief.name}.facts.md beside the brief: every "how" caption needs its source there.`);
+  body3d(brief).forEach((s) => {
+    const how = s.how && String(s.how).trim();
+    if (!how) { issues.push(`Shot "${s.text}": an inside shot needs a "how" caption saying what the habit does to the ${s.set || 'heart'} (shotcraft/body-subjects.json, sets.${s.set || 'heart'}.how).`); return; }
+    const words = norm(how).split(' ').filter(Boolean).length;
+    if (words > HOW_MAX.words || how.length > HOW_MAX.chars) issues.push(`Shot "${s.text}": how caption "${how}" is longer than ${HOW_MAX.words} words or ${HOW_MAX.chars} characters.`);
+    if (text != null && !text.includes(norm(how))) issues.push(`Shot "${s.text}": how caption "${how}" is not in the facts file; copy it there beside its source.`);
+  });
+  return issues;
+}
+
 // Rule 2: not too close to a recent video.
 export function compare(mine, other, table = loadSubjects()) {
   const issues = [];
@@ -145,7 +167,9 @@ function main(argv) {
   if (!file) { console.error('usage: variety-check.mjs <brief.json> [--recent a.json,b.json] [--log-file f] | --log <brief.json>'); return 2; }
   const brief = JSON.parse(fs.readFileSync(file, 'utf8'));
   const recent = (flag('--recent') || '').split(',').filter(Boolean).map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
-  const issues = checkVariety(brief, { recent, log: readLog(logFile) });
+  const factsFile = file.replace(/\.json$/, '.facts.md');
+  const facts = fs.existsSync(factsFile) ? fs.readFileSync(factsFile, 'utf8') : null;
+  const issues = [...checkVariety(brief, { recent, log: readLog(logFile) }), ...checkMechanism(brief, facts)];
   if (!applies(brief)) { console.log('variety: not a 100-day 3D brief, nothing to check'); return 0; }
   if (issues.length) {
     console.error(`variety: FAIL for ${brief.name}`);

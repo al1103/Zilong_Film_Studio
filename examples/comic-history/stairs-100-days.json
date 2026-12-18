@@ -12,17 +12,19 @@
     "walker": "3d",
     "shots": [
       {
-        "text": "5 FLIGHTS. / THESE LEGS?",
+        "text": "5 FLIGHTS. / THIS KNEE?",
         "scene": "body3d",
-        "set": "muscle",
+        "set": "knee",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
         "day": 100,
-        "label": "LEG MUSCLE · DAY 100",
+        "label": "KNEE · DAY 100",
+        "how": "EACH STEP PUMPS JOINT FLUID",
+        "path": "orbit",
         "orbit": 30,
         "push": 0.0,
-        "see": "Opening on the result: the day-100 3D leg muscle, fibres firing bright gold pulses, warm light, the camera circling it slowly."
+        "see": "Opening on the result: the day-100 3D knee bending smoothly, glowing beads of joint fluid pumped in and out of the cartilage, coral light, camera circling."
       },
       {
         "text": "BACK TO / DAY 1...",
@@ -50,17 +52,18 @@
         "see": "The 3D walker bent forward on the city stairs at dawn, tired face, the countdown timer running, the camera dives fast into the chest until the frame floods red."
       },
       {
-        "text": "DAY 1: HEART / POUNDING.",
+        "text": "DAY 1: KNEE / STIFF.",
         "scene": "body3d",
-        "set": "heart",
+        "set": "knee",
         "zoom": 1.0,
         "state": 0,
         "tone": "pain",
-        "label": "HEART · DAY 1",
-        "orbit": 20,
-        "push": 0.25,
-        "see": "3D close-up of a dull red heart beating fast against a dark glow, coronary vessels faint, the camera still flying in from the dive.",
-        "through": true
+        "through": true,
+        "label": "KNEE · DAY 1",
+        "how": "CARTILAGE HAS NO BLOOD SUPPLY",
+        "path": "slide",
+        "push": 0.2,
+        "see": "Day-1 knee in dim light, kneecap wobbling, tendon straining red, only a few beads of joint fluid moving, camera sliding past."
       },
       {
         "text": "FLOOR 2: / LEGS BURN.",
@@ -69,10 +72,12 @@
         "zoom": 1.0,
         "state": 0,
         "tone": "pain",
-        "label": "LEG MUSCLE · DAY 1",
-        "orbit": 28,
+        "label": "THIGH MUSCLE · DAY 1",
+        "how": "THIGHS STRAIGHTEN THE KNEE",
+        "path": "crane",
+        "orbit": 24,
         "push": 0.1,
-        "see": "3D close-up of the leg muscle on day 1, fibres dull and dim, weak slow pulses, the camera sliding along the fibres."
+        "see": "3D close-up of the thigh muscle on day 1, fibres dull, weak slow pulses as it straightens the knee on each step, camera rising from below."
       },
       {
         "text": "DAY 3",
@@ -118,20 +123,23 @@
         "gait": "climb",
         "sky": "day",
         "mood": "steady",
-        "cam": "pan-right",
+        "cam": "tilt-up",
         "zoom": 1.14,
-        "see": "The 3D walker climbing the city stairs at dawn at a steady pace, calm smile, pale pink sky and skyline behind, camera tracking with the walker."
+        "see": "The 3D walker climbing the city stairs at dawn at a steady pace, calm smile, pale pink sky and skyline behind, camera tilting up from the steps to the face."
       },
       {
-        "text": "BLOOD / MOVES FASTER.",
+        "text": "BONES / GET THE MESSAGE.",
         "scene": "body3d",
-        "set": "vessel",
+        "set": "bone",
         "zoom": 1.0,
         "state": 0.3,
         "tone": "mechanism",
-        "label": "BLOOD VESSEL · DAY 7",
-        "push": 0.35,
-        "see": "3D flight forward inside a blood vessel, red blood cells moving faster than day 1, soft glow on the walls."
+        "label": "SHIN BONE · DAY 7",
+        "how": "EACH STEP LOADS THE BONE",
+        "path": "spiral",
+        "orbit": 40,
+        "push": 0.3,
+        "see": "Inside the cut-open shin bone, a load signal running up the struts on each step, camera spiralling in."
       },
       {
         "text": "DAY 21",
@@ -147,9 +155,9 @@
         "gait": "climb",
         "sky": "day",
         "mood": "tired",
-        "cam": "tilt-up",
+        "cam": "pan-left",
         "zoom": 1.15,
-        "see": "The 3D walker on the daytime stairs, bent forward again, tired face, short slow steps, camera tilting up to the face."
+        "see": "The 3D walker on the daytime stairs, bent forward again, tired face, short slow steps, camera tracking sideways past the walker."
       },
       {
         "text": "DAY 30",
@@ -208,49 +216,56 @@
       {
         "text": "LOOK / CLOSER...",
         "scene": "body3d",
-        "set": "heart",
+        "set": "knee",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "mechanism",
-        "label": "HEART · DAY 100",
-        "orbit": 45,
+        "through": true,
+        "label": "KNEE · DAY 100",
+        "how": "SQUEEZE OUT, SOAK BACK IN",
+        "path": "top",
+        "orbit": 20,
         "push": 0.12,
-        "see": "Still one move: inside the chest, the day-100 heart bright red with gold coronary vessels, slower stronger beat, camera circling.",
         "change": [
-          "heart"
+          "joint-fluid"
         ],
-        "through": true
+        "see": "Still one move: the day-100 knee from above, every bend squeezing glowing joint fluid out of the cartilage and every release soaking it back in."
       },
       {
-        "text": "ARTERIES / FLOWING.",
+        "text": "BONE / REBUILDS.",
         "scene": "body3d",
-        "set": "vessel",
+        "set": "bone",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
-        "label": "BLOOD VESSEL · DAY 100",
-        "push": 0.4,
-        "see": "Still one move: flying forward down a wide blood vessel, cells streaming fast, warm glowing walls, open space ahead.",
+        "through": true,
+        "label": "SHIN BONE · DAY 100",
+        "how": "LOAD SWAPS OLD BONE FOR NEW",
+        "path": "crane",
+        "orbit": 24,
+        "push": 0.2,
         "change": [
-          "vessel"
+          "bone-loading"
         ],
-        "through": true
+        "see": "Still one move: inside the bone on day 100, a bright load signal climbing the struts with every step, struts slightly fuller."
       },
       {
-        "text": "LEGS / DON'T QUIT.",
+        "text": "LEGS / STRONGER.",
         "scene": "body3d",
         "set": "muscle",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
-        "label": "LEG MUSCLE · DAY 100",
+        "through": true,
+        "label": "THIGH MUSCLE · DAY 100",
+        "how": "STAIRS STUDY: LEG STRENGTH UP",
+        "path": "orbit",
         "orbit": 32,
         "push": 0.1,
-        "see": "Still one move: along the leg muscle, fibres firing bright gold pulses, same size as day 1.",
         "change": [
-          "muscle-endurance"
+          "leg-strength"
         ],
-        "through": true
+        "see": "Still one move: along the thigh muscle, many fibres firing bright coral pulses together on each step, same size as day 1."
       },
       {
         "text": "5,000 STEPS / UP.",
@@ -275,23 +290,25 @@
         ]
       },
       {
-        "text": "SAME HEART. / STRONGER.",
+        "text": "SAME KNEE. / KEPT MOVING.",
         "scene": "body3d",
-        "set": "heart",
+        "set": "knee",
         "zoom": 1.0,
         "morph": [
           0,
           1
         ],
         "tone": "reward",
-        "label": "HEART · DAY 1 TO 100",
+        "beats": 3,
+        "label": "KNEE · DAY 1 TO 100",
+        "how": "MOVEMENT FEEDS CARTILAGE",
+        "path": "orbit",
         "orbit": 70,
         "push": -0.15,
-        "see": "3D heart turning while the camera circles it, morphing from the dull fast day-1 beat to the bright gold-vessel day-100 beat.",
         "change": [
-          "heart"
+          "joint-fluid"
         ],
-        "beats": 3
+        "see": "3D knee turning while the camera circles it, morphing from the stiff wobbling day-1 bend to the smooth day-100 bend with joint fluid pumping."
       },
       {
         "text": "20% LOWER / RISK.",
@@ -333,28 +350,30 @@
         "see": "The 3D walker upright and smiling, climbing the stairs under a gold sunset sky, the city below, camera slowly pushing in, a faint day-1 ghost walker one step behind."
       },
       {
-        "text": "WHICH LEGS / ARE YOURS?",
+        "text": "WHICH KNEE / IS YOURS?",
         "scene": "body3d",
-        "set": "muscle",
+        "set": "knee",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
-        "label": "LEG MUSCLE · DAY 100",
+        "label": "KNEE · DAY 100",
+        "how": "EACH STEP PUMPS JOINT FLUID",
+        "path": "orbit",
         "orbit": -30,
         "push": 0.0,
-        "see": "Back to the first frame: the glowing day-100 leg muscle circling the other way until it matches the opening, asking which legs are yours."
+        "see": "Back to the first frame: the day-100 knee bending smoothly, joint fluid pumping, circling the other way until it matches the opening, asking which knee is yours."
       }
     ]
   },
   "publish": {
     "title": "100 Days of Taking the Stairs",
-    "description": "What climbing 5 flights of stairs (about 50 steps) a day for 100 days is linked to, shown as 3D close-ups of the leg muscle, the heart and a blood vessel on day 1 and day 100. A study of over 450,000 adults in the UK Biobank, followed for a median of 12.5 years (Song et al., Atherosclerosis, 2023), linked climbing more than 5 flights a day to about a 20% lower risk of heart disease and stroke caused by clogged arteries; people who stopped climbing stairs did worse. These are links seen in a study, not a promise for one person, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a health condition.\n\nSource: Tulane University, 'Walking more than five flights of stairs a day can cut risk of heart disease by 20%, study says', September 2023.",
+    "description": "What climbing 5 flights of stairs (about 50 steps) a day for 100 days is linked to, shown as 3D close-ups of the knee, the thigh muscle and the shin bone on day 1 and day 100, each with a line on what the stairs do there: knee cartilage has no blood supply and is fed by joint fluid that each step squeezes out and soaks back in, the thigh muscles straighten the knee to lift you on every step (a 12-week stairs study found leg strength went up), and each step loads the bone, which tells it to replace old bone with new. A study of over 450,000 adults in the UK Biobank, followed for a median of 12.5 years (Song et al., Atherosclerosis, 2023), linked climbing more than 5 flights a day to about a 20% lower risk of heart disease and stroke caused by clogged arteries; people who stopped climbing stairs did worse. These are links seen in a study, not a promise for one person, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a health condition.\n\nSource: Tulane University, 'Walking more than five flights of stairs a day can cut risk of heart disease by 20%, study says', September 2023.",
     "tags": [
       "100 days",
       "stairs",
       "stair climbing",
       "take the stairs",
-      "heart",
+      "knee",
       "3d animation",
       "shorts"
     ],

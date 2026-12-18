@@ -195,6 +195,21 @@ def tag(out, text, cy, col=CYAN, size=38):
     return cy + 34
 
 
+def how_line(out, text, top, u, col):
+    """The mechanism caption under an inside view's label: an arrow and the line, typed on in the
+    first third of the shot so the eye reads it after the big words."""
+    f = font(BOLD, 40)
+    n = max(1, int(round(len(text) * min(1.0, u / 0.3))))
+    shown = text[:n]
+    tw = text_w(text, f)
+    d = ImageDraw.Draw(out)
+    x0 = W / 2 - tw / 2 - 30
+    d.rounded_rectangle((x0 - 26, top, W / 2 + tw / 2 + 30, top + 66), 14, fill=(0, 0, 0, 200))
+    d.polygon([(x0 - 10, top + 22), (x0 + 6, top + 33), (x0 - 10, top + 44)], fill=col)
+    d.text((x0 + 16, top + 33), shown, font=f, fill=col, anchor='lm')
+    return top + 66
+
+
 def clock_text(sec):
     sec = int(round(sec))
     return f'{sec // 60}:{sec % 60:02d}'
@@ -553,7 +568,9 @@ def draw_set(out, s, t, lt, plan):
     grade(layer, s, plan)
     out.alpha_composite(layer)
     if scene == 'body3d' and s.get('label'):
-        tag(out, s['label'], TAG_Y * H, GOLD if s.get('tone') == 'reward' else CYAN)
+        bottom = tag(out, s['label'], TAG_Y * H, GOLD if s.get('tone') == 'reward' else CYAN)
+        if s.get('how'):                                  # what the habit does to this part (owner 18/12)
+            how_line(out, s['how'], bottom + 22, lt / max(0.3, s['dur']), how_colour())
 
 
 
@@ -584,6 +601,11 @@ def accent_name(brief):
             kind = k
     a = kinds.get(kind, {}).get('accent', 'gold')
     return a if a in ACCENT_RGB else 'gold'
+
+
+def how_colour():
+    """The how caption in the habit's colour, lightened so it reads on the dark box."""
+    return tuple(min(255, int(v * 0.55 + 115)) for v in ACCENT)
 
 
 def set_accent(brief):
