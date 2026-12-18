@@ -1,0 +1,189 @@
+{
+  "name": "last-jump",
+  "title": "The Last Jump of the Lava Obby",
+  "genre": "story",
+  "look": "roblox",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "LAST JUMP?",
+  "premise": "A blocky runner thinks one jump ends the lava obby; it is only stage 1 of 50.",
+  "music": "original, made in code (tools/roblox/audio.py)",
+  "set": {
+    "tiles": [
+      -13.5,
+      -9.5,
+      -5.5,
+      -1.5
+    ],
+    "jump": [
+      1.6,
+      2.5,
+      0.0,
+      7.85,
+      4.2
+    ],
+    "edge": 7.6,
+    "pad": 12.0,
+    "stages": [
+      [
+        24,
+        1.0,
+        0.8
+      ],
+      [
+        33,
+        2.5,
+        -0.5
+      ],
+      [
+        44,
+        1.5,
+        1.5
+      ],
+      [
+        57,
+        4.0,
+        0.0
+      ],
+      [
+        72,
+        3.0,
+        -1.0
+      ],
+      [
+        89,
+        6.0,
+        1.0
+      ],
+      [
+        108,
+        4.0,
+        2.0
+      ],
+      [
+        130,
+        8.0,
+        0.0
+      ],
+      [
+        155,
+        6.0,
+        -2.0
+      ],
+      [
+        183,
+        10.0,
+        1.0
+      ]
+    ]
+  },
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 0.9,
+      "action": [
+        2.02,
+        2.1
+      ],
+      "camera": "hook",
+      "caption": "LAST JUMP?",
+      "see": "Frozen mid-air over glowing lava, side close-up, the checkpoint edge far on the right. Big hook card in the middle."
+    },
+    {
+      "id": 2,
+      "start": 0.9,
+      "end": 2.4,
+      "action": [
+        0.0,
+        1.6
+      ],
+      "camera": "track",
+      "caption": "FLOOR IS LAVA",
+      "see": "Wide tracking shot: the runner sprints over neon tiles, each tile flashes red and drops into the lava right behind him."
+    },
+    {
+      "id": 3,
+      "start": 2.4,
+      "end": 3.6,
+      "action": [
+        1.6,
+        2.5
+      ],
+      "camera": "low",
+      "caption": "TOO FAR?",
+      "see": "Slow motion from down in the gap, looking up past the lava glow as he leaps, arms up."
+    },
+    {
+      "id": 4,
+      "start": 3.6,
+      "end": 4.8,
+      "action": [
+        2.5,
+        3.3
+      ],
+      "camera": "edge",
+      "caption": "SLIPPING...",
+      "see": "Front close-up: toes on the edge, worried face, arms windmilling, bricks crumble off the edge into the lava."
+    },
+    {
+      "id": 5,
+      "start": 4.8,
+      "end": 6.0,
+      "action": [
+        3.3,
+        4.6
+      ],
+      "camera": "reveal",
+      "caption": "STAGE 1 OF 50",
+      "see": "He steps onto the pad, it flashes green with a burst of cubes; the camera cranes up and back and the platform starts to sink, revealing 49 more stages fading into the haze."
+    }
+  ],
+  "sfx": [
+    {
+      "at": 0.0,
+      "kind": "hit"
+    },
+    {
+      "at": 0.9,
+      "kind": "whoosh"
+    },
+    {
+      "at": 2.4,
+      "kind": "whoosh"
+    },
+    {
+      "at": 3.6,
+      "kind": "thud"
+    },
+    {
+      "at": 3.65,
+      "kind": "crumble"
+    },
+    {
+      "at": 5.08,
+      "kind": "ding"
+    },
+    {
+      "at": 5.4,
+      "kind": "drop"
+    }
+  ],
+  "thumbnails": [
+    {
+      "text": "LAST JUMP?",
+      "at": 0.3
+    },
+    {
+      "text": "TOO FAR?",
+      "at": 3.0
+    },
+    {
+      "text": "1 OF 50",
+      "at": 5.8
+    }
+  ]
+}

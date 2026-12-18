@@ -24,11 +24,17 @@
       "comic-history": [120, 190],
       "kinetic": [70, 200],
       "3d": [60, 200],
-      "habit": [45, 200]
+      "habit": [45, 200],
+      "roblox": [110, 200]
     }
   },
   "comic": {
     "characters": "flat",
     "historyLook": "page"
+  },
+  "roblox": {
+    "res": [720, 1280],
+    "samples": 32,
+    "engine": "EEVEE"
   }
 }
