@@ -89,9 +89,14 @@ while read -r NUM ID T0 T1 KIND <&3; do
   # 2. picture: the window from the original code
   case "$KIND" in
     page)
-      # a page that times out with two browsers gets one more try alone (all the CPU for software WebGL)
+      # a page that times out with two browsers gets one more try alone (all the CPU for software WebGL);
+      # a style alone in its shard (a rerun of a heavy 3D page) gets one browser and most of the job's time
+      if [ "$(printf '%s\n' "$LIST" | grep -c .)" = 1 ]; then
+        timeout 15000 node tools/lemo-reel/render-window.mjs "$DEMO" "$T0" "$T1" "$RAW" --fps 24 --workers 1 || ok=0
+      else
       timeout 5400 node tools/lemo-reel/render-window.mjs "$DEMO" "$T0" "$T1" "$RAW" --fps 24 --workers "${REEL_WORKERS:-2}" \
-        || { echo "retry $ID with one worker"; timeout 7200 node tools/lemo-reel/render-window.mjs "$DEMO" "$T0" "$T1" "$RAW" --fps 24 --workers 1; } || ok=0 ;;
+        || { echo "retry $ID with one worker"; timeout 7200 node tools/lemo-reel/render-window.mjs "$DEMO" "$T0" "$T1" "$RAW" --fps 24 --workers 1; } || ok=0
+      fi ;;
     python)
       if [ "$ID" = firefly-pointillism ]; then
         ( cd "$LIB" && WORKERS=${REEL_WORKERS:-2} timeout 2400 "$PY" "$DEMO/film.py" render "$T0" "$T1" "$RAW" ) || ok=0

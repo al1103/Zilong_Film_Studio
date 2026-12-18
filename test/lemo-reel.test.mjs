@@ -121,6 +121,25 @@ test('prepPrefix keeps the picture prep, drops voice and sound, ends at the rend
   }
 });
 
+test('prepPrefix keeps a here-document whole: its python for-loop is not shell', () => {
+  const sh = [
+    'set -e',
+    '"$PY" - "$HERE" <<\'PYEOF\'',
+    'for line in open("SOURCES.jsonl"):',
+    "    print('fetched')",
+    'PYEOF',
+    '"$PY" src/bake.py',
+    'node core/render/video.mjs "$HERE"',
+  ].join('\n');
+  const p = prepPrefix(sh);
+  assert.match(p, /for line in open/);
+  assert.match(p, /^PYEOF$/m);
+  assert.match(p, /src\/bake\.py/);
+  assert.doesNotMatch(p, /video\.mjs/);
+  // a here-document that is never closed is dropped, not left open
+  assert.doesNotMatch(prepPrefix('cat <<EOF\nhello\n'), /hello/);
+});
+
 test('scores parse, summarise and print', () => {
   const lines = ['ink-wash 92.5 95.1 61.2', 'pop-art 70.0 80.0 -', 'comic-history - - 55.5', 'junk', 'x - - -'];
   const rows = parseScores(lines);

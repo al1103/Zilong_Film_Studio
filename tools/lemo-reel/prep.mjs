@@ -43,14 +43,27 @@ export function prepPrefix(text) {
   let depth = 0;
   let cont = false;
   let quote = '';
+  let heredoc = null; // { word, dash } while the lines are a here-document's body
+  const body = new Set(); // block lines that are here-document text, not shell
   const flush = () => {
-    const code = block.filter((l) => !l.trim().startsWith('#')).map(bare).join('\n');
+    const code = block.filter((l, i) => !body.has(i) && !l.trim().startsWith('#')).map(bare).join('\n');
     if (STOP.test(code)) return true;
     if (!SKIP.test(code)) out.push(...block);
     block = [];
+    body.clear();
     return false;
   };
   for (const raw of text.split('\n')) {
+    // a here-document's body (a python script after <<'EOF') is text up to its end word
+    if (heredoc) {
+      body.add(block.length);
+      block.push(raw);
+      if ((heredoc.dash ? raw.replace(/^\t+/, '') : raw) === heredoc.word) {
+        heredoc = null;
+        if (depth === 0 && !cont && !quote && flush()) break;
+      }
+      continue;
+    }
     const inQuote = quote !== '';
     const scan = outsideQuotes(raw, quote);
     quote = scan.quote;
@@ -64,9 +77,11 @@ export function prepPrefix(text) {
       depth = Math.max(0, depth + opens(code) - closes(code));
       cont = !scan.quote && /\\$/.test(code);
     }
+    const hd = inQuote ? null : raw.replace(/\s+#.*$/, '').match(/(?<!<)<<(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/);
+    if (hd) { heredoc = { word: hd[3], dash: hd[1] === '-' }; continue; }
     if (depth === 0 && !cont && !quote && flush()) break;
   }
-  if (depth || cont || quote) block = [];
+  if (depth || cont || quote || heredoc) block = [];
   return out.join('\n').replace(/\n+$/, '') + '\n';
 }
 
