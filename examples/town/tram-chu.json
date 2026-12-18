@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "giao-tiep",
+    "subject": "trăm chữ",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -241,9 +246,9 @@
           "see": "Lớp học mở mặt trước: học sinh đứng sau bàn cao, ai cũng gật đầu, không ai mở miệng",
           "cam": {
             "on": "school",
-            "size": "mid",
-            "az": -90,
-            "move": "pull"
+            "size": "wide",
+            "az": -80,
+            "move": "drift"
           },
           "crowd": {
             "n": 6,
@@ -272,7 +277,27 @@
           "actors": [
             {
               "id": "ong-a",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.75,
+                  0.5
+                ],
+                "pants": [
+                  0.3,
+                  0.28,
+                  0.25
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
               "at": "cafe",
               "off": [
                 -4,
@@ -541,8 +566,8 @@
           "cam": {
             "on": "bi",
             "size": "mid",
-            "az": 30,
-            "move": "push"
+            "az": 44,
+            "move": "pull"
           },
           "actors": [
             {
@@ -935,7 +960,27 @@
           "actors": [
             {
               "id": "ong-a",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.75,
+                  0.5
+                ],
+                "pants": [
+                  0.3,
+                  0.28,
+                  0.25
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
               "at": "cafe",
               "off": [
                 -4,
@@ -990,7 +1035,27 @@
           "actors": [
             {
               "id": "ba-ngoai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.75,
+                  0.45,
+                  0.55
+                ],
+                "pants": [
+                  0.2,
+                  0.18,
+                  0.22
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "cafe",
               "off": [
                 -2.8,
@@ -1043,7 +1108,26 @@
           "actors": [
             {
               "id": "me-bi",
-              "extra": "young-woman",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.55,
+                  0.45
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ]
+              },
               "at": "steps",
               "off": [
                 0.8,
@@ -1124,7 +1208,26 @@
             },
             {
               "id": "me-bi",
-              "extra": "young-woman",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.55,
+                  0.45
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ]
+              },
               "at": "steps",
               "off": [
                 0.8,

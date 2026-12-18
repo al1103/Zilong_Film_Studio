@@ -1,17 +1,22 @@
 {
   "name": "o-mau-den",
-  "title": "Thị trấn CẤM Ô ĐEN, và người đứng đếm ô mỗi chiều",
+  "title": "Thị trấn CẤM Ô ĐEN, và người đứng đếm ô mỗi chiều mưa",
   "genre": "story",
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "ô đen",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
     1920
   ],
   "hook": "CẤM Ô ĐEN",
-  "premise": "Gạch Hồng cấm ô màu đen, vì ông Tám mắt kém chiều nào cũng đếm học sinh về nhà bằng màu ô; ô đen trong chiều mưa thì ông không thấy.",
+  "premise": "Gạch Hồng cấm ô màu đen, vì chiều mưa nào bác bảo vệ trường cũng dắt học sinh qua đường và đếm các em bằng màu ô; ô đen lẫn vào mặt đường tối, xe không thấy, bác cũng không thấy.",
   "town": {
     "rule": "Không ai được mang ô màu đen.",
     "frame": "Dưới cột loa có biển CẤM Ô ĐEN, ba bạn nhỏ che ô vàng, xanh dương, hồng.",
@@ -19,26 +24,26 @@
       "ông bán phở cắm ô đỏ che nồi phở",
       "học sinh che ô nối đuôi như đàn vịt con",
       "cô Tư bán ô bảy màu, không có màu đen",
-      "bác đưa thư áo xanh che ô hồng rực",
+      "chú đưa thư áo xanh che ô hồng rực",
       "bảng tin ghi mỗi bạn nhỏ một màu ô",
       "trời nắng hay mưa cả phố cũng cầm ô"
     ],
     "exception": "Bi mới tới, mang cái ô đen của ông ngoại.",
-    "cost": "Ai mang ô đen thì ông Tám đứng ngoài đường tới tối.",
-    "reveal": "Ông Tám mắt kém, chiều mưa chỉ thấy màu; ông đếm đủ màu ô mới yên tâm, ô đen thì ông nhìn như không có ai.",
-    "resolve": "Bi giữ ô đen của ông ngoại, Na che ô, Bi cầm đèn lồng dưới ô: ô đen, điều bị cấm, thành cái ô sáng nhất phố và đi đầu dẫn cả lớp về.",
+    "cost": "Ai mang ô đen thì bác bảo vệ đứng ngoài đường tới tối.",
+    "reveal": "Chiều mưa trời tối sớm, người đi xe qua cổng trường chỉ kịp thấy màu ô. Bác bảo vệ dắt từng ô qua đường, đếm đủ mười hai màu mới yên tâm về; ô đen lẫn vào mặt đường, nhìn như không có ai.",
+    "resolve": "Bi không bỏ ô đen của ông ngoại mà che nó lên đầu bác bảo vệ, người chiều nào cũng đứng dầm mưa; Bi chui sang ô vàng của Na, bác đếm đủ mười hai, và từ đó ô đen, điều bị cấm, thành ô che cho bác.",
     "seeds": [
       {
         "id": "nhin",
         "plant": 11,
         "pay": 22,
-        "what": "ông Tám nhìn theo cái ô đen rất lâu"
+        "what": "bác bảo vệ nhìn theo cái ô đen rất lâu"
       },
       {
         "id": "dem",
         "plant": 13,
         "pay": 24,
-        "what": "chiều nào ông Tám cũng đếm từng cái ô ở cổng trường"
+        "what": "chiều nào bác bảo vệ cũng đếm từng cái ô ở cổng trường"
       },
       {
         "id": "bang",
@@ -50,17 +55,17 @@
         "id": "bong",
         "plant": 15,
         "pay": 25,
-        "what": "ông Tám gọi ô đen là cái bóng"
+        "what": "bác bảo vệ gọi ô đen là cái bóng"
       }
     ],
     "tint": "warm",
-    "comment": "Nếu ở Gạch Hồng, bạn sẽ chọn ô màu gì để ông Tám đếm?",
+    "comment": "Ở trường bạn, ai là người đứng ngoài mưa đợi các bạn về?",
     "stools": false,
     "sign": "CẤM Ô ĐEN",
     "board": {
       "head": "MÀU Ô",
       "count": "12 BẠN, 12 MÀU",
-      "reveal": "ÔNG TÁM ĐẾM MÀU",
+      "reveal": "BÁC BẢO VỆ ĐẾM Ô",
       "tick": [
         "11 BẠN",
         "12 BẠN"
@@ -148,8 +153,8 @@
         ]
       },
       {
-        "id": "den-long",
-        "kind": "lantern",
+        "id": "o-vang-2",
+        "kind": "umbrella",
         "at": "school",
         "off": [
           16,
@@ -157,8 +162,8 @@
         ],
         "color": [
           0.98,
-          0.42,
-          0.15
+          0.82,
+          0.12
         ],
         "hidden": true
       }
@@ -427,10 +432,10 @@
     },
     {
       "beat": "luat",
-      "text": "Bác đưa thư áo xanh, ô thì *hồng rực*.",
+      "text": "Chú đưa thư áo xanh, ô thì *hồng rực*.",
       "shots": [
         {
-          "see": "Bác đưa thư áo xanh lá đi dọc phố về phía máy, che cái ô hồng",
+          "see": "Chú đưa thư áo xanh lá đi dọc phố về phía máy, che cái ô hồng",
           "cam": {
             "on": "dua-thu",
             "size": "mid",
@@ -467,12 +472,12 @@
     },
     {
       "beat": "canh-bao",
-      "text": "Người ta đồn: ai mang ô đen, ông Tám sẽ đứng *ngoài đường* tới tối.",
+      "text": "Người ta đồn: ai mang ô đen, bác bảo vệ sẽ đứng *ngoài đường* tới tối.",
       "shots": [
         {
-          "see": "Chiều tối trước cổng trường vàng: ông Tám tóc bạc áo trắng đứng một mình, nhìn ra đường",
+          "see": "Chiều tối trước cổng trường vàng: bác bảo vệ áo vàng đứng một mình, nhìn ra đường",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "mid",
             "az": -80,
             "move": "push"
@@ -480,8 +485,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -494,9 +499,9 @@
           ]
         },
         {
-          "see": "Cận ông Tám tóc bạc ria mép trắng, mặt buồn, trời chiều tím",
+          "see": "Cận bác bảo vệ áo vàng đeo kính, mặt buồn, trời chiều tím",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "close",
             "az": -80,
             "move": "push"
@@ -504,8 +509,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -528,8 +533,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -40,
-            "move": "orbit-l"
+            "az": -26,
+            "move": "orbit-r"
           },
           "crowd": {
             "n": 18,
@@ -553,8 +558,8 @@
           "see": "Chiều tím, Bi đeo balo cam đi qua cổng thị trấn về phía máy, tay cầm cái ô đen",
           "cam": {
             "on": "bi",
-            "size": "mid",
-            "az": 200,
+            "size": "wide",
+            "az": 240,
             "move": "pull"
           },
           "light": "dusk",
@@ -564,11 +569,11 @@
               "at": "gate",
               "off": [
                 4,
-                0
+                -2
               ],
               "to": [
-                -3,
-                0
+                -4,
+                -1
               ],
               "yaw": 185,
               "do": "walk-hold",
@@ -710,12 +715,12 @@
     },
     {
       "beat": "den",
-      "text": "Ở cổng trường, ông Tám *nhìn theo* tôi rất lâu.",
+      "text": "Ở cổng trường, bác bảo vệ *nhìn theo* tôi rất lâu.",
       "shots": [
         {
-          "see": "Cận ông Tám trước cổng trường, tay đưa lên cằm, nhìn về phía máy rất lâu",
+          "see": "Cận bác bảo vệ trước cổng trường, tay đưa lên cằm, nhìn về phía máy rất lâu",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "close",
             "az": -80,
             "move": "push"
@@ -723,8 +728,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -740,7 +745,7 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Mà ở đây có *ba điều* lạ.",
+      "text": "Rồi tôi để ý thấy *ba điều* lạ.",
       "shots": [
         {
           "see": "Bi và Na đứng trước bảng tin vàng, Na chỉ tay lên bảng, Bi suy nghĩ",
@@ -779,20 +784,20 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Một: chiều nào ông Tám cũng đứng ở cổng trường, *đếm* từng cái ô.",
+      "text": "Một: chiều nào bác bảo vệ cũng đứng ở cổng trường, *đếm* từng cái ô.",
       "shots": [
         {
-          "see": "Trước cổng trường: ông Tám giơ tay chỉ, ba bạn nhỏ che ô ba màu đi ngang qua phía trước",
+          "see": "Trước cổng trường: bác bảo vệ giơ tay chỉ, ba bạn nhỏ che ô ba màu đi ngang qua phía trước",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "mid",
             "az": -70,
             "move": "drift"
           },
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -880,17 +885,17 @@
           }
         },
         {
-          "see": "Cận ông Tám mấp máy đếm, tay chỉ từng ô",
+          "see": "Cận bác bảo vệ mấp máy đếm, tay chỉ từng ô",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "close",
             "az": -60,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -927,10 +932,10 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Ba: ông Tám gọi ô của tôi là *cái bóng*.",
+      "text": "Ba: bác bảo vệ gọi ô của tôi là *cái bóng*.",
       "shots": [
         {
-          "see": "Ông Tám bên phải chỉ vào cái ô đen Bi đang cầm, Bi bên trái nhìn cái ô, ngơ ngác",
+          "see": "Bác bảo vệ bên phải chỉ vào cái ô đen Bi đang cầm, Bi bên trái nhìn cái ô, ngơ ngác",
           "cam": {
             "on": "school",
             "size": "mid",
@@ -941,8 +946,8 @@
           },
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 7.74,
@@ -1014,12 +1019,12 @@
     },
     {
       "beat": "cai-gia",
-      "text": "Ông Tám đứng ở cổng trường, *đếm đi đếm lại*.",
+      "text": "Bác bảo vệ đứng ở cổng trường, *đếm đi đếm lại*.",
       "shots": [
         {
-          "see": "Chiều tím, ông Tám đứng trước cổng trường giơ tay chỉ, mấp máy đếm",
+          "see": "Chiều tím, bác bảo vệ đứng trước cổng trường giơ tay chỉ, mấp máy đếm",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "mid",
             "az": -70,
             "move": "push"
@@ -1027,8 +1032,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -1047,9 +1052,9 @@
       "text": "Mười một ô. *Thiếu một*.",
       "shots": [
         {
-          "see": "Cận ông Tám giơ hai tay, mặt hoảng hốt, trời tối dần",
+          "see": "Cận bác bảo vệ giơ hai tay, mặt hoảng hốt, trời tối dần",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "close",
             "az": -80,
             "move": "shake"
@@ -1057,8 +1062,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -1083,9 +1088,9 @@
       "text": "Ông đứng ngoài đường *tới tối*, không chịu về.",
       "shots": [
         {
-          "see": "Đêm, đèn đường vàng: ông Tám đứng một mình trước cổng trường, phố vắng",
+          "see": "Đêm, đèn đường vàng: bác bảo vệ đứng một mình trước cổng trường, phố vắng",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "wide",
             "az": -60,
             "move": "push"
@@ -1093,8 +1098,8 @@
           "light": "night",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -1151,8 +1156,8 @@
           "cam": {
             "on": "bi",
             "size": "close",
-            "az": 90,
-            "move": "push"
+            "az": 104,
+            "move": "pull"
           },
           "light": "night",
           "actors": [
@@ -1173,10 +1178,10 @@
     },
     {
       "beat": "lat",
-      "text": "Sáng hôm sau, tôi sang *xin lỗi* ông Tám.",
+      "text": "Sáng hôm sau, tôi sang *xin lỗi* bác bảo vệ.",
       "shots": [
         {
-          "see": "Buổi sáng trước cổng trường: Bi cúi đầu chào, ông Tám đứng đối diện",
+          "see": "Buổi sáng trước cổng trường: Bi cúi đầu chào, bác bảo vệ đứng đối diện",
           "cam": {
             "on": "school",
             "size": "mid",
@@ -1185,8 +1190,8 @@
           },
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 7.74,
@@ -1213,20 +1218,20 @@
     },
     {
       "beat": "lat",
-      "text": "Ông cười: Mắt ông kém lắm, *cháu ạ*.",
+      "text": "Bác cười: chiều mưa, trời tối *sớm lắm* cháu ạ.",
       "shots": [
         {
-          "see": "Cận ông Tám tóc bạc cười hiền, gật đầu",
+          "see": "Cận bác bảo vệ áo vàng cười hiền, gật đầu",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "close",
             "az": -70,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 7.7,
@@ -1242,12 +1247,12 @@
     },
     {
       "beat": "lat",
-      "text": "Trời chiều mưa, ông chỉ nhìn thấy *màu*.",
+      "text": "Người đi xe qua cổng trường chỉ kịp thấy *màu ô*.",
       "shots": [
         {
-          "see": "Qua vai ông Tám lúc chiều tím: ba bạn nhỏ che ô vàng, xanh dương, hồng đi ngang trên phố",
+          "see": "Qua vai bác bảo vệ lúc chiều tím: ba bạn nhỏ che ô vàng, xanh dương, hồng đi ngang trên phố",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "ots",
             "az": 60,
             "move": "drift"
@@ -1255,8 +1260,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -1347,7 +1352,7 @@
     },
     {
       "beat": "lat",
-      "text": "Mỗi bạn một màu, đếm đủ thì ông mới *yên tâm* về.",
+      "text": "Bác dắt từng ô qua đường, đếm đủ mới *yên tâm* về.",
       "shots": [
         {
           "see": "Cận bảng tin vàng: tên mỗi bạn một màu ô, số đỏ 12 BẠN, 12 MÀU",
@@ -1359,9 +1364,9 @@
           }
         },
         {
-          "see": "Chiều tím, ông Tám gật đầu cười trước cổng trường",
+          "see": "Chiều tím, bác bảo vệ gật đầu cười trước cổng trường",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "close",
             "az": -80,
             "move": "push"
@@ -1369,8 +1374,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -1386,12 +1391,12 @@
     },
     {
       "beat": "lat",
-      "text": "Ô đen trong chiều mưa, ông nhìn như *không có ai*.",
+      "text": "Ô đen lẫn vào mặt đường, nhìn như *không có ai*.",
       "shots": [
         {
-          "see": "Qua vai ông Tám lúc chiều tối: Bi che ô đen đi trên phố, ô đen chìm vào bóng tối",
+          "see": "Qua vai bác bảo vệ lúc chiều tối: Bi che ô đen đi trên phố, ô đen chìm vào màu đường nhựa",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "ots",
             "az": 60,
             "move": "push"
@@ -1399,8 +1404,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -1436,10 +1441,10 @@
     },
     {
       "beat": "lat",
-      "text": "Thị trấn cấm ô đen, để ông Tám *không bao giờ* đếm thiếu.",
+      "text": "Thị trấn cấm ô đen, để bác *không bao giờ* đếm thiếu.",
       "shots": [
         {
-          "see": "Cận bảng tin vàng: dòng chữ đổi thành ÔNG TÁM ĐẾM MÀU",
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành BÁC BẢO VỆ ĐẾM Ô",
           "cam": {
             "on": "board",
             "size": "sign",
@@ -1487,8 +1492,8 @@
           "cam": {
             "on": "bi",
             "size": "close",
-            "az": 90,
-            "move": "push",
+            "az": 76,
+            "move": "pull",
             "h": 3.4,
             "aimz": 2.6
           },
@@ -1515,12 +1520,12 @@
     },
     {
       "beat": "chot",
-      "text": "Chiều đó, Na che ô đen, tôi cầm *đèn lồng* đứng dưới.",
+      "text": "Chiều đó, tôi che ô đen lên đầu *bác bảo vệ*.",
       "shots": [
         {
-          "see": "Chiều tím, Na che cái ô đen, Bi đứng dưới ô cầm đèn lồng đỏ cam sáng rực",
+          "see": "Chiều tím mưa, Bi kiễng chân giơ cái ô đen che cho bác bảo vệ áo vàng đang đứng giữa cổng trường, bác ngạc nhiên",
           "cam": {
-            "on": "na",
+            "on": "bao-ve",
             "size": "close",
             "az": -80,
             "move": "push",
@@ -1530,32 +1535,32 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "na",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 12.98,
                 -5.83
               ],
               "yaw": -95,
-              "do": "hold",
+              "do": "shock",
               "face": "happy"
             },
             {
               "id": "bi",
               "at": "school",
               "off": [
-                11.15,
-                -6.96
+                11.6,
+                -6.6
               ],
               "yaw": -55,
-              "do": "hold",
+              "do": "hold-high",
               "face": "happy"
             }
           ],
           "props": {
             "hold": {
-              "na": "o-den",
-              "bi": "den-long"
+              "bi": "o-den"
             }
           }
         }
@@ -1563,12 +1568,12 @@
     },
     {
       "beat": "chot",
-      "text": "Cái ô đen sáng rực, *nổi nhất* cả phố.",
+      "text": "Mười năm dầm mưa, lần đầu có người *che cho bác*.",
       "shots": [
         {
-          "see": "Chiều tối nhìn rộng: dưới ô đen, đèn lồng sáng cam nổi bật giữa phố, mấy người lớn đứng xa nhìn",
+          "see": "Chiều tối nhìn rộng: dưới ô đen, bác bảo vệ áo vàng cười tươi, Bi đứng cạnh giữ ô, mấy người lớn đứng xa nhìn, mỉm cười",
           "cam": {
-            "on": "na",
+            "on": "bao-ve",
             "size": "mid",
             "az": -60,
             "move": "pull"
@@ -1576,25 +1581,26 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "na",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 12.98,
                 -5.83
               ],
               "yaw": -95,
-              "do": "hold",
+              "do": "laugh",
               "face": "happy"
             },
             {
               "id": "bi",
               "at": "school",
               "off": [
-                11.15,
-                -6.96
+                11.6,
+                -6.6
               ],
               "yaw": -55,
-              "do": "hold",
+              "do": "hold-high",
               "face": "happy"
             }
           ],
@@ -1608,14 +1614,13 @@
               -3
             ],
             "do": "stand",
-            "look": "na",
+            "look": "bao-ve",
             "face": "happy",
             "seed": 6
           },
           "props": {
             "hold": {
-              "na": "o-den",
-              "bi": "den-long"
+              "bi": "o-den"
             }
           }
         }
@@ -1623,12 +1628,12 @@
     },
     {
       "beat": "chot",
-      "text": "Ông Tám đếm: mười hai. *Đủ rồi*!",
+      "text": "Tôi chui sang ô vàng của Na. Bác đếm: mười hai, *đủ rồi*!",
       "shots": [
         {
-          "see": "Cận ông Tám trước cổng trường vỗ tay cười rạng rỡ, trời chiều tím",
+          "see": "Cận bác bảo vệ trước cổng trường vỗ tay cười rạng rỡ, trời chiều tím",
           "cam": {
-            "on": "ong-tam",
+            "on": "bao-ve",
             "size": "close",
             "az": -75,
             "move": "push"
@@ -1636,8 +1641,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ong-tam",
-              "extra": "old-man",
+              "id": "bao-ve",
+              "extra": "guard",
               "at": "school",
               "off": [
                 8,
@@ -1659,10 +1664,10 @@
     },
     {
       "beat": "chot",
-      "text": "Giờ chiều nào, ô đen cũng *đi đầu*, dẫn cả lớp về.",
+      "text": "Giờ chiều nào, ô đen cũng đứng cổng trường, *che cho bác*.",
       "shots": [
         {
-          "see": "Chiều tím: Na che ô đen, Bi cầm đèn lồng đi đầu, ba bạn nhỏ che ô vàng, xanh dương, hồng đi theo sau về phía máy",
+          "see": "Chiều tím: bác bảo vệ cầm ô đen đứng giữa cổng trường, Na và Bi chung ô vàng đi đầu, ba bạn nhỏ che ô xanh dương, hồng, vàng đi theo sau về phía máy",
           "cam": {
             "on": "na",
             "size": "mid",
@@ -1673,6 +1678,18 @@
           },
           "light": "dusk",
           "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -4
+              ],
+              "yaw": -150,
+              "do": "hold",
+              "face": "happy"
+            },
             {
               "id": "na",
               "at": "school",
@@ -1774,11 +1791,11 @@
           ],
           "props": {
             "hold": {
+              "bao-ve": "o-den",
+              "na": "o-vang-2",
               "k1": "o-vang",
               "k2": "o-xanh",
-              "k3": "o-hong",
-              "na": "o-den",
-              "bi": "den-long"
+              "k3": "o-hong"
             }
           }
         }
@@ -1786,11 +1803,11 @@
     },
     {
       "beat": "chot",
-      "text": "Ở thị trấn này, ô màu đen giờ *sáng nhất* phố.",
+      "text": "Ở thị trấn này, ô đen là để *che bác bảo vệ*.",
       "shots": [
         {
           "id": "loop",
-          "see": "Như khung mở đầu, lúc chiều tím: dưới cột loa, biển đổi thành Ô ĐEN: NHỚ MANG ĐÈN, Na che ô đen, Bi cầm đèn lồng, hai bạn che ô màu",
+          "see": "Như khung mở đầu, lúc chiều tím: dưới cột loa, biển đổi thành Ô ĐEN: CHE BÁC BẢO VỆ, Na và Bi chung ô vàng, hai bạn che ô màu",
           "cam": {
             "on": "loa",
             "size": "mid",
@@ -1851,11 +1868,10 @@
           "props": {
             "hold": {
               "k1": "o-vang",
-              "na": "o-den",
-              "bi": "den-long",
+              "na": "o-vang-2",
               "k2": "o-xanh"
             },
-            "sign": "Ô ĐEN: NHỚ MANG ĐÈN"
+            "sign": "Ô ĐEN: CHE BÁC BẢO VỆ"
           }
         }
       ]
@@ -1872,8 +1888,8 @@
     },
     {
       "line": 29,
-      "text": "Ô ĐEN SÁNG NHẤT"
+      "text": "Ô ĐEN CHE AI?"
     }
   ],
-  "different": "Luật cấm một màu hoá ra là cách cả phố giúp một ông cụ mắt kém đếm đủ học sinh; cách giải không bỏ ô đen mà thắp đèn dưới nó."
+  "different": "Luật cấm một màu hoá ra là cách cả phố giúp bác bảo vệ dắt học sinh qua đường chiều mưa; cách giải không bỏ ô đen mà đem nó che cho chính người đứng dầm mưa."
 }

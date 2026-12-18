@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "con-vat",
+    "subject": "gà trống",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -349,7 +354,27 @@
           "actors": [
             {
               "id": "be-tun",
-              "extra": "boy",
+              "extra": {
+                "shirt": [
+                  0.9,
+                  0.32,
+                  0.3
+                ],
+                "pants": [
+                  0.22,
+                  0.25,
+                  0.4
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ],
+                "kid": true
+              },
               "at": "board",
               "off": [
                 0,

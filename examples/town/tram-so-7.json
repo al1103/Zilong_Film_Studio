@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "di-lai",
+    "subject": "trạm số 7",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -217,7 +222,26 @@
             },
             {
               "id": "k2",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.5,
+                  0.45
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.2,
+                  0.18,
+                  0.16
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
               "at": "bus",
               "off": [
                 -10.5,
@@ -233,7 +257,26 @@
             },
             {
               "id": "k3",
-              "extra": "postman",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.5,
+                  0.6
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
               "at": "bus",
               "off": [
                 -13.5,
@@ -299,14 +342,14 @@
         {
           "see": "Bà Sáu tóc bạc búi đứng cạnh biển TRẠM 7, giơ tay vẫy về phía máy, cười, gió thổi",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "close",
             "az": 110,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "tram7",
               "off": [
@@ -450,9 +493,9 @@
           "see": "Lớp học mở mặt trước: ba bạn nhỏ đứng tì cằm lên bàn cao, mặt buồn, nhiều chỗ trống",
           "cam": {
             "on": "school",
-            "size": "mid",
-            "az": -90,
-            "move": "pull"
+            "size": "close",
+            "az": -100,
+            "move": "push"
           },
           "crowd": {
             "n": 3,
@@ -607,8 +650,8 @@
           "cam": {
             "on": "bus",
             "size": "mid",
-            "az": 61,
-            "move": "drift"
+            "az": 47,
+            "move": "orbit-l"
           },
           "props": {
             "bus_riders": true
@@ -711,14 +754,14 @@
         {
           "see": "Bà Sáu đứng cạnh biển TRẠM 7, tay phải xách giỏ mây có cam, mỉm cười nhìn về phía đường",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "close",
             "az": 110,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "tram7",
               "off": [
@@ -732,7 +775,7 @@
           ],
           "props": {
             "hold": {
-              "ba-sau": "gio"
+              "sau": "gio"
             }
           }
         }
@@ -745,14 +788,14 @@
         {
           "see": "Bà Sáu xách giỏ mây chậm rãi đi về phía ghế đá trước nhà, mặt buồn",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 120,
             "move": "drift"
           },
           "actors": [
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "tram7",
               "off": [
@@ -770,7 +813,7 @@
           ],
           "props": {
             "hold": {
-              "ba-sau": "gio"
+              "sau": "gio"
             }
           }
         }
@@ -804,14 +847,14 @@
         {
           "see": "Bà Sáu đứng trước ghế đá, nghe tiếng còi, gật đầu, cười hiền",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "close",
             "az": 70,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "bench",
               "off": [
@@ -1060,7 +1103,7 @@
               "face": "happy"
             },
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "bench",
               "off": [
@@ -1074,7 +1117,7 @@
           ],
           "props": {
             "hold": {
-              "ba-sau": "gio"
+              "sau": "gio"
             }
           }
         }
@@ -1087,7 +1130,7 @@
         {
           "see": "Cận bà Sáu tóc bạc cười hiền, bác tài ngồi bên trái mờ phía trước",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "close",
             "az": 75,
             "move": "push"
@@ -1126,7 +1169,7 @@
               "face": "happy"
             },
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "bench",
               "off": [
@@ -1234,7 +1277,7 @@
               "face": "happy"
             },
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "bench",
               "off": [
@@ -1248,7 +1291,7 @@
           ],
           "props": {
             "hold": {
-              "ba-sau": "gio"
+              "sau": "gio"
             }
           }
         }
@@ -1263,8 +1306,8 @@
           "cam": {
             "on": "bus",
             "size": "mid",
-            "az": 60,
-            "move": "drift"
+            "az": 46,
+            "move": "orbit-l"
           },
           "light": "flash",
           "sfx": [
@@ -1331,7 +1374,7 @@
         {
           "see": "Hoàng hôn, bà Sáu đứng một mình cạnh biển TRẠM 7, xách giỏ cơm, nhìn về phía đường",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 115,
             "move": "pull"
@@ -1339,7 +1382,7 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "tram7",
               "off": [
@@ -1353,7 +1396,7 @@
           ],
           "props": {
             "hold": {
-              "ba-sau": "gio"
+              "sau": "gio"
             }
           }
         }
@@ -1449,7 +1492,26 @@
             },
             {
               "id": "k2",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.5,
+                  0.45
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.2,
+                  0.18,
+                  0.16
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
               "at": "tram7",
               "off": [
                 10,
@@ -1465,7 +1527,26 @@
             },
             {
               "id": "k3",
-              "extra": "postman",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.5,
+                  0.6
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
               "at": "tram7",
               "off": [
                 11.5,
@@ -1497,7 +1578,7 @@
           },
           "actors": [
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "ban",
               "off": [
@@ -1632,7 +1713,7 @@
           },
           "actors": [
             {
-              "id": "ba-sau",
+              "id": "sau",
               "extra": "granny",
               "at": "tram7",
               "off": [

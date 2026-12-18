@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "giao-tiep",
+    "subject": "lời tạm biệt",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -249,9 +254,9 @@
           "see": "Trước cửa trường vàng, một đám trẻ vẫy tay chào nhau, miệng hô to",
           "cam": {
             "on": "school",
-            "size": "mid",
-            "az": -90,
-            "move": "push"
+            "size": "low",
+            "az": -100,
+            "move": "crane-up"
           },
           "crowd": {
             "n": 6,

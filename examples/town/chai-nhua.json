@@ -5,6 +5,11 @@
  "format": "town",
  "look": "town3d",
  "lang": "vi",
+ "series": {
+  "kind": "do-vat",
+  "subject": "chai nhựa",
+  "lang": "vi"
+ },
  "fps": 30,
  "size": [
   1080,
@@ -25,8 +30,8 @@
   ],
   "exception": "Chỉ ông Ba làm vườn được đặt chai trước cửa nhà người khác.",
   "cost": "Ai vứt chai, ba ngày sau chai sẽ tự lăn về trước cửa nhà người đó.",
-  "reveal": "Đêm nào ông Ba cũng nhặt chai bị vứt, trồng vào mỗi chai một cây hoa rồi đặt trả trước cửa; chín nghìn cái chai trên bảng tin là chín nghìn chậu hoa. Giờ ông già, xách không nổi nữa.",
-  "resolve": "Bi mang hết chai ra quảng trường đổ thành đống, điều bị cấm; cả thị trấn làm theo rồi cùng ông Ba trồng hoa vào chai.",
+  "reveal": "Đêm nào ông Ba làm vườn cũng nhặt chai bị vứt, trồng vào mỗi chai một cây hoa rồi đặt trả trước cửa; chín nghìn cái chai trên bảng tin là chín nghìn chậu hoa. Giờ chai về nhiều quá, một mình ông trồng không kịp.",
+  "resolve": "Bi mang hết chai ra quảng trường đổ thành đống, điều bị cấm; cả thị trấn làm theo rồi cùng ông Ba trồng hoa vào chai, từ đó nhà nào cũng tự trồng.",
   "seeds": [
    {
     "id": "lach-cach",
@@ -598,7 +603,7 @@
    "text": "Rồi tôi để ý: đêm nào ngoài phố cũng có tiếng *lạch cạch*.",
    "shots": [
     {
-     "see": "Đêm, một bóng người còng lưng đi xa dần dưới đèn đường, quay lưng về máy",
+     "see": "Đêm, một bóng người xách túi lưới to đầy chai đi xa dần dưới đèn đường, quay lưng về máy",
      "cam": {
       "on": "ong-ba",
       "size": "mid",
@@ -609,7 +614,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "bench",
        "off": [
         6,
@@ -620,7 +645,7 @@
         3
        ],
        "yaw": 180,
-       "do": "walk",
+       "do": "walk-hold",
        "face": "calm"
       }
      ],
@@ -916,10 +941,10 @@
   },
   {
    "beat": "lat",
-   "text": "Lạch cạch. Một ông cụ đặt chai trước từng *cửa nhà*.",
+   "text": "Lạch cạch. Một người đặt chai trước từng *cửa nhà*.",
    "shots": [
     {
-     "see": "Đêm, ông cụ tóc bạc cúi người, tay phải đặt chai nhựa xanh trước bậc thềm nhà Bi, mặt hiền",
+     "see": "Đêm, ông Ba làm vườn đeo kính cúi người, tay phải đặt chai nhựa xanh trước bậc thềm nhà Bi, mặt hiền",
      "cam": {
       "on": "ong-ba",
       "size": "mid",
@@ -930,7 +955,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "steps",
        "off": [
         3.6,
@@ -971,7 +1016,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "steps",
        "off": [
         3.6,
@@ -1001,7 +1066,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "steps",
        "off": [
         3.6,
@@ -1036,7 +1121,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "bench",
        "off": [
         -10,
@@ -1090,7 +1195,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "bench",
        "off": [
         -10,
@@ -1125,7 +1250,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "bench",
        "off": [
         0,
@@ -1156,10 +1301,10 @@
   },
   {
    "beat": "lat",
-   "text": "Nhưng ông già rồi. Đêm nay, ông xách *không nổi* nữa.",
+   "text": "Nhưng chai về nhiều quá. Một mình ông *trồng không kịp*.",
    "shots": [
     {
-     "see": "Đêm, ông Ba đứng cạnh đống chai, một tay xoa lưng, mặt mệt",
+     "see": "Đêm, ông Ba đứng cạnh đống chai cao ngất, tay gãi đầu, mặt bối rối",
      "cam": {
       "on": "ong-ba",
       "size": "close",
@@ -1170,15 +1315,35 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "bench",
        "off": [
         -10,
         3.6
        ],
        "yaw": 70,
-       "do": "rub-back",
-       "face": "sad"
+       "do": "think",
+       "face": "sweat"
       }
      ]
     }
@@ -1272,7 +1437,27 @@
      "actors": [
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "square",
        "off": [
         -8,
@@ -1310,7 +1495,7 @@
   },
   {
    "beat": "chot",
-   "text": "Ông Ba không phải đi trả chai *một mình* nữa.",
+   "text": "Giờ nhà nào cũng tự trồng một *chai hoa*.",
    "shots": [
     {
      "see": "Ông Ba, Bi và Na đứng cạnh nhau trước đống chai, quay về máy, cùng cười lớn",
@@ -1335,7 +1520,27 @@
       },
       {
        "id": "ong-ba",
-       "extra": "old-man",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.58,
+         0.38
+        ],
+        "pants": [
+         0.3,
+         0.25,
+         0.2
+        ],
+        "hair": [
+         0.8,
+         0.8,
+         0.8
+        ],
+        "wear": [
+         "greyhair",
+         "glasses"
+        ]
+       },
        "at": "square",
        "off": [
         -8,
@@ -1401,5 +1606,5 @@
    "text": "CHAI NỞ HOA"
   }
  ],
- "different": "Lời đồn ma mị hoá ra là một ông cụ trả lại từng cái chai kèm một bông hoa; cách giải là phá luật cho đúng chỗ: cả phố cùng đổ chai ra để trồng chung."
+ "different": "Lời đồn chai tự lăn về hoá ra là ông Ba làm vườn trả lại từng cái chai kèm một bông hoa; cách giải là phá luật cho đúng chỗ: cả phố cùng đổ chai ra để trồng chung."
 }

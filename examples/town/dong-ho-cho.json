@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "gio-giac",
+    "subject": "đồng hồ chợ",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -25,8 +30,8 @@
     ],
     "exception": "Bi thích đúng giờ, thấy đồng hồ chậm là chỉnh ngay.",
     "cost": "Ai chỉnh đồng hồ, bác Lâm sẽ đọc giờ qua loa mỗi phút, suốt một tuần.",
-    "reveal": "Năm mươi năm trước bà Sáu chạy ra bến trễ năm phút, lỡ chuyến xe cuối và lỡ ngày nhập học ở thành phố; hôm sau cả thị trấn vặn đồng hồ chợ chậm năm phút để người đi chậm nhất cũng kịp xe.",
-    "resolve": "Bi lại chỉnh đồng hồ, điều bị cấm, nhưng lần này lùi đúng năm phút; bà Sáu kịp xe, Bi xách giỏ cho bà.",
+    "reveal": "Năm mươi năm trước bà Hai chạy ra bến trễ năm phút, lỡ chuyến xe cuối và lỡ ngày nhập học ở thành phố; hôm sau cả thị trấn vặn đồng hồ chợ chậm năm phút để người đi chậm nhất cũng kịp xe.",
+    "resolve": "Bi lại chỉnh đồng hồ, điều bị cấm, nhưng lần này lùi đúng năm phút; bà Hai kịp xe, Bi xách giỏ cho bà.",
     "seeds": [
       {
         "id": "xe-cuoi",
@@ -50,7 +55,7 @@
         "id": "ba-sau",
         "plant": 17,
         "pay": 28,
-        "what": "chiều nào bà Sáu cũng đi chợ rất chậm"
+        "what": "chiều nào bà Hai cũng đi chợ rất chậm"
       }
     ],
     "tint": "warm",
@@ -224,8 +229,8 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -114,
-            "move": "pull"
+            "az": -125,
+            "move": "orbit-l"
           },
           "crowd": {
             "n": 6,
@@ -359,21 +364,21 @@
           "see": "Bi đeo balo cam đi qua cổng thị trấn, nhìn đồng hồ đeo tay, mặt nghiêm túc",
           "cam": {
             "on": "bi",
-            "size": "mid",
-            "az": 200,
-            "move": "pull"
+            "size": "low",
+            "az": 220,
+            "move": "push"
           },
           "actors": [
             {
               "id": "bi",
               "at": "gate",
               "off": [
-                4,
-                0
+                3,
+                -1.5
               ],
               "to": [
-                -3,
-                0
+                -4,
+                -1.5
               ],
               "yaw": 180,
               "do": "walk",
@@ -534,8 +539,8 @@
           "cam": {
             "on": "bac-lam",
             "size": "mid",
-            "az": -70,
-            "move": "push"
+            "az": -56,
+            "move": "pull"
           },
           "actors": [
             {
@@ -657,20 +662,40 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Và chiều nào bà Sáu cũng đi chợ, *rất chậm*.",
+      "text": "Và chiều nào bà Hai cũng đi chợ, *rất chậm*.",
       "shots": [
         {
-          "see": "Bà Sáu tóc bạc xách giỏ đi từng bước chậm qua chợ, về phía máy",
+          "see": "Bà Hai tóc bạc xách giỏ đi từng bước chậm qua chợ, về phía máy",
           "cam": {
-            "on": "sau",
+            "on": "ba-hai",
             "size": "mid",
             "az": -60,
             "move": "drift"
           },
           "actors": [
             {
-              "id": "sau",
-              "extra": "granny",
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 -12,
@@ -687,7 +712,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "gio"
+              "ba-hai": "gio"
             }
           }
         }
@@ -695,12 +720,12 @@
     },
     {
       "beat": "cai-gia",
-      "text": "Chiều thứ Sáu, bà Sáu xách giỏ ra bến *như mọi khi*.",
+      "text": "Chiều thứ Sáu, bà Hai xách giỏ ra bến *như mọi khi*.",
       "shots": [
         {
-          "see": "Chiều cam: bà Sáu xách giỏ chậm rãi đi về phía bến xe, biển XE CUỐI 5 GIỜ ở phía trước",
+          "see": "Chiều cam: bà Hai xách giỏ chậm rãi đi về phía bến xe, biển XE CUỐI 5 GIỜ ở phía trước",
           "cam": {
-            "on": "sau",
+            "on": "ba-hai",
             "size": "mid",
             "az": 20,
             "move": "push"
@@ -708,8 +733,28 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
-              "extra": "granny",
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "bus",
               "off": [
                 -16,
@@ -726,7 +771,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "gio"
+              "ba-hai": "gio"
             }
           }
         }
@@ -737,9 +782,9 @@
       "text": "Nhưng đồng hồ đã *đúng giờ*. Xe vừa chạy mất.",
       "shots": [
         {
-          "see": "Chiều cam: bà Sáu đứng một mình cạnh biển XE CUỐI 5 GIỜ, bến trống trơn",
+          "see": "Chiều cam: bà Hai đứng một mình cạnh biển XE CUỐI 5 GIỜ, bến trống trơn",
           "cam": {
-            "on": "sau",
+            "on": "ba-hai",
             "size": "mid",
             "az": 95,
             "move": "push"
@@ -747,8 +792,28 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
-              "extra": "granny",
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "bus",
               "off": [
                 -11.6,
@@ -761,7 +826,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "gio"
+              "ba-hai": "gio"
             }
           }
         }
@@ -772,9 +837,9 @@
       "text": "Tuần này, bà không đi thăm được *cháu nội*.",
       "shots": [
         {
-          "see": "Cận bà Sáu cúi đầu, giỏ hạ xuống, mắt buồn",
+          "see": "Cận bà Hai cúi đầu, giỏ hạ xuống, mắt buồn",
           "cam": {
-            "on": "sau",
+            "on": "ba-hai",
             "size": "close",
             "az": 95,
             "move": "push"
@@ -782,8 +847,28 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
-              "extra": "granny",
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "bus",
               "off": [
                 -11.6,
@@ -867,12 +952,12 @@
     },
     {
       "beat": "lat",
-      "text": "Tối đó, bác tài xế xe buýt *kể* cho tôi nghe.",
+      "text": "Tối đó, bác tài xe buýt *kể* cho tôi nghe.",
       "shots": [
         {
-          "see": "Đêm, bác tài xế đội mũ lưỡi trai ngồi ở bậc xe buýt, Bi đứng cạnh nghe",
+          "see": "Đêm, bác tài đội mũ lưỡi trai ngồi ở bậc xe buýt, Bi đứng cạnh nghe",
           "cam": {
-            "on": "tai-xe",
+            "on": "bac-tai",
             "size": "mid",
             "az": 70,
             "move": "push"
@@ -880,27 +965,22 @@
           "light": "night",
           "actors": [
             {
-              "id": "tai-xe",
+              "id": "bac-tai",
               "extra": {
                 "shirt": [
-                  0.3,
-                  0.55,
-                  0.4
+                  0.2,
+                  0.45,
+                  0.82
                 ],
                 "pants": [
-                  0.2,
-                  0.2,
-                  0.25
+                  0.15,
+                  0.18,
+                  0.3
                 ],
                 "hair": [
-                  0.75,
-                  0.75,
-                  0.75
-                ],
-                "skin": [
-                  0.88,
-                  0.68,
-                  0.52
+                  0.1,
+                  0.08,
+                  0.06
                 ],
                 "wear": [
                   "cap"
@@ -946,7 +1026,26 @@
           "actors": [
             {
               "id": "co-gai",
-              "extra": "young-woman",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ]
+              },
               "at": "bus",
               "off": [
                 -20,
@@ -980,7 +1079,26 @@
           "actors": [
             {
               "id": "co-gai",
-              "extra": "young-woman",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ]
+              },
               "at": "bus",
               "off": [
                 -11.6,
@@ -1056,12 +1174,12 @@
     },
     {
       "beat": "lat",
-      "text": "Cô gái ấy, bây giờ là *bà Sáu*.",
+      "text": "Cô gái ấy, bây giờ là *bà Hai*.",
       "shots": [
         {
-          "see": "Đêm, cận mặt bà Sáu đứng ở bến, mỉm cười buồn dưới đèn đường",
+          "see": "Đêm, cận mặt bà Hai đứng ở bến, mỉm cười buồn dưới đèn đường",
           "cam": {
-            "on": "sau",
+            "on": "ba-hai",
             "size": "xclose",
             "az": 95,
             "move": "push"
@@ -1069,8 +1187,28 @@
           "light": "night",
           "actors": [
             {
-              "id": "sau",
-              "extra": "granny",
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "bus",
               "off": [
                 -11.6,
@@ -1205,10 +1343,10 @@
     },
     {
       "beat": "chot",
-      "text": "Chiều đó, bà Sáu *kịp xe*. Tôi xách giỏ cho bà.",
+      "text": "Chiều đó, bà Hai *kịp xe*. Tôi xách giỏ cho bà.",
       "shots": [
         {
-          "see": "Chiều cam: Bi xách giỏ đi cạnh bà Sáu tới bến, cả hai đi về phía máy và cười",
+          "see": "Chiều cam: Bi xách giỏ đi cạnh bà Hai tới bến, cả hai đi về phía máy và cười",
           "cam": {
             "on": "bi",
             "size": "mid",
@@ -1233,8 +1371,28 @@
               "face": "happy"
             },
             {
-              "id": "sau",
-              "extra": "granny",
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "bus",
               "off": [
                 -16.6,
@@ -1302,7 +1460,7 @@
       "shots": [
         {
           "id": "loop",
-          "see": "Góc chợ nắng giống khung đầu: cột đồng hồ xanh cao, người đi chợ thong thả, bà Sáu xách giỏ cười",
+          "see": "Góc chợ nắng giống khung đầu: cột đồng hồ xanh cao, người đi chợ thong thả, bà Hai xách giỏ cười",
           "cam": {
             "on": "dong-ho",
             "size": "mid",

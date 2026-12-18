@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "am-thanh",
+    "subject": "hát khi mưa",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -25,7 +30,7 @@
     ],
     "exception": "Bi mới tới, vừa đi vừa hát trong mưa; tới sinh nhật Na lại quên mà hát thật to.",
     "cost": "Ai hát khi mưa, cả phố buồn thiu mấy ngày.",
-    "reveal": "Cô Tư hát hay nhất phố nhưng ngại vì hồi bé hát lạc giọng bị cười; cô chỉ hát lúc mưa vì tưởng mưa che hết. Ai khác hát, cô sẽ biết tiếng hát vẫn nghe rõ, nên cả phố cấm hát để được nghe cô.",
+    "reveal": "Cô Tư hát hay nhất phố nhưng tưởng giọng mình khàn như tiếng vịt, nên ngại; cô chỉ hát lúc mưa vì tưởng mưa che hết. Ai khác hát, cô sẽ biết tiếng hát vẫn nghe rõ, nên cả phố cấm hát để được nghe cô.",
     "resolve": "Bi cố tình hát sai bét thật to, Na và bác Lâm hát sai theo; cô Tư bật cười, hết ngại, hát to nhất phố. Giờ mưa là cả phố cùng hát.",
     "seeds": [
       {
@@ -143,7 +148,27 @@
           "actors": [
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -155,7 +180,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,
@@ -203,7 +247,28 @@
             },
             {
               "id": "be-mai",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.72,
+                  0.56,
+                  0.92
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.5
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair",
+                  "bangs"
+                ],
+                "kid": true
+              },
               "at": "shop",
               "off": [
                 7.2,
@@ -322,9 +387,9 @@
           "see": "Lớp học mở mặt trước: các bạn nhỏ đứng sau bàn, hai tay che miệng",
           "cam": {
             "on": "school",
-            "size": "mid",
+            "size": "top",
             "az": -90,
-            "move": "pull"
+            "move": "crane-down"
           },
           "crowd": {
             "n": 6,
@@ -352,7 +417,27 @@
           "actors": [
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "cafe",
               "off": [
                 -6,
@@ -364,7 +449,27 @@
             },
             {
               "id": "be-tun",
-              "extra": "boy",
+              "extra": {
+                "shirt": [
+                  0.9,
+                  0.32,
+                  0.3
+                ],
+                "pants": [
+                  0.22,
+                  0.25,
+                  0.4
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ],
+                "kid": true
+              },
               "at": "cafe",
               "off": [
                 -8.6,
@@ -444,8 +549,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -60,
-            "move": "push"
+            "az": -74,
+            "move": "pull"
           },
           "crowd": {
             "n": 20,
@@ -460,7 +565,7 @@
           }
         },
         {
-          "see": "Cận ông cụ tóc bạc áo trắng thở dài, mặt buồn",
+          "see": "Cận ông cụ tóc bạc áo xám thở dài, mặt buồn",
           "cam": {
             "on": "ong-nam",
             "size": "close",
@@ -470,7 +575,26 @@
           "actors": [
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "square",
               "off": [
                 -6,
@@ -581,7 +705,27 @@
           "actors": [
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -593,7 +737,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,
@@ -629,7 +792,28 @@
             },
             {
               "id": "be-mai",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.72,
+                  0.56,
+                  0.92
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.5
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair",
+                  "bangs"
+                ],
+                "kid": true
+              },
               "at": "shop",
               "off": [
                 4.5,
@@ -714,7 +898,27 @@
           "actors": [
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -726,7 +930,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,
@@ -864,7 +1087,27 @@
           "actors": [
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -876,7 +1119,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,
@@ -1015,7 +1277,28 @@
             },
             {
               "id": "be-mai",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.72,
+                  0.56,
+                  0.92
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.5
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair",
+                  "bangs"
+                ],
+                "kid": true
+              },
               "at": "cafe",
               "off": [
                 -3.4,
@@ -1156,8 +1439,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -120,
-            "move": "drift"
+            "az": -134,
+            "move": "orbit-l"
           },
           "crowd": {
             "n": 18,
@@ -1324,7 +1607,27 @@
             },
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -1336,7 +1639,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,
@@ -1447,39 +1769,30 @@
     },
     {
       "beat": "lat",
-      "text": "Hồi bé, cô hát *lạc giọng*, cả lớp cười ồ.",
+      "text": "Cô tưởng giọng mình khàn, *như tiếng vịt*.",
       "shots": [
         {
-          "see": "Ảnh cũ: lớp học, một cô bé tóc dài đứng hát má đỏ, các bạn sau bàn cười",
+          "see": "Chiều tím, cận cô Tư đứng sau thùng cam hắng giọng thử, rồi lắc đầu ngượng, tay che cổ",
           "cam": {
-            "on": "school",
-            "size": "mid",
-            "az": -90,
+            "on": "co-tu",
+            "size": "close",
+            "az": -110,
             "move": "push"
           },
-          "light": "flash",
+          "light": "dusk",
           "actors": [
             {
-              "id": "be-tu",
-              "extra": "girl",
-              "at": "school",
+              "id": "co-tu",
+              "at": "shop",
               "off": [
-                0,
-                -4.5
+                4.5,
+                -3
               ],
-              "yaw": -90,
-              "do": "shout",
+              "yaw": -100,
+              "do": "cover",
               "face": "blush"
             }
-          ],
-          "crowd": {
-            "n": 5,
-            "grid": "desks",
-            "do": "laugh",
-            "face": "happy",
-            "seed": 9,
-            "kids": true
-          }
+          ]
         }
       ]
     },
@@ -1549,7 +1862,27 @@
           "actors": [
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -1561,7 +1894,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,
@@ -1831,7 +2183,27 @@
             },
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -1843,7 +2215,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,
@@ -1911,7 +2302,27 @@
           "actors": [
             {
               "id": "ba-hai",
-              "extra": "granny",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair",
+                  "bun"
+                ]
+              },
               "at": "shop",
               "off": [
                 0.6,
@@ -1923,7 +2334,26 @@
             },
             {
               "id": "ong-nam",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.62,
+                  0.66
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "shop",
               "off": [
                 3.4,

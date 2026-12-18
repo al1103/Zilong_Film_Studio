@@ -5,19 +5,24 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "giao-tiep",
+    "subject": "quà người mới",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
     1920
   ],
   "hook": "MỚI ĐẾN LÀ CÓ QUÀ",
-  "premise": "Gạch Hồng bắt buộc tặng quà mọi người mới; luật do chú bán phở xin đặt sau đêm chú tới một mình, nên chú là người duy nhất chưa từng được tặng quà.",
+  "premise": "Gạch Hồng bắt buộc tặng quà mọi người mới; luật do ông bán phở xin đặt sau đêm ông tới một mình, nên ông là người duy nhất chưa từng được tặng quà.",
   "town": {
     "rule": "Ai mới đến thị trấn đều phải được tặng quà.",
-    "frame": "Trạm xe buýt: cả phố xếp hàng tay cầm quà chờ xe, chú bán phở cầm đèn lồng, biển NGƯỜI MỚI: PHẢI CÓ QUÀ.",
+    "frame": "Trạm xe buýt: cả phố xếp hàng tay cầm quà chờ xe, ông bán phở cầm đèn lồng, biển NGƯỜI MỚI: PHẢI CÓ QUÀ.",
     "gags": [
       "xe buýt vừa tới cả phố đã xếp hàng",
-      "bác đưa thư mới chuyển về được tặng bóng bay",
+      "cô giáo mới chuyển về được tặng bóng bay",
       "con mèo đi lạc được tặng cả thùng gỗ làm nhà",
       "bạn mới vào lớp cả trường vỗ tay chào",
       "bảng tin đếm từng món quà",
@@ -25,8 +30,8 @@
     ],
     "exception": "Bi tới lúc năm giờ sáng khi cả phố còn ngủ, cả phố tưởng Bi chưa có quà.",
     "cost": "Người mới không có quà sẽ bỏ đi.",
-    "reveal": "Hai mươi năm trước chú bán phở tới lúc nửa đêm, không quen ai, đứng một mình ở trạm xe tới sáng; chú xin đặt luật để không ai phải một mình, dậy bốn giờ đón người mới, tặng đèn lồng đầu tiên. Chú tới trước khi có luật, nên chưa ai tặng quà chú.",
-    "resolve": "Cả phố ra trạm xe từ bốn giờ sáng, hô chào người mới với chú phở và tặng chú cái bánh một ngọn nến cho hai mươi năm.",
+    "reveal": "Hai mươi năm trước ông bán phở tới lúc nửa đêm, không quen ai, đứng một mình ở trạm xe tới sáng; ông xin đặt luật để không ai phải một mình, dậy bốn giờ đón người mới, tặng đèn lồng đầu tiên. Ông tới trước khi có luật, nên chưa ai tặng quà ông.",
+    "resolve": "Cả phố ra trạm xe từ bốn giờ sáng, hô chào người mới với ông phở và tặng ông cái bánh một ngọn nến cho hai mươi năm.",
     "seeds": [
       {
         "id": "bang",
@@ -38,19 +43,19 @@
         "id": "den-long",
         "plant": 14,
         "pay": 28,
-        "what": "quà đầu tiên của người mới luôn là đèn lồng của chú phở"
+        "what": "quà đầu tiên của người mới luôn là đèn lồng của ông phở"
       },
       {
         "id": "bon-gio",
         "plant": 15,
         "pay": 29,
-        "what": "chú phở dậy từ bốn giờ sáng nhìn ra trạm xe"
+        "what": "ông phở dậy từ bốn giờ sáng nhìn ra trạm xe"
       },
       {
         "id": "lau-roi",
         "plant": 16,
         "pay": 23,
-        "what": "hỏi quê, chú phở chỉ bảo chú ở đây lâu rồi"
+        "what": "hỏi quê, ông phở chỉ bảo ông ở đây lâu rồi"
       }
     ],
     "tint": "warm",
@@ -149,7 +154,7 @@
       "shots": [
         {
           "id": "hook",
-          "see": "Nhìn từ trên cao xuống trạm xe buýt: cô Tư cầm quả bóng, chú bán phở cầm đèn lồng, bé gái cầm bóng bay xanh, bác Lâm vẫy tay, đứng thành hàng chờ xe; bên phải thêm mấy người vẫy tay",
+          "see": "Nhìn từ trên cao xuống trạm xe buýt: cô Tư cầm quả bóng, ông bán phở cầm đèn lồng, bé gái cầm bóng bay xanh, bác Lâm vẫy tay, đứng thành hàng chờ xe; bên phải thêm mấy người vẫy tay",
           "cam": {
             "on": [
               40,
@@ -185,7 +190,28 @@
             },
             {
               "id": "be-mai",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.72,
+                  0.56,
+                  0.92
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.5
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair",
+                  "bangs"
+                ],
+                "kid": true
+              },
               "at": "bus",
               "off": [
                 -3.5,
@@ -282,10 +308,10 @@
     },
     {
       "beat": "luat",
-      "text": "Bác đưa thư mới chuyển về, được tặng *bóng bay*.",
+      "text": "Cô giáo mới chuyển về, được tặng *bóng bay*.",
       "shots": [
         {
-          "see": "Cận bác đưa thư áo xanh lá cầm quả bóng bay xanh, cười tít mắt, sau lưng là xe buýt",
+          "see": "Cận cô giáo mới áo xanh lá cầm quả bóng bay xanh, cười tít mắt, sau lưng là xe buýt",
           "cam": {
             "on": "dua-thu",
             "size": "close",
@@ -329,8 +355,8 @@
           "cam": {
             "on": "meo",
             "size": "close",
-            "az": -114,
-            "move": "push"
+            "az": -128,
+            "move": "pull"
           },
           "props": {
             "anim": {
@@ -349,8 +375,8 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -90,
-            "move": "pull"
+            "az": -135,
+            "move": "push"
           },
           "crowd": {
             "n": 6,
@@ -397,8 +423,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -60,
-            "move": "push"
+            "az": -116,
+            "move": "orbit-r"
           },
           "crowd": {
             "n": 18,
@@ -473,10 +499,10 @@
     },
     {
       "beat": "den",
-      "text": "Chỉ chú bán phở ra đón, đưa tôi *chiếc đèn lồng*.",
+      "text": "Chỉ ông bán phở ra đón, đưa tôi *chiếc đèn lồng*.",
       "shots": [
         {
-          "see": "Đêm, chú bán phở tạp dề bên trái đưa chiếc đèn lồng đỏ sáng cho Bi; Bi bên phải tròn mắt",
+          "see": "Đêm, ông bán phở tạp dề bên trái đưa chiếc đèn lồng đỏ sáng cho Bi; Bi bên phải tròn mắt",
           "cam": {
             "on": [
               38.2,
@@ -529,7 +555,7 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 100,
+            "az": 72,
             "move": "shake"
           },
           "crowd": {
@@ -695,10 +721,10 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Một: quà đầu tiên của người mới luôn là *đèn lồng* chú phở.",
+      "text": "Một: quà đầu tiên của người mới luôn là *đèn lồng* ông phở.",
       "shots": [
         {
-          "see": "Cận chú bán phở tạp dề đứng cạnh xe phở, tay cầm chiếc đèn lồng đỏ, cười hiền",
+          "see": "Cận ông bán phở tạp dề đứng cạnh xe phở, tay cầm chiếc đèn lồng đỏ, cười hiền",
           "cam": {
             "on": "chu-pho",
             "size": "close",
@@ -729,10 +755,10 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Hai: chú dậy từ *bốn giờ sáng*, nhìn ra trạm xe.",
+      "text": "Hai: ông dậy từ *bốn giờ sáng*, nhìn ra trạm xe.",
       "shots": [
         {
-          "see": "Đêm, chú bán phở đứng cạnh xe phở, nhìn về phía máy, phía trạm xe buýt",
+          "see": "Đêm, ông bán phở đứng cạnh xe phở, nhìn về phía máy, phía trạm xe buýt",
           "cam": {
             "on": "chu-pho",
             "size": "mid",
@@ -759,10 +785,10 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Ba: hỏi quê, chú chỉ cười: Chú ở đây *lâu rồi*.",
+      "text": "Ba: hỏi quê, ông chỉ cười: Ông ở đây *lâu rồi*.",
       "shots": [
         {
-          "see": "Cận chú bán phở gật đầu, cười hiền, sau lưng là xe phở",
+          "see": "Cận ông bán phở gật đầu, cười hiền, sau lưng là xe phở",
           "cam": {
             "on": "chu-pho",
             "size": "close",
@@ -975,10 +1001,10 @@
     },
     {
       "beat": "lat",
-      "text": "Tối đó tôi hỏi: Thế quà của chú, *ai tặng*?",
+      "text": "Tối đó tôi hỏi: Thế quà của ông, *ai tặng*?",
       "shots": [
         {
-          "see": "Tối, cạnh xe phở sáng đèn: chú bán phở bên trái, Bi bên phải ngước lên hỏi",
+          "see": "Tối, cạnh xe phở sáng đèn: ông bán phở bên trái, Bi bên phải ngước lên hỏi",
           "cam": {
             "on": [
               46,
@@ -1019,10 +1045,10 @@
     },
     {
       "beat": "lat",
-      "text": "Chú cười: Chưa ai. Chú tới *trước khi có luật*.",
+      "text": "Ông cười: Chưa ai. Ông tới *trước khi có luật*.",
       "shots": [
         {
-          "see": "Cận chú bán phở cười hiền trong đêm, ánh đèn xe phở sau lưng",
+          "see": "Cận ông bán phở cười hiền trong đêm, ánh đèn xe phở sau lưng",
           "cam": {
             "on": "chu-pho",
             "size": "close",
@@ -1049,10 +1075,10 @@
     },
     {
       "beat": "lat",
-      "text": "Hai mươi năm trước, chú tới lúc nửa đêm, *không quen ai*.",
+      "text": "Hai mươi năm trước, ông tới lúc nửa đêm, *không quen ai*.",
       "shots": [
         {
-          "see": "Ảnh cũ: chú bán phở thời trẻ áo xanh đứng một mình cạnh biển trạm xe buýt, phố vắng tanh",
+          "see": "Ảnh cũ: ông bán phở thời trẻ áo xanh đứng một mình cạnh biển trạm xe buýt, phố vắng tanh",
           "cam": {
             "on": "chu-tre",
             "size": "mid",
@@ -1098,10 +1124,10 @@
     },
     {
       "beat": "lat",
-      "text": "Chú đứng chờ ở trạm xe tới sáng, chẳng ai *hay biết*.",
+      "text": "Ông đứng chờ ở trạm xe tới sáng, chẳng ai *hay biết*.",
       "shots": [
         {
-          "see": "Ảnh cũ: cận chú thời trẻ áo xanh, mặt buồn, khoanh tay chờ",
+          "see": "Ảnh cũ: cận ông thời trẻ áo xanh, mặt buồn, khoanh tay chờ",
           "cam": {
             "on": "chu-tre",
             "size": "close",
@@ -1147,10 +1173,10 @@
     },
     {
       "beat": "lat",
-      "text": "Sáng ra, chú nấu phở mời *cả phố*, để làm quen.",
+      "text": "Sáng ra, ông nấu phở mời *cả phố*, để làm quen.",
       "shots": [
         {
-          "see": "Ảnh cũ: chú thời trẻ đứng cạnh xe phở, mọi người vây quanh cười vui",
+          "see": "Ảnh cũ: ông thời trẻ đứng cạnh xe phở, mọi người vây quanh cười vui",
           "cam": {
             "on": "chu-tre",
             "size": "mid",
@@ -1209,7 +1235,7 @@
     },
     {
       "beat": "lat",
-      "text": "Rồi chú xin đặt luật này, để không ai phải *một mình* như chú.",
+      "text": "Rồi ông xin đặt luật này, để không ai phải *một mình* như ông.",
       "shots": [
         {
           "see": "Cận bảng tin vàng: dòng chữ đổi thành ĐỂ KHÔNG AI MỘT MÌNH",
@@ -1259,7 +1285,7 @@
       "text": "Đèn lồng, là để người mới khỏi đứng *trong bóng tối*.",
       "shots": [
         {
-          "see": "Đêm, cận chú bán phở giơ chiếc đèn lồng đỏ sáng rực, mặt hiền",
+          "see": "Đêm, cận ông bán phở giơ chiếc đèn lồng đỏ sáng rực, mặt hiền",
           "cam": {
             "on": "chu-pho",
             "size": "close",
@@ -1291,10 +1317,10 @@
     },
     {
       "beat": "lat",
-      "text": "Còn bốn giờ sáng, là giờ chú *đón người mới*.",
+      "text": "Còn bốn giờ sáng, là giờ ông *đón người mới*.",
       "shots": [
         {
-          "see": "Đêm, chú bán phở cầm đèn lồng đứng cạnh xe phở, nhìn về phía máy, phía trạm xe",
+          "see": "Đêm, ông bán phở cầm đèn lồng đứng cạnh xe phở, nhìn về phía máy, phía trạm xe",
           "cam": {
             "on": "chu-pho",
             "size": "mid",
@@ -1397,10 +1423,10 @@
     },
     {
       "beat": "chot",
-      "text": "Chú phở vừa ra tới nơi, cả phố hô: *Chào người mới*!",
+      "text": "Ông phở vừa ra tới nơi, cả phố hô: *Chào người mới*!",
       "shots": [
         {
-          "see": "Đêm, chú bán phở đứng sững, hai tay giơ lên, mắt tròn xoe; bên phải mọi người quay về phía chú vẫy tay reo",
+          "see": "Đêm, ông bán phở đứng sững, hai tay giơ lên, mắt tròn xoe; bên phải mọi người quay về phía ông vẫy tay reo",
           "cam": {
             "on": "chu-pho",
             "size": "mid",
@@ -1478,10 +1504,10 @@
     },
     {
       "beat": "chot",
-      "text": "Chú phở cười, mà mắt *đỏ hoe*.",
+      "text": "Ông phở cười, mà mắt *đỏ hoe*.",
       "shots": [
         {
-          "see": "Rạng sáng, cận chú bán phở đưa tay quệt mắt, nước mắt mà miệng cười",
+          "see": "Rạng sáng, cận ông bán phở đưa tay quệt mắt, nước mắt mà miệng cười",
           "cam": {
             "on": "chu-pho",
             "size": "close",
@@ -1517,7 +1543,7 @@
       "shots": [
         {
           "id": "loop",
-          "see": "Như khung mở đầu: nhìn từ trên cao xuống trạm xe buýt lúc rạng sáng, cả hàng người cầm quà vẫy tay, chú bán phở đứng trước bánh sinh nhật cười",
+          "see": "Như khung mở đầu: nhìn từ trên cao xuống trạm xe buýt lúc rạng sáng, cả hàng người cầm quà vẫy tay, ông bán phở đứng trước bánh sinh nhật cười",
           "cam": {
             "on": [
               40,
@@ -1625,12 +1651,12 @@
     },
     {
       "line": 23,
-      "text": "CHƯA AI TẶNG CHÚ?"
+      "text": "CHƯA AI TẶNG ÔNG?"
     },
     {
       "line": 32,
       "text": "CHÀO NGƯỜI MỚI!"
     }
   ],
-  "different": "Luật tặng quà người mới hoá ra do chính người chưa từng được tặng quà đặt ra; cú lật là chú phở tới trước khi có luật, cách giải là cả phố coi chú là người mới."
+  "different": "Luật tặng quà người mới hoá ra do chính người chưa từng được tặng quà đặt ra; cú lật là ông phở tới trước khi có luật, cách giải là cả phố coi ông là người mới."
 }

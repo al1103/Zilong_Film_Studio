@@ -5,28 +5,33 @@
  "format": "town",
  "look": "town3d",
  "lang": "vi",
+ "series": {
+  "kind": "am-thanh",
+  "subject": "trống trường",
+  "lang": "vi"
+ },
  "fps": 30,
  "size": [
   1080,
   1920
  ],
  "hook": "SAU 5 GIỜ CẤM TRỐNG",
- "premise": "Thị trấn Gạch Hồng cấm đánh trống trường sau năm giờ chiều, vì sau năm giờ tiếng trống chỉ dành để báo cả phố có em bé vừa chào đời.",
+ "premise": "Thị trấn Gạch Hồng cấm đánh trống trường sau năm giờ chiều, vì sau năm giờ tiếng trống chỉ dành cho người muốn làm lành: ai đánh trống là sắp xin lỗi trước cả phố.",
  "town": {
   "rule": "Sau năm giờ chiều cấm đánh trống trường.",
   "frame": "Chiều cam, cái trống trường đỏ đứng im trước lớp học, đồng hồ bên cạnh chỉ năm giờ, biển SAU 5 GIỜ CẤM TRỐNG trên cột loa.",
   "gags": [
-   "năm giờ một phút ông bảo vệ đứng canh trống",
+   "năm giờ một phút bác bảo vệ đứng canh trống",
    "ông bán phở thôi gõ muôi vào nồi, chỉ vẫy tay rao",
    "cả phố vỗ tay thì vỗ khẽ như vỗ muỗi",
    "trẻ con đá bóng thì nhón chân đá thật nhẹ",
    "gà gáy to quá cũng bị nhắc nhỏ tiếng",
    "bác Lâm nói qua loa mà vặn nhỏ hết cỡ"
   ],
-  "exception": "Sau năm giờ, trống trường chỉ được đánh khi thị trấn có em bé chào đời.",
+  "exception": "Sau năm giờ, trống trường chỉ được đánh khi có người muốn làm lành với ai đó.",
   "cost": "Trống mà kêu sau năm giờ, cả thị trấn sẽ bỏ hết việc, chạy ra đường.",
-  "reveal": "Sau năm giờ, ông bảo vệ chỉ đánh trống khi bà đỡ gọi báo có em bé chào đời, để cả phố ra chào; bánh kem ở tiệm cô Tư là để sẵn cho em bé tiếp theo.",
-  "resolve": "Mẹ Na sinh em bé lúc ông bảo vệ đi vắng; Bi đánh trống sau năm giờ, điều bị cấm, và cả thị trấn ùa ra chào em bé.",
+  "reveal": "Sau năm giờ, ai muốn làm lành thì gọi bác bảo vệ mở cổng, đánh ba tiếng trống rồi xin lỗi trước cả phố; cả phố ra nghe để không ai phải xin lỗi một mình, và bánh kem ở tiệm cô Tư là bánh làm lành để ăn chung.",
+  "resolve": "Bi gọi bác bảo vệ mở cổng rồi tự đánh trống sau năm giờ, điều bị cấm, để xin lỗi cả phố vì hai lần trống sai; bác Lâm cũng xin lỗi lại, cả phố ăn chung bánh làm lành.",
   "seeds": [
    {
     "id": "banh-kem",
@@ -35,34 +40,34 @@
     "what": "tủ tiệm cô Tư lúc nào cũng có bánh kem mà chẳng ai mua"
    },
    {
-    "id": "so-dan",
+    "id": "so-lan",
     "plant": 14,
     "pay": 25,
-    "what": "bảng tin ghi số dân 2.411"
+    "what": "bảng tin ghi 2.411 lần, không nói lần gì"
    },
    {
     "id": "dien-thoai",
     "plant": 15,
     "pay": 23,
-    "what": "ông bảo vệ đêm nào cũng ôm điện thoại đứng gác trống"
+    "what": "bác bảo vệ đêm nào cũng ôm điện thoại, chờ ai đó gọi"
    }
   ],
   "tint": "warm",
-  "comment": "Nhà bạn đón em bé mới bằng cách nào?",
+  "comment": "Lần gần nhất bạn làm lành với ai là khi nào?",
   "stools": false,
   "sign": "SAU 5 GIỜ CẤM TRỐNG",
   "board": {
-   "head": "GẠCH HỒNG",
-   "count": "2.411 NGƯỜI",
-   "reveal": "CHÀO EM BÉ MỚI",
+   "head": "TRỐNG SAU 5 GIỜ",
+   "count": "2.411 LẦN",
+   "reveal": "LẦN LÀM LÀNH",
    "tick": [
-    "2.410 NGƯỜI",
-    "2.411 NGƯỜI"
+    "2.410 LẦN",
+    "2.411 LẦN"
    ],
    "spin": {
     "from": 2411,
     "to": 2412,
-    "suffix": " NGƯỜI"
+    "suffix": " LẦN"
    }
   },
   "things": [
@@ -188,10 +193,10 @@
   },
   {
    "beat": "luat",
-   "text": "Năm giờ một phút, ông bảo vệ đứng *canh* cái trống.",
+   "text": "Năm giờ một phút, bác bảo vệ đứng *canh* cái trống.",
    "shots": [
     {
-     "see": "Ông bảo vệ áo vàng đeo kính đứng khoanh tay cạnh trống trường, quay về máy, mặt nghiêm",
+     "see": "Bác bảo vệ áo vàng đeo kính đứng khoanh tay cạnh trống trường, quay về máy, mặt nghiêm",
      "cam": {
       "on": "bao-ve",
       "size": "mid",
@@ -225,8 +230,8 @@
      "cam": {
       "on": "pho-ong",
       "size": "mid",
-      "az": -70,
-      "move": "drift"
+      "az": -56,
+      "move": "orbit-l"
      },
      "light": "dusk",
      "actors": [
@@ -294,7 +299,27 @@
      "actors": [
       {
        "id": "ti",
-       "extra": "boy",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.65,
+         0.92
+        ],
+        "pants": [
+         0.25,
+         0.25,
+         0.3
+        ],
+        "hair": [
+         0.08,
+         0.06,
+         0.05
+        ],
+        "wear": [
+         "tuft"
+        ],
+        "kid": true
+       },
        "at": "square",
        "off": [
         6,
@@ -507,10 +532,10 @@
   },
   {
    "beat": "den",
-   "text": "Ông bảo vệ chạy tới, giơ tay: *Sau năm giờ*, cấm!",
+   "text": "Bác bảo vệ chạy tới, giơ tay: *Sau năm giờ*, cấm!",
    "shots": [
     {
-     "see": "Ông bảo vệ đeo kính chạy chéo về phía máy, mặt giận",
+     "see": "Bác bảo vệ đeo kính chạy chéo về phía máy, mặt giận",
      "cam": {
       "on": "bao-ve",
       "size": "mid",
@@ -538,7 +563,7 @@
      ]
     },
     {
-     "see": "Góc thấp ngước lên ông bảo vệ giơ tay hét, máy rung",
+     "see": "Góc thấp ngước lên bác bảo vệ giơ tay hét, máy rung",
      "cam": {
       "on": "bao-ve",
       "size": "low",
@@ -649,10 +674,10 @@
   },
   {
    "beat": "manh-moi",
-   "text": "Bảng tin ghi số dân: *hai nghìn bốn trăm mười một* người.",
+   "text": "Bảng tin ghi một con số: *hai nghìn bốn trăm mười một* lần.",
    "shots": [
     {
-     "see": "Bảng tin vàng: dòng đầu ghi GẠCH HỒNG, số đỏ 2.410 NGƯỜI đổi thành 2.411 NGƯỜI",
+     "see": "Bảng tin vàng: dòng đầu ghi TRỐNG SAU 5 GIỜ, số đỏ 2.410 LẦN đổi thành 2.411 LẦN (chưa nói lần gì)",
      "cam": {
       "on": "board",
       "size": "sign",
@@ -673,10 +698,10 @@
   },
   {
    "beat": "manh-moi",
-   "text": "Và đêm nào, ông bảo vệ cũng ôm khư khư *điện thoại*.",
+   "text": "Và đêm nào, bác bảo vệ cũng ôm khư khư *điện thoại*, chờ.",
    "shots": [
     {
-     "see": "Đêm, ông bảo vệ đứng cạnh trống trường, tay phải áp điện thoại lên tai, mắt mở to chờ đợi",
+     "see": "Đêm, bác bảo vệ đứng cạnh trống trường, tay phải áp điện thoại lên tai, mắt mở to chờ đợi",
      "cam": {
       "on": "bao-ve",
       "size": "mid",
@@ -871,10 +896,10 @@
   },
   {
    "beat": "lat",
-   "text": "Đêm đó, ông bảo vệ kể cho tôi *bí mật* của cái trống.",
+   "text": "Đêm đó, bác bảo vệ kể cho tôi *bí mật* của cái trống.",
    "shots": [
     {
-     "see": "Đêm, ông bảo vệ và Bi đứng cạnh trống trường dưới đèn, ông cúi xuống nói nhỏ",
+     "see": "Đêm, bác bảo vệ và Bi đứng cạnh trống trường dưới đèn, ông cúi xuống nói nhỏ",
      "cam": {
       "on": "bao-ve",
       "size": "mid",
@@ -915,7 +940,7 @@
    "text": "Sau năm giờ, trống chỉ đánh cho *một chuyện*.",
    "shots": [
     {
-     "see": "Đêm, cận mặt ông bảo vệ đeo kính, ánh đèn vàng, mỉm cười",
+     "see": "Đêm, cận mặt bác bảo vệ đeo kính, ánh đèn vàng, mỉm cười",
      "cam": {
       "on": "bao-ve",
       "size": "close",
@@ -942,10 +967,10 @@
   },
   {
    "beat": "lat",
-   "text": "Mỗi khi thị trấn có *em bé* chào đời.",
+   "text": "Khi có ai đó muốn *làm lành* với ai.",
    "shots": [
     {
-     "see": "Hồi tưởng ánh vàng: cả phố đứng trước trường vỗ tay rộn ràng, ai cũng cười",
+     "see": "Hồi tưởng ánh vàng: trước trường, hai người đứng giữa đám đông bắt tay nhau, cả phố vỗ tay rộn ràng",
      "cam": {
       "on": [
        -36,
@@ -975,10 +1000,10 @@
   },
   {
    "beat": "lat",
-   "text": "Bà đỡ gọi điện, ông đánh trống, cả phố ra *chào em bé*.",
+   "text": "Họ gọi bác mở cổng, đánh ba tiếng, rồi *xin lỗi* trước cả phố.",
    "shots": [
     {
-     "see": "Hồi tưởng: ông bảo vệ còn trẻ áp điện thoại lên tai, cười rạng rỡ, bên cạnh trống trường",
+     "see": "Hồi tưởng: bác bảo vệ áp điện thoại lên tai, gật đầu cười, bên cạnh trống trường",
      "cam": {
       "on": "bao-ve",
       "size": "close",
@@ -1010,7 +1035,7 @@
   },
   {
    "beat": "lat",
-   "text": "Bánh kem để sẵn, là cho *em bé* tiếp theo.",
+   "text": "Bánh kem để sẵn, là *bánh làm lành*, cả phố ăn chung.",
    "shots": [
     {
      "see": "Cận cái bánh kem hồng có nến, đèn ấm buổi tối",
@@ -1026,10 +1051,10 @@
   },
   {
    "beat": "lat",
-   "text": "Còn số dân, cứ mỗi tiếng trống lại *thêm một*.",
+   "text": "Bảng tin không đếm người. Bảng tin đếm *những lần làm lành*.",
    "shots": [
     {
-     "see": "Bảng tin vàng: dòng đầu đổi thành CHÀO EM BÉ MỚI, số đỏ 2.410 thành 2.411 NGƯỜI",
+     "see": "Bảng tin vàng: dòng đầu đổi thành LẦN LÀM LÀNH, số đỏ 2.410 thành 2.411 LẦN",
      "cam": {
       "on": "board",
       "size": "sign",
@@ -1051,32 +1076,28 @@
   },
   {
    "beat": "chot",
-   "text": "Đêm thứ Hai, Na chạy sang: mẹ Na vừa sinh *em bé*!",
+   "text": "Đêm thứ Hai, tôi nghĩ mãi về *hai lần* trống kêu sai.",
    "shots": [
     {
-     "see": "Đêm, Na áo mưa vàng chạy tới trước nhà Bi, quay về máy, mặt mừng rỡ",
+     "see": "Đêm, Bi ngồi một mình trên bậc thềm nhà, tay chống cằm, mặt suy nghĩ",
      "cam": {
-      "on": "na",
-      "size": "mid",
-      "az": 100,
-      "move": "push"
+      "on": "bi",
+      "size": "close",
+      "az": 110,
+      "move": "drift"
      },
      "light": "night",
      "actors": [
       {
-       "id": "na",
+       "id": "bi",
        "at": "steps",
        "off": [
-        4,
-        5
-       ],
-       "to": [
-        1,
-        2.6
+        0.4,
+        0.6
        ],
        "yaw": 100,
-       "do": "run",
-       "face": "happy"
+       "do": "chin",
+       "face": "sad"
       }
      ]
     }
@@ -1084,23 +1105,33 @@
   },
   {
    "beat": "chot",
-   "text": "Mà ông bảo vệ đi vắng, không ai *đánh trống*.",
+   "text": "Tôi gọi bác bảo vệ: cháu xin *mở cổng* trường.",
    "shots": [
     {
-     "see": "Đêm, trống trường đứng im trước lớp học tối, đồng hồ bên cạnh, không một bóng người",
+     "see": "Đêm, Bi đứng trên bậc thềm áp điện thoại lên tai, mặt quyết tâm, quay về máy",
      "cam": {
-      "on": [
-       -44,
-       14.2
-      ],
+      "on": "bi",
       "size": "mid",
-      "az": -90,
-      "move": "drift"
+      "az": 80,
+      "move": "push"
      },
      "light": "night",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "steps",
+       "off": [
+        0,
+        0.6
+       ],
+       "yaw": 90,
+       "do": "phone",
+       "face": "calm"
+      }
+     ],
      "props": {
-      "anim": {
-       "dong-ho": "spin"
+      "hold": {
+       "bi": "dien-thoai"
       }
      }
     }
@@ -1108,7 +1139,7 @@
   },
   {
    "beat": "chot",
-   "text": "Tôi chạy tới, đánh trống sau năm giờ: *điều bị cấm*.",
+   "text": "Tôi đánh trống sau năm giờ: *điều bị cấm*.",
    "shots": [
     {
      "see": "Đêm, Bi đứng bên phải trống trường, giơ cao tay phải sắp đánh xuống mặt trống, mặt quyết tâm, máy nhìn chéo thấy mặt",
@@ -1168,10 +1199,10 @@
   },
   {
    "beat": "chot",
-   "text": "Tùng, tùng, tùng! Cả phố ùa ra, lần này *đúng là* em bé.",
+   "text": "Tùng, tùng, tùng! Tôi xin lỗi cả phố. Bác Lâm *cười xoà*.",
    "shots": [
     {
-     "see": "Đêm, cả phố ùa ra trước trường vỗ tay reo hò, mặt rạng rỡ",
+     "see": "Đêm, cả phố ùa ra trước trường, đứng quanh trống lắng nghe, rồi vỗ tay rộn ràng",
      "cam": {
       "on": [
        -36,
@@ -1198,9 +1229,9 @@
      }
     },
     {
-     "see": "Đêm, cô Tư đứng cạnh bánh kem đã thắp nến trước tiệm, Na nhảy cẫng bên cạnh, cả hai quay về máy",
+     "see": "Đêm, bác Lâm cầm loa cúi đầu xin lỗi lại Bi trước bánh kem đã thắp nến, cô Tư cắt bánh, cả ba cười",
      "cam": {
-      "on": "co-tu",
+      "on": "bac-lam",
       "size": "mid",
       "az": -60,
       "move": "push"
@@ -1208,25 +1239,36 @@
      "light": "night",
      "actors": [
       {
-       "id": "co-tu",
+       "id": "bac-lam",
        "at": "shop",
        "off": [
         -5,
-        -4
+        -4.4
        ],
        "yaw": -60,
-       "do": "clap",
+       "do": "bow",
        "face": "happy"
       },
       {
-       "id": "na",
+       "id": "bi",
        "at": "shop",
        "off": [
         -3.4,
-        -5.2
+        -5.4
        ],
-       "yaw": -70,
-       "do": "dance",
+       "yaw": -80,
+       "do": "laugh",
+       "face": "happy"
+      },
+      {
+       "id": "co-tu",
+       "at": "shop",
+       "off": [
+        -1.6,
+        -3.6
+       ],
+       "yaw": -90,
+       "do": "clap",
        "face": "happy"
       }
      ]
@@ -1238,7 +1280,7 @@
    "text": "Bảng tin nhảy số: *hai nghìn bốn trăm mười hai*.",
    "shots": [
     {
-     "see": "Bảng tin vàng CHÀO EM BÉ MỚI: số đỏ nhảy từ 2.411 lên 2.412 NGƯỜI",
+     "see": "Bảng tin vàng LẦN LÀM LÀNH: số đỏ nhảy từ 2.411 lên 2.412 LẦN",
      "cam": {
       "on": "board",
       "size": "sign",
@@ -1260,7 +1302,7 @@
   },
   {
    "beat": "chot",
-   "text": "Ở thị trấn này, trống sau năm giờ là có *người mới*.",
+   "text": "Ở thị trấn này, trống sau năm giờ là để *làm lành*.",
    "shots": [
     {
      "id": "loop",
@@ -1307,9 +1349,9 @@
    "text": "MÈO ĐÁNH TRỐNG?"
   },
   {
-   "line": 27,
+   "line": 29,
    "text": "TÙNG! TÙNG! TÙNG!"
   }
  ],
- "different": "Luật cấm âm thanh hoá ra là để dành âm thanh: tiếng trống sau năm giờ là lời báo tin vui riêng của thị trấn, và cú giải là chính đứa trẻ bị mắng vì gõ trống được đánh trống đúng lúc."
+ "different": "Luật cấm âm thanh hoá ra là để dành âm thanh: tiếng trống sau năm giờ là lời xin lỗi trước cả phố, và cú giải là chính đứa trẻ hai lần làm trống kêu sai được đánh trống đúng lúc để làm lành."
 }

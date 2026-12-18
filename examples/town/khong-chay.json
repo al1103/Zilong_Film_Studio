@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "di-lai",
+    "subject": "chạy",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -16,7 +21,7 @@
     "rule": "Không ai được chạy.",
     "frame": "Quảng trường đông người ai cũng đi nhón chân thật chậm, chuông đồng treo trên giá gỗ, biển CẤM CHẠY dưới loa phường.",
     "gags": [
-      "bác đưa thư đi nhón chân, thư tới chậm một tuần",
+      "chú đưa thư đi nhón chân, thư tới chậm một tuần",
       "xe buýt không được chạy nên người ta kéo đi",
       "trẻ con chơi đuổi bắt bằng cách đi thật chậm",
       "bóng lăn đi, cả đội đi bộ theo",
@@ -164,8 +169,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -60,
-            "move": "push"
+            "az": -32,
+            "move": "drift"
           },
           "crowd": {
             "n": 24,
@@ -200,10 +205,10 @@
     },
     {
       "beat": "luat",
-      "text": "Bác đưa thư đi *nhón chân*, thư tới chậm một tuần.",
+      "text": "Chú đưa thư đi *nhón chân*, thư tới chậm một tuần.",
       "shots": [
         {
-          "see": "Bác đưa thư áo xanh lá đi nhón chân về phía máy, tay cầm lá thư trắng, mặt rất tập trung",
+          "see": "Chú đưa thư áo xanh lá đi nhón chân về phía máy, tay cầm lá thư trắng, mặt rất tập trung",
           "cam": {
             "on": "buu-ta",
             "size": "mid",
@@ -461,8 +466,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 30,
-            "move": "orbit-r"
+            "az": 72,
+            "move": "drift"
           },
           "crowd": {
             "n": 22,
@@ -493,7 +498,27 @@
           "actors": [
             {
               "id": "com",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.52,
+                  0.62
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ],
+                "kid": true
+              },
               "at": "bus",
               "off": [
                 -9,
@@ -550,7 +575,27 @@
           "actors": [
             {
               "id": "com",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.52,
+                  0.62
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ],
+                "kid": true
+              },
               "at": "bus",
               "off": [
                 -9,
@@ -609,7 +654,27 @@
           "actors": [
             {
               "id": "com",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.52,
+                  0.62
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ],
+                "kid": true
+              },
               "at": "bus",
               "off": [
                 -13,
@@ -811,10 +876,10 @@
     },
     {
       "beat": "cai-gia",
-      "text": "Thứ Năm, bác đưa thư làm *rơi lá thư*.",
+      "text": "Thứ Năm, chú đưa thư làm *rơi lá thư*.",
       "shots": [
         {
-          "see": "Lá thư trắng rơi khỏi tay bác đưa thư, bác giật mình nhìn xuống",
+          "see": "Lá thư trắng rơi khỏi tay chú đưa thư, chú giật mình nhìn xuống",
           "cam": {
             "on": "buu-ta",
             "size": "mid",
@@ -851,7 +916,7 @@
       "text": "Gió thổi, bác quên luật, *chạy theo*.",
       "shots": [
         {
-          "see": "Bác đưa thư chạy về phía máy đuổi theo lá thư đang bay, mặt hốt hoảng",
+          "see": "Chú đưa thư chạy về phía máy đuổi theo lá thư đang bay, mặt hốt hoảng",
           "cam": {
             "on": "buu-ta",
             "size": "mid",
@@ -918,7 +983,7 @@
           ]
         },
         {
-          "see": "Bác đưa thư đứng sững một chân trên phố, mồ hôi ròng ròng, mặt mếu",
+          "see": "Chú đưa thư đứng sững một chân trên phố, mồ hôi ròng ròng, mặt mếu",
           "cam": {
             "on": "buu-ta",
             "size": "close",
@@ -947,7 +1012,7 @@
       "text": "Lá thư bay qua *ba con phố*.",
       "shots": [
         {
-          "see": "Lá thư trắng bay lượn đi xa trên phố lát gạch hồng, bác đưa thư đứng im phía sau",
+          "see": "Lá thư trắng bay lượn đi xa trên phố lát gạch hồng, chú đưa thư đứng im phía sau",
           "cam": {
             "on": "buu-ta",
             "size": "mid",
@@ -1329,7 +1394,27 @@
             },
             {
               "id": "com",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.52,
+                  0.62
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ],
+                "kid": true
+              },
               "at": "square",
               "off": [
                 -15.6,
@@ -1363,7 +1448,27 @@
           "actors": [
             {
               "id": "com",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.52,
+                  0.62
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ],
+                "kid": true
+              },
               "at": "square",
               "off": [
                 6,
@@ -1609,7 +1714,27 @@
             },
             {
               "id": "com",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.52,
+                  0.62
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "longhair"
+                ],
+                "kid": true
+              },
               "at": "gate",
               "off": [
                 -11.2,
@@ -1653,8 +1778,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -60,
-            "move": "push"
+            "az": -88,
+            "move": "drift"
           },
           "crowd": {
             "n": 24,

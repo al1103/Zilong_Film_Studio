@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "gio-giac",
+    "subject": "nhìn trời",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -17,7 +22,7 @@
     "frame": "Quảng trường ban đêm, dây đèn trên cây đa sáng, cả phố đứng ngửa cổ nhìn lên trời, đồng hồ chỉ 8 giờ.",
     "gags": [
       "ông bán phở đang chan nước cũng ngửa cổ",
-      "xe buýt đỗ lại, tài xế ngước nhìn qua kính",
+      "xe buýt đỗ lại, bác tài ngước nhìn qua kính",
       "con mèo trên bậc thềm cũng ngẩng đầu",
       "bác Lâm đếm từng giây trên loa",
       "chú đưa thư hắt hơi cúi đầu, phải đứng tới chín giờ",
@@ -329,7 +334,26 @@
           "actors": [
             {
               "id": "ong-cu",
-              "extra": "old-man",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.72,
+                  0.88
+                ],
+                "pants": [
+                  0.3,
+                  0.28,
+                  0.25
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "square",
               "off": [
                 -4,
@@ -836,8 +860,8 @@
           "cam": {
             "on": "na",
             "size": "mid",
-            "az": 75,
-            "move": "push"
+            "az": 61,
+            "move": "pull"
           },
           "actors": [
             {
@@ -1218,8 +1242,8 @@
           "cam": {
             "on": "co-tu",
             "size": "mid",
-            "az": -80,
-            "move": "push"
+            "az": -94,
+            "move": "pull"
           },
           "actors": [
             {
@@ -1446,8 +1470,8 @@
           "cam": {
             "on": "bi",
             "size": "close",
-            "az": 85,
-            "move": "push"
+            "az": 99,
+            "move": "pull"
           },
           "light": "night",
           "actors": [

@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "tay trái",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -26,7 +31,7 @@
     "exception": "Bi mới tới, theo thói quen nhặt bằng tay phải.",
     "cost": "Ai nhặt bằng tay phải, cả thị trấn phải ăn bằng tay trái nguyên tuần.",
     "reveal": "Sinh nhật năm tuổi, Na làm rơi bánh, nhặt bằng tay trái và bị bạn cười; hôm sau cả thị trấn chuyển sang tay trái để Na không thấy mình khác ai.",
-    "resolve": "Na tự làm rơi cây kem rồi nhặt bằng tay phải, điều bị cấm, và nói tay nào cũng được; cả thị trấn vỗ bằng hai tay.",
+    "resolve": "Na tự làm rơi cây kem rồi nhặt bằng tay phải, điều bị cấm, và nói tay nào cũng được; cả thị trấn giơ hai tay lên reo.",
     "seeds": [
       {
         "id": "na-kheo",
@@ -263,7 +268,7 @@
             "on": "school",
             "size": "mid",
             "az": -104,
-            "move": "pull"
+            "move": "orbit-r"
           },
           "crowd": {
             "n": 6,
@@ -376,7 +381,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -74,
+            "az": -88,
             "move": "shake"
           },
           "props": {
@@ -827,8 +832,8 @@
           "cam": {
             "on": "co-tu",
             "size": "mid",
-            "az": -50,
-            "move": "drift"
+            "az": -78,
+            "move": "orbit-r"
           },
           "actors": [
             {
@@ -1094,7 +1099,33 @@
           "actors": [
             {
               "id": "be-na",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
               "at": "square",
               "off": [
                 -3.8,
@@ -1144,7 +1175,33 @@
           "actors": [
             {
               "id": "be-na",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
               "at": "square",
               "off": [
                 -3.8,
@@ -1194,7 +1251,33 @@
           "actors": [
             {
               "id": "be-na",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
               "at": "square",
               "off": [
                 -3.8,
@@ -1242,7 +1325,33 @@
           "actors": [
             {
               "id": "be-na",
-              "extra": "girl",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
               "at": "square",
               "off": [
                 0,
@@ -1418,10 +1527,10 @@
     },
     {
       "beat": "chot",
-      "text": "Cả thị trấn vỗ tay, lần này *bằng hai tay*.",
+      "text": "Cả thị trấn giơ *hai tay* lên reo.",
       "shots": [
         {
-          "see": "Cả quảng trường vỗ tay quanh Na, bác Lâm cười rưng rưng, băng rôn TAY NÀO CŨNG ĐƯỢC",
+          "see": "Cả quảng trường giơ hai tay reo quanh Na, bác Lâm cười rưng rưng, băng rôn TAY NÀO CŨNG ĐƯỢC",
           "cam": {
             "on": "square",
             "size": "wide",
@@ -1448,7 +1557,7 @@
                 -6.6
               ],
               "yaw": -100,
-              "do": "clap",
+              "do": "hold-high",
               "face": "happy"
             }
           ],
@@ -1459,7 +1568,7 @@
               12,
               17
             ],
-            "do": "clap",
+            "do": "hold-high",
             "look": "na",
             "face": "happy",
             "seed": 12

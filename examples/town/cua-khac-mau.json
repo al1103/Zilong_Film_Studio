@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "màu cửa",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -386,7 +391,26 @@
             },
             {
               "id": "hang-xom-2",
-              "extra": "cook",
+              "extra": {
+                "shirt": [
+                  0.9,
+                  0.75,
+                  0.4
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
               "at": "steps",
               "off": [
                 -6,
@@ -515,39 +539,15 @@
         {
           "see": "Một bà cụ tóc bạc búi, áo tím, đi tới trước bậc thềm và cánh cửa tím nhà Bi, mặt thản nhiên",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 70,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 3,
@@ -725,41 +725,17 @@
       "text": "Bà Sáu không gọi tên ai, chỉ gọi: Chào cháu *Cửa Vàng*!",
       "shots": [
         {
-          "see": "Bà Sáu áo tím đứng trước cửa vàng, vẫy tay chào một cậu bé áo trắng đứng bên phải, cười hiền",
+          "see": "Bà Sáu áo nâu đứng trước cửa vàng, vẫy tay chào một cậu bé áo trắng đứng bên phải, cười hiền",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 100,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 3.4,
@@ -852,39 +828,15 @@
         {
           "see": "Bà Sáu đứng trước bậc thềm nhà Bi, cánh cửa tím sau lưng, bà cười tươi vẫy tay",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 90,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 0.6,
@@ -913,7 +865,7 @@
         {
           "see": "Ban đêm, bà Sáu đứng trước cánh cửa tím nhà mình, nghiêng người giơ tay gõ cửa, mặt bối rối",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 60,
             "move": "push"
@@ -921,32 +873,8 @@
           "light": "night",
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 -11.6,
@@ -988,32 +916,8 @@
           "light": "night",
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 -10,
@@ -1101,7 +1005,7 @@
         {
           "see": "Hồi tưởng màu nâu vàng: bà Sáu đứng giữa quảng trường, nhìn quanh, tay nắm chặt, mặt lạc lõng",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "close",
             "az": -60,
             "move": "push"
@@ -1109,32 +1013,8 @@
           "light": "flash",
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "square",
               "off": [
                 -10,
@@ -1155,7 +1035,7 @@
         {
           "see": "Hồi tưởng màu nâu vàng: bà Sáu đứng trước cánh cửa tím nhà mình, quay ra mỉm cười, tay đặt lên ngực",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 60,
             "move": "push"
@@ -1163,32 +1043,8 @@
           "light": "flash",
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 -11.6,
@@ -1317,32 +1173,8 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 -0.8,
@@ -1382,7 +1214,7 @@
         {
           "see": "Ban đêm, Bi và bà Sáu đứng trước cánh cửa tím nhà bà, bà vỗ vai Bi, cả hai cười",
           "cam": {
-            "on": "ba-sau",
+            "on": "sau",
             "size": "mid",
             "az": 60,
             "move": "push"
@@ -1390,32 +1222,8 @@
           "light": "night",
           "actors": [
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 -12.6,
@@ -1501,32 +1309,8 @@
               "face": "happy"
             },
             {
-              "id": "ba-sau",
-              "extra": {
-                "shirt": [
-                  0.62,
-                  0.42,
-                  0.78
-                ],
-                "pants": [
-                  0.2,
-                  0.18,
-                  0.25
-                ],
-                "skin": [
-                  0.92,
-                  0.74,
-                  0.6
-                ],
-                "hair": [
-                  0.86,
-                  0.86,
-                  0.86
-                ],
-                "wear": [
-                  "bun"
-                ]
-              },
+              "id": "sau",
+              "extra": "granny",
               "at": "steps",
               "off": [
                 -13.4,

@@ -5,13 +5,18 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "gio-giac",
+    "subject": "đếm buổi sáng",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
     1920
   ],
   "hook": "ĐẾM ĐẾN MƯỜI",
-  "premise": "Ở thị trấn Gạch Hồng, sáu giờ sáng nào cả thị trấn cũng đứng ở quảng trường đếm to đến mười, vì sáu mươi năm trước có một cậu bé sợ bóng tối mà mẹ phải đi làm xa.",
+  "premise": "Ở thị trấn Gạch Hồng, sáu giờ sáng nào cả thị trấn cũng hô đếm đến mười, vì thị trấn có mười dãy nhà: dãy nào dậy đủ và khoẻ thì hô số của mình, đủ mười tiếng là cả thị trấn bình an.",
   "town": {
     "rule": "Mỗi sáng, cả thị trấn đếm đến mười.",
     "frame": "Sáu giờ sáng, cả thị trấn đứng kín quảng trường quanh cây đa, há miệng hô cùng một lúc.",
@@ -25,20 +30,20 @@
     ],
     "exception": "Em bé chưa biết đếm được giơ ngón tay thay cho tiếng hô.",
     "cost": "Ai đếm lệch, sáng hôm đó mặt trời sẽ mọc muộn.",
-    "reveal": "Sáu mươi năm trước, cậu bé Lâm sợ bóng tối, sáng nào mẹ cũng đếm đến mười cùng cậu cho trời sáng; mẹ phải lên thành phố làm việc, cả thị trấn ra đếm thay mẹ. Đèn lồng bác xách là của mẹ.",
-    "resolve": "Sáng trời nhiều mây, đếm đến mười trời vẫn tối; Bi đếm quá mười, điều bị cấm, cả thị trấn đếm theo tới mười lăm thì mặt trời ló.",
+    "reveal": "Gạch Hồng có mười dãy nhà. Sáng nào, dãy nào dậy đủ và khoẻ thì hô số của dãy mình; bác Lâm nghe đủ mười tiếng thì ghi vào sổ, thiếu một tiếng thì cả thị trấn kéo tới gõ cửa dãy đó. Đếm lệch, bác không biết dãy nào cần giúp. Mà nhà Bi mới dọn tới, chưa thuộc dãy nào.",
+    "resolve": "Đếm đủ mười mà bác Lâm vẫn nhíu mày; Bi hô MƯỜI MỘT, điều bị cấm, cho nhà mình; Na và cả thị trấn hô theo, bác Lâm ghi thêm dãy mười một vào sổ.",
     "seeds": [
       {
-        "id": "nhin-troi",
+        "id": "cua-so",
         "plant": 12,
-        "pay": 23,
-        "what": "bác Lâm đếm mà mắt luôn nhìn lên trời"
+        "pay": 22,
+        "what": "bác Lâm đếm mà mắt nhìn khắp các dãy cửa sổ"
       },
       {
-        "id": "den-long",
+        "id": "so",
         "plant": 13,
-        "pay": 27,
-        "what": "giữa ban ngày bác Lâm vẫn xách đèn lồng"
+        "pay": 25,
+        "what": "bác Lâm ôm cuốn sổ dày, đếm xong là ghi"
       },
       {
         "id": "bang-tin",
@@ -54,24 +59,13 @@
     "board": {
       "head": "SÁNG ĐẾM ĐẾN MƯỜI",
       "count": "21.900 SÁNG",
-      "reveal": "ĐẾM THAY MẸ",
+      "reveal": "ĐỦ MƯỜI TIẾNG",
       "tick": [
         "21.899 SÁNG",
         "21.900 SÁNG"
       ]
     },
     "things": [
-      {
-        "id": "den-long",
-        "kind": "lantern",
-        "at": "square",
-        "off": [
-          4,
-          -7
-        ],
-        "scale": 1.6,
-        "hidden": true
-      },
       {
         "id": "dong-ho",
         "kind": "clock",
@@ -91,6 +85,22 @@
           1.4
         ],
         "scale": 1.4
+      },
+      {
+        "id": "so",
+        "kind": "book",
+        "at": "square",
+        "off": [
+          4,
+          -7
+        ],
+        "scale": 1.3,
+        "hidden": true,
+        "color": [
+          0.55,
+          0.3,
+          0.2
+        ]
       }
     ]
   },
@@ -518,7 +528,7 @@
     },
     {
       "beat": "den",
-      "text": "Bà Sáu lắc đầu: *tại cháu* đấy.",
+      "text": "Bà Sáu lắc đầu, bảo tôi: *tại cháu* đấy.",
       "shots": [
         {
           "see": "Trời xám, bà Sáu đứng trước ghế đá lắc đầu, Bi cúi mặt buồn bên cạnh, cả hai quay về máy",
@@ -559,10 +569,10 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Rồi tôi để ý: bác Lâm đếm, mắt luôn nhìn *lên trời*.",
+      "text": "Rồi tôi để ý: bác Lâm đếm, mắt nhìn khắp *các dãy cửa sổ*.",
       "shots": [
         {
-          "see": "Rạng sáng, cận bác Lâm tóc bạc ngửa mặt nhìn lên trời, miệng mấp máy đếm",
+          "see": "Rạng sáng, cận bác Lâm tóc bạc ngước nhìn lên các dãy cửa sổ quanh quảng trường, miệng mấp máy đếm",
           "cam": {
             "on": "bac-lam",
             "size": "close",
@@ -588,10 +598,10 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Giữa ban ngày, bác vẫn xách *đèn lồng*.",
+      "text": "Đếm xong, bác ghi ngay vào *cuốn sổ* dày cộp.",
       "shots": [
         {
-          "see": "Trời nắng, bác Lâm đi trên quảng trường, tay phải xách chiếc đèn lồng đỏ, quay về máy",
+          "see": "Trời nắng, bác Lâm đi trên quảng trường, tay ôm cuốn sổ bìa nâu dày cộp, quay về máy",
           "cam": {
             "on": "bac-lam",
             "size": "mid",
@@ -617,7 +627,7 @@
           ],
           "props": {
             "hold": {
-              "bac-lam": "den-long"
+              "bac-lam": "so"
             }
           }
         }
@@ -692,7 +702,7 @@
     },
     {
       "beat": "cai-gia",
-      "text": "Cả thị trấn mới đếm tới *ba*, cô đã về tới nhà.",
+      "text": "Cả thị trấn mới đếm tới *ba*, cô đã đi về tới nhà.",
       "shots": [
         {
           "see": "Cô Tư thong thả đi về phía máy, rời quảng trường; phía sau mọi người vẫn há miệng đếm, quay đầu nhìn theo cô",
@@ -761,7 +771,7 @@
     },
     {
       "beat": "cai-gia",
-      "text": "Cô Tư phải đi gõ cửa, xin lỗi *từng nhà một*.",
+      "text": "Cô Tư phải đi gõ cửa, cúi đầu xin lỗi *từng nhà một*.",
       "shots": [
         {
           "see": "Trời xám, cô Tư cúi chào trước cửa một ngôi nhà, mặt đỏ ngượng, quay nghiêng về máy",
@@ -790,10 +800,10 @@
     },
     {
       "beat": "cai-gia",
-      "text": "Còn bác Lâm, cả buổi sáng ngồi ôm *đèn lồng*, chẳng nói gì.",
+      "text": "Còn bác Lâm, cả buổi sáng ngồi lật *cuốn sổ*, chẳng nói gì.",
       "shots": [
         {
-          "see": "Trời xám, bác Lâm ngồi trên bậc thềm nhà ống, ôm đèn lồng đỏ trước ngực, mặt lo lắng, quay về máy",
+          "see": "Trời xám, bác Lâm ngồi trên bậc thềm nhà ống, ôm cuốn sổ bìa nâu trước ngực, mặt lo lắng, quay về máy",
           "cam": {
             "on": "bac-lam",
             "size": "close",
@@ -816,7 +826,7 @@
           ],
           "props": {
             "hold": {
-              "bac-lam": "den-long"
+              "bac-lam": "so"
             }
           }
         }
@@ -827,7 +837,7 @@
       "text": "Tôi ngồi xuống cạnh bác, hỏi: sao phải đếm *đến mười*?",
       "shots": [
         {
-          "see": "Bi và bác Lâm ngồi cạnh nhau trên bậc thềm, cùng quay về máy, Bi nghiêng đầu hỏi",
+          "see": "Bi và bác Lâm ngồi cạnh nhau trên bậc thềm, bác ôm cuốn sổ, cùng quay về máy, Bi nghiêng đầu hỏi",
           "cam": {
             "on": "steps",
             "size": "mid",
@@ -861,7 +871,7 @@
           ],
           "props": {
             "hold": {
-              "bac-lam": "den-long"
+              "bac-lam": "so"
             }
           }
         }
@@ -869,10 +879,10 @@
     },
     {
       "beat": "lat",
-      "text": "Bác kể: hồi bé, bác *sợ bóng tối* lắm.",
+      "text": "Bác chỉ ra phố: Gạch Hồng có *mười dãy nhà*.",
       "shots": [
         {
-          "see": "Cận bác Lâm ngồi trên bậc thềm, quay về máy, mỉm cười ngượng nghịu, tay ôm đèn lồng",
+          "see": "Cận bác Lâm ngồi trên bậc thềm, quay về máy, một tay chỉ ra phía các dãy nhà, tay kia ôm cuốn sổ",
           "cam": {
             "on": "bac-lam",
             "size": "close",
@@ -889,47 +899,13 @@
                 0.6
               ],
               "yaw": 95,
-              "do": "sit",
-              "face": "blush"
-            }
-          ],
-          "props": {
-            "hold": {
-              "bac-lam": "den-long"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "beat": "lat",
-      "text": "Sáng nào mẹ bác cũng dắt bác ra gốc đa, *đếm đến mười*.",
-      "shots": [
-        {
-          "see": "Cận bác Lâm ngồi trên bậc thềm ôm đèn lồng đỏ, quay về máy, mắt nhìn xa",
-          "cam": {
-            "on": "bac-lam",
-            "size": "close",
-            "az": 80,
-            "move": "push"
-          },
-          "light": "night",
-          "actors": [
-            {
-              "id": "bac-lam",
-              "at": "steps",
-              "off": [
-                1.2,
-                0.6
-              ],
-              "yaw": 90,
-              "do": "sit",
+              "do": "point",
               "face": "calm"
             }
           ],
           "props": {
             "hold": {
-              "bac-lam": "den-long"
+              "bac-lam": "so"
             }
           }
         }
@@ -937,7 +913,36 @@
     },
     {
       "beat": "lat",
-      "text": "Đếm tới mười là trời *vừa sáng*.",
+      "text": "Dãy nào dậy đủ, khoẻ cả, thì hô *số của dãy*.",
+      "shots": [
+        {
+          "see": "Rạng sáng: trước một dãy nhà ống, mấy gia đình đứng ở bậc cửa giơ tay hô cùng lúc, quay về máy",
+          "cam": {
+            "on": "pho",
+            "size": "mid",
+            "az": -100,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 7,
+            "place": "pho",
+            "box": [
+              -5,
+              -4,
+              5,
+              -1
+            ],
+            "do": "shout",
+            "face": "happy",
+            "seed": 21
+          },
+          "light": "dusk"
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Đủ mười tiếng hô, là *cả thị trấn* bình an.",
       "shots": [
         {
           "see": "Trời bừng sáng, toàn cảnh cây đa giữa quảng trường, nắng vàng tràn xuống",
@@ -959,38 +964,55 @@
     },
     {
       "beat": "lat",
-      "text": "Rồi mẹ bác phải lên *thành phố* làm việc.",
+      "text": "Thiếu một tiếng, cả thị trấn kéo tới *gõ cửa* dãy đó.",
       "shots": [
         {
-          "see": "Bác Lâm đứng trước cổng thị trấn, quay về máy, tay vẫy, mặt buồn; sau lưng là con đường đất ra xa",
+          "see": "Một nhóm người đi nhanh về phía một dãy nhà, bác Lâm đi đầu giơ tay gõ cửa, mặt lo lắng mà ân cần",
           "cam": {
             "on": "bac-lam",
             "size": "mid",
-            "az": 180,
+            "az": -140,
             "move": "pull"
           },
           "actors": [
             {
               "id": "bac-lam",
-              "at": "gate",
+              "at": "cafe",
               "off": [
-                -4,
-                0
+                -3,
+                4
               ],
-              "yaw": 180,
-              "do": "wave",
-              "face": "sad"
+              "to": [
+                -1,
+                1.5
+              ],
+              "yaw": -90,
+              "do": "walk",
+              "face": "calm"
             }
-          ]
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "cafe",
+            "box": [
+              -7,
+              4,
+              -3,
+              8
+            ],
+            "do": "walk",
+            "face": "calm",
+            "seed": 24
+          }
         }
       ]
     },
     {
       "beat": "lat",
-      "text": "Sáng hôm sau, cả thị trấn ra đứng cạnh, *đếm thay mẹ*.",
+      "text": "Sổ của bác ghi *từng sáng* đủ mười tiếng.",
       "shots": [
         {
-          "see": "Bác Lâm đứng trước cây đa, mọi người quây quanh, đặt tay lên vai bác, cùng quay về máy hô",
+          "see": "Bác Lâm đứng trước cây đa lật cuốn sổ dày, mọi người quây quanh, cùng quay về máy hô",
           "cam": {
             "on": "bac-lam",
             "size": "mid",
@@ -1006,7 +1028,7 @@
                 -6
               ],
               "yaw": -90,
-              "do": "stand",
+              "do": "hold",
               "face": "happy"
             },
             {
@@ -1034,16 +1056,21 @@
             "do": "shout",
             "face": "happy",
             "seed": 5
+          },
+          "props": {
+            "hold": {
+              "bac-lam": "so"
+            }
           }
         }
       ]
     },
     {
       "beat": "lat",
-      "text": "Bảng tin không đếm ngày. Bảng tin đếm *những lần đếm thay*.",
+      "text": "Bảng tin không đếm ngày. Bảng tin đếm *những sáng đủ mười*.",
       "shots": [
         {
-          "see": "Bảng tin vàng: dòng đầu đổi thành ĐẾM THAY MẸ, số đỏ 21.900 SÁNG",
+          "see": "Bảng tin vàng: dòng đầu đổi thành ĐỦ MƯỜI TIẾNG, số đỏ 21.900 SÁNG",
           "cam": {
             "on": "board",
             "size": "sign",
@@ -1064,10 +1091,10 @@
     },
     {
       "beat": "lat",
-      "text": "Đèn lồng là của mẹ. Bác già rồi, vẫn *mang theo*.",
+      "text": "Mặt trời chẳng liên quan. Đếm lệch, bác *lo* cả sáng.",
       "shots": [
         {
-          "see": "Cận bác Lâm ôm đèn lồng đỏ, quay về máy, cười hiền",
+          "see": "Cận bác Lâm ôm cuốn sổ, quay về máy, cười hiền mà vẫn hơi lo",
           "cam": {
             "on": "bac-lam",
             "size": "close",
@@ -1089,7 +1116,7 @@
           ],
           "props": {
             "hold": {
-              "bac-lam": "den-long"
+              "bac-lam": "so"
             }
           }
         }
@@ -1097,21 +1124,27 @@
     },
     {
       "beat": "lat",
-      "text": "Mà loa báo: sáng mai, trời *nhiều mây*.",
+      "text": "Mà nhà tôi mới dọn tới cuối phố, chưa thuộc *dãy nào*.",
       "shots": [
         {
-          "see": "Cận hai phễu loa trên cột, trời xám",
+          "see": "Ngôi nhà ống của Bi đứng lẻ ở cuối phố, cửa sổ còn dán băng keo dọn nhà, Bi ngồi bậc thềm nhìn về máy",
           "cam": {
-            "on": "loa",
-            "size": "sign",
-            "az": -90,
-            "move": "push"
+            "on": "steps",
+            "size": "wide",
+            "az": 110,
+            "move": "pull"
           },
-          "light": "night",
-          "sfx": [
+          "actors": [
             {
-              "kind": "beep",
-              "at": 0.2
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 100,
+              "do": "chin",
+              "face": "calm"
             }
           ]
         }
@@ -1119,17 +1152,17 @@
     },
     {
       "beat": "chot",
-      "text": "Sáng đó, đếm đến mười, trời vẫn *tối om*.",
+      "text": "Sáng đó, đếm đủ mười, mà bác Lâm vẫn *nhíu mày*.",
       "shots": [
         {
-          "see": "Từ trên cao: quảng trường tối, người đứng kín quanh cây đa, im phăng phắc",
+          "see": "Từ trên cao: quảng trường rạng sáng, người đứng kín quanh cây đa, im phăng phắc chờ",
           "cam": {
             "on": "square",
             "size": "top",
             "az": -90,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "crowd": {
             "n": 22,
             "place": "square",
@@ -1146,17 +1179,17 @@
     },
     {
       "beat": "chot",
-      "text": "Bác Lâm siết đèn lồng. Tôi hét: *MƯỜI MỘT!*",
+      "text": "Bác lật sổ. Tôi hét thật to: *MƯỜI MỘT!*",
       "shots": [
         {
-          "see": "Trời tối, bác Lâm ôm đèn lồng, mặt lo; Bi đứng cạnh, quay về máy, há miệng hét",
+          "see": "Rạng sáng, bác Lâm ôm cuốn sổ, mặt lo; Bi đứng cạnh, quay về máy, há miệng hét",
           "cam": {
             "on": "bi",
             "size": "mid",
             "az": -90,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "bac-lam",
@@ -1183,7 +1216,7 @@
           ],
           "props": {
             "hold": {
-              "bac-lam": "den-long"
+              "bac-lam": "so"
             }
           }
         }
@@ -1191,7 +1224,7 @@
     },
     {
       "beat": "chot",
-      "text": "Đếm quá mười là cấm. Nhưng Na hô theo: *mười hai!*",
+      "text": "Đếm quá mười là cấm. Nhưng Na hô theo: *mười một!*",
       "shots": [
         {
           "see": "Trời tối, cận Na áo mưa vàng, quay về máy, hai tay giơ cao hô",
@@ -1201,7 +1234,7 @@
             "az": -80,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "na",
@@ -1220,15 +1253,15 @@
     },
     {
       "beat": "chot",
-      "text": "Rồi cả thị trấn hô theo. *Mười ba, mười bốn*...",
+      "text": "Rồi cả thị trấn hô theo: *Mười một!*",
       "shots": [
         {
-          "see": "Trời tối dần sáng, đám đông kín quảng trường đồng loạt giơ tay hô to, máy vòng quanh",
+          "see": "Rạng sáng, đám đông kín quảng trường đồng loạt giơ tay hô to, máy vòng quanh",
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -100,
-            "move": "orbit-l"
+            "az": -114,
+            "move": "orbit-r"
           },
           "light": "dusk",
           "crowd": {
@@ -1247,10 +1280,10 @@
     },
     {
       "beat": "chot",
-      "text": "*Mười lăm!* Mây tan, mặt trời ló, bác Lâm cười.",
+      "text": "Bác Lâm ghi *dãy mười một* vào sổ, rồi cười.",
       "shots": [
         {
-          "see": "Nắng vàng bừng lên, bác Lâm, Bi và Na đứng trước cây đa, quay về máy, cùng cười lớn",
+          "see": "Nắng vàng bừng lên, bác Lâm cầm cuốn sổ, Bi và Na đứng cạnh trước cây đa, quay về máy, cùng cười lớn",
           "cam": {
             "on": "bac-lam",
             "size": "mid",
@@ -1295,7 +1328,7 @@
           ],
           "props": {
             "hold": {
-              "bac-lam": "den-long"
+              "bac-lam": "so"
             }
           },
           "sfx": [
@@ -1309,7 +1342,7 @@
     },
     {
       "beat": "chot",
-      "text": "Ở thị trấn này, có sáng phải đếm *đến mười lăm*.",
+      "text": "Ở thị trấn này, giờ sáng nào cũng đếm *đến mười một*.",
       "shots": [
         {
           "id": "loop",
@@ -1350,5 +1383,5 @@
       "text": "MƯỜI MỘT!"
     }
   ],
-  "different": "Lời đồn mặt trời mọc muộn hoá ra là cả thị trấn đếm thay một người mẹ suốt sáu mươi năm; giải bằng cách đếm quá mười, điều bị cấm."
+  "different": "Lời đồn mặt trời mọc muộn hoá ra là cách cả thị trấn điểm danh mười dãy nhà mỗi sáng; giải bằng cách đếm quá mười, điều bị cấm, để nhà mới cũng có tên."
 }

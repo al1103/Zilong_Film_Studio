@@ -5,13 +5,18 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "gio-giac",
+    "subject": "cắt tóc thứ Ba",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
     1920
   ],
   "hook": "THỨ BA CẤM CẮT TÓC",
-  "premise": "Ở thị trấn Gạch Hồng không ai được cắt tóc vào thứ Ba, vì đó là ngày chú thợ cắt tóc về thăm mẹ.",
+  "premise": "Ở thị trấn Gạch Hồng không ai được cắt tóc vào thứ Ba, vì đó là ngày chú thợ cắt tóc bắt chuyến xe duy nhất sang làng chài bên sông, nơi không có thợ cắt tóc và ngư dân chỉ lên bờ vào thứ Ba.",
   "town": {
     "rule": "Thứ Ba, không ai được cắt tóc.",
     "frame": "Tiệm tóc đóng cửa, biển TIỆM TÓC KÉO đổi thành THỨ BA NGHỈ, người qua đường ai cũng tóc dài buộc túm, biển CẤM CẮT TÓC dưới loa.",
@@ -24,35 +29,35 @@
     ],
     "exception": "Bi mới chuyển tới, tóc mái dài tới mũi, năn nỉ chú Kéo cắt đúng sáng thứ Ba.",
     "cost": "Ai cắt tóc thứ Ba, cả phố kéo tới xếp hàng khen kiểu tóc mới, khen tới tối.",
-    "reveal": "Thứ Ba là ngày chú Kéo về thăm mẹ già ở làng bên; ai nhờ chú cũng không nỡ từ chối, nên cả thị trấn cấm cắt tóc ngày đó.",
-    "resolve": "Thứ Ba sau, cả thị trấn đi xe buýt đón mẹ chú Kéo về; giữa quảng trường, chú cắt tóc cho mẹ đúng thứ Ba, cả phố xếp hàng khen.",
+    "reveal": "Làng chài bên sông không có thợ cắt tóc, ngư dân chỉ lên bờ vào thứ Ba. Chú Kéo bắt chuyến xe buýt duy nhất sang cắt tóc cho cả làng, mang theo giỏ cam cho trẻ con; ai nhờ chú cũng không nỡ từ chối, nên cả thị trấn cấm cắt tóc ngày đó.",
+    "resolve": "Thứ Ba sau, xe buýt chở cả làng chài sang Gạch Hồng; giữa quảng trường, chú Kéo cắt tóc cho từng người đúng thứ Ba, điều bị cấm, và cả phố xếp hàng khen.",
     "seeds": [
       {
         "id": "gio-cam",
         "plant": 11,
-        "pay": 19,
-        "what": "giỏ cam để sẵn ở cửa tiệm = quà cho mẹ"
+        "pay": 22,
+        "what": "giỏ cam để sẵn ở cửa tiệm = quà cho trẻ làng chài"
       },
       {
         "id": "ben-xe",
         "plant": 12,
         "pay": 18,
-        "what": "chú Kéo cứ nhìn ra bến xe buýt = chuyến xe về làng bên"
+        "what": "chú Kéo cứ nhìn ra bến xe buýt = chuyến xe sang làng chài"
       },
       {
         "id": "bang-tin",
         "plant": 13,
         "pay": 21,
-        "what": "bảng tin khoanh đỏ THỨ BA = NGÀY THĂM MẸ"
+        "what": "bảng tin khoanh đỏ THỨ BA = NGÀY LÀNG CHÀI"
       }
     ],
     "tint": "warm",
-    "comment": "Nếu được chọn một ngày trong tuần chỉ để thăm người thân, bạn chọn ngày nào?",
+    "comment": "Ở chỗ bạn có ai chịu đi thật xa chỉ để giúp người khác không?",
     "sign": "CẤM CẮT TÓC",
     "board": {
       "head": "LỊCH TUẦN",
       "count": "THỨ BA",
-      "reveal": "NGÀY THĂM MẸ",
+      "reveal": "NGÀY LÀNG CHÀI",
       "tick": [
         "THỨ HAI",
         "THỨ BA"
@@ -287,15 +292,34 @@
         {
           "see": "Một ông tóc bạc đứng giữa phố, quanh ông một đám đông vỗ tay rào rào",
           "cam": {
-            "on": "ong-hai",
+            "on": "ong-toc-bac",
             "size": "mid",
             "az": -120,
             "move": "orbit-l"
           },
           "actors": [
             {
-              "id": "ong-hai",
-              "extra": "old-man",
+              "id": "ong-toc-bac",
+              "extra": {
+                "shirt": [
+                  0.82,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "square",
               "off": [
                 12,
@@ -315,7 +339,7 @@
               19,
               15
             ],
-            "look": "ong-hai",
+            "look": "ong-toc-bac",
             "do": "clap",
             "face": "happy",
             "seed": 3
@@ -324,15 +348,34 @@
         {
           "see": "Cận ông tóc bạc đỏ mặt, gãi đầu ngượng ngùng",
           "cam": {
-            "on": "ong-hai",
+            "on": "ong-toc-bac",
             "size": "close",
             "az": -120,
             "move": "push"
           },
           "actors": [
             {
-              "id": "ong-hai",
-              "extra": "old-man",
+              "id": "ong-toc-bac",
+              "extra": {
+                "shirt": [
+                  0.82,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
               "at": "square",
               "off": [
                 12,
@@ -870,7 +913,7 @@
     },
     {
       "beat": "lat",
-      "text": "Tối đó, Na kể: thứ Ba là ngày chú Kéo *về thăm mẹ*.",
+      "text": "Tối đó, Na kể: thứ Ba chú Kéo bắt xe sang *làng chài*.",
       "shots": [
         {
           "see": "Ban đêm, cận Na áo mưa vàng quay về phía máy kể chuyện, mặt dịu dàng",
@@ -899,12 +942,12 @@
     },
     {
       "beat": "lat",
-      "text": "Mẹ chú ở làng bên, già rồi, *không tự đi xa* được.",
+      "text": "Làng chài không có thợ cắt tóc, ngư dân chỉ *lên bờ* thứ Ba.",
       "shots": [
         {
-          "see": "Trên con đường đất ngoài cổng thị trấn, một bà cụ tóc bạc búi tó đứng vẫy tay, nắng chiều",
+          "see": "Trên con đường đất ngoài cổng thị trấn, một chú ngư dân áo xanh đội mũ lưỡi trai, tóc dài lòa xòa, đứng vẫy tay, nắng chiều",
           "cam": {
-            "on": "me-keo",
+            "on": "chu-chai",
             "size": "mid",
             "az": 180,
             "move": "push"
@@ -912,8 +955,27 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "me-keo",
-              "extra": "granny",
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
               "at": "outside",
               "off": [
                 0,
@@ -981,7 +1043,7 @@
       "text": "Nên cả thị trấn đặt luật: thứ Ba, *cấm cắt tóc*.",
       "shots": [
         {
-          "see": "Bảng tin vàng, dòng đầu giờ mới đổi thành NGÀY THĂM MẸ, bên dưới vẫn THỨ BA",
+          "see": "Bảng tin vàng, dòng đầu giờ mới đổi thành NGÀY LÀNG CHÀI, bên dưới vẫn THỨ BA",
           "cam": {
             "on": "board",
             "size": "sign",
@@ -1002,27 +1064,46 @@
     },
     {
       "beat": "lat",
-      "text": "Để thứ Ba nào, chú cũng được *về với mẹ*.",
+      "text": "Giỏ cam là quà chú mang cho *trẻ con* làng chài.",
       "shots": [
         {
-          "see": "Trên con đường đất, chú Kéo đứng cạnh mẹ, đặt tay lên vai mẹ, cả hai cười",
+          "see": "Trên con đường đất, chú Kéo trao giỏ cam cho chú ngư dân, đặt tay lên vai nhau, cả hai cười",
           "cam": {
-            "on": "me-keo",
+            "on": "chu-chai",
             "size": "mid",
             "az": 140,
             "move": "push"
           },
           "actors": [
             {
-              "id": "me-keo",
-              "extra": "granny",
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
               "at": "outside",
               "off": [
                 0,
                 3
               ],
               "yaw": 140,
-              "do": "stand",
+              "do": "hold",
               "face": "happy"
             },
             {
@@ -1057,13 +1138,18 @@
               "do": "hand-shoulder",
               "face": "happy"
             }
-          ]
+          ],
+          "props": {
+            "hold": {
+              "chu-chai": "gio-cam"
+            }
+          }
         }
       ]
     },
     {
       "beat": "lat",
-      "text": "Còn tôi, vì cái tóc mái, chú lỡ *một tuần*.",
+      "text": "Còn tôi, vì cái tóc mái, cả làng chài lỡ *một tuần*.",
       "shots": [
         {
           "see": "Ban đêm, cận Bi đứng trước bậc thềm nhà, cúi đầu, mặt buồn",
@@ -1092,26 +1178,76 @@
     },
     {
       "beat": "chot",
-      "text": "Thứ Ba sau, cả thị trấn lên xe buýt, *đón* mẹ chú về chơi.",
+      "text": "Thứ Ba sau, xe buýt chở cả *làng chài* sang đây.",
       "shots": [
         {
-          "see": "Ở bến xe buýt xanh lá, mẹ chú Kéo vừa xuống xe vẫy tay, mọi người đứng quanh vỗ tay",
+          "see": "Ở bến xe buýt xanh lá, mấy chú ngư dân đội mũ lưỡi trai vừa xuống xe vẫy tay, mọi người đứng quanh vỗ tay",
           "cam": {
-            "on": "me-keo",
+            "on": "chu-chai",
             "size": "mid",
             "az": 100,
             "move": "push"
           },
           "actors": [
             {
-              "id": "me-keo",
-              "extra": "granny",
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
               "at": "bus",
               "off": [
                 -9,
                 3.5
               ],
               "yaw": 100,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "ngu-dan",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.78,
+                  0.55
+                ],
+                "pants": [
+                  0.25,
+                  0.3,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -7.6,
+                4.6
+              ],
+              "yaw": 110,
               "do": "wave",
               "face": "happy"
             }
@@ -1125,7 +1261,7 @@
               -11,
               9
             ],
-            "look": "me-keo",
+            "look": "chu-chai",
             "do": "clap",
             "face": "happy",
             "seed": 6
@@ -1141,20 +1277,39 @@
     },
     {
       "beat": "chot",
-      "text": "Giữa quảng trường, chú Kéo *cắt tóc* cho mẹ.",
+      "text": "Giữa quảng trường, chú Kéo *cắt tóc* cho từng người.",
       "shots": [
         {
-          "see": "Giữa quảng trường nắng, bà cụ đứng cười, chú Kéo đứng sau lưng bà, tay đặt trên vai bà",
+          "see": "Giữa quảng trường nắng, chú ngư dân ngồi ghế cười, chú Kéo đứng sau lưng, tay đặt trên vai, chuẩn bị cắt",
           "cam": {
-            "on": "me-keo",
+            "on": "chu-chai",
             "size": "mid",
             "az": -150,
             "move": "push"
           },
           "actors": [
             {
-              "id": "me-keo",
-              "extra": "granny",
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
               "at": "square",
               "off": [
                 -12,
@@ -1205,17 +1360,36 @@
       "text": "Thứ Ba, cắt tóc. Cả phố xếp hàng *khen*.",
       "shots": [
         {
-          "see": "Đám đông đứng quanh bà cụ và chú Kéo vỗ tay rào rào, Bi và Na đứng hàng đầu",
+          "see": "Đám đông đứng quanh chú ngư dân và chú Kéo vỗ tay rào rào, Bi và Na đứng hàng đầu",
           "cam": {
-            "on": "me-keo",
+            "on": "chu-chai",
             "size": "mid",
             "az": -150,
             "move": "pull"
           },
           "actors": [
             {
-              "id": "me-keo",
-              "extra": "granny",
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
               "at": "square",
               "off": [
                 -12,
@@ -1289,7 +1463,7 @@
               -14,
               4
             ],
-            "look": "me-keo",
+            "look": "chu-chai",
             "do": "clap",
             "face": "happy",
             "seed": 7
@@ -1305,20 +1479,39 @@
     },
     {
       "beat": "chot",
-      "text": "Bà cười: tóc đẹp nhất *làng bên*!",
+      "text": "Chú chài cười: tóc đẹp nhất *bờ sông*!",
       "shots": [
         {
-          "see": "Cận bà cụ tóc bạc cười rạng rỡ, tay chạm lên mái tóc",
+          "see": "Cận chú ngư dân cười rạng rỡ, tay vuốt mái tóc mới cắt gọn",
           "cam": {
-            "on": "me-keo",
+            "on": "chu-chai",
             "size": "close",
             "az": -150,
             "move": "push"
           },
           "actors": [
             {
-              "id": "me-keo",
-              "extra": "granny",
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
               "at": "square",
               "off": [
                 -12,
@@ -1334,11 +1527,11 @@
     },
     {
       "beat": "chot",
-      "text": "Ở thị trấn này, thứ Ba chỉ được cắt tóc *cho mẹ*.",
+      "text": "Ở thị trấn này, thứ Ba cắt tóc *cho làng chài*.",
       "shots": [
         {
           "id": "loop",
-          "see": "Trước tiệm tóc giống khung đầu, nhưng tấm biển gỗ giờ ghi THỨ BA: CHO MẸ, chú Kéo và mẹ đứng trước tiệm cười, người qua đường vỗ tay",
+          "see": "Trước tiệm tóc giống khung đầu, nhưng tấm biển gỗ giờ ghi THỨ BA: LÀNG CHÀI, chú Kéo và chú ngư dân đứng trước tiệm cười, người qua đường vỗ tay",
           "cam": {
             "on": "tiem-toc",
             "size": "mid",
@@ -1379,8 +1572,27 @@
               "face": "happy"
             },
             {
-              "id": "me-keo",
-              "extra": "granny",
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
               "at": "cafe",
               "off": [
                 12.8,
@@ -1407,7 +1619,7 @@
           },
           "props": {
             "text": {
-              "tiem-toc": "THỨ BA: CHO MẸ"
+              "tiem-toc": "THỨ BA: LÀNG CHÀI"
             }
           }
         }
@@ -1425,8 +1637,8 @@
     },
     {
       "line": 25,
-      "text": "CẮT TÓC CHO MẸ"
+      "text": "CẮT TÓC GIỮA PHỐ"
     }
   ],
-  "different": "Không phải luật mê tín ngày xấu: cái giá là bị khen tới tối, bí mật là ngày nghỉ của một người con, và lời giải là mang mẹ về để thứ Ba được cắt tóc."
+  "different": "Không phải luật mê tín ngày xấu: cái giá là bị khen tới tối, bí mật là chuyến xe duy nhất sang một làng chài không có thợ cắt tóc, và lời giải là đưa cả làng sang đây cắt tóc đúng thứ Ba."
 }

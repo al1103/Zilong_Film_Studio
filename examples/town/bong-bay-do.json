@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "bóng bay đỏ",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -409,9 +414,9 @@
           "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao chăm chú tô vẽ",
           "cam": {
             "on": "school",
-            "size": "mid",
-            "az": -66,
-            "move": "pull"
+            "size": "wide",
+            "az": -60,
+            "move": "push"
           },
           "crowd": {
             "n": 6,
@@ -515,8 +520,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 30,
-            "move": "orbit-r"
+            "az": 44,
+            "move": "push"
           },
           "crowd": {
             "n": 22,
@@ -568,21 +573,21 @@
           "see": "Bi đeo balo cam đi qua cổng thị trấn, tay cầm quả bóng bay đỏ, mặt vui",
           "cam": {
             "on": "bi",
-            "size": "mid",
-            "az": 200,
-            "move": "pull"
+            "size": "wide",
+            "az": 150,
+            "move": "drift"
           },
           "actors": [
             {
               "id": "bi",
               "at": "gate",
               "off": [
-                4,
-                0
+                6,
+                1.5
               ],
               "to": [
-                -3,
-                0
+                -2,
+                1.5
               ],
               "yaw": 180,
               "do": "walk-hold",
@@ -1076,7 +1081,7 @@
           "cam": {
             "on": "co-tu",
             "size": "close",
-            "az": -100,
+            "az": -86,
             "move": "still"
           },
           "actors": [

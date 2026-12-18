@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "gio-giac",
+    "subject": "ngủ trưa",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -151,8 +156,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -100,
-            "move": "push"
+            "az": -114,
+            "move": "pull"
           },
           "crowd": {
             "n": 26,
@@ -193,8 +198,8 @@
           "cam": {
             "on": "cafe",
             "size": "mid",
-            "az": 75,
-            "move": "drift"
+            "az": 61,
+            "move": "orbit-l"
           },
           "crowd": {
             "n": 4,
@@ -255,8 +260,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -60,
-            "move": "push"
+            "az": -18,
+            "move": "orbit-l"
           },
           "crowd": {
             "n": 26,
@@ -280,8 +285,8 @@
           "see": "Lớp học mở mặt trước: các bạn nhỏ đứng sau bàn cao, mắt mở to tỉnh táo",
           "cam": {
             "on": "school",
-            "size": "mid",
-            "az": -90,
+            "size": "wide",
+            "az": -110,
             "move": "pull"
           },
           "crowd": {
@@ -324,7 +329,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -60,
+            "az": -74,
             "move": "shake"
           }
         },
@@ -615,8 +620,8 @@
           "cam": {
             "on": "chuong",
             "size": "close",
-            "az": -80,
-            "move": "push"
+            "az": -66,
+            "move": "pull"
           },
           "sfx": [
             {
@@ -708,8 +713,8 @@
           "cam": {
             "on": "co-tu",
             "size": "mid",
-            "az": -50,
-            "move": "drift"
+            "az": -36,
+            "move": "orbit-l"
           },
           "actors": [
             {
@@ -739,7 +744,7 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 100,
+            "az": 114,
             "move": "shake"
           },
           "crowd": {
@@ -948,8 +953,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 160,
-            "move": "pull"
+            "az": 174,
+            "move": "drift"
           },
           "crowd": {
             "n": 18,

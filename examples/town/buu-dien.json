@@ -5,13 +5,18 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "giao-tiep",
+    "subject": "thư viết tay",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
     1920
   ],
   "hook": "CHỈ THƯ TAY",
-  "premise": "Bưu điện Gạch Hồng chỉ nhận thư viết tay, vì bà Sáu mắt kém đọc thư bằng đầu ngón tay.",
+  "premise": "Bưu điện Gạch Hồng chỉ nhận thư viết tay, vì bà Chín mắt kém đọc thư bằng đầu ngón tay.",
   "town": {
     "rule": "Bưu điện chỉ nhận thư viết tay.",
     "frame": "Trước bưu điện: hòm thư vàng to, băng rôn BƯU ĐIỆN, một hàng người xếp hàng cầm thư viết tay, biển CHỈ THƯ TAY trên cột loa.",
@@ -24,20 +29,20 @@
     ],
     "exception": "Bi mang từ thành phố về một tấm bưu thiếp in sẵn.",
     "cost": "Gửi thư in, loa phường sẽ đọc to ngoài bìa cho cả phố nghe.",
-    "reveal": "Bà Sáu ở bưu điện mắt kém đã mười năm, bà đọc thư tay bằng đầu ngón tay vì nét bút hằn xuống giấy; thư in phẳng lì nên bác Lâm phải đọc qua loa cho bà nghe. Cả thị trấn viết tay để bà còn được làm việc bà thương.",
-    "resolve": "Bi làm một lá thư in, điều bị cấm, nhưng in thật to trên tấm băng rôn giữa quảng trường: bà Sáu tự đọc được CẢM ƠN BÀ SÁU.",
+    "reveal": "Bà Chín ở bưu điện mắt kém đã mười năm, bà đọc thư tay bằng đầu ngón tay vì nét bút hằn xuống giấy; thư in phẳng lì nên bác Lâm phải đọc qua loa cho bà nghe. Cả thị trấn viết tay để bà còn được làm việc bà thương.",
+    "resolve": "Bi làm một lá thư in, điều bị cấm, nhưng in thật to trên tấm băng rôn giữa quảng trường: bà Chín tự đọc được CẢM ƠN BÀ CHÍN.",
     "seeds": [
       {
         "id": "sat-mui",
         "plant": 5,
         "pay": 25,
-        "what": "bà Sáu cầm thư sát mũi, đeo kính dày"
+        "what": "bà Chín cầm thư sát mũi, đeo kính dày"
       },
       {
         "id": "vuot-tay",
         "plant": 15,
         "pay": 23,
-        "what": "bà Sáu vuốt ngón tay lên phong bì"
+        "what": "bà Chín vuốt ngón tay lên phong bì"
       },
       {
         "id": "bang-tin",
@@ -58,7 +63,7 @@
     "board": {
       "head": "BƯU ĐIỆN GẠCH HỒNG",
       "count": "52 NĂM",
-      "reveal": "VÌ BÀ SÁU",
+      "reveal": "VÌ BÀ CHÍN",
       "tick": [
         "52 NĂM",
         "52 NĂM"
@@ -159,7 +164,7 @@
           0.96,
           0.88
         ],
-        "text": "CẢM ƠN BÀ SÁU",
+        "text": "CẢM ƠN BÀ CHÍN",
         "textColor": [
           0.15,
           0.3,
@@ -177,7 +182,7 @@
       "shots": [
         {
           "id": "hook",
-          "see": "Trước bưu điện nắng: bà Sáu sau quầy gỗ dưới băng rôn xanh BƯU ĐIỆN, hòm thư vàng to bên phải, một hàng người cầm thư xếp hàng",
+          "see": "Trước bưu điện nắng: bà Chín sau quầy gỗ dưới băng rôn xanh BƯU ĐIỆN, hòm thư vàng to bên phải, một hàng người cầm thư xếp hàng",
           "cam": {
             "on": [
               -24.6,
@@ -191,12 +196,12 @@
           },
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -214,6 +219,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -303,9 +309,9 @@
           "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao chăm chú viết",
           "cam": {
             "on": "school",
-            "size": "mid",
+            "size": "low",
             "az": -76,
-            "move": "pull"
+            "move": "push"
           },
           "crowd": {
             "n": 6,
@@ -359,24 +365,24 @@
     },
     {
       "beat": "luat",
-      "text": "Bà Sáu ở quầy bưu điện, cầm thư *sát mũi* mới đọc.",
+      "text": "Bà Chín ở quầy bưu điện, cầm thư *sát mũi* mới đọc.",
       "shots": [
         {
-          "see": "Bà Sáu tóc bạc đeo kính dày đứng sau quầy gỗ, cầm lá thư sát mặt, mắt nheo",
+          "see": "Bà Chín tóc bạc đeo kính dày đứng sau quầy gỗ, cầm lá thư sát mặt, mắt nheo",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "close",
             "az": -90,
             "move": "push"
           },
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -394,6 +400,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -410,7 +417,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "thu"
+              "ba-chin": "thu"
             }
           }
         }
@@ -700,24 +707,24 @@
     },
     {
       "beat": "manh-moi",
-      "text": "Bà Sáu đọc phong bì bằng cách *vuốt ngón tay* lên chữ.",
+      "text": "Bà Chín đọc phong bì bằng cách *vuốt ngón tay* lên chữ.",
       "shots": [
         {
-          "see": "Cận bà Sáu sau quầy gỗ, cúi đầu, tay cầm lá thư, mắt nhắm",
+          "see": "Cận bà Chín sau quầy gỗ, cúi đầu, tay cầm lá thư, mắt nhắm",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "close",
             "az": -100,
             "move": "push"
           },
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -735,6 +742,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -751,7 +759,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "thu"
+              "ba-chin": "thu"
             }
           }
         }
@@ -920,7 +928,7 @@
       "text": "Tối đó, tôi ghé qua *bưu điện*.",
       "shots": [
         {
-          "see": "Chạng vạng, quầy bưu điện còn sáng đèn, bà Sáu ngồi một mình sau quầy",
+          "see": "Chạng vạng, quầy bưu điện còn sáng đèn, bà Chín ngồi một mình sau quầy",
           "cam": {
             "on": "quay",
             "size": "mid",
@@ -930,12 +938,12 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -953,6 +961,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -972,12 +981,12 @@
     },
     {
       "beat": "lat",
-      "text": "Bà Sáu nhắm mắt, *vuốt* từng lá thư.",
+      "text": "Bà Chín nhắm mắt, *vuốt* từng lá thư.",
       "shots": [
         {
-          "see": "Cận bà Sáu nhắm mắt, cầm lá thư sát ngực, đèn ấm",
+          "see": "Cận bà Chín nhắm mắt, cầm lá thư sát ngực, đèn ấm",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "close",
             "az": -90,
             "move": "push"
@@ -985,12 +994,12 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1008,6 +1017,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1024,7 +1034,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "thu"
+              "ba-chin": "thu"
             }
           }
         }
@@ -1035,9 +1045,9 @@
       "text": "Nét bút *hằn* xuống giấy, bà sờ là đọc được.",
       "shots": [
         {
-          "see": "Cận lá thư trắng tem đỏ trên tay bà Sáu, đèn vàng chiếu nghiêng",
+          "see": "Cận lá thư trắng tem đỏ trên tay bà Chín, đèn vàng chiếu nghiêng",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "close",
             "az": -60,
             "move": "push"
@@ -1045,12 +1055,12 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1068,6 +1078,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1084,7 +1095,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "thu"
+              "ba-chin": "thu"
             }
           }
         }
@@ -1095,9 +1106,9 @@
       "text": "Còn chữ in thì *phẳng lì*, bà không sờ ra.",
       "shots": [
         {
-          "see": "Bà Sáu cầm tấm bưu thiếp xanh, lắc đầu, mặt buồn",
+          "see": "Bà Chín cầm tấm bưu thiếp xanh, lắc đầu, mặt buồn",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "close",
             "az": -100,
             "move": "drift"
@@ -1105,12 +1116,12 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1128,6 +1139,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1144,7 +1156,7 @@
           ],
           "props": {
             "hold": {
-              "sau": "thiep"
+              "ba-chin": "thiep"
             }
           }
         }
@@ -1152,12 +1164,12 @@
     },
     {
       "beat": "lat",
-      "text": "Bà Sáu *mắt kém* đã mười năm.",
+      "text": "Bà Chín *mắt kém* đã mười năm.",
       "shots": [
         {
-          "see": "Cận mặt bà Sáu sau cặp kính dày, mắt mờ, mỉm cười hiền",
+          "see": "Cận mặt bà Chín sau cặp kính dày, mắt mờ, mỉm cười hiền",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "xclose",
             "az": -80,
             "move": "push"
@@ -1165,12 +1177,12 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1188,6 +1200,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1210,7 +1223,7 @@
       "text": "Cả thị trấn biết. Nên *ai cũng* viết tay, để bà còn làm việc bà thương.",
       "shots": [
         {
-          "see": "Bảng tin vàng: số năm quay từ 0 lên 52, dòng đầu đổi thành VÌ BÀ SÁU",
+          "see": "Bảng tin vàng: số năm quay từ 0 lên 52, dòng đầu đổi thành VÌ BÀ CHÍN",
           "cam": {
             "on": "board",
             "size": "sign",
@@ -1282,9 +1295,9 @@
           ]
         },
         {
-          "see": "Chạng vạng, bà Sáu sau quầy gật gù lắng nghe tiếng loa, mỉm cười",
+          "see": "Chạng vạng, bà Chín sau quầy gật gù lắng nghe tiếng loa, mỉm cười",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "close",
             "az": -110,
             "move": "push"
@@ -1292,12 +1305,12 @@
           "light": "dusk",
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1315,6 +1328,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1372,7 +1386,7 @@
       "text": "Sáng ra, cả thị trấn giúp tôi căng nó *giữa quảng trường*.",
       "shots": [
         {
-          "see": "Sáng, nhìn từ trên cao: giữa quảng trường dựng tấm băng rôn trắng chữ xanh to CẢM ƠN BÀ SÁU, mọi người đứng thành vòng quanh vỗ tay",
+          "see": "Sáng, nhìn từ trên cao: giữa quảng trường dựng tấm băng rôn trắng chữ xanh to CẢM ƠN BÀ CHÍN, mọi người đứng thành vòng quanh vỗ tay",
           "cam": {
             "on": [
               0,
@@ -1406,12 +1420,12 @@
     },
     {
       "beat": "chot",
-      "text": "Bà Sáu nheo mắt, rồi tự đọc *thành tiếng*.",
+      "text": "Bà Chín nheo mắt, rồi tự đọc *thành tiếng*.",
       "shots": [
         {
-          "see": "Qua vai bà Sáu: băng rôn trắng khổng lồ chữ xanh CẢM ƠN BÀ SÁU giữa quảng trường, bà ngẩng đầu đọc, Bi đứng cạnh",
+          "see": "Qua vai bà Chín: băng rôn trắng khổng lồ chữ xanh CẢM ƠN BÀ CHÍN giữa quảng trường, bà ngẩng đầu đọc, Bi đứng cạnh",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "ots",
             "az": -100,
             "move": "push",
@@ -1419,12 +1433,12 @@
           },
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1442,6 +1456,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1477,24 +1492,24 @@
     },
     {
       "beat": "chot",
-      "text": "Cảm ơn bà Sáu. Bà *khóc*, rồi bật cười.",
+      "text": "Cảm ơn bà Chín. Bà *khóc*, rồi bật cười.",
       "shots": [
         {
-          "see": "Cận mặt bà Sáu sau cặp kính dày, nước mắt, miệng cười",
+          "see": "Cận mặt bà Chín sau cặp kính dày, nước mắt, miệng cười",
           "cam": {
-            "on": "sau",
+            "on": "ba-chin",
             "size": "xclose",
             "az": -90,
             "move": "push"
           },
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1512,6 +1527,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1533,7 +1549,7 @@
           }
         },
         {
-          "see": "Cả quảng trường vỗ tay quanh bà Sáu, băng rôn CẢM ƠN BÀ SÁU phía sau",
+          "see": "Cả quảng trường vỗ tay quanh bà Chín, băng rôn CẢM ƠN BÀ CHÍN phía sau",
           "cam": {
             "on": [
               -0.5,
@@ -1547,12 +1563,12 @@
           },
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1570,6 +1586,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]
@@ -1606,7 +1623,7 @@
               9
             ],
             "do": "clap",
-            "look": "sau",
+            "look": "ba-chin",
             "face": "happy",
             "seed": 9
           },
@@ -1669,7 +1686,7 @@
       "shots": [
         {
           "id": "loop",
-          "see": "Trước bưu điện giống khung đầu, nắng: bà Sáu vẫy tay cười sau quầy, băng rôn BƯU ĐIỆN, hòm thư vàng, hàng người xếp hàng",
+          "see": "Trước bưu điện giống khung đầu, nắng: bà Chín vẫy tay cười sau quầy, băng rôn BƯU ĐIỆN, hòm thư vàng, hàng người xếp hàng",
           "cam": {
             "on": [
               -24.6,
@@ -1683,12 +1700,12 @@
           },
           "actors": [
             {
-              "id": "sau",
+              "id": "ba-chin",
               "extra": {
                 "shirt": [
-                  0.55,
-                  0.42,
-                  0.32
+                  0.3,
+                  0.6,
+                  0.62
                 ],
                 "pants": [
                   0.15,
@@ -1706,6 +1723,7 @@
                   0.85
                 ],
                 "wear": [
+                  "greyhair",
                   "bun",
                   "glasses"
                 ]

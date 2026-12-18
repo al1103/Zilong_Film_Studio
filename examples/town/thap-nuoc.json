@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "tháp nước",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -278,8 +283,8 @@
           "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao, nghiêng đầu chăm chú vẽ",
           "cam": {
             "on": "school",
-            "size": "mid",
-            "az": -104,
+            "size": "close",
+            "az": -70,
             "move": "pull"
           },
           "crowd": {
@@ -356,7 +361,7 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 30,
+            "az": 100,
             "move": "orbit-r"
           },
           "light": "night",
@@ -383,21 +388,21 @@
           "see": "Bi đeo balo cam đi qua cổng thị trấn, tay cầm máy ảnh đen",
           "cam": {
             "on": "bi",
-            "size": "mid",
+            "size": "top",
             "az": 200,
-            "move": "pull"
+            "move": "crane-down"
           },
           "actors": [
             {
               "id": "bi",
               "at": "gate",
               "off": [
-                4,
-                0
+                2,
+                0.5
               ],
               "to": [
-                -3,
-                0
+                -5,
+                0.5
               ],
               "yaw": 180,
               "do": "walk-hold",
@@ -784,8 +789,8 @@
           "cam": {
             "on": "ong-pho",
             "size": "mid",
-            "az": -70,
-            "move": "drift"
+            "az": -84,
+            "move": "orbit-l"
           },
           "light": "night",
           "actors": [
@@ -1021,8 +1026,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -120,
-            "move": "orbit-l"
+            "az": -106,
+            "move": "orbit-r"
           },
           "light": "flash",
           "crowd": {

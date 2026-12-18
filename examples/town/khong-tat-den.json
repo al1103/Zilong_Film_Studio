@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "đèn đêm",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -217,8 +222,8 @@
           "cam": {
             "on": "pho",
             "size": "mid",
-            "az": -70,
-            "move": "drift"
+            "az": -56,
+            "move": "orbit-l"
           },
           "light": "night",
           "actors": [
@@ -314,7 +319,7 @@
       "text": "Người lớn đi ngủ phải đeo *kính râm*.",
       "shots": [
         {
-          "see": "Ban đêm, một chú áo vàng đeo kính đứng dựa cột đèn ngủ gật, miệng hé",
+          "see": "Ban đêm, một chú áo xanh đeo kính đứng dựa cột đèn ngủ gật, miệng hé",
           "cam": {
             "on": "chu-kinh",
             "size": "mid",
@@ -325,7 +330,27 @@
           "actors": [
             {
               "id": "chu-kinh",
-              "extra": "guard",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.75,
+                  0.9
+                ],
+                "pants": [
+                  0.25,
+                  0.25,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair",
+                  "glasses"
+                ]
+              },
               "at": "bench",
               "off": [
                 9.5,
@@ -1090,8 +1115,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 30,
-            "move": "orbit-r"
+            "az": -26,
+            "move": "orbit-l"
           },
           "light": "night",
           "crowd": {

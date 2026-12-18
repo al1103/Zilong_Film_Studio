@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "hoa vàng",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
@@ -273,8 +278,8 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -90,
-            "move": "pull"
+            "az": -45,
+            "move": "drift"
           },
           "crowd": {
             "n": 5,
@@ -324,7 +329,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -84,
+            "az": -56,
             "move": "shake"
           },
           "props": {
@@ -336,8 +341,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 30,
-            "move": "orbit-r"
+            "az": 2,
+            "move": "pull"
           },
           "crowd": {
             "n": 20,
@@ -362,8 +367,8 @@
           "cam": {
             "on": "cafe",
             "size": "mid",
-            "az": 75,
-            "move": "push"
+            "az": 61,
+            "move": "pull"
           },
           "crowd": {
             "n": 3,
@@ -390,20 +395,20 @@
           "cam": {
             "on": "bi",
             "size": "mid",
-            "az": 200,
-            "move": "pull"
+            "az": 120,
+            "move": "orbit-l"
           },
           "actors": [
             {
               "id": "bi",
               "at": "gate",
               "off": [
-                4,
-                0
+                5,
+                2
               ],
               "to": [
-                -3,
-                0
+                -1,
+                2
               ],
               "yaw": 185,
               "do": "walk-hold",
@@ -1080,8 +1085,8 @@
           "cam": {
             "on": "gate",
             "size": "mid",
-            "az": 200,
-            "move": "pull"
+            "az": 230,
+            "move": "drift"
           },
           "light": "flash",
           "actors": [
@@ -1355,8 +1360,8 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": -150,
-            "move": "pull"
+            "az": -136,
+            "move": "drift"
           },
           "crowd": {
             "n": 18,

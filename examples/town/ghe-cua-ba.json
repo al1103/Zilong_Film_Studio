@@ -1481,5 +1481,8 @@
       "text": "AI DÁM NGỒI?"
     }
   ],
-  "different": "Không phải 'luật lạ cho vui': luật cấm ngồi hoá ra là một lời hứa chờ người, cú lật đến từ cái ghế thứ 100 nằm trong balo ngay từ đầu."
+  "different": "Không phải 'luật lạ cho vui': luật cấm ngồi hoá ra là một lời hứa chờ người, cú lật đến từ cái ghế thứ 100 nằm trong balo ngay từ đầu.",
+  "series": {
+    "kind": "do-vat"
+  }
 }

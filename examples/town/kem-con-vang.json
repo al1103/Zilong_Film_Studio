@@ -5,6 +5,11 @@
   "format": "town",
   "look": "town3d",
   "lang": "vi",
+  "series": {
+    "kind": "con-vat",
+    "subject": "con Vàng",
+    "lang": "vi"
+  },
   "fps": 30,
   "size": [
     1080,
