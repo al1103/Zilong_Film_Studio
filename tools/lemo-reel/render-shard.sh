@@ -61,13 +61,19 @@ while read -r NUM ID T0 T1 KIND <&3; do
     # "python3 tool.py" in the prep steps gets the venv (numpy, scipy, pillow, fonttools)
     ( cd "$LIB" && PATH="$(dirname "$PY"):$PATH" PYTHONPATH="$REPO/tools/lemo-reel/pyshim" LIB="$LIB" PY="$PY" timeout 1800 sh "$DEMO/.reel-prep.sh" ) > "$WORK/prep-$ID.log" 2>&1 \
       || echo "::warning::$ID prep stopped early (exit $?): $(tail -3 "$WORK/prep-$ID.log" | tr '\n' ' ' | cut -c1-300)"
+    # the first errors of every step (steps go on after a failure), then the end of the log
+    grep -nE "Error|error:|Traceback|HTTP [0-9]{3}|timed out|refused|No such file" "$WORK/prep-$ID.log" | head -12 | cut -c1-240
     tail -5 "$WORK/prep-$ID.log"
   fi
 
-  # voice durations the page reads but the TTS step writes: rebuilt from the style's .srt
-  if [ "$KIND" = page ] && [ -f "$DEMO/voice/lines.json" ] && grep -q "out/voice/dur.json" "$DEMO"/*.js "$DEMO"/index.html 2>/dev/null \
-     && [ ! -f "$DEMO/out/voice/dur.json" ]; then
-    python3 tools/lemo-reel/voice-stub.py --dur "$LIB/styles/$ID" "$DEMO/out/voice" || true
+  # voice durations the page reads but the TTS step writes: rebuilt from the style's .srt where the
+  # voice lines and the .srt cues line up one to one (colored-pencil, newsreel, satellite-briefing)
+  if [ "$KIND" = page ] && [ -f "$DEMO/voice/lines.json" ]; then
+    for REL in $(grep -rhoE "[A-Za-z0-9_./-]*voice[A-Za-z0-9_./-]*dur\.json" "$DEMO" --include=*.js --include=*.html 2>/dev/null | sed 's#^\./##' | sort -u); do
+      case "$REL" in /*|*..*) continue ;; esac
+      [ -f "$DEMO/$REL" ] && continue
+      python3 tools/lemo-reel/voice-stub.py --dur "$LIB/styles/$ID" "$DEMO/$(dirname "$REL")" || true
+    done
   fi
 
   # 2. picture: the window from the original code

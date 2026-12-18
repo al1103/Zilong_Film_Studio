@@ -23,10 +23,14 @@ Workflow **lemo reel** (`.github/workflows/lemo-reel.yml`, chạy tay; input `st
 
 1. `npm ci` trong `original/` (playwright-core, three), cài Chromium headless của Playwright, venv Python
    theo `requirements.txt`.
-2. Với mỗi style: chạy phần đầu `build.sh` của demo (font, dữ liệu nhỏ), cắt trước bước giọng, nhạc,
-   render (`tools/lemo-reel/prep.mjs`); không cần key nào.
+2. Với mỗi style: chạy `build.sh` của demo nhưng bỏ từng bước giọng, nhạc, tiếng động, ảnh AI và dừng
+   trước bước render phim (`tools/lemo-reel/prep.mjs`); giữ bước tải font, dữ liệu, sinh khung. Không cần
+   key nào. Trang nào đọc độ dài câu thoại (`out/voice/dur.json`) thì lấy từ `.srt` của style
+   (`tools/lemo-reel/voice-stub.py`). Python của bước prep gửi một user-agent chung
+   (`tools/lemo-reel/pyshim/`), vì vài nguồn dữ liệu công khai chặn user-agent mặc định của urllib.
 3. Dựng đoạn 8 giây quanh khung style ở 1920×1080, 24 fps: trang HTML qua `window.render(t)`
-   (`tools/lemo-reel/render-window.mjs`, dùng `core/render/page.mjs` gốc); `firefly-pointillism` và
+   (`tools/lemo-reel/render-window.mjs`, dùng `core/render/page.mjs` gốc; mỗi khung chờ tối đa 15 phút vì
+   WebGL chạy bằng CPU, trượt thì thử lại một trình duyệt); `firefly-pointillism` và
    `oscilloscope-math` qua `film.py` Python của chúng (Manim cho oscilloscope).
 4. Tải phim demo gốc từ release `films` của upstream, chấm và ghép ô so sánh phim gốc | code gốc | preset.
 
@@ -50,4 +54,6 @@ Phim gốc có thêm phụ đề và lớp hậu kỳ trộn lúc master, nên c
 - Môi trường cloud của Claude không tải được Chrome, nên chỉ dựng được trên GitHub Actions.
 - Bước prep tải font từ github.com/google/fonts và vài nguồn dữ liệu công khai; nguồn nào hỏng thì style
   đó có thể thiếu chữ hoặc nền, log ghi `optional file missing`.
+- `demo/test.js` của 9 style được giữ vì `main.js` import nó (không phải file test); các thư mục `test/`
+  khác của upstream không nhập. `npm test` chỉ chạy `test/` và `tools/` của repo, không chạy test của code gốc.
 - Video không lên git; file chỉ nằm trong artifact của lần chạy.
