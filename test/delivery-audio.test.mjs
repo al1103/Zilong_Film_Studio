@@ -51,3 +51,40 @@ test('roblox: --no-music keeps the music out of the mix and writes it as a stem'
   const fx = measure(path.join(tmp, 'fx.wav'));
   assert.ok(fx.rms > 0.01 && fx.quiet < 0.5, JSON.stringify(fx));
 });
+
+test('comic-history: scene ambience and beat foley from the brief stay in the no-music cut; a brief without them sounds as before', { skip: !hasNumpy }, () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'comic-sound-'));
+  const timeline = {
+    beats: [0.25, 3.25], segments: [0, 3], end: 6, pull: null, opening: { enter: 'punch' }, music: 'mystery',
+    transitions: [{ t: 0, enter: 'punch' }, { t: 3, enter: 'cut' }], dark: [], sides: {},
+    events: [{ do: 'arrow', t: 1, t_end: 2, beat: 0 }, { do: 'blot', t: 3.5, beat: 1, id: 'f' }, { do: 'title', t: 4.5, beat: 1 }],
+  };
+  fs.writeFileSync(path.join(tmp, 'timeline.json'), JSON.stringify(timeline));
+  const voice = spawnSync('python3', ['-c', `import wave,sys,numpy as np
+t=np.arange(6*48000)/48000;v=(0.2*np.sin(2*np.pi*180*t)*((t%3)<1.5)*32767).astype(np.int16)
+w=wave.open(sys.argv[1],'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(48000);w.writeframes(v.tobytes())`, path.join(tmp, 'v.wav')], { encoding: 'utf8' });
+  assert.equal(voice.status, 0, voice.stderr);
+  const brief = {
+    comic: { ambience: 'room' },
+    beats: [
+      { ambience: ['river', { kind: 'wind', level: 0.5 }], foley: [{ kind: 'oars', at: 0.2, until: 2.5 }, { kind: 'riser', at: 1.5, until: 2.7 }], events: [] },
+      { ambience: 'market', foley: [{ kind: 'coins', at: 0.3 }, { kind: 'creak', at: 1, until: 2 }], events: [{ do: 'blot', id: 'f', colour: 'fire' }] },
+    ],
+  };
+  fs.writeFileSync(path.join(tmp, 'brief.json'), JSON.stringify(brief));
+  const run = (out, ...flags) => {
+    const r = spawnSync('python3', ['tools/comic-history/audio.py', '--no-voice', '--no-music', ...flags, path.join(tmp, 'timeline.json'), path.join(tmp, 'v.wav'), path.join(tmp, out)], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    return path.join(tmp, out);
+  };
+  const plain = run('plain.wav');
+  const scene = run('scene.wav', `--brief=${path.join(tmp, 'brief.json')}`);
+  fs.copyFileSync(path.join(tmp, 'brief.json'), path.join(tmp, 'narrated.json'));     // make-comic.sh keeps it beside timeline.json
+  const beside = run('beside.wav');
+  assert.deepEqual(fs.readFileSync(beside), fs.readFileSync(scene));
+  assert.notDeepEqual(fs.readFileSync(scene), fs.readFileSync(plain));
+  const m = measure(scene);
+  assert.ok(m.rms > 0.01 && m.quiet < 0.5, JSON.stringify(m));
+  fs.writeFileSync(path.join(tmp, 'narrated.json'), JSON.stringify({ comic: {}, beats: [{}, {}] }));   // no sound design: the old bed
+  assert.deepEqual(fs.readFileSync(run('old.wav')), fs.readFileSync(plain));
+});

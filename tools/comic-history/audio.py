@@ -23,10 +23,23 @@ opuscraft.config.json) the score and the sides' instrument stings are left out
 too: the bed is only ambience (a quiet paper-room tone), foley and hard SFX.
 --music-stem=PATH also writes the score alone (ducked the same way) to PATH.
 
-Usage: python3 tools/comic-history/audio.py [--no-voice] [--no-music] [--music-stem=PATH] TIMELINE.json NARRATION.wav OUT.wav
+Scene sound (A7, 18/12; only when the brief asks for it, so older films sound the same):
+the brief (--brief=PATH, or narrated.json beside timeline.json) may carry
+- comic.ambience and a beat's "ambience": the place's bed under that beat, a name or a
+  list of names (or {"kind", "level"}): room, river, sea, wind, gale, desert, rain, storm,
+  crowd, market, cheer, hall, fire, birds, night, mine;
+- a beat's "foley": [{"kind", "at", "until", "level"}], times from the beat's start like
+  events: oars, hooves, march, steps, coins, hammer, pick, quill, creak, splash, thunder,
+  cheer, whoosh, riser, boom, bell, ding;
+and then arrows whoosh, blots sound by colour (water, fire, mud, smoke) and titles and
+numbers land with a low thud. These are ambience, foley and hard SFX: they stay in the
+delivered no-music cut.
+
+Usage: python3 tools/comic-history/audio.py [--no-voice] [--no-music] [--music-stem=PATH] [--brief=PATH] TIMELINE.json NARRATION.wav OUT.wav
 Needs numpy.
 """
 import json
+import os
 import sys
 import wave
 
@@ -40,9 +53,331 @@ SCORES = {
     'pulse': ((880.0, 1046.5, 1318.5, 1046.5, 987.8, 880.0, 659.3, 880.0), (110.0, 220.0, 261.6, 329.6)),
 }
 
+AMBIENCES = ('room', 'river', 'sea', 'wind', 'gale', 'desert', 'rain', 'storm', 'crowd', 'market', 'cheer',
+             'hall', 'fire', 'birds', 'night', 'mine')
+FOLEY = ('oars', 'hooves', 'march', 'steps', 'coins', 'hammer', 'pick', 'quill', 'creak', 'splash', 'thunder',
+         'cheer', 'whoosh', 'riser', 'boom', 'bell', 'ding')
 
-def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, music_stem=None):
+
+def _layers(spec):
+    """A beat's "ambience": a name, a list of names, or {"kind", "level"} items -> [(kind, level)]."""
+    if not spec:
+        return []
+    out = []
+    for item in spec if isinstance(spec, list) else [spec]:
+        kind, level = (item.get('kind'), float(item.get('level', 1.0))) if isinstance(item, dict) else (item, 1.0)
+        if kind not in AMBIENCES:
+            print(f'[audio] unknown ambience "{kind}"; left out', file=sys.stderr)
+            continue
+        out.append((kind, level))
+    return out
+
+
+def has_scene_sound(brief):
+    if not brief:
+        return False
+    return bool(brief.get('comic', {}).get('ambience')) or any(b.get('ambience') or b.get('foley') for b in brief.get('beats', []))
+
+
+def scene_sound(TL, brief, N, t, env, window, tone):
+    """Place ambience, beat foley and event SFX from the brief. Returns (amb, fx), each length N.
+    Uses its own random stream, so the older layers of the film do not change. Short sounds
+    are written into their own slice of the film, so hundreds of drops and clicks stay fast."""
+    rng = np.random.default_rng(11)
+    cache = {}
+    T = N / SR
+
+    def band(lo, hi, key=0):
+        if (lo, hi, key) not in cache:
+            n = rng.standard_normal(N)
+            f = np.fft.rfft(n)
+            fr = np.fft.rfftfreq(N, 1 / SR)
+            f[(fr < lo) | (fr > hi)] = 0
+            n = np.fft.irfft(f, N)
+            cache[(lo, hi, key)] = n / (np.sqrt(np.mean(n ** 2)) + 1e-9)     # unit RMS
+        return cache[(lo, hi, key)]
+
+    def lfo(rate, key):
+        """A smooth random 0..1 curve that wanders at about `rate` Hz."""
+        k = ('lfo', rate, key)
+        if k not in cache:
+            pts = rng.random(int(T * rate) + 4)
+            x = t * rate
+            i = np.floor(x).astype(int)
+            u = x - i
+            u = u * u * (3 - 2 * u)
+            cache[k] = pts[i] * (1 - u) + pts[i + 1] * u
+        return cache[k]
+
+    def hits(rate, a, b, jitter=0.5):
+        """Times of random events about `rate` per second between a and b."""
+        out, x = [], a + rng.random() / max(rate, 1e-3)
+        while x < b:
+            out.append(x)
+            x += (1 + jitter * (rng.random() * 2 - 1)) / rate
+        return out
+
+    def span(at, dur):
+        i0 = max(0, int(at * SR))
+        i1 = min(N, int((at + dur) * SR))
+        return i0, i1, (np.arange(i0, i1) / SR - at)
+
+    def put(buf, at, dur, fn):
+        """buf[at:at+dur] += fn(u, i0, i1), u = seconds since `at` (may start below 0 when at < 0)."""
+        i0, i1, u = span(at, dur)
+        if i1 > i0:
+            buf[i0:i1] += fn(u, i0, i1)
+
+    def shape(u, attack, decay):
+        return np.minimum(1, np.maximum(u, 0) / attack) * np.exp(-np.maximum(u, 0) / decay) * (u >= 0)
+
+    def click(buf, at, lo, hi, decay, g, key=7):
+        put(buf, at, decay * 7, lambda u, i0, i1: g * band(lo, hi, key)[i0:i1] * shape(u, 0.0005, decay))
+
+    def note(buf, at, f0, dur, g, harm=(1,), attack=0.002, release=0.1, vib=0.0):
+        def fn(u, i0, i1):
+            ph = 2 * np.pi * np.cumsum(f0 * (1 + vib * np.sin(2 * np.pi * 5.5 * u))) / SR
+            sig = sum(a * np.sin((k + 1) * ph) for k, a in enumerate(harm))
+            e = np.minimum(1, np.maximum(u, 0) / attack) * np.where(u < dur, 1.0, np.exp(-(u - dur) / (release / 3)))
+            return g * sig * e
+        put(buf, at, dur + release, fn)
+
+    def ping(buf, at, freqs, decay, g):
+        for f, a in freqs:
+            note(buf, at, f, 0.004, g * a, (1,), 0.0008, decay)
+
+    def thump(buf, at, f_lo, f_hi, fall, decay, g):
+        def fn(u, i0, i1):
+            ph = 2 * np.pi * np.cumsum(f_lo + f_hi * np.exp(-np.maximum(u, 0) / fall)) / SR
+            return g * np.sin(ph) * shape(u, 0.002, decay)
+        put(buf, at, decay * 6, fn)
+
+    def noise_env(buf, at, lo, hi, attack, decay, g, key, extra=None):
+        def fn(u, i0, i1):
+            x = g * band(lo, hi, key)[i0:i1] * shape(u, attack, decay)
+            return x * extra(u) if extra else x
+        put(buf, at, attack + decay * 6, fn)
+
+    # --- one bed per ambience name, about the same loudness each (RMS ~0.05 before levels)
+    def bed(kind):
+        x = np.zeros(N)
+        if kind == 'room':
+            return (0.05 * band(90, 700) + 0.015 * band(700, 3000)) * 0.22 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 9.0))
+        if kind == 'river':                       # flowing water: mid wash that gurgles, a little hiss, bubbles
+            g = 0.6 + 0.4 * lfo(2.5, 1) * lfo(0.7, 2)
+            x += 0.035 * band(180, 1400, 1) * g + 0.012 * band(1400, 6000, 1) * (0.5 + 0.5 * lfo(1.3, 3))
+            for at in hits(5, 0, T):
+                note(x, at, 500 + 900 * rng.random(), 0.03, 0.012, (1, 0.2), 0.003, 0.05)
+            return x
+        if kind == 'sea':                         # tide: slow swells that wash in and draw back
+            sw = 0.25 + 0.75 * np.sin(np.pi * t / 7.0) ** 2
+            return 0.045 * band(80, 1000, 2) * sw + 0.02 * band(1500, 8000, 2) * sw ** 2
+        if kind in ('wind', 'gale', 'desert'):
+            gust = 0.35 + 0.65 * lfo(0.25, 4) * (0.6 + 0.4 * lfo(0.9, 5))
+            if kind == 'wind':
+                return 0.05 * band(120, 900, 3) * gust + 0.008 * band(900, 2600, 3) * gust ** 2
+            if kind == 'gale':                    # mountain pass: stronger, with a whistle on the gusts
+                g2 = 0.3 + 0.7 * lfo(0.35, 6)
+                return 0.06 * band(100, 1100, 4) * g2 + 0.02 * band(1100, 3200, 4) * g2 ** 3 + 0.01 * band(600, 760, 4) * g2 ** 2
+            return 0.035 * band(400, 4000, 5) * gust + 0.012 * band(4000, 11000, 5) * gust ** 2   # desert: dry sand hiss
+        if kind in ('rain', 'storm'):
+            x += 0.035 * band(1800, 10000, 6) * (0.85 + 0.15 * lfo(0.5, 7)) + 0.015 * band(300, 1500, 6)
+            for at in hits(30, 0, T):
+                click(x, at, 2000, 7000, 0.004, 0.05 * rng.random())
+            if kind == 'storm':
+                x += 0.6 * bed('wind')
+                for at in hits(0.14, 1.5, T):
+                    noise_env(x, at, 25, 180, 0.25, 2.2, 0.12, 8)
+            return x
+        if kind in ('crowd', 'market', 'cheer'):  # murmur: many voices, each a syllable rhythm on a formant band
+            for v in range(8):
+                lo = 250 + 60 * v
+                syl = np.clip(np.sin(2 * np.pi * (3.2 + 0.4 * v) * t + v) * 0.5 + 0.2 + 0.5 * lfo(1.5, 20 + v), 0, 1)
+                x += 0.012 * band(lo, lo + 1400, 20 + v) * syl
+            if kind == 'cheer':
+                x *= 1.8
+                x += 0.02 * band(800, 4000, 30) * (0.5 + 0.5 * lfo(2, 31))
+            if kind == 'market':                  # a coin now and then, footsteps, a call across the square
+                for at in hits(0.5, 0.5, T):
+                    ping(x, at, ((2800, 1), (4100, 0.6), (5300, 0.3)), 0.25, 0.02)
+                for at in hits(1.6, 0, T):
+                    click(x, at, 300, 2500, 0.03, 0.03)
+                for at in hits(0.12, 2, T):
+                    note(x, at, 330 + 80 * rng.random(), 0.5, 0.015, (1, 0.6, 0.4, 0.3), 0.05, 0.2, 0.02)
+            return x
+        if kind == 'hall':                        # a stone hall: low air, a faint hum, a creak far off
+            x += 0.04 * band(50, 400, 9) * (0.8 + 0.2 * lfo(0.2, 9)) + 0.006 * band(400, 1600, 9)
+            for at in hits(0.15, 2, T):
+                note(x, at, 140 + 50 * rng.random(), 0.35, 0.02, (1, 0.7, 0.5, 0.4), 0.05, 0.15, 0.03)
+            return x
+        if kind == 'fire':                        # campfire: low roar and crackles
+            x += 0.03 * band(70, 400, 10) * (0.7 + 0.3 * lfo(1.5, 10))
+            for at in hits(9, 0, T):
+                click(x, at, 1500, 7000, 0.003 + 0.006 * rng.random(), 0.04 + 0.12 * rng.random() ** 3)
+            return x
+        if kind == 'birds':                       # summer fields: soft air and chirps
+            x += 0.02 * band(150, 900, 11) * (0.6 + 0.4 * lfo(0.3, 11))
+            for at in hits(0.8, 0.2, T):
+                f0, n = 2600 + 2200 * rng.random(), 2 + int(rng.random() * 4)
+                for k in range(n):
+                    note(x, at + k * 0.09, f0 * (1 + 0.08 * (k % 2)), 0.05, 0.018, (1, 0.15), 0.004, 0.03, 0.04)
+            return x
+        if kind == 'night':                       # crickets in bursts
+            chirp = (np.sin(2 * np.pi * 30 * t) > 0.3) * (np.sin(2 * np.pi * 0.9 * t) > -0.2)
+            return 0.012 * np.sin(2 * np.pi * 4500 * t) * chirp + 0.02 * band(100, 700, 12)
+        if kind == 'mine':                        # deep rumble, water dripping, picks far off in the rock
+            x += 0.045 * band(35, 220, 13) * (0.8 + 0.2 * lfo(0.3, 13))
+            for at in hits(0.8, 0.3, T):
+                note(x, at, 1100 + 900 * rng.random(), 0.01, 0.03, (1, 0.2), 0.001, 0.12)
+            for at in hits(0.9, 0.5, T):
+                ping(x, at, ((2300, 1), (3500, 0.6), (5100, 0.3)), 0.12, 0.018)
+                click(x, at, 300, 1500, 0.03, 0.02)
+            return x
+        return x
+
+    seg = TL.get('segments', TL['beats'])
+    END = TL['end']
+    beats = brief.get('beats', [])
+    default = _layers(brief.get('comic', {}).get('ambience'))
+    amb = np.zeros(N)
+    beds = {}
+    for i in range(len(seg)):
+        a = seg[i] - (0.0 if i == 0 else 0.15)
+        b = (seg[i + 1] + 0.15) if i + 1 < len(seg) else END + 1
+        spec = beats[i].get('ambience') if i < len(beats) else None
+        for kind, level in (_layers(spec) if spec else default) or [('room', 1.0)]:
+            if kind not in beds:
+                beds[kind] = bed(kind)
+            amb += level * beds[kind] * (window(a, b, 0.15) if i else np.clip((b - t) / 0.15, 0, 1))
+
+    fx = np.zeros(N)
+    starts = TL['beats']
+    for i, beat in enumerate(beats[:len(starts)]):
+        for f in beat.get('foley') or []:
+            kind = f.get('kind')
+            if kind not in FOLEY:
+                print(f'[audio] unknown foley "{kind}"; left out', file=sys.stderr)
+                continue
+            a = starts[i] + float(f.get('at', 0))
+            b = starts[i] + float(f['until']) if 'until' in f else a + 2.0
+            g = float(f.get('level', 1.0))
+            if kind == 'oars':                    # a stroke: the blade pushes water, the oarlock knocks
+                x = a
+                while x < b:
+                    noise_env(fx, x, 250, 1600, 0.06, 0.3, 0.22 * g, 40)
+                    click(fx, x + 0.02, 300, 1200, 0.03, 0.15 * g, 41)
+                    note(fx, x, 170, 0.04, 0.05 * g, (1, 0.7, 0.5), 0.003, 0.08)
+                    x += 1.35
+            elif kind == 'hooves':                # gallop: three hits a stride
+                x = a
+                while x < b:
+                    for d in (0.0, 0.09, 0.2):
+                        click(fx, x + d, 200, 1400, 0.035, 0.28 * g, 42)
+                        thump(fx, x + d, 110, 0, 1, 0.05, 0.2 * g)
+                    x += 0.42
+            elif kind in ('march', 'steps'):      # many feet a little out of step, or one walker
+                x, n = a, (4 if kind == 'march' else 1)
+                while x < b:
+                    for k in range(n):
+                        d = 0.03 * k * (1 + rng.random())
+                        gg = (0.16 if n > 1 else 0.25) * g
+                        click(fx, x + d, 400, 3000, 0.04, gg, 43)
+                        thump(fx, x + d, 85, 0, 1, 0.06, 0.8 * gg)
+                    x += 0.5 if kind == 'march' else 0.55
+            elif kind == 'coins':                 # a pour of coins
+                for at in hits(14, a, max(a + 0.4, min(b, a + 1.2))):
+                    ping(fx, at, ((2800 + 400 * rng.random(), 1), (4100, 0.6), (5300, 0.3)), 0.3, 0.07 * g)
+            elif kind == 'hammer':                # mallet on a wooden stake
+                x = a
+                while x < b:
+                    thump(fx, x, 80, 60, 0.02, 0.12, 0.5 * g)
+                    click(fx, x, 400, 2000, 0.05, 0.3 * g, 44)
+                    x += 0.8
+            elif kind == 'pick':                  # a pick on rock
+                x = a
+                while x < b:
+                    ping(fx, x, ((2200, 1), (3400, 0.6), (4900, 0.3)), 0.18, 0.2 * g)
+                    click(fx, x, 300, 2000, 0.04, 0.2 * g, 45)
+                    x += 0.9
+            elif kind == 'quill':                 # a pen scratching paper
+                fx += g * 0.08 * band(2500, 8000, 46) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t)) ** 2 * window(a, b, 0.05)
+            elif kind == 'creak':                 # ship timbers
+                d = max(0.2, b - a)
+
+                def creak(u, i0, i1, d=d, g=g):
+                    ph = 2 * np.pi * np.cumsum(110 + 70 * np.clip(u / d, 0, 1) + 15 * np.sin(2 * np.pi * 23 * u)) / SR
+                    saw = sum(np.sin(k * ph) / k for k in range(1, 8))      # band-limited: no hiss above ~1.5 kHz
+                    fade = np.clip(np.minimum(u, d - u) / 0.08, 0, 1)
+                    return g * 0.05 * saw * fade * (0.5 + 0.5 * lfo(12, 47)[i0:i1])
+                put(fx, a, d, creak)
+            elif kind == 'splash':
+                noise_env(fx, a, 300, 6000, 0.005, 0.35, 0.4 * g, 48)
+                noise_env(fx, a, 80, 400, 0.01, 0.2, 0.25 * g, 48)
+                for at in hits(12, a + 0.15, a + 0.9):
+                    note(fx, at, 900 + 1200 * rng.random(), 0.02, 0.05 * g, (1,), 0.002, 0.06)
+            elif kind == 'thunder':
+                noise_env(fx, a, 25, 200, 0.06, 1.8, 0.45 * g, 49, lambda u: 0.6 + 0.4 * np.sin(2 * np.pi * 7 * u) ** 2)
+                noise_env(fx, a, 200, 1200, 0.01, 0.4, 0.2 * g, 49)
+            elif kind == 'cheer':
+                if 'cheer' not in beds:
+                    beds['cheer'] = bed('cheer')
+                fx += g * 0.6 * beds['cheer'] * window(a, b, 0.4)
+            elif kind == 'whoosh':
+                d = max(0.25, b - a) if 'until' in f else 0.45
+                put(fx, a, d, lambda u, i0, i1: g * 0.3 * (band(300, 1500, 50)[i0:i1] * (1 - u / d) + band(1500, 6000, 50)[i0:i1] * u / d) * np.sin(np.pi * u / d) ** 2)
+            elif kind == 'riser':                 # rising noise and pitch into the twist
+                d = max(0.3, b - a)
+
+                def rise(u, i0, i1, d=d, g=g):
+                    v = np.clip(u / d, 0, 1)
+                    ph = 2 * np.pi * np.cumsum(220 + 660 * v ** 2) / SR
+                    fade = np.clip((d - u) / 0.03, 0, 1)
+                    return g * (0.12 * band(800, 7000, 51)[i0:i1] * v ** 2 + 0.05 * np.sin(ph) * v) * fade
+                put(fx, a, d, rise)
+            elif kind == 'boom':
+                thump(fx, a, 40, 50, 0.08, 0.9, 0.6 * g)
+                noise_env(fx, a, 40, 300, 0.002, 0.5, 0.25 * g, 52)
+            elif kind == 'bell':                  # a far church bell
+                for r, w in ((0.5, 0.6), (1, 1), (1.19, 0.5), (1.5, 0.4), (2, 0.3), (2.7, 0.2)):
+                    note(fx, a, 220 * r, 0.02, 0.06 * w * g, (1,), 0.002, 3.0)
+            elif kind == 'ding':
+                ping(fx, a, ((1760, 1), (3520, 0.3), (5280, 0.15)), 0.8, 0.25 * g)
+
+    # events read with the brief: arrows whoosh, blots by colour, a low thud under titles and numbers
+    colours = {}
+    for i, beat in enumerate(beats):
+        for k, e in enumerate([e for e in beat.get('events', []) if e.get('do') == 'blot']):
+            colours[(i, e.get('id') or k)] = e.get('colour')
+    blot_n = {}
+    for e in TL['events']:
+        at, kind = e['t'], e['do']
+        if kind == 'arrow':
+            put(fx, at, 0.5, lambda u, i0, i1: 0.22 * (band(300, 1500, 60)[i0:i1] * (1 - u / 0.5) + band(1500, 6000, 60)[i0:i1] * u / 0.5) * np.sin(np.pi * u / 0.5) ** 2)
+        elif kind == 'blot':
+            k = blot_n.get(e.get('beat'), 0)
+            blot_n[e.get('beat')] = k + 1
+            c = colours.get((e.get('beat'), e.get('id') or k))
+            if c == 'water':
+                noise_env(fx, at, 200, 3000, 0.08, 0.6, 0.3, 61)
+            elif c == 'fire':
+                noise_env(fx, at, 150, 2500, 0.05, 0.5, 0.25, 62)
+                for x in hits(12, at, at + 1.2):
+                    click(fx, x, 1500, 7000, 0.004, 0.12 * rng.random())
+            elif c == 'mud':
+                noise_env(fx, at, 80, 600, 0.02, 0.25, 0.35, 63, lambda u: 0.5 + 0.5 * np.sin(2 * np.pi * 14 * u))
+            elif c == 'smoke':
+                noise_env(fx, at, 200, 2000, 0.15, 0.8, 0.15, 64)
+        elif kind in ('title', 'number'):
+            thump(fx, at, 45, 40, 0.06, 0.35, 0.45 if kind == 'title' else 0.3)
+    return amb, fx
+
+
+def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, music_stem=None, brief_path=None):
     TL = json.load(open(timeline_path))
+    if brief_path is None:                        # make-comic.sh keeps narrated.json beside timeline.json
+        near = os.path.join(os.path.dirname(os.path.abspath(timeline_path)), 'narrated.json')
+        brief_path = near if os.path.exists(near) else None
+    brief = json.load(open(brief_path)) if brief_path else None
     B, END = TL['beats'], TL['end']
     events = TL['events']
     dark = set(TL.get('dark', []))
@@ -339,7 +674,13 @@ def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, 
         x = x if mask is None else x[mask > 0]
         return np.sqrt(np.mean(x ** 2)) + 1e-9
 
-    bed = music + fx + stings if with_music else amb + fx
+    if has_scene_sound(brief):                    # the place's own ambience, beat foley and event SFX
+        scene_amb, scene_fx = scene_sound(TL, brief, N, t, env, window, tone)
+        amb = scene_amb * (1 - 0.3 * duck)
+        fx = fx + scene_fx * (1 - 0.3 * duck)
+        bed = music + fx + stings + 0.6 * amb if with_music else amb + fx
+    else:
+        bed = music + fx + stings if with_music else amb + fx
     gain = rms(voice, speaking) / rms(bed) * 10 ** (-10 / 20)
     bed *= gain
     mix = voice + bed if with_voice else bed
@@ -365,7 +706,8 @@ if __name__ == '__main__':
     flags = [a for a in sys.argv[1:] if a.startswith('--')]
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     stem = next((a.split('=', 1)[1] for a in flags if a.startswith('--music-stem=')), None)
-    if len(args) != 3 or any(a not in ('--no-voice', '--no-music') and not a.startswith('--music-stem=') for a in flags):
+    brief_arg = next((a.split('=', 1)[1] for a in flags if a.startswith('--brief=')), None)
+    if len(args) != 3 or any(a not in ('--no-voice', '--no-music') and not a.startswith(('--music-stem=', '--brief=')) for a in flags):
         print(__doc__)
         sys.exit(1)
-    main(*args, with_voice='--no-voice' not in flags, with_music='--no-music' not in flags, music_stem=stem)
+    main(*args, with_voice='--no-voice' not in flags, with_music='--no-music' not in flags, music_stem=stem, brief_path=brief_arg)

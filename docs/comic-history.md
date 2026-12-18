@@ -165,6 +165,22 @@ rendered, set `"music"` in its `timeline.json`, run `audio.py` (and `--no-voice`
 `loudness.sh` again, and copy the new audio onto the existing mp4 with ffmpeg; the picture
 is not drawn again.
 
+### Ambience and foley (18/12)
+
+The delivered cut has no music, so each place gets its own bed. `comic.ambience` sets the default
+and `beats[i].ambience` the bed of one beat: `room`, `river`, `sea`, `wind`, `gale`, `desert`, `rain`,
+`storm`, `crowd`, `market`, `cheer`, `hall`, `fire`, `birds`, `night`, `mine`. `beats[i].foley` is a list of
+`{"kind", "at", "until", "level"}` with times from the start of the beat, like events: `oars`, `hooves`,
+`march`, `steps`, `coins`, `hammer`, `pick`, `quill`, `creak`, `splash`, `thunder`, `cheer`, `whoosh`,
+`riser`, `boom`, `bell`, `ding`. With either field set, arrows whoosh, blots sound by colour and titles and
+numbers land with a low thud. A brief without them mixes exactly as before. The no-voice cut is levelled
+to −20 LUFS (true peak ≤ −1 dBTP) to leave room for the voice dubbed over it; the reference cut with
+the machine voice is −14 LUFS.
+
+Small-caps cards print digits as lining figures (the IM Fell small caps print old-style figures that read
+as `8o`, `ı8ı6`); titles that do not fit at 56 px wrap to two lines; a slip or year tag on a pushed-in
+camera moves in with the crop so it never sits off the top of the frame.
+
 ### Look: page (Lemo demo film)
 
 Default for history briefs since 18/12 (owner's choice): a `genre: "history"` brief with no `comic.look` gets `comic.historyLook` from opuscraft.config.json (`"page"`); write `"look": "paper"` to keep the old look.

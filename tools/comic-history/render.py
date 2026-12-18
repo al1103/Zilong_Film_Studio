@@ -182,9 +182,28 @@ def dashed(d, pts, dash, gap, fill, width):
                     (p0[0] + (p1[0] - p0[0]) * a1, p0[1] + (p1[1] - p0[1]) * a1)], fill=fill, width=width)
 
 
+def glyph_font(c, f):
+    """The small-caps face prints old-style figures (1 reads as ı, 0 as o: 18/12), so digits use lining figures."""
+    if c.isdigit() and os.path.basename(getattr(f, 'path', '') or '') == SC:
+        return font(NUM_R, f.size, scale=1)
+    return f
+
+
+def say(d, xy, text, f, fill, anchor='mm'):
+    """d.text, but digits in the small-caps face come out as lining figures (glyph_font)."""
+    if not any(c.isdigit() for c in text) or glyph_font('0', f) is f:
+        d.text(xy, text, font=f, fill=fill, anchor=anchor)
+        return
+    x = xy[0] - (text_width(text, f) / 2 if anchor[0] == 'm' else 0)
+    for c in text:
+        g = glyph_font(c, f)
+        d.text((x, xy[1]), c, font=g, fill=fill, anchor='l' + anchor[1])
+        x += d.textlength(c, font=g)
+
+
 def text_width(text, f, track=0.0, size=0):
     d = ImageDraw.Draw(Image.new('L', (1, 1)))
-    return sum(d.textlength(c, font=f) for c in text) + track * size * S * max(0, len(text) - 1)
+    return sum(d.textlength(c, font=glyph_font(c, f)) for c in text) + track * size * S * max(0, len(text) - 1)
 
 
 def map_size(size):
@@ -199,11 +218,12 @@ def tracked(d, text, centre, size, face=SC, track=0.14, fill=INK, anchor='m', ha
     x = centre[0] - total / 2 if anchor == 'm' else centre[0]
     sw = max(2, int(size * S * HALO)) if halo else 0
     for c in text:
+        g = glyph_font(c, f)
         if sw:
-            d.text((x, centre[1]), c, font=f, fill=fill, anchor='lm', stroke_width=sw, stroke_fill=PAPER)
+            d.text((x, centre[1]), c, font=g, fill=fill, anchor='lm', stroke_width=sw, stroke_fill=PAPER)
         else:
-            d.text((x, centre[1]), c, font=f, fill=fill, anchor='lm')
-        x += d.textlength(c, font=f) + track * size * S
+            d.text((x, centre[1]), c, font=g, fill=fill, anchor='lm')
+        x += d.textlength(c, font=g) + track * size * S
     return total
 
 
@@ -626,7 +646,7 @@ def slip(text, seed, size=44):
     f = font(face, size)
 
     def draw(d, w, h):
-        d.text((w / 2, h / 2), text, font=f, fill=INK, anchor='mm')
+        say(d, (w / 2, h / 2), text, f, INK, 'mm')
     return card((text_width(text, f) / S + 70, 80), draw, seed)
 
 
@@ -659,7 +679,7 @@ def stamp_sprite(text, size=66, light=False):
     d = ImageDraw.Draw(img)
     ink = (244, 232, 204) if light else (58, 40, 30)      # cream ink for a night or dark panel
     d.rectangle((4 * S, 4 * S, w - 4 * S, h - 4 * S), outline=ink + (255,), width=int(5 * S))
-    d.text((w / 2, h / 2), text, font=f, fill=ink + (255,), anchor='mm')
+    say(d, (w / 2, h / 2), text, f, ink + (255,), 'mm')
     a = np.asarray(img.split()[3], np.float32) * (np.random.default_rng(9).random((h, w)) > 0.18)   # dry ink
     img.putalpha(Image.fromarray(a.astype(np.uint8)))
     return img.rotate(-6, expand=True, resample=Image.BICUBIC)
@@ -674,11 +694,11 @@ def pin_sprite(label, seed, left=False):
     d = ImageDraw.Draw(img)
     if left:
         d.rectangle((0, 14 * S, w - 46 * S, h - 14 * S), fill=CARD + (255,), outline=INK + (255,), width=int(2.5 * S))
-        d.text((20 * S, h / 2), label, font=f, fill=INK, anchor='lm')
+        say(d, (20 * S, h / 2), label, f, INK, 'lm')
         cx, r = w - 40 * S, 22 * S
     else:
         d.rectangle((46 * S, 14 * S, w - 1, h - 14 * S), fill=CARD + (255,), outline=INK + (255,), width=int(2.5 * S))
-        d.text((66 * S, h / 2), label, font=f, fill=INK, anchor='lm')
+        say(d, (66 * S, h / 2), label, f, INK, 'lm')
         cx, r = 40 * S, 22 * S
     d.ellipse((cx - r, h / 2 - r, cx + r, h / 2 + r), fill=BRASS + (255,), outline=INK + (255,), width=int(2.5 * S))
     d.ellipse((cx - r * 0.55, h / 2 - r * 0.6, cx - r * 0.05, h / 2 - r * 0.1), fill=(236, 214, 150, 255))
@@ -1056,6 +1076,24 @@ class Film:
         self.page_view = ((self.PAGE[0] + self.PAGE[2]) / 2, (self.PAGE[1] + self.PAGE[3]) / 2,
                           max(self.PAGE[3] - self.PAGE[1], (self.PAGE[2] - self.PAGE[0]) * H / W) * 1.05)
 
+    def view_inset(self, e):
+        """How far a pushed-in camera crops the panel's top-left in this event's beat, so a slip or a tag
+        pinned to the corner stays on screen (18/12: slips cut at the top under zoom 1.1)."""
+        cam = self.brief['beats'][e['beat']].get('camera', {}) if 'beat' in e else {}
+        if cam.get('panel') and cam['panel'] != e.get('panel'):
+            return 0, 0
+        zoom = cam.get('zoom', [1, 1])
+        focus = cam.get('focus', [[0.5, 0.5], [0.5, 0.5]])
+        if focus and not isinstance(focus[0], (list, tuple)):
+            focus = [focus, focus]
+        ox = oy = 0
+        for z, f in zip(zoom, focus):
+            h = PH / max(1.0, z)
+            w = h * W / H
+            ox = max(ox, min(max(PW * f[0] - w / 2, 0), PW - w))
+            oy = max(oy, min(max(PH * f[1] - h / 2, 0), PH - h))
+        return ox, oy
+
     def panel_view(self, pid, zoom=1.0, focus=(0.5, 0.5)):
         x0, y0 = self.P[pid]
         h = PH / zoom
@@ -1209,13 +1247,15 @@ class Film:
             if kind == 'tag':
                 e['sprite'] = year_tag(e['text'], e['seed'])
                 slots[e['panel']] = [e['sprite'].height]
-                e['xy'] = (80 * S, 100 * S)
+                ox, oy = self.view_inset(e)
+                e['xy'] = (80 * S + ox, 100 * S + oy)
             elif kind == 'slip':
                 e['sprite'] = slip(e['text'], e['seed'])
                 stack = slots.setdefault(e['panel'], [])
                 y = 100 * S + sum(h + 20 * S for h in stack)
                 stack.append(e['sprite'].height)
-                e['xy'] = (80 * S, y)
+                ox, oy = self.view_inset(e)
+                e['xy'] = (80 * S + ox, y + oy)
             elif kind == 'number':
                 e['sprite'] = big_number(e['text'], e.get('sub'), e['seed'], e.get('compare'))
                 x, y = proj(e['where'])
