@@ -373,9 +373,24 @@ only whether the key is set; GitHub masks the value.
 - Puppets come from your own sheets first, then Gemini; for any side still without
   a rig, `comic.characters: "flat"` (the default since Dec 18, owner's choice
   "2D phẳng") draws a flat 2D character in code (`tools/comic-history/flatcast.py`):
-  round head, dot eyes, a coat in the side's colour, an optional hat
-  (`puppet.flat`: hat turban|helmet|cap|hood|fez|none, coat, skin, beard, cape).
-  Generic soldiers and villagers only: no real faces, flags or symbols.
+  a coat in the side's colour, eyes with whites, a nose, one cel shade, and the
+  dress of the story's time and place (owner, Dec 18: "vẽ nhân vật đẹp hơn ... dính
+  liền với thực tế trong câu truyện"). Pick it in `puppet.flat`:
+  - `outfit`: a period preset: baroque-noble, baroque-soldier, tricorne-soldier,
+    napoleonic, kepi-soldier, ww1, roman, medieval, viking, king, queen, lady-1800s,
+    civilian-1800s, gentleman-1900s, tudor, ottoman, sailor, arctic.
+  - `figure`: a famous long-dead person from `tools/comic-history/figures.json`
+    (louis-xiv, philip-iv, napoleon, washington, lincoln, julius-caesar,
+    queen-victoria, henry-viii), known by dress, hair and hat only.
+  - Any single key overrides both: hat, hair, hairColour, beard, coat, coat2, vest,
+    trim, coatLength, collar, lapels, epaulettes, crossbelt, sash, armour, cape,
+    arms, cuffs, legs, legsColour, heel, feather, plume (full list in the
+    script's docstring).
+  When the story names a real ruler or general, use their figure; otherwise use the
+  outfit of the side's army or people in that year. See every look at once with
+  `python3 tools/comic-history/flatcast.py --gallery OUT_DIR`.
+  No portrait faces, no living or modern political people, no flags, badges or
+  symbols. Old briefs (`hat`, `beard: true`, `cape`) still work.
   `"characters": "none"` keeps the old rule (no sheet, no puppet).
 - Gemini's free tier gives the image model no quota (HTTP 429, limit 0): the key's
   Google project needs billing on, or draw the sheets in another app.
