@@ -142,6 +142,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   sáng và đầy hình, thẻ hook 2–5 từ chữ to giữa khung (`comic.hook`), beat 1 vào bằng `punch` chứ không
   lật trang, nhạc và tiếng đập từ 0 s, phụ đề và `.srt` từ 0 s, không fade-in (cả Remotion). QA mục
   **opening** chấm khung 0, 0,25 s và 1 s. Video cũ không dựng lại; chỉ video mới theo luật này.
+- **Agent chấm video** (chủ repo 18/12: "setting 1 con agent đánh giá cho tôi", "chấm cả chất lượng hình ảnh"):
+  subagent `video-reviewer` (`.claude/agents/video-reviewer.md`) chấm độc lập brief, bản xem trước hoặc mp4 theo 10
+  mục (≥8 mỗi mục), kể cả chất lượng hình (`python3 tools/frame-quality.py`), ghi bằng chứng + cách sửa, kết luận
+  ĐĂNG/SỬA. Chạy sau bản xem trước và trước khi đăng. Chi tiết: [docs/video-reviewer.md](docs/video-reviewer.md).
 - **Agent review kịch bản** (chủ repo, 16/12): `node tools/review-script.mjs brief.json --fix out.json`
   chấm kịch bản có giữ chân người xem không, chỉ đúng beat và câu yếu, rồi sửa đúng chỗ đó và chấm lại.
   Tự chạy sau `title-to-brief` và trong `make-comic.sh`; báo cáo `.review.md`; tắt bằng `REVIEW=0`.
