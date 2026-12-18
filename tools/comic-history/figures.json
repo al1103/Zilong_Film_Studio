@@ -135,5 +135,32 @@
       }
     ],
     "unverified": "no source describes his beard, hair or the colour of his own robe (white is the people's cloth); the gold hem stands for the court's gold, not a described garment; birth year unknown"
+  },
+  "alexander": {
+    "name": "Alexander the Great",
+    "when": "356-323 BC, Macedon; at the Hydaspes and the Beas in 326 BC",
+    "look": "bareheaded with soft curly chestnut hair, clean-shaven, a light linen corselet (linothorax) with shoulder wings and pteruges over a short tunic, a cloak; no Medusa head, no diadem",
+    "outfit": "macedonian-326bc",
+    "hat": "none",
+    "hair": "curly",
+    "hairColour": "#8a5a34",
+    "beard": "none",
+    "armourColour": "#f2ead4",
+    "skin": "#e2b08a",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Alexander_Mosaic",
+        "says": "Alexander is seen without a helmet, with a lot of curly soft-textured hair; he wears a linen breastplate, or linothorax, with the head of the Gorgon Medusa"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+        "says": "(read by A0) ancient writers call his hair xanthos (fair, golden or chestnut); colour reconstructions show it chestnut"
+      },
+      {
+        "url": "https://fgh.perseids.org/read/greekLit/tlg0007/tlg001/perseus-eng3/5.3-5.4",
+        "says": "(Plutarch, Theseus 5.4, read by A0) Alexander had his Macedonians shave their beards"
+      }
+    ],
+    "unverified": "the Medusa head on the mosaic is left out on purpose (no emblems); cloak colour follows the side; skin tone is a light olive guess (no source gives it); the mosaic is a Roman copy of a lost painting, not a portrait"
   }
 }

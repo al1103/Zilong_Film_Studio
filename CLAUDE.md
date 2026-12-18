@@ -36,11 +36,11 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
 - **Nhân vật lịch sử đúng người, đúng thời (chủ repo 18/12: "vẽ nhân vật đẹp hơn ... dính liền với thực tế
   trong câu truyện"):** mỗi phe mặc đồ của thời và nơi trong câu chuyện, chọn trong `puppet.flat`:
-  `outfit` (26 bộ: baroque-noble, tricorne-soldier, hessian-grenadier, napoleonic, roman, medieval, viking, king, queen,
-  townsfolk-1518, townswoman-1518, ww1, dai-viet-1288, yuan-lamellar, regency-official, mali-court-1300s, mamluk-1300s...;
+  `outfit` (28 bộ: baroque-noble, tricorne-soldier, hessian-grenadier, napoleonic, roman, medieval, viking, king, queen,
+  townsfolk-1518, townswoman-1518, ww1, dai-viet-1288, yuan-lamellar, regency-official, mali-court-1300s, mamluk-1300s, macedonian-326bc, paurava-326bc...;
   mũ thêm `mitre`, `veil`, `lamellar-helmet`; giáp `lamellar`; cổ `round`, `crossover`; `turbanTail`)
   hoặc `figure` cho người nổi tiếng đã mất từ lâu (`tools/comic-history/figures.json`: louis-xiv, philip-iv,
-  napoleon, washington, lincoln, julius-caesar, queen-victoria, henry-viii, mansa-musa), nhận ra qua trang phục, tóc, mũ,
+  napoleon, washington, lincoln, julius-caesar, queen-victoria, henry-viii, mansa-musa, alexander), nhận ra qua trang phục, tóc, mũ,
   không vẽ chân dung. Khi viết brief lịch sử: câu chuyện có vua/tướng có thật thì dùng `figure`, còn lại
   dùng `outfit` của quân/dân phe đó năm đó. Xem tất cả: `python3 tools/comic-history/flatcast.py --gallery <thư mục>`.
 - **Lịch sử bớt bản đồ (chủ repo 18/12: "mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem"):** bản đồ

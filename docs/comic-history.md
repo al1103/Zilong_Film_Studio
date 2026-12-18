@@ -129,7 +129,13 @@ A panel with `copyOf` repeats another panel, with that panel's paper already pas
   fractions of the panel. `image` (a backdrop the owner drew, looked up in `$BACKDROPS`),
   `horizon`, `indoor`, `sky`, `ground`, `props` [{kind: hill|water|wheat|bush|fence|desk|screen|shelf|window, at, w, h}].
   History sets (tools/comic-history/histprops.py): `wall`, `tower`, `ship`, `boat`, `tent`, `house`, `hill-town`, `ice`,
-  `sea`, `chain`, `logs`, `cannon`, `sun`, `moon`, `fire`; a prop may take `side` (its colour) or `colour`.
+  `sea`, `chain`, `logs`, `cannon`, `sun`, `moon`, `fire`; added 18/12 (A4, batch 1): `stakes` (sharpened stakes in a river
+  bed at low tide, tips in the air) and `stakes-hidden` (the same stakes under the high tide), `elephant`,
+  `elephant-trumpet`, `elephant-back` (a war elephant standing, trumpeting, backing off; never hurt), `camel`, `altars`
+  (a receding row of twelve plain stone altars, no fire or statues), `parasol` (a royal parasol with a small bird on top),
+  `scale` / `scale-light` (a balance: gold against 25 / 22 silver coins), `headframe` (a mine winding tower with its engine
+  house), `chimney` (a works chimney with smoke), `mountains` (a range of snow-capped peaks); `elephant` and `camel` face left, add `-r` to face right (`elephant-trumpet-r`).
+  A prop may take `side` (its colour: the elephant's saddle cloth, the camel's bags, the parasol's silk) or `colour`.
   `split` {left: {label, sky, ground}, right: {...}} shows then | now side by side with a label on each half.
   The side key is shown on map panels only.
 - **field** (a battlefield drawn as a paper map): `rivers`, `woods`, `roads`

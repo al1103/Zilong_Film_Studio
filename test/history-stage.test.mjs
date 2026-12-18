@@ -69,3 +69,22 @@ test('histprops.py draws every set piece and close-up object', () => {
   assert.equal(run.status, 0, run.stderr);
   assert.ok(fs.statSync(out).size > 10000);
 });
+
+test('histprops.py has the batch-1 set pieces (stakes by tide, war elephant, camel, altars, parasol, scale, mine)', () => {
+  const kinds = ['stakes', 'stakes-hidden', 'elephant', 'elephant-trumpet', 'elephant-back', 'elephant-r', 'camel', 'camel-r',
+    'altars', 'parasol', 'scale', 'scale-light', 'headframe', 'chimney', 'mountains'];
+  const code = `import sys, numpy as np
+sys.path.insert(0, ${JSON.stringify(path.join(root, 'tools/comic-history'))})
+import histprops as hp
+from PIL import Image, ImageDraw
+bad = []
+for k in sys.argv[1:]:
+    img = Image.new('RGB', (600, 500), (205, 222, 214))
+    ok = hp.setpiece(ImageDraw.Draw(img), k, 300, 420, 360, 300, 4, np.random.default_rng(1), (110, 147, 214))
+    if not ok or len(set(img.getdata())) < 4:
+        bad.append(k)
+print(','.join(bad))`;
+  const run = spawnSync('python3', ['-c', code, ...kinds], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stdout.trim(), '', `drew nothing: ${run.stdout}`);
+});

@@ -192,5 +192,33 @@
         "says": "Walker 2000, Rethinking Mamluk Textiles (read by A0): amirs wore the Tatar qaba belted, gold belts and gold-brocaded court cloth; Mamluk silks mostly blue, brown and ivory; turbans wound with an embroidered tiraz band (no lettering is drawn)"
       }
     ]
+  },
+  "macedonian-326bc": {
+    "era": "Macedonian army of Philip II and Alexander, about 340-320 BC (Granicus to the Hydaspes and the Beas)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Army_of_Macedon",
+        "says": "Alexander is said to have preferred the open-faced Boeotian helmet for his cavalry; it had no cheek pieces but a flaring rim; the most common armour was the linothorax, a cuirass of stiff linen built up of glued or stitched layers; pteruges (linen or leather strips) protected upper arms and hips; a shoulder-piece split into two wings pulled forward over each shoulder; on the march some wore little more than a helmet and a cloak (exomis); bronze greaves"
+      },
+      {
+        "url": "https://fgh.perseids.org/read/greekLit/tlg0007/tlg001/perseus-eng3/5.3-5.4",
+        "says": "(Plutarch, Theseus 5.4, read by A0) Alexander is said to have ordered his Macedonians to shave their beards, which gave enemies a handhold in battle"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Alexander_Mosaic",
+        "says": "Alexander wears a linen breastplate, or linothorax"
+      }
+    ],
+    "unverified": "tunic and cloak colours (they follow the side's map colour); sandals drawn as plain straps"
+  },
+  "paurava-326bc": {
+    "era": "north-west India (Punjab) in Alexander's time, about 326 BC: Porus's Paurava soldiers and nobles",
+    "sources": [
+      {
+        "url": "https://sourcebooks.web.fordham.edu/ancient/arrian-bookVIII-India.asp",
+        "says": "Arrian, Indica 16 (from Nearchus): Indians wear a linen tunic to the middle of the calf, one garment thrown round about their shoulders and one wound round their heads; they dye their beards various colours; the rich wear ivory ear-rings; slippers of white skin with soles of different colours, high so the wearers seem taller. Indica 6: northern Indians are most like the Egyptians in appearance. Indica 17: the elephant is a royal mount"
+      }
+    ],
+    "unverified": "which sole colour (Arrian says only 'different colours': drawn red); beard dye left out (drawn black); the shoulder cloth takes the side's map colour, the source gives no colour"
   }
 }

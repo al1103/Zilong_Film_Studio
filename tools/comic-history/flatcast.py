@@ -22,7 +22,7 @@ Brief: comic.sides.<k>.puppet (or comic.cast.<k>.puppet) = {"flat": {
     and any key to override either:
     "hat":  none|cap|hood|helmet|turban|fez|tricorne|bicorne|shako|wide-brim|crown|
             crest-helmet|kepi|top-hat|bowler|nasal-helmet|laurel|flatcap|bork|widow-crown|mitre|veil|
-            lamellar-helmet
+            lamellar-helmet|boeotian-helmet (bronze, open face, flared folded rim: Alexander's cavalry)
     "hair": short|wig-long|queue|long|bald|updo|fringe|curly   "hairColour": "#RRGGBB"
     "beard": none|full|goatee|mustache|curled|thin|chin|sideburns (true = full)
     "coat", "coat2" (lapels, cuffs, collar), "lapelColour" (lapels only), "vest", "trim", "skin", "hatColour",
@@ -31,7 +31,10 @@ Brief: comic.sides.<k>.puppet (or comic.cast.<k>.puppet) = {"flat": {
             round|crossover (a robe closed over to the wearer's right, like a Mamluk qaba)
     "turbanTail": true   one end of the turban hanging down the chest (the Mali king's sign, al-Umari)
     "lapels": true|"plastron"   "epaulettes": true   "crossbelt": "one"|"x"   "sash": "#RRGGBB"
-    "armour": cuirass|muscle|mail|lamellar   "armourColour": "#RRGGBB"   "cape": true|"ermine"   "arms": sleeves|bare
+    "armour": cuirass|muscle|mail|lamellar|linothorax (layered linen, shoulder wings, pteruges)   "armourColour": "#RRGGBB"
+    "cape": true|"ermine"   "arms": sleeves|bare
+    "mantle": true   a cloth thrown over the left shoulder and across the chest   "mantleColour": "#RRGGBB" (default: side colour)
+    "sandal", "sole": "#RRGGBB"   bare legs: strap colour; a sole colour gives a high coloured sole (Arrian, Indica 16)
     "cuffs": plain|wide|lace   "legs": trousers|breeches|boots|puttees|bare|hose   "feather": true}}
 The coat keeps its side's map colour unless the figure or the brief names one, so
 each side still reads at a glance. A puppet with no "flat" block gets a plain figure.
@@ -131,17 +134,26 @@ OUTFITS = {
                          'legsColour': (242, 238, 228)},
     'mamluk-1300s':     {'hair': 'short', 'hat': 'turban', 'coatLength': 'robe', 'collar': 'crossover',
                          'buttons': 'none', 'belt': True, 'trim': GOLD, 'legs': 'trousers'},
+    'macedonian-326bc': {'hair': 'short', 'beard': 'none', 'hat': 'boeotian-helmet', 'armour': 'linothorax',
+                         'coatLength': 'tunic', 'arms': 'bare', 'legs': 'bare', 'cape': True, 'collar': 'none',
+                         'buttons': 'none', 'belt': False},
+    'paurava-326bc':    {'hair': 'short', 'hairColour': (30, 26, 28), 'beard': 'full', 'hat': 'turban',
+                         'hatColour': (246, 243, 236), 'coat': (240, 236, 226), 'trim': (214, 206, 188),
+                         'coatLength': 'robe', 'mantle': True, 'collar': 'none', 'buttons': 'none', 'belt': False,
+                         'legs': 'bare', 'skin': (176, 122, 86), 'sandal': (246, 243, 236), 'sole': (176, 64, 58)},
 }
 
 HAT_COLOURS = {'turban': (244, 240, 230), 'helmet': (150, 154, 162), 'fez': (178, 52, 48),
                'tricorne': BLACKHAT, 'bicorne': BLACKHAT, 'shako': BLACKHAT, 'wide-brim': (44, 40, 48),
                'crown': GOLD, 'crest-helmet': STEEL, 'top-hat': BLACKHAT, 'bowler': BLACKHAT,
                'nasal-helmet': STEEL, 'laurel': (104, 146, 74), 'flatcap': BLACKHAT, 'bork': (244, 240, 230),
-               'widow-crown': (226, 229, 236), 'mitre': GOLD, 'veil': WHITE, 'lamellar-helmet': STEEL}
+               'widow-crown': (226, 229, 236), 'mitre': GOLD, 'veil': WHITE, 'lamellar-helmet': STEEL,
+               'boeotian-helmet': (198, 156, 84)}
 # How far a hat's band sits below the crown pin, so it rests on the brow and not on top of the head.
 HAT_DROP = {'tricorne': 12, 'bicorne': 16, 'shako': 14, 'wide-brim': 16, 'crown': 10, 'crest-helmet': 6,
             'kepi': 12, 'top-hat': 14, 'bowler': 14, 'nasal-helmet': 8, 'laurel': 16, 'flatcap': 12, 'bork': 12,
-            'widow-crown': 18, 'mitre': 12, 'veil': 18, 'lamellar-helmet': 8}
+            'widow-crown': 18, 'mitre': 12, 'veil': 18, 'lamellar-helmet': 8,
+            'boeotian-helmet': 0}
 BEARD_NAMES = ('none', 'full', 'goatee', 'mustache', 'curled', 'thin', 'chin', 'sideburns')
 
 
@@ -239,7 +251,8 @@ def hair_front(d, look):
     """Hair over the brow: drawn after the face."""
     style, col = look['hair'], look['hair_col']
     cx, cy, r = HCX, HCY, HR
-    if look['hat'] in ('hood', 'helmet', 'turban', 'fez', 'crest-helmet', 'nasal-helmet', 'lamellar-helmet'):
+    if look['hat'] in ('hood', 'helmet', 'turban', 'fez', 'crest-helmet', 'nasal-helmet', 'lamellar-helmet',
+                       'boeotian-helmet'):
         if style in ('wig-long', 'long', 'queue', 'curly'):     # the sides still show under the hat
             for sx in (-1, 1):
                 d.chord(S(cx + sx * r - 12, cy - 16, cx + sx * r + 12, cy + 26), 90 - sx * 90, 270 - sx * 90, fill=col)
@@ -516,6 +529,14 @@ def hat_part(look):
         d.rectangle(S(cx - 48, hy - 6, cx + 48, hy + 6), fill=plates, outline=INK, width=2 * K)
         d.rounded_rectangle(S(cx - 6, hy - 74, cx + 6, hy - 56), 3 * K, fill=col, outline=INK, width=2 * K)
         d.ellipse(S(cx - 9, hy - 84, cx + 9, hy - 68), fill=col, outline=INK, width=2 * K)
+    elif hat == 'boeotian-helmet':                       # a bronze dome on a rim that flares out and folds down, open face
+        rim = deeper(col, 0.16)
+        d.ellipse(S(cx - 50, hy - 66, cx + 50, hy + 30), fill=col, outline=INK, width=outline_w())   # the dome
+        poly(d, [(cx - 66, hy + 16), (cx - 50, hy - 14), (cx + 50, hy - 14), (cx + 66, hy + 16), (cx + 44, hy + 8),
+                 (cx + 28, hy + 12), (cx + 14, hy - 2), (cx - 14, hy - 2), (cx - 28, hy + 12), (cx - 44, hy + 8)], rim)
+        for x in (-36, 36):                              # the folds of the rim
+            d.line(S(cx + x * 0.95, hy - 10, cx + x * 1.3, hy + 12), fill=deeper(col, 0.4), width=2 * K)
+        d.arc(S(cx - 36, hy - 58, cx + 6, hy - 14), 200, 260, fill=lighter(col, 0.45), width=4 * K)   # shine
     elif hat == 'widow-crown':                           # a white widow's cap with a small diamond crown on top
         d.chord(S(cx - 50, hy - 46, cx + 50, hy + 30), 180, 360, fill=WHITE, outline=INK, width=outline_w())
         for sx in (-1, 1):                               # lappets falling behind the ears
@@ -628,6 +649,17 @@ def torso(look):
             off = 4 if (y // 16) % 2 else 0
             for x in range(-38, 40, 9):
                 d.line(S(cx + x + off, y - 14, cx + x + off, y - 3), fill=deeper(lam, 0.25), width=K)
+    elif armour == 'linothorax':                         # stiff layered linen: a girdle, shoulder wings, pteruges below
+        lin = look['armour_col'] if look['armour_col_set'] else (236, 226, 198)
+        for x in range(-48, 49, 12):                     # pteruges: two rows of strips over the hips
+            d.rounded_rectangle(S(cx + x - 5, 120, cx + x + 5, 166), 2 * K, fill=deeper(lin, 0.12), outline=INK, width=K)
+        for x in range(-42, 43, 12):
+            d.rounded_rectangle(S(cx + x - 5, 116, cx + x + 5, 150), 2 * K, fill=lin, outline=INK, width=K)
+        d.rounded_rectangle(S(cx - 44, 24, cx + 44, 126), 18 * K, fill=lin, outline=INK, width=outline_w())
+        d.line(S(cx - 42, 74, cx + 42, 74), fill=deeper(lin, 0.25), width=2 * K)   # girdle seam
+        for sx in (-1, 1):                               # the shoulder wings pulled forward and laced down
+            poly(d, [(cx + sx * 40, 20), (cx + sx * 18, 20), (cx + sx * 16, 60), (cx + sx * 34, 62)], lighter(lin, 0.25), 2)
+            d.line(S(cx + sx * 25, 61, cx + sx * 25, 74), fill=INK, width=2 * K)
     elif armour in ('cuirass', 'muscle'):
         metal = (196, 158, 92) if armour == 'muscle' else STEEL
         d.rounded_rectangle(S(cx - 42, 24, cx + 42, 124), 20 * K, fill=metal, outline=INK, width=outline_w())
@@ -656,6 +688,11 @@ def torso(look):
                 poly(d, [(cx + sx * 14, 22), (cx + sx * 30, 28), (cx + sx * 22, 92), (cx + sx * 14, 104)],
                      look.get('lapel_col') or coat2, 2)
     collar_of(d, look)
+    if look['mantle']:                                   # a cloth over the left shoulder, across the chest to the right hip
+        mc = look['mantle_col']
+        poly(d, [(cx - 46, 22), (cx - 14, 20), (cx + 48, 118), (cx + 48, 150), (cx + 28, 156)], mc)
+        for k in (0, 1):
+            d.line(S(cx - 30 + k * 12, 34, cx + 30 + k * 10, 140), fill=deeper(mc, 0.3), width=2 * K)
     if look['turban_tail'] and look['hat'] == 'turban':   # one turban end hangs down the chest
         poly(d, [(cx + 2, 10), (cx + 20, 10), (cx + 24, 96), (cx + 14, 104), (cx + 4, 96)], look['hat_col'], 2)
         d.line(S(cx + 11, 16, cx + 14, 92), fill=deeper(look['hat_col'], 0.15), width=2 * K)
@@ -750,9 +787,14 @@ def leg(look):
         shoe(d, cx, 102, (92, 62, 40))
     elif kind == 'bare':                                 # bare legs and strapped sandals
         d.rounded_rectangle(S(cx - 13, 4, cx + 13, 116), 12 * K, fill=look['skin'], outline=INK, width=outline_w())
+        strap = look['sandal']
         for y in (84, 96, 108):
-            d.line(S(cx - 13, y, cx + 13, y - 4), fill=(110, 72, 44), width=3 * K)
-        d.rounded_rectangle(S(cx - 15, 114, cx + 23, 126), 5 * K, fill=(110, 72, 44), outline=INK, width=2 * K)
+            d.line(S(cx - 13, y, cx + 13, y - 4), fill=strap, width=3 * K)
+        if look['sole']:                                 # a white slipper on a high coloured sole
+            d.rounded_rectangle(S(cx - 15, 106, cx + 23, 120), 5 * K, fill=strap, outline=INK, width=2 * K)
+            d.rounded_rectangle(S(cx - 15, 118, cx + 23, 128), 3 * K, fill=look['sole'], outline=INK, width=2 * K)
+        else:
+            d.rounded_rectangle(S(cx - 15, 114, cx + 23, 126), 5 * K, fill=strap, outline=INK, width=2 * K)
     elif kind == 'hose':                                 # coloured hose and a pointed shoe
         d.rounded_rectangle(S(cx - 13, 4, cx + 13, 112), 12 * K, fill=col, outline=INK, width=outline_w())
         poly(d, [(cx - 15, 108), (cx + 16, 108), (cx + 32, 124), (cx - 15, 126)], (80, 56, 40))
@@ -882,8 +924,14 @@ def look_of(key, spec, n):
         'epaulettes': bool(flat.get('epaulettes')),
         'crossbelt': flat.get('crossbelt') if flat.get('crossbelt') in ('one', 'x') else None,
         'sash': hexcol(flat.get('sash'), (60, 96, 176)) if flat.get('sash') else None,
-        'armour': flat.get('armour') if flat.get('armour') in ('cuirass', 'muscle', 'mail', 'lamellar') else None,
+        'armour': flat.get('armour') if flat.get('armour') in ('cuirass', 'muscle', 'mail', 'lamellar', 'linothorax')
+        else None,
         'armour_col': hexcol(flat.get('armourColour'), (128, 78, 52)),
+        'armour_col_set': hexcol(flat.get('armourColour'), None) is not None,
+        'mantle': bool(flat.get('mantle')),
+        'mantle_col': hexcol(flat.get('mantleColour'), deeper(base, 0.12)),
+        'sandal': hexcol(flat.get('sandal'), (110, 72, 44)),
+        'sole': hexcol(flat.get('sole'), None) if flat.get('sole') else None,
         'turban_tail': bool(flat.get('turbanTail')),
         'belt': flat.get('belt', True),
         'buttons': flat.get('buttons', 'two'),
