@@ -1,0 +1,165 @@
+# Render every Lemo-Opuscar style from its original demo code (shotcraft/lemo-opuscar/original,
+# MIT, imported from lemomo-ai/lemo-opuscar) on GitHub's runners: an 8 s window around each
+# style frame, scored against the upstream demo film (SSIM), next to the repo's own preset
+# render from the latest style reel run. Chrome cannot be fetched in Claude's cloud, so the
+# pages render here. See docs/lemo-reel.md.
+name: lemo reel
+
+on:
+  # TEMP: a small test run when this branch is pushed; removed before merge.
+  push:
+    branches: [claude/project-thread-ho10z8]
+    paths: [.github/workflows/lemo-reel.yml, tools/lemo-reel/**]
+  workflow_dispatch:
+    inputs:
+      styles:
+        description: '"all" or style ids separated by commas'
+        default: all
+        required: false
+      shards:
+        description: Parallel jobs
+        default: '12'
+        required: false
+      compare:
+        description: Score each render, and the current preset clip, against the upstream demo film
+        type: boolean
+        default: true
+      log_preview:
+        description: Print a tiny preview of each clip and the compare sheets in the log
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: lemo-reel-${{ github.run_id }}
+
+env:
+  STYLES: ${{ github.event_name == 'push' && 'ink-wash,pop-art,caption-news,firefly-pointillism,oscilloscope-math,comic-history' || inputs.styles || 'all' }}
+  SHARDS: ${{ github.event_name == 'push' && '3' || inputs.shards || '12' }}
+  COMPARE: ${{ github.event_name != 'workflow_dispatch' || inputs.compare }}
+  LOG_PREVIEW: ${{ github.event_name != 'workflow_dispatch' || inputs.log_preview }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: |
+          [[ "$SHARDS" =~ ^[0-9]+$ ]] || { echo "::error::shards must be a number"; exit 1; }
+          MATRIX=$(node tools/lemo-reel/reel.mjs matrix --styles "$STYLES" --shards "$SHARDS")
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "$MATRIX"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg, fonts and the Manim build deps
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core fonts-noto-cjk libcairo2-dev libpango1.0-dev pkg-config python3-venv
+          fc-cache -f >/dev/null
+      - name: Toolkit of the original demos (playwright-core, three, Python core tier)
+        working-directory: shotcraft/lemo-opuscar/original
+        run: |
+          npm ci --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt brotli
+      - name: Current preset clips (latest style reel run)
+        if: env.COMPARE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/lemo-reel/current
+          RUN=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/style-reel.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id' || true)
+          echo "style reel run: ${RUN:-none}"
+          if [ -n "$RUN" ]; then
+            gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n style-clips -D out/lemo-reel/current || echo "::warning::no style-clips artifact on run $RUN"
+          fi
+          ls out/lemo-reel/current | wc -l
+      - name: Render this shard
+        env:
+          REEL_FILMS: ${{ env.COMPARE == 'true' && '1' || '0' }}
+          REEL_CURRENT: ${{ env.COMPARE == 'true' && 'out/lemo-reel/current' || '' }}
+          REEL_LOG_PREVIEW: ${{ env.LOG_PREVIEW == 'true' && '1' || '0' }}
+          REEL_WORKERS: 2
+          LEMO_ANGLE: swiftshader
+        run: bash tools/lemo-reel/render-shard.sh "${{ matrix.shard }}" "$SHARDS" "$STYLES" out/lemo-reel/clips
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lemo-clips-${{ matrix.shard }}
+          if-no-files-found: warn
+          retention-days: 3
+          path: out/lemo-reel/clips/
+
+  join:
+    needs: render
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lemo-clips-*
+          merge-multiple: true
+          path: out/lemo-reel/clips
+      - name: Join into parts under 100 MB
+        run: |
+          D=out/lemo-reel
+          cat $D/clips/failed-*.txt 2>/dev/null | sort -u > $D/failed.txt || true
+          cat $D/clips/similarity-*.txt 2>/dev/null | sort > $D/similarity.txt || true
+          node tools/lemo-reel/reel.mjs join $D/clips $D/reel --max-mb 95 --failed $D/failed.txt --similarity $D/similarity.txt
+          ls -la $D/reel
+          cat $D/reel/styles.md >> "$GITHUB_STEP_SUMMARY"
+          echo "SCORES"; cat $D/similarity.txt; echo "FAILED"; cat $D/failed.txt
+      - name: Print the compare sheets in the log
+        if: env.LOG_PREVIEW == 'true'
+        run: |
+          for f in out/lemo-reel/reel/compare-*.jpg; do
+            [ -f "$f" ] || continue
+            echo "SHEET $(basename "$f") $(base64 -w0 "$f")"
+          done
+      - name: Upload the reel
+        uses: actions/upload-artifact@v4
+        with:
+          name: lemo-reel
+          retention-days: 30
+          path: out/lemo-reel/reel/
+      - name: Upload every clip in one zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: lemo-clips
+          retention-days: 30
+          path: |
+            out/lemo-reel/clips/*.mp4
+            out/lemo-reel/clips/compare-*.jpg
