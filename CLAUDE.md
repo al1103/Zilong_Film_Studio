@@ -220,6 +220,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   Blender dựng bản xem trước kiểu khối R6 (EEVEE 720p ~10 s/khung, phóng lên 1080×1920), nhạc + SFX bằng code, `.srt`,
   kit, 3 thumbnail; kèm bộ cutscene `.rbxmx` cho Roblox Studio từ cùng spec để quay bản thật. Không logo/tài sản Roblox.
   Chi tiết: [docs/roblox-video.md](docs/roblox-video.md).
+- **Style reel trên GitHub (18/12, chủ repo "dựng hết sau đó tôi chỉ cầm về trên máy cá nhân"):**
+  `.github/workflows/style-reel.yml` (chạy tay) dựng mỗi style Lemo một đoạn 7 s trên máy GitHub, ghép thành
+  `style-reel*.mp4` dưới 100 MB + `.srt` chương + `styles.md`, kèm từng đoạn riêng và 8 card shotcraft có code.
+  150 style shotcraft chỉ có mô tả, chưa có code dựng. Chi tiết: [docs/style-reel.md](docs/style-reel.md).
 - **Môi trường cloud của Claude:** Remotion không render được (tải Chrome bị chặn); Blender và
   ffmpeg chạy được. Một lần chạy GitHub Action comic-history mất khoảng 5 phút.
 

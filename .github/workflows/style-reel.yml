@@ -1,0 +1,168 @@
+# Render a short clip of every Lemo style (99, src/stylePresets.js) on GitHub's
+# runners, join them into a reel and attach everything to the run.
+# Remotion cannot render in Claude's cloud (no Chrome download), so it runs here.
+# See docs/style-reel.md.
+name: style reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      styles:
+        description: '"all" or style ids separated by commas'
+        default: all
+        required: false
+      frames:
+        description: Frame range of the 10 s scene for each clip (90-299 = settle, impact, title)
+        default: '90-299'
+        required: false
+      shards:
+        description: Parallel jobs
+        default: '12'
+        required: false
+      shotcraft_cards:
+        description: Also render the 8 shotcraft cards that have code (ShazamCards, 9:16)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: style-reel-${{ github.run_id }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        env:
+          STYLES: ${{ inputs.styles }}
+          SHARDS: ${{ inputs.shards }}
+          FRAMES: ${{ inputs.frames }}
+        run: |
+          [[ "$FRAMES" =~ ^[0-9]+-[0-9]+$ ]] || { echo "::error::frames must look like 90-299"; exit 1; }
+          [[ "$SHARDS" =~ ^[0-9]+$ ]] || { echo "::error::shards must be a number"; exit 1; }
+          MATRIX=$(node tools/style-reel/reel.mjs matrix --styles "$STYLES" --shards "$SHARDS")
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "$MATRIX"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+      - run: npm ci
+      - name: Bake the scene and bundle Remotion once
+        run: |
+          node bake.mjs
+          npx remotion browser ensure
+          npx remotion bundle src/index.js --out-dir out/style-reel/bundle
+      - name: Render this shard
+        env:
+          STYLES: ${{ inputs.styles }}
+          SHARDS: ${{ inputs.shards }}
+          REEL_FRAMES: ${{ inputs.frames }}
+          REMOTION_ENTRY: out/style-reel/bundle
+          CHROME: none
+          CONCURRENCY: 2
+        run: bash tools/style-reel/render-shard.sh "${{ matrix.shard }}" "$SHARDS" "$STYLES" out/style-reel/clips
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: style-clips-${{ matrix.shard }}
+          if-no-files-found: warn
+          retention-days: 3
+          path: out/style-reel/clips/
+
+  shotcraft-cards:
+    if: ${{ inputs.shotcraft_cards }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+      - run: npm ci
+      - name: Render ShazamCards
+        env:
+          CHROME: none
+          CONCURRENCY: 2
+        run: |
+          npx remotion browser ensure
+          bash tools/render-composition.sh ShazamCards out/shotcraft-cards-frames 92
+          mkdir -p out/style-reel/reel
+          ffmpeg -nostdin -y -loglevel error -framerate 30 -pattern_type glob -i 'out/shotcraft-cards-frames/*.jpeg' \
+            -an -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -movflags +faststart \
+            out/style-reel/reel/shotcraft-cards.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shotcraft-cards
+          retention-days: 3
+          path: out/style-reel/reel/shotcraft-cards.mp4
+
+  join:
+    needs: [render, shotcraft-cards]
+    if: ${{ always() && !cancelled() && needs.render.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: style-clips-*
+          merge-multiple: true
+          path: out/style-reel/clips
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: shotcraft-cards
+          path: out/style-reel/reel
+      - name: Join into parts under 100 MB
+        run: |
+          cat out/style-reel/clips/failed-*.txt 2>/dev/null | sort -u > out/style-reel/failed.txt || true
+          node tools/style-reel/reel.mjs join out/style-reel/clips out/style-reel/reel --max-mb 95 --failed out/style-reel/failed.txt
+          ls -la out/style-reel/reel
+          cat out/style-reel/reel/styles.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the reel
+        uses: actions/upload-artifact@v4
+        with:
+          name: style-reel
+          retention-days: 30
+          path: out/style-reel/reel/
+      - name: Upload every clip in one zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: style-clips
+          retention-days: 30
+          path: out/style-reel/clips/*.mp4
