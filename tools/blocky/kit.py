@@ -277,10 +277,11 @@ class Person:
         elif item == 'bun':
             box(f'{n}_hair', (1.28, 1.33, 0.36), (-0.04, 0, 1.18), hair, hd, 0.16)
             box(f'{n}_bun', (0.6, 0.6, 0.55), (-0.45, 0, 1.4), hair, hd, 0.25)
-        elif item == 'greyhair':
+        elif item in ('greyhair', 'greyhair-f'):  # -f: same short grey hair, no moustache (old women)
             box(f'{n}_hair', (1.26, 1.33, 0.3), (-0.06, 0, 1.15), hair, hd, 0.12)
             box(f'{n}_hairside', (0.9, 1.34, 0.45), (-0.2, 0, 0.88), hair, hd, 0.1)
-            box(f'{n}_mustache', (0.08, 0.62, 0.16), (0.64, 0, 0.36), hair, hd, 0.04)
+            if item == 'greyhair':
+                box(f'{n}_mustache', (0.08, 0.62, 0.16), (0.64, 0, 0.36), hair, hd, 0.04)
         elif item == 'backpack':
             bag = mat('backpack', col, 0.65)
             box(f'{n}_bag', (0.95, 1.75, 2.15), (-0.98, 0, 0.25), bag, t, 0.22)

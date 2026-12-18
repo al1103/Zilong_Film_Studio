@@ -45,6 +45,8 @@ ngư dân `ngu-dan` + chú làng chài `chu-chai` (Thứ Ba cắt tóc), ngườ
 (Hẻm Mèo), thợ sơn `tho-son` (Cửa khác màu), anh Tú `anh-tu` (Nhìn trời), chú áo cam `chu-cam` (Kem con Vàng).
 Không dùng lại các tên này cho người khác.
 
+Tóc bạc: `wear: "greyhair"` có ria mép (ông, bác Lâm); bà cụ dùng `"greyhair-f"` (không ria) hoặc chỉ `"bun"` với màu tóc bạc.
+
 ## (b) Bảng 29 tập
 
 Người phạm luật = người chịu cái giá ở nhịp `cai-gia`.
