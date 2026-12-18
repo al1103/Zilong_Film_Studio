@@ -247,7 +247,7 @@ class Person:
         self.arm, self.leg = {}, {}
         for side, y in (('l', 1.5), ('r', -1.5)):
             sh = empty(f'{name}_sh_{side}', (0, y, 1.75), self.hips)
-            box(f'{name}_arm_{side}', (1.0, 1.0, 2.0), (0, 0, -0.75), skin, sh, 0.12)
+            box(f'{name}_arm_{side}', (1.0, 1.0, 1.96), (0, 0, -0.77), skin, sh, 0.12)  # top sits under the sleeve top: coplanar tops z-fought into a skin grid
             box(f'{name}_sleeve_{side}', (1.04, 1.04, 0.9), (0, 0, -0.2), shirt, sh, 0.1)
             self.arm[side] = sh
             hp = empty(f'{name}_hip_{side}', (0, y / 3, 0), self.hips)
