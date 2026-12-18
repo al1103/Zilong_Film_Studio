@@ -92,10 +92,21 @@ node --input-type=module -e '
   fs.writeFileSync(process.argv[2], JSON.stringify(brief.beats.map((b) => chunkCaption(b.narration || ""))));
 ' "$NARRATED" "$WORK/chunks.json"
 
-# The look (comic.look): "paper" (default, the paper map and puppets), "kinetic"
+# The look (comic.look): "paper" (the paper map and puppets), "page" (the paper look with
+# speech bubbles and bigger puppets: the default for history briefs), "kinetic"
 # (big moving type and a live infographic, tools/comic-history/kinetic.py: no map, no puppets)
 # or "3d" (the kinetic film rendered as a real 3D scene in Blender, tools/comic-history/fold3d.py,
 # with the captions and readouts composited on top; slow: ~4 s a frame on CPU).
+# A history brief with no look of its own takes comic.historyLook from opuscraft.config.json
+# ("page" since 18/12, owner's choice: the Lemo demo film's bubbles, land stack, big puppets).
+node -e '
+  const fs = require("fs");
+  const b = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  const c = JSON.parse(fs.readFileSync("opuscraft.config.json", "utf8")).comic || {};
+  if (b.comic && !b.comic.look && (b.genre || "history") === "history" && c.historyLook) {
+    b.comic.look = c.historyLook;
+    fs.writeFileSync(process.argv[1], JSON.stringify(b, null, 1));
+  }' "$NARRATED"
 LOOK=$(node -e 'console.log((JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).comic || {}).look || "paper")' "$NARRATED")
 echo "[comic] look: $LOOK"
 GRADE_STYLE=comic-history

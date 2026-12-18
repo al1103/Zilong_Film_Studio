@@ -128,3 +128,9 @@ test('page look: a speech bubble fits its text and its tail points at the speake
   assert.ok(sw >= w && sh > h, 'the sprite holds the card and its tail');
   assert.ok(ox <= 100 && oy <= 100 && oy + sh > 100 + h, 'the tail hangs below the card, toward the mouth');
 });
+
+test('history briefs default to the page look (owner, 18/12)', () => {
+  const config = JSON.parse(readFileSync('opuscraft.config.json', 'utf8'));
+  assert.equal(config.comic.historyLook, 'page');
+  assert.match(readFileSync('make-comic.sh', 'utf8'), /historyLook/);
+});

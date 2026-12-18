@@ -28,6 +28,7 @@
     }
   },
   "comic": {
-    "characters": "flat"
+    "characters": "flat",
+    "historyLook": "page"
   }
 }
