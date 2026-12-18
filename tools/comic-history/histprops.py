@@ -541,7 +541,11 @@ def object_card(kind, text='', size=420, seed=0, colour=None):
         d.ellipse((0, 0, w * K - 1, w * K - 1), fill=col or GOLD, outline=INK, width=lw)
         d.ellipse((w * K * 0.1, w * K * 0.1, w * K * 0.9, w * K * 0.9), outline=_shade(col or GOLD, 0.35), width=lw)
         if text:
-            f = _font(w * 0.32 * K)
+            fs = w * 0.32 * K                       # shrink long text so it stays inside the coin (18/12)
+            f = _font(fs)
+            while d.textlength(text, font=f) > w * K * 0.74 and fs > w * 0.12 * K:
+                fs *= 0.9
+                f = _font(fs)
             d.text((w * K / 2, w * K / 2), text, font=f, fill=INK, anchor='mm')
         return _shadowed(img)
     if kind == 'cannonball':

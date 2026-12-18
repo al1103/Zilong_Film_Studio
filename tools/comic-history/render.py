@@ -688,16 +688,34 @@ def pin_sprite(label, seed, left=False):
 def title_card(text, sub, seed):
     size = 80                                   # shrink a long title so the card stays inside the panel (18/12: cut off)
     tw = text_width(text.upper(), font(SC, size), 0.16, size) / S
-    while tw + 120 > W - 80 and size > 44:
+    while tw + 120 > W - 80 and size > 56:
         size -= 4
         tw = text_width(text.upper(), font(SC, size), 0.16, size) / S
+    lines = [text.upper()]
+    if tw + 120 > W - 80:                       # still too wide: two lines, split at the word nearest the middle
+        words = text.upper().split()
+        best = None
+        for i in range(1, len(words)):
+            a, b = ' '.join(words[:i]), ' '.join(words[i:])
+            wid = max(text_width(a, font(SC, size), 0.16, size), text_width(b, font(SC, size), 0.16, size)) / S
+            if best is None or wid < best[0]:
+                best = (wid, [a, b])
+        if best:
+            tw, lines = best
+        while tw + 120 > W - 80 and size > 44:
+            size -= 4
+            tw = max(text_width(l, font(SC, size), 0.16, size) for l in lines) / S
+    h0 = 250 if len(lines) == 1 else 250 + int(size * 1.15)
 
     def draw(d, w, h):
-        tracked(d, text.upper(), (w / 2, h * 0.36), size, track=0.16)
-        d.line((w * 0.2, h * 0.58, w * 0.8, h * 0.58), fill=INK, width=int(2 * S))
+        top = h * 0.36 if len(lines) == 1 else h * 0.25
+        for k, l in enumerate(lines):
+            tracked(d, l, (w / 2, top + k * size * 1.15 * S), size, track=0.16)
+        ly = h * 0.58 if len(lines) == 1 else h * 0.70
+        d.line((w * 0.2, ly, w * 0.8, ly), fill=INK, width=int(2 * S))
         if sub:
-            d.text((w / 2, h * 0.75), sub, font=font(NUM_I, 44), fill=INK, anchor='mm')
-    return card((max(520, tw + 120), 250), draw, seed)
+            d.text((w / 2, h * 0.75 if len(lines) == 1 else h * 0.84), sub, font=font(NUM_I, 44), fill=INK, anchor='mm')
+    return card((max(520, tw + 120), h0), draw, seed)
 
 
 def wrap_words(text, f, max_w):
