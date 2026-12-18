@@ -686,11 +686,14 @@ def pin_sprite(label, seed, left=False):
 
 
 def title_card(text, sub, seed):
-    f = font(SC, 80)
-    tw = text_width(text.upper(), f, 0.16, 80) / S
+    size = 80                                   # shrink a long title so the card stays inside the panel (18/12: cut off)
+    tw = text_width(text.upper(), font(SC, size), 0.16, size) / S
+    while tw + 120 > W - 80 and size > 44:
+        size -= 4
+        tw = text_width(text.upper(), font(SC, size), 0.16, size) / S
 
     def draw(d, w, h):
-        tracked(d, text.upper(), (w / 2, h * 0.36), 80, track=0.16)
+        tracked(d, text.upper(), (w / 2, h * 0.36), size, track=0.16)
         d.line((w * 0.2, h * 0.58, w * 0.8, h * 0.58), fill=INK, width=int(2 * S))
         if sub:
             d.text((w / 2, h * 0.75), sub, font=font(NUM_I, 44), fill=INK, anchor='mm')

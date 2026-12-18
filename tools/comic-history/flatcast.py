@@ -21,7 +21,7 @@ Brief: comic.sides.<k>.puppet (or comic.cast.<k>.puppet) = {"flat": {
     "outfit": "napoleonic"               a period preset (OUTFITS below)
     and any key to override either:
     "hat":  none|cap|hood|helmet|turban|fez|tricorne|bicorne|shako|wide-brim|crown|
-            crest-helmet|kepi|top-hat|bowler|nasal-helmet|laurel|flatcap|bork|widow-crown
+            crest-helmet|kepi|top-hat|bowler|nasal-helmet|laurel|flatcap|bork|widow-crown|mitre|veil
     "hair": short|wig-long|queue|long|bald|updo|fringe|curly   "hairColour": "#RRGGBB"
     "beard": none|full|goatee|mustache|curled|thin|chin|sideburns (true = full)
     "coat", "coat2" (lapels, cuffs, collar), "lapelColour" (lapels only), "vest", "trim", "skin", "hatColour",
@@ -109,17 +109,24 @@ OUTFITS = {
     'sailor':           {'hair': 'short', 'hat': 'cap', 'collar': 'kerchief', 'belt': True,
                          'buttons': 'none', 'legs': 'trousers', 'legsColour': WHITE},
     'arctic':           {'hat': 'hood', 'collar': 'none', 'buttons': 'none', 'belt': True, 'legs': 'boots'},
+    'hessian-grenadier': {'hair': 'queue', 'hat': 'mitre', 'collar': 'cravat', 'coatLength': 'long',
+                         'lapels': True, 'vest': (232, 210, 120), 'crossbelt': 'x', 'legs': 'boots', 'cuffs': 'wide',
+                         'belt': False, 'trim': GOLD},
+    'townsfolk-1518':   {'hair': 'short', 'hat': 'flatcap', 'collar': 'plain', 'coatLength': 'tunic',
+                         'buttons': 'none', 'legs': 'hose', 'belt': True},
+    'townswoman-1518':  {'hair': 'updo', 'hat': 'veil', 'coatLength': 'dress', 'collar': 'plain',
+                         'buttons': 'none', 'belt': False},
 }
 
 HAT_COLOURS = {'turban': (244, 240, 230), 'helmet': (150, 154, 162), 'fez': (178, 52, 48),
                'tricorne': BLACKHAT, 'bicorne': BLACKHAT, 'shako': BLACKHAT, 'wide-brim': (44, 40, 48),
                'crown': GOLD, 'crest-helmet': STEEL, 'top-hat': BLACKHAT, 'bowler': BLACKHAT,
                'nasal-helmet': STEEL, 'laurel': (104, 146, 74), 'flatcap': BLACKHAT, 'bork': (244, 240, 230),
-               'widow-crown': (226, 229, 236)}
+               'widow-crown': (226, 229, 236), 'mitre': GOLD, 'veil': WHITE}
 # How far a hat's band sits below the crown pin, so it rests on the brow and not on top of the head.
 HAT_DROP = {'tricorne': 12, 'bicorne': 16, 'shako': 14, 'wide-brim': 16, 'crown': 10, 'crest-helmet': 6,
             'kepi': 12, 'top-hat': 14, 'bowler': 14, 'nasal-helmet': 8, 'laurel': 16, 'flatcap': 12, 'bork': 12,
-            'widow-crown': 18}
+            'widow-crown': 18, 'mitre': 12, 'veil': 18}
 BEARD_NAMES = ('none', 'full', 'goatee', 'mustache', 'curled', 'thin', 'chin', 'sideburns')
 
 
@@ -468,6 +475,18 @@ def hat_part(look):
              deeper(col, 0.08))
         d.rectangle(S(cx - 32, hy - 8, cx + 32, hy + 6), fill=trim, outline=INK, width=2 * K)
         poly(d, [(cx - 6, hy - 6), (cx + 6, hy - 6), (cx + 4, hy - 40), (cx - 4, hy - 40)], trim, 2)   # spoon holder
+    elif hat == 'mitre':                                 # a Hessian mitre cap: cloth body, brass front plate in a point (no emblem drawn)
+        poly(d, [(cx - 36, hy + 6), (cx + 36, hy + 6), (cx + 26, hy - 50), (cx, hy - 96), (cx - 26, hy - 50)],
+             look['coat'])                               # cloth back in the side's colour
+        poly(d, [(cx - 32, hy + 4), (cx + 32, hy + 4), (cx + 22, hy - 48), (cx, hy - 90), (cx - 22, hy - 48)], col)
+        d.rectangle(S(cx - 36, hy - 8, cx + 36, hy + 6), fill=deeper(col, 0.25), outline=INK, width=2 * K)
+        d.ellipse(S(cx - 12, hy - 46, cx + 12, hy - 22), fill=lighter(col, 0.35), outline=INK, width=2 * K)
+    elif hat == 'veil':                                  # a linen veil over a padded roll cap, tied at the nape
+        d.chord(S(cx - 54, hy - 50, cx + 54, hy + 34), 180, 360, fill=col, outline=INK, width=outline_w())
+        d.arc(S(cx - 46, hy - 42, cx + 46, hy + 26), 200, 340, fill=deeper(col, 0.12), width=3 * K)
+        for sx in (-1, 1):                               # the veil falls past the ears to the nape
+            poly(d, [(cx + sx * 54, hy - 10), (cx + sx * 40, hy - 10), (cx + sx * 42, hy + 60), (cx + sx * 60, hy + 54)],
+                 col, 2)
     elif hat == 'widow-crown':                           # a white widow's cap with a small diamond crown on top
         d.chord(S(cx - 50, hy - 46, cx + 50, hy + 30), 180, 360, fill=WHITE, outline=INK, width=outline_w())
         for sx in (-1, 1):                               # lappets falling behind the ears

@@ -1,0 +1,1064 @@
+{
+  "name": "dancing-plague-1518",
+  "title": "The Town That Couldn't Stop Dancing",
+  "genre": "history",
+  "style": "comic-history",
+  "brief": {
+    "rhythm": "vo",
+    "format": "9:16",
+    "orientation": "vertical",
+    "style": "comic-history",
+    "shot": 1
+  },
+  "publish": {
+    "title": "The Town That Couldn't Stop Dancing",
+    "description": "In July 1518 in Strasbourg (then in the Holy Roman Empire, today in France), a woman began dancing in the street and kept going for days. Within days more than 30 people had joined her; by August accounts put it at 50 to 400. Physicians prescribed more dancing, so the council opened guild halls and hired musicians and strong men to keep the dancers up. It made things worse, so public dancing and then music were banned, and the dancers were sent to a shrine of Saint Vitus. It ended in September. Later stories of people dancing to death are not in the city's own records, and the cause is still argued; historian John Waller links it to mass psychogenic illness after famine and disease. Told as a paper comic, music only, captions in the .srt.\n\nSources: Wikipedia (Dancing plague of 1518); The Museum at FIT, Fashion History Timeline (1510-1519).",
+    "tags": [
+      "dancing plague",
+      "1518",
+      "strasbourg",
+      "dancing mania",
+      "history mystery",
+      "medieval",
+      "strange history",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "The cure: more dancing"
+      },
+      {
+        "text": "Dance it out?"
+      },
+      {
+        "text": "400 dancers"
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "16th century",
+    "subject": "Strasbourg",
+    "lang": "en"
+  },
+  "comic": {
+    "look": "page",
+    "legend": false,
+    "hook": {
+      "text": "She can't stop dancing",
+      "until": 1.0
+    },
+    "sides": {
+      "A": {
+        "name": "Dancers",
+        "instrument": "reed",
+        "puppet": {
+          "flat": {
+            "outfit": "townswoman-1518",
+            "sources": [
+              {
+                "url": "https://fashionhistory.fitnyc.edu/1510-1519/",
+                "says": "1510s townswomen: long gowns with fitted bodices, linen veils or headdresses covering the hair"
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+                "says": "Frau Troffea began dancing in a Strasbourg street in July 1518; ordinary townspeople joined"
+              }
+            ]
+          }
+        }
+      },
+      "B": {
+        "name": "Council",
+        "instrument": "drum",
+        "puppet": {
+          "flat": {
+            "outfit": "townsfolk-1518",
+            "sources": [
+              {
+                "url": "https://fashionhistory.fitnyc.edu/1510-1519/",
+                "says": "1510s men: knee-length gowns or tunics over hose, flat caps"
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+                "says": "the city council and physicians ordered the cure and later the bans"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "credits": "Borders: Natural Earth, modern. Street, halls and shrine are diagrams.",
+    "ending": {
+      "do": "pullback",
+      "at": -0.2,
+      "hold": 0.5
+    },
+    "music": "mystery",
+    "panels": [
+      {
+        "id": "street",
+        "kind": "scene",
+        "sky": [
+          200,
+          216,
+          230
+        ],
+        "ground": [
+          196,
+          184,
+          160
+        ],
+        "horizon": 0.6,
+        "props": [
+          {
+            "kind": "sun",
+            "at": [
+              0.84,
+              0.18
+            ],
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.16,
+              0.59
+            ],
+            "w": 0.2,
+            "h": 0.15,
+            "colour": [
+              214,
+              196,
+              170
+            ]
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.5,
+              0.58
+            ],
+            "w": 0.18,
+            "h": 0.16,
+            "colour": [
+              200,
+              170,
+              150
+            ]
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.84,
+              0.59
+            ],
+            "w": 0.2,
+            "h": 0.15,
+            "colour": [
+              220,
+              206,
+              176
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map",
+        "kind": "atlas",
+        "center": [
+          7.75,
+          48.6
+        ],
+        "spanDeg": 7,
+        "owners": {
+          "FRA": "B"
+        },
+        "labels": [
+          [
+            "France",
+            44,
+            [
+              5.6,
+              48.2
+            ]
+          ],
+          [
+            "Germany",
+            40,
+            [
+              9.8,
+              49.4
+            ]
+          ],
+          [
+            "Rhine",
+            28,
+            [
+              7.95,
+              49.05
+            ]
+          ]
+        ],
+        "towns": [],
+        "compass": [
+          880,
+          330
+        ],
+        "scaleBar": [
+          80,
+          1360
+        ]
+      },
+      {
+        "id": "street2",
+        "copyOf": "street"
+      },
+      {
+        "id": "hall",
+        "kind": "scene",
+        "indoor": true,
+        "props": [
+          {
+            "kind": "window",
+            "at": [
+              0.26,
+              0.3
+            ],
+            "w": 0.22,
+            "h": 0.18
+          },
+          {
+            "kind": "window",
+            "at": [
+              0.74,
+              0.3
+            ],
+            "w": 0.22,
+            "h": 0.18
+          },
+          {
+            "kind": "shelf",
+            "at": [
+              0.85,
+              0.72
+            ],
+            "w": 0.18,
+            "h": 0.26
+          }
+        ]
+      },
+      {
+        "id": "council",
+        "kind": "scene",
+        "indoor": true,
+        "props": [
+          {
+            "kind": "window",
+            "at": [
+              0.5,
+              0.24
+            ],
+            "w": 0.3,
+            "h": 0.16
+          },
+          {
+            "kind": "desk",
+            "at": [
+              0.5,
+              0.8
+            ],
+            "w": 0.56,
+            "h": 0.12
+          }
+        ]
+      },
+      {
+        "id": "shrine",
+        "kind": "scene",
+        "sky": [
+          222,
+          206,
+          180
+        ],
+        "ground": [
+          150,
+          168,
+          118
+        ],
+        "horizon": 0.62,
+        "props": [
+          {
+            "kind": "hill",
+            "at": [
+              0.6,
+              0.62
+            ],
+            "w": 0.7,
+            "h": 0.14
+          },
+          {
+            "kind": "tower",
+            "at": [
+              0.66,
+              0.5
+            ],
+            "w": 0.1,
+            "h": 0.16,
+            "colour": [
+              210,
+              200,
+              186
+            ]
+          },
+          {
+            "kind": "bush",
+            "at": [
+              0.14,
+              0.7
+            ],
+            "w": 0.12,
+            "h": 0.06
+          },
+          {
+            "kind": "sun",
+            "at": [
+              0.2,
+              0.2
+            ],
+            "w": 0.09,
+            "h": 0.09
+          }
+        ]
+      },
+      {
+        "id": "street3",
+        "copyOf": "street"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "narration": "July 1518. A woman starts dancing in the street, and she doesn't stop for days.",
+      "say": "July, fifteen eighteen. A woman starts dancing in the street, and she doesn't stop for days.",
+      "camera": {
+        "panel": "street",
+        "enter": "punch",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "July 1518",
+          "at": 0.1,
+          "until": 5.0
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.5,
+            0.88
+          ],
+          "at": 0.2,
+          "act": "cheer",
+          "then": [
+            {
+              "at": 0.6,
+              "act": "cheer"
+            },
+            {
+              "at": 1.1,
+              "act": "stand"
+            },
+            {
+              "at": 1.6,
+              "act": "cheer"
+            },
+            {
+              "at": 2.1,
+              "act": "stand"
+            },
+            {
+              "at": 2.6,
+              "act": "cheer"
+            },
+            {
+              "at": 3.1,
+              "act": "stand"
+            },
+            {
+              "at": 3.6,
+              "act": "cheer"
+            },
+            {
+              "at": 4.1,
+              "act": "stand"
+            },
+            {
+              "at": 4.6,
+              "act": "cheer"
+            },
+            {
+              "at": 5.1,
+              "act": "stand"
+            }
+          ]
+        },
+        {
+          "do": "bubble",
+          "side": "A",
+          "text": "CAN'T STOP!",
+          "at": 1.6,
+          "until": 3.0
+        },
+        {
+          "do": "prop",
+          "object": "calendar",
+          "text": "JUL/14",
+          "where": [
+            0.5,
+            0.3
+          ],
+          "size": 240,
+          "at": 3.0,
+          "until": 5.2
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "narration": "This is Strasbourg, then in the Holy Roman Empire, today in France.",
+      "camera": {
+        "panel": "map",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.15
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "pin",
+          "text": "Strasbourg",
+          "where": [
+            7.7521,
+            48.5734
+          ],
+          "at": 0.4,
+          "until": 4.6
+        },
+        {
+          "do": "slip",
+          "text": "Holy Roman Empire, 1518",
+          "at": 1.4,
+          "until": 3.4
+        },
+        {
+          "do": "slip",
+          "text": "France today",
+          "at": 3.2,
+          "until": 4.6
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "narration": "Within days, more than 30 people are dancing with her. By August, accounts say it's up to 400, more than a full jumbo jet.",
+      "say": "Within days, more than thirty people are dancing with her. By August, accounts say it's up to four hundred, more than a full jumbo jet.",
+      "camera": {
+        "panel": "street2",
+        "enter": "drop",
+        "zoom": [
+          1.0,
+          1.08
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.24,
+            0.88
+          ],
+          "at": 0.2,
+          "act": "cheer",
+          "then": [
+            {
+              "at": 0.6,
+              "act": "cheer"
+            },
+            {
+              "at": 1.15,
+              "act": "stand"
+            },
+            {
+              "at": 1.7000000000000002,
+              "act": "cheer"
+            },
+            {
+              "at": 2.25,
+              "act": "stand"
+            },
+            {
+              "at": 2.8000000000000003,
+              "act": "cheer"
+            },
+            {
+              "at": 3.35,
+              "act": "stand"
+            },
+            {
+              "at": 3.9000000000000004,
+              "act": "cheer"
+            },
+            {
+              "at": 4.45,
+              "act": "stand"
+            },
+            {
+              "at": 5.0,
+              "act": "cheer"
+            },
+            {
+              "at": 5.55,
+              "act": "stand"
+            },
+            {
+              "at": 6.1,
+              "act": "cheer"
+            },
+            {
+              "at": 6.65,
+              "act": "stand"
+            }
+          ]
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.76,
+            0.88
+          ],
+          "at": 0.6,
+          "act": "stand",
+          "then": [
+            {
+              "at": 1.0,
+              "act": "cheer"
+            },
+            {
+              "at": 1.55,
+              "act": "stand"
+            },
+            {
+              "at": 2.1,
+              "act": "cheer"
+            },
+            {
+              "at": 2.6500000000000004,
+              "act": "stand"
+            },
+            {
+              "at": 3.2,
+              "act": "cheer"
+            },
+            {
+              "at": 3.75,
+              "act": "stand"
+            },
+            {
+              "at": 4.300000000000001,
+              "act": "cheer"
+            },
+            {
+              "at": 4.8500000000000005,
+              "act": "stand"
+            },
+            {
+              "at": 5.4,
+              "act": "cheer"
+            },
+            {
+              "at": 5.95,
+              "act": "stand"
+            },
+            {
+              "at": 6.5,
+              "act": "cheer"
+            },
+            {
+              "at": 7.050000000000001,
+              "act": "stand"
+            }
+          ]
+        },
+        {
+          "do": "counter",
+          "from": 1,
+          "to": 30,
+          "sub": "dancers",
+          "where": [
+            0.5,
+            0.3
+          ],
+          "at": 0.4,
+          "count": 1.2,
+          "until": 2.8
+        },
+        {
+          "do": "stack",
+          "poly": [
+            [
+              0.3,
+              0.62
+            ],
+            [
+              0.7,
+              0.62
+            ],
+            [
+              0.7,
+              0.7
+            ],
+            [
+              0.3,
+              0.7
+            ]
+          ],
+          "layers": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "at": 3.0,
+          "every": 0.3
+        },
+        {
+          "do": "counter",
+          "from": 30,
+          "to": 400,
+          "sub": "by August, some accounts",
+          "compare": "more than a full jumbo jet",
+          "where": [
+            0.5,
+            0.3
+          ],
+          "at": 3.6,
+          "count": 1.4,
+          "until": 5.8
+        },
+        {
+          "do": "slip",
+          "text": "Some say 50, some 400",
+          "at": 5.8,
+          "until": 8.0
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "narration": "The doctors have an answer. Their cure? Dance it out. The city opens guild halls and hires musicians and strong men to keep them dancing.",
+      "camera": {
+        "panel": "hall",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            0.3,
+            0.88
+          ],
+          "at": 0.2,
+          "act": "stand",
+          "until": 4.2,
+          "then": [
+            {
+              "at": 1.6,
+              "act": "point",
+              "target": [
+                0.7,
+                0.5
+              ]
+            }
+          ]
+        },
+        {
+          "do": "slip",
+          "text": "Doctors' orders",
+          "at": 0.5,
+          "until": 2.2
+        },
+        {
+          "do": "bubble",
+          "side": "B",
+          "text": "DANCE IT OUT!",
+          "at": 2.2,
+          "until": 3.8
+        },
+        {
+          "do": "stamp",
+          "text": "Guild halls open",
+          "where": [
+            0.5,
+            0.34
+          ],
+          "at": 4.2,
+          "size": 60,
+          "until": 5.8
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.7,
+            0.88
+          ],
+          "at": 4.6,
+          "act": "cheer",
+          "then": [
+            {
+              "at": 5.0,
+              "act": "cheer"
+            },
+            {
+              "at": 5.5,
+              "act": "stand"
+            },
+            {
+              "at": 6.0,
+              "act": "cheer"
+            },
+            {
+              "at": 6.5,
+              "act": "stand"
+            },
+            {
+              "at": 7.0,
+              "act": "cheer"
+            },
+            {
+              "at": 7.5,
+              "act": "stand"
+            },
+            {
+              "at": 8.0,
+              "act": "cheer"
+            },
+            {
+              "at": 8.5,
+              "act": "stand"
+            }
+          ]
+        },
+        {
+          "do": "slip",
+          "text": "Musicians and strong men",
+          "at": 5.8,
+          "until": 8.4
+        }
+      ]
+    },
+    {
+      "role": "climax",
+      "narration": "It makes things worse. The council bans public dancing, then music, and sends the dancers to a shrine of Saint Vitus.",
+      "camera": {
+        "panel": "shrine",
+        "enter": "drop",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "stamp",
+          "text": "Worse",
+          "where": [
+            0.5,
+            0.34
+          ],
+          "at": 0.2,
+          "size": 80,
+          "until": 1.6
+        },
+        {
+          "do": "prop",
+          "object": "letter",
+          "text": "No dancing/in public/No music",
+          "where": [
+            0.5,
+            0.4
+          ],
+          "size": 400,
+          "at": 1.6,
+          "until": 4.0
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.3,
+            0.9
+          ],
+          "at": 3.8,
+          "act": "stand",
+          "then": [
+            {
+              "at": 5.4,
+              "act": "slump"
+            }
+          ]
+        },
+        {
+          "do": "slip",
+          "text": "Red shoes, holy water",
+          "at": 4.4,
+          "until": 6.6
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "narration": "Later tales say people danced to death. But the city's own records from that summer don't mention a single death.",
+      "camera": {
+        "panel": "council",
+        "enter": "cut",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "stamp",
+          "text": "Danced to death?",
+          "where": [
+            0.5,
+            0.34
+          ],
+          "at": 0.3,
+          "size": 58,
+          "until": 2.2
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            0.3,
+            0.88
+          ],
+          "at": 2.0,
+          "act": "stand",
+          "then": [
+            {
+              "at": 4.4,
+              "act": "shrug"
+            }
+          ]
+        },
+        {
+          "do": "prop",
+          "object": "letter",
+          "text": "City records/Summer 1518",
+          "where": [
+            0.6,
+            0.42
+          ],
+          "size": 360,
+          "at": 2.6,
+          "until": 5.0
+        },
+        {
+          "do": "stamp",
+          "text": "No deaths listed",
+          "where": [
+            0.5,
+            0.3
+          ],
+          "at": 5.0,
+          "size": 58,
+          "until": 7.0
+        }
+      ]
+    },
+    {
+      "role": "payoff",
+      "narration": "By September it ends, and why it happened is still argued. In July 1518, a whole city danced, and nobody knows why.",
+      "say": "By September it ends, and why it happened is still argued. In July, fifteen eighteen, a whole city danced, and nobody knows why.",
+      "camera": {
+        "panel": "street3",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "prop",
+          "object": "calendar",
+          "text": "SEP/1518",
+          "where": [
+            0.5,
+            0.32
+          ],
+          "size": 240,
+          "at": 0.2,
+          "until": 2.2
+        },
+        {
+          "do": "slip",
+          "text": "Famine? Disease? Fear?",
+          "at": 2.2,
+          "until": 4.4
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.5,
+            0.88
+          ],
+          "at": 2.4,
+          "act": "cheer",
+          "then": [
+            {
+              "at": 2.8,
+              "act": "cheer"
+            },
+            {
+              "at": 3.3,
+              "act": "stand"
+            },
+            {
+              "at": 3.8,
+              "act": "cheer"
+            },
+            {
+              "at": 4.3,
+              "act": "stand"
+            },
+            {
+              "at": 4.8,
+              "act": "cheer"
+            },
+            {
+              "at": 5.3,
+              "act": "stand"
+            },
+            {
+              "at": 5.8,
+              "act": "cheer"
+            },
+            {
+              "at": 6.3,
+              "act": "stand"
+            },
+            {
+              "at": 6.8,
+              "act": "cheer"
+            },
+            {
+              "at": 7.3,
+              "act": "stand"
+            }
+          ]
+        },
+        {
+          "do": "title",
+          "text": "Nobody knows why",
+          "sub": "Strasbourg, 1518",
+          "at": 5.0,
+          "y": 0.3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1144 @@
+{
+  "name": "trenton-christmas-crossing",
+  "title": "The Losing Army That Attacked on Christmas Night",
+  "genre": "history",
+  "style": "comic-history",
+  "brief": {
+    "rhythm": "vo",
+    "format": "9:16",
+    "orientation": "vertical",
+    "style": "comic-history",
+    "shot": 1
+  },
+  "publish": {
+    "title": "The Losing Army That Attacked on Christmas Night",
+    "description": "On Christmas night 1776, George Washington's shrinking army crossed the icy Delaware River in a winter storm and, at 8 a.m. on 26 December, attacked about 1,500 Hessian soldiers (German troops hired by Britain) at Trenton, New Jersey. Two other planned crossings failed and the landing ran three hours late. The fight lasted about an hour: nearly 900 Hessians were captured and their commander, Johann Rall, was fatally wounded; no Americans were killed in the battle, though two froze to death on the march. The old story that the Hessians were drunk is a myth; they were worn out by days of militia raids. Told as a paper comic, music only, captions in the .srt.\n\nSources: American Battlefield Trust (Trenton; Hessians), George Washington's Mount Vernon (Battle of Trenton), Museum of the American Revolution, Wikipedia (Battle of Trenton).",
+    "tags": [
+      "battle of trenton",
+      "washington crossing the delaware",
+      "1776",
+      "hessians",
+      "american revolution",
+      "christmas",
+      "history",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "Icy river, 1776"
+      },
+      {
+        "text": "Not drunk"
+      },
+      {
+        "text": "900 captured"
+      }
+    ]
+  },
+  "series": {
+    "kind": "battle",
+    "era": "18th century",
+    "subject": "American Revolution",
+    "lang": "en"
+  },
+  "comic": {
+    "look": "page",
+    "legend": false,
+    "hook": {
+      "text": "Losing army attacks",
+      "until": 1.0
+    },
+    "sides": {
+      "A": {
+        "name": "Continentals",
+        "instrument": "horn",
+        "puppet": {
+          "flat": {
+            "figure": "washington",
+            "sources": [
+              {
+                "url": "https://mountvernon.org/encyclopedia/battle-trenton",
+                "says": "Washington commanded the Continental Army at Trenton, 26 December 1776"
+              }
+            ]
+          }
+        }
+      },
+      "B": {
+        "name": "Hessians",
+        "instrument": "drum",
+        "puppet": {
+          "flat": {
+            "outfit": "hessian-grenadier",
+            "notes": "coat in the side colour on purpose; mitre cap and crossbelts from the sources",
+            "sources": [
+              {
+                "url": "https://amrevmuseum.org/hessians-and-the-10-crucial-days-discovery-cart",
+                "says": "Hessian grenadiers wore tall brass-fronted mitre caps; blue coats with coloured facings"
+              },
+              {
+                "url": "https://www.battlefields.org/learn/articles/hessians-auxiliaries",
+                "says": "Hessians were German soldiers hired by the British; about 1,500 under Rall held Trenton"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "credits": "State borders: Natural Earth, modern. River crossing, town and roads are diagrams.",
+    "ending": {
+      "do": "pullback",
+      "at": -0.2,
+      "hold": 0.5
+    },
+    "music": "march",
+    "panels": [
+      {
+        "id": "river",
+        "kind": "scene",
+        "sky": [
+          96,
+          110,
+          146
+        ],
+        "ground": [
+          224,
+          230,
+          236
+        ],
+        "horizon": 0.58,
+        "props": [
+          {
+            "kind": "moon",
+            "at": [
+              0.8,
+              0.2
+            ],
+            "w": 0.09,
+            "h": 0.09
+          },
+          {
+            "kind": "hill",
+            "at": [
+              0.5,
+              0.59
+            ],
+            "w": 1.0,
+            "h": 0.06
+          },
+          {
+            "kind": "sea",
+            "at": [
+              0.5,
+              0.71
+            ],
+            "w": 1.0,
+            "h": 0.16,
+            "colour": [
+              78,
+              100,
+              124
+            ]
+          },
+          {
+            "kind": "ice",
+            "at": [
+              0.5,
+              0.66
+            ],
+            "w": 0.9,
+            "h": 0.05
+          },
+          {
+            "kind": "boat",
+            "at": [
+              0.62,
+              0.72
+            ],
+            "w": 0.26,
+            "h": 0.07,
+            "side": "A"
+          }
+        ]
+      },
+      {
+        "id": "camp",
+        "kind": "scene",
+        "sky": [
+          150,
+          160,
+          178
+        ],
+        "ground": [
+          224,
+          230,
+          236
+        ],
+        "horizon": 0.6,
+        "props": [
+          {
+            "kind": "tent",
+            "at": [
+              0.2,
+              0.6
+            ],
+            "w": 0.2,
+            "h": 0.13,
+            "side": "A"
+          },
+          {
+            "kind": "tent",
+            "at": [
+              0.78,
+              0.6
+            ],
+            "w": 0.22,
+            "h": 0.14,
+            "side": "A"
+          },
+          {
+            "kind": "fire",
+            "at": [
+              0.5,
+              0.66
+            ],
+            "w": 0.1,
+            "h": 0.08
+          },
+          {
+            "kind": "logs",
+            "at": [
+              0.5,
+              0.7
+            ],
+            "w": 0.16,
+            "h": 0.04
+          }
+        ]
+      },
+      {
+        "id": "map",
+        "kind": "atlas",
+        "center": [
+          -74.83,
+          40.26
+        ],
+        "spanDeg": 1.1,
+        "owners": {},
+        "labels": [
+          [
+            "Pennsylvania",
+            40,
+            [
+              -75.12,
+              40.42
+            ]
+          ],
+          [
+            "New Jersey",
+            40,
+            [
+              -74.5,
+              40.12
+            ]
+          ]
+        ],
+        "towns": [
+          [
+            "McConkey's Ferry",
+            [
+              -74.873,
+              40.297
+            ],
+            "above"
+          ]
+        ],
+        "compass": [
+          880,
+          330
+        ],
+        "scaleBar": [
+          80,
+          1360
+        ]
+      },
+      {
+        "id": "crossing",
+        "kind": "scene",
+        "sky": [
+          120,
+          128,
+          146
+        ],
+        "ground": [
+          224,
+          230,
+          236
+        ],
+        "horizon": 0.55,
+        "props": [
+          {
+            "kind": "hill",
+            "at": [
+              0.5,
+              0.56
+            ],
+            "w": 1.0,
+            "h": 0.05
+          },
+          {
+            "kind": "sea",
+            "at": [
+              0.5,
+              0.72
+            ],
+            "w": 1.0,
+            "h": 0.2,
+            "colour": [
+              74,
+              94,
+              116
+            ]
+          },
+          {
+            "kind": "ice",
+            "at": [
+              0.3,
+              0.68
+            ],
+            "w": 0.4,
+            "h": 0.05
+          },
+          {
+            "kind": "ice",
+            "at": [
+              0.8,
+              0.76
+            ],
+            "w": 0.3,
+            "h": 0.05
+          },
+          {
+            "kind": "boat",
+            "at": [
+              0.36,
+              0.72
+            ],
+            "w": 0.3,
+            "h": 0.08,
+            "side": "A"
+          },
+          {
+            "kind": "cannon",
+            "at": [
+              0.36,
+              0.67
+            ],
+            "w": 0.12,
+            "h": 0.05
+          },
+          {
+            "kind": "boat",
+            "at": [
+              0.74,
+              0.79
+            ],
+            "w": 0.26,
+            "h": 0.07,
+            "side": "A"
+          }
+        ]
+      },
+      {
+        "id": "town",
+        "kind": "scene",
+        "sky": [
+          206,
+          196,
+          186
+        ],
+        "ground": [
+          224,
+          230,
+          236
+        ],
+        "horizon": 0.62,
+        "props": [
+          {
+            "kind": "house",
+            "at": [
+              0.5,
+              0.6
+            ],
+            "w": 0.18,
+            "h": 0.13,
+            "side": "B"
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.76,
+              0.61
+            ],
+            "w": 0.16,
+            "h": 0.12,
+            "side": "B"
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.25,
+              0.61
+            ],
+            "w": 0.15,
+            "h": 0.11,
+            "side": "B"
+          }
+        ]
+      },
+      {
+        "id": "town2",
+        "copyOf": "town"
+      },
+      {
+        "id": "town3",
+        "kind": "scene",
+        "sky": [
+          214,
+          204,
+          190
+        ],
+        "ground": [
+          224,
+          230,
+          236
+        ],
+        "horizon": 0.62,
+        "props": [
+          {
+            "kind": "house",
+            "at": [
+              0.2,
+              0.6
+            ],
+            "w": 0.16,
+            "h": 0.12,
+            "side": "A"
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.8,
+              0.6
+            ],
+            "w": 0.16,
+            "h": 0.12,
+            "side": "A"
+          },
+          {
+            "kind": "cannon",
+            "at": [
+              0.5,
+              0.7
+            ],
+            "w": 0.14,
+            "h": 0.05,
+            "side": "A"
+          }
+        ]
+      },
+      {
+        "id": "river2",
+        "copyOf": "river"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "narration": "Christmas night, 1776. The army that is losing the war crosses an icy river to attack.",
+      "say": "Christmas night, seventeen seventy six. The army that is losing the war crosses an icy river to attack.",
+      "camera": {
+        "panel": "river",
+        "enter": "punch",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "Dec 25, 1776",
+          "at": 0.1,
+          "until": 5.6
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.26,
+            0.88
+          ],
+          "at": 0.3,
+          "act": "stand",
+          "then": [
+            {
+              "at": 1.6,
+              "act": "point",
+              "target": [
+                0.8,
+                0.6
+              ]
+            }
+          ]
+        },
+        {
+          "do": "stamp",
+          "text": "Delaware River",
+          "where": [
+            0.5,
+            0.34
+          ],
+          "at": 2.0,
+          "size": 56,
+          "until": 3.6,
+          "light": true
+        },
+        {
+          "do": "bubble",
+          "side": "A",
+          "text": "WE CROSS.",
+          "at": 3.8,
+          "until": 5.4
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "narration": "Washington's army has shrunk to a few thousand cold, tired men. Many have no shoes, and most enlistments end on New Year's Eve.",
+      "camera": {
+        "panel": "camp",
+        "enter": "page",
+        "zoom": [
+          1.0,
+          1.08
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.3,
+            0.88
+          ],
+          "at": 0.2,
+          "act": "slump",
+          "until": 3.0
+        },
+        {
+          "do": "slip",
+          "text": "A few thousand left",
+          "at": 0.6,
+          "until": 2.8
+        },
+        {
+          "do": "slip",
+          "text": "Many without shoes",
+          "at": 2.8,
+          "until": 4.6
+        },
+        {
+          "do": "prop",
+          "object": "calendar",
+          "text": "DEC/31",
+          "where": [
+            0.5,
+            0.36
+          ],
+          "size": 260,
+          "at": 4.2,
+          "until": 7.0
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "close": true,
+          "at": 4.8,
+          "act": "slump",
+          "then": [
+            {
+              "at": 5.8,
+              "act": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "narration": "Across the frozen river, in Trenton, wait about 1,500 Hessians: German soldiers hired by Britain.",
+      "say": "Across the frozen river, in Trenton, wait about fifteen hundred Hessians: German soldiers hired by Britain.",
+      "camera": {
+        "panel": "map",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.15
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.53,
+            0.52
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "pin",
+          "text": "Trenton",
+          "where": [
+            -74.7597,
+            40.2206
+          ],
+          "at": 0.5,
+          "until": 6.0
+        },
+        {
+          "do": "route",
+          "id": "plan",
+          "side": "A",
+          "style": "march",
+          "path": [
+            [
+              -74.873,
+              40.297
+            ],
+            [
+              -74.84,
+              40.27
+            ],
+            [
+              -74.8,
+              40.24
+            ],
+            [
+              -74.765,
+              40.225
+            ]
+          ],
+          "at": 1.2,
+          "until": 6.0
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            -74.73,
+            40.17
+          ],
+          "at": 2.2,
+          "act": "stand",
+          "then": [
+            {
+              "at": 3.4,
+              "act": "shrug"
+            }
+          ]
+        },
+        {
+          "do": "slip",
+          "text": "About 1,500 Hessians",
+          "at": 2.6,
+          "until": 5.6
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "narration": "2,400 men, more than a small town, cross in a winter storm with horses and 18 cannon. Two other crossings never make it. They land three hours late.",
+      "say": "Twenty four hundred men, more than a small town, cross in a winter storm with horses and eighteen cannon. Two other crossings never make it. They land three hours late.",
+      "camera": {
+        "panel": "crossing",
+        "enter": "drop",
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "rain",
+          "at": 0.0,
+          "until": 9.0
+        },
+        {
+          "do": "counter",
+          "from": 0,
+          "to": 2400,
+          "format": "{:,.0f}",
+          "sub": "men cross",
+          "where": [
+            0.5,
+            0.32
+          ],
+          "at": 0.3,
+          "count": 1.4,
+          "until": 2.9
+        },
+        {
+          "do": "stamp",
+          "text": "18 cannon",
+          "where": [
+            0.5,
+            0.32
+          ],
+          "at": 3.0,
+          "size": 64,
+          "until": 4.6,
+          "light": true
+        },
+        {
+          "do": "slip",
+          "text": "2 of 3 crossings fail",
+          "at": 4.6,
+          "until": 6.6
+        },
+        {
+          "do": "prop",
+          "object": "clock",
+          "text": "3:00",
+          "where": [
+            0.5,
+            0.34
+          ],
+          "size": 250,
+          "at": 6.4,
+          "until": 8.6
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "close": true,
+          "at": 7.0,
+          "act": "angry"
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "narration": "Nine miles through the snow. The password: Victory or Death. At eight in the morning, they hit Trenton from two sides at once.",
+      "camera": {
+        "panel": "town",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "route",
+          "id": "march",
+          "side": "A",
+          "style": "march",
+          "path": [
+            [
+              0.02,
+              0.84
+            ],
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.4,
+              0.82
+            ]
+          ],
+          "at": 0.1,
+          "until": 2.4,
+          "big": true
+        },
+        {
+          "do": "counter",
+          "from": 0,
+          "to": 9,
+          "suffix": " miles",
+          "sub": "in the snow",
+          "where": [
+            0.5,
+            0.32
+          ],
+          "at": 0.2,
+          "count": 1.0,
+          "until": 2.2
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.3,
+            0.82
+          ],
+          "at": 1.8,
+          "act": "stand",
+          "until": 4.4,
+          "then": [
+            {
+              "at": 2.6,
+              "act": "cheer"
+            }
+          ]
+        },
+        {
+          "do": "bubble",
+          "side": "A",
+          "text": "VICTORY OR DEATH!",
+          "at": 2.4,
+          "until": 4.0
+        },
+        {
+          "do": "tag",
+          "text": "Dec 26, 8 AM",
+          "at": 4.2,
+          "until": 7.6
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            0.74,
+            0.9
+          ],
+          "at": 4.2,
+          "act": "stand",
+          "then": [
+            {
+              "at": 5.2,
+              "act": "shock"
+            }
+          ]
+        },
+        {
+          "do": "arrow",
+          "id": "north",
+          "side": "A",
+          "from": [
+            0.08,
+            0.4
+          ],
+          "to": [
+            0.42,
+            0.56
+          ],
+          "widthKm": 2.2,
+          "at": 4.8,
+          "until": 7.6
+        },
+        {
+          "do": "arrow",
+          "id": "west",
+          "side": "A",
+          "from": [
+            0.05,
+            0.78
+          ],
+          "to": [
+            0.42,
+            0.72
+          ],
+          "widthKm": 2.2,
+          "at": 5.3,
+          "until": 7.6
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "narration": "Legend says the Hessians were drunk from Christmas. They weren't. They were worn out by days of raids, and in about an hour it was over.",
+      "camera": {
+        "panel": "town2",
+        "enter": "cut",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "stamp",
+          "text": "Drunk?",
+          "where": [
+            0.5,
+            0.34
+          ],
+          "at": 0.5,
+          "size": 76,
+          "until": 2.0
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            0.6,
+            0.86
+          ],
+          "at": 1.6,
+          "act": "angry",
+          "until": 4.4
+        },
+        {
+          "do": "bubble",
+          "side": "B",
+          "text": "NOT DRUNK!",
+          "at": 2.2,
+          "until": 3.6
+        },
+        {
+          "do": "slip",
+          "text": "Worn out by raids",
+          "at": 3.6,
+          "until": 5.6
+        },
+        {
+          "do": "prop",
+          "object": "hourglass",
+          "where": [
+            0.5,
+            0.36
+          ],
+          "size": 220,
+          "at": 5.6,
+          "until": 7.6
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "close": true,
+          "at": 6.2,
+          "act": "slump"
+        }
+      ]
+    },
+    {
+      "role": "climax",
+      "narration": "Nearly 900 Hessians are captured. Their commander, Johann Rall, is fatally wounded.",
+      "say": "Nearly nine hundred Hessians are captured. Their commander, Johann Rall, is fatally wounded.",
+      "camera": {
+        "panel": "town3",
+        "enter": "drop",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "counter",
+          "from": 0,
+          "to": 900,
+          "sub": "Hessians captured",
+          "compare": "in about one hour",
+          "where": [
+            0.5,
+            0.32
+          ],
+          "at": 0.2,
+          "count": 1.4,
+          "until": 3.2
+        },
+        {
+          "do": "stack",
+          "poly": [
+            [
+              0.1,
+              0.66
+            ],
+            [
+              0.9,
+              0.66
+            ],
+            [
+              0.9,
+              0.8
+            ],
+            [
+              0.1,
+              0.8
+            ]
+          ],
+          "layers": [
+            "B",
+            "A"
+          ],
+          "at": 0.4,
+          "every": 0.6
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.25,
+            0.9
+          ],
+          "at": 0.6,
+          "act": "cheer"
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            0.75,
+            0.9
+          ],
+          "at": 0.8,
+          "act": "slump"
+        },
+        {
+          "do": "slip",
+          "text": "Rall fatally wounded",
+          "at": 3.4,
+          "until": 5.6
+        }
+      ]
+    },
+    {
+      "role": "payoff",
+      "narration": "No Americans were killed in the fight; two froze on the march. Men about to go home signed on again. All because a losing army crossed an icy river on Christmas night.",
+      "camera": {
+        "panel": "river2",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.25
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.55,
+            0.55
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "stamp",
+          "text": "0 killed in battle",
+          "where": [
+            0.5,
+            0.34
+          ],
+          "at": 0.3,
+          "size": 60,
+          "until": 2.6,
+          "light": true
+        },
+        {
+          "do": "slip",
+          "text": "2 froze on the march",
+          "at": 2.6,
+          "until": 4.6
+        },
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.26,
+            0.88
+          ],
+          "at": 3.6,
+          "act": "stand",
+          "then": [
+            {
+              "at": 4.4,
+              "act": "cheer"
+            }
+          ]
+        },
+        {
+          "do": "bubble",
+          "side": "A",
+          "text": "WE STAY!",
+          "at": 4.8,
+          "until": 6.2
+        },
+        {
+          "do": "title",
+          "text": "Christmas night",
+          "sub": "Trenton, 1776",
+          "at": 6.6,
+          "y": 0.3
+        }
+      ]
+    }
+  ]
+}

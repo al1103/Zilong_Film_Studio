@@ -28,7 +28,8 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
 - **Nhân vật lịch sử đúng người, đúng thời (chủ repo 18/12: "vẽ nhân vật đẹp hơn ... dính liền với thực tế
   trong câu truyện"):** mỗi phe mặc đồ của thời và nơi trong câu chuyện, chọn trong `puppet.flat`:
-  `outfit` (18 bộ: baroque-noble, tricorne-soldier, napoleonic, roman, medieval, viking, king, queen, ww1...)
+  `outfit` (21 bộ: baroque-noble, tricorne-soldier, hessian-grenadier, napoleonic, roman, medieval, viking, king, queen,
+  townsfolk-1518, townswoman-1518, ww1...; mũ thêm `mitre`, `veil`)
   hoặc `figure` cho người nổi tiếng đã mất từ lâu (`tools/comic-history/figures.json`: louis-xiv, philip-iv,
   napoleon, washington, lincoln, julius-caesar, queen-victoria, henry-viii), nhận ra qua trang phục, tóc, mũ,
   không vẽ chân dung. Khi viết brief lịch sử: câu chuyện có vua/tướng có thật thì dùng `figure`, còn lại

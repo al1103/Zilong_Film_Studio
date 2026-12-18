@@ -115,5 +115,25 @@
     "sources": [
       {"url": "https://en.wikipedia.org/wiki/Parka", "says": "a hooded coat often lined with fur, a staple of Inuit clothing, made from caribou or seal skin, reaching the thighs or knees"}
     ]
+  },
+  "hessian-grenadier": {
+    "era": "1776-1783: Hessian troops in the American Revolution (Rall's grenadiers and fusiliers at Trenton)",
+    "sources": [
+      {"url": "https://www.amrevmuseum.org/hessians-and-the-10-crucial-days-discovery-cart", "says": "Hessian soldiers typically wore blue coats decorated with lace and colourful trim; brass-plated caps made in Hesse-Cassel in the 1770s were used by Colonel Johann Rall's Grenadier Regiment"},
+      {"url": "https://si.edu/object/hessian-miter-cap%3Anmah_433169", "says": "mitre cap, Hessian fusilier, Battle of Trenton: cloth body with brass fittings and a cap plate (Fusilier Regiment von Knyphausen)"},
+      {"url": "https://www.battlefields.org/learn/articles/hessians-auxiliaries", "says": "unlike the red-coated British, Hessians typically wore coats of blue or green; grenadiers wore tall gold mitre caps"}
+    ]
+  },
+  "townsfolk-1518": {
+    "era": "about 1500-1525, German-speaking towns (Strasbourg, Nuremberg)",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1510-1519/", "says": "German men 1510-1519: white linen shirts, doublets with wide square necklines and full sleeves, hose, a black bonnet with a wide brim over bobbed hair, round or splayed-toe shoes"}
+    ]
+  },
+  "townswoman-1518": {
+    "era": "about 1500-1525, German-speaking towns (Strasbourg, Nuremberg)",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1510-1519/", "says": "German women 1510-1519: gowns with narrow sleeves and deep bodices over an embroidered chemise; hair covered by a fine linen veil (Steuchlein) tied at the nape over a padded support cap (Wulsthaube)"}
+    ]
   }
 }
