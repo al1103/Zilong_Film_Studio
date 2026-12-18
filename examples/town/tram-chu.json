@@ -1,0 +1,1282 @@
+{
+  "name": "tram-chu",
+  "title": "Thị trấn mỗi ngày CHỈ ĐƯỢC NÓI 100 CHỮ",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "100 CHỮ MỘT NGÀY",
+  "premise": "Ở thị trấn Gạch Hồng mỗi người chỉ được nói một trăm chữ một ngày, và ai cũng giữ ba chữ cuối cho tám giờ tối.",
+  "town": {
+    "rule": "Mỗi người chỉ được nói một trăm chữ mỗi ngày.",
+    "frame": "Quảng trường buổi sáng đông người mà im phăng phắc, ai cũng đưa tay che miệng, biển MỖI NGÀY 100 CHỮ dưới loa.",
+    "gags": [
+      "cô Tư bán rau bằng cách giơ ngón tay",
+      "bác Lâm đọc loa: Sáng. Nắng. Hết.",
+      "học sinh trả bài bằng gật đầu",
+      "hai ông cãi nhau thì chỉ trừng mắt",
+      "ai cũng đếm chữ trên đầu ngón tay trước khi mở miệng"
+    ],
+    "exception": "Bi mới chuyển tới, hỏi han đủ thứ, chưa tới trưa đã nói hết một trăm chữ.",
+    "cost": "Ai nói quá một trăm chữ, hôm sau phải im lặng cả ngày.",
+    "reveal": "Ai cũng giữ lại ba chữ cuối ngày để tám giờ tối chúc nhau ngủ ngon; luật do bà ngoại Na đặt để không ai tiêu hết chữ vào cãi nhau.",
+    "resolve": "Bi phá luật, nói ba chữ không được phép: Chúc ngủ ngon; bác Lâm chúc lại qua loa, và thị trấn có luật mới: chúc ngủ ngon không tính chữ.",
+    "seeds": [
+      {
+        "id": "chin-bay",
+        "plant": 12,
+        "pay": 19,
+        "what": "ai cũng dừng ở chữ thứ 97 = giữ ba chữ chúc ngủ ngon"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 13,
+        "pay": 22,
+        "what": "bảng tin ghi 8 GIỜ TỐI, GIỮ 3 CHỮ = CHÚC NGỦ NGON"
+      },
+      {
+        "id": "dong-ho",
+        "plant": 14,
+        "pay": 18,
+        "what": "đồng hồ quảng trường có tiếng chuông riêng lúc tám giờ tối"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu mỗi ngày chỉ được nói một trăm chữ, bạn sẽ giữ ba chữ cuối để nói với ai?",
+    "sign": "MỖI NGÀY 100 CHỮ",
+    "board": {
+      "head": "8 GIỜ TỐI",
+      "count": "GIỮ 3 CHỮ",
+      "reveal": "CHÚC NGỦ NGON",
+      "tick": [
+        "GIỮ 3 CHỮ",
+        "GIỮ 3 CHỮ"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 100,
+        "suffix": " CHỮ"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "dong-ho",
+        "kind": "clock",
+        "at": "square",
+        "off": [
+          -11,
+          -9
+        ],
+        "yaw": -30,
+        "color": [
+          0.2,
+          0.42,
+          0.75
+        ]
+      },
+      {
+        "id": "so",
+        "kind": "book",
+        "at": "square",
+        "off": [
+          0,
+          -12
+        ],
+        "color": [
+          0.85,
+          0.2,
+          0.2
+        ],
+        "hidden": true
+      },
+      {
+        "id": "giay",
+        "kind": "letter",
+        "at": "square",
+        "off": [
+          0,
+          -12
+        ],
+        "scale": 1.6,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, mỗi người chỉ được nói *một trăm chữ* mỗi ngày.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Toàn cảnh quảng trường buổi sáng đông người mà im phăng phắc, ai cũng đưa tay che miệng, biển MỖI NGÀY 100 CHỮ ở cột loa",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -150,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "look": "cam",
+            "do": "cover",
+            "face": "calm",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển MỖI NGÀY 100 CHỮ treo dưới hai phễu loa, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Cô Tư bán rau bằng cách *giơ ngón tay*.",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá, cô Tư đội nón lá giơ tay ra giá, bác nông dân đội nón gật đầu",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -3.6
+              ],
+              "yaw": -70,
+              "do": "hold-high",
+              "face": "calm"
+            },
+            {
+              "id": "khach",
+              "extra": "farmer",
+              "at": "shop",
+              "off": [
+                -3.4,
+                -5.6
+              ],
+              "yaw": 30,
+              "do": "nod",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác Lâm đọc loa: *Sáng. Nắng. Hết.*",
+      "shots": [
+        {
+          "see": "Bác Lâm tóc bạc đứng dưới cột loa, nói đúng ba tiếng vào loa cầm tay, mặt nghiêm",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                -2,
+                -3
+              ],
+              "yaw": -70,
+              "do": "shout",
+              "face": "calm"
+            }
+          ]
+        },
+        {
+          "see": "Hai phễu loa phường rung lên rồi tắt ngay",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh trả bài bằng *gật đầu*.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: học sinh đứng sau bàn cao, ai cũng gật đầu, không ai mở miệng",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "place": "school",
+            "grid": "desks",
+            "kids": true,
+            "do": "nod",
+            "face": "calm",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Hai ông cãi nhau thì chỉ *trừng mắt*.",
+      "shots": [
+        {
+          "see": "Hai ông tóc bạc đứng đối mặt nhau trước quán cà phê, trừng mắt, không ai nói",
+          "cam": {
+            "on": "ong-a",
+            "size": "mid",
+            "az": 80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-a",
+              "extra": "old-man",
+              "at": "cafe",
+              "off": [
+                -4,
+                4
+              ],
+              "yaw": 0,
+              "do": "stand",
+              "face": "angry"
+            },
+            {
+              "id": "ong-b",
+              "extra": {
+                "shirt": [
+                  0.5,
+                  0.7,
+                  0.9
+                ],
+                "pants": [
+                  0.3,
+                  0.28,
+                  0.25
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                -1.6,
+                4
+              ],
+              "yaw": 180,
+              "do": "stand",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai nói quá một trăm chữ, hôm sau phải *im lặng* cả ngày.",
+      "shots": [
+        {
+          "see": "Một cô áo xanh đứng giữa phố, hai tay bịt chặt miệng, mắt rưng rưng",
+          "cam": {
+            "on": "co-xanh",
+            "size": "close",
+            "az": -50,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-xanh",
+              "extra": {
+                "shirt": [
+                  0.4,
+                  0.75,
+                  0.8
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.15,
+                  0.1,
+                  0.06
+                ],
+                "wear": [
+                  "longhair"
+                ]
+              },
+              "at": "square",
+              "off": [
+                14,
+                -14
+              ],
+              "yaw": -50,
+              "do": "cover",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Ngày đầu chuyển tới, tôi hỏi bác Lâm *đường tới trường*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đứng trên quảng trường chỉ tay hỏi, bác Lâm tóc bạc cầm loa đứng nghe",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 120,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -10,
+                -12
+              ],
+              "yaw": 120,
+              "do": "point",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -8.6,
+                -13
+              ],
+              "yaw": 144,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Rồi hỏi tên con chó, tên cây đa, vì sao loa *màu trắng*.",
+      "shots": [
+        {
+          "see": "Cận Bi nói liến thoắng, tay chỉ lên trời, mặt hào hứng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 120,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -10,
+                -12
+              ],
+              "yaw": 120,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Cận bác Lâm nhíu mày đếm trên đầu ngón tay, mồ hôi rịn trên trán",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 130,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -8.6,
+                -13
+              ],
+              "yaw": 144,
+              "do": "think",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Chưa tới bữa trưa, tôi đã nói hết *một trăm chữ*.",
+      "shots": [
+        {
+          "see": "Cận Bi đưa hai tay bịt miệng, mắt tròn xoe",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 120,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -10,
+                -12
+              ],
+              "yaw": 120,
+              "do": "cover",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm giở *cuốn sổ*: mai cháu im cả ngày nhé.",
+      "shots": [
+        {
+          "see": "Bác Lâm giơ cuốn sổ đỏ lên trước mặt Bi, mặt hiền mà nghiêm, Bi cúi đầu",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 140,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -8.6,
+                -13
+              ],
+              "yaw": 144,
+              "do": "hold-high",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -10,
+                -12
+              ],
+              "yaw": -36,
+              "do": "stand",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bac-lam": "so"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ngày phải im, tôi mới *để ý* ba thứ lạ.",
+      "shots": [
+        {
+          "see": "Bi đứng ở mép quảng trường, cầm tờ giấy trắng, lặng lẽ nhìn quanh",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 30,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -14,
+                6
+              ],
+              "yaw": 30,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "giay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ai cũng nói tới chữ thứ *97*, rồi dừng.",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá, cô Tư đang nói thì dừng ngang, đưa tay che miệng, mắt liếc lên như đang đếm",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -3.6
+              ],
+              "yaw": -70,
+              "do": "cover",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin ghi: tám giờ tối, *giữ ba chữ*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: dòng 8 GIỜ TỐI, bên dưới chữ đỏ GIỮ 3 CHỮ",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và đồng hồ quảng trường có tiếng chuông riêng lúc *tám giờ tối*.",
+      "shots": [
+        {
+          "see": "Đồng hồ mặt trắng viền xanh trên cột ở góc quảng trường, kim đang quay",
+          "cam": {
+            "on": "dong-ho",
+            "size": "close",
+            "az": -120,
+            "move": "crane-up",
+            "h": 6.6,
+            "aimz": 7.0
+          },
+          "props": {
+            "anim": {
+              "dong-ho": "spin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Trưa đó, cô Tư lỡ kể chuyện *hơi dài*.",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá, cô Tư cười ngặt nghẽo kể chuyện, bác nông dân nghe say sưa",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -3.6
+              ],
+              "yaw": -70,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "khach",
+              "extra": "farmer",
+              "at": "shop",
+              "off": [
+                -3.4,
+                -5.6
+              ],
+              "yaw": 30,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chữ thứ một trăm lẻ một vừa ra khỏi miệng, cả chợ *quay lại*.",
+      "shots": [
+        {
+          "see": "Cô Tư đưa tay bịt miệng, sau lưng cả phố quay lại nhìn cô chằm chằm",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -3.6
+              ],
+              "yaw": -60,
+              "do": "cover",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "shop",
+            "box": [
+              -12,
+              -10,
+              -4,
+              -6
+            ],
+            "look": "co-tu",
+            "do": "stand",
+            "face": "shock",
+            "seed": 3
+          },
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Hôm sau, cô Tư im cả ngày, bán nhầm bắp cải *thành cam*.",
+      "shots": [
+        {
+          "see": "Hàng của cô Tư lăn khắp phố, cô Tư đứng gãi đầu bối rối, bác nông dân há hốc miệng",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -50,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1,
+                -5
+              ],
+              "yaw": -50,
+              "do": "think",
+              "face": "sweat"
+            },
+            {
+              "id": "khach",
+              "extra": "farmer",
+              "at": "shop",
+              "off": [
+                -3.6,
+                -6.4
+              ],
+              "yaw": 20,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "spill": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tám giờ tối hôm đó, đồng hồ *đổ chuông*.",
+      "shots": [
+        {
+          "see": "Ban đêm, đồng hồ trên cột ở góc quảng trường, kim quay tới tám giờ",
+          "cam": {
+            "on": "dong-ho",
+            "size": "close",
+            "az": -120,
+            "move": "push",
+            "h": 6.6,
+            "aimz": 7.0
+          },
+          "light": "night",
+          "props": {
+            "anim": {
+              "dong-ho": "spin"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            },
+            {
+              "kind": "ding",
+              "at": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cả phố mở cửa, nói đúng *ba chữ*: Chúc ngủ ngon.",
+      "shots": [
+        {
+          "see": "Ban đêm, mỗi người đứng trước cửa nhà mình dọc con phố, vẫy tay, mỉm cười",
+          "cam": {
+            "on": [
+              -26,
+              14
+            ],
+            "size": "mid",
+            "az": -100,
+            "move": "drift"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 9,
+            "place": "board",
+            "box": [
+              -20,
+              2.2,
+              -4,
+              3.2
+            ],
+            "look": "cam",
+            "do": "wave",
+            "face": "happy",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác Lâm chúc cô Tư. Cô Tư chúc ông phở. Na chúc *cả nhà*.",
+      "shots": [
+        {
+          "see": "Ban đêm trước tiệm tạp hoá, bác Lâm và cô Tư đứng đối diện, cùng vẫy tay chúc nhau",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -6,
+                -3
+              ],
+              "yaw": -20,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -3.8
+              ],
+              "yaw": 200,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Ban đêm, Na áo mưa vàng đứng trước nhà bên cạnh nhà Bi, vẫy tay, cười tươi",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                6,
+                2.2
+              ],
+              "yaw": 100,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na kể: luật này do *bà ngoại* Na đặt, ngày xưa.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận Na quay về phía máy kể chuyện, mặt dịu dàng",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 80,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                5,
+                2.6
+              ],
+              "yaw": 80,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Để không ai tiêu hết chữ vào cãi nhau, rồi *quên* chúc ngủ ngon.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: hai người đàn ông đứng cãi nhau to tiếng giữa phố, tay chỉ vào nhau",
+          "cam": {
+            "on": "ong-a",
+            "size": "mid",
+            "az": 80,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "ong-a",
+              "extra": "old-man",
+              "at": "cafe",
+              "off": [
+                -4,
+                4
+              ],
+              "yaw": 0,
+              "do": "shout",
+              "face": "angry"
+            },
+            {
+              "id": "ong-b",
+              "extra": {
+                "shirt": [
+                  0.5,
+                  0.7,
+                  0.9
+                ],
+                "pants": [
+                  0.3,
+                  0.28,
+                  0.25
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                -1.6,
+                4
+              ],
+              "yaw": 180,
+              "do": "point",
+              "face": "angry"
+            }
+          ]
+        },
+        {
+          "see": "Hồi tưởng màu nâu vàng: một bà cụ tóc bạc búi tó đứng giữa hai người, giơ tay ngăn lại, mặt hiền",
+          "cam": {
+            "on": "ba-ngoai",
+            "size": "close",
+            "az": 80,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "ba-ngoai",
+              "extra": "granny",
+              "at": "cafe",
+              "off": [
+                -2.8,
+                4.6
+              ],
+              "yaw": 80,
+              "do": "hold-high",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn tôi, hôm đó không còn *chữ nào*. Mẹ tôi đứng ở cửa.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận Bi đứng trước bậc thềm nhà, mím môi, mặt buồn",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.8,
+                2.6
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "see": "Mẹ Bi tóc dài áo xanh nhạt đứng trước cửa nhà nhìn Bi, mỉm cười chờ",
+          "cam": {
+            "on": "me-bi",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "me-bi",
+              "extra": "young-woman",
+              "at": "steps",
+              "off": [
+                0.8,
+                2.4
+              ],
+              "yaw": 110,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.8,
+                2.6
+              ],
+              "yaw": 20,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Thế là tôi *phá luật*.",
+      "shots": [
+        {
+          "see": "Cận Bi hít một hơi thật sâu, mặt quyết tâm",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.8,
+                2.6
+              ],
+              "yaw": 60,
+              "do": "nod",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi nói ba chữ không được phép: *Chúc ngủ ngon*.",
+      "shots": [
+        {
+          "see": "Trước bậc thềm, Bi nói to về phía mẹ, mẹ đưa tay lên ngực, cười rưng rưng",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.8,
+                2.6
+              ],
+              "yaw": 40,
+              "do": "shout",
+              "face": "happy"
+            },
+            {
+              "id": "me-bi",
+              "extra": "young-woman",
+              "at": "steps",
+              "off": [
+                0.8,
+                2.4
+              ],
+              "yaw": 150,
+              "do": "cover",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cả phố quay lại. Bác Lâm giơ loa: *Chúc ngủ ngon*!",
+      "shots": [
+        {
+          "see": "Ban đêm, mọi người dọc phố quay lại nhìn về nhà Bi, ngạc nhiên",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 40,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.8,
+                2.6
+              ],
+              "yaw": 40,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "steps",
+            "box": [
+              -12,
+              3,
+              -3,
+              9
+            ],
+            "look": "bi",
+            "do": "stand",
+            "face": "shock",
+            "seed": 5
+          }
+        },
+        {
+          "see": "Cận bác Lâm giơ loa cầm tay hô vang, mặt rạng rỡ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 40,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -5,
+                5
+              ],
+              "yaw": 40,
+              "do": "shout",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Từ hôm đó, thị trấn có thêm *một luật* mới.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng ghi luật mới: CHÚC NGỦ NGON, bên dưới chữ đỏ KHÔNG TÍNH CHỮ",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board": {
+              "head": "CHÚC NGỦ NGON",
+              "count": "KHÔNG TÍNH CHỮ"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, chúc ngủ ngon *không tính chữ*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Toàn cảnh quảng trường giống khung đầu, nhưng là buổi tối, không ai che miệng nữa, mọi người vẫy tay chúc nhau ngủ ngon",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -150,
+            "move": "push"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "look": "cam",
+            "do": "wave",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "100 CHỮ MỘT NGÀY"
+    },
+    {
+      "line": 9,
+      "text": "HẾT CHỮ TRƯỚC BỮA TRƯA"
+    },
+    {
+      "line": 25,
+      "text": "BA CHỮ CUỐI"
+    }
+  ],
+  "different": "Không phải luật bắt im cho yên tĩnh: cái giá là im lặng, nhưng bí mật là ba chữ ai cũng để dành, và lời giải là phá luật đúng ba chữ đó."
+}

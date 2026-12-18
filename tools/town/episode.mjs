@@ -163,6 +163,8 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config(), other
     if (s.cam && !MOVES.includes(s.cam.move || 'still')) errors.push(`shot ${s.id}: cam.move "${s.cam.move}" không có`);
     const staged = new Set((s.actors || []).map((a) => a.id));
     const on = s.cam?.on;
+    if (Array.isArray(on) && (on.length !== 2 || !on.every((v) => typeof v === 'number'))) errors.push(`shot ${s.id}: cam.on là mảng thì phải là toạ độ [x, y], không phải danh sách tên`);
+    if (s.props?.calendar_spin && !town.board?.spin && (town.board || town.stools === false)) errors.push(`shot ${s.id}: dùng calendar_spin mà town.board.spin chưa có (bảng sẽ hiện số của tập khác)`);
     if (on && !bible.town.places[on] && !Array.isArray(on) && !staged.has(on) && !thingIds.has(on)) errors.push(`shot ${s.id}: máy nhắm "${on}" nhưng "${on}" không có trong actors của shot, cũng không phải địa điểm hay đồ vật (town.things)`);
     for (const a of s.actors || []) {
       if (!castIds.has(a.id) && !a.extra) errors.push(`shot ${s.id}: "${a.id}" không có trong dàn nhân vật và không có "extra"`);

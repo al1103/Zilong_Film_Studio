@@ -1,0 +1,1642 @@
+{
+  "name": "buu-dien",
+  "title": "Bưu điện CHỈ NHẬN THƯ VIẾT TAY, vì sao?",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CHỈ THƯ TAY",
+  "premise": "Bưu điện Gạch Hồng chỉ nhận thư viết tay, vì bà Sáu mắt kém đọc thư bằng đầu ngón tay.",
+  "town": {
+    "rule": "Bưu điện chỉ nhận thư viết tay.",
+    "frame": "Trước bưu điện: hòm thư vàng to, băng rôn BƯU ĐIỆN, một hàng người xếp hàng cầm thư viết tay, biển CHỈ THƯ TAY trên cột loa.",
+    "gags": [
+      "ông bán phở viết thư đặt hàng lên vỏ hộp mì",
+      "học sinh viết thư bằng bút sáp, chữ to bằng bàn tay",
+      "ai không biết viết thì bác Lâm đọc to cho cô Tư chép hộ",
+      "có ông khách chép tay lại cả tin nhắn điện thoại",
+      "bưu thiếp in sẵn ở tiệm cô Tư bán kèm bút để tô đè lên chữ"
+    ],
+    "exception": "Bi mang từ thành phố về một tấm bưu thiếp in sẵn.",
+    "cost": "Gửi thư in, loa phường sẽ đọc to ngoài bìa cho cả phố nghe.",
+    "reveal": "Bà Sáu ở bưu điện mắt kém đã mười năm, bà đọc thư tay bằng đầu ngón tay vì nét bút hằn xuống giấy; thư in phẳng lì nên bác Lâm phải đọc qua loa cho bà nghe. Cả thị trấn viết tay để bà còn được làm việc bà thương.",
+    "resolve": "Bi làm một lá thư in, điều bị cấm, nhưng in thật to trên tấm băng rôn giữa quảng trường: bà Sáu tự đọc được CẢM ƠN BÀ SÁU.",
+    "seeds": [
+      {
+        "id": "sat-mui",
+        "plant": 5,
+        "pay": 25,
+        "what": "bà Sáu cầm thư sát mũi, đeo kính dày"
+      },
+      {
+        "id": "vuot-tay",
+        "plant": 15,
+        "pay": 23,
+        "what": "bà Sáu vuốt ngón tay lên phong bì"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 16,
+        "pay": 26,
+        "what": "bảng tin: bưu điện 52 năm chưa lạc lá thư nào"
+      },
+      {
+        "id": "loa-cham",
+        "plant": 17,
+        "pay": 27,
+        "what": "loa đọc thư in rất chậm"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Lần cuối bạn viết thư tay cho ai là khi nào?",
+    "sign": "CHỈ THƯ TAY",
+    "board": {
+      "head": "BƯU ĐIỆN GẠCH HỒNG",
+      "count": "52 NĂM",
+      "reveal": "VÌ BÀ SÁU",
+      "tick": [
+        "52 NĂM",
+        "52 NĂM"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 52,
+        "suffix": " NĂM"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "hom-thu",
+        "kind": "letterbox",
+        "at": "board",
+        "off": [
+          -8.4,
+          -2.0
+        ],
+        "color": [
+          0.98,
+          0.8,
+          0.15
+        ],
+        "scale": 1.8
+      },
+      {
+        "id": "bien-bd",
+        "kind": "banner",
+        "at": "board",
+        "off": [
+          -13,
+          1.4
+        ],
+        "color": [
+          0.2,
+          0.5,
+          0.32
+        ],
+        "text": "BƯU ĐIỆN"
+      },
+      {
+        "id": "quay",
+        "kind": "table",
+        "at": "board",
+        "off": [
+          -13,
+          -1.0
+        ],
+        "color": [
+          0.72,
+          0.5,
+          0.3
+        ],
+        "scale": 1.2
+      },
+      {
+        "id": "thu",
+        "kind": "letter",
+        "at": "board",
+        "off": [
+          -12.4,
+          -1.2
+        ],
+        "z": 1.6,
+        "scale": 1.6,
+        "hidden": true
+      },
+      {
+        "id": "thiep",
+        "kind": "letter",
+        "at": "board",
+        "off": [
+          -12.4,
+          -1.2
+        ],
+        "z": 1.6,
+        "color": [
+          0.55,
+          0.78,
+          0.98
+        ],
+        "scale": 1.8,
+        "hidden": true
+      },
+      {
+        "id": "thu-to",
+        "kind": "banner",
+        "at": "square",
+        "off": [
+          0,
+          -3.2
+        ],
+        "color": [
+          0.98,
+          0.96,
+          0.88
+        ],
+        "text": "CẢM ƠN BÀ SÁU",
+        "textColor": [
+          0.15,
+          0.3,
+          0.7
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, bưu điện chỉ nhận *thư viết tay*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Trước bưu điện nắng: hòm thư vàng to, băng rôn xanh BƯU ĐIỆN, một hàng người xếp hàng trước quầy gỗ",
+          "cam": {
+            "on": "hom-thu",
+            "size": "mid",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "board",
+            "box": [
+              -19,
+              -6.4,
+              -6,
+              -4.4
+            ],
+            "do": "hold",
+            "look": "quay",
+            "face": "calm",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển dưới loa phường ghi CHỈ THƯ TAY, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở viết thư lên cả *vỏ hộp mì*.",
+      "shots": [
+        {
+          "see": "Ông bán phở tạp dề trắng đứng cạnh xe phở, giơ lá thư lên khoe, mặt hớn hở",
+          "cam": {
+            "on": "ong-pho",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "ong-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -70,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-pho": "thu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh viết thư bằng bút sáp, *chữ to* bằng bàn tay.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao chăm chú viết",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "think",
+            "face": "happy",
+            "seed": 2,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ai không biết viết, bác Lâm đọc to cho cô Tư *chép hộ*.",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá: bác Lâm cầm loa đọc to, cô Tư đội nón lá cúi đầu chép",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -2.6,
+                -5.4
+              ],
+              "yaw": -50,
+              "do": "shout",
+              "face": "calm"
+            },
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                0.4,
+                -5.0
+              ],
+              "yaw": -110,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bà Sáu ở quầy bưu điện, cầm thư *sát mũi* mới đọc.",
+      "shots": [
+        {
+          "see": "Bà Sáu tóc bạc đeo kính dày đứng sau quầy gỗ, cầm lá thư sát mặt, mắt nheo",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -90,
+              "do": "hold-high",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "thu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: gửi thư in, *loa phường* sẽ đọc to ngoài bìa.",
+      "shots": [
+        {
+          "see": "Cận hai phễu loa phường rung, vòng sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Cho *cả phố* cùng nghe.",
+      "shots": [
+        {
+          "see": "Cả quảng trường đứng nghe loa, nhiều người che miệng cười",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 40,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12,
+              17
+            ],
+            "do": "laugh",
+            "look": "loa",
+            "face": "happy",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tuần đầu tới đây, tôi gửi bạn cũ một tấm *bưu thiếp in*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đứng trước hòm thư vàng, giơ tấm bưu thiếp xanh, mặt vui",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                -9.6,
+                -4.4
+              ],
+              "yaw": -80,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "thiep"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Ngoài bìa in sẵn mấy chữ: *gửi bạn thân nhất*.",
+      "shots": [
+        {
+          "see": "Cận tấm bưu thiếp xanh trên tay Bi, Bi cười tủm tỉm",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                -9.6,
+                -4.4
+              ],
+              "yaw": -70,
+              "do": "hold",
+              "face": "sly"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "thiep"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Sáng hôm sau, loa phường đọc to: *gửi bạn thân nhất*!",
+      "shots": [
+        {
+          "see": "Loa phường rung mạnh dưới nắng sớm, sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -80,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả phố quay sang *nhìn Na*.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng giữa quảng trường, mọi người xung quanh quay lại nhìn Na",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -3,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "blush"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "square",
+            "box": [
+              -14,
+              -5.4,
+              12,
+              -3.8
+            ],
+            "do": "point",
+            "look": "na",
+            "face": "sly",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na đỏ mặt. Tôi chỉ muốn *trốn* luôn.",
+      "shots": [
+        {
+          "see": "Cận Bi lấy tay che mặt, mặt đỏ bừng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                0.6,
+                -6.6
+              ],
+              "yaw": -100,
+              "do": "cover",
+              "face": "blush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm lắc đầu: đã bảo rồi, *thư tay* thôi.",
+      "shots": [
+        {
+          "see": "Bác Lâm cầm loa đứng gật gù, nhìn Bi",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                3.2,
+                -7.0
+              ],
+              "yaw": -70,
+              "do": "nod",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng ở bưu điện có *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Bi đứng trước bưu điện, gãi cằm nhìn vào quầy",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                -10.4,
+                -4.8
+              ],
+              "yaw": -60,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bà Sáu đọc phong bì bằng cách *vuốt ngón tay* lên chữ.",
+      "shots": [
+        {
+          "see": "Cận bà Sáu sau quầy gỗ, cúi đầu, tay cầm lá thư, mắt nhắm",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "thu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin ghi: bưu điện mở *năm mươi hai* năm, chưa lạc lá nào.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng ghi BƯU ĐIỆN GẠCH HỒNG, 52 NĂM",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và tối nào, loa cũng đọc thư in, *rất chậm*.",
+      "shots": [
+        {
+          "see": "Chiều tối, loa phường rung nhè nhẹ, trời tím",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -70,
+            "move": "drift"
+          },
+          "light": "dusk",
+          "props": {
+            "loa_wave": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ Tư, cô Tư gửi thư in đặt *ba trăm* cây kẹo mút.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá bỏ lá thư vào hòm thư vàng, mặt tỉnh bơ",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "board",
+              "off": [
+                -9.2,
+                -4.2
+              ],
+              "yaw": -70,
+              "do": "hold-high",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "thu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Loa đọc to. Cả trường *chạy ùa* tới tiệm.",
+      "shots": [
+        {
+          "see": "Học sinh chạy ào qua phố về phía tiệm tạp hoá, mặt hớn hở",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -60,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 10,
+            "place": "shop",
+            "box": [
+              -14,
+              -9,
+              -2,
+              -4
+            ],
+            "do": "run",
+            "look": "shop",
+            "face": "happy",
+            "seed": 5,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cô Tư bị vây kín, *cả buổi* không bán được gì khác.",
+      "shots": [
+        {
+          "see": "Cô Tư đứng trước tiệm bị một đám học sinh vây kín, tay ôm đầu",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                0,
+                -6.4
+              ],
+              "yaw": -80,
+              "do": "cover",
+              "face": "sweat"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "shop",
+            "box": [
+              -8,
+              -4.6,
+              8,
+              -2
+            ],
+            "do": "wave",
+            "look": "co-tu",
+            "face": "happy",
+            "seed": 6,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, tôi ghé qua *bưu điện*.",
+      "shots": [
+        {
+          "see": "Đêm, quầy bưu điện còn sáng đèn, bà Sáu ngồi một mình sau quầy",
+          "cam": {
+            "on": "quay",
+            "size": "mid",
+            "az": -100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bà Sáu nhắm mắt, *vuốt* từng lá thư.",
+      "shots": [
+        {
+          "see": "Cận bà Sáu nhắm mắt, cầm lá thư sát ngực, đèn ấm",
+          "cam": {
+            "on": "sau",
+            "size": "xclose",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "thu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nét bút *hằn* xuống giấy, bà sờ là đọc được.",
+      "shots": [
+        {
+          "see": "Cận lá thư trắng tem đỏ trên tay bà Sáu, đèn vàng chiếu nghiêng",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -60,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "thu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn chữ in thì *phẳng lì*, bà không sờ ra.",
+      "shots": [
+        {
+          "see": "Bà Sáu cầm tấm bưu thiếp xanh, lắc đầu, mặt buồn",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": -100,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "thiep"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bà Sáu *mắt kém* đã mười năm.",
+      "shots": [
+        {
+          "see": "Cận mặt bà Sáu sau cặp kính dày, mắt mờ, mỉm cười hiền",
+          "cam": {
+            "on": "sau",
+            "size": "xclose",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cả thị trấn biết. Nên *ai cũng* viết tay, để bà còn làm việc bà thương.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: số năm quay từ 0 lên 52, dòng đầu đổi thành VÌ BÀ SÁU",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_spin": true,
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Hồi tưởng ánh vàng: cả dãy người xếp hàng trước bưu điện, ai cũng cầm thư tay",
+          "cam": {
+            "on": "hom-thu",
+            "size": "mid",
+            "az": -70,
+            "move": "pull"
+          },
+          "light": "flash",
+          "crowd": {
+            "n": 7,
+            "place": "board",
+            "box": [
+              -19,
+              -6.4,
+              -6,
+              -4.4
+            ],
+            "do": "hold",
+            "look": "quay",
+            "face": "happy",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn thư in, loa đọc chậm là để *bà nghe* mà đưa cho đúng.",
+      "shots": [
+        {
+          "see": "Đêm, bác Lâm đứng dưới cột loa, đọc chậm vào loa cầm tay, mắt hiền",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                -1.6,
+                -3.0
+              ],
+              "yaw": -70,
+              "do": "shout",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi nghĩ ra một cách: một lá thư *in*, nhưng thật to.",
+      "shots": [
+        {
+          "see": "Cận Bi đứng dưới đèn đêm, mắt sáng lên, giơ ngón tay",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                -9.6,
+                -5.0
+              ],
+              "yaw": -80,
+              "do": "point",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Sáng ra, cả thị trấn giúp tôi căng nó *giữa quảng trường*.",
+      "shots": [
+        {
+          "see": "Sáng, nhìn từ trên cao: giữa quảng trường dựng tấm băng rôn trắng chữ xanh to CẢM ƠN BÀ SÁU, mọi người đứng thành vòng quanh vỗ tay",
+          "cam": {
+            "on": "thu-to",
+            "size": "wide",
+            "az": -90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              9,
+              16
+            ],
+            "do": "clap",
+            "look": "thu-to",
+            "face": "happy",
+            "seed": 8
+          },
+          "props": {
+            "show": [
+              "thu-to"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bà Sáu nheo mắt, rồi tự đọc *thành tiếng*.",
+      "shots": [
+        {
+          "see": "Bà Sáu đứng trước băng rôn, ngẩng đầu nheo mắt đọc, Bi đứng cạnh",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -1.4,
+                -6.6
+              ],
+              "yaw": -90,
+              "do": "look-up",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                1.6,
+                -6.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "thu-to"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cảm ơn bà Sáu. Bà *khóc*, rồi bật cười.",
+      "shots": [
+        {
+          "see": "Cận mặt bà Sáu sau cặp kính dày, nước mắt, miệng cười",
+          "cam": {
+            "on": "sau",
+            "size": "xclose",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -1.4,
+                -6.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "cry"
+            }
+          ],
+          "props": {
+            "show": [
+              "thu-to"
+            ]
+          }
+        },
+        {
+          "see": "Cả quảng trường vỗ tay quanh bà Sáu, băng rôn CẢM ƠN BÀ SÁU phía sau",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -100,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -1.4,
+                -6.6
+              ],
+              "yaw": -90,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                1.6,
+                -6.6
+              ],
+              "yaw": -90,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              10,
+              17
+            ],
+            "do": "clap",
+            "look": "sau",
+            "face": "happy",
+            "seed": 9
+          },
+          "props": {
+            "show": [
+              "thu-to"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, viết tay hay *in to* đều được.",
+      "shots": [
+        {
+          "see": "Na và Bi đứng trước hòm thư vàng, mỗi đứa giơ một lá thư",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "board",
+              "off": [
+                -10.8,
+                -4.6
+              ],
+              "yaw": -90,
+              "do": "hold-high",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                -8.0,
+                -4.6
+              ],
+              "yaw": -90,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "na": "thu",
+              "bi": "thiep"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, thư in cũng được, miễn *thật to*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Trước bưu điện giống khung đầu, nắng: hàng người xếp hàng trước quầy gỗ, bà Sáu cười sau quầy",
+          "cam": {
+            "on": "hom-thu",
+            "size": "mid",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                0.4
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "board",
+            "box": [
+              -19,
+              -6.4,
+              -6,
+              -4.4
+            ],
+            "do": "hold",
+            "look": "quay",
+            "face": "happy",
+            "seed": 1
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CHỈ THƯ TAY"
+    },
+    {
+      "line": 10,
+      "text": "LOA ĐỌC TO!"
+    },
+    {
+      "line": 28,
+      "text": "THƯ IN THẬT TO"
+    }
+  ],
+  "different": "Cái giá là bị loa đọc to trước cả phố, và chính cái giá ấy hoá ra là cách cả thị trấn giúp một bà cụ mắt kém; cách giải là phá luật theo hướng tử tế: in thư thật to để bà tự đọc."
+}

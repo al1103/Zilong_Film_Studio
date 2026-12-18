@@ -1,0 +1,1636 @@
+{
+  "name": "qua-nguoi-moi",
+  "title": "Thị trấn bắt buộc TẶNG QUÀ người mới, trừ đúng một người",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "MỚI ĐẾN LÀ CÓ QUÀ",
+  "premise": "Gạch Hồng bắt buộc tặng quà mọi người mới; luật do chú bán phở xin đặt sau đêm chú tới một mình, nên chú là người duy nhất chưa từng được tặng quà.",
+  "town": {
+    "rule": "Ai mới đến thị trấn đều phải được tặng quà.",
+    "frame": "Trạm xe buýt: cả phố xếp hàng tay cầm quà chờ xe, chú bán phở cầm đèn lồng, biển NGƯỜI MỚI: PHẢI CÓ QUÀ.",
+    "gags": [
+      "xe buýt vừa tới cả phố đã xếp hàng",
+      "bác đưa thư mới chuyển về được tặng bóng bay",
+      "con mèo đi lạc được tặng cả thùng gỗ làm nhà",
+      "bạn mới vào lớp cả trường vỗ tay chào",
+      "bảng tin đếm từng món quà",
+      "quà ùn ùn kéo tới, người mới cầm không xuể"
+    ],
+    "exception": "Bi tới lúc năm giờ sáng khi cả phố còn ngủ, cả phố tưởng Bi chưa có quà.",
+    "cost": "Người mới không có quà sẽ bỏ đi.",
+    "reveal": "Hai mươi năm trước chú bán phở tới lúc nửa đêm, không quen ai, đứng một mình ở trạm xe tới sáng; chú xin đặt luật để không ai phải một mình, dậy bốn giờ đón người mới, tặng đèn lồng đầu tiên. Chú tới trước khi có luật, nên chưa ai tặng quà chú.",
+    "resolve": "Cả phố ra trạm xe từ bốn giờ sáng, hô chào người mới với chú phở và tặng chú cái bánh một ngọn nến cho hai mươi năm.",
+    "seeds": [
+      {
+        "id": "bang",
+        "plant": 7,
+        "pay": 27,
+        "what": "bảng tin đếm từng món quà người mới"
+      },
+      {
+        "id": "den-long",
+        "plant": 14,
+        "pay": 28,
+        "what": "quà đầu tiên của người mới luôn là đèn lồng của chú phở"
+      },
+      {
+        "id": "bon-gio",
+        "plant": 15,
+        "pay": 29,
+        "what": "chú phở dậy từ bốn giờ sáng nhìn ra trạm xe"
+      },
+      {
+        "id": "lau-roi",
+        "plant": 16,
+        "pay": 23,
+        "what": "hỏi quê, chú phở chỉ bảo chú ở đây lâu rồi"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Món quà đầu tiên bạn nhận ở chỗ mới là gì?",
+    "stools": false,
+    "sign": "NGƯỜI MỚI: PHẢI CÓ QUÀ",
+    "board": {
+      "head": "QUÀ NGƯỜI MỚI",
+      "count": "312 MÓN",
+      "reveal": "ĐỂ KHÔNG AI MỘT MÌNH",
+      "tick": [
+        "311 MÓN",
+        "312 MÓN"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 312,
+        "suffix": " MÓN"
+      }
+    },
+    "things": [
+      {
+        "id": "den-long",
+        "kind": "lantern",
+        "at": "pho",
+        "off": [
+          1.5,
+          -1.5
+        ],
+        "hidden": true
+      },
+      {
+        "id": "bong",
+        "kind": "ball",
+        "at": "square",
+        "off": [
+          8,
+          -4
+        ],
+        "hidden": true
+      },
+      {
+        "id": "bong-bay",
+        "kind": "balloon",
+        "at": "square",
+        "off": [
+          8,
+          -4
+        ],
+        "hidden": true,
+        "color": [
+          0.3,
+          0.6,
+          0.95
+        ]
+      },
+      {
+        "id": "meo",
+        "kind": "cat",
+        "at": "shop",
+        "off": [
+          -2.5,
+          1.5
+        ],
+        "z": 2.8,
+        "yaw": 0
+      },
+      {
+        "id": "cho",
+        "kind": "dog",
+        "at": "gate",
+        "off": [
+          2,
+          0
+        ],
+        "yaw": 270,
+        "hidden": true
+      },
+      {
+        "id": "banh",
+        "kind": "cake",
+        "at": "bus",
+        "off": [
+          -5,
+          6.8
+        ],
+        "yaw": 180,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, ai mới đến cũng phải được *tặng quà*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Nhìn từ trên cao xuống trạm xe buýt: cô Tư cầm quả bóng, chú bán phở cầm đèn lồng, bé gái cầm bóng bay xanh, bác Lâm vẫy tay, đứng thành hàng chờ xe; bên phải thêm mấy người vẫy tay",
+          "cam": {
+            "on": [
+              40,
+              -6
+            ],
+            "size": "wide",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "bus",
+              "off": [
+                -9.5,
+                4.5
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "bus",
+              "off": [
+                -6.5,
+                4.2
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "be-mai",
+              "extra": "girl",
+              "at": "bus",
+              "off": [
+                -3.5,
+                4.7
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "bus",
+              "off": [
+                -1,
+                4.4
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "bus",
+            "box": [
+              -18,
+              4,
+              -14,
+              8
+            ],
+            "do": "wave",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "hold": {
+              "co-tu": "bong",
+              "chu-pho": "den-long",
+              "be-mai": "bong-bay"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển trắng dưới hai phễu loa phường: chữ đỏ NGƯỜI MỚI: PHẢI CÓ QUÀ",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Xe buýt vừa tới, cả phố đã *xếp hàng*.",
+      "shots": [
+        {
+          "see": "Trước xe buýt ở trạm: một hàng người giơ hai tay lên chào, mặt tươi cười",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 120,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 5,
+            "place": "bus",
+            "box": [
+              -9,
+              3.5,
+              2,
+              6
+            ],
+            "do": "hold-up",
+            "face": "happy",
+            "seed": 2
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác đưa thư mới chuyển về, được tặng *bóng bay*.",
+      "shots": [
+        {
+          "see": "Cận bác đưa thư áo xanh lá cầm quả bóng bay xanh, cười tít mắt, sau lưng là xe buýt",
+          "cam": {
+            "on": "dua-thu",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "dua-thu",
+              "extra": "postman",
+              "at": "bus",
+              "off": [
+                -4,
+                4.5
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "dua-thu": "bong-bay"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Con mèo đi lạc cũng được tặng *cả thùng gỗ* làm nhà.",
+      "shots": [
+        {
+          "see": "Cận con mèo cam nằm trên chồng thùng gỗ trước tiệm tạp hoá",
+          "cam": {
+            "on": "meo",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "meo": "pulse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bạn mới vào lớp, cả trường *vỗ tay* chào.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: các bạn nhỏ đứng sau bàn vỗ tay, cười tươi",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "clap",
+            "face": "happy",
+            "seed": 3,
+            "kids": true
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.2
+            },
+            {
+              "kind": "clack",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta bảo: không có quà, người mới sẽ *bỏ đi*.",
+      "shots": [
+        {
+          "see": "Cổng thị trấn vắng tanh, con đường đất chạy ra xa",
+          "cam": {
+            "on": "gate",
+            "size": "mid",
+            "az": 180,
+            "move": "pull"
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Quảng trường: đám đông nhìn nhau, mặt lo lắng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "face": "sweat",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Nên bảng tin đếm từng món: *312 món quà*.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: QUÀ NGƯỜI MỚI, số đỏ chạy từ 0 lên 312 MÓN",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_spin": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            },
+            {
+              "kind": "ding",
+              "at": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới lúc năm giờ sáng, cả phố *còn ngủ*.",
+      "shots": [
+        {
+          "see": "Đêm, Bi đeo balo cam đứng một mình cạnh biển trạm xe buýt, phố tối om",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -9,
+                3
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Chỉ chú bán phở ra đón, đưa tôi *chiếc đèn lồng*.",
+      "shots": [
+        {
+          "see": "Đêm, chú bán phở tạp dề bên trái đưa chiếc đèn lồng đỏ sáng cho Bi; Bi bên phải tròn mắt",
+          "cam": {
+            "on": [
+              38.2,
+              -7.6
+            ],
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "bus",
+              "off": [
+                -6.5,
+                3.8
+              ],
+              "yaw": 140,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -9,
+                3
+              ],
+              "yaw": 40,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-pho": "den-long"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Trưa, cả phố mới hay: người mới *chưa có quà*!",
+      "shots": [
+        {
+          "see": "Quảng trường giữa trưa: cả đám đông giơ hai tay, mặt hốt hoảng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 100,
+            "move": "shake"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "shock",
+            "face": "shock",
+            "seed": 5
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Thế là quà *ùn ùn* kéo tới.",
+      "shots": [
+        {
+          "see": "Giữa quảng trường: Bi cầm bóng bay xanh, cô Tư bên trái đưa quả bóng, Na bên phải vỗ tay; phía sau mọi người giơ tay chen tới",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                6.07,
+                -5.46
+              ],
+              "yaw": -25,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                8.0,
+                -4.0
+              ],
+              "yaw": -60,
+              "do": "hold",
+              "face": "shock"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                10.23,
+                -3.06
+              ],
+              "yaw": -95,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "square",
+            "box": [
+              3,
+              -1,
+              12,
+              6
+            ],
+            "do": "hold-up",
+            "look": "bi",
+            "face": "happy",
+            "seed": 6
+          },
+          "props": {
+            "hold": {
+              "bi": "bong-bay",
+              "co-tu": "bong"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.2
+            },
+            {
+              "kind": "pop",
+              "at": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi cầm không xuể, đứng *đơ người* giữa quảng trường.",
+      "shots": [
+        {
+          "see": "Cận Bi cầm bóng bay xanh, đứng sững, mắt trợn tròn",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                8,
+                -4
+              ],
+              "yaw": -60,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-bay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng tôi để ý *ba điều*.",
+      "shots": [
+        {
+          "see": "Cận Bi đưa tay lên cằm suy nghĩ, balo cam sau lưng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                8,
+                -4
+              ],
+              "yaw": -60,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một: quà đầu tiên của người mới luôn là *đèn lồng* chú phở.",
+      "shots": [
+        {
+          "see": "Cận chú bán phở tạp dề đứng cạnh xe phở, tay cầm chiếc đèn lồng đỏ, cười hiền",
+          "cam": {
+            "on": "chu-pho",
+            "size": "close",
+            "az": -75,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -75,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-pho": "den-long"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Hai: chú dậy từ *bốn giờ sáng*, nhìn ra trạm xe.",
+      "shots": [
+        {
+          "see": "Đêm, chú bán phở đứng cạnh xe phở, nhìn về phía máy, phía trạm xe buýt",
+          "cam": {
+            "on": "chu-pho",
+            "size": "mid",
+            "az": -115,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -115,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ba: hỏi quê, chú chỉ cười: Chú ở đây *lâu rồi*.",
+      "shots": [
+        {
+          "see": "Cận chú bán phở gật đầu, cười hiền, sau lưng là xe phở",
+          "cam": {
+            "on": "chu-pho",
+            "size": "close",
+            "az": -75,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -75,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chiều đó, một chú chó lạc tới *cổng*.",
+      "shots": [
+        {
+          "see": "Cận chú chó nâu nhỏ đứng giữa cổng thị trấn, quay mặt về phía máy",
+          "cam": {
+            "on": "cho",
+            "size": "close",
+            "az": 180,
+            "move": "push"
+          },
+          "props": {
+            "show": [
+              "cho"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố quýnh lên: Chó thì tặng *quà gì*?",
+      "shots": [
+        {
+          "see": "Nhìn từ ngoài cổng vào: chú chó nhỏ đứng giữa cổng, bên trong cả phố đứng nhìn ra, tay đưa lên cằm, mặt toát mồ hôi",
+          "cam": {
+            "on": [
+              64,
+              0
+            ],
+            "size": "mid",
+            "az": 0,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 8,
+            "place": "gate",
+            "box": [
+              -13,
+              -6,
+              -5,
+              6
+            ],
+            "do": "think",
+            "face": "sweat",
+            "seed": 7
+          },
+          "props": {
+            "show": [
+              "cho"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bàn mãi, bàn mãi. Chú chó cụp tai, *lùi dần* ra ngoài.",
+      "shots": [
+        {
+          "see": "Chú chó nhỏ vẫn quay mặt về phía máy, lùi dần ra khỏi cổng thị trấn",
+          "cam": {
+            "on": "cho",
+            "size": "mid",
+            "az": 180,
+            "move": "pull"
+          },
+          "props": {
+            "show": [
+              "cho"
+            ],
+            "move": {
+              "cho": [
+                5,
+                0
+              ]
+            }
+          },
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.3
+            },
+            {
+              "kind": "step",
+              "at": 0.9
+            },
+            {
+              "kind": "step",
+              "at": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Đúng như lời đồn: không có quà, người mới *bỏ đi*.",
+      "shots": [
+        {
+          "see": "Nhìn từ ngoài cổng vào: cả phố đứng trong cổng, mặt buồn thiu",
+          "cam": {
+            "on": [
+              64,
+              0
+            ],
+            "size": "mid",
+            "az": 0,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 8,
+            "place": "gate",
+            "box": [
+              -13,
+              -6,
+              -5,
+              6
+            ],
+            "do": "stand",
+            "face": "sad",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Na giơ *quả bóng* gọi. Chú chó vẫy đuôi chạy lại.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng ở cổng giơ quả bóng trắng, chú chó nhỏ chạy về phía Na",
+          "cam": {
+            "on": [
+              70,
+              -0.5
+            ],
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "gate",
+              "off": [
+                -2.5,
+                -0.8
+              ],
+              "yaw": 40,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "cho"
+            ],
+            "hold": {
+              "na": "bong"
+            },
+            "move": {
+              "cho": [
+                -1.8,
+                0
+              ]
+            },
+            "anim": {
+              "cho": "bob"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó tôi hỏi: Thế quà của chú, *ai tặng*?",
+      "shots": [
+        {
+          "see": "Tối, cạnh xe phở sáng đèn: chú bán phở bên trái, Bi bên phải ngước lên hỏi",
+          "cam": {
+            "on": [
+              46,
+              10
+            ],
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                0.87,
+                -3.65
+              ],
+              "yaw": -25,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "pho",
+              "off": [
+                3.13,
+                -2.35
+              ],
+              "yaw": -95,
+              "do": "look-up",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Chú cười: Chưa ai. Chú tới *trước khi có luật*.",
+      "shots": [
+        {
+          "see": "Cận chú bán phở cười hiền trong đêm, ánh đèn xe phở sau lưng",
+          "cam": {
+            "on": "chu-pho",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                0.87,
+                -3.65
+              ],
+              "yaw": -60,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hai mươi năm trước, chú tới lúc nửa đêm, *không quen ai*.",
+      "shots": [
+        {
+          "see": "Ảnh cũ: chú bán phở thời trẻ áo xanh đứng một mình cạnh biển trạm xe buýt, phố vắng tanh",
+          "cam": {
+            "on": "chu-tre",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "chu-tre",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.55,
+                  0.85
+                ],
+                "pants": [
+                  0.25,
+                  0.28,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -9,
+                3
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Chú đứng chờ ở trạm xe tới sáng, chẳng ai *hay biết*.",
+      "shots": [
+        {
+          "see": "Ảnh cũ: cận chú thời trẻ áo xanh, mặt buồn, khoanh tay chờ",
+          "cam": {
+            "on": "chu-tre",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "chu-tre",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.55,
+                  0.85
+                ],
+                "pants": [
+                  0.25,
+                  0.28,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -9,
+                3
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Sáng ra, chú nấu phở mời *cả phố*, để làm quen.",
+      "shots": [
+        {
+          "see": "Ảnh cũ: chú thời trẻ đứng cạnh xe phở, mọi người vây quanh cười vui",
+          "cam": {
+            "on": "chu-tre",
+            "size": "mid",
+            "az": -75,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "chu-tre",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.55,
+                  0.85
+                ],
+                "pants": [
+                  0.25,
+                  0.28,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -75,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "pho",
+            "box": [
+              -4,
+              -8,
+              6,
+              -4
+            ],
+            "do": "laugh",
+            "face": "happy",
+            "seed": 8
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Rồi chú xin đặt luật này, để không ai phải *một mình* như chú.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành ĐỂ KHÔNG AI MỘT MÌNH",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Cận Bi trong đêm, mắt rưng rưng nhìn lên",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -40,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "pho",
+              "off": [
+                3.13,
+                -2.35
+              ],
+              "yaw": -40,
+              "do": "look-up",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Đèn lồng, là để người mới khỏi đứng *trong bóng tối*.",
+      "shots": [
+        {
+          "see": "Đêm, cận chú bán phở giơ chiếc đèn lồng đỏ sáng rực, mặt hiền",
+          "cam": {
+            "on": "chu-pho",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                0.87,
+                -3.65
+              ],
+              "yaw": -60,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-pho": "den-long"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn bốn giờ sáng, là giờ chú *đón người mới*.",
+      "shots": [
+        {
+          "see": "Đêm, chú bán phở cầm đèn lồng đứng cạnh xe phở, nhìn về phía máy, phía trạm xe",
+          "cam": {
+            "on": "chu-pho",
+            "size": "mid",
+            "az": -115,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -115,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-pho": "den-long"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Hôm sau, cả phố ra trạm xe từ *bốn giờ*, tay cầm quà.",
+      "shots": [
+        {
+          "see": "Đêm ở trạm xe buýt: Bi cầm bóng bay xanh, Na cầm quả bóng, cô Tư và bác Lâm đứng cạnh, ai cũng thì thầm cười",
+          "cam": {
+            "on": [
+              40,
+              -6.5
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -9.5,
+                4.5
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -7,
+                4.3
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "bus",
+              "off": [
+                -4.5,
+                4.6
+              ],
+              "yaw": 90,
+              "do": "cover",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "bus",
+              "off": [
+                -2,
+                4.4
+              ],
+              "yaw": 90,
+              "do": "cover",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-bay",
+              "na": "bong"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chú phở vừa ra tới nơi, cả phố hô: *Chào người mới*!",
+      "shots": [
+        {
+          "see": "Đêm, chú bán phở đứng sững, hai tay giơ lên, mắt tròn xoe; bên phải mọi người quay về phía chú vẫy tay reo",
+          "cam": {
+            "on": "chu-pho",
+            "size": "mid",
+            "az": 150,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "bus",
+              "off": [
+                -6,
+                10
+              ],
+              "yaw": 210,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "bus",
+            "box": [
+              -9,
+              4,
+              -2,
+              6.5
+            ],
+            "do": "wave",
+            "look": "chu-pho",
+            "face": "happy",
+            "seed": 9
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.1
+            },
+            {
+              "kind": "clack",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Quà đầu tiên: cái bánh cắm *một ngọn nến*, cho hai mươi năm.",
+      "shots": [
+        {
+          "see": "Rạng sáng, cận cái bánh sinh nhật hồng có một ngọn nến trên bàn nhỏ ở trạm xe",
+          "cam": {
+            "on": "banh",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "props": {
+            "show": [
+              "banh"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chú phở cười, mà mắt *đỏ hoe*.",
+      "shots": [
+        {
+          "see": "Rạng sáng, cận chú bán phở đưa tay quệt mắt, nước mắt mà miệng cười",
+          "cam": {
+            "on": "chu-pho",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "bus",
+              "off": [
+                -5,
+                8.6
+              ],
+              "yaw": 90,
+              "do": "wipe",
+              "face": "cry"
+            }
+          ],
+          "props": {
+            "show": [
+              "banh"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, người đến lâu nhất cũng được *tặng quà*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Như khung mở đầu: nhìn từ trên cao xuống trạm xe buýt lúc rạng sáng, cả hàng người cầm quà vẫy tay, chú bán phở đứng trước bánh sinh nhật cười",
+          "cam": {
+            "on": [
+              40,
+              -6
+            ],
+            "size": "wide",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "bus",
+              "off": [
+                -9.5,
+                4.5
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -7,
+                4.2
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -3.5,
+                4.7
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "bus",
+              "off": [
+                -1,
+                4.4
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "bus",
+              "off": [
+                -5,
+                8.6
+              ],
+              "yaw": 90,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "bus",
+            "box": [
+              -18,
+              4,
+              -14,
+              8
+            ],
+            "do": "wave",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "hold": {
+              "bi": "bong-bay",
+              "na": "bong"
+            },
+            "show": [
+              "banh"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "MỚI ĐẾN LÀ CÓ QUÀ"
+    },
+    {
+      "line": 23,
+      "text": "CHƯA AI TẶNG CHÚ?"
+    },
+    {
+      "line": 32,
+      "text": "CHÀO NGƯỜI MỚI!"
+    }
+  ],
+  "different": "Luật tặng quà người mới hoá ra do chính người chưa từng được tặng quà đặt ra; cú lật là chú phở tới trước khi có luật, cách giải là cả phố coi chú là người mới."
+}

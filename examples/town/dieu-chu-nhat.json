@@ -1,0 +1,1451 @@
+{
+ "name": "dieu-chu-nhat",
+ "title": "Chủ nhật CẤM THẢ DIỀU, ai thả thì trời MƯA GIẤY",
+ "genre": "story",
+ "format": "town",
+ "look": "town3d",
+ "lang": "vi",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "hook": "CẤM DIỀU CHỦ NHẬT",
+ "premise": "Thị trấn Gạch Hồng cấm thả diều vào chủ nhật, vì chiều chủ nhật bầu trời phải để trống cho con diều đỏ khổng lồ chở thư của cả thị trấn sang làng bên kia đồi.",
+ "town": {
+  "rule": "Chủ nhật cấm thả diều.",
+  "frame": "Chủ nhật trời xanh trống trơn, trẻ con đứng dưới cây đa ngửa cổ nhìn trời, biển CẤM THẢ DIỀU trên cột loa.",
+  "gags": [
+   "thứ bảy diều bay tới tối mịt cho bõ",
+   "chủ nhật ông bán phở lấy diều làm quạt nồi phở",
+   "bà Sáu đan khăn dài bay như đuôi diều",
+   "bác Lâm đi tuần soi từng mái nhà",
+   "trẻ con ôm diều đứng chờ tới thứ hai",
+   "cô Tư dán chữ ĐÂY LÀ QUẠT lên diều bán trong tiệm"
+  ],
+  "exception": "Chỉ một con diều được bay chiều chủ nhật: con diều đỏ khổng lồ của chú đưa thư.",
+  "cost": "Ai thả diều chủ nhật, trời sẽ mưa giấy.",
+  "reveal": "Bên kia đồi là làng Đồi, không có đường; chiều chủ nhật chú đưa thư thả diều đỏ chở thư của trẻ con hai làng, diều khác sẽ vướng dây làm rơi thư.",
+  "resolve": "Chú đưa thư già, kéo không nổi; Bi thả diều xanh vào chủ nhật, điều bị cấm, để chở bớt thư, rồi diều của cả lớp cùng chở thư qua đồi.",
+  "seeds": [
+   {
+    "id": "chu-dua-thu",
+    "plant": 14,
+    "pay": 24,
+    "what": "chiều chủ nhật chú đưa thư đứng ngước nhìn trời"
+   },
+   {
+    "id": "bang-tin",
+    "plant": 15,
+    "pay": 25,
+    "what": "bảng tin đếm 318 lá thư, không ghi gửi đi đâu"
+   },
+   {
+    "id": "hop-thu",
+    "plant": 16,
+    "pay": 26,
+    "what": "hộp thư vàng chỉ mở vào chiều chủ nhật"
+   }
+  ],
+  "tint": "warm",
+  "comment": "Nếu được buộc một lá thư vào đuôi diều, bạn sẽ viết cho ai?",
+  "stools": false,
+  "sign": "CẤM THẢ DIỀU",
+  "board": {
+   "head": "THƯ CHỦ NHẬT",
+   "count": "318 LÁ",
+   "reveal": "GỬI LÀNG ĐỒI",
+   "tick": [
+    "317 LÁ",
+    "318 LÁ"
+   ],
+   "spin": {
+    "from": 0,
+    "to": 318,
+    "suffix": " LÁ"
+   }
+  },
+  "things": [
+   {
+    "id": "dieu-to",
+    "kind": "kite",
+    "at": "square",
+    "off": [
+     -4,
+     6
+    ],
+    "z": 17,
+    "scale": 2.2,
+    "color": [
+     0.92,
+     0.18,
+     0.15
+    ],
+    "color2": [
+     0.98,
+     0.82,
+     0.15
+    ],
+    "hidden": true
+   },
+   {
+    "id": "dieu-ti",
+    "kind": "kite",
+    "at": "square",
+    "off": [
+     -1,
+     4.5
+    ],
+    "z": 15,
+    "scale": 1.0,
+    "color": [
+     0.98,
+     0.82,
+     0.15
+    ],
+    "color2": [
+     0.92,
+     0.18,
+     0.15
+    ],
+    "hidden": true
+   },
+   {
+    "id": "dieu-bi",
+    "kind": "kite",
+    "at": "square",
+    "off": [
+     5,
+     4
+    ],
+    "z": 14,
+    "scale": 1.1,
+    "color": [
+     0.25,
+     0.55,
+     0.95
+    ],
+    "color2": [
+     0.98,
+     0.82,
+     0.15
+    ],
+    "hidden": true
+   },
+   {
+    "id": "thu-a",
+    "kind": "letter",
+    "at": "square",
+    "off": [
+     3,
+     -6
+    ],
+    "z": 10,
+    "scale": 3,
+    "hidden": true
+   },
+   {
+    "id": "thu-b",
+    "kind": "letter",
+    "at": "square",
+    "off": [
+     -4,
+     -9
+    ],
+    "z": 11,
+    "scale": 3,
+    "hidden": true
+   },
+   {
+    "id": "hop-thu",
+    "kind": "letterbox",
+    "at": "board",
+    "off": [
+     5,
+     -2.5
+    ],
+    "scale": 1.2
+   }
+  ]
+ },
+ "lines": [
+  {
+   "beat": "luat",
+   "text": "Ở thị trấn này, chủ nhật cấm thả *diều*.",
+   "shots": [
+    {
+     "id": "hook",
+     "see": "Góc thấp sát mặt gạch: bốn đứa trẻ quay về máy, ngửa cổ nhìn bầu trời xanh trống trơn, tán cây đa phía sau",
+     "cam": {
+      "on": "square",
+      "size": "low",
+      "az": -60,
+      "move": "push"
+     },
+     "crowd": {
+      "n": 4,
+      "place": "square",
+      "box": [
+       1,
+       -7,
+       6,
+       -3
+      ],
+      "do": "look-up",
+      "face": "sad",
+      "seed": 1,
+      "kids": true
+     },
+     "sfx": [
+      {
+       "kind": "thud",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "id": "sign",
+     "see": "Cận biển CẤM THẢ DIỀU treo dưới hai phễu loa, trời xanh",
+     "cam": {
+      "on": "loa",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Thứ bảy, diều bay đầy trời tới *tối mịt*.",
+   "shots": [
+    {
+     "see": "Trời chiều cam rực: con diều vàng và con diều xanh đung đưa trên cao, xa xa là ngọn cây đa",
+     "cam": {
+      "on": [
+       2,
+       4.5
+      ],
+      "size": "mid",
+      "az": -90,
+      "move": "drift",
+      "h": 16.5,
+      "aimz": 14.8
+     },
+     "light": "dusk",
+     "props": {
+      "show": [
+       "dieu-ti",
+       "dieu-bi"
+      ],
+      "anim": {
+       "dieu-ti": "sway",
+       "dieu-bi": "sway"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Chủ nhật, ông bán phở lấy diều *quạt* nồi phở.",
+   "shots": [
+    {
+     "see": "Ông bán phở tạp dề trắng đứng trước xe phở, quay về máy, tay phải phẩy con diều vàng như cái quạt, mặt hớn hở",
+     "cam": {
+      "on": "pho-ong",
+      "size": "mid",
+      "az": -70,
+      "move": "drift"
+     },
+     "actors": [
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "pho",
+       "off": [
+        0,
+        -2.5
+       ],
+       "yaw": -70,
+       "do": "wave",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "pho-ong": "dieu-ti"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Bà Sáu đan khăn len dài, gió thổi bay như *đuôi diều*.",
+   "shots": [
+    {
+     "see": "Bà Sáu tóc bạc đứng cạnh ghế đá, quay về máy, tay đan len, cái khăn đỏ dài vắt trên ghế",
+     "cam": {
+      "on": "sau",
+      "size": "mid",
+      "az": 80,
+      "move": "orbit-l"
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "bench",
+       "off": [
+        0,
+        1.8
+       ],
+       "yaw": 80,
+       "do": "knit",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "scarf": true
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Bác Lâm tổ trưởng đi tuần, *soi* từng mái nhà.",
+   "shots": [
+    {
+     "see": "Bác Lâm tóc bạc cầm loa đỏ trắng đứng giữa phố, ngửa mặt soi lên mái ngói, mặt nghiêm",
+     "cam": {
+      "on": "bac-lam",
+      "size": "mid",
+      "az": -60,
+      "move": "orbit-l"
+     },
+     "actors": [
+      {
+       "id": "bac-lam",
+       "at": "shop",
+       "off": [
+        -8,
+        -4
+       ],
+       "yaw": -60,
+       "do": "look-up",
+       "face": "angry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "canh-bao",
+   "text": "Người ta đồn: ai thả diều chủ nhật, trời sẽ *mưa giấy*.",
+   "shots": [
+    {
+     "see": "Cô Tư đội nón lá ghé sát Na áo mưa vàng, tay che miệng thì thầm, cả hai quay về máy",
+     "cam": {
+      "on": "co-tu",
+      "size": "mid",
+      "az": -90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "shop",
+       "off": [
+        -2,
+        -4
+       ],
+       "yaw": -80,
+       "do": "cover",
+       "face": "sly"
+      },
+      {
+       "id": "na",
+       "at": "shop",
+       "off": [
+        -0.3,
+        -4.6
+       ],
+       "yaw": -100,
+       "do": "shock",
+       "face": "shock"
+      }
+     ]
+    },
+    {
+     "see": "Giấy trắng rơi lả tả xuống quảng trường, mọi người lấy tay che đầu",
+     "cam": {
+      "on": "square",
+      "size": "wide",
+      "az": -120,
+      "move": "drift"
+     },
+     "crowd": {
+      "n": 12,
+      "place": "square",
+      "r": [
+       6,
+       15
+      ],
+      "do": "cover",
+      "face": "shock",
+      "seed": 2
+     },
+     "props": {
+      "show": [
+       "thu-a",
+       "thu-b"
+      ],
+      "anim": {
+       "thu-a": "fall",
+       "thu-b": "fall"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Tôi chuyển tới vào một sáng *chủ nhật*.",
+   "shots": [
+    {
+     "see": "Bi đeo balo cam to đi qua cổng thị trấn, mặt tươi rói",
+     "cam": {
+      "on": "gate",
+      "size": "mid",
+      "az": 160,
+      "move": "pull"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "gate",
+       "off": [
+        4,
+        0
+       ],
+       "to": [
+        -3,
+        0
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Trong balo có con *diều xanh* bố làm cho tôi.",
+   "shots": [
+    {
+     "see": "Cận Bi quay về máy, tay phải giơ con diều xanh đuôi vàng vừa lấy từ balo cam",
+     "cam": {
+      "on": "bi",
+      "size": "close",
+      "az": 170,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "gate",
+       "off": [
+        -5,
+        0
+       ],
+       "yaw": 170,
+       "do": "hold",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bi": "dieu-bi"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "pop",
+       "at": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Gió đẹp quá, thế là tôi thả *luôn*.",
+   "shots": [
+    {
+     "see": "Bi đứng trên quảng trường, tay phải giơ cao kéo dây, ngửa mặt cười",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 0,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        12,
+        -6
+       ],
+       "yaw": 0,
+       "do": "hold-high",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "see": "Con diều xanh vút lên giữa trời xanh, đuôi vàng đung đưa",
+     "cam": {
+      "on": "dieu-bi",
+      "size": "mid",
+      "az": -90,
+      "move": "crane-up"
+     },
+     "props": {
+      "show": [
+       "dieu-bi"
+      ],
+      "anim": {
+       "dieu-bi": "sway"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Cả quảng trường *đứng hình*.",
+   "shots": [
+    {
+     "see": "Người trên quảng trường khựng lại, quay đầu nhìn Bi, Bi vẫn giơ tay kéo diều",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 30,
+      "move": "pull"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        12,
+        -6
+       ],
+       "yaw": 30,
+       "do": "hold-high",
+       "face": "shock"
+      }
+     ],
+     "crowd": {
+      "n": 9,
+      "place": "square",
+      "box": [
+       2,
+       -15,
+       9,
+       3
+      ],
+      "do": "freeze",
+      "look": "bi",
+      "face": "shock",
+      "seed": 5
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Bác Lâm chạy tới, loa giơ cao: *Kéo xuống*! Chủ nhật đấy!",
+   "shots": [
+    {
+     "see": "Bác Lâm cầm loa chạy chéo qua quảng trường về phía máy, mặt giận",
+     "cam": {
+      "on": "bac-lam",
+      "size": "mid",
+      "az": -130,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bac-lam",
+       "at": "square",
+       "off": [
+        22,
+        4
+       ],
+       "to": [
+        16,
+        -2
+       ],
+       "yaw": -135,
+       "do": "run",
+       "face": "angry"
+      }
+     ]
+    },
+    {
+     "see": "Góc thấp ngước lên bác Lâm hét vào loa, lông mày nhíu, máy rung",
+     "cam": {
+      "on": "bac-lam",
+      "size": "low",
+      "az": -140,
+      "move": "shake"
+     },
+     "actors": [
+      {
+       "id": "bac-lam",
+       "at": "square",
+       "off": [
+        16,
+        -2
+       ],
+       "yaw": -140,
+       "do": "shout",
+       "face": "angry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Na nhà bên giúp tôi *cuộn dây* thật nhanh.",
+   "shots": [
+    {
+     "see": "Na áo mưa vàng và Bi đứng cạnh nhau, quay về máy, hai tay kéo dây diều",
+     "cam": {
+      "on": "na",
+      "size": "mid",
+      "az": 20,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "na",
+       "at": "square",
+       "off": [
+        13.6,
+        -4.4
+       ],
+       "yaw": 20,
+       "do": "pull",
+       "face": "scared"
+      },
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        12,
+        -6
+       ],
+       "yaw": 20,
+       "do": "pull",
+       "face": "sad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Nhưng ở đây có *ba thứ* lạ.",
+   "shots": [
+    {
+     "see": "Na đứng trước bảng tin vàng, quay về máy, giơ tay chỉ; Bi đứng cạnh gãi đầu nghĩ ngợi",
+     "cam": {
+      "on": "na",
+      "size": "mid",
+      "az": -90,
+      "move": "drift"
+     },
+     "actors": [
+      {
+       "id": "na",
+       "at": "board",
+       "off": [
+        -1.5,
+        -5
+       ],
+       "yaw": -80,
+       "do": "point",
+       "face": "calm"
+      },
+      {
+       "id": "bi",
+       "at": "board",
+       "off": [
+        0.5,
+        -5.5
+       ],
+       "yaw": -100,
+       "do": "think",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Chiều chủ nhật nào, *chú đưa thư* cũng đứng ngước nhìn trời.",
+   "shots": [
+    {
+     "see": "Chiều cam, chú đưa thư áo xanh lá đứng giữa phố, quay về máy, ngửa mặt nhìn trời",
+     "cam": {
+      "on": "chu-thu",
+      "size": "mid",
+      "az": -80,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "square",
+       "off": [
+        -6,
+        11
+       ],
+       "yaw": -80,
+       "do": "look-up",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Bảng tin đếm thư: *ba trăm mười tám* lá, chẳng ghi gửi đi đâu.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng: dòng đầu ghi THƯ CHỦ NHẬT, số đỏ 317 LÁ đổi thành 318 LÁ (chưa nói gửi đi đâu)",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "props": {
+      "calendar_tick": true
+     },
+     "sfx": [
+      {
+       "kind": "tick",
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Và hộp thư vàng chỉ *mở* vào chiều chủ nhật.",
+   "shots": [
+    {
+     "see": "Cận hộp thư vàng trên cột xám cạnh bảng tin, khe thư đen, nắng chiều",
+     "cam": {
+      "on": "hop-thu",
+      "size": "close",
+      "az": -90,
+      "move": "push"
+     },
+     "light": "dusk"
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Chủ nhật sau, Tí cháu cô Tư lén thả *diều vàng*.",
+   "shots": [
+    {
+     "see": "Cậu bé Tí áo trắng đứng sau cây đa, quay về máy, tay phải giơ cao kéo dây, cười ranh mãnh",
+     "cam": {
+      "on": "ti",
+      "size": "mid",
+      "az": -120,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "ti",
+       "extra": "boy",
+       "at": "square",
+       "off": [
+        -12,
+        4
+       ],
+       "yaw": -120,
+       "do": "hold-high",
+       "face": "sly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Diều vàng bay đúng vào đường của một con diều *đỏ khổng lồ*.",
+   "shots": [
+    {
+     "see": "Trên trời chiều: con diều vàng nhỏ chao đảo sát bên con diều đỏ to gấp đôi",
+     "cam": {
+      "on": [
+       -2.5,
+       5.2
+      ],
+      "size": "mid",
+      "az": -90,
+      "move": "drift",
+      "h": 17.5,
+      "aimz": 16.2
+     },
+     "light": "dusk",
+     "props": {
+      "show": [
+       "dieu-ti",
+       "dieu-to"
+      ],
+      "anim": {
+       "dieu-ti": "shake",
+       "dieu-to": "sway"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Dây quấn vào nhau. Rồi trời *mưa giấy* thật.",
+   "shots": [
+    {
+     "see": "Hai con diều xoắn vào nhau, diều vàng quay tròn",
+     "cam": {
+      "on": [
+       -2.5,
+       5.2
+      ],
+      "size": "close",
+      "az": -100,
+      "move": "shake",
+      "h": 16.8,
+      "aimz": 16.2
+     },
+     "light": "dusk",
+     "props": {
+      "show": [
+       "dieu-ti",
+       "dieu-to"
+      ],
+      "anim": {
+       "dieu-ti": "spin",
+       "dieu-to": "shake"
+      }
+     }
+    },
+    {
+     "see": "Phong bì trắng rơi xuống quảng trường lúc chiều, người dân ngửa mặt, tay che đầu",
+     "cam": {
+      "on": "square",
+      "size": "wide",
+      "az": -100,
+      "move": "orbit-r"
+     },
+     "light": "dusk",
+     "crowd": {
+      "n": 14,
+      "place": "square",
+      "r": [
+       6,
+       15
+      ],
+      "do": "cover",
+      "face": "shock",
+      "seed": 3
+     },
+     "props": {
+      "show": [
+       "thu-a",
+       "thu-b"
+      ],
+      "anim": {
+       "thu-a": "fall",
+       "thu-b": "fall"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Phong bì rơi khắp phố, cái nào cũng dán *tem đỏ*.",
+   "shots": [
+    {
+     "see": "Cận Bi quay về máy, tay phải cầm một phong bì trắng có tem đỏ, mặt ngơ ngác",
+     "cam": {
+      "on": "bi",
+      "size": "close",
+      "az": -60,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        6,
+        -10
+       ],
+       "yaw": -60,
+       "do": "hold",
+       "face": "shock"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bi": "thu-a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Cả phố quay sang *nhìn tôi*. Tôi là người thả diều đầu tiên mà.",
+   "shots": [
+    {
+     "see": "Bi đứng giữa phố lúc chiều, xung quanh mọi người quay lại nhìn chằm chằm",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 90,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        6,
+        -10
+       ],
+       "yaw": 90,
+       "do": "stand",
+       "face": "sad"
+      }
+     ],
+     "crowd": {
+      "n": 10,
+      "place": "square",
+      "box": [
+       -4,
+       -16,
+       16,
+       -12
+      ],
+      "do": "stand",
+      "look": "bi",
+      "face": "angry",
+      "seed": 4
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Tối đó, chú đưa thư gọi tôi ra *cổng thị trấn*.",
+   "shots": [
+    {
+     "see": "Đêm, dưới cổng thị trấn, chú đưa thư vẫy tay gọi, Bi đi tới",
+     "cam": {
+      "on": "chu-thu",
+      "size": "mid",
+      "az": -150,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "gate",
+       "off": [
+        -3,
+        -2
+       ],
+       "yaw": -150,
+       "do": "wave",
+       "face": "calm"
+      },
+      {
+       "id": "bi",
+       "at": "gate",
+       "off": [
+        -1,
+        -8
+       ],
+       "to": [
+        -2,
+        -4.5
+       ],
+       "yaw": 100,
+       "do": "walk",
+       "face": "scared"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Chú chỉ lên đồi: bên kia là *làng Đồi*, không có đường.",
+   "shots": [
+    {
+     "see": "Chú đưa thư đứng nghiêng người, tay chỉ ra con đường đất ngoài cổng, Bi đứng cạnh nhìn theo",
+     "cam": {
+      "on": "chu-thu",
+      "size": "mid",
+      "az": -60,
+      "move": "drift"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "gate",
+       "off": [
+        3,
+        -2
+       ],
+       "yaw": 0,
+       "do": "point",
+       "face": "calm"
+      },
+      {
+       "id": "bi",
+       "at": "gate",
+       "off": [
+        1.5,
+        -3.4
+       ],
+       "yaw": -20,
+       "do": "stand",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Chiều chủ nhật, thư cả thị trấn *bay* sang đó, trên một con diều.",
+   "shots": [
+    {
+     "see": "Hồi tưởng ánh vàng: con diều đỏ khổng lồ bay cao, từ từ bồng bềnh trên nền trời",
+     "cam": {
+      "on": "dieu-to",
+      "size": "mid",
+      "az": -70,
+      "move": "crane-up"
+     },
+     "light": "flash",
+     "props": {
+      "show": [
+       "dieu-to"
+      ],
+      "anim": {
+       "dieu-to": "bob"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Ba trăm mười tám lá thư, *gửi làng Đồi*.",
+   "shots": [
+    {
+     "see": "Tua nhanh: số trên bảng tin nhảy ào ào tới 318 LÁ, giờ mới thấy dòng đầu ghi GỬI LÀNG ĐỒI",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "props": {
+      "calendar_spin": true,
+      "board_reveal": true
+     },
+     "sfx": [
+      {
+       "kind": "whoosh",
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Hộp thư mở chiều chủ nhật, vì đó là lúc *diều cất cánh*.",
+   "shots": [
+    {
+     "see": "Hồi tưởng: chú đưa thư đứng cạnh hộp thư vàng, tay phải cầm xấp phong bì, quay về máy mỉm cười",
+     "cam": {
+      "on": "chu-thu",
+      "size": "close",
+      "az": -90,
+      "move": "push"
+     },
+     "light": "flash",
+     "actors": [
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "board",
+       "off": [
+        3.4,
+        -3.6
+       ],
+       "yaw": -90,
+       "do": "hold",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "chu-thu": "thu-b"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Nhưng chú *già* rồi. Diều to quá, kéo một mình tay chú run.",
+   "shots": [
+    {
+     "see": "Đêm, cận chú đưa thư một tay xoa lưng, mặt mệt, đèn đường vàng",
+     "cam": {
+      "on": "chu-thu",
+      "size": "close",
+      "az": -120,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "gate",
+       "off": [
+        -4,
+        -3
+       ],
+       "yaw": -120,
+       "do": "rub-back",
+       "face": "sad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Thư trong đó, toàn là trẻ con hai làng *viết cho nhau*.",
+   "shots": [
+    {
+     "see": "Cận Na quay về máy, tay phải cầm phong bì tem đỏ, mắt sáng lên",
+     "cam": {
+      "on": "na",
+      "size": "close",
+      "az": -90,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "na",
+       "at": "square",
+       "off": [
+        -2,
+        -9
+       ],
+       "yaw": -90,
+       "do": "hold",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "na": "thu-a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Chủ nhật đó, tôi thả *diều xanh*. Đúng, điều bị cấm.",
+   "shots": [
+    {
+     "see": "Bi đứng giữa quảng trường lúc chiều, quay về máy, tay phải giơ cao kéo dây, mặt quyết tâm",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": -60,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        6,
+        -8
+       ],
+       "yaw": -60,
+       "do": "hold-high",
+       "face": "calm"
+      }
+     ]
+    },
+    {
+     "see": "Diều xanh bay lên cạnh diều đỏ khổng lồ trên trời chiều",
+     "cam": {
+      "on": [
+       0.5,
+       5
+      ],
+      "size": "mid",
+      "az": -90,
+      "move": "crane-up",
+      "h": 17,
+      "aimz": 15.5
+     },
+     "light": "dusk",
+     "props": {
+      "show": [
+       "dieu-bi",
+       "dieu-to"
+      ],
+      "anim": {
+       "dieu-bi": "sway",
+       "dieu-to": "bob"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Na buộc *năm lá thư* vào đuôi diều.",
+   "shots": [
+    {
+     "see": "Na và Bi đứng sát nhau quay về máy, Na tay phải cầm phong bì, Bi kéo dây",
+     "cam": {
+      "on": "na",
+      "size": "mid",
+      "az": -60,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "na",
+       "at": "square",
+       "off": [
+        7.6,
+        -6.8
+       ],
+       "yaw": -60,
+       "do": "hold",
+       "face": "happy"
+      },
+      {
+       "id": "bi",
+       "at": "square",
+       "off": [
+        6,
+        -8
+       ],
+       "yaw": -60,
+       "do": "pull",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "na": "thu-b"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Rồi Tí, rồi cả lớp, *diều nào* cũng chở thư bay qua đồi.",
+   "shots": [
+    {
+     "see": "Một nhóm trẻ con trên quảng trường giơ cao tay kéo dây, ngửa mặt cười",
+     "cam": {
+      "on": [
+       7,
+       -9
+      ],
+      "size": "mid",
+      "az": -60,
+      "move": "orbit-l"
+     },
+     "light": "dusk",
+     "crowd": {
+      "n": 7,
+      "place": "square",
+      "box": [
+       3,
+       -14,
+       12,
+       -5
+      ],
+      "do": "hold-high",
+      "face": "happy",
+      "seed": 6,
+      "kids": true
+     }
+    },
+    {
+     "see": "Trời chiều có ba con diều đỏ, vàng, xanh bay cạnh nhau",
+     "cam": {
+      "on": [
+       0,
+       5
+      ],
+      "size": "mid",
+      "az": -90,
+      "move": "drift",
+      "h": 17,
+      "aimz": 15.5
+     },
+     "light": "dusk",
+     "props": {
+      "show": [
+       "dieu-bi",
+       "dieu-to",
+       "dieu-ti"
+      ],
+      "anim": {
+       "dieu-bi": "sway",
+       "dieu-to": "bob",
+       "dieu-ti": "sway"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Chú đưa thư *cười*: lần đầu chú không phải kéo một mình.",
+   "shots": [
+    {
+     "see": "Cận chú đưa thư cười to, quay về máy, trời chiều cam",
+     "cam": {
+      "on": "chu-thu",
+      "size": "close",
+      "az": -80,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "square",
+       "off": [
+        -6,
+        11
+       ],
+       "yaw": -80,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Ở thị trấn này, chủ nhật giờ là ngày *của diều*.",
+   "shots": [
+    {
+     "id": "loop",
+     "see": "Góc thấp giống khung đầu: bốn đứa trẻ quay về máy ngửa cổ cười, trên trời có diều xanh và diều vàng",
+     "cam": {
+      "on": "square",
+      "size": "low",
+      "az": -60,
+      "move": "push"
+     },
+     "crowd": {
+      "n": 4,
+      "place": "square",
+      "box": [
+       1,
+       -7,
+       6,
+       -3
+      ],
+      "do": "look-up",
+      "face": "happy",
+      "seed": 1,
+      "kids": true
+     },
+     "props": {
+      "show": [
+       "dieu-bi",
+       "dieu-ti"
+      ],
+      "anim": {
+       "dieu-bi": "sway",
+       "dieu-ti": "sway"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "thumbnails": [
+  {
+   "line": 1,
+   "text": "CẤM DIỀU CHỦ NHẬT"
+  },
+  {
+   "line": 19,
+   "text": "TRỜI MƯA GIẤY?"
+  },
+  {
+   "line": 31,
+   "text": "DIỀU CHỞ THƯ"
+  }
+ ],
+ "different": "Luật cấm hoá ra là nhường trời: chiều chủ nhật bầu trời là đường bay của con diều đưa thư; cú lật đến từ 'mưa giấy' là thư thật, và cách giải là thả thêm diều chứ không bớt."
+}

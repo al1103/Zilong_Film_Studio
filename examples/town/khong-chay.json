@@ -1,0 +1,1695 @@
+{
+  "name": "khong-chay",
+  "title": "Thị trấn CẤM CHẠY, chỉ con gà là được chạy",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM CHẠY",
+  "premise": "Thị trấn Gạch Hồng không ai được chạy, vì cả thị trấn đi chậm để ông Tám không bao giờ phải đi sau cùng.",
+  "town": {
+    "rule": "Không ai được chạy.",
+    "frame": "Quảng trường đông người ai cũng đi nhón chân thật chậm, chuông đồng treo trên giá gỗ, biển CẤM CHẠY dưới loa phường.",
+    "gags": [
+      "bác đưa thư đi nhón chân, thư tới chậm một tuần",
+      "xe buýt không được chạy nên người ta kéo đi",
+      "trẻ con chơi đuổi bắt bằng cách đi thật chậm",
+      "bóng lăn đi, cả đội đi bộ theo",
+      "chỉ có con gà là được chạy",
+      "giải chạy của thị trấn đổi thành giải đi bộ"
+    ],
+    "exception": "Bé Cốm mới về chơi, chưa biết luật, chạy ào tới ôm Bi.",
+    "cost": "Ai chạy thì chuông đồng giữa quảng trường reo, và cả thị trấn phải đứng im như tượng tới khi chuông tắt.",
+    "reveal": "Ông Tám từng chạy nhanh nhất thị trấn; chân ông yếu đi, nên cả thị trấn cùng đi chậm để ông không bao giờ phải đi sau cùng.",
+    "resolve": "Bi nghĩ ra trò chạy tiếp sức: cả thị trấn chạy, chuông reo mà không ai đứng im, mười bước cuối cành hoa tới tay ông Tám và ông bước qua vạch đích.",
+    "seeds": [
+      {
+        "id": "chuong",
+        "plant": 15,
+        "pay": 25,
+        "what": "chuông đồng cũ không ai nhớ ai treo = chuông xuất phát năm xưa"
+      },
+      {
+        "id": "vach-dich",
+        "plant": 16,
+        "pay": 25,
+        "what": "tấm băng VẠCH ĐÍCH bạc màu ở cổng = vạch đích của ông Tám"
+      },
+      {
+        "id": "ong-tam",
+        "plant": 17,
+        "pay": 27,
+        "what": "giải đi bộ năm nào ông Tám cũng về nhất"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu được chạy tiếp sức cùng ông Tám, bạn muốn chạy đoạn nào?",
+    "sign": "CẤM CHẠY",
+    "board": {
+      "head": "GIẢI ĐI BỘ",
+      "count": "ÔNG TÁM NHẤT",
+      "reveal": "ĐI CHẬM CÙNG ÔNG",
+      "tick": [
+        "ÔNG TÁM NHẤT",
+        "ÔNG TÁM NHẤT"
+      ],
+      "spin": {
+        "from": 1,
+        "to": 10,
+        "suffix": " NĂM"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "chuong",
+        "kind": "bell",
+        "at": "square",
+        "off": [
+          11,
+          -8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.22
+        ],
+        "scale": 1.2
+      },
+      {
+        "id": "bang",
+        "kind": "banner",
+        "at": "gate",
+        "off": [
+          -8,
+          0
+        ],
+        "yaw": -90,
+        "color": [
+          0.86,
+          0.8,
+          0.66
+        ],
+        "text": "VẠCH ĐÍCH",
+        "textColor": [
+          0.72,
+          0.22,
+          0.18
+        ]
+      },
+      {
+        "id": "hoa",
+        "kind": "flower",
+        "at": "square",
+        "off": [
+          0,
+          -14
+        ],
+        "color": [
+          0.98,
+          0.82,
+          0.15
+        ],
+        "scale": 1.4,
+        "hidden": true
+      },
+      {
+        "id": "thu",
+        "kind": "letter",
+        "at": "board",
+        "off": [
+          1,
+          -5.4
+        ],
+        "z": 1.4,
+        "scale": 1.6,
+        "hidden": true
+      },
+      {
+        "id": "bong",
+        "kind": "ball",
+        "at": "square",
+        "off": [
+          -4,
+          -15
+        ],
+        "hidden": true
+      },
+      {
+        "id": "ga",
+        "kind": "chicken",
+        "at": "shop",
+        "off": [
+          -5,
+          -5
+        ],
+        "yaw": -90,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, không ai được *chạy*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Toàn cảnh quảng trường nắng: cây đa giữa, đám đông ai cũng đi nhón chân thật chậm, chuông đồng trên giá gỗ ở góc gần, biển CẤM CHẠY ở cột loa",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 24,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "look": "cam",
+            "do": "tiptoe",
+            "face": "calm",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển CẤM CHẠY treo dưới hai phễu loa, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác đưa thư đi *nhón chân*, thư tới chậm một tuần.",
+      "shots": [
+        {
+          "see": "Bác đưa thư áo xanh lá đi nhón chân về phía máy, tay cầm lá thư trắng, mặt rất tập trung",
+          "cam": {
+            "on": "buu-ta",
+            "size": "mid",
+            "az": -30,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "buu-ta",
+              "extra": "postman",
+              "at": "board",
+              "off": [
+                -8,
+                -12
+              ],
+              "to": [
+                -6,
+                -13.2
+              ],
+              "yaw": -30,
+              "do": "tiptoe",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "buu-ta": "thu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Xe buýt cũng không được chạy, nên người ta *kéo* đi.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá đỗ ở bến, năm người đứng trước đầu xe quay mặt về phía máy, gồng người làm động tác kéo, mồ hôi nhễ nhại",
+          "cam": {
+            "on": [
+              36,
+              -10
+            ],
+            "size": "mid",
+            "az": 120,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 5,
+            "place": "bus",
+            "box": [
+              -14,
+              -3,
+              -9,
+              2
+            ],
+            "look": "cam",
+            "do": "pull",
+            "face": "sweat",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Trẻ con chơi đuổi bắt, mà ai cũng đi *thật chậm*.",
+      "shots": [
+        {
+          "see": "Một nhóm trẻ con trên quảng trường đi nhón chân đuổi nhau thật chậm, mặt cười tươi",
+          "cam": {
+            "on": [
+              -10,
+              -10
+            ],
+            "size": "mid",
+            "az": 160,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 7,
+            "place": "square",
+            "box": [
+              -14,
+              -14,
+              -6,
+              -6
+            ],
+            "kids": true,
+            "look": "cam",
+            "do": "tiptoe",
+            "face": "happy",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bóng lăn đi, cả đội *đi bộ* theo.",
+      "shots": [
+        {
+          "see": "Quả bóng trắng đen lăn về phía máy, hai đứa trẻ đi bộ thong thả theo sau, mặt vui",
+          "cam": {
+            "on": "bong",
+            "size": "mid",
+            "az": 90,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "be-trai",
+              "extra": "boy",
+              "at": "square",
+              "off": [
+                -5,
+                -17.4
+              ],
+              "to": [
+                -5,
+                -14.6
+              ],
+              "yaw": 90,
+              "do": "walk",
+              "face": "happy"
+            },
+            {
+              "id": "be-gai",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.85,
+                  0.5
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "square",
+              "off": [
+                -2.8,
+                -17.6
+              ],
+              "to": [
+                -2.8,
+                -15
+              ],
+              "yaw": 90,
+              "do": "walk",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "bong"
+            ],
+            "anim": {
+              "bong": "roll"
+            },
+            "move": {
+              "bong": [
+                0,
+                4
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Chỉ có con gà là được *chạy*.",
+      "shots": [
+        {
+          "see": "Con gà trắng chạy vèo qua trước tiệm tạp hoá, cô Tư đội nón lá đứng nhìn theo, mặt ngơ ngác",
+          "cam": {
+            "on": "ga",
+            "size": "mid",
+            "az": -80,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -3.6
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "ga"
+            ],
+            "move": {
+              "ga": [
+                -5,
+                0
+              ]
+            },
+            "anim": {
+              "ga": "shake"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai lỡ chạy, chuông giữa quảng trường sẽ *reo*.",
+      "shots": [
+        {
+          "see": "Cận chiếc chuông đồng trên giá gỗ đung đưa mạnh, trời xanh phía sau",
+          "cam": {
+            "on": "chuong",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "anim": {
+              "chuong": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Và cả thị trấn phải *đứng im* như tượng, tới khi chuông tắt.",
+      "shots": [
+        {
+          "see": "Cả quảng trường đứng sững như tượng: người co một chân, người giơ tay dở, mặt ngạc nhiên",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "freeze",
+            "face": "shock",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Hôm đó, em họ tôi là *Cốm* về chơi.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá đỗ ở bến, bé Cốm áo hồng tóc dài vừa xuống xe, vẫy tay về phía máy",
+          "cam": {
+            "on": "com",
+            "size": "mid",
+            "az": 75,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "com",
+              "extra": "girl",
+              "at": "bus",
+              "off": [
+                -9,
+                3.5
+              ],
+              "yaw": 75,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Vừa xuống xe, Cốm thấy tôi, và *chạy* tới.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đứng trên phố, giơ tay vẫy, mặt vui",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -30,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -21,
+                9
+              ],
+              "yaw": -30,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Cốm chạy ào về phía máy, tóc bay, mặt cười toe",
+          "cam": {
+            "on": "com",
+            "size": "mid",
+            "az": 150,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "com",
+              "extra": "girl",
+              "at": "bus",
+              "off": [
+                -9,
+                3.5
+              ],
+              "to": [
+                -14,
+                6.4
+              ],
+              "yaw": 150,
+              "do": "run",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "*Reng!* Chuông reo.",
+      "shots": [
+        {
+          "see": "Cận chuông đồng đung đưa reo vang, máy rung",
+          "cam": {
+            "on": "chuong",
+            "size": "close",
+            "az": -40,
+            "move": "shake"
+          },
+          "props": {
+            "anim": {
+              "chuong": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả phố *đứng im*, một chân còn co lên.",
+      "shots": [
+        {
+          "see": "Ở bến xe, Cốm đứng sững giữa bước chạy, Bi và mọi người xung quanh cũng đứng im như tượng, mặt ngạc nhiên",
+          "cam": {
+            "on": "com",
+            "size": "mid",
+            "az": 120,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "com",
+              "extra": "girl",
+              "at": "bus",
+              "off": [
+                -13,
+                5.5
+              ],
+              "yaw": 120,
+              "do": "freeze",
+              "face": "shock"
+            },
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -11.5,
+                7.8
+              ],
+              "yaw": 110,
+              "do": "freeze",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "bus",
+            "box": [
+              -24,
+              -4,
+              -6,
+              1
+            ],
+            "look": "com",
+            "do": "freeze",
+            "face": "shock",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm đứng im, chỉ còn cái loa là nói được: *Cấm chạy*!",
+      "shots": [
+        {
+          "see": "Bác Lâm tóc bạc đứng im như tượng, tay vẫn giơ loa, miệng hét, lông mày nhíu",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "bus",
+              "off": [
+                -18,
+                2
+              ],
+              "yaw": 150,
+              "do": "shout",
+              "face": "angry"
+            }
+          ]
+        },
+        {
+          "see": "Cận mặt bác Lâm đang hét vào loa, máy rung",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": 150,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "bus",
+              "off": [
+                -18,
+                2
+              ],
+              "yaw": 150,
+              "do": "shout",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Từ hôm đó, tôi để ý *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Bi và Na áo mưa vàng đứng ở mép quảng trường, Na chỉ tay, Bi nghĩ ngợi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -40,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -15,
+                -3
+              ],
+              "yaw": -40,
+              "do": "think",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -13.4,
+                -4.4
+              ],
+              "yaw": -20,
+              "do": "point",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một cái *chuông đồng* cũ, chẳng ai nhớ ai treo.",
+      "shots": [
+        {
+          "see": "Chiếc chuông đồng cũ đứng im trên giá gỗ ở góc quảng trường, không ai đứng cạnh",
+          "cam": {
+            "on": "chuong",
+            "size": "close",
+            "az": -100,
+            "move": "crane-up"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một tấm băng *vạch đích* bạc màu, dựng ở cổng thị trấn.",
+      "shots": [
+        {
+          "see": "Tấm băng VẠCH ĐÍCH bạc màu căng giữa hai cột trước cổng thị trấn, đường vắng",
+          "cam": {
+            "on": "bang",
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và giải đi bộ năm nào cũng chỉ một người *về nhất*: ông Tám.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: tờ giấy ghi GIẢI ĐI BỘ, bên dưới chữ đỏ ÔNG TÁM NHẤT",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        },
+        {
+          "see": "Ông Tám tóc bạc áo trắng đi bộ chậm rãi về phía máy, mỉm cười",
+          "cam": {
+            "on": "ong-tam",
+            "size": "mid",
+            "az": 20,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "square",
+              "off": [
+                -8,
+                -13
+              ],
+              "to": [
+                -5.5,
+                -12.2
+              ],
+              "yaw": 20,
+              "do": "walk",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ Năm, bác đưa thư làm *rơi lá thư*.",
+      "shots": [
+        {
+          "see": "Lá thư trắng rơi khỏi tay bác đưa thư, bác giật mình nhìn xuống",
+          "cam": {
+            "on": "buu-ta",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "buu-ta",
+              "extra": "postman",
+              "at": "board",
+              "off": [
+                0,
+                -6
+              ],
+              "yaw": -70,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "thu"
+            ],
+            "anim": {
+              "thu": "fall"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Gió thổi, bác quên luật, *chạy theo*.",
+      "shots": [
+        {
+          "see": "Bác đưa thư chạy về phía máy đuổi theo lá thư đang bay, mặt hốt hoảng",
+          "cam": {
+            "on": "buu-ta",
+            "size": "mid",
+            "az": -60,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "buu-ta",
+              "extra": "postman",
+              "at": "board",
+              "off": [
+                0,
+                -6
+              ],
+              "to": [
+                2,
+                -11
+              ],
+              "yaw": -60,
+              "do": "run",
+              "face": "scared"
+            }
+          ],
+          "props": {
+            "show": [
+              "thu"
+            ],
+            "anim": {
+              "thu": "bob"
+            },
+            "move": {
+              "thu": [
+                2,
+                -5
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chuông reo. Bác phải đứng *một chân* suốt mười phút.",
+      "shots": [
+        {
+          "see": "Chuông đồng đung đưa reo",
+          "cam": {
+            "on": "chuong",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "anim": {
+              "chuong": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Bác đưa thư đứng sững một chân trên phố, mồ hôi ròng ròng, mặt mếu",
+          "cam": {
+            "on": "buu-ta",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "buu-ta",
+              "extra": "postman",
+              "at": "board",
+              "off": [
+                2,
+                -11
+              ],
+              "yaw": -60,
+              "do": "freeze",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Lá thư bay qua *ba con phố*.",
+      "shots": [
+        {
+          "see": "Lá thư trắng bay lượn đi xa trên phố lát gạch hồng, bác đưa thư đứng im phía sau",
+          "cam": {
+            "on": "buu-ta",
+            "size": "mid",
+            "az": -150,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "buu-ta",
+              "extra": "postman",
+              "at": "board",
+              "off": [
+                2,
+                -11
+              ],
+              "yaw": -120,
+              "do": "freeze",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "show": [
+              "thu"
+            ],
+            "anim": {
+              "thu": "bob"
+            },
+            "move": {
+              "thu": [
+                -6,
+                2
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, *ông Tám* gõ cửa nhà tôi.",
+      "shots": [
+        {
+          "see": "Đêm, trước bậc thềm nhà Bi, ông Tám tóc bạc đứng mỉm cười, Bi đứng cạnh ngạc nhiên",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "steps",
+              "off": [
+                0.8,
+                3.4
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.2,
+                2
+              ],
+              "yaw": 60,
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Ông hỏi: cháu Cốm chạy *nhanh* lắm hả?",
+      "shots": [
+        {
+          "see": "Cận ông Tám dưới đèn vàng, gật đầu, mắt sáng lên",
+          "cam": {
+            "on": "ong-tam",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "steps",
+              "off": [
+                0.8,
+                3.4
+              ],
+              "yaw": 100,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hồi trẻ, ông là người chạy *nhanh nhất* thị trấn.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: chàng trai áo trắng chạy về phía máy trên phố, đám đông vỗ tay bên đường",
+          "cam": {
+            "on": "tam-tre",
+            "size": "mid",
+            "az": 20,
+            "move": "pull"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "tam-tre",
+              "extra": {
+                "shirt": [
+                  0.97,
+                  0.97,
+                  0.95
+                ],
+                "pants": [
+                  0.2,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -30,
+                -12
+              ],
+              "to": [
+                -21,
+                -12
+              ],
+              "yaw": 0,
+              "do": "run",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "square",
+            "box": [
+              -32,
+              -17.5,
+              -18,
+              -15.5
+            ],
+            "look": "tam-tre",
+            "do": "clap",
+            "face": "happy",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cái chuông đó là chuông *xuất phát*. Tấm băng đó là vạch đích của ông.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: chuông đồng mới tinh đung đưa reo",
+          "cam": {
+            "on": "chuong",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "light": "flash",
+          "props": {
+            "anim": {
+              "chuong": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Hồi tưởng màu nâu vàng, nhìn từ sau lưng: chàng trai áo trắng lao tới tấm băng VẠCH ĐÍCH trước cổng thị trấn",
+          "cam": {
+            "on": "tam-tre",
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "tam-tre",
+              "extra": {
+                "shirt": [
+                  0.97,
+                  0.97,
+                  0.95
+                ],
+                "pants": [
+                  0.2,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "gate",
+              "off": [
+                -11,
+                0.5
+              ],
+              "to": [
+                -6,
+                0.5
+              ],
+              "yaw": 0,
+              "do": "run",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Rồi chân ông *yếu* đi. Ông không chạy được nữa.",
+      "shots": [
+        {
+          "see": "Đêm, cận ông Tám nhìn xuống, nụ cười buồn",
+          "cam": {
+            "on": "ong-tam",
+            "size": "close",
+            "az": 100,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "steps",
+              "off": [
+                0.8,
+                3.4
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cả thị trấn cùng *đi chậm*, để ông không bao giờ phải đi sau cùng.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng, dòng đầu giờ mới đổi thành ĐI CHẬM CÙNG ÔNG, bên dưới vẫn ÔNG TÁM NHẤT",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Ban ngày, ông Tám đi bộ giữa phố, cả đám đông bước chậm phía sau ông, ai cũng mỉm cười",
+          "cam": {
+            "on": "ong-tam",
+            "size": "mid",
+            "az": 20,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "square",
+              "off": [
+                6,
+                -13
+              ],
+              "to": [
+                8,
+                -12.3
+              ],
+              "yaw": 20,
+              "do": "walk",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "square",
+            "box": [
+              -6,
+              -16,
+              3,
+              -9
+            ],
+            "look": "gate",
+            "do": "walk",
+            "face": "happy",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi nghĩ ra một cách: *chạy tiếp sức*.",
+      "shots": [
+        {
+          "see": "Bi giơ cao cành hoa vàng, mặt hớn hở, Na và Cốm đứng hai bên gật đầu",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -14,
+                -8
+              ],
+              "yaw": -60,
+              "do": "hold-high",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -12.6,
+                -9.6
+              ],
+              "yaw": -80,
+              "do": "nod",
+              "face": "happy"
+            },
+            {
+              "id": "com",
+              "extra": "girl",
+              "at": "square",
+              "off": [
+                -15.6,
+                -6.8
+              ],
+              "yaw": -40,
+              "do": "nod",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "hoa"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cốm chạy, tôi chạy, Na chạy, bác Lâm cũng *chạy*.",
+      "shots": [
+        {
+          "see": "Cốm cầm cành hoa vàng chạy về phía máy trên phố, cười toe",
+          "cam": {
+            "on": "com",
+            "size": "mid",
+            "az": 10,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "com",
+              "extra": "girl",
+              "at": "square",
+              "off": [
+                6,
+                -14
+              ],
+              "to": [
+                13,
+                -14
+              ],
+              "yaw": 0,
+              "do": "run",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "com": "hoa"
+            }
+          }
+        },
+        {
+          "see": "Bi, Na áo mưa vàng và bác Lâm cầm loa cùng chạy về phía máy, ai cũng cười",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 5,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -41,
+                -5.5
+              ],
+              "to": [
+                -34,
+                -5.5
+              ],
+              "yaw": 0,
+              "do": "run",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "gate",
+              "off": [
+                -40,
+                -3
+              ],
+              "to": [
+                -33,
+                -3
+              ],
+              "yaw": 0,
+              "do": "run",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "gate",
+              "off": [
+                -42,
+                0
+              ],
+              "to": [
+                -35,
+                0
+              ],
+              "yaw": 0,
+              "do": "run",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chuông reo, mà không ai *đứng im*.",
+      "shots": [
+        {
+          "see": "Chuông đồng đung đưa reo vang, người xung quanh vỗ tay cổ vũ",
+          "cam": {
+            "on": "chuong",
+            "size": "mid",
+            "az": -60,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 8,
+            "place": "square",
+            "box": [
+              4,
+              -15,
+              9,
+              -10
+            ],
+            "look": "cam",
+            "do": "clap",
+            "face": "happy",
+            "seed": 8
+          },
+          "props": {
+            "anim": {
+              "chuong": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Mười bước cuối, cành hoa tới tay *ông Tám*.",
+      "shots": [
+        {
+          "see": "Trên đường gần cổng, ông Tám giơ cao cành hoa vàng, bác Lâm đứng cạnh vỗ tay",
+          "cam": {
+            "on": "ong-tam",
+            "size": "close",
+            "az": 0,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "gate",
+              "off": [
+                -18,
+                1
+              ],
+              "yaw": 0,
+              "do": "hold-high",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "gate",
+              "off": [
+                -19,
+                -1.2
+              ],
+              "yaw": 20,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-tam": "hoa"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ông bước qua vạch đích, cả phố *vỗ tay*.",
+      "hold": 0.8,
+      "shots": [
+        {
+          "see": "Ông Tám cầm cành hoa đi chậm qua tấm băng vạch đích, mặt rạng rỡ",
+          "cam": {
+            "on": "ong-tam",
+            "size": "mid",
+            "az": 20,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "gate",
+              "off": [
+                -10,
+                0.5
+              ],
+              "to": [
+                -5.5,
+                0.5
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-tam": "hoa"
+            }
+          }
+        },
+        {
+          "see": "Nhìn từ phía thị trấn: tấm băng VẠCH ĐÍCH, sau băng ông Tám quay lại giơ cành hoa, Bi, Na, Cốm và mọi người vỗ tay hai bên",
+          "cam": {
+            "on": "bang",
+            "size": "mid",
+            "az": 180,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "ong-tam",
+              "extra": "old-man",
+              "at": "gate",
+              "off": [
+                -4,
+                0
+              ],
+              "yaw": 180,
+              "do": "hold-high",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -10,
+                4
+              ],
+              "yaw": 200,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "gate",
+              "off": [
+                -9,
+                5.6
+              ],
+              "yaw": 200,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "com",
+              "extra": "girl",
+              "at": "gate",
+              "off": [
+                -11.2,
+                5.4
+              ],
+              "yaw": 200,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "gate",
+            "box": [
+              -12,
+              -8,
+              -6,
+              -4
+            ],
+            "look": "bang",
+            "do": "clap",
+            "face": "happy",
+            "seed": 9
+          },
+          "props": {
+            "hold": {
+              "ong-tam": "hoa"
+            }
+          },
+          "w": 1.3
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, giờ chạy là để *về cùng nhau*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Toàn cảnh quảng trường giống khung đầu, nắng sớm, nhưng giờ mọi người chạy vui vẻ, chuông đồng đung đưa ở góc gần",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 24,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "look": "cam",
+            "do": "run",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "anim": {
+              "chuong": "sway"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM CHẠY"
+    },
+    {
+      "line": 12,
+      "text": "AI CHẠY LÀ ĐỨNG IM"
+    },
+    {
+      "line": 32,
+      "text": "VẠCH ĐÍCH CỦA ÔNG"
+    }
+  ],
+  "different": "Không phải luật cấm cho trật tự: cả thị trấn đi chậm để giữ chỗ cho một người, và lời giải là chạy cùng nhau bằng một cành hoa tiếp sức."
+}

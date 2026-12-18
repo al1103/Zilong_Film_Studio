@@ -1,0 +1,1309 @@
+{
+  "name": "ga-trong",
+  "title": "Thị trấn CẤM GÀ TRỐNG, sáng nào cũng có người gáy thay",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "AI GÁY MỖI SÁNG?",
+  "premise": "Gạch Hồng cấm nuôi gà trống, vì con gà Bông của cô Tư thật ra là gà trống không biết gáy; cả phố cấm để Bông khỏi tủi, còn bác Lâm gáy thay qua loa mười năm.",
+  "town": {
+    "rule": "Cấm nuôi gà trống.",
+    "frame": "Bình minh dưới cột loa: bác Lâm giơ loa gáy, hai phễu loa rung, biển CẤM GÀ TRỐNG.",
+    "gags": [
+      "sáng nào cũng có tiếng ò ó o mà không có gà trống",
+      "bác Lâm gáy qua loa phường",
+      "hôm bác Lâm bị cảm cả phố ngủ quên tới trưa",
+      "truyện có hình gà trống phải dán giấy che",
+      "bảng tin đếm bác Lâm đã gáy thay gà mười năm"
+    ],
+    "exception": "Bi mới tới, mang theo con gà trống Tía của ông ngoại.",
+    "cost": "Gà trống mà gáy, sẽ có người buồn lắm: Bông trốn sau chồng thùng, bỏ ăn.",
+    "reveal": "Bông là gà trống không biết gáy; hồi bé nghe gà khác gáy, Bông trốn biệt ba ngày. Cả phố cấm gà trống để Bông khỏi tủi, bác Lâm gáy thay mười năm để Bông vẫn có tiếng gáy mà nghe.",
+    "resolve": "Bi đưa Tía ra cột loa mỗi sáng gáy cạnh Bông; sáng thứ mười Bông gáy được một tiếng nhỏ xíu, cả phố vỗ tay, giờ thị trấn có hai con gà trống.",
+    "seeds": [
+      {
+        "id": "bang",
+        "plant": 7,
+        "pay": 25,
+        "what": "bảng tin ghi bác Lâm gáy thay gà mười năm"
+      },
+      {
+        "id": "mao",
+        "plant": 14,
+        "pay": 21,
+        "what": "gà mái mà Bông có mào to, đuôi dài"
+      },
+      {
+        "id": "trung",
+        "plant": 15,
+        "pay": 21,
+        "what": "Bông chưa đẻ quả nào, cô Tư toàn mua trứng"
+      },
+      {
+        "id": "ngang",
+        "plant": 16,
+        "pay": 25,
+        "what": "sáng nào bác Lâm gáy, Bông cũng ngẩng lên nhìn theo"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Bạn đã từng học được điều gì nhờ một người bạn chưa?",
+    "stools": false,
+    "sign": "CẤM GÀ TRỐNG",
+    "board": {
+      "head": "BÁC LÂM GÁY",
+      "count": "10 NĂM",
+      "reveal": "ĐỂ BÔNG KHỎI TỦI",
+      "tick": [
+        "9 NĂM",
+        "10 NĂM"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 10,
+        "suffix": " NĂM"
+      }
+    },
+    "things": [
+      {
+        "id": "bong-ga",
+        "kind": "chicken",
+        "at": "shop",
+        "off": [
+          4.5,
+          -1
+        ],
+        "yaw": 0,
+        "color": [
+          0.97,
+          0.96,
+          0.93
+        ],
+        "color2": [
+          0.82,
+          0.86,
+          0.95
+        ]
+      },
+      {
+        "id": "bong-tron",
+        "kind": "chicken",
+        "at": "shop",
+        "off": [
+          -2.5,
+          3.2
+        ],
+        "yaw": 0,
+        "hidden": true,
+        "color": [
+          0.97,
+          0.96,
+          0.93
+        ],
+        "color2": [
+          0.82,
+          0.86,
+          0.95
+        ]
+      },
+      {
+        "id": "tia",
+        "kind": "chicken",
+        "at": "steps",
+        "off": [
+          3,
+          1.6
+        ],
+        "yaw": 180,
+        "hidden": true,
+        "color": [
+          0.72,
+          0.32,
+          0.15
+        ]
+      },
+      {
+        "id": "bong-loa",
+        "kind": "chicken",
+        "at": "loa",
+        "off": [
+          -1.6,
+          -5.4
+        ],
+        "yaw": 0,
+        "hidden": true,
+        "color": [
+          0.97,
+          0.96,
+          0.93
+        ],
+        "color2": [
+          0.82,
+          0.86,
+          0.95
+        ]
+      },
+      {
+        "id": "tia-loa",
+        "kind": "chicken",
+        "at": "loa",
+        "off": [
+          1.6,
+          -5.4
+        ],
+        "yaw": 0,
+        "hidden": true,
+        "color": [
+          0.72,
+          0.32,
+          0.15
+        ]
+      },
+      {
+        "id": "truyen",
+        "kind": "book",
+        "at": "board",
+        "off": [
+          0,
+          -5
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, *cấm nuôi gà trống*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Bình minh dưới cột loa: bác Lâm tóc bạc giơ loa trắng đỏ hét lên, hai phễu loa phường rung",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -90,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 5.6
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "loa_wave": true
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.1
+            },
+            {
+              "kind": "honk",
+              "at": 0.6
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển trắng dưới hai phễu loa phường: chữ đỏ CẤM GÀ TRỐNG",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Thế mà sáng nào cũng có tiếng *ò ó o*!",
+      "shots": [
+        {
+          "see": "Bình minh, quảng trường: cả phố vươn vai ngước lên, mắt còn ngái ngủ",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -100,
+            "move": "push"
+          },
+          "light": "dusk",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "look-up",
+            "face": "sleepy",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Là bác Lâm, gáy *qua loa phường*.",
+      "shots": [
+        {
+          "see": "Bình minh, cận bác Lâm há miệng hét vào loa trắng đỏ, hai phễu loa phía sau rung",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "shake"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "loa_wave": true
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.1
+            },
+            {
+              "kind": "honk",
+              "at": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Hôm bác bị cảm, cả phố *ngủ quên* tới trưa.",
+      "shots": [
+        {
+          "see": "Giữa trưa, quảng trường: cả phố đứng ngủ gật quanh cây đa, mắt nhắm",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 60,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "sleep-lean",
+            "face": "sleepy",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Truyện có hình gà trống, phải *dán giấy* che lại.",
+      "shots": [
+        {
+          "see": "Cận cậu bé áo trắng cầm cuốn truyện trước bảng tin, mặt tiếc rẻ",
+          "cam": {
+            "on": "be-tun",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "be-tun",
+              "extra": "boy",
+              "at": "board",
+              "off": [
+                0,
+                -5
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "be-tun": "truyen"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Gà mái thì được. Cô Tư nuôi một cô gà *tên Bông*.",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá: con gà trắng mào đỏ Bông đứng bên trái, cô Tư nón lá bên phải cười hiền",
+          "cam": {
+            "on": [
+              31.5,
+              12
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                6.5,
+                -0.8
+              ],
+              "yaw": -100,
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bảng tin còn ghi: bác Lâm gáy thay gà, *mười năm* rồi.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: BÁC LÂM GÁY, số đỏ chạy lên 10 NĂM",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_spin": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            },
+            {
+              "kind": "ding",
+              "at": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: gà trống mà gáy, sẽ có người *buồn lắm*.",
+      "shots": [
+        {
+          "see": "Quảng trường gạch hồng: đám đông nhìn nhau lo lắng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -40,
+            "move": "orbit-l"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "face": "sweat",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai buồn, thì chẳng ai *chịu nói*.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê dù sọc cam: ba người hai tay che miệng, mắt liếc nhau",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 75,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 3,
+            "place": "cafe",
+            "box": [
+              1,
+              4.5,
+              7,
+              8
+            ],
+            "do": "cover",
+            "face": "sly",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới, mang theo con gà trống *Tía* của ông ngoại.",
+      "shots": [
+        {
+          "see": "Bi ngồi trên bậc thềm nhà ống, bên cạnh là con gà trống nâu đỏ đuôi xanh",
+          "cam": {
+            "on": [
+              -24.5,
+              -15
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "tia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả phố *há hốc mồm*: Gà trống kìa!",
+      "shots": [
+        {
+          "see": "Cả phố đứng trên đường nhìn về phía máy, miệng há to, mắt trợn tròn",
+          "cam": {
+            "on": [
+              -26,
+              -3
+            ],
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 7,
+            "place": "steps",
+            "box": [
+              -5,
+              10,
+              5,
+              15
+            ],
+            "do": "shock",
+            "face": "shock",
+            "seed": 5
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na kéo tôi lại: Giấu ngay, đừng để nó *gáy*!",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng bên trái kéo tay Bi, mặt hoảng; Bi bên phải tròn mắt; con gà trống nâu đỏ đứng dưới chân",
+          "cam": {
+            "on": [
+              -24.5,
+              -12.8
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                2.9,
+                3.6
+              ],
+              "yaw": 125,
+              "do": "pull",
+              "face": "scared"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0.1,
+                3.6
+              ],
+              "yaw": 55,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "tia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Tôi thắc mắc, và để ý *ba điều*.",
+      "shots": [
+        {
+          "see": "Cận Bi đưa tay lên cằm suy nghĩ, balo cam sau lưng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                2.9,
+                3.6
+              ],
+              "yaw": 90,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một: gà mái mà Bông có *mào to*, đuôi dài cong vút.",
+      "shots": [
+        {
+          "see": "Cận con gà trắng Bông trước tiệm tạp hoá: mào đỏ to, đuôi dài cong",
+          "cam": {
+            "on": "bong-ga",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Hai: Bông chưa đẻ quả nào, cô Tư toàn *mua trứng* về.",
+      "shots": [
+        {
+          "see": "Cận cô Tư nón lá đưa tay quệt mồ hôi, cười trừ, mắt liếc sang bên",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                6.5,
+                -0.8
+              ],
+              "yaw": -100,
+              "do": "wipe",
+              "face": "sly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ba: sáng nào bác Lâm gáy, Bông cũng *ngẩng lên* nhìn theo.",
+      "shots": [
+        {
+          "see": "Bình minh, cận gà trắng Bông trước tiệm, nhún nhún ngước lên",
+          "cam": {
+            "on": "bong-ga",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "props": {
+            "anim": {
+              "bong-ga": "bob"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Sáng thứ Ba, tôi quên giấu Tía. Tía *gáy vang* cả phố.",
+      "shots": [
+        {
+          "see": "Bình minh, cận con gà trống nâu đỏ Tía cạnh bậc thềm, phồng người gáy to",
+          "cam": {
+            "on": "tia",
+            "size": "close",
+            "az": 90,
+            "move": "shake"
+          },
+          "light": "dusk",
+          "props": {
+            "show": [
+              "tia"
+            ],
+            "anim": {
+              "tia": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.2
+            },
+            {
+              "kind": "honk",
+              "at": 0.5
+            },
+            {
+              "kind": "squeak",
+              "at": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bông chạy tọt ra *sau chồng thùng*.",
+      "shots": [
+        {
+          "see": "Bình minh, gà trắng Bông chạy vụt sang trái, nấp ra sau chồng thùng gỗ cạnh tiệm",
+          "cam": {
+            "on": [
+              27,
+              14
+            ],
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "props": {
+            "move": {
+              "bong-ga": [
+                -7,
+                4.2
+              ]
+            }
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.1
+            },
+            {
+              "kind": "thud",
+              "at": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cô Tư dỗ cả ngày, Bông *không chịu ra*, bỏ cả ăn.",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá cúi người vẫy vẫy, gà trắng Bông nấp sau chồng thùng gỗ",
+          "cam": {
+            "on": [
+              24.5,
+              15.5
+            ],
+            "size": "mid",
+            "az": -50,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                0.2,
+                3.0
+              ],
+              "yaw": 230,
+              "do": "wave",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "show": [
+              "bong-tron"
+            ],
+            "hide": [
+              "bong-ga"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố nhìn tôi. *Buồn thiu*.",
+      "shots": [
+        {
+          "see": "Bi đứng giữa quảng trường, mặt buồn; phía sau cả phố nhìn Bi, mặt buồn thiu",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -15,
+                -6
+              ],
+              "yaw": 200,
+              "do": "stand",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "square",
+            "box": [
+              -24,
+              -2,
+              -12,
+              6
+            ],
+            "do": "stand",
+            "look": "bi",
+            "face": "sad",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, cô Tư mới kể nhỏ: Bông là *gà trống*.",
+      "shots": [
+        {
+          "see": "Tối, trước tiệm tạp hoá: cô Tư nón lá bên trái che miệng nói nhỏ, Bi bên phải tròn mắt",
+          "cam": {
+            "on": [
+              32,
+              10
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                4.6,
+                -3.0
+              ],
+              "yaw": -55,
+              "do": "cover",
+              "face": "sad"
+            },
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                7.4,
+                -3.0
+              ],
+              "yaw": -125,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hide": [
+              "bong-ga"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Mà Bông không biết gáy. Gáy thử, chỉ ra tiếng *khè khè*.",
+      "shots": [
+        {
+          "see": "Ảnh cũ: cận gà trắng Bông phồng người, nhún lên",
+          "cam": {
+            "on": "bong-ga",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "flash",
+          "props": {
+            "anim": {
+              "bong-ga": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hồi bé, nghe gà khác gáy, Bông *trốn biệt* ba ngày.",
+      "shots": [
+        {
+          "see": "Ảnh cũ: gà trắng Bông nấp sau chồng thùng gỗ cạnh tiệm",
+          "cam": {
+            "on": "bong-tron",
+            "size": "mid",
+            "az": -50,
+            "move": "push"
+          },
+          "light": "flash",
+          "props": {
+            "show": [
+              "bong-tron"
+            ],
+            "hide": [
+              "bong-ga"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Thế là cả phố cấm gà trống, để Bông *khỏi tủi*.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành ĐỂ BÔNG KHỎI TỦI",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Tối, quảng trường: đám đông nhìn về phía máy, hai tay che miệng, mắt cười hiền",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 160,
+            "move": "pull"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "cover",
+            "face": "happy",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn bác Lâm gáy thay, để Bông vẫn có *tiếng gáy* mà nghe.",
+      "shots": [
+        {
+          "see": "Tối, cận bác Lâm ôm loa trắng đỏ, cười hiền",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi có ý này. Sáng nào, tôi cũng đưa Tía ra *cột loa*.",
+      "shots": [
+        {
+          "see": "Bình minh dưới cột loa: Bi bên trái, cô Tư bên phải, bác Lâm ở giữa; trước mặt là gà trắng Bông và gà trống nâu đỏ Tía",
+          "cam": {
+            "on": [
+              14,
+              7.6
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "loa",
+              "off": [
+                -3.8,
+                -4
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "co-tu",
+              "at": "loa",
+              "off": [
+                3.8,
+                -4
+              ],
+              "yaw": -100,
+              "do": "stand",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "show": [
+              "bong-loa",
+              "tia-loa"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tía gáy. Bông nghiêng đầu. Tía gáy *lần nữa*.",
+      "shots": [
+        {
+          "see": "Bình minh, cận hai con gà: gà trống nâu đỏ Tía bên phải phồng người gáy, gà trắng Bông bên trái đứng nhìn",
+          "cam": {
+            "on": [
+              14,
+              6.6
+            ],
+            "size": "close",
+            "az": -90,
+            "move": "push",
+            "h": 2.4,
+            "aimz": 1.0
+          },
+          "light": "dusk",
+          "props": {
+            "show": [
+              "bong-loa",
+              "tia-loa"
+            ],
+            "anim": {
+              "tia-loa": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.2
+            },
+            {
+              "kind": "honk",
+              "at": 0.5
+            },
+            {
+              "kind": "squeak",
+              "at": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Sáng thứ mười, Bông há mỏ: *ò ó o*, nhỏ xíu.",
+      "shots": [
+        {
+          "see": "Bình minh, cận gà trắng Bông phồng người, nhún lên, gà Tía đứng cạnh",
+          "cam": {
+            "on": [
+              14,
+              6.6
+            ],
+            "size": "close",
+            "az": -90,
+            "move": "push",
+            "h": 2.4,
+            "aimz": 1.0
+          },
+          "light": "dusk",
+          "props": {
+            "show": [
+              "bong-loa",
+              "tia-loa"
+            ],
+            "anim": {
+              "bong-loa": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cả phố *vỡ oà*, vỗ tay rầm rầm.",
+      "shots": [
+        {
+          "see": "Bình minh, quảng trường: cả phố vỗ tay, cười tươi rói",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -100,
+            "move": "push"
+          },
+          "light": "dusk",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "clap",
+            "face": "happy",
+            "seed": 8
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.1
+            },
+            {
+              "kind": "clack",
+              "at": 0.3
+            },
+            {
+              "kind": "clack",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác Lâm buông loa, cười *chảy nước mắt*.",
+      "shots": [
+        {
+          "see": "Bình minh, cận bác Lâm đưa tay quệt nước mắt mà miệng cười",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "wipe",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, giờ có *hai con gà trống*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Như khung mở đầu: bình minh dưới cột loa, bác Lâm cười ha hả, trước mặt hai con gà trắng và nâu đỏ phồng người gáy",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -90,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 5.6
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "bong-loa",
+              "tia-loa"
+            ],
+            "anim": {
+              "bong-loa": "pulse",
+              "tia-loa": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.2
+            },
+            {
+              "kind": "honk",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "AI GÁY MỖI SÁNG?"
+    },
+    {
+      "line": 21,
+      "text": "BÔNG LÀ GÀ TRỐNG?"
+    },
+    {
+      "line": 31,
+      "text": "HAI CON GÀ TRỐNG"
+    }
+  ],
+  "different": "Luật cấm gà trống hoá ra để một chú gà không biết gáy khỏi tủi; cú lật là gà mái Bông là gà trống, cách giải là con gà của người mới dạy Bông gáy."
+}

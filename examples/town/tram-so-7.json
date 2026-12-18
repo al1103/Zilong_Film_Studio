@@ -1,0 +1,1762 @@
+{
+  "name": "tram-so-7",
+  "title": "Xe buýt mười năm KHÔNG DỪNG ở trạm số 7",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "XE KHÔNG DỪNG",
+  "premise": "Xe buýt Gạch Hồng không bao giờ dừng ở trạm số 7, vì trạm 7 là nhà mẹ bác tài: dừng là mẹ giữ lại ăn cơm, nên mười năm bác chỉ bấm bảy tiếng còi chào mẹ.",
+  "town": {
+    "rule": "Xe buýt không bao giờ dừng ở trạm số 7.",
+    "frame": "Biển TRẠM 7 cạnh ghế đá, bốn người đứng vẫy về phía đường trống, biển dưới loa ghi TRẠM 7: KHÔNG DỪNG.",
+    "gags": [
+      "muốn xuống trạm 7 phải xuống trạm 6 rồi đi bộ về",
+      "học sinh trạm 7 dắt xe đạp đi học",
+      "bà Sáu vẫy theo mỗi chuyến xe chạy vèo qua",
+      "bác tài bấm đúng bảy tiếng còi thay cho dừng",
+      "cả phố chỉnh đồng hồ theo tiếng còi",
+      "ghế chờ ở trạm 7 chưa ai ngồi lần nào"
+    ],
+    "exception": "Bi mới tới, không biết luật, đứng ở trạm 7 vẫy xe.",
+    "cost": "Xe mà dừng ở trạm 7 thì cả thị trấn trễ giờ.",
+    "reveal": "Trạm 7 là nhà mẹ bác tài: dừng là mẹ giữ lại ăn, nên mười năm bác chỉ bấm bảy tiếng còi, Mẹ ơi, con vẫn khoẻ, mẹ nhé.",
+    "resolve": "Cả thị trấn cùng xuống trạm 7 ăn trưa với bà Sáu: xe dừng ở trạm 7, điều bị cấm, mà không ai phải ăn một mình.",
+    "seeds": [
+      {
+        "id": "vay",
+        "plant": 4,
+        "pay": 25,
+        "what": "bà Sáu ra trạm vẫy mỗi chuyến xe"
+      },
+      {
+        "id": "coi",
+        "plant": 5,
+        "pay": 28,
+        "what": "bác tài bấm đúng bảy tiếng còi"
+      },
+      {
+        "id": "gio",
+        "plant": 16,
+        "pay": 29,
+        "what": "giỏ cơm mang ra trạm rồi mang về còn nguyên"
+      },
+      {
+        "id": "bang",
+        "plant": 18,
+        "pay": 27,
+        "what": "bảng tin ghi trạm 7 không lần dừng"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu xe buýt dừng ở nhà bạn, bạn sẽ mời cả xe ăn món gì?",
+    "stools": false,
+    "sign": "TRẠM 7: KHÔNG DỪNG",
+    "board": {
+      "head": "TRẠM 7",
+      "count": "0 LẦN DỪNG",
+      "reveal": "NHÀ MẸ BÁC TÀI",
+      "tick": [
+        "0 LẦN DỪNG",
+        "0 LẦN DỪNG"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 0,
+        "suffix": " LẦN DỪNG"
+      }
+    },
+    "things": [
+      {
+        "id": "tram7",
+        "kind": "signpost",
+        "at": "bench",
+        "off": [
+          4.5,
+          2.6
+        ],
+        "yaw": 180,
+        "text": "TRẠM 7"
+      },
+      {
+        "id": "dongho",
+        "kind": "clock",
+        "at": "loa",
+        "off": [
+          -7,
+          -1
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "xedap",
+        "kind": "bicycle",
+        "at": "bench",
+        "off": [
+          -9.5,
+          7.6
+        ],
+        "yaw": -90
+      },
+      {
+        "id": "gio",
+        "kind": "basket",
+        "at": "bench",
+        "off": [
+          2,
+          1
+        ],
+        "z": 1.0,
+        "hidden": true
+      },
+      {
+        "id": "ban",
+        "kind": "table",
+        "at": "bench",
+        "off": [
+          8,
+          3.8
+        ],
+        "hidden": true
+      },
+      {
+        "id": "mam",
+        "kind": "basket",
+        "at": "bench",
+        "off": [
+          8,
+          3.8
+        ],
+        "z": 2.2,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, xe buýt không bao giờ dừng ở *trạm số 7*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Trạm xe cạnh ghế đá: biển trắng TRẠM 7 chữ đỏ, bốn người đứng bên phải biển giơ tay vẫy về phía đường trống, không có xe nào",
+          "cam": {
+            "on": "tram7",
+            "size": "mid",
+            "az": 110,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 4,
+            "place": "tram7",
+            "box": [
+              -8,
+              -1.2,
+              -2.2,
+              2.2
+            ],
+            "do": "wave",
+            "face": "sad",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển trắng dưới hai phễu loa phường: chữ đỏ TRẠM 7: KHÔNG DỪNG, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Muốn xuống trạm 7, phải xuống trạm 6 rồi *đi bộ* về.",
+      "shots": [
+        {
+          "see": "Ba người lớn đi bộ từ bến xe buýt về phía máy quay, xe buýt xanh lá đỗ phía sau, biển trạm xanh dương bên cạnh",
+          "cam": {
+            "on": [
+              29,
+              -7.5
+            ],
+            "size": "mid",
+            "az": 170,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "k1",
+              "extra": "young-woman",
+              "at": "bus",
+              "off": [
+                -12,
+                3.5
+              ],
+              "to": [
+                -17,
+                3.5
+              ],
+              "yaw": 172,
+              "do": "walk",
+              "face": "calm"
+            },
+            {
+              "id": "k2",
+              "extra": "old-man",
+              "at": "bus",
+              "off": [
+                -10.5,
+                6.2
+              ],
+              "to": [
+                -15.5,
+                6.2
+              ],
+              "yaw": 168,
+              "do": "walk",
+              "face": "happy"
+            },
+            {
+              "id": "k3",
+              "extra": "postman",
+              "at": "bus",
+              "off": [
+                -13.5,
+                1.0
+              ],
+              "to": [
+                -16.5,
+                1.2
+              ],
+              "yaw": 176,
+              "do": "walk",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh trạm 7 *dắt xe đạp* đi học.",
+      "shots": [
+        {
+          "see": "Cậu bé áo trắng dắt chiếc xe đạp xanh dương có giỏ đi dọc phố về phía máy quay, nhà ống phía sau",
+          "cam": {
+            "on": "hs",
+            "size": "mid",
+            "az": 145,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "hs",
+              "extra": "boy",
+              "at": "bench",
+              "off": [
+                -9.2,
+                8.8
+              ],
+              "to": [
+                -13.7,
+                8.8
+              ],
+              "yaw": 180,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "move": {
+              "xedap": [
+                -4.5,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bà Sáu ra trạm, vẫy theo mỗi chuyến xe *vèo* qua.",
+      "shots": [
+        {
+          "see": "Bà Sáu tóc bạc búi đứng cạnh biển TRẠM 7, giơ tay vẫy về phía máy, cười, gió thổi",
+          "cam": {
+            "on": "ba-sau",
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "tram7",
+              "off": [
+                -2.2,
+                1.0
+              ],
+              "yaw": 110,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác tài thì bấm còi, đúng *bảy tiếng*.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá ở bến nhìn chéo từ phía trên, rung nhẹ theo tiếng còi",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 60,
+            "move": "shake"
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.05
+            },
+            {
+              "kind": "honk",
+              "at": 0.32
+            },
+            {
+              "kind": "honk",
+              "at": 0.59
+            },
+            {
+              "kind": "honk",
+              "at": 0.86
+            },
+            {
+              "kind": "honk",
+              "at": 1.13
+            },
+            {
+              "kind": "honk",
+              "at": 1.4
+            },
+            {
+              "kind": "honk",
+              "at": 1.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Cả phố còn chỉnh *đồng hồ* theo tiếng còi ấy.",
+      "shots": [
+        {
+          "see": "Cận đồng hồ cột vỏ xanh dương mặt trắng ở góc quảng trường, kim quay",
+          "cam": {
+            "on": "dongho",
+            "size": "close",
+            "az": -95,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "dongho": "spin"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.2
+            },
+            {
+              "kind": "tick",
+              "at": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: xe mà dừng ở trạm 7, cả thị trấn sẽ *trễ giờ*.",
+      "shots": [
+        {
+          "see": "Cận mặt đồng hồ trắng, hai kim quay tít, khung rung",
+          "cam": {
+            "on": "dongho",
+            "size": "close",
+            "az": -80,
+            "move": "shake"
+          },
+          "props": {
+            "anim": {
+              "dongho": "spin"
+            }
+          }
+        },
+        {
+          "see": "Quảng trường gạch hồng: đám đông đứng quanh cây đa giơ hai tay hốt hoảng, mặt hoảng hốt",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "shock",
+            "face": "shock",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Trễ học, trễ chợ, trễ luôn *bữa trưa*.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: ba bạn nhỏ đứng tì cằm lên bàn cao, mặt buồn, nhiều chỗ trống",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 3,
+            "grid": "desks",
+            "do": "chin",
+            "face": "sad",
+            "seed": 3,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi vừa chuyển tới, nhà cách trạm 7 vài *bước*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam to đi dọc phố về phía máy quay, biển TRẠM 7 phía trước bên phải, cười nhìn quanh",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 150,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "tram7",
+              "off": [
+                7.5,
+                2.4
+              ],
+              "to": [
+                3.5,
+                2.4
+              ],
+              "yaw": 172,
+              "do": "walk",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Sáng đầu tiên, tôi đứng ở trạm, *vẫy* thật to.",
+      "shots": [
+        {
+          "see": "Bi đứng cạnh biển TRẠM 7, giơ tay vẫy thật cao về phía máy, cười tươi, balo cam sau lưng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "tram7",
+              "off": [
+                -1.8,
+                1.4
+              ],
+              "yaw": 110,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Xe buýt *phanh kít* lại.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá ở bến, khung rung mạnh như vừa phanh gấp",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 75,
+            "move": "shake"
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác tài bước xuống, đi thẳng vào nhà *bà Sáu*.",
+      "shots": [
+        {
+          "see": "Bác tài áo xanh dương đội mũ lưỡi trai đi về phía ghế đá và căn nhà vàng phía sau, quay lưng lại máy",
+          "cam": {
+            "on": "bac-tai",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-tai",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.45,
+                  0.82
+                ],
+                "pants": [
+                  0.15,
+                  0.18,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bench",
+              "off": [
+                5,
+                6.5
+              ],
+              "to": [
+                1.5,
+                3.5
+              ],
+              "yaw": 221,
+              "do": "walk",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả xe đứng chờ. Một phút. Mười phút. Rồi *một tiếng*.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá đỗ ở bến, nhìn ngang qua cửa sổ thấy năm người đu tay vịn, có người ngủ gật",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "props": {
+            "bus_riders": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.4
+            },
+            {
+              "kind": "tick",
+              "at": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na chạy tới: Cậu *vẫy* xe ở trạm 7 à?!",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng bên phải, chỉ vào Bi, mặt hốt hoảng; Bi đứng bên trái ngơ ngác; biển TRẠM 7 phía sau",
+          "cam": {
+            "on": "tram7",
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "tram7",
+              "off": [
+                -1.3,
+                1.82
+              ],
+              "yaw": 75,
+              "do": "point",
+              "face": "scared"
+            },
+            {
+              "id": "bi",
+              "at": "tram7",
+              "off": [
+                1.9,
+                2.98
+              ],
+              "yaw": 145,
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng trạm 7 có *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Bi và Na đứng hai bên biển TRẠM 7 nhìn lên tấm biển, Na chỉ tay, Bi gãi cằm suy nghĩ",
+          "cam": {
+            "on": "tram7",
+            "size": "mid",
+            "az": 140,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "tram7",
+              "off": [
+                -1.41,
+                -0.49
+              ],
+              "yaw": 80,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "tram7",
+              "off": [
+                1.41,
+                2.89
+              ],
+              "yaw": 200,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một: trưa nào bà Sáu cũng ra trạm, xách *giỏ cơm*.",
+      "shots": [
+        {
+          "see": "Bà Sáu đứng cạnh biển TRẠM 7, tay phải xách giỏ mây có cam, mỉm cười nhìn về phía đường",
+          "cam": {
+            "on": "ba-sau",
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "tram7",
+              "off": [
+                -2.0,
+                1.2
+              ],
+              "yaw": 110,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ba-sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Rồi trưa nào cũng xách về, *còn nguyên*.",
+      "shots": [
+        {
+          "see": "Bà Sáu xách giỏ mây chậm rãi đi về phía ghế đá trước nhà, mặt buồn",
+          "cam": {
+            "on": "ba-sau",
+            "size": "mid",
+            "az": 120,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "tram7",
+              "off": [
+                -1.5,
+                1.2
+              ],
+              "to": [
+                -4.0,
+                0.6
+              ],
+              "yaw": 160,
+              "do": "walk-hold",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ba-sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Hai: bảng tin ghi trạm 7, *không lần* dừng.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng TRẠM 7 và số đỏ to 0 LẦN DỪNG",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ba: nghe còi, bà Sáu luôn *gật đầu* bảy lần.",
+      "shots": [
+        {
+          "see": "Bà Sáu đứng trước ghế đá, nghe tiếng còi, gật đầu, cười hiền",
+          "cam": {
+            "on": "ba-sau",
+            "size": "close",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                0.5,
+                2.6
+              ],
+              "yaw": 70,
+              "do": "nod",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.05
+            },
+            {
+              "kind": "honk",
+              "at": 0.32
+            },
+            {
+              "kind": "honk",
+              "at": 0.59
+            },
+            {
+              "kind": "honk",
+              "at": 0.86
+            },
+            {
+              "kind": "honk",
+              "at": 1.13
+            },
+            {
+              "kind": "honk",
+              "at": 1.4
+            },
+            {
+              "kind": "honk",
+              "at": 1.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Hôm đó, bác tài ở trong nhà *một tiếng*.",
+      "shots": [
+        {
+          "see": "Cận đồng hồ cột, kim phút quay một vòng",
+          "cam": {
+            "on": "dongho",
+            "size": "close",
+            "az": -100,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "dongho": "spin"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            },
+            {
+              "kind": "tick",
+              "at": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả thị trấn *trễ hết*: trễ học, trễ chợ, trễ cả nồi phở.",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá đứng trước tiệm tạp hoá, tay chống lưng, mặt mệt",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -3.0
+              ],
+              "yaw": -70,
+              "do": "rub-back",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "see": "Ông bán phở tạp dề trắng đứng cạnh xe phở, hai tay giơ lên, mặt hoảng",
+          "cam": {
+            "on": "pho",
+            "size": "mid",
+            "az": -75,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -2.0
+              ],
+              "yaw": -75,
+              "do": "shock",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Mọi người nhìn tôi. Tại tôi *vẫy* xe.",
+      "shots": [
+        {
+          "see": "Bi đứng giữa phố cúi mặt buồn, phía sau là đám đông nhìn Bi, mặt cau có",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "tram7",
+              "off": [
+                3,
+                3.5
+              ],
+              "yaw": 150,
+              "do": "stand",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "tram7",
+            "box": [
+              1,
+              -3.5,
+              9,
+              -0.5
+            ],
+            "do": "stand",
+            "look": "bi",
+            "face": "angry",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, tôi sang nhà bà Sáu để *xin lỗi*.",
+      "shots": [
+        {
+          "see": "Phố lúc hoàng hôn, Bi đi về phía ghế đá trước nhà bà Sáu, đèn đường bắt đầu sáng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 140,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "bench",
+              "off": [
+                8,
+                6
+              ],
+              "to": [
+                4,
+                4
+              ],
+              "yaw": 200,
+              "do": "walk",
+              "face": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác tài ngồi ăn, bà Sáu cứ *xới thêm*.",
+      "shots": [
+        {
+          "see": "Hoàng hôn, trước nhà: bác tài ngồi trên ghế đá ăn cơm cười tít, bà Sáu đứng bên phải xách giỏ cơm cười",
+          "cam": {
+            "on": "bench",
+            "size": "close",
+            "az": 75,
+            "move": "push",
+            "h": 4.0,
+            "aimz": 2.2
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-tai",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.45,
+                  0.82
+                ],
+                "pants": [
+                  0.15,
+                  0.18,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bench",
+              "off": [
+                0.87,
+                0.07
+              ],
+              "yaw": 75,
+              "do": "sit-low",
+              "face": "happy"
+            },
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                -1.41,
+                1.61
+              ],
+              "yaw": 35,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ba-sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bà Sáu là *mẹ* của bác tài.",
+      "shots": [
+        {
+          "see": "Cận bà Sáu tóc bạc cười hiền, bác tài ngồi bên trái mờ phía trước",
+          "cam": {
+            "on": "ba-sau",
+            "size": "close",
+            "az": 75,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-tai",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.45,
+                  0.82
+                ],
+                "pants": [
+                  0.15,
+                  0.18,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bench",
+              "off": [
+                0.87,
+                0.07
+              ],
+              "yaw": 75,
+              "do": "sit-low",
+              "face": "happy"
+            },
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                -1.41,
+                1.61
+              ],
+              "yaw": 55,
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Dừng ở trạm 7 là mẹ giữ lại ăn, bác *không nỡ* đi.",
+      "shots": [
+        {
+          "see": "Cận bác tài đội mũ lưỡi trai ngồi trên ghế đá, cười tít mắt",
+          "cam": {
+            "on": "bac-tai",
+            "size": "close",
+            "az": 70,
+            "move": "push",
+            "h": 4.2,
+            "aimz": 3.0
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-tai",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.45,
+                  0.82
+                ],
+                "pants": [
+                  0.15,
+                  0.18,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bench",
+              "off": [
+                -0.9,
+                0.3
+              ],
+              "yaw": 70,
+              "do": "sit-low",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Bà Sáu chìa giỏ cơm về phía bác tài, bác tài ngồi lắc đầu cười",
+          "cam": {
+            "on": "bench",
+            "size": "close",
+            "az": 60,
+            "move": "drift",
+            "h": 4.0,
+            "aimz": 2.2
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-tai",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.45,
+                  0.82
+                ],
+                "pants": [
+                  0.15,
+                  0.18,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bench",
+              "off": [
+                0.78,
+                -0.15
+              ],
+              "yaw": 85,
+              "do": "sit-low",
+              "face": "happy"
+            },
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                -0.94,
+                1.88
+              ],
+              "yaw": 10,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ba-sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên mười năm nay, bác chỉ dám *bấm còi*.",
+      "shots": [
+        {
+          "see": "Ảnh cũ màu nắng: xe buýt xanh lá ở bến nhìn chéo, bà Sáu nhỏ xíu đứng vẫy ở xa",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 60,
+            "move": "drift"
+          },
+          "light": "flash",
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bảy tiếng còi là bảy chữ: *Mẹ ơi, con vẫn khoẻ, mẹ nhé*.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành NHÀ MẸ BÁC TÀI, số đỏ 0 LẦN DỪNG",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.05
+            },
+            {
+              "kind": "honk",
+              "at": 0.32
+            },
+            {
+              "kind": "honk",
+              "at": 0.59
+            },
+            {
+              "kind": "honk",
+              "at": 0.86
+            },
+            {
+              "kind": "honk",
+              "at": 1.13
+            },
+            {
+              "kind": "honk",
+              "at": 1.4
+            },
+            {
+              "kind": "honk",
+              "at": 1.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn giỏ cơm, bà vẫn mang ra trạm, lỡ hôm nào *con dừng*.",
+      "shots": [
+        {
+          "see": "Hoàng hôn, bà Sáu đứng một mình cạnh biển TRẠM 7, xách giỏ cơm, nhìn về phía đường",
+          "cam": {
+            "on": "ba-sau",
+            "size": "mid",
+            "az": 115,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "tram7",
+              "off": [
+                -2.0,
+                1.2
+              ],
+              "yaw": 115,
+              "do": "hold",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ba-sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi nghĩ ra rồi: cả thị trấn cùng *xuống* trạm 7.",
+      "shots": [
+        {
+          "see": "Hoàng hôn, Bi giơ tay chỉ về phía biển TRẠM 7, Na đứng cạnh gật đầu cười",
+          "cam": {
+            "on": "tram7",
+            "size": "mid",
+            "az": 130,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "tram7",
+              "off": [
+                3.65,
+                4.16
+              ],
+              "yaw": 150,
+              "do": "point",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "tram7",
+              "off": [
+                1.35,
+                2.24
+              ],
+              "yaw": 105,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Trưa hôm sau, xe buýt *dừng* ở trạm số 7.",
+      "shots": [
+        {
+          "see": "Cận biển TRẠM 7 dưới trời trưa xanh, khung rung nhẹ",
+          "cam": {
+            "on": "tram7",
+            "size": "close",
+            "az": 100,
+            "move": "shake"
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.0
+            },
+            {
+              "kind": "honk",
+              "at": 0.6
+            }
+          ]
+        },
+        {
+          "see": "Hành khách từ xe bước xuống đi về phía máy quay, biển TRẠM 7 bên trái",
+          "cam": {
+            "on": "k1",
+            "size": "mid",
+            "az": 160,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "k1",
+              "extra": "young-woman",
+              "at": "tram7",
+              "off": [
+                8,
+                3.0
+              ],
+              "to": [
+                4,
+                3.0
+              ],
+              "yaw": 175,
+              "do": "walk",
+              "face": "happy"
+            },
+            {
+              "id": "k2",
+              "extra": "old-man",
+              "at": "tram7",
+              "off": [
+                10,
+                5.5
+              ],
+              "to": [
+                6,
+                5.5
+              ],
+              "yaw": 170,
+              "do": "walk",
+              "face": "happy"
+            },
+            {
+              "id": "k3",
+              "extra": "postman",
+              "at": "tram7",
+              "off": [
+                11.5,
+                1.5
+              ],
+              "to": [
+                7.5,
+                1.5
+              ],
+              "yaw": 178,
+              "do": "walk",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cả xe bước xuống, *ăn trưa* với bà Sáu.",
+      "shots": [
+        {
+          "see": "Bàn gỗ giữa phố có giỏ cam, bà Sáu và bác tài đứng sau bàn cười, Bi và Na hai bên, mọi người quây quanh",
+          "cam": {
+            "on": "ban",
+            "size": "mid",
+            "az": 115,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "ban",
+              "off": [
+                1.18,
+                -0.85
+              ],
+              "yaw": 115,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bac-tai",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.45,
+                  0.82
+                ],
+                "pants": [
+                  0.15,
+                  0.18,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "ban",
+              "off": [
+                -1.18,
+                -1.95
+              ],
+              "yaw": 115,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "ban",
+              "off": [
+                3.13,
+                1.83
+              ],
+              "yaw": 135,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "ban",
+              "off": [
+                -4.48,
+                -1.72
+              ],
+              "yaw": 95,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "ban",
+            "box": [
+              -3,
+              -6,
+              9,
+              -3.5
+            ],
+            "do": "clap",
+            "face": "happy",
+            "seed": 5
+          },
+          "props": {
+            "show": [
+              "ban",
+              "mam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Hôm đó cả thị trấn trễ giờ, mà *không ai* buồn.",
+      "shots": [
+        {
+          "see": "Nhìn từ trên cao: bàn ăn giữa phố cạnh biển TRẠM 7, đám đông đứng kín một bên bàn, cười vỗ tay",
+          "cam": {
+            "on": "ban",
+            "size": "wide",
+            "az": 120,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 14,
+            "place": "ban",
+            "box": [
+              1.5,
+              -6,
+              10,
+              5
+            ],
+            "do": "laugh",
+            "face": "happy",
+            "seed": 6
+          },
+          "props": {
+            "show": [
+              "ban",
+              "mam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, *bảy tiếng* còi là lời chào.",
+      "shots": [
+        {
+          "see": "Bà Sáu và bác tài đứng cạnh biển TRẠM 7 cùng vẫy tay về phía máy, cười",
+          "cam": {
+            "on": "tram7",
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-sau",
+              "extra": "granny",
+              "at": "tram7",
+              "off": [
+                1.5,
+                2.55
+              ],
+              "yaw": 125,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bac-tai",
+              "extra": {
+                "shirt": [
+                  0.2,
+                  0.45,
+                  0.82
+                ],
+                "pants": [
+                  0.15,
+                  0.18,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "tram7",
+              "off": [
+                -1.5,
+                1.45
+              ],
+              "yaw": 95,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.05
+            },
+            {
+              "kind": "honk",
+              "at": 0.32
+            },
+            {
+              "kind": "honk",
+              "at": 0.59
+            },
+            {
+              "kind": "honk",
+              "at": 0.86
+            },
+            {
+              "kind": "honk",
+              "at": 1.13
+            },
+            {
+              "kind": "honk",
+              "at": 1.4
+            },
+            {
+              "kind": "honk",
+              "at": 1.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, giờ xe buýt dừng ở *trạm số 7*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Như khung mở đầu: biển TRẠM 7 cạnh ghế đá, bốn người bên phải vẫy tay cười, bên trái là bàn ăn có giỏ cam",
+          "cam": {
+            "on": "tram7",
+            "size": "mid",
+            "az": 110,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 4,
+            "place": "tram7",
+            "box": [
+              -8,
+              -1.2,
+              -2.2,
+              2.2
+            ],
+            "do": "wave",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "show": [
+              "ban",
+              "mam"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "XE KHÔNG DỪNG"
+    },
+    {
+      "line": 24,
+      "text": "TRẠM 7 LÀ NHÀ AI?"
+    },
+    {
+      "line": 31,
+      "text": "DỪNG RỒI!"
+    }
+  ],
+  "different": "Luật xe không dừng hoá ra là cách một người con chào mẹ mỗi ngày; cú lật đến từ bảy tiếng còi gieo từ đầu, và cách giải là cả thị trấn cùng dừng lại ăn trưa."
+}

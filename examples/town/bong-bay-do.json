@@ -1,0 +1,1600 @@
+{
+  "name": "bong-bay-do",
+  "title": "CẤM BÁN BÓNG ĐỎ: cầm một quả là cả phố đi theo",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM BÓNG ĐỎ",
+  "premise": "Gạch Hồng cấm bán bóng bay đỏ, vì ở đây bóng đỏ là tin báo có em bé mới chào đời.",
+  "town": {
+    "rule": "Cấm bán bóng bay màu đỏ.",
+    "frame": "Trước tiệm tạp hoá: người bán bóng bay chỉ có bóng xanh và bóng vàng, thùng gỗ ghi BÓNG ĐỎ đóng kín, biển CẤM BÓNG ĐỎ trên cột loa.",
+    "gags": [
+      "người bán bóng chỉ có bóng xanh, vàng, tím",
+      "học sinh vẽ bóng đỏ phải tô thêm chấm bi xanh",
+      "quả cà chua nào lăn ra đường, cả phố ngoái nhìn",
+      "bác Lâm thấy cái gì đỏ, tròn là chạy theo hỏi",
+      "đèn lồng đỏ thì được, bóng đỏ thì không",
+      "tiệc sinh nhật treo cà chua thay bóng đỏ"
+    ],
+    "exception": "Bi mang quả bóng đỏ mẹ mua cho từ thành phố.",
+    "cost": "Ai cầm bóng đỏ đi ngoài phố, cả thị trấn sẽ ôm quà đi theo.",
+    "reveal": "Ở Gạch Hồng, nhà nào có em bé mới sinh thì treo bóng đỏ, cả thị trấn ôm quà tới mừng; cấm bán để bóng đỏ chỉ dành cho em bé. Và mẹ Bi vừa sinh em gái: quả bóng là để báo tin.",
+    "resolve": "Cô Tư mở kho bán bóng đỏ lần đầu, điều bị cấm, để cả thị trấn mừng em gái Bi; lần này quà tới đúng nhà.",
+    "seeds": [
+      {
+        "id": "bac-lam",
+        "plant": 5,
+        "pay": 25,
+        "what": "bác Lâm thấy cái gì đỏ tròn là chạy theo"
+      },
+      {
+        "id": "om-qua",
+        "plant": 7,
+        "pay": 25,
+        "what": "người đi theo bóng đỏ ai cũng ôm quà"
+      },
+      {
+        "id": "me",
+        "plant": 9,
+        "pay": 29,
+        "what": "mẹ Bi ở lại thành phố thêm vài hôm"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 16,
+        "pay": 24,
+        "what": "bảng tin đếm năm nay mới có 3 quả bóng đỏ"
+      },
+      {
+        "id": "kho",
+        "plant": 17,
+        "pay": 31,
+        "what": "thùng bóng đỏ khoá trong kho cô Tư"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Ở nhà bạn, có tin vui thì báo cho hàng xóm bằng cách nào?",
+    "sign": "CẤM BÓNG ĐỎ",
+    "board": {
+      "head": "BÓNG ĐỎ NĂM NAY",
+      "count": "3 QUẢ",
+      "reveal": "CÓ EM BÉ MỚI",
+      "tick": [
+        "3 QUẢ",
+        "4 QUẢ"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 4,
+        "suffix": " QUẢ"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "bong-xanh",
+        "kind": "balloon",
+        "at": "shop",
+        "off": [
+          -8.4,
+          -6.6
+        ],
+        "color": [
+          0.3,
+          0.75,
+          0.45
+        ]
+      },
+      {
+        "id": "bong-vang",
+        "kind": "balloon",
+        "at": "shop",
+        "off": [
+          -7.4,
+          -7.6
+        ],
+        "color": [
+          0.98,
+          0.82,
+          0.2
+        ]
+      },
+      {
+        "id": "thung",
+        "kind": "crate",
+        "at": "shop",
+        "off": [
+          -2.4,
+          -4.2
+        ],
+        "text": "BÓNG ĐỎ",
+        "textColor": [
+          0.85,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "id": "bong-do-2",
+        "kind": "balloon",
+        "at": "shop",
+        "off": [
+          -2.4,
+          -4.4
+        ],
+        "z": 1.1,
+        "color": [
+          0.92,
+          0.12,
+          0.12
+        ],
+        "hidden": true
+      },
+      {
+        "id": "bong-do",
+        "kind": "balloon",
+        "at": "steps",
+        "off": [
+          1.8,
+          0.2
+        ],
+        "z": 1.0,
+        "color": [
+          0.92,
+          0.12,
+          0.12
+        ],
+        "hidden": true
+      },
+      {
+        "id": "dien-thoai",
+        "kind": "phone",
+        "at": "steps",
+        "off": [
+          0,
+          2
+        ],
+        "z": 3.0,
+        "scale": 1.4,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, cấm bán *bóng bay màu đỏ*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Trước tiệm tạp hoá nắng: người bán bóng đội mũ lưỡi trai đứng cạnh bóng bay xanh và vàng, thùng gỗ ghi BÓNG ĐỎ đóng kín, người qua lại",
+          "cam": {
+            "on": "ban-bong",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ban-bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.85,
+                  0.3
+                ],
+                "pants": [
+                  0.25,
+                  0.3,
+                  0.5
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.52
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "shop",
+              "off": [
+                -6.6,
+                -6.2
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "shop",
+            "box": [
+              -16,
+              -3.4,
+              4,
+              2.6
+            ],
+            "do": "walk",
+            "look": "cafe",
+            "face": "calm",
+            "seed": 1
+          },
+          "props": {
+            "anim": {
+              "bong-xanh": "bob",
+              "bong-vang": "bob"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển dưới loa phường ghi CẤM BÓNG ĐỎ, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Người bán bóng chỉ có *xanh, vàng*, tím.",
+      "shots": [
+        {
+          "see": "Cận người bán bóng cười, hai quả bóng xanh và vàng lắc lư bên cạnh",
+          "cam": {
+            "on": "ban-bong",
+            "size": "close",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "ban-bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.85,
+                  0.3
+                ],
+                "pants": [
+                  0.25,
+                  0.3,
+                  0.5
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.52
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "shop",
+              "off": [
+                -6.6,
+                -6.2
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "anim": {
+              "bong-xanh": "bob",
+              "bong-vang": "sway"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh vẽ bóng đỏ, phải tô thêm *chấm bi xanh*.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao chăm chú tô vẽ",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "think",
+            "face": "happy",
+            "seed": 2,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Quả cà chua nào lăn ra đường, *cả phố* ngoái nhìn.",
+      "shots": [
+        {
+          "see": "Hàng của cô Tư lăn ra đường lát gạch, người qua đường quay lại nhìn chằm chằm",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -60,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 6,
+            "place": "shop",
+            "box": [
+              -14,
+              -10,
+              -4,
+              -6
+            ],
+            "do": "freeze",
+            "look": "shop",
+            "face": "shock",
+            "seed": 3
+          },
+          "props": {
+            "spill": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Còn bác Lâm, thấy cái gì *đỏ, tròn* là chạy theo hỏi.",
+      "shots": [
+        {
+          "see": "Bác Lâm cầm loa chạy về phía máy, mắt dán vào thứ gì đó",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -12,
+                -3
+              ],
+              "to": [
+                -9,
+                -7
+              ],
+              "yaw": -60,
+              "do": "run",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: ai cầm bóng đỏ ra phố, *cả thị trấn* sẽ đi theo.",
+      "shots": [
+        {
+          "see": "Cận hai phễu loa phường rung, vòng sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Toàn cảnh quảng trường: đám đông lũ lượt đi theo một hướng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              11,
+              17
+            ],
+            "do": "walk",
+            "look": "loa",
+            "face": "happy",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Tay ai cũng *ôm quà*.",
+      "shots": [
+        {
+          "see": "Người đi theo ôm hộp quà trước ngực, mặt háo hức",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 120,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              11,
+              17
+            ],
+            "do": "carry",
+            "look": "loa",
+            "face": "happy",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Hôm tôi chuyển tới, mẹ mua cho tôi một quả *bóng đỏ*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đi qua cổng thị trấn, tay cầm quả bóng bay đỏ, mặt vui",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                4,
+                0
+              ],
+              "to": [
+                -3,
+                0
+              ],
+              "yaw": 180,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Mẹ ở lại thành phố *vài hôm*, mẹ bảo có việc.",
+      "shots": [
+        {
+          "see": "Cận Bi cầm bóng đỏ, ngoái nhìn lại phía cổng, mặt hơi buồn",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 160,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -4,
+                0
+              ],
+              "yaw": 160,
+              "do": "hold",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi vừa vào phố, cả phố *đứng khựng*.",
+      "shots": [
+        {
+          "see": "Bi cầm bóng đỏ đi vào phố, người hai bên đứng khựng nhìn quả bóng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -14,
+                0
+              ],
+              "to": [
+                -18,
+                0
+              ],
+              "yaw": 180,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "gate",
+            "box": [
+              -30,
+              -10,
+              -22,
+              10
+            ],
+            "do": "freeze",
+            "look": "bi",
+            "face": "shock",
+            "seed": 6
+          },
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Rồi *ùn ùn* chạy về nhà.",
+      "shots": [
+        {
+          "see": "Người trên phố quay lưng chạy tán loạn về các nhà, Bi đứng ngơ ngác",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 180,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -18,
+                0
+              ],
+              "yaw": 180,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "gate",
+            "box": [
+              -32,
+              -12,
+              -22,
+              12
+            ],
+            "do": "run",
+            "look": "pho",
+            "face": "happy",
+            "seed": 6
+          },
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Mười phút sau, cả thị trấn *xếp hàng* sau lưng tôi.",
+      "shots": [
+        {
+          "see": "Bi cầm bóng đỏ đi về phía máy, sau lưng là một hàng dài người ôm hộp quà",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 190,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                12,
+                9
+              ],
+              "to": [
+                8,
+                9
+              ],
+              "yaw": 180,
+              "do": "walk-hold",
+              "face": "scared"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "cafe",
+            "box": [
+              16,
+              6.4,
+              34,
+              11.6
+            ],
+            "do": "carry",
+            "look": "bi",
+            "face": "happy",
+            "seed": 7
+          },
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Ai cũng ôm quà: tã, cháo, *gấu bông*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm và cô Tư ôm hộp quà trước ngực, cười toe",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 190,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "cafe",
+              "off": [
+                14,
+                8.6
+              ],
+              "yaw": 190,
+              "do": "carry",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "cafe",
+              "off": [
+                15.6,
+                10.6
+              ],
+              "yaw": 190,
+              "do": "carry",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chẳng hiểu gì, *chạy* một mạch về nhà.",
+      "shots": [
+        {
+          "see": "Bi cầm bóng đỏ chạy về phía máy, tới bậc thềm nhà ống xanh ngọc",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 182,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                8,
+                3.4
+              ],
+              "to": [
+                2,
+                2.4
+              ],
+              "yaw": 185,
+              "do": "run",
+              "face": "scared"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Na nhà bên bảo: ở đây, bóng đỏ là *chuyện lớn*.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng ở bậc thềm, chỉ vào quả bóng đỏ trên tay Bi, mặt nghiêm",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 75,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                2.6,
+                1.8
+              ],
+              "yaw": 110,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.0,
+                2.4
+              ],
+              "yaw": 50,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin đếm: năm nay mới có *ba quả* bóng đỏ.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng ghi BÓNG ĐỎ NĂM NAY, 3 QUẢ (chưa nói vì sao)",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và cô Tư có cả *thùng bóng đỏ*, khoá kín trong tiệm.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá đứng cạnh thùng gỗ ghi BÓNG ĐỎ, tay đặt lên nắp, nháy mắt",
+          "cam": {
+            "on": "thung",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -4.6
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "sly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ Bảy, cô Tư kiểm hàng, một quả bóng đỏ *bay vụt ra*.",
+      "shots": [
+        {
+          "see": "Một quả bóng bay đỏ vụt lên từ thùng gỗ trước tiệm, cô Tư há hốc",
+          "cam": {
+            "on": "thung",
+            "size": "mid",
+            "az": -70,
+            "move": "crane-up"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -5.4
+              ],
+              "yaw": -70,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "bong-do-2"
+            ],
+            "anim": {
+              "bong-do-2": "rise"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Năm phút sau, cả phố ôm quà tới *tiệm cô Tư*.",
+      "shots": [
+        {
+          "see": "Đám đông ôm hộp quà ùn ùn kéo tới trước tiệm tạp hoá",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 12,
+            "place": "shop",
+            "box": [
+              -16,
+              -11,
+              6,
+              -6
+            ],
+            "do": "carry",
+            "look": "shop",
+            "face": "happy",
+            "seed": 8
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cô Tư sáu mươi tuổi, nhận được *mười cái nôi*.",
+      "shots": [
+        {
+          "see": "Cô Tư đứng trước tiệm, ôm đầu, bị vây kín bởi người ôm quà",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -6.4
+              ],
+              "yaw": -80,
+              "do": "cover",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "shop",
+            "box": [
+              -10,
+              -4.8,
+              8,
+              -2.2
+            ],
+            "do": "carry",
+            "look": "co-tu",
+            "face": "happy",
+            "seed": 9
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cô ngồi phịch xuống, *dở khóc dở cười*.",
+      "shots": [
+        {
+          "see": "Cô Tư ngồi phịch lên thùng hàng, mặt vừa mếu vừa cười",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -100,
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -2.5
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, bác Lâm gọi tôi ra *bảng tin*.",
+      "shots": [
+        {
+          "see": "Đêm, bác Lâm đứng cạnh bảng tin vàng sáng đèn, Bi cầm bóng đỏ đi tới",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "board",
+              "off": [
+                2.6,
+                -2.0
+              ],
+              "yaw": -60,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                5.6,
+                -5.0
+              ],
+              "to": [
+                4.4,
+                -3.6
+              ],
+              "yaw": 140,
+              "do": "walk-hold",
+              "face": "scared"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác bảo: ở Gạch Hồng, bóng đỏ chỉ có *một nghĩa*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm giơ một ngón tay, mặt hiền",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "board",
+              "off": [
+                2.6,
+                -2.0
+              ],
+              "yaw": -60,
+              "do": "point",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nhà nào có *em bé mới sinh*, nhà ấy treo bóng đỏ.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: dòng đầu đổi thành CÓ EM BÉ MỚI, dưới là 3 QUẢ",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cả thị trấn thấy, là *ôm quà* tới mừng.",
+      "shots": [
+        {
+          "see": "Hồi tưởng ánh vàng: bóng bay đỏ buộc ở bậc thềm một nhà ống, hàng xóm ôm quà xếp hàng trước cửa",
+          "cam": {
+            "on": "bong-do",
+            "size": "mid",
+            "az": 80,
+            "move": "push"
+          },
+          "light": "flash",
+          "crowd": {
+            "n": 8,
+            "place": "steps",
+            "box": [
+              -8,
+              3.4,
+              8,
+              7
+            ],
+            "do": "carry",
+            "look": "bong-do",
+            "face": "happy",
+            "seed": 10
+          },
+          "props": {
+            "show": [
+              "bong-do"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cấm bán, để bóng đỏ chỉ dành cho *em bé*.",
+      "shots": [
+        {
+          "see": "Đêm, cận Bi nhìn quả bóng đỏ trên tay, mặt ngẩn ra",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -40,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                4.4,
+                -3.6
+              ],
+              "yaw": -40,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác hỏi: thế sao mẹ cháu lại *mua bóng đỏ*?",
+      "shots": [
+        {
+          "see": "Bác Lâm cúi xuống hỏi, Bi đứng cạnh ôm bóng đỏ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -30,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "board",
+              "off": [
+                2.6,
+                -2.0
+              ],
+              "yaw": -40,
+              "do": "think",
+              "face": "shock"
+            },
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                4.4,
+                -3.6
+              ],
+              "yaw": -30,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Đúng lúc ấy, điện thoại reo. Là *bố tôi*.",
+      "shots": [
+        {
+          "see": "Cận Bi áp điện thoại lên tai, mắt mở to",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -50,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                4.4,
+                -3.6
+              ],
+              "yaw": -50,
+              "do": "phone",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "dien-thoai"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Mẹ vừa sinh cho tôi một *em gái*.",
+      "shots": [
+        {
+          "see": "Cận mặt Bi bật cười, nước mắt ứa ra, điện thoại trên tai",
+          "cam": {
+            "on": "bi",
+            "size": "xclose",
+            "az": -50,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                4.4,
+                -3.6
+              ],
+              "yaw": -50,
+              "do": "phone",
+              "face": "cry"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "dien-thoai"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Quả bóng đỏ, là mẹ *báo tin* cho cả phố.",
+      "shots": [
+        {
+          "see": "Bi giơ cao quả bóng đỏ, cười rạng rỡ, bác Lâm đứng cạnh đặt tay lên vai Bi, mắt rưng rưng, đèn đêm ấm",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -40,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                4.4,
+                -3.6
+              ],
+              "yaw": -40,
+              "do": "hold-high",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "board",
+              "off": [
+                3.0,
+                -2.4
+              ],
+              "yaw": -60,
+              "do": "hand-shoulder",
+              "face": "cry"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "bong-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Sáng hôm sau, cô Tư mở thùng, *bán bóng đỏ* lần đầu tiên.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá giơ cao quả bóng đỏ trước thùng gỗ BÓNG ĐỎ, cười tươi",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -6.0
+              ],
+              "yaw": -80,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "bong-do-2"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cả thị trấn ôm quà tới nhà tôi, lần này *đúng nhà*.",
+      "shots": [
+        {
+          "see": "Bậc thềm nhà Bi buộc quả bóng đỏ, hàng xóm ôm hộp quà xếp hàng, Bi và Na đứng đón",
+          "cam": {
+            "on": "bong-do",
+            "size": "mid",
+            "az": 80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.2,
+                1.8
+              ],
+              "yaw": 80,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                3.4,
+                2.0
+              ],
+              "yaw": 90,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "steps",
+            "box": [
+              -9,
+              4.0,
+              9,
+              8
+            ],
+            "do": "carry",
+            "look": "bi",
+            "face": "happy",
+            "seed": 11
+          },
+          "props": {
+            "show": [
+              "bong-do"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác Lâm ôm tới *mười cái nôi*, cô Tư lấy lại một cái.",
+      "shots": [
+        {
+          "see": "Bác Lâm ôm hộp quà to cười hớn hở, cô Tư đứng cạnh giật một hộp, cả hai cười",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                5.4,
+                4.4
+              ],
+              "yaw": 70,
+              "do": "carry",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "steps",
+              "off": [
+                7.8,
+                4.6
+              ],
+              "yaw": 110,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, em gái tôi *sắp về* rồi.",
+      "shots": [
+        {
+          "see": "Bi đứng trên bậc thềm cạnh quả bóng đỏ, giơ ngón cái, cười",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 85,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.6,
+                0.4
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "bong-do"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, bóng đỏ bay là *có em bé*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Trước tiệm tạp hoá nắng giống khung đầu: người bán bóng đứng cạnh bóng xanh, bóng vàng, và giờ có cả một quả bóng đỏ trên thùng gỗ",
+          "cam": {
+            "on": "ban-bong",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ban-bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.85,
+                  0.3
+                ],
+                "pants": [
+                  0.25,
+                  0.3,
+                  0.5
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.52
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "shop",
+              "off": [
+                -6.6,
+                -6.2
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "shop",
+            "box": [
+              -16,
+              -3.4,
+              4,
+              2.6
+            ],
+            "do": "walk",
+            "look": "cafe",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "show": [
+              "bong-do-2"
+            ],
+            "anim": {
+              "bong-xanh": "bob",
+              "bong-vang": "bob",
+              "bong-do-2": "bob"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM BÓNG ĐỎ"
+    },
+    {
+      "line": 12,
+      "text": "CẢ PHỐ ĐI THEO"
+    },
+    {
+      "line": 29,
+      "text": "EM GÁI!"
+    }
+  ],
+  "different": "Hai lần lật: lý do của luật (bóng đỏ báo tin em bé) và tin vui thật của Bi giấu trong chính quả bóng; cái giá là cả phố ôm quà đi nhầm nhà, cách giải là bán bóng đỏ để quà tới đúng nhà."
+}

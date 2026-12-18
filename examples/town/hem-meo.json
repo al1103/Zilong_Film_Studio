@@ -1,0 +1,1601 @@
+{
+  "name": "hem-meo",
+  "title": "Hẻm Mèo: CẤM ĐI MỘT MÌNH, vì sao?",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM ĐI LẺ",
+  "premise": "Ở Gạch Hồng không ai đi một mình qua hẻm Mèo, vì cả thị trấn giữ lời hứa với bác Lâm.",
+  "town": {
+    "rule": "Không ai được đi một mình qua hẻm Mèo.",
+    "frame": "Con hẻm giữa hai dãy nhà ống: người qua hẻm đi thành từng tốp, biển gỗ HẺM MÈO, con mèo vàng to ngồi cạnh biển, đèn lồng cam treo trên mái hiên.",
+    "gags": [
+      "học sinh qua hẻm đi nối nhau thành đoàn tàu",
+      "ông bán phở trả một bát phở cho ai chịu đi cùng",
+      "cô Tư đứng đầu hẻm làm người đi kèm miễn phí",
+      "bà Sáu đi cùng hàng xóm, hai bà vừa đi vừa đan len",
+      "bác Lâm qua hẻm luôn có hai người kèm, một trước một sau",
+      "xe buýt dừng đầu hẻm, cả xe xuống đi cùng một bà cụ"
+    ],
+    "exception": "Bi mới tới, chưa quen ai, nên chẳng có ai đi cùng.",
+    "cost": "Ai đi một mình qua hẻm, cả đàn mèo sẽ đi theo về tận nhà.",
+    "reveal": "Hồi bảy tuổi bác Lâm lạc trong hẻm đêm mất điện, một con mèo vàng dẫn bác về; từ đó bác sợ đi một mình, nên cả thị trấn đặt luật để bác không bao giờ phải nhờ ai.",
+    "resolve": "Bi lùi lại để bác Lâm đi một mình qua hẻm, điều bị cấm, và cả đàn mèo đi cùng bác: hoá ra ở hẻm Mèo chưa ai từng một mình.",
+    "seeds": [
+      {
+        "id": "bac-lam",
+        "plant": 6,
+        "pay": 29,
+        "what": "bác Lâm qua hẻm luôn có hai người kèm"
+      },
+      {
+        "id": "den-long",
+        "plant": 16,
+        "pay": 26,
+        "what": "đèn lồng đầu hẻm sáng cả ngày lẫn đêm"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 17,
+        "pay": 27,
+        "what": "bảng tin: đèn đã sáng 53 năm"
+      },
+      {
+        "id": "meo-vang",
+        "plant": 18,
+        "pay": 32,
+        "what": "mèo vàng hễ thấy ai đi lẻ là đứng dậy"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu qua hẻm Mèo, bạn muốn con mèo màu gì đi cùng?",
+    "sign": "CẤM ĐI LẺ",
+    "board": {
+      "head": "ĐÈN HẺM MÈO",
+      "count": "SÁNG 53 NĂM",
+      "reveal": "TỪ ĐÊM BÁC LÂM LẠC",
+      "tick": [
+        "SÁNG 53 NĂM",
+        "SÁNG 53 NĂM"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 53,
+        "suffix": " NĂM"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "bien-hem",
+        "kind": "signpost",
+        "at": "steps",
+        "off": [
+          -8,
+          4.6
+        ],
+        "yaw": 180,
+        "text": "HẺM MÈO",
+        "color": [
+          0.98,
+          0.95,
+          0.85
+        ],
+        "textColor": [
+          0.55,
+          0.3,
+          0.12
+        ]
+      },
+      {
+        "id": "den-long",
+        "kind": "lantern",
+        "at": "steps",
+        "off": [
+          -9,
+          -1.4
+        ],
+        "z": 6.2,
+        "color": [
+          0.98,
+          0.55,
+          0.2
+        ],
+        "scale": 1.6
+      },
+      {
+        "id": "meo-vang",
+        "kind": "cat",
+        "at": "steps",
+        "off": [
+          -6.8,
+          3.4
+        ],
+        "yaw": 180,
+        "color": [
+          0.98,
+          0.72,
+          0.25
+        ],
+        "scale": 1.35
+      },
+      {
+        "id": "meo-trang",
+        "kind": "cat",
+        "at": "bench",
+        "off": [
+          2.6,
+          1.8
+        ],
+        "yaw": 90,
+        "color": [
+          0.97,
+          0.96,
+          0.93
+        ],
+        "hidden": true
+      },
+      {
+        "id": "meo-xam",
+        "kind": "cat",
+        "at": "bench",
+        "off": [
+          3.8,
+          0.4
+        ],
+        "yaw": 90,
+        "color": [
+          0.6,
+          0.62,
+          0.66
+        ],
+        "hidden": true
+      },
+      {
+        "id": "meo-den",
+        "kind": "cat",
+        "at": "bench",
+        "off": [
+          0.9,
+          0.0
+        ],
+        "z": 1.4,
+        "yaw": 180,
+        "color": [
+          0.15,
+          0.15,
+          0.17
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, không ai được *đi một mình* qua hẻm Mèo.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Nhìn dọc con hẻm từ trên cao: người qua hẻm đi thành từng tốp hai ba người, biển gỗ HẺM MÈO, con mèo vàng to ngồi cạnh biển, đèn lồng cam trên mái hiên",
+          "cam": {
+            "on": "bien-hem",
+            "size": "wide",
+            "az": 60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 9,
+            "place": "steps",
+            "box": [
+              -19,
+              2.4,
+              -3,
+              5.6
+            ],
+            "do": "walk",
+            "look": "bench",
+            "face": "happy",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển dưới loa phường ghi CẤM ĐI LẺ, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh qua hẻm thì đi nối nhau thành *đoàn tàu*.",
+      "shots": [
+        {
+          "see": "Sáu học sinh đi nối đuôi nhau thành một hàng dọc qua hẻm, hướng về phía ghế đá",
+          "cam": {
+            "on": "bien-hem",
+            "size": "mid",
+            "az": 40,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 6,
+            "place": "steps",
+            "box": [
+              -18,
+              3.0,
+              -4,
+              3.6
+            ],
+            "do": "walk",
+            "look": "bench",
+            "face": "happy",
+            "seed": 2,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở trả *một bát phở* cho ai chịu đi cùng.",
+      "shots": [
+        {
+          "see": "Ông bán phở tạp dề trắng và Na áo mưa vàng đi cạnh nhau qua hẻm, đi về phía máy, Na cười",
+          "cam": {
+            "on": "ong-pho",
+            "size": "mid",
+            "az": 25,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "ong-pho",
+              "extra": "cook",
+              "at": "steps",
+              "off": [
+                -14,
+                3.0
+              ],
+              "to": [
+                -10,
+                3.0
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                -14,
+                4.8
+              ],
+              "to": [
+                -10,
+                4.8
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Cô Tư đứng đầu hẻm làm *người đi kèm*, miễn phí.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá đứng đầu hẻm cạnh biển HẺM MÈO, vẫy tay mời, mặt vui",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "steps",
+              "off": [
+                -9.5,
+                5.6
+              ],
+              "yaw": 70,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bà Sáu đi cùng hàng xóm, hai bà *vừa đi vừa đan*.",
+      "shots": [
+        {
+          "see": "Hai bà cụ tóc bạc đứng cạnh ghế đá trong hẻm, cùng cầm cuộn len đỏ đan",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": 75,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                0.5,
+                2.0
+              ],
+              "yaw": 80,
+              "do": "knit",
+              "face": "calm"
+            },
+            {
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun"
+                ]
+              },
+              "at": "bench",
+              "off": [
+                2.6,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "knit",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "scarf": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Còn bác Lâm, qua hẻm lúc nào cũng có *hai người kèm*, một trước một sau.",
+      "shots": [
+        {
+          "see": "Bác Lâm cầm loa đi giữa hai người, một người đi trước một người đi sau, cả ba đi về phía máy",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 25,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "kem-truoc",
+              "extra": "guard",
+              "at": "steps",
+              "off": [
+                -11,
+                3.6
+              ],
+              "to": [
+                -7.5,
+                3.6
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "calm"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -14,
+                3.6
+              ],
+              "to": [
+                -10.5,
+                3.6
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "calm"
+            },
+            {
+              "id": "kem-sau",
+              "extra": "postman",
+              "at": "steps",
+              "off": [
+                -17,
+                3.6
+              ],
+              "to": [
+                -13.5,
+                3.6
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        },
+        {
+          "see": "Cận bác Lâm tóc bạc ôm loa cầm tay, liếc sang hai bên, mặt hơi căng",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 20,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -9.5,
+                3.6
+              ],
+              "yaw": 20,
+              "do": "stand",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: ai đi một mình, *cả đàn mèo* sẽ theo về tận nhà.",
+      "shots": [
+        {
+          "see": "Cận con mèo vàng to ngồi cạnh biển HẺM MÈO, nhìn thẳng ra máy",
+          "cam": {
+            "on": "meo-vang",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "meo-vang": "pulse"
+            }
+          }
+        },
+        {
+          "see": "Ông cụ áo trắng đứng trong hẻm gãi đầu, mèo trắng và mèo xám ngồi gần chân ông, mèo đen nằm trên ghế đá",
+          "cam": {
+            "on": "ong-cu",
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-cu",
+              "extra": "old-man",
+              "at": "bench",
+              "off": [
+                5.8,
+                0.6
+              ],
+              "yaw": 70,
+              "do": "think",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam",
+              "meo-den"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Và không chịu *về* nữa.",
+      "shots": [
+        {
+          "see": "Ông cụ ôm đầu, mèo trắng và mèo xám ngồi yên gần chân, mèo đen nằm trên ghế đá",
+          "cam": {
+            "on": "ong-cu",
+            "size": "close",
+            "az": 60,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "ong-cu",
+              "extra": "old-man",
+              "at": "bench",
+              "off": [
+                5.8,
+                0.6
+              ],
+              "yaw": 60,
+              "do": "cover",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam",
+              "meo-den"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi tới thị trấn hôm thứ Năm, chưa quen *ai cả*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam to bước xuống từ xe buýt xanh lá, nhìn quanh",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 125,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -6,
+                3.2
+              ],
+              "to": [
+                -9.5,
+                3.6
+              ],
+              "yaw": 160,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        },
+        {
+          "see": "Cận Bi đứng một mình bên bến xe, balo cam có miếng vá vàng, mặt hơi buồn",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 140,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -10,
+                3.6
+              ],
+              "yaw": 140,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Chiều đó, tôi đi tắt qua hẻm Mèo, *một mình*.",
+      "shots": [
+        {
+          "see": "Chiều cam: Bi đeo balo đi một mình vào hẻm, biển HẺM MÈO phía trước, đèn lồng cam sáng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 35,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -16,
+                4.6
+              ],
+              "to": [
+                -12,
+                4.6
+              ],
+              "yaw": 15,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Con mèo vàng *đứng dậy*, đi theo tôi.",
+      "shots": [
+        {
+          "see": "Cận con mèo vàng nhỏm dậy, nhìn về phía Bi",
+          "cam": {
+            "on": "meo-vang",
+            "size": "close",
+            "az": 80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "props": {
+            "anim": {
+              "meo-vang": "pop"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Bi đi qua biển HẺM MÈO, con mèo vàng lũn cũn đi sát phía sau",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 50,
+            "move": "drift"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -9,
+                4.8
+              ],
+              "to": [
+                -5,
+                4.8
+              ],
+              "yaw": 20,
+              "do": "walk",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "move": {
+              "meo-vang": [
+                3.4,
+                0.6
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Đi thêm mấy bước, *hai con nữa* nhập đoàn.",
+      "shots": [
+        {
+          "see": "Nhìn ngược về đầu hẻm: Bi đi về phía máy, phía sau mèo trắng và mèo xám nối đuôi đi theo",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 15,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -12,
+                3.8
+              ],
+              "to": [
+                -8,
+                3.6
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam"
+            ],
+            "move": {
+              "meo-trang": [
+                5,
+                0
+              ],
+              "meo-xam": [
+                5,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na nhà bên ló ra: cậu đi *một mình* à?",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng ở bậc thềm nhà bên, chỉ tay về phía Bi, mặt hoảng",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 75,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                2.6,
+                1.6
+              ],
+              "yaw": 110,
+              "do": "point",
+              "face": "shock"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.6,
+                2.6
+              ],
+              "yaw": 40,
+              "do": "stand",
+              "face": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Đêm đó, tôi nghe tiếng mèo kêu *ngoài cửa* tới sáng.",
+      "shots": [
+        {
+          "see": "Đêm, Bi ngồi trên bậc thềm ngủ gật dựa cửa, đèn đường vàng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 80,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sleep-lean",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Na bảo: hẻm Mèo có *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Sáng, Na đứng cạnh biển HẺM MÈO chỉ tay vào hẻm, Bi đứng nghe, balo cam",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                -9.4,
+                6.2
+              ],
+              "yaw": 60,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -6.6,
+                6.4
+              ],
+              "yaw": 120,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một cái *đèn lồng*, sáng cả ngày lẫn đêm.",
+      "shots": [
+        {
+          "see": "Cận đèn lồng cam treo dưới mái hiên, sáng giữa ban ngày",
+          "cam": {
+            "on": "den-long",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "den-long": "pulse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin ghi: đèn đã sáng *năm mươi ba* năm.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: tờ giấy ghi ĐÈN HẺM MÈO, SÁNG 53 NĂM (chưa nói vì sao)",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và con mèo vàng, hễ ai đi lẻ là nó *đứng dậy*.",
+      "shots": [
+        {
+          "see": "Con mèo vàng ngồi đầu hẻm, ngẩng đầu nhìn theo một người đi ngang",
+          "cam": {
+            "on": "meo-vang",
+            "size": "close",
+            "az": 110,
+            "move": "drift"
+          },
+          "props": {
+            "anim": {
+              "meo-vang": "bob"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Tối thứ Bảy, *bà Sáu* đi chợ về một mình.",
+      "shots": [
+        {
+          "see": "Chiều tối, bà Sáu xách giỏ đi một mình qua hẻm về phía máy, con mèo vàng đi theo phía sau",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": 175,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                -8,
+                4.2
+              ],
+              "to": [
+                -12,
+                4.2
+              ],
+              "yaw": 190,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "move": {
+              "meo-vang": [
+                -3,
+                0.6
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Sáng ra, mèo nằm *chiếm ghế đá* của bà.",
+      "shots": [
+        {
+          "see": "Ghế đá trước nhà bà Sáu: một con mèo đen nằm trên ghế, mèo trắng và mèo xám ngồi dưới chân ghế",
+          "cam": {
+            "on": "meo-den",
+            "size": "close",
+            "az": 80,
+            "move": "push"
+          },
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam",
+              "meo-den"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bà phải *đứng* đan len suốt cả ngày.",
+      "shots": [
+        {
+          "see": "Bà Sáu đứng cạnh ghế đá đan len, mặt mếu, mèo đen nằm chễm chệ trên ghế",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": 70,
+            "move": "orbit-r"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                -1.6,
+                2.0
+              ],
+              "yaw": 75,
+              "do": "knit",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam",
+              "meo-den"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả hẻm nhìn tôi: từ khi tôi tới, mèo *quen thói* rồi.",
+      "shots": [
+        {
+          "see": "Bi đứng giữa hẻm, hàng xóm đứng quanh khoanh tay nhìn Bi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -10,
+                4.2
+              ],
+              "yaw": 70,
+              "do": "stand",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "steps",
+            "box": [
+              -17,
+              2.6,
+              -3,
+              6.4
+            ],
+            "do": "stand",
+            "look": "bi",
+            "face": "angry",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, tôi thấy bác Lâm đứng *một mình* ở đầu hẻm.",
+      "shots": [
+        {
+          "see": "Đêm, bác Lâm đứng một mình dưới đèn lồng ở đầu hẻm, ôm loa, nhìn vào hẻm",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -4.5,
+                2.4
+              ],
+              "yaw": 60,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác không bước vào. Bác chỉ nhìn *cái đèn*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm ngẩng nhìn đèn lồng cam, ánh đèn hắt lên mặt",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": 70,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -4.5,
+                2.4
+              ],
+              "yaw": 70,
+              "do": "look-up",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác kể: hồi *bảy tuổi*, bác bị lạc trong hẻm này.",
+      "shots": [
+        {
+          "see": "Bác Lâm quay sang Bi, tay chỉ vào hẻm, Bi đứng cạnh lắng nghe",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 40,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -4.5,
+                2.4
+              ],
+              "yaw": 30,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -2.2,
+                3.2
+              ],
+              "yaw": 170,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Đúng đêm *mất điện*, bác ngồi đó, khóc.",
+      "shots": [
+        {
+          "see": "Hồi tưởng ánh vàng: cậu bé áo trắng ngồi bó gối giữa hẻm, khóc, đèn lồng cam vừa được treo",
+          "cam": {
+            "on": "be-lam",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-lam",
+              "extra": "boy",
+              "at": "steps",
+              "off": [
+                -10,
+                3.8
+              ],
+              "yaw": 60,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Rồi *một con mèo vàng* đi tới, dẫn bác về tận nhà.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: con mèo vàng đi trước, cậu bé đi theo sau, cả hai đi về phía máy",
+          "cam": {
+            "on": "be-lam",
+            "size": "mid",
+            "az": 20,
+            "move": "pull"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-lam",
+              "extra": "boy",
+              "at": "steps",
+              "off": [
+                -12,
+                4.2
+              ],
+              "to": [
+                -8.5,
+                4.2
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "move": {
+              "meo-vang": [
+                -1.5,
+                1.0
+              ]
+            }
+          }
+        },
+        {
+          "see": "Hồi tưởng: tấm bảng tin mới ghi ĐÈN HẺM MÈO, số năm quay từ 0 lên 53, dòng đầu đổi thành TỪ ĐÊM BÁC LÂM LẠC",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_spin": true,
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Từ đó, bác *sợ* đi một mình qua đây.",
+      "shots": [
+        {
+          "see": "Cận mặt bác Lâm, mắt rưng rưng, loa cầm tay hạ xuống",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": 30,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -4.5,
+                2.4
+              ],
+              "yaw": 30,
+              "do": "stand",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cả thị trấn biết. Nên cả thị trấn *đặt luật*.",
+      "shots": [
+        {
+          "see": "Toàn cảnh đêm nhìn từ trên: người trong hẻm đứng thành từng đôi dưới đèn lồng",
+          "cam": {
+            "on": "bien-hem",
+            "size": "wide",
+            "az": 100,
+            "move": "pull"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 12,
+            "place": "steps",
+            "box": [
+              -19,
+              2.2,
+              -3,
+              6.4
+            ],
+            "do": "stand",
+            "look": "cam",
+            "face": "happy",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Để bác *không bao giờ* phải nhờ ai đi cùng.",
+      "shots": [
+        {
+          "see": "Na đứng cạnh Bi, ghé tai nói nhỏ, cả hai nhìn bác Lâm ở đầu hẻm",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 50,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                -3.2,
+                4.6
+              ],
+              "yaw": 40,
+              "do": "think",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.8,
+                5.2
+              ],
+              "yaw": 60,
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi lùi lại. *Bác Lâm* bước vào hẻm, một mình.",
+      "shots": [
+        {
+          "see": "Bác Lâm một mình bước vào hẻm dưới đèn lồng, đi về phía máy, Bi đứng lại phía sau",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 185,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -4.5,
+                2.2
+              ],
+              "to": [
+                -9.5,
+                2.2
+              ],
+              "yaw": 185,
+              "do": "walk",
+              "face": "scared"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -3,
+                3.6
+              ],
+              "yaw": 180,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Con mèo vàng *đứng dậy*. Rồi cả đàn đi cùng bác.",
+      "shots": [
+        {
+          "see": "Cận con mèo vàng nhỏm dậy dưới đèn lồng",
+          "cam": {
+            "on": "meo-vang",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "anim": {
+              "meo-vang": "pop"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.15
+            }
+          ]
+        },
+        {
+          "see": "Bác Lâm đi giữa hẻm, mèo vàng đi vượt lên trước, mèo trắng và mèo xám chờ phía trước, đèn lồng sáng",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 185,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -10,
+                2.2
+              ],
+              "to": [
+                -12.5,
+                2.2
+              ],
+              "yaw": 185,
+              "do": "walk",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam"
+            ],
+            "move": {
+              "meo-vang": [
+                -6.5,
+                0.4
+              ]
+            }
+          },
+          "w": 1.4
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác bật cười: hoá ra *chưa bao giờ* một mình.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm cười tươi, ngoái lại nhìn Bi, đàn mèo dưới chân",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 200,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "bench",
+              "off": [
+                5.5,
+                2.6
+              ],
+              "yaw": 200,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, rồi rủ *một người* cùng xem.",
+      "shots": [
+        {
+          "see": "Na và Bi đứng cạnh biển HẺM MÈO giơ ngón cái, con mèo vàng ngồi dưới biển",
+          "cam": {
+            "on": "bien-hem",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                -9.6,
+                6.0
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -6.4,
+                6.0
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, qua hẻm Mèo, chẳng ai *một mình*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Nhìn dọc con hẻm từ trên cao giống khung đầu, nắng sớm, người qua hẻm đi từng tốp, đàn mèo đi giữa đường",
+          "cam": {
+            "on": "bien-hem",
+            "size": "wide",
+            "az": 60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 9,
+            "place": "steps",
+            "box": [
+              -19,
+              2.4,
+              -3,
+              5.6
+            ],
+            "do": "walk",
+            "look": "bench",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "show": [
+              "meo-trang",
+              "meo-xam"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM ĐI LẺ"
+    },
+    {
+      "line": 11,
+      "text": "MÈO ĐI THEO"
+    },
+    {
+      "line": 31,
+      "text": "BÁC ĐI MỘT MÌNH"
+    }
+  ],
+  "different": "Luật nghe như lời doạ về mèo hoá ra là cả thị trấn lặng lẽ che chở nỗi sợ của tổ trưởng; cú lật là người lớn nhất mới là người cần bạn đi cùng, và cách giải là để bác tự đi."
+}

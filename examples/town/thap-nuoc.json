@@ -1,0 +1,1365 @@
+{
+  "name": "thap-nuoc",
+  "title": "Cấm CHỤP ẢNH tháp nước: trên nóc có gì?",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM CHỤP",
+  "premise": "Ở Gạch Hồng cấm chụp ảnh tháp nước, vì đèn máy ảnh đánh thức con gà từng cứu cả phố.",
+  "town": {
+    "rule": "Cấm chụp ảnh tháp nước.",
+    "frame": "Tháp nước xanh cao giữa quảng trường, chữ GẠCH HỒNG trên bồn, dưới chân tháp người đi qua lấy tay che mắt, biển CẤM CHỤP ẢNH trên cột loa.",
+    "gags": [
+      "du khách chỉ được chụp cây đa, quay lưng lại tháp",
+      "cô Tư đứng chân tháp, ai giơ máy là bung ô che",
+      "học sinh vẽ tháp nước, ai cũng vẽ thêm con gà trên nóc",
+      "bác Lâm đi tuần, thấy máy ảnh là hô cất đi",
+      "cả thị trấn đi ngủ từ chín giờ tối",
+      "bưu thiếp của thị trấn in tháp nước bằng một ô trống"
+    ],
+    "exception": "Bi mang theo máy ảnh của bố và chưa biết luật.",
+    "cost": "Ai chụp tháp nước, cả thị trấn sẽ mất ngủ.",
+    "reveal": "Trên nóc tháp có gà trống Mào Đỏ; đèn máy ảnh làm nó tưởng trời sáng mà gáy giữa đêm. Năm xưa ông cố của nó gáy suốt đêm nước lên, gọi cả phố dậy kịp mang đồ lên gác, nên cả thị trấn giữ giấc ngủ cho dòng gà ấy.",
+    "resolve": "Bi chụp tháp nước, điều bị cấm, nhưng đúng lúc gà gáy buổi sáng, với cả thị trấn đứng dưới chân tháp: tấm ảnh cảm ơn đầu tiên.",
+    "seeds": [
+      {
+        "id": "ve-ga",
+        "plant": 4,
+        "pay": 27,
+        "what": "học sinh vẽ tháp nước luôn vẽ thêm con gà trên nóc"
+      },
+      {
+        "id": "may-anh",
+        "plant": 8,
+        "pay": 34,
+        "what": "máy ảnh của bố Bi"
+      },
+      {
+        "id": "mao-do",
+        "plant": 17,
+        "pay": 28,
+        "what": "gà trống Mào Đỏ ngủ trên nóc tháp"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 18,
+        "pay": 31,
+        "what": "bảng tin đếm gà gáy đúng giờ"
+      },
+      {
+        "id": "thoc",
+        "plant": 19,
+        "pay": 25,
+        "what": "bà Sáu ngày nào cũng mang thóc ra chân tháp"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu được chụp một tấm ở Gạch Hồng, bạn sẽ chụp gì?",
+    "sign": "CẤM CHỤP ẢNH",
+    "board": {
+      "head": "GÀ GÁY ĐÚNG GIỜ",
+      "count": "3.650 NGÀY",
+      "reveal": "NHỚ ĐÊM NƯỚC LÊN",
+      "tick": [
+        "3.650 NGÀY",
+        "0 NGÀY"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 3650,
+        "suffix": " NGÀY"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "thap",
+        "kind": "watertower",
+        "at": "square",
+        "off": [
+          10,
+          -6
+        ],
+        "color": [
+          0.55,
+          0.78,
+          0.92
+        ],
+        "text": "GẠCH HỒNG"
+      },
+      {
+        "id": "ga",
+        "kind": "chicken",
+        "at": "square",
+        "off": [
+          10,
+          -6
+        ],
+        "z": 13.0,
+        "yaw": 0,
+        "color": [
+          0.98,
+          0.96,
+          0.9
+        ],
+        "color2": [
+          0.15,
+          0.5,
+          0.32
+        ],
+        "camz": 13.9
+      },
+      {
+        "id": "may-anh",
+        "kind": "camera",
+        "at": "square",
+        "off": [
+          7,
+          -10
+        ],
+        "z": 2.6,
+        "scale": 1.4,
+        "hidden": true
+      },
+      {
+        "id": "dien-thoai",
+        "kind": "phone",
+        "at": "square",
+        "off": [
+          4,
+          -9
+        ],
+        "z": 3.0,
+        "scale": 1.4,
+        "hidden": true
+      },
+      {
+        "id": "o-che",
+        "kind": "umbrella",
+        "at": "square",
+        "off": [
+          7,
+          -9
+        ],
+        "color": [
+          0.95,
+          0.4,
+          0.3
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, cấm *chụp ảnh* tháp nước.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Tháp nước xanh cao giữa quảng trường nắng, chữ GẠCH HỒNG trên bồn, dưới chân tháp người đi qua lấy tay che mắt",
+          "cam": {
+            "on": "thap",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 6,
+            "place": "square",
+            "box": [
+              2,
+              -11.5,
+              18,
+              -8.8
+            ],
+            "do": "cover",
+            "look": "cam",
+            "face": "calm",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển dưới loa phường ghi CẤM CHỤP ẢNH, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Du khách chỉ được chụp *cây đa*, quay lưng lại tháp.",
+      "shots": [
+        {
+          "see": "Cô du khách áo xanh giơ điện thoại lên chụp cây đa, mặt tươi",
+          "cam": {
+            "on": "du-khach",
+            "size": "mid",
+            "az": 115,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "du-khach",
+              "extra": "young-woman",
+              "at": "square",
+              "off": [
+                4,
+                -9
+              ],
+              "yaw": 114,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "du-khach": "dien-thoai"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ai giơ máy về phía tháp, cô Tư *bung ô* che liền.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá đứng dưới chân tháp nước, giơ cao chiếc ô đỏ, mặt nghiêm",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                7.4,
+                -9.4
+              ],
+              "yaw": -90,
+              "do": "hold-high",
+              "face": "sly"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "o-che"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh vẽ tháp nước, ai cũng vẽ thêm *con gà* trên nóc.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao, nghiêng đầu chăm chú vẽ",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "think",
+            "face": "happy",
+            "seed": 2,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác Lâm đi tuần, thấy máy ảnh là hô: *cất đi*!",
+      "shots": [
+        {
+          "see": "Bác Lâm tóc bạc cầm loa hô to, đứng dưới chân tháp nước",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -100,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                12.6,
+                -9.2
+              ],
+              "yaw": -100,
+              "do": "shout",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Và cả thị trấn đi ngủ từ *chín giờ* tối.",
+      "shots": [
+        {
+          "see": "Đêm: quảng trường vắng tanh, tháp nước đứng im dưới trời sao, đèn đường vàng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -100,
+            "move": "drift"
+          },
+          "light": "night"
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: ai chụp tháp nước, cả thị trấn sẽ *mất ngủ*.",
+      "shots": [
+        {
+          "see": "Chiều tối, nhìn từ dưới lên tháp nước cao sừng sững, trời cam",
+          "cam": {
+            "on": "thap",
+            "size": "low",
+            "az": -90,
+            "move": "crane-up"
+          },
+          "light": "dusk"
+        },
+        {
+          "see": "Đêm, cả quảng trường đứng ngáp, mắt díp lại",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "orbit-r"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              14,
+              17.2
+            ],
+            "do": "stand",
+            "look": "cam",
+            "face": "sleepy",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới, mang theo cái *máy ảnh* của bố.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đi qua cổng thị trấn, tay cầm máy ảnh đen",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                4,
+                0
+              ],
+              "to": [
+                -3,
+                0
+              ],
+              "yaw": 180,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "may-anh"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tối đầu tiên, tháp nước dưới trăng *đẹp quá*.",
+      "shots": [
+        {
+          "see": "Đêm, tháp nước xanh sáng dưới trăng, Bi đứng quay lưng về phía máy ngước nhìn tháp",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -150,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6,
+                -11
+              ],
+              "yaw": 55,
+              "do": "look-up",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi giơ máy lên, bấm. *Tách*!",
+      "shots": [
+        {
+          "see": "Cận Bi giơ máy ảnh lên mắt, hướng lên tháp nước",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 20,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6,
+                -11
+              ],
+              "yaw": 55,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "may-anh"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Trên nóc tháp, có cái gì đó *mở mắt*.",
+      "shots": [
+        {
+          "see": "Đêm, cận nóc tháp nước nhọn đỏ: một con gà trống trắng mào đỏ giật mình đứng dậy",
+          "cam": {
+            "on": "ga",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "anim": {
+              "ga": "pop"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "*Ò ó o*!",
+      "shots": [
+        {
+          "see": "Con gà trống ngửa cổ gáy trên nóc tháp, máy rung",
+          "cam": {
+            "on": "ga",
+            "size": "close",
+            "az": -70,
+            "move": "shake"
+          },
+          "light": "night",
+          "props": {
+            "anim": {
+              "ga": "shake"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Đúng nửa đêm. Cả thị trấn *bật dậy*.",
+      "shots": [
+        {
+          "see": "Đêm, cả quảng trường người ra đứng ngơ ngác, mắt díp, nhìn lên tháp",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "pull"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              14,
+              17.2
+            ],
+            "do": "look-up",
+            "look": "thap",
+            "face": "sleepy",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm cầm loa chạy ra: *ai chụp*?",
+      "shots": [
+        {
+          "see": "Đêm, bác Lâm cầm loa chạy về phía máy, mặt cáu",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                2,
+                -4
+              ],
+              "to": [
+                4.6,
+                -8
+              ],
+              "yaw": -60,
+              "do": "run",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi giấu máy ảnh *ra sau lưng*.",
+      "shots": [
+        {
+          "see": "Cận Bi đứng cứng đơ, hai tay ra sau lưng, mặt toát mồ hôi",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -110,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6,
+                -11
+              ],
+              "yaw": -110,
+              "do": "stand",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Sáng ra, Na chỉ cho tôi *nóc tháp*.",
+      "shots": [
+        {
+          "see": "Sáng, Na áo mưa vàng chỉ tay lên nóc tháp, Bi đứng cạnh ngước nhìn",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -40,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                6.4,
+                -11.4
+              ],
+              "yaw": -50,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                8.8,
+                -12.4
+              ],
+              "yaw": -80,
+              "do": "look-up",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một con gà trống tên *Mào Đỏ*, ngủ trên mái nhọn.",
+      "shots": [
+        {
+          "see": "Cận con gà trống trắng mào đỏ nằm ngủ trên mái nhọn của tháp nước, trời xanh",
+          "cam": {
+            "on": "ga",
+            "size": "close",
+            "az": -110,
+            "move": "drift"
+          },
+          "props": {
+            "anim": {
+              "ga": "pulse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin đếm: Mào Đỏ gáy đúng giờ *ba nghìn* ngày liền.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng ghi GÀ GÁY ĐÚNG GIỜ, 3.650 NGÀY",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và bà Sáu ngày nào cũng mang *một nắm thóc* ra chân tháp.",
+      "shots": [
+        {
+          "see": "Bà Sáu tóc bạc đứng dưới chân tháp nước, cúi đầu chào lên nóc tháp",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "square",
+              "off": [
+                11.4,
+                -9.8
+              ],
+              "yaw": -70,
+              "do": "bow",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Đêm sau, một cô du khách lỡ *chụp* thêm một tấm.",
+      "shots": [
+        {
+          "see": "Đêm, cô du khách giơ điện thoại về phía tháp nước sáng đèn",
+          "cam": {
+            "on": "du-khach",
+            "size": "mid",
+            "az": 20,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "du-khach",
+              "extra": "young-woman",
+              "at": "square",
+              "off": [
+                4,
+                -10
+              ],
+              "yaw": 60,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "du-khach": "dien-thoai"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "*Ò ó o*. Ông bán phở dậy nấu phở lúc *hai giờ sáng*.",
+      "shots": [
+        {
+          "see": "Đêm, ông bán phở tạp dề trắng đứng ngủ gật bên nồi phở, đèn đường vàng",
+          "cam": {
+            "on": "ong-pho",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -70,
+              "do": "sleep-lean",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Sáng ra, cả xe buýt *ngủ gật* trên tay vịn.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá đỗ ở bến, nhìn ngang thấy hàng người đu tay vịn, mắt nhắm",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "props": {
+            "bus_riders": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bảng tin đổi số: *không ngày*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: số 3.650 NGÀY lật về 0 NGÀY",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_tick": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Ai cũng lườm tôi và cái *máy ảnh*.",
+      "shots": [
+        {
+          "see": "Bi ôm máy ảnh đứng giữa quảng trường, mọi người đứng quanh lườm",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -3,
+                -7
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "square",
+            "box": [
+              -14,
+              -5.2,
+              7,
+              -3.0
+            ],
+            "do": "stand",
+            "look": "bi",
+            "face": "angry",
+            "seed": 5
+          },
+          "props": {
+            "hold": {
+              "bi": "may-anh"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Chiều đó, bà Sáu gọi tôi ra *chân tháp*.",
+      "shots": [
+        {
+          "see": "Chiều cam: bà Sáu đứng dưới chân tháp nước vẫy Bi lại gần",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "square",
+              "off": [
+                11.4,
+                -9.8
+              ],
+              "yaw": -70,
+              "do": "wave",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                8.2,
+                -11.6
+              ],
+              "to": [
+                9.6,
+                -11.2
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bà kể: hồi bà còn trẻ, có một đêm *nước lên*.",
+      "shots": [
+        {
+          "see": "Cận bà Sáu kể chuyện, mắt nhìn xa, ánh chiều cam",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "square",
+              "off": [
+                11.4,
+                -9.8
+              ],
+              "yaw": -60,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cả thị trấn ngủ say. Chỉ con gà trên nóc tháp *còn thức*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng ánh vàng: tháp nước đứng một mình, con gà trống trắng trên nóc nhọn ngẩng đầu",
+          "cam": {
+            "on": "thap",
+            "size": "mid",
+            "az": -100,
+            "move": "crane-up"
+          },
+          "light": "flash"
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nó gáy vang, *gáy mãi*, gọi cả phố dậy.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: cận con gà trống ngửa cổ gáy trên nóc tháp",
+          "cam": {
+            "on": "ga",
+            "size": "close",
+            "az": -80,
+            "move": "shake"
+          },
+          "light": "flash",
+          "props": {
+            "anim": {
+              "ga": "shake"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Mọi người kịp *mang đồ* lên gác, không ai bị sao.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: dân phố ôm đồ đạc đi vội qua quảng trường, ngoái nhìn lên tháp",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -120,
+            "move": "orbit-l"
+          },
+          "light": "flash",
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              14,
+              17.2
+            ],
+            "do": "carry",
+            "look": "thap",
+            "face": "happy",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Mào Đỏ là *chắt* của con gà ấy.",
+      "shots": [
+        {
+          "see": "Cận con gà trống Mào Đỏ bây giờ ngủ trên nóc tháp dưới trời chiều",
+          "cam": {
+            "on": "ga",
+            "size": "close",
+            "az": -100,
+            "move": "push"
+          },
+          "light": "dusk"
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cả thị trấn *giữ giấc ngủ* cho nó.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: dòng đầu đổi thành NHỚ ĐÊM NƯỚC LÊN",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Cận Bi nhìn lên nóc tháp, mắt rưng rưng, ôm máy ảnh vào lòng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                9.6,
+                -11.2
+              ],
+              "yaw": -80,
+              "do": "hold",
+              "face": "cry"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "may-anh"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Sáng sớm hôm sau, tôi lại *giơ máy ảnh*.",
+      "shots": [
+        {
+          "see": "Rạng sáng trời cam, nhìn qua vai Bi: Bi giơ máy ảnh về phía tháp nước, cả thị trấn đứng chen dưới chân tháp",
+          "cam": {
+            "on": "bi",
+            "size": "ots",
+            "az": -117,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6,
+                -14
+              ],
+              "yaw": 63,
+              "do": "hold-high",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 12,
+            "place": "square",
+            "box": [
+              2,
+              -11.5,
+              18,
+              -8.8
+            ],
+            "do": "stand",
+            "look": "cam",
+            "face": "happy",
+            "seed": 7
+          },
+          "props": {
+            "hold": {
+              "bi": "may-anh"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đúng lúc Mào Đỏ gáy, *tách*!",
+      "shots": [
+        {
+          "see": "Cận con gà trống gáy trên nóc tháp, trời rạng sáng",
+          "cam": {
+            "on": "ga",
+            "size": "close",
+            "az": -90,
+            "move": "shake"
+          },
+          "light": "dusk",
+          "props": {
+            "anim": {
+              "ga": "shake"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0
+            },
+            {
+              "kind": "clack",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cả thị trấn đứng dưới tháp, *cười vào máy*.",
+      "shots": [
+        {
+          "see": "Cả thị trấn đứng chen dưới chân tháp nước cười giơ tay, bồn nước đổi chữ thành CẢM ƠN MÀO ĐỎ",
+          "cam": {
+            "on": "thap",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                8.8,
+                -9.4
+              ],
+              "yaw": -90,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "square",
+              "off": [
+                11.4,
+                -9.4
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "box": [
+              2,
+              -12.6,
+              18,
+              -10.6
+            ],
+            "do": "wave",
+            "look": "cam",
+            "face": "happy",
+            "seed": 8
+          },
+          "props": {
+            "text": {
+              "thap": "CẢM ƠN MÀO ĐỎ"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tấm ảnh *đầu tiên* của tháp nước, treo trên bảng tin.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng ghi ẢNH ĐẦU TIÊN, dòng dưới MÀO ĐỎ",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board": {
+              "head": "ẢNH ĐẦU TIÊN",
+              "count": "MÀO ĐỎ"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, và nhớ chụp *ban ngày*.",
+      "shots": [
+        {
+          "see": "Na và Bi đứng trước tháp nước giơ tay vẫy, Bi cầm máy ảnh",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                8.8,
+                -9.6
+              ],
+              "yaw": -80,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                11.2,
+                -9.8
+              ],
+              "yaw": -80,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "may-anh"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, chỉ được chụp tháp nước lúc *gà gáy*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Tháp nước xanh giữa quảng trường nắng giống khung đầu, giờ người đi qua ngẩng lên vẫy, con gà trên nóc",
+          "cam": {
+            "on": "thap",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 6,
+            "place": "square",
+            "box": [
+              2,
+              -11.5,
+              18,
+              -8.8
+            ],
+            "do": "wave",
+            "look": "cam",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "text": {
+              "thap": "CẢM ƠN MÀO ĐỎ"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM CHỤP"
+    },
+    {
+      "line": 12,
+      "text": "Ò Ó O!"
+    },
+    {
+      "line": 34,
+      "text": "TẤM ẢNH ĐẦU TIÊN"
+    }
+  ],
+  "different": "Cái giá có thật và buồn cười (cả phố mất ngủ vì một con gà), cú lật là một chú gà anh hùng chứ không phải lời hứa của người, và cách giải là chụp đúng lúc thay vì không chụp."
+}

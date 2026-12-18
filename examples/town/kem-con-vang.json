@@ -1,0 +1,1358 @@
+{
+  "name": "kem-con-vang",
+  "title": "Thị trấn CẤM ĂN KEM trước mặt một con chó",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM ĂN KEM TRƯỚC CHÓ",
+  "premise": "Ở thị trấn Gạch Hồng không ai được ăn kem trước mặt con Vàng nhà ông Ba, vì nó thích kem mà không được ăn.",
+  "town": {
+    "rule": "Cấm ăn kem trước mặt chó nhà ông Ba.",
+    "frame": "Trước quầy kem quán cà phê, con chó vàng ngồi nhìn, mọi người cầm kem đều quay lưng lại với nó, biển CẤM ĂN KEM dưới loa.",
+    "gags": [
+      "trẻ con ăn kem phải quay mặt vào tường",
+      "người lớn nấp sau quầy ăn kem, chỉ lộ cái đầu",
+      "ông Ba dắt chó đi qua là cả phố vội lau miệng",
+      "quán cà phê bán kem bằng cửa sau",
+      "cả phố có tiếng huýt sáo riêng báo con Vàng tới"
+    ],
+    "exception": "Bi mới chuyển tới, trời nóng, mua que kem ăn ngay giữa phố.",
+    "cost": "Ai ăn kem trước mặt con Vàng, nó sẽ đi theo người đó cả ngày với đôi mắt buồn nhất thị trấn.",
+    "reveal": "Con Vàng thích kem nhất đời nhưng chú thú y dặn chó ăn kem dễ đau bụng; cả thị trấn giấu kem cho nó đỡ thèm, và ba ngày nữa là sinh nhật nó.",
+    "resolve": "Bi và Na hỏi chú thú y, làm một xô kem chuối riêng cho chó; sinh nhật Vàng, cả thị trấn ăn kem ngay trước mặt nó, còn nó ăn phần của mình.",
+    "seeds": [
+      {
+        "id": "quay-kem",
+        "plant": 12,
+        "pay": 20,
+        "what": "con Vàng ngồi trước quầy kem mà không bao giờ xin = thích kem nhất đời"
+      },
+      {
+        "id": "so-thu-y",
+        "plant": 13,
+        "pay": 21,
+        "what": "ông Ba đọc đi đọc lại cuốn sổ của chú thú y = chó ăn kem dễ đau bụng"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 14,
+        "pay": 23,
+        "what": "bảng tin đếm ngược còn ba ngày = sinh nhật Vàng"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu làm bánh sinh nhật cho thú cưng nhà bạn, bạn sẽ làm vị gì?",
+    "sign": "CẤM ĂN KEM",
+    "board": {
+      "head": "CÒN",
+      "count": "3 NGÀY",
+      "reveal": "SINH NHẬT VÀNG",
+      "tick": [
+        "4 NGÀY",
+        "3 NGÀY"
+      ],
+      "spin": {
+        "from": 3,
+        "to": 0,
+        "suffix": " NGÀY"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "vang",
+        "kind": "dog",
+        "at": "cafe",
+        "off": [
+          2.6,
+          -0.6
+        ],
+        "yaw": 180,
+        "scale": 1.3,
+        "color": [
+          0.88,
+          0.66,
+          0.32
+        ],
+        "color2": [
+          0.98,
+          0.9,
+          0.75
+        ]
+      },
+      {
+        "id": "vang-nha",
+        "kind": "dog",
+        "at": "steps",
+        "off": [
+          2.0,
+          4.0
+        ],
+        "yaw": -37,
+        "scale": 1.3,
+        "color": [
+          0.88,
+          0.66,
+          0.32
+        ],
+        "color2": [
+          0.98,
+          0.9,
+          0.75
+        ],
+        "hidden": true
+      },
+      {
+        "id": "kem",
+        "kind": "icecream",
+        "at": "cafe",
+        "off": [
+          0,
+          3
+        ],
+        "color": [
+          0.98,
+          0.7,
+          0.8
+        ],
+        "scale": 1.4,
+        "hidden": true
+      },
+      {
+        "id": "kem-2",
+        "kind": "icecream",
+        "at": "cafe",
+        "off": [
+          0,
+          3
+        ],
+        "color": [
+          0.6,
+          0.85,
+          0.98
+        ],
+        "scale": 1.4,
+        "hidden": true
+      },
+      {
+        "id": "xo",
+        "kind": "bucket",
+        "at": "cafe",
+        "off": [
+          2.6,
+          1.3
+        ],
+        "z": 1.15,
+        "scale": 1.2,
+        "color": [
+          0.25,
+          0.55,
+          0.9
+        ],
+        "hidden": true
+      },
+      {
+        "id": "so",
+        "kind": "book",
+        "at": "cafe",
+        "off": [
+          0,
+          3
+        ],
+        "color": [
+          0.3,
+          0.7,
+          0.55
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, cấm ăn kem trước mặt *con Vàng* nhà ông Ba.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Trước quầy kem quán cà phê, con chó lông vàng ngồi nhìn, mấy người đứng quay lưng lại phía nó, tay che miệng lén ăn, mặt tinh nghịch",
+          "cam": {
+            "on": "vang",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 5,
+            "place": "cafe",
+            "box": [
+              -5,
+              2,
+              -1,
+              5
+            ],
+            "look": [
+              26,
+              0
+            ],
+            "do": "cover",
+            "face": "sly",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển CẤM ĂN KEM treo dưới hai phễu loa, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Trẻ con ăn kem phải *quay mặt* vào tường.",
+      "shots": [
+        {
+          "see": "Một cậu bé áo trắng đứng quay mặt sát vào tường nhà, tay cầm que kem hồng",
+          "cam": {
+            "on": "be-trai",
+            "size": "mid",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "be-trai",
+              "extra": "boy",
+              "at": "shop",
+              "off": [
+                -4,
+                4.2
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "be-trai": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Người lớn thì nấp *sau quầy*, chỉ lộ cái đầu.",
+      "shots": [
+        {
+          "see": "Một cô tóc dài nấp sau quầy gỗ quán cà phê, chỉ lộ nửa người, tay che miệng, mắt liếc ngang",
+          "cam": {
+            "on": "co-toc-dai",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-toc-dai",
+              "extra": "young-woman",
+              "at": "cafe",
+              "off": [
+                3.2,
+                -3.8
+              ],
+              "yaw": 90,
+              "do": "cover",
+              "face": "sly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông Ba dắt chó đi qua, cả phố vội *lau miệng*.",
+      "shots": [
+        {
+          "see": "Ông Ba tóc bạc đeo kính dắt con chó vàng đi về phía máy, bên đường mấy người vội đưa tay lau miệng",
+          "cam": {
+            "on": "ong-ba",
+            "size": "mid",
+            "az": 90,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "ong-ba",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.58,
+                  0.38
+                ],
+                "pants": [
+                  0.3,
+                  0.25,
+                  0.2
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                1.2,
+                -0.4
+              ],
+              "to": [
+                1.2,
+                2.2
+              ],
+              "yaw": 90,
+              "do": "walk",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "cafe",
+            "box": [
+              -6,
+              1,
+              -2,
+              5
+            ],
+            "look": "vang",
+            "do": "wipe",
+            "face": "sweat",
+            "seed": 2
+          },
+          "props": {
+            "move": {
+              "vang": [
+                0,
+                2.6
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai lỡ ăn kem trước mặt nó, con Vàng sẽ *đi theo* cả ngày.",
+      "shots": [
+        {
+          "see": "Một chú áo cam cầm que kem đi chéo qua khung, con chó vàng lẽo đẽo theo sau, nhìn từ bên cạnh",
+          "cam": {
+            "on": "chu-cam",
+            "size": "mid",
+            "az": 40,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "chu-cam",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.6,
+                  0.3
+                ],
+                "pants": [
+                  0.25,
+                  0.28,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                2.6,
+                1.6
+              ],
+              "to": [
+                2.6,
+                4.6
+              ],
+              "yaw": 70,
+              "do": "hold",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-cam": "kem"
+            },
+            "move": {
+              "vang": [
+                0,
+                2.4
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Với đôi mắt *buồn nhất* thị trấn.",
+      "shots": [
+        {
+          "see": "Cận mặt con chó vàng ngước nhìn lên, tai cụp xuống",
+          "cam": {
+            "on": "vang",
+            "size": "close",
+            "az": 90,
+            "move": "push",
+            "h": 2.4,
+            "aimz": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Hôm mới tới, trời nóng, tôi mua *một que kem*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đứng cạnh quán cà phê, cầm que kem hồng, cười tít mắt",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                0.8,
+                1.6
+              ],
+              "yaw": 60,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Vừa liếm một cái, tôi thấy *con Vàng*.",
+      "shots": [
+        {
+          "see": "Cận Bi ngừng tay, mắt tròn xoe nhìn xuống",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                0.8,
+                1.6
+              ],
+              "yaw": 60,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "kem"
+            }
+          }
+        },
+        {
+          "see": "Con chó vàng ngồi ngay trước quầy kem, ngước nhìn lên chằm chằm",
+          "cam": {
+            "on": "vang",
+            "size": "close",
+            "az": 60,
+            "move": "push",
+            "h": 2.4,
+            "aimz": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Nó đi theo tôi về *tận nhà*.",
+      "shots": [
+        {
+          "see": "Bi cầm que kem đứng trước bậc thềm nhà, mặt hốt hoảng: con chó vàng đã đứng ngay trước mặt cậu, ngước nhìn",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0.6,
+                2.2
+              ],
+              "yaw": 100,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "kem"
+            },
+            "show": [
+              "vang-nha"
+            ],
+            "hide": [
+              "vang"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Rồi ngồi trước bậc thềm, nhìn tôi *tới tối*.",
+      "shots": [
+        {
+          "see": "Chiều tà, con chó vàng ngồi quay lưng về phía máy, nhìn Bi đứng trước bậc thềm, mặt Bi khổ sở",
+          "cam": {
+            "on": "vang-nha",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0.6,
+                2.2
+              ],
+              "yaw": 90,
+              "do": "stand",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "show": [
+              "vang-nha"
+            ],
+            "hide": [
+              "vang"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng tôi để ý *ba điều* lạ.",
+      "shots": [
+        {
+          "see": "Bi đứng ở mép quảng trường, tay chống cằm nghĩ ngợi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 30,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -14,
+                6
+              ],
+              "yaw": 30,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Con Vàng ngày nào cũng ngồi trước quầy kem, mà *không bao giờ* xin.",
+      "shots": [
+        {
+          "see": "Con chó vàng ngồi ngoan ngay trước quầy kem quán cà phê, không sủa, không xin, khách đi ngang",
+          "cam": {
+            "on": "vang",
+            "size": "mid",
+            "az": 60,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 3,
+            "place": "cafe",
+            "box": [
+              -6,
+              2,
+              -3,
+              5
+            ],
+            "look": "cam",
+            "do": "walk",
+            "face": "calm",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ông Ba đọc đi đọc lại một cuốn sổ của *chú thú y*.",
+      "shots": [
+        {
+          "see": "Ông Ba đeo kính cầm cuốn sổ xanh lá, chăm chú đọc, cạnh quán cà phê",
+          "cam": {
+            "on": "ong-ba",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-ba",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.58,
+                  0.38
+                ],
+                "pants": [
+                  0.3,
+                  0.25,
+                  0.2
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                -1.4,
+                2
+              ],
+              "yaw": 60,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-ba": "so"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và bảng tin đếm ngược: *còn ba ngày*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: chữ CÒN, bên dưới số đỏ 4 NGÀY đổi thành 3 NGÀY",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_tick": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ Sáu, cô Tư lén ăn kem *sau quầy*.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá nấp sau quầy gỗ quán cà phê, lén cầm que kem, mặt tinh nghịch",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "cafe",
+              "off": [
+                3.2,
+                -3.8
+              ],
+              "yaw": 90,
+              "do": "hold-high",
+              "face": "sly"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Con Vàng *thấy*.",
+      "shots": [
+        {
+          "see": "Cận con chó vàng quay đầu về phía quầy, đứng im",
+          "cam": {
+            "on": "vang",
+            "size": "close",
+            "az": 30,
+            "move": "push",
+            "h": 2.4,
+            "aimz": 1.4
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Nó ngồi nhìn cô Tư suốt *buổi chiều*.",
+      "shots": [
+        {
+          "see": "Chiều tà, con chó vàng ngồi trước quầy, sau quầy cô Tư cầm que kem mặt toát mồ hôi",
+          "cam": {
+            "on": "vang",
+            "size": "mid",
+            "az": 60,
+            "move": "drift"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "cafe",
+              "off": [
+                3.2,
+                -3.8
+              ],
+              "yaw": 110,
+              "do": "hold",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cô Tư không bán được gì, cứ đứng *xin lỗi* con Vàng.",
+      "shots": [
+        {
+          "see": "Chiều tà, cô Tư đứng trước con chó vàng cúi đầu xin lỗi, con chó vẫn nhìn cô",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": 0,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "cafe",
+              "off": [
+                1.4,
+                1.4
+              ],
+              "yaw": -30,
+              "do": "bow",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, ông Ba kể cho tôi nghe.",
+      "shots": [
+        {
+          "see": "Ban đêm cạnh quán cà phê, ông Ba đứng cạnh quán cà phê kể chuyện cho Bi nghe, đèn đường vàng",
+          "cam": {
+            "on": "ong-ba",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-ba",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.58,
+                  0.38
+                ],
+                "pants": [
+                  0.3,
+                  0.25,
+                  0.2
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                0.6,
+                1.4
+              ],
+              "yaw": 130,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                -1.6,
+                2.6
+              ],
+              "yaw": 20,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Con Vàng thích kem *nhất đời*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: con chó vàng nhún nhảy trước quầy kem, nhìn quầy háo hức",
+          "cam": {
+            "on": "vang",
+            "size": "close",
+            "az": 60,
+            "move": "push",
+            "h": 2.4,
+            "aimz": 1.4
+          },
+          "light": "flash",
+          "props": {
+            "anim": {
+              "vang": "bob"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nhưng chú thú y dặn: chó ăn kem dễ *đau bụng*.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận ông Ba giơ cuốn sổ xanh lá của chú thú y, mặt nghiêm",
+          "cam": {
+            "on": "ong-ba",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-ba",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.58,
+                  0.38
+                ],
+                "pants": [
+                  0.3,
+                  0.25,
+                  0.2
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                0.6,
+                1.4
+              ],
+              "yaw": 90,
+              "do": "hold-high",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-ba": "so"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cả thị trấn không ăn kem trước mặt nó, cho nó *đỡ thèm*.",
+      "shots": [
+        {
+          "see": "Ban ngày trước quán cà phê, mọi người cầm kem lặng lẽ quay lưng lại con chó vàng, ai cũng thương nó",
+          "cam": {
+            "on": "vang",
+            "size": "mid",
+            "az": 90,
+            "move": "orbit-l"
+          },
+          "crowd": {
+            "n": 6,
+            "place": "cafe",
+            "box": [
+              -6,
+              2,
+              -1,
+              5
+            ],
+            "look": [
+              24,
+              2
+            ],
+            "do": "cover",
+            "face": "sad",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Ba ngày nữa là *sinh nhật* con Vàng.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng, dòng đầu giờ mới đổi thành SINH NHẬT VÀNG, bên dưới 3 NGÀY",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Ông Ba buồn: sinh nhật mà nó chẳng có gì *ngon*.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận ông Ba đeo kính nhìn xuống con chó, mặt buồn",
+          "cam": {
+            "on": "ong-ba",
+            "size": "close",
+            "az": 90,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-ba",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.58,
+                  0.38
+                ],
+                "pants": [
+                  0.3,
+                  0.25,
+                  0.2
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                0.6,
+                1.4
+              ],
+              "yaw": 70,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi với Na hỏi chú thú y, làm một xô *kem riêng cho chó*.",
+      "shots": [
+        {
+          "see": "Trước bậc thềm nhà Bi, Bi xách cái xô xanh, Na áo mưa vàng đứng cạnh gật đầu",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                1.6,
+                2.6
+              ],
+              "yaw": 110,
+              "do": "nod",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "xo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chuối nghiền, đông đá, không sữa, *không đường*.",
+      "shots": [
+        {
+          "see": "Cận Na giơ cao cái xô xanh, cười khoe",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                1.6,
+                2.6
+              ],
+              "yaw": 100,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "na": "xo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Sinh nhật Vàng, cả thị trấn ăn kem, *ngay trước mặt nó*.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê, mọi người quay mặt về phía con chó vàng, tay che miệng ăn kem, cười tươi; Bi cầm kem hồng, Na cầm kem xanh",
+          "cam": {
+            "on": [
+              27,
+              -12.2
+            ],
+            "size": "mid",
+            "az": 40,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                -1.2,
+                2.6
+              ],
+              "yaw": 30,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "cafe",
+              "off": [
+                0.6,
+                3.4
+              ],
+              "yaw": 40,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "cafe",
+            "box": [
+              -8,
+              0,
+              -4,
+              4
+            ],
+            "look": "vang",
+            "do": "cover",
+            "face": "happy",
+            "seed": 5
+          },
+          "props": {
+            "hold": {
+              "bi": "kem",
+              "na": "kem-2"
+            },
+            "show": [
+              "xo"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Còn con Vàng ăn phần của nó, *vẫy đuôi* tít.",
+      "shots": [
+        {
+          "see": "Cận con chó vàng nhún nhảy bên cái xô xanh đặt trước mặt",
+          "cam": {
+            "on": "vang",
+            "size": "close",
+            "az": 60,
+            "move": "push",
+            "h": 2.6,
+            "aimz": 1.2
+          },
+          "props": {
+            "show": [
+              "xo"
+            ],
+            "anim": {
+              "vang": "bob"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, giờ ăn kem là phải *mời con Vàng*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Trước quầy kem giống khung đầu, nhưng giờ mọi người đứng quay về phía con chó vàng, cầm kem cười, cái xô xanh đặt trước mặt nó",
+          "cam": {
+            "on": "vang",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-ba",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.58,
+                  0.38
+                ],
+                "pants": [
+                  0.3,
+                  0.25,
+                  0.2
+                ],
+                "hair": [
+                  0.8,
+                  0.8,
+                  0.8
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                5,
+                0.6
+              ],
+              "yaw": 135,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "cafe",
+            "box": [
+              -5,
+              -2,
+              -1,
+              3
+            ],
+            "look": "vang",
+            "do": "cover",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "show": [
+              "xo"
+            ],
+            "anim": {
+              "vang": "bob"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM ĂN KEM"
+    },
+    {
+      "line": 6,
+      "text": "ĐÔI MẮT BUỒN NHẤT"
+    },
+    {
+      "line": 28,
+      "text": "KEM CỦA VÀNG"
+    }
+  ],
+  "different": "Không phải luật cấm vì chó dữ: con chó hiền nhất phố được cả thị trấn giữ ý, và lời giải là làm kem riêng cho nó đúng cách để được ăn kem trước mặt nó."
+}

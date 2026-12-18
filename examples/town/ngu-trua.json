@@ -1,0 +1,1256 @@
+{
+  "name": "ngu-trua",
+  "title": "Thị trấn ngủ trưa ĐÚNG 20 PHÚT, phút thứ 21 cả phố rung",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "NGỦ 20 PHÚT",
+  "premise": "Gạch Hồng không ai ngủ trưa quá 20 phút, vì ngủ quá 20 phút bác Lâm sẽ ngáy rung cả phố; cả phố đặt luật cho tất cả để bác Lâm khỏi ngại.",
+  "town": {
+    "rule": "Không ai được ngủ trưa quá 20 phút.",
+    "frame": "Quảng trường giữa trưa ai cũng đứng ngủ gật, chuông đồng chờ reo, biển NGỦ TRƯA 20 PHÚT.",
+    "gags": [
+      "cả phố ngủ trưa đúng giờ như nhau",
+      "chuông quảng trường reo đúng phút thứ 20",
+      "cả phố bật dậy cùng một lúc",
+      "học sinh đang gục trên bàn bật dậy đọc bài tiếp",
+      "con mèo nhà cô Tư cũng chỉ ngủ 20 phút",
+      "bác Lâm không ngủ, ngồi canh chuông"
+    ],
+    "exception": "Bi mới tới, ngồi trên bậc thềm ngủ quên 25 phút.",
+    "cost": "Ngủ quá 20 phút thì cả thị trấn rung rinh.",
+    "reveal": "Tiếng rung là tiếng ngáy của bác Lâm; cả phố đặt luật cho tất cả để bác khỏi ngại, nên ba mươi năm bác chưa ngủ trưa cho đã.",
+    "resolve": "Cả phố thức, giữ chai lọ, ôm mèo, để bác Lâm ngủ quá 20 phút, điều bị cấm, ngủ một mạch hai tiếng.",
+    "seeds": [
+      {
+        "id": "khong-rung",
+        "plant": 11,
+        "pay": 22,
+        "what": "Bi ngủ quá 25 phút mà chẳng có gì rung"
+      },
+      {
+        "id": "canh",
+        "plant": 13,
+        "pay": 26,
+        "what": "bác Lâm không bao giờ ngủ trưa, ngồi canh chuông"
+      },
+      {
+        "id": "dip",
+        "plant": 14,
+        "pay": 26,
+        "what": "mắt bác Lâm lúc nào cũng díp lại"
+      },
+      {
+        "id": "bang",
+        "plant": 15,
+        "pay": 25,
+        "what": "bảng tin ghi ngủ trưa 20 phút"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nhà bạn ai ngáy to nhất? Kể nhỏ thôi nhé.",
+    "stools": false,
+    "sign": "NGỦ TRƯA 20 PHÚT",
+    "board": {
+      "head": "GIỜ NGỦ TRƯA",
+      "count": "20 PHÚT",
+      "reveal": "ĐỂ BÁC LÂM KHỎI NGẠI",
+      "tick": [
+        "19 PHÚT",
+        "20 PHÚT"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 20,
+        "suffix": " PHÚT"
+      }
+    },
+    "things": [
+      {
+        "id": "chuong",
+        "kind": "bell",
+        "at": "square",
+        "off": [
+          -13,
+          5
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "thung",
+        "kind": "crate",
+        "at": "square",
+        "off": [
+          -9.5,
+          4
+        ]
+      },
+      {
+        "id": "ban",
+        "kind": "table",
+        "at": "cafe",
+        "off": [
+          -3,
+          4.5
+        ]
+      },
+      {
+        "id": "chai-1",
+        "kind": "bottle",
+        "at": "cafe",
+        "off": [
+          -3.6,
+          4.5
+        ],
+        "z": 1.33,
+        "scale": 1.3
+      },
+      {
+        "id": "chai-2",
+        "kind": "bottle",
+        "at": "cafe",
+        "off": [
+          -2.4,
+          4.6
+        ],
+        "z": 1.33,
+        "scale": 1.3,
+        "color": [
+          0.95,
+          0.6,
+          0.3
+        ]
+      },
+      {
+        "id": "meo",
+        "kind": "cat",
+        "at": "shop",
+        "off": [
+          -2.5,
+          1.5
+        ],
+        "z": 2.8,
+        "yaw": 0
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, không ai được ngủ trưa *quá 20 phút*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Quảng trường giữa trưa: cả phố đứng ngủ gật quanh cây đa, mắt nhắm, cái chuông đồng đứng im bên trái",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -100,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 26,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "sleep-lean",
+            "face": "sleepy",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển trắng dưới hai phễu loa phường: chữ đỏ NGỦ TRƯA 20 PHÚT",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Trưa đến là cả phố ngủ, *đúng giờ* như nhau.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê dù sọc cam: bốn người đứng ngủ gật, đầu nghiêng một bên",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 4,
+            "place": "cafe",
+            "box": [
+              1,
+              4.5,
+              7,
+              8
+            ],
+            "do": "sleep-lean",
+            "face": "sleepy",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Phút thứ 20, chuông giữa quảng trường *reo vang*.",
+      "shots": [
+        {
+          "see": "Cận cái chuông đồng trên giá gỗ đung đưa, kêu vang",
+          "cam": {
+            "on": "chuong",
+            "size": "close",
+            "az": -90,
+            "move": "shake"
+          },
+          "props": {
+            "anim": {
+              "chuong": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.1
+            },
+            {
+              "kind": "ding",
+              "at": 0.7
+            },
+            {
+              "kind": "ding",
+              "at": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Cả phố *bật dậy* cùng lúc.",
+      "shots": [
+        {
+          "see": "Quảng trường: cả đám đông bật dậy, hai tay giơ lên, mắt mở to",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 26,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "shock",
+            "face": "shock",
+            "seed": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh đang gục trên bàn, cũng bật dậy *đọc bài* tiếp.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: các bạn nhỏ đứng sau bàn cao, mắt mở to tỉnh táo",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "chin",
+            "face": "happy",
+            "seed": 3,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Đến con mèo nhà cô Tư cũng chỉ ngủ *20 phút*.",
+      "shots": [
+        {
+          "see": "Cận con mèo cam nằm trên chồng thùng hàng trước tiệm tạp hoá",
+          "cam": {
+            "on": "meo",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "meo": "pulse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: ngủ quá 20 phút, cả thị trấn sẽ *rung rinh*.",
+      "shots": [
+        {
+          "see": "Cận hai phễu loa phường, khung rung mạnh",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          }
+        },
+        {
+          "see": "Quảng trường rung lắc: đám đông giơ tay giữ thăng bằng, mặt hoảng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "shake"
+          },
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "freeze",
+            "face": "scared",
+            "seed": 4
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.1
+            },
+            {
+              "kind": "crumble",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới đúng giờ trưa, cả phố *đang ngủ*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đi giữa quảng trường, quanh Bi ai cũng đứng ngủ gật",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 160,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -15,
+                2
+              ],
+              "to": [
+                -19,
+                3
+              ],
+              "yaw": 165,
+              "do": "walk",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 7,
+            "place": "square",
+            "box": [
+              -24,
+              -9,
+              -12,
+              -2
+            ],
+            "do": "sleep-lean",
+            "face": "sleepy",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi ngồi xuống bậc thềm, rồi *ngủ quên*.",
+      "shots": [
+        {
+          "see": "Bi ngồi trên bậc thềm nhà ống xanh ngọc, mắt nhắm ngủ ngon",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na lay tôi dậy: Hai mươi lăm phút rồi! Cậu *gan thật*!",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng kéo tay Bi đang ngồi ngái ngủ trên bậc thềm, Na mặt hoảng",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 75,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sleepy"
+            },
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                -2.0,
+                1.9
+              ],
+              "yaw": 20,
+              "do": "pull",
+              "face": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Hai mươi lăm phút. Mà chẳng có gì *rung* cả.",
+      "shots": [
+        {
+          "see": "Quảng trường yên bình, mọi người đứng nói chuyện bình thường, không có gì rung",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -150,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "face": "calm",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Lạ thật. Tôi để ý *ba điều*.",
+      "shots": [
+        {
+          "see": "Cận Bi đưa tay lên cằm suy nghĩ, balo cam sau lưng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                1.5,
+                3
+              ],
+              "yaw": 100,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một: bác Lâm không bao giờ ngủ trưa, bác ngồi *canh chuông*.",
+      "shots": [
+        {
+          "see": "Bác Lâm tóc bạc ngồi trên thùng gỗ cạnh cái chuông đồng, tay cầm loa, mắt mở",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -80,
+              "do": "sit",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Hai: mắt bác lúc nào cũng *díp lại*.",
+      "shots": [
+        {
+          "see": "Cận mặt bác Lâm, mắt lim dim buồn ngủ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ba: bảng tin ghi to: ngủ trưa, *20 phút*.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng GIỜ NGỦ TRƯA, số đỏ nhảy từ 19 PHÚT sang 20 PHÚT",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_tick": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ Bảy, cái chuông bị *kẹt*.",
+      "shots": [
+        {
+          "see": "Cận cái chuông đồng đứng im, không đung đưa",
+          "cam": {
+            "on": "chuong",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố ngủ quá giờ, kể cả *bác Lâm*.",
+      "shots": [
+        {
+          "see": "Bác Lâm ngồi ngủ trên thùng gỗ cạnh chuông, phía sau mấy người đứng ngủ gật",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "square",
+            "box": [
+              -10,
+              7,
+              -4,
+              12
+            ],
+            "do": "sleep-lean",
+            "face": "sleepy",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Phút thứ 21, mặt đất bắt đầu *rung*.",
+      "shots": [
+        {
+          "see": "Cận cái bàn gỗ trước quán cà phê, hai chai nước trên bàn rung lắc",
+          "cam": {
+            "on": "ban",
+            "size": "close",
+            "az": 90,
+            "move": "shake"
+          },
+          "props": {
+            "anim": {
+              "chai-1": "shake",
+              "chai-2": "shake"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.1
+            },
+            {
+              "kind": "thud",
+              "at": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chai lọ nhảy múa, hàng cô Tư *lăn khắp phố*.",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá: hàng hoá lăn xuống phố, cô Tư giơ hai tay hốt hoảng",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -50,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -2,
+                -6
+              ],
+              "yaw": -50,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "spill": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố choàng dậy, *ngơ ngác*.",
+      "shots": [
+        {
+          "see": "Quảng trường rung: đám đông choàng tỉnh, giơ hai tay, mặt ngơ ngác",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 100,
+            "move": "shake"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "shock",
+            "face": "shock",
+            "seed": 8
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tôi lần theo tiếng rung, tới *gốc đa*.",
+      "shots": [
+        {
+          "see": "Bi đi về phía gốc cây đa, khung rung từng nhịp",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 150,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -15,
+                -6
+              ],
+              "to": [
+                -12.5,
+                -2.7
+              ],
+              "yaw": 53,
+              "do": "walk",
+              "face": "scared"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.2
+            },
+            {
+              "kind": "thud",
+              "at": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác Lâm đang ngủ, và *ngáy*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm ngồi ngủ trên thùng gỗ, miệng há, khung rung theo tiếng ngáy",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.2
+            },
+            {
+              "kind": "thud",
+              "at": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Mỗi tiếng ngáy, cả phố *rung một cái*.",
+      "shots": [
+        {
+          "see": "Từ trên cao: quảng trường rung, đám đông đứng quanh nhìn về phía bác Lâm ngồi ngủ cạnh chuông",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -120,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ],
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "freeze",
+            "look": "bac-lam",
+            "face": "shock",
+            "seed": 9
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cô Tư thì thầm: Ba mươi năm rồi, bác ngáy *to nhất* vùng.",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá cúi xuống, che miệng nói nhỏ với Bi, Bi tròn mắt",
+          "cam": {
+            "on": "square",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -15.56,
+                -4.22
+              ],
+              "yaw": 160,
+              "do": "cover",
+              "face": "sly"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -16.44,
+                -1.78
+              ],
+              "yaw": 240,
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cả phố đặt luật cho tất cả, để bác Lâm *khỏi ngại*.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành ĐỂ BÁC LÂM KHỎI NGẠI",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Đám đông quanh cây đa nhìn về phía máy, hai tay che miệng, mắt cười hiền",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 160,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "cover",
+            "face": "happy",
+            "seed": 10
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn bác, ba mươi năm chưa ngủ trưa *cho đã* lần nào.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm ngồi trên thùng gỗ, dụi mắt, cười buồn",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -80,
+              "do": "sit",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi rủ cả phố: hôm nay mình *thức*, để bác ngủ.",
+      "shots": [
+        {
+          "see": "Bi đứng trước đám đông giơ tay chỉ, mọi người gật đầu cười",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -17,
+                -4
+              ],
+              "yaw": 200,
+              "do": "point",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "square",
+            "box": [
+              -14,
+              -8,
+              -8,
+              2
+            ],
+            "do": "nod",
+            "look": "bi",
+            "face": "happy",
+            "seed": 11
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Người giữ chai lọ, người *ôm mèo*.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê: Na và Bi mỗi người giữ một chai nước, cô Tư ôm con mèo cam, cả ba cười",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "cafe",
+              "off": [
+                0.6,
+                7.0
+              ],
+              "yaw": 105,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                -2.0,
+                7.5
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "cafe",
+              "off": [
+                -4.6,
+                7.0
+              ],
+              "yaw": 75,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "na": "chai-1",
+              "bi": "chai-2",
+              "co-tu": "meo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác Lâm ngủ một mạch *hai tiếng*.",
+      "shots": [
+        {
+          "see": "Bác Lâm ngồi ngủ ngon trên thùng gỗ cạnh chuông, mọi người rón rén quanh bác, cười",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -70,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "square",
+            "box": [
+              -10,
+              7,
+              -4,
+              12
+            ],
+            "do": "tiptoe",
+            "look": "bac-lam",
+            "face": "happy",
+            "seed": 12
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Phố rung suốt buổi chiều, mà ai cũng *cười*.",
+      "shots": [
+        {
+          "see": "Hoàng hôn nhìn rộng quảng trường: đám đông cười ngặt nghẽo, khung rung nhẹ",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "shake"
+          },
+          "light": "dusk",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "laugh",
+            "face": "happy",
+            "seed": 13
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác dậy, vươn vai: Lâu lắm rồi mới *ngủ ngon* thế!",
+      "shots": [
+        {
+          "see": "Hoàng hôn, bác Lâm đứng cạnh thùng gỗ giơ hai tay vươn vai, cười tít mắt",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                -1.6
+              ],
+              "yaw": -80,
+              "do": "shock",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, chỉ bác Lâm được ngủ *quá 20 phút*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Như khung mở đầu: quảng trường giữa trưa, cả phố đứng thức nhìn về phía máy, chỉ bác Lâm ngồi ngủ ngon cạnh cái chuông đồng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "thung",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ],
+          "crowd": {
+            "n": 26,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "face": "happy",
+            "seed": 1
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "NGỦ 20 PHÚT"
+    },
+    {
+      "line": 22,
+      "text": "AI NGÁY?"
+    },
+    {
+      "line": 29,
+      "text": "NGỦ 2 TIẾNG!"
+    }
+  ],
+  "different": "Luật giới hạn giấc ngủ hoá ra là cả phố cùng chịu chung để một người khỏi ngại; cú lật là tiếng ngáy, cách giải là cả phố thức canh cho bác ngủ."
+}

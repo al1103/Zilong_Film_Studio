@@ -1,0 +1,1501 @@
+{
+  "name": "khong-tat-den",
+  "title": "Thị trấn 999 đêm KHÔNG AI ĐƯỢC TẮT ĐÈN",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM TẮT ĐÈN",
+  "premise": "Thị trấn Gạch Hồng không ai được tắt đèn ban đêm, vì cả thị trấn thức cùng bé Bống sợ bóng tối.",
+  "town": {
+    "rule": "Ban đêm, không ai được tắt đèn.",
+    "frame": "Quảng trường ban đêm sáng rực: đèn dây quanh cây đa, đèn lồng đỏ trước cửa, người vẫn đi lại như ban ngày, biển CẤM TẮT ĐÈN dưới loa.",
+    "gags": [
+      "ông bán phở nấu phở lúc ba giờ sáng",
+      "gà nhà cô Tư tưởng trời sáng, gáy suốt đêm",
+      "trẻ con đọc truyện tới nửa đêm",
+      "người lớn đi ngủ phải đeo kính râm",
+      "cả thị trấn ngáp từ sáng tới tối"
+    ],
+    "exception": "Bi mới chuyển tới, tối đầu tiên quen tay tắt đèn đi ngủ.",
+    "cost": "Nhà nào tắt đèn, cả xóm kéo tới đứng trước cửa hát tới sáng.",
+    "reveal": "Ba năm trước có một đêm mất điện, bé Bống tỉnh dậy giữa bóng tối và sợ từ đó; cả thị trấn không tắt đèn để thức cùng Bống.",
+    "resolve": "Bi đưa Bống cái đèn lồng nhỏ của mình; chính Bống tắt đèn ở cổng, cả thị trấn tắt đèn nhà, chỉ để đèn dây trên cây đa, và ai cũng được ngủ.",
+    "seeds": [
+      {
+        "id": "den-cong",
+        "plant": 12,
+        "pay": 26,
+        "what": "đèn lồng to nhất ở cổng chưa tắt bao giờ = đèn của Bống"
+      },
+      {
+        "id": "bong",
+        "plant": 13,
+        "pay": 18,
+        "what": "bé Bống lúc nào cũng níu áo Na"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 14,
+        "pay": 22,
+        "what": "bảng tin đếm 999 đêm sáng đèn = vì bé Bống"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Hồi nhỏ bạn có sợ tối không? Đèn ngủ của bạn hình gì?",
+    "sign": "CẤM TẮT ĐÈN",
+    "board": {
+      "head": "ĐÊM SÁNG ĐÈN",
+      "count": "999 ĐÊM",
+      "reveal": "VÌ BÉ BỐNG",
+      "tick": [
+        "998 ĐÊM",
+        "999 ĐÊM"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 999,
+        "suffix": " ĐÊM"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "den-cong",
+        "kind": "lantern",
+        "at": "gate",
+        "off": [
+          0,
+          0
+        ],
+        "z": 9.0,
+        "scale": 2.2,
+        "color": [
+          0.98,
+          0.3,
+          0.15
+        ]
+      },
+      {
+        "id": "den-bi",
+        "kind": "lantern",
+        "at": "steps",
+        "off": [
+          2.2,
+          -1.6
+        ],
+        "z": 4.4,
+        "scale": 1.2,
+        "color": [
+          0.98,
+          0.35,
+          0.18
+        ]
+      },
+      {
+        "id": "den-lam",
+        "kind": "lantern",
+        "at": "board",
+        "off": [
+          -8,
+          3.2
+        ],
+        "z": 4.6,
+        "scale": 1.2,
+        "color": [
+          0.98,
+          0.35,
+          0.18
+        ]
+      },
+      {
+        "id": "den-bong",
+        "kind": "lantern",
+        "at": "gate",
+        "off": [
+          -3,
+          0
+        ],
+        "z": 2,
+        "scale": 0.8,
+        "color": [
+          0.98,
+          0.5,
+          0.62
+        ],
+        "hidden": true
+      },
+      {
+        "id": "ga",
+        "kind": "chicken",
+        "at": "shop",
+        "off": [
+          -3,
+          -4.5
+        ],
+        "yaw": -90,
+        "hidden": true
+      },
+      {
+        "id": "sach",
+        "kind": "book",
+        "at": "square",
+        "off": [
+          -16,
+          6
+        ],
+        "color": [
+          0.2,
+          0.45,
+          0.8
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, ban đêm không ai được *tắt đèn*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Toàn cảnh quảng trường ban đêm sáng rực: đèn dây nhiều màu quanh cây đa, đèn đường vàng, người vẫn đi lại tấp nập như ban ngày",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -110,
+            "move": "push"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "look": "cam",
+            "do": "walk",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "lights": true
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển CẤM TẮT ĐÈN treo dưới hai phễu loa, trời đêm xanh thẫm",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night"
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở nấu phở lúc *ba giờ sáng*.",
+      "shots": [
+        {
+          "see": "Ban đêm, ông bán phở tạp dề trắng đứng bên quầy phở dưới cột đèn, cười tươi tỉnh như ban trưa",
+          "cam": {
+            "on": "pho",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1
+              ],
+              "yaw": -70,
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Gà nhà cô Tư tưởng trời sáng, *gáy* suốt đêm.",
+      "shots": [
+        {
+          "see": "Đêm, con gà trắng trước tiệm tạp hoá rướn cổ gáy, cô Tư đội nón lá đứng phía sau, mắt díp lại",
+          "cam": {
+            "on": "ga",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -3.6
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "sleepy"
+            }
+          ],
+          "props": {
+            "show": [
+              "ga"
+            ],
+            "anim": {
+              "ga": "shake"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Trẻ con đọc truyện tới *nửa đêm*.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng dưới đèn đường cầm cuốn truyện xanh, mắt mở to thích thú",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -16,
+                6
+              ],
+              "yaw": -60,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "na": "sach"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Người lớn đi ngủ phải đeo *kính râm*.",
+      "shots": [
+        {
+          "see": "Ban đêm, một chú áo vàng đeo kính đứng dựa cột đèn ngủ gật, miệng hé",
+          "cam": {
+            "on": "chu-kinh",
+            "size": "mid",
+            "az": 80,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "chu-kinh",
+              "extra": "guard",
+              "at": "bench",
+              "off": [
+                9.5,
+                0.6
+              ],
+              "yaw": 80,
+              "do": "sleep-lean",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Nhà nào lỡ tắt đèn, cả xóm sẽ kéo tới đứng trước cửa, *hát* tới sáng.",
+      "shots": [
+        {
+          "see": "Ban đêm, một đám đông đứng chật trước cửa một ngôi nhà, quay ra vừa vỗ tay vừa hát, mặt hớn hở",
+          "cam": {
+            "on": [
+              -44,
+              -15
+            ],
+            "size": "mid",
+            "az": 70,
+            "move": "orbit-l"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 12,
+            "place": "bench",
+            "box": [
+              -5,
+              -4.6,
+              5,
+              -2
+            ],
+            "look": "cam",
+            "do": "clap",
+            "face": "happy",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tối đầu tiên chuyển tới, tôi *quen tay* tắt đèn.",
+      "shots": [
+        {
+          "see": "Ban đêm, Bi đứng trước bậc thềm nhà ngáp dài, đèn lồng đỏ treo cạnh cửa còn sáng",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0.5,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "sleepy"
+            }
+          ]
+        },
+        {
+          "see": "Đèn lồng cạnh cửa nhà Bi đã tắt, Bi mỉm cười hài lòng",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0.5,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hide": [
+              "den-bi"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Năm phút sau, *ba mươi người* đứng trước cửa nhà tôi.",
+      "shots": [
+        {
+          "see": "Ban đêm, đám đông kéo tới đứng chật trước nhà Bi, quay về phía Bi vỗ tay hát, Bi đứng trước bậc thềm ngơ ngác",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 40,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0.5,
+                2.2
+              ],
+              "yaw": 40,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 14,
+            "place": "steps",
+            "box": [
+              -10,
+              2,
+              -2,
+              8
+            ],
+            "look": "bi",
+            "do": "clap",
+            "face": "happy",
+            "seed": 3
+          },
+          "props": {
+            "hide": [
+              "den-bi"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Ai cũng hát. Bác Lâm hát *to nhất*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm hát vào loa cầm tay, mặt say sưa, sau lưng mọi người vỗ tay",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 40,
+            "move": "shake"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -4,
+                4
+              ],
+              "yaw": 40,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "steps",
+            "box": [
+              -9,
+              5,
+              -5,
+              9
+            ],
+            "look": "bi",
+            "do": "clap",
+            "face": "happy",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na chạy vào, *bật đèn* lại, cả xóm mới chịu về.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng trước bậc thềm giơ tay về phía đèn lồng cạnh cửa vừa sáng lại, Bi đứng cạnh thở phào",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                1.8,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "hold-high",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.6,
+                2.4
+              ],
+              "yaw": 80,
+              "do": "stand",
+              "face": "sweat"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng ở đây có *ba điều* lạ.",
+      "shots": [
+        {
+          "see": "Ban ngày, Bi và Na đứng ở mép quảng trường, Bi nhìn quanh nghĩ ngợi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 140,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -15,
+                4
+              ],
+              "yaw": 140,
+              "do": "think",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -13.4,
+                5.2
+              ],
+              "yaw": 160,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Cái đèn lồng ở cổng là cái *to nhất*, chưa tắt bao giờ.",
+      "shots": [
+        {
+          "see": "Lúc chiều tà, đèn lồng đỏ to nhất treo dưới xà cổng thị trấn, vẫn sáng rực",
+          "cam": {
+            "on": "den-cong",
+            "size": "close",
+            "az": 180,
+            "move": "crane-up",
+            "h": 8.2,
+            "aimz": 7.0
+          },
+          "light": "dusk"
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bé *Bống* nhà cuối phố lúc nào cũng níu áo Na.",
+      "shots": [
+        {
+          "see": "Bé Bống áo cam búi tóc đứng nép sau lưng Na, tay níu áo mưa vàng, mặt rụt rè",
+          "cam": {
+            "on": "bong",
+            "size": "close",
+            "az": -40,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "square",
+              "off": [
+                -17,
+                -5.4
+              ],
+              "yaw": -40,
+              "do": "pull",
+              "face": "blush"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -15.8,
+                -6.4
+              ],
+              "yaw": -40,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và bảng tin đếm: *999 đêm* sáng đèn.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: dòng ĐÊM SÁNG ĐÈN, số đỏ 998 ĐÊM nhảy lên 999 ĐÊM",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_tick": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ Bảy, bác Lâm mất ngủ, lén *tắt đèn*.",
+      "shots": [
+        {
+          "see": "Ban đêm, bác Lâm đứng trước cửa nhà mình dưới đèn lồng đỏ, mắt díp lại, liếc quanh",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "board",
+              "off": [
+                -8.6,
+                1.4
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            }
+          ]
+        },
+        {
+          "see": "Đèn lồng trước cửa nhà bác Lâm đã tắt, bác cười khoái chí",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "board",
+              "off": [
+                -8.6,
+                1.4
+              ],
+              "yaw": -90,
+              "do": "nod",
+              "face": "sly"
+            }
+          ],
+          "props": {
+            "hide": [
+              "den-lam"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Năm phút sau, cả xóm đứng trước cửa nhà bác, *hát* tới sáng.",
+      "shots": [
+        {
+          "see": "Ban đêm, đám đông đứng chật trước cửa nhà bác Lâm vỗ tay hát, bác Lâm đứng ở cửa nhìn ra ngơ ngác",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -60,
+            "move": "orbit-r"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "board",
+              "off": [
+                -8.6,
+                2.2
+              ],
+              "yaw": -60,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 14,
+            "place": "board",
+            "box": [
+              -15,
+              -5,
+              -10,
+              0
+            ],
+            "look": "bac-lam",
+            "do": "clap",
+            "face": "happy",
+            "seed": 5
+          },
+          "props": {
+            "hide": [
+              "den-lam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Sáng ra, cả xóm *khản giọng*. Bác Lâm thì ngủ gật cả ngày.",
+      "shots": [
+        {
+          "see": "Sáng, mọi người trên quảng trường đưa tay che miệng, mặt nhăn nhó vì khản giọng",
+          "cam": {
+            "on": [
+              10,
+              -12
+            ],
+            "size": "mid",
+            "az": 150,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 9,
+            "place": "square",
+            "box": [
+              6,
+              -16,
+              14,
+              -9
+            ],
+            "look": "cam",
+            "do": "cover",
+            "face": "sad",
+            "seed": 6
+          }
+        },
+        {
+          "see": "Bác Lâm đứng dựa cột loa phường ngủ gật giữa ban ngày, loa cầm tay chúc xuống",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -80,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0.3,
+                -0.7
+              ],
+              "yaw": -80,
+              "do": "sleep-lean",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Đêm đó, tôi thấy bé Bống đứng một mình ở cổng, dưới cái *đèn to*.",
+      "shots": [
+        {
+          "see": "Ban đêm, bé Bống đứng một mình dưới chiếc đèn lồng đỏ to ở cổng thị trấn, ngước nhìn đèn",
+          "cam": {
+            "on": "bong",
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "gate",
+              "off": [
+                -2.5,
+                1
+              ],
+              "yaw": 180,
+              "do": "look-up",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na kể: ba năm trước, có một đêm *mất điện*.",
+      "shots": [
+        {
+          "see": "Cận Na áo mưa vàng đứng gần cổng, quay về phía máy kể chuyện, mặt buồn",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 160,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "gate",
+              "off": [
+                -7,
+                3
+              ],
+              "yaw": 160,
+              "do": "think",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bống tỉnh dậy giữa bóng tối, sợ quá, *khóc mãi*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: bé Bống nhỏ xíu đứng trước cửa nhà dụi mắt khóc",
+          "cam": {
+            "on": "bong",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "bench",
+              "off": [
+                -2,
+                -3.6
+              ],
+              "yaw": 90,
+              "do": "cry",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Từ đó, Bống *sợ bóng tối*.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận bé Bống dưới đèn lồng to, ôm chặt hai tay, mặt lo lắng",
+          "cam": {
+            "on": "bong",
+            "size": "close",
+            "az": 180,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "gate",
+              "off": [
+                -2.5,
+                1
+              ],
+              "yaw": 180,
+              "do": "stand",
+              "face": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cả thị trấn *không tắt đèn* nữa.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng, dòng đầu giờ mới đổi thành VÌ BÉ BỐNG, bên dưới 999 ĐÊM",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Gần một nghìn đêm, cả thị trấn *thức cùng* Bống.",
+      "shots": [
+        {
+          "see": "Toàn cảnh quảng trường ban đêm: mọi người đứng dưới đèn dây, mắt díp lại nhưng vẫn mỉm cười",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "orbit-r"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "look": "cam",
+            "do": "stand",
+            "face": "sleepy",
+            "seed": 7
+          },
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi lấy trong balo ra cái *đèn lồng nhỏ* của tôi.",
+      "shots": [
+        {
+          "see": "Ban đêm ở cổng, Bi chìa ra cái đèn lồng nhỏ màu hồng, Bống đứng cạnh nhìn, mắt sáng lên",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -3.5,
+                -1.2
+              ],
+              "yaw": 170,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "gate",
+              "off": [
+                -3,
+                1.2
+              ],
+              "yaw": 200,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "den-bong"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Hồi nhỏ tôi cũng sợ tối. Đèn của mình thì mình *tự bật*.",
+      "shots": [
+        {
+          "see": "Cận Bống giơ cao cái đèn lồng nhỏ màu hồng, ánh hồng hắt lên mặt, Bống cười",
+          "cam": {
+            "on": "bong",
+            "size": "close",
+            "az": 180,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "gate",
+              "off": [
+                -3,
+                1.2
+              ],
+              "yaw": 180,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bong": "den-bong"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đêm đó, chính Bống *tắt* cái đèn ở cổng.",
+      "shots": [
+        {
+          "see": "Đèn lồng đỏ to ở cổng thị trấn còn sáng trong đêm",
+          "cam": {
+            "on": "den-cong",
+            "size": "close",
+            "az": 180,
+            "move": "push",
+            "h": 8.2,
+            "aimz": 7.0
+          },
+          "light": "night"
+        },
+        {
+          "see": "Đèn lồng to ở cổng đã tắt, chỉ còn Bống giơ cao đèn lồng nhỏ của mình, cười tươi",
+          "cam": {
+            "on": "bong",
+            "size": "mid",
+            "az": 180,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "gate",
+              "off": [
+                -3,
+                1.2
+              ],
+              "yaw": 180,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bong": "den-bong"
+            },
+            "hide": [
+              "den-cong"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Rồi cả thị trấn *tắt đèn* nhà mình.",
+      "shots": [
+        {
+          "see": "Trước nhà Bi, đèn lồng cạnh cửa đã tắt, Bi đứng dưới bậc thềm vẫy tay chúc ngủ ngon",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0.5,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hide": [
+              "den-cong",
+              "den-bi",
+              "den-lam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chỉ để lại *đèn dây* trên cây đa.",
+      "shots": [
+        {
+          "see": "Cây đa giữa quảng trường vắng, dây đèn nhiều màu quấn quanh tán sáng lấp lánh trong đêm",
+          "cam": {
+            "on": "banyan",
+            "size": "mid",
+            "az": -60,
+            "move": "crane-up"
+          },
+          "light": "night",
+          "props": {
+            "lights": true,
+            "hide": [
+              "den-cong",
+              "den-bi",
+              "den-lam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bống ngủ một giấc tới sáng. Cả thị trấn cũng thế.",
+      "shots": [
+        {
+          "see": "Bống ôm đèn lồng nhỏ màu hồng, ngáp, mỉm cười",
+          "cam": {
+            "on": "bong",
+            "size": "close",
+            "az": 180,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bong",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.72,
+                  0.4
+                ],
+                "pants": [
+                  0.35,
+                  0.3,
+                  0.6
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "gate",
+              "off": [
+                -3,
+                1.2
+              ],
+              "yaw": 180,
+              "do": "hold",
+              "face": "sleepy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bong": "den-bong"
+            },
+            "hide": [
+              "den-cong",
+              "den-bi",
+              "den-lam"
+            ]
+          }
+        },
+        {
+          "see": "Sáng hôm sau, nắng vàng, mọi người trên quảng trường cười đùa tươi tỉnh",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "look": "cam",
+            "do": "laugh",
+            "face": "happy",
+            "seed": 8
+          },
+          "props": {
+            "hide": [
+              "den-cong",
+              "den-bi",
+              "den-lam"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, giờ chỉ cây đa *thức cả đêm*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Toàn cảnh quảng trường ban đêm giống khung đầu, nhưng vắng người, chỉ còn đèn dây nhiều màu sáng trên cây đa",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -110,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "lights": true,
+            "hide": [
+              "den-cong",
+              "den-bi",
+              "den-lam"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM TẮT ĐÈN"
+    },
+    {
+      "line": 8,
+      "text": "TẮT ĐÈN LÀ CẢ XÓM HÁT"
+    },
+    {
+      "line": 26,
+      "text": "ĐÈN CỦA BỐNG"
+    }
+  ],
+  "different": "Không phải luật tiết kiệm hay doạ ma: cả thị trấn thức để một em bé không sợ, và lời giải là cho em cái đèn của riêng mình rồi để em tự tắt đèn."
+}

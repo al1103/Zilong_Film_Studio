@@ -1,0 +1,1475 @@
+{
+  "name": "hoa-vang",
+  "title": "Thị trấn CẤM HOA VÀNG, và cô bé mặc áo mưa vàng",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM HOA VÀNG",
+  "premise": "Gạch Hồng cấm trồng hoa vàng, vì sáu năm trước Na bốn tuổi lạc trong ruộng hoa vàng: áo mưa vàng lẫn vào hoa, cả phố tìm tới tối; từ đó Na phải là thứ vàng duy nhất, dễ tìm nhất phố.",
+  "town": {
+    "rule": "Cấm trồng hoa màu vàng.",
+    "frame": "Trước tiệm có chậu hoa đỏ và tím, Na áo mưa vàng là thứ vàng duy nhất, biển CẤM HOA VÀNG.",
+    "gags": [
+      "chậu hoa nào cũng đỏ, tím, hồng",
+      "hạt giống ở tiệm cô Tư gói nào cũng ghi không vàng",
+      "học sinh tô ông mặt trời bằng màu cam",
+      "Na mặc áo mưa vàng cả lúc trời nắng",
+      "sáng nào bác Lâm cũng điểm danh cả phố",
+      "ai đi ngang cũng hỏi Na hôm nay đi đâu"
+    ],
+    "exception": "Bi mới tới, mang gói hạt hoa vàng mẹ cho và gieo cạnh bậc thềm.",
+    "cost": "Trồng hoa vàng thì cả thị trấn phải bỏ việc đi tìm một người.",
+    "reveal": "Sáu năm trước Na bốn tuổi lạc trong ruộng hoa vàng, áo vàng lẫn vào hoa; thị trấn cấm hoa vàng để Na luôn dễ tìm.",
+    "resolve": "Na tự gieo luống hoa vàng, điều bị cấm, vì Na đã biết đường về; giờ muốn tìm Na chỉ cần nghe tiếng cười to nhất.",
+    "seeds": [
+      {
+        "id": "ao",
+        "plant": 5,
+        "pay": 24,
+        "what": "Na mặc áo mưa vàng cả lúc trời nắng"
+      },
+      {
+        "id": "diem-danh",
+        "plant": 14,
+        "pay": 27,
+        "what": "bác Lâm điểm danh, gọi Na trước tiên"
+      },
+      {
+        "id": "bang",
+        "plant": 15,
+        "pay": 26,
+        "what": "bảng tin ghi Na, có mặt"
+      },
+      {
+        "id": "vo-vai",
+        "plant": 16,
+        "pay": 26,
+        "what": "ai đi ngang cũng hỏi Na hôm nay đi đâu"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu được trồng một luống hoa giữa Gạch Hồng, bạn chọn màu gì?",
+    "stools": false,
+    "sign": "CẤM HOA VÀNG",
+    "board": {
+      "head": "ĐIỂM DANH",
+      "count": "NA: CÓ MẶT",
+      "reveal": "ĐỂ NA DỄ TÌM",
+      "tick": [
+        "NA: CÓ MẶT",
+        "NA: CÓ MẶT"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 6,
+        "suffix": " NĂM"
+      }
+    },
+    "things": [
+      {
+        "id": "chau-vang",
+        "kind": "flowerpot",
+        "at": "steps",
+        "off": [
+          3,
+          1.2
+        ],
+        "color": [
+          0.99,
+          0.82,
+          0.1
+        ],
+        "hidden": true
+      },
+      {
+        "id": "chau-do",
+        "kind": "flowerpot",
+        "at": "shop",
+        "off": [
+          -9,
+          -2.6
+        ],
+        "color": [
+          0.92,
+          0.15,
+          0.2
+        ]
+      },
+      {
+        "id": "chau-tim",
+        "kind": "flowerpot",
+        "at": "shop",
+        "off": [
+          -11.5,
+          -2.4
+        ],
+        "color": [
+          0.62,
+          0.35,
+          0.85
+        ]
+      },
+      {
+        "id": "goi-hat",
+        "kind": "letter",
+        "at": "steps",
+        "off": [
+          4,
+          3
+        ],
+        "color": [
+          0.99,
+          0.82,
+          0.1
+        ],
+        "scale": 1.4,
+        "hidden": true
+      },
+      {
+        "id": "ruong",
+        "kind": "pile",
+        "at": "outside",
+        "off": [
+          0,
+          0
+        ],
+        "color": [
+          0.99,
+          0.82,
+          0.12
+        ],
+        "scale": 2.6,
+        "hidden": true
+      },
+      {
+        "id": "vang-2",
+        "kind": "pile",
+        "at": "square",
+        "off": [
+          -9,
+          -9
+        ],
+        "color": [
+          0.99,
+          0.82,
+          0.12
+        ],
+        "scale": 2.2,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, cấm trồng *hoa màu vàng*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Góc phố dưới cột loa: chậu hoa đỏ và chậu hoa tím hai bên, Na áo mưa vàng đứng giữa nhìn về phía máy, phía trên là biển CẤM HOA VÀNG; Na là thứ màu vàng duy nhất",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -10.2,
+                -5.5
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "calm"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển trắng dưới hai phễu loa phường: chữ đỏ CẤM HOA VÀNG",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Chậu nào cũng đỏ, tím, hồng, *không chậu nào* vàng.",
+      "shots": [
+        {
+          "see": "Cận hai chậu hoa đất nung cạnh chân cột loa: một chậu hoa đỏ, một chậu hoa tím, không bông vàng nào",
+          "cam": {
+            "on": [
+              15.75,
+              10.5
+            ],
+            "size": "close",
+            "az": -95,
+            "move": "push",
+            "h": 2.6,
+            "aimz": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Hạt giống ở tiệm cô Tư, gói nào cũng ghi: *không vàng*.",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá đứng trước tiệm, nhấc chậu hoa tím lên khoe, cười",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -3.2
+              ],
+              "yaw": -70,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "chau-tim"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh tô ông mặt trời bằng *màu cam*.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: các bạn nhỏ tì cằm lên bàn cao, cười",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 5,
+            "grid": "desks",
+            "do": "chin",
+            "face": "happy",
+            "seed": 2,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Còn Na mặc áo mưa vàng, *cả lúc trời nắng*.",
+      "shots": [
+        {
+          "see": "Cận Na áo mưa vàng có mũ trùm dưới nắng to, trời xanh, cười toe",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -8,
+                -6
+              ],
+              "yaw": -80,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: trồng hoa vàng, cả thị trấn sẽ phải *đi tìm* một người.",
+      "shots": [
+        {
+          "see": "Cận hai phễu loa phường rung, vòng sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Quảng trường gạch hồng: đám đông đứng quanh cây đa nhìn quanh hoảng hốt",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "shock",
+            "face": "scared",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Tìm ai thì *không ai* nói.",
+      "shots": [
+        {
+          "see": "Ba người lớn đứng trước tiệm cà phê, hai tay che miệng, mắt liếc nhau",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 75,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 3,
+            "place": "cafe",
+            "box": [
+              1,
+              4.5,
+              6,
+              7.5
+            ],
+            "do": "cover",
+            "face": "sly",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới, mang theo *gói hạt* hoa vàng mẹ cho.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đi qua cổng thị trấn về phía máy, tay cầm gói hạt giống màu vàng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                4,
+                0
+              ],
+              "to": [
+                -3,
+                0
+              ],
+              "yaw": 185,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "goi-hat"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi gieo ngay cạnh *bậc thềm*.",
+      "shots": [
+        {
+          "see": "Bi cúi người bên cạnh bậc thềm nhà ống xanh ngọc, tay cầm gói hạt vàng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                4.2,
+                2.2
+              ],
+              "yaw": 80,
+              "do": "bow",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "goi-hat"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Ba hôm sau, bông vàng *đầu tiên* nở.",
+      "shots": [
+        {
+          "see": "Cận chậu đất cạnh bậc thềm: ba bông hoa vàng bật nở",
+          "cam": {
+            "on": "chau-vang",
+            "size": "close",
+            "az": 85,
+            "move": "push"
+          },
+          "props": {
+            "show": [
+              "chau-vang"
+            ],
+            "anim": {
+              "chau-vang": "pop"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm đi ngang, *đứng sững* lại.",
+      "shots": [
+        {
+          "see": "Bác Lâm tóc bạc cầm loa đứng trước bậc thềm, giơ hai tay, mắt tròn, chậu hoa vàng ở phía sau",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                6.5,
+                4.5
+              ],
+              "yaw": 110,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "chau-vang"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Rồi bác giơ loa hét: *Điểm danh*!",
+      "shots": [
+        {
+          "see": "Cận mặt bác Lâm hét vào loa trắng đỏ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": 100,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                6.5,
+                4.5
+              ],
+              "yaw": 100,
+              "do": "shout",
+              "face": "angry"
+            }
+          ],
+          "props": {
+            "show": [
+              "chau-vang"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Mà ở đây có *ba điều* lạ.",
+      "shots": [
+        {
+          "see": "Bi và Na đứng trước bậc thềm nhà Bi, chậu hoa vàng bên cạnh, Na chống cằm, Bi chỉ tay",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                3.6,
+                3.0
+              ],
+              "yaw": 115,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                0.4,
+                3.0
+              ],
+              "yaw": 65,
+              "do": "think",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "show": [
+              "chau-vang"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một: bác Lâm sáng nào cũng điểm danh, gọi *Na trước tiên*.",
+      "shots": [
+        {
+          "see": "Buổi sáng ở quảng trường: bác Lâm cầm loa gọi bên phải, Na giơ tay bên trái",
+          "cam": {
+            "on": [
+              -17,
+              4
+            ],
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -15,
+                2
+              ],
+              "yaw": 160,
+              "do": "shout",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -19,
+                6
+              ],
+              "yaw": 200,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Hai: bảng tin lúc nào cũng ghi: *Na, có mặt*.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng ĐIỂM DANH và chữ đỏ to NA: CÓ MẶT",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ba: ai đi ngang cũng *vỗ vai* Na, hỏi: Hôm nay đi đâu?",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá đặt tay lên vai Na trước tiệm tạp hoá, Na cười gượng",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -2.82,
+                -4.79
+              ],
+              "yaw": -130,
+              "do": "hand-shoulder",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -5.18,
+                -5.21
+              ],
+              "yaw": -60,
+              "do": "stand",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thế là cả thị trấn bỏ hết việc, *xếp hàng* quanh cây đa.",
+      "shots": [
+        {
+          "see": "Nhìn từ trên: cả thị trấn đứng thành vòng tròn quanh cây đa, nhìn vào giữa",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -120,
+            "move": "crane-down"
+          },
+          "crowd": {
+            "n": 30,
+            "place": "square",
+            "r": [
+              11.5,
+              16
+            ],
+            "do": "stand",
+            "look": "banyan",
+            "face": "calm",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bác Lâm gọi tên đầu tiên: *Na*!",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng trước vòng người, hét vào loa trắng đỏ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -15,
+                2
+              ],
+              "yaw": 180,
+              "do": "shout",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "square",
+            "box": [
+              -9,
+              -8,
+              -3.5,
+              8
+            ],
+            "do": "stand",
+            "look": "bac-lam",
+            "face": "calm",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Na giơ tay: Có ạ! Cả phố *thở phào*.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng giơ tay thật cao, cười",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -18,
+                -3
+              ],
+              "yaw": 200,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Đám đông quanh cây đa cười, vỗ tay",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 150,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 24,
+            "place": "square",
+            "r": [
+              11.5,
+              16
+            ],
+            "do": "clap",
+            "face": "happy",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả buổi chiều, ai làm gì cũng *liếc* xem Na đâu.",
+      "shots": [
+        {
+          "see": "Na đi trước tiệm tạp hoá, phía sau cô Tư và ông bán phở ló đầu nhìn theo",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -6,
+                -6
+              ],
+              "to": [
+                -8,
+                -7
+              ],
+              "yaw": -60,
+              "do": "walk",
+              "face": "calm"
+            },
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -3.5,
+                -3
+              ],
+              "yaw": -100,
+              "do": "stand",
+              "face": "sly"
+            },
+            {
+              "id": "pho",
+              "extra": "cook",
+              "at": "shop",
+              "off": [
+                -5.5,
+                -2.2
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "sly"
+            }
+          ]
+        },
+        {
+          "see": "Đám người trước quán cà phê cùng quay đầu nhìn theo một hướng",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 70,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 5,
+            "place": "cafe",
+            "box": [
+              -1,
+              4.5,
+              7,
+              8
+            ],
+            "do": "stand",
+            "look": "shop",
+            "face": "sly",
+            "seed": 8
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Na *bực* lắm.",
+      "shots": [
+        {
+          "see": "Cận Na áo mưa vàng khoanh tay, mặt cau có",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -8,
+                -7
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, cô Tư kể *bí mật* cho tôi nghe.",
+      "shots": [
+        {
+          "see": "Hoàng hôn trước tiệm tạp hoá: cô Tư cúi xuống nói nhỏ, Bi đứng nghe",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -75,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.65,
+                -4.14
+              ],
+              "yaw": -120,
+              "do": "bow",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -4.35,
+                -4.86
+              ],
+              "yaw": -40,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Sáu năm trước, một bé bốn tuổi lạc vào *ruộng hoa vàng*.",
+      "shots": [
+        {
+          "see": "Ảnh cũ màu nắng: ngoài cổng thị trấn có luống hoa vàng um tùm, một bé áo mưa vàng đứng giữa, chỉ ló cái đầu",
+          "cam": {
+            "on": "ruong",
+            "size": "mid",
+            "az": 20,
+            "move": "drift"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-na",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
+              "at": "outside",
+              "off": [
+                0.5,
+                -0.5
+              ],
+              "yaw": 20,
+              "do": "stand",
+              "face": "scared"
+            }
+          ],
+          "props": {
+            "show": [
+              "ruong"
+            ]
+          }
+        },
+        {
+          "see": "Ảnh cũ: cận bé áo mưa vàng lẫn giữa những khối hoa vàng",
+          "cam": {
+            "on": "be-na",
+            "size": "close",
+            "az": 20,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-na",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
+              "at": "outside",
+              "off": [
+                0.5,
+                -0.5
+              ],
+              "yaw": 20,
+              "do": "look-up",
+              "face": "scared"
+            }
+          ],
+          "props": {
+            "show": [
+              "ruong"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Áo mưa vàng lẫn vào hoa, cả phố tìm *tới tận tối*.",
+      "shots": [
+        {
+          "see": "Ảnh cũ: bác Lâm và mọi người đi qua cổng thị trấn tìm kiếm, luống hoa vàng ở phía xa",
+          "cam": {
+            "on": "gate",
+            "size": "mid",
+            "az": 200,
+            "move": "pull"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "gate",
+              "off": [
+                2,
+                1
+              ],
+              "yaw": 160,
+              "do": "shout",
+              "face": "scared"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "gate",
+            "box": [
+              -6,
+              -6,
+              2,
+              6
+            ],
+            "do": "walk",
+            "face": "scared",
+            "seed": 9
+          },
+          "props": {
+            "show": [
+              "ruong"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bé ấy là *Na*.",
+      "shots": [
+        {
+          "see": "Cận Na áo mưa vàng hôm nay, đứng dưới ánh đèn hoàng hôn, mắt tròn xoe",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -6.5,
+                -7
+              ],
+              "yaw": -70,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Từ đó, thị trấn cấm hoa vàng, để Na luôn *dễ tìm* nhất phố.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành ĐỂ NA DỄ TÌM, chữ đỏ NA: CÓ MẶT",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          }
+        },
+        {
+          "see": "Quảng trường lúc hoàng hôn: giữa đám đông áo đủ màu, chỉ có Na áo vàng nổi bật",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 160,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -17,
+                -2
+              ],
+              "yaw": 160,
+              "do": "stand",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 14,
+            "place": "square",
+            "r": [
+              12,
+              17
+            ],
+            "do": "stand",
+            "look": "na",
+            "face": "happy",
+            "seed": 10
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác Lâm điểm danh *gọi Na trước*, sáu năm liền.",
+      "shots": [
+        {
+          "see": "Hoàng hôn, cận bác Lâm tóc bạc cầm loa, mỉm cười hiền",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 180,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -15,
+                2
+              ],
+              "yaw": 180,
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na đứng sau lưng tôi, *nghe hết* rồi.",
+      "shots": [
+        {
+          "see": "Hoàng hôn trước tiệm: Bi bên trái quay lại, Na bên phải đứng phía sau, mắt rưng rưng",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -75,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -4.2,
+                -5.44
+              ],
+              "yaw": -15,
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -1.52,
+                -3.07
+              ],
+              "yaw": -95,
+              "do": "stand",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Na lau mắt: Con lớn rồi, con biết *đường về* mà!",
+      "shots": [
+        {
+          "see": "Cận Na áo mưa vàng đưa tay lau mắt rồi cười tươi",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -75,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -1.5,
+                -3.1
+              ],
+              "yaw": -75,
+              "do": "wipe",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Sáng hôm sau, Na gieo *luống hoa vàng* giữa quảng trường.",
+      "shots": [
+        {
+          "see": "Buổi sáng ở quảng trường: Na cúi người bên luống hoa vàng mới bật lên, cười",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -10.5,
+                -5
+              ],
+              "yaw": 200,
+              "do": "bow",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "vang-2"
+            ],
+            "anim": {
+              "vang-2": "pop"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cả phố trồng theo. Gạch Hồng *vàng rực*.",
+      "shots": [
+        {
+          "see": "Nhìn rộng quảng trường nắng: luống hoa vàng to cạnh cây đa, đám đông vỗ tay quanh luống hoa",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -150,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "clap",
+            "face": "happy",
+            "seed": 11
+          },
+          "props": {
+            "show": [
+              "vang-2",
+              "chau-vang"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Giờ muốn tìm Na, chỉ cần nghe *tiếng cười* to nhất.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng cạnh luống hoa vàng, ngửa cổ cười to, Bi bên cạnh cười theo",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -11.69,
+                -5.85
+              ],
+              "yaw": 190,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -13.03,
+                -3.35
+              ],
+              "yaw": 215,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "vang-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, hoa vàng giờ *mọc khắp* phố.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Như khung mở đầu: dưới cột loa, chậu hoa đỏ và chậu hoa tím hai bên, Na đứng giữa ôm chậu hoa vàng, cười",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -10.2,
+                -5.5
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "na": "chau-vang"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM HOA VÀNG"
+    },
+    {
+      "line": 23,
+      "text": "LẠC TRONG HOA"
+    },
+    {
+      "line": 30,
+      "text": "NA TRỒNG HOA VÀNG"
+    }
+  ],
+  "different": "Luật cấm một màu hoa hoá ra là cả thị trấn lặng lẽ giữ cho một cô bé dễ tìm; cú lật nằm ngay trong cái áo mưa vàng của Na từ khung đầu."
+}

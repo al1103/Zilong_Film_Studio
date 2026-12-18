@@ -1,0 +1,2053 @@
+{
+  "name": "hat-khi-mua",
+  "title": "Thị trấn mưa xuống là CẤM HÁT, ai hát cả phố buồn thiu",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "MƯA LÀ CẤM HÁT",
+  "premise": "Gạch Hồng cấm hát khi trời mưa, vì cô Tư hát hay nhất phố nhưng ngại, chỉ hát lén lúc mưa vì tưởng tiếng mưa che hết; cả phố im lặng để được nghe cô.",
+  "town": {
+    "rule": "Cấm hát khi trời mưa.",
+    "frame": "Phố trước tiệm tạp hoá mái hiên sọc đỏ: cả phố đứng im, hai tay che miệng, cái xô xanh hứng mưa ở góc hiên, biển MƯA: CẤM HÁT.",
+    "gags": [
+      "mưa xuống cả phố im phăng phắc",
+      "không hát, không huýt sáo, không cả ngân nga",
+      "học sinh đọc bài cũng phải đọc thầm",
+      "sinh nhật gặp mưa cả nhà chỉ vỗ tay",
+      "cái xô hứng mưa kêu tong tong thì được",
+      "cả phố đứng quanh tiệm tạp hoá mà chẳng ai mua gì"
+    ],
+    "exception": "Bi mới tới, vừa đi vừa hát trong mưa; tới sinh nhật Na lại quên mà hát thật to.",
+    "cost": "Ai hát khi mưa, cả phố buồn thiu mấy ngày.",
+    "reveal": "Cô Tư hát hay nhất phố nhưng ngại vì hồi bé hát lạc giọng bị cười; cô chỉ hát lúc mưa vì tưởng mưa che hết. Ai khác hát, cô sẽ biết tiếng hát vẫn nghe rõ, nên cả phố cấm hát để được nghe cô.",
+    "resolve": "Bi cố tình hát sai bét thật to, Na và bác Lâm hát sai theo; cô Tư bật cười, hết ngại, hát to nhất phố. Giờ mưa là cả phố cùng hát.",
+    "seeds": [
+      {
+        "id": "nghe",
+        "plant": 12,
+        "pay": 25,
+        "what": "trước tiệm cô Tư ai cũng nhắm mắt như đang nghe gì đó"
+      },
+      {
+        "id": "thung-cam",
+        "plant": 14,
+        "pay": 24,
+        "what": "cứ mưa là cô Tư ra xếp lại thùng cam"
+      },
+      {
+        "id": "dung-quanh",
+        "plant": 15,
+        "pay": 25,
+        "what": "cả phố đứng quanh tiệm cô Tư mà chẳng ai mua gì"
+      },
+      {
+        "id": "loa",
+        "plant": 16,
+        "pay": 30,
+        "what": "mưa là bác Lâm tắt loa phường"
+      },
+      {
+        "id": "chua-hat",
+        "plant": 17,
+        "pay": 27,
+        "what": "cô Tư bảo cô hát dở, cả đời chưa hát"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Bạn hay hát lén ở đâu nhất? Kể nhỏ thôi nhé.",
+    "stools": false,
+    "sign": "MƯA: CẤM HÁT",
+    "board": {
+      "head": "NGÀY MƯA NĂM NAY",
+      "count": "37 NGÀY",
+      "reveal": "ĐỂ NGHE CÔ TƯ HÁT",
+      "tick": [
+        "36 NGÀY",
+        "37 NGÀY"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 37,
+        "suffix": " NGÀY"
+      }
+    },
+    "things": [
+      {
+        "id": "xo",
+        "kind": "bucket",
+        "at": "shop",
+        "off": [
+          10.8,
+          2.3
+        ],
+        "z": 0.75
+      },
+      {
+        "id": "banh",
+        "kind": "cake",
+        "at": "cafe",
+        "off": [
+          -6,
+          4
+        ],
+        "yaw": 180,
+        "hidden": true
+      },
+      {
+        "id": "o-bi",
+        "kind": "umbrella",
+        "at": "shop",
+        "off": [
+          10,
+          -6
+        ],
+        "hidden": true,
+        "color": [
+          0.2,
+          0.55,
+          0.95
+        ]
+      },
+      {
+        "id": "ro-cam",
+        "kind": "basket",
+        "at": "shop",
+        "off": [
+          1.5,
+          -0.6
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, trời mưa thì *cấm hát*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Nhìn từ trên cao xuống phố trước tiệm tạp hoá mái hiên sọc đỏ: ai cũng đứng im, hai tay che miệng; bốn người đứng sát mái hiên, cái xô xanh ở góc hiên",
+          "cam": {
+            "on": "shop",
+            "size": "wide",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "calm"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "calm"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "calm"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "calm"
+            },
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "shop",
+              "off": [
+                9,
+                -2
+              ],
+              "yaw": -95,
+              "do": "cover",
+              "face": "calm"
+            },
+            {
+              "id": "be-mai",
+              "extra": "girl",
+              "at": "shop",
+              "off": [
+                7.2,
+                -4.8
+              ],
+              "yaw": -85,
+              "do": "cover",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 7,
+            "place": "shop",
+            "box": [
+              -11,
+              -7,
+              -4,
+              0
+            ],
+            "do": "cover",
+            "face": "calm",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển trắng dưới hai phễu loa phường: chữ đỏ MƯA: CẤM HÁT",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Mưa xuống, cả phố *im phăng phắc*.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê dù sọc cam: bốn người đứng im, hai tay che miệng, mắt tròn xoe",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 4,
+            "place": "cafe",
+            "box": [
+              1,
+              4.5,
+              7,
+              8
+            ],
+            "do": "cover",
+            "face": "calm",
+            "seed": 2
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Không hát, không huýt sáo, không cả *ngân nga*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm tóc bạc cầm loa trắng đỏ đứng dưới cột loa, hai tay che miệng, mắt nghiêm",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -4
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh đọc bài cũng phải *đọc thầm*.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: các bạn nhỏ đứng sau bàn, hai tay che miệng",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "cover",
+            "face": "calm",
+            "seed": 3,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Sinh nhật gặp mưa, cả nhà chỉ *vỗ tay*.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê: bà, mẹ và cậu bé đứng sau bánh sinh nhật có nến, vỗ tay, miệng mím chặt",
+          "cam": {
+            "on": "banh",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "cafe",
+              "off": [
+                -6,
+                2.3
+              ],
+              "yaw": 90,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "be-tun",
+              "extra": "boy",
+              "at": "cafe",
+              "off": [
+                -8.6,
+                2.5
+              ],
+              "yaw": 90,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "cafe",
+              "off": [
+                -3.4,
+                2.8
+              ],
+              "yaw": 90,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "banh"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Cái xô hứng mưa kêu *tong tong*, thế là được.",
+      "shots": [
+        {
+          "see": "Cận cái xô xanh đặt ở góc mái hiên sọc đỏ, rung nhẹ theo tiếng tong tong",
+          "cam": {
+            "on": "xo",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "xo": "shake"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "clink",
+              "at": 0.2
+            },
+            {
+              "kind": "clink",
+              "at": 0.8
+            },
+            {
+              "kind": "clink",
+              "at": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai lỡ hát khi mưa, cả phố sẽ *buồn thiu*.",
+      "shots": [
+        {
+          "see": "Quảng trường gạch hồng: cả đám đông cúi đầu, mặt buồn thiu",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "face": "sad",
+            "seed": 4
+          }
+        },
+        {
+          "see": "Cận ông cụ tóc bạc áo trắng thở dài, mặt buồn",
+          "cam": {
+            "on": "ong-nam",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "square",
+              "off": [
+                -6,
+                -10
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Buồn tới mấy ngày, không ai *cười nổi*.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê: mấy người cầm cốc nước, mặt buồn so",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 4,
+            "place": "cafe",
+            "box": [
+              1,
+              4.5,
+              7,
+              8
+            ],
+            "do": "drink",
+            "face": "sad",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới vào một chiều mưa, vừa đi vừa *hát*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam che ô xanh đi dọc phố về phía máy, miệng hát, mặt tươi rói",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                18,
+                -10
+              ],
+              "to": [
+                12,
+                -10
+              ],
+              "yaw": 180,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-bi"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            },
+            {
+              "kind": "ding",
+              "at": 0.9
+            },
+            {
+              "kind": "ding",
+              "at": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả phố quay lại: *Suỵt!*",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá mái hiên sọc đỏ, mọi người quay về phía máy, hai tay che miệng, mắt trợn tròn",
+          "cam": {
+            "on": [
+              30.5,
+              13.8
+            ],
+            "size": "mid",
+            "az": -30,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -30,
+              "do": "cover",
+              "face": "shock"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -30,
+              "do": "cover",
+              "face": "shock"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -30,
+              "do": "cover",
+              "face": "shock"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -30,
+              "do": "cover",
+              "face": "shock"
+            },
+            {
+              "id": "be-mai",
+              "extra": "girl",
+              "at": "shop",
+              "off": [
+                4.5,
+                -1.5
+              ],
+              "yaw": -30,
+              "do": "cover",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na kéo tôi lại: Cậu muốn cả phố *buồn thiu* à?",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng bên trái kéo tay Bi, mặt hoảng; Bi bên phải cầm ô xanh, mặt ngơ ngác",
+          "cam": {
+            "on": [
+              34.5,
+              12
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                7.1,
+                -1.0
+              ],
+              "yaw": -55,
+              "do": "pull",
+              "face": "scared"
+            },
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                9.9,
+                -1.0
+              ],
+              "yaw": -125,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-bi"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Trước tiệm cô Tư, ai cũng nhắm mắt, như đang *nghe gì đó*.",
+      "shots": [
+        {
+          "see": "Trước mái hiên sọc đỏ, bốn người đứng thẳng, mắt nhắm, mặt hiền như đang nghe nhạc",
+          "cam": {
+            "on": [
+              30.8,
+              14
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Tôi để ý thêm *ba điều*.",
+      "shots": [
+        {
+          "see": "Cận Bi đưa tay lên cằm suy nghĩ, balo cam sau lưng",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                10,
+                -3
+              ],
+              "yaw": -70,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một: cứ mưa là cô Tư ra *xếp lại thùng cam*.",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá đứng sau thùng cam trước tiệm, tay xách rổ cam, cúi xếp hàng",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -0.6
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "ro-cam"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Hai: cả phố đứng quanh tiệm cô Tư, mà *chẳng ai mua gì*.",
+      "shots": [
+        {
+          "see": "Quán cà phê dù sọc cam to đùng, xung quanh trống trơn",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          }
+        },
+        {
+          "see": "Trước tiệm tạp hoá mái hiên sọc đỏ: bốn người đứng thành hàng, tay không, cười trừ",
+          "cam": {
+            "on": [
+              30.8,
+              14
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ba: mưa là bác Lâm tắt *loa phường*.",
+      "shots": [
+        {
+          "see": "Nhìn từ dưới lên cột loa: bác Lâm đứng dưới, ngước nhìn hai phễu loa im lìm",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -90,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 5.6
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -3
+              ],
+              "yaw": -90,
+              "do": "look-up",
+              "face": "calm"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Còn cô Tư bảo: Cô hát dở lắm, cả đời *chưa hát* bao giờ.",
+      "shots": [
+        {
+          "see": "Cận cô Tư nón lá xua tay, má đỏ, cười ngượng trước tiệm tạp hoá",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -0.6
+              ],
+              "yaw": -110,
+              "do": "wave",
+              "face": "blush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ Bảy, sinh nhật Na, trời lại *mưa*.",
+      "shots": [
+        {
+          "see": "Trước quán cà phê: Na đứng sau bánh sinh nhật có nến, Bi và một bạn gái vỗ tay hai bên",
+          "cam": {
+            "on": "banh",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "cafe",
+              "off": [
+                -6,
+                2.3
+              ],
+              "yaw": 90,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                -8.6,
+                2.5
+              ],
+              "yaw": 90,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "be-mai",
+              "extra": "girl",
+              "at": "cafe",
+              "off": [
+                -3.4,
+                2.8
+              ],
+              "yaw": 90,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "banh"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Tôi quên mất, hát *mừng sinh nhật* thật to.",
+      "shots": [
+        {
+          "see": "Cận Bi há miệng hát thật to, hai tay giơ lên, bánh sinh nhật có nến bên cạnh",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                -8.6,
+                2.5
+              ],
+              "yaw": 110,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "banh"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.1
+            },
+            {
+              "kind": "ding",
+              "at": 0.5
+            },
+            {
+              "kind": "ding",
+              "at": 0.9
+            },
+            {
+              "kind": "ding",
+              "at": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Đâu đó, một tiếng hát nhỏ xíu *tắt ngấm*.",
+      "shots": [
+        {
+          "see": "Bên kia đường, trước tiệm tạp hoá mái hiên sọc đỏ vắng tanh, im lìm",
+          "cam": {
+            "on": [
+              31,
+              13
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố kêu: *Thôi xong!*",
+      "shots": [
+        {
+          "see": "Quảng trường: đám đông giơ hai tay lên trời, mặt méo xệch",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 100,
+            "move": "shake"
+          },
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "shock",
+            "face": "sad",
+            "seed": 6
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Ba ngày liền, cả phố *buồn thiu*. Cô Tư cũng không ra khỏi tiệm.",
+      "shots": [
+        {
+          "see": "Quảng trường gạch hồng: đám đông cúi đầu buồn thiu",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -120,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "face": "sad",
+            "seed": 7
+          }
+        },
+        {
+          "see": "Bi đứng một mình trước tiệm tạp hoá vắng tanh, mặt buồn",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                5,
+                -5.5
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Chiều mưa sau, tôi lần theo một tiếng hát, sang tận *tiệm cô Tư*.",
+      "shots": [
+        {
+          "see": "Chiều tím, Bi rón rén đi dọc phố, nghiêng tai lần theo tiếng hát, nhìn ngang",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -150,
+            "move": "drift"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                8,
+                -4
+              ],
+              "to": [
+                4,
+                -2
+              ],
+              "yaw": 153,
+              "do": "tiptoe",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.4
+            },
+            {
+              "kind": "ding",
+              "at": 1.2
+            },
+            {
+              "kind": "shaker",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Là cô Tư. Cô vừa xếp cam, vừa hát *hay như đài*.",
+      "shots": [
+        {
+          "see": "Chiều tím, cận cô Tư nón lá sau thùng cam, tay xách rổ cam, miệng hát, cười tươi",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -0.6
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "ro-cam"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            },
+            {
+              "kind": "ding",
+              "at": 0.7
+            },
+            {
+              "kind": "ding",
+              "at": 1.3
+            },
+            {
+              "kind": "ding",
+              "at": 1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Sau lưng cô, cả phố nhắm mắt, *lắng nghe*.",
+      "shots": [
+        {
+          "see": "Chiều tím: cô Tư hát sau thùng cam bên trái; phía sau, bốn người trước mái hiên nhắm mắt mỉm cười; bên phải thêm mấy người đứng nghe",
+          "cam": {
+            "on": [
+              30.5,
+              12.5
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -0.6
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sleepy"
+            }
+          ],
+          "crowd": {
+            "n": 3,
+            "place": "shop",
+            "box": [
+              9,
+              -7,
+              13,
+              -2
+            ],
+            "do": "stand",
+            "face": "sleepy",
+            "seed": 8
+          },
+          "props": {
+            "hold": {
+              "co-tu": "ro-cam"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            },
+            {
+              "kind": "ding",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na thì thầm: Cô Tư ngại lắm, cô tưởng *mưa che hết*.",
+      "shots": [
+        {
+          "see": "Chiều tím, Na áo mưa vàng bên trái che miệng nói nhỏ với Bi, Bi bên phải tròn mắt",
+          "cam": {
+            "on": [
+              33,
+              9.5
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                5.7,
+                -3.5
+              ],
+              "yaw": -60,
+              "do": "cover",
+              "face": "sly"
+            },
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                8.3,
+                -3.5
+              ],
+              "yaw": -120,
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hồi bé, cô hát *lạc giọng*, cả lớp cười ồ.",
+      "shots": [
+        {
+          "see": "Ảnh cũ: lớp học, một cô bé tóc dài đứng hát má đỏ, các bạn sau bàn cười",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-tu",
+              "extra": "girl",
+              "at": "school",
+              "off": [
+                0,
+                -4.5
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "blush"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "grid": "desks",
+            "do": "laugh",
+            "face": "happy",
+            "seed": 9,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Ai khác mà hát, cô sẽ biết: mưa không che được *tiếng hát*.",
+      "shots": [
+        {
+          "see": "Chiều tím, cận cô Tư sau thùng cam, hai tay che miệng, má đỏ bừng",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -0.6
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "blush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Thế nên cả phố cấm hát, để được *nghe cô Tư hát*.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành ĐỂ NGHE CÔ TƯ HÁT",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Chiều tím trước mái hiên sọc đỏ: bốn người nhìn về phía máy, hai tay che miệng, mắt cười",
+          "cam": {
+            "on": [
+              30.8,
+              14
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "happy"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "happy"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "happy"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Loa phường cũng tắt, để khỏi át *tiếng cô*.",
+      "shots": [
+        {
+          "see": "Chiều tím, nhìn từ dưới lên cột loa: bác Lâm đứng dưới, hai tay che miệng, mắt cười",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -90,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 5.6
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -3
+              ],
+              "yaw": -90,
+              "do": "cover",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Mưa lần sau, tôi cố tình hát *sai bét*, thật to.",
+      "shots": [
+        {
+          "see": "Bi che ô xanh đứng giữa phố trước tiệm tạp hoá, há miệng hát thật to, mặt tinh nghịch",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                3,
+                -5
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "sly"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-bi"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.2
+            },
+            {
+              "kind": "honk",
+              "at": 0.8
+            },
+            {
+              "kind": "squeak",
+              "at": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Na hát sai theo. Bác Lâm hát sai *qua loa*.",
+      "shots": [
+        {
+          "see": "Cận Na áo mưa vàng há miệng hát, mặt cười toe",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                0.5,
+                -5.5
+              ],
+              "yaw": -80,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "squeak",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Cận bác Lâm hét vào loa trắng đỏ, hai phễu loa phường phía sau rung lên",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -90,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                0,
+                -3
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "loa_wave": true
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.2
+            },
+            {
+              "kind": "honk",
+              "at": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cô Tư ngẩng lên, cười: Hát thế mà cũng *dám* à?",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá đứng sau thùng cam, ôm bụng cười",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -0.6
+              ],
+              "yaw": -70,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Rồi cô hát, *to nhất phố*.",
+      "shots": [
+        {
+          "see": "Cô Tư đứng giữa phố trước tiệm, há miệng hát to; Na và Bi nhảy múa hai bên, trước mái hiên mọi người nhảy theo",
+          "cam": {
+            "on": [
+              32,
+              12
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                6,
+                -0.6
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                4.4,
+                -3.8
+              ],
+              "yaw": -70,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                9.6,
+                -3.8
+              ],
+              "yaw": -110,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            },
+            {
+              "kind": "ding",
+              "at": 0.6
+            },
+            {
+              "kind": "ding",
+              "at": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, trời mưa là cả phố *cùng hát*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Như khung mở đầu: nhìn từ trên cao xuống phố trước tiệm tạp hoá mái hiên sọc đỏ, cả phố nhảy múa hát vang, cô Tư đứng giữa, Bi che ô xanh",
+          "cam": {
+            "on": "shop",
+            "size": "wide",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                0.6,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "ong-nam",
+              "extra": "old-man",
+              "at": "shop",
+              "off": [
+                3.4,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "chi-ba",
+              "extra": "young-woman",
+              "at": "shop",
+              "off": [
+                6.2,
+                1.6
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "chu-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                9.0,
+                1.9
+              ],
+              "yaw": -90,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                6,
+                -0.6
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                10.5,
+                -5
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -1.6,
+                -3.5
+              ],
+              "yaw": -80,
+              "do": "dance",
+              "face": "happy"
+            },
+            {
+              "id": "chu-pho",
+              "extra": "cook",
+              "at": "shop",
+              "off": [
+                9,
+                -2
+              ],
+              "yaw": -95,
+              "do": "dance",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 7,
+            "place": "shop",
+            "box": [
+              -11,
+              -7,
+              -4,
+              0
+            ],
+            "do": "dance",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "hold": {
+              "bi": "o-bi"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "shaker",
+              "at": 0
+            },
+            {
+              "kind": "ding",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "MƯA LÀ CẤM HÁT"
+    },
+    {
+      "line": 24,
+      "text": "AI ĐANG HÁT?"
+    },
+    {
+      "line": 35,
+      "text": "CẢ PHỐ CÙNG HÁT"
+    }
+  ],
+  "different": "Luật cấm hát hoá ra để cả phố được nghe một người hát lén; cú lật là người nói nhiều nhất lại ngại hát nhất, cách giải là cả phố cùng hát sai cho cô hết ngại."
+}

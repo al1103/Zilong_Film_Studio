@@ -1,0 +1,1697 @@
+{
+  "name": "tam-biet",
+  "title": "Thị trấn CẤM NÓI TẠM BIỆT",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM NÓI TẠM BIỆT",
+  "premise": "Ở thị trấn Gạch Hồng không ai được nói tạm biệt, vì hồi năm tuổi Na tưởng tạm biệt là không về nữa.",
+  "town": {
+    "rule": "Không ai được nói tạm biệt.",
+    "frame": "Bến xe buýt, cả bến đứng vẫy tay theo xe, miệng ngậm chặt, sau lưng là băng rôn HẸN GẶP LẠI.",
+    "gags": [
+      "xe buýt rời bến, cả bến vẫy tay mà miệng ngậm chặt",
+      "trẻ con tan học hô: Mai gặp!",
+      "tiệm cô Tư treo biển LÁT NỮA GẶP thay cho biển đóng cửa",
+      "bác Lâm nghe điện thoại xong chỉ nói: Thôi nhé",
+      "bóng bay tuột tay, cả phố gọi với theo: Hẹn gặp lại!"
+    ],
+    "exception": "Ông ngoại Bi lên chơi đúng một ngày, lúc lên xe quen miệng nói thật to: Tạm biệt!",
+    "cost": "Ai lỡ nói tạm biệt thì phải ở lại thị trấn thêm một ngày.",
+    "reveal": "Năm Na lên năm, bố Na đi làm xa, lên xe nói tạm biệt con; Na tưởng tạm biệt là không về nữa nên khóc cả tuần. Cả thị trấn thôi nói chữ đó, và thứ bảy nào bố Na cũng về bằng chuyến xe năm giờ.",
+    "resolve": "Ông ngoại cố tình lỡ miệng mỗi chiều nên ở cả mùa hè; hôm ông về thật, Na tự ra bến, lần đầu vẫy tay nói: Tạm biệt ông, hè sau gặp!",
+    "seeds": [
+      {
+        "id": "khong-tien",
+        "plant": 15,
+        "pay": 25,
+        "what": "Na không bao giờ ra bến tiễn ai = Na sợ chữ tạm biệt"
+      },
+      {
+        "id": "thu-bay",
+        "plant": 16,
+        "pay": 28,
+        "what": "chiều thứ bảy nào Na cũng ra bến từ bốn giờ = chờ bố về"
+      },
+      {
+        "id": "xe-5-gio",
+        "plant": 17,
+        "pay": 27,
+        "what": "bảng tin ghi thứ bảy, xe năm giờ = chuyến xe bố Na về"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nhà bạn hay nói gì thay cho tạm biệt?",
+    "sign": "CẤM NÓI TẠM BIỆT",
+    "board": {
+      "head": "THỨ BẢY",
+      "count": "XE 5 GIỜ",
+      "reveal": "BỐ NA VỀ"
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "bang",
+        "kind": "banner",
+        "at": "bus",
+        "off": [
+          -18,
+          4
+        ],
+        "yaw": 97,
+        "text": "HẸN GẶP LẠI",
+        "color": [
+          0.2,
+          0.55,
+          0.9
+        ]
+      },
+      {
+        "id": "bien",
+        "kind": "signpost",
+        "at": "shop",
+        "off": [
+          3.6,
+          -3.4
+        ],
+        "yaw": 0,
+        "text": "LÁT NỮA GẶP"
+      },
+      {
+        "id": "bong",
+        "kind": "balloon",
+        "at": "square",
+        "off": [
+          -8,
+          -6
+        ],
+        "color": [
+          0.95,
+          0.55,
+          0.15
+        ],
+        "hidden": true
+      },
+      {
+        "id": "gio",
+        "kind": "basket",
+        "at": "steps",
+        "off": [
+          0,
+          3
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "banh",
+        "kind": "cake",
+        "at": "cafe",
+        "off": [
+          3.2,
+          -1.2
+        ],
+        "scale": 1.2
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, không ai được nói *tạm biệt*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Bến xe buýt: bảy người đứng vẫy tay theo xe, miệng ngậm chặt, sau lưng là băng rôn xanh HẸN GẶP LẠI",
+          "cam": {
+            "on": [
+              35,
+              -7
+            ],
+            "size": "mid",
+            "az": 10,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 7,
+            "place": "bus",
+            "box": [
+              -16,
+              1,
+              -8,
+              6
+            ],
+            "look": [
+              46,
+              -12
+            ],
+            "do": "wave",
+            "face": "calm",
+            "seed": 1
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển CẤM NÓI TẠM BIỆT treo dưới hai phễu loa, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Xe buýt rời bến, cả bến vẫy tay, *miệng ngậm chặt*.",
+      "shots": [
+        {
+          "see": "Nhìn từ sau lưng đám đông: chiếc xe buýt xanh chở khách, mọi người vẫy theo",
+          "cam": {
+            "on": [
+              42,
+              -9
+            ],
+            "size": "mid",
+            "az": 150,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 7,
+            "place": "bus",
+            "box": [
+              -16,
+              1,
+              -8,
+              6
+            ],
+            "look": [
+              46,
+              -12
+            ],
+            "do": "wave",
+            "face": "calm",
+            "seed": 2
+          },
+          "props": {
+            "bus_riders": true
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Cận một cô áo xanh nhạt vẫy tay, môi mím chặt, mắt cười",
+          "cam": {
+            "on": "co-xanh",
+            "size": "close",
+            "az": 20,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-xanh",
+              "extra": "young-woman",
+              "at": "bus",
+              "off": [
+                -10,
+                4.6
+              ],
+              "yaw": 20,
+              "do": "wave",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Trẻ con tan học thì hô: *Mai gặp*!",
+      "shots": [
+        {
+          "see": "Trước cửa trường vàng, một đám trẻ vẫy tay chào nhau, miệng hô to",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 6,
+            "place": "school",
+            "box": [
+              -5,
+              -1,
+              5,
+              2
+            ],
+            "kids": true,
+            "look": "cam",
+            "do": "wave",
+            "face": "happy",
+            "seed": 3
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Tiệm cô Tư đóng cửa thì treo biển: *Lát nữa gặp*.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá đứng cạnh tấm biển gỗ LÁT NỮA GẶP trước tiệm, cười tươi",
+          "cam": {
+            "on": "bien",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.4,
+                -4.2
+              ],
+              "yaw": -80,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác Lâm nghe điện thoại xong, chỉ nói: *Thôi nhé*.",
+      "shots": [
+        {
+          "see": "Bác Lâm áp điện thoại lên tai ở mép quảng trường, gật gù",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -8,
+                -10
+              ],
+              "yaw": -60,
+              "do": "phone",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bóng bay tuột tay, cả phố gọi với theo: *Hẹn gặp lại*!",
+      "shots": [
+        {
+          "see": "Quả bóng cam bay vút lên trời, dưới đất mấy người ngửa cổ vẫy theo",
+          "cam": {
+            "on": "bong",
+            "size": "mid",
+            "az": -90,
+            "move": "crane-up"
+          },
+          "crowd": {
+            "n": 5,
+            "place": "square",
+            "box": [
+              -14,
+              -13,
+              -10,
+              -8
+            ],
+            "look": "cam",
+            "do": "look-up",
+            "face": "happy",
+            "seed": 4
+          },
+          "props": {
+            "show": [
+              "bong"
+            ],
+            "anim": {
+              "bong": "rise"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai lỡ nói tạm biệt thì phải *ở lại* thêm một ngày.",
+      "shots": [
+        {
+          "see": "Ở cổng thị trấn, một chú khách áo xanh lá đứng giữa hai cột cổng, gãi đầu cười ngượng, bác Lâm giơ loa bên cạnh",
+          "cam": {
+            "on": "khach",
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "khach",
+              "extra": "farmer",
+              "at": "gate",
+              "off": [
+                -3,
+                1.6
+              ],
+              "yaw": 180,
+              "do": "chin",
+              "face": "sweat"
+            },
+            {
+              "id": "bac-lam",
+              "at": "gate",
+              "off": [
+                -4.6,
+                -1.4
+              ],
+              "yaw": 160,
+              "do": "shout",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Hè này, ông ngoại tôi lên chơi *đúng một ngày*.",
+      "shots": [
+        {
+          "see": "Trước bậc thềm nhà Bi, ông ngoại tóc bạc đeo kính xách giỏ cam, Bi đứng cạnh cười tít",
+          "cam": {
+            "on": "ong-ngoai",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "steps",
+              "off": [
+                -0.8,
+                2.6
+              ],
+              "yaw": 80,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                1.2,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-ngoai": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Chiều, ông ra bến, bước tới xe, *quay lại* vẫy.",
+      "shots": [
+        {
+          "see": "Chiều tà ở bến xe, ông ngoại xách giỏ đứng trước đầu xe buýt xanh, quay lại vẫy tay về phía máy",
+          "cam": {
+            "on": "ong-ngoai",
+            "size": "mid",
+            "az": 120,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 120,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-ngoai": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Rồi nói thật to: *Tạm biệt*!",
+      "shots": [
+        {
+          "see": "Cận ông ngoại vẫy tay hô to, cười hiền",
+          "cam": {
+            "on": "ong-ngoai",
+            "size": "close",
+            "az": 120,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 120,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả bến xe *đứng hình*.",
+      "shots": [
+        {
+          "see": "Chiều tà, cả bến xe đứng sững như tượng, mắt tròn miệng há, nhìn thẳng về phía máy như nhìn ông ngoại, băng rôn HẸN GẶP LẠI phía sau",
+          "cam": {
+            "on": [
+              35,
+              -7
+            ],
+            "size": "mid",
+            "az": 10,
+            "move": "shake"
+          },
+          "light": "dusk",
+          "crowd": {
+            "n": 7,
+            "place": "bus",
+            "box": [
+              -16,
+              1,
+              -8,
+              6
+            ],
+            "look": "cam",
+            "do": "freeze",
+            "face": "shock",
+            "seed": 5
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm giơ loa: Mời ông *ở lại* thêm một ngày!",
+      "shots": [
+        {
+          "see": "Chiều tà, bác Lâm giơ loa hô to, mặt nghiêm mà mắt cười",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "bus",
+              "off": [
+                -13,
+                5
+              ],
+              "yaw": 60,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Ông ngoại cười khà khà, xách giỏ *quay về*.",
+      "shots": [
+        {
+          "see": "Chiều tà, ông ngoại xách giỏ cam đi về phía máy, cười khà khà, xe buýt phía sau",
+          "cam": {
+            "on": "ong-ngoai",
+            "size": "mid",
+            "az": 150,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "to": [
+                -12,
+                3.8
+              ],
+              "yaw": 150,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-ngoai": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng tôi để ý *ba điều* lạ.",
+      "shots": [
+        {
+          "see": "Bi đứng ở mép quảng trường, tay chống cằm nghĩ ngợi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -120,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6,
+                -12
+              ],
+              "yaw": -120,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Na không bao giờ ra *bến xe* tiễn ai.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng một mình trước bậc thềm nhà Bi, xa bến xe, mặt buồn",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                0.6,
+                2.4
+              ],
+              "yaw": 90,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng chiều thứ bảy nào, Na cũng ra bến *từ bốn giờ*.",
+      "shots": [
+        {
+          "see": "Chiều tà, Na đứng một mình ở bến xe, nhón chân nhìn về phía đường, sau lưng là băng rôn HẸN GẶP LẠI",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 10,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -10,
+                3.6
+              ],
+              "yaw": -10,
+              "do": "tiptoe",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và bảng tin ghi: Thứ bảy, *xe năm giờ*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: chữ THỨ BẢY, bên dưới số đỏ XE 5 GIỜ",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Ông ngoại thì cứ *lỡ miệng*.",
+      "shots": [
+        {
+          "see": "Chiều tà, ông ngoại ở bến xe vẫy tay hô to, bác Lâm bên cạnh lấy tay che mặt",
+          "cam": {
+            "on": "ong-ngoai",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 100,
+              "do": "shout",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "bus",
+              "off": [
+                -11,
+                2.4
+              ],
+              "yaw": 60,
+              "do": "cover",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-ngoai": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Hôm sau lỡ, hôm sau nữa *lại lỡ*.",
+      "shots": [
+        {
+          "see": "Một chiều khác ở bến xe: ông ngoại lại vẫy tay hô to, mấy người đứng quanh che miệng cười",
+          "cam": {
+            "on": "ong-ngoai",
+            "size": "mid",
+            "az": 120,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 120,
+              "do": "wave",
+              "face": "sly"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "bus",
+            "box": [
+              -14,
+              3,
+              -11,
+              8
+            ],
+            "look": "ong-ngoai",
+            "do": "cover",
+            "face": "happy",
+            "seed": 7
+          },
+          "props": {
+            "hold": {
+              "ong-ngoai": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cô Tư bảo, em họ cô lên chơi một ngày, *ba năm trước*.",
+      "shots": [
+        {
+          "see": "Cô Tư đứng trước tiệm, chống nạnh kể chuyện, mắt liếc sang quán cà phê",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.4,
+                -4.2
+              ],
+              "yaw": -80,
+              "do": "chin",
+              "face": "sly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Giờ cô ấy mở *tiệm bánh* ở đây luôn.",
+      "shots": [
+        {
+          "see": "Một cô đeo tạp dề đứng sau chiếc bánh kem hồng ở quán cà phê, cười rạng rỡ",
+          "cam": {
+            "on": "em-ho",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "em-ho",
+              "extra": {
+                "shirt": [
+                  0.98,
+                  0.75,
+                  0.55
+                ],
+                "pants": [
+                  0.3,
+                  0.25,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "wear": [
+                  "longhair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                3.2,
+                -3.0
+              ],
+              "yaw": 90,
+              "do": "hold-up",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối thứ bảy, Na kể cho tôi nghe.",
+      "shots": [
+        {
+          "see": "Ban đêm, Na và Bi ngồi trên bậc thềm nhà Bi, Na nói nhỏ, Bi lắng nghe",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                -1.2,
+                0.6
+              ],
+              "yaw": 80,
+              "do": "sit",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                1.2,
+                0.6
+              ],
+              "yaw": 100,
+              "do": "sit",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Năm Na lên năm, bố Na đi làm *xa*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: ở bến xe, một người bố áo xanh dương đặt tay lên vai Na, hai bố con đứng nhìn nhau, Na mặt buồn",
+          "cam": {
+            "on": "bo-na",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "bo-na",
+              "extra": {
+                "shirt": [
+                  0.3,
+                  0.45,
+                  0.72
+                ],
+                "pants": [
+                  0.2,
+                  0.2,
+                  0.25
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 150,
+              "do": "hand-shoulder",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -10,
+                3
+              ],
+              "yaw": -35,
+              "do": "hold-up",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Lúc lên xe, bố nói: *Tạm biệt con*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: cận người bố vẫy tay, mỉm cười",
+          "cam": {
+            "on": "bo-na",
+            "size": "close",
+            "az": 120,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "bo-na",
+              "extra": {
+                "shirt": [
+                  0.3,
+                  0.45,
+                  0.72
+                ],
+                "pants": [
+                  0.2,
+                  0.2,
+                  0.25
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 120,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na tưởng tạm biệt là *không về nữa*, khóc cả tuần.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: Na đứng ở bến xe, dụi mắt khóc",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -9.6,
+                3.2
+              ],
+              "yaw": 60,
+              "do": "cry",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cả thị trấn thôi nói *chữ đó*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: bác Lâm treo băng rôn, cả bến xe vẫy tay mà ngậm miệng, nhìn về phía máy",
+          "cam": {
+            "on": [
+              35,
+              -7
+            ],
+            "size": "mid",
+            "az": 10,
+            "move": "push"
+          },
+          "light": "flash",
+          "crowd": {
+            "n": 6,
+            "place": "bus",
+            "box": [
+              -16,
+              1,
+              -8,
+              6
+            ],
+            "look": "cam",
+            "do": "wave",
+            "face": "calm",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn bố Na, thứ bảy nào cũng về, *chuyến năm giờ*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng, dòng trên đổi từ THỨ BẢY thành BỐ NA VỀ, bên dưới vẫn XE 5 GIỜ",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Đúng lúc đó, xe về, bố Na *bước xuống*.",
+      "shots": [
+        {
+          "see": "Chiều tà ở bến xe, bố Na đặt tay lên vai Na, Na ngẩng lên nhìn bố cười tươi",
+          "cam": {
+            "on": "bo-na",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bo-na",
+              "extra": {
+                "shirt": [
+                  0.3,
+                  0.45,
+                  0.72
+                ],
+                "pants": [
+                  0.2,
+                  0.2,
+                  0.25
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 150,
+              "do": "hand-shoulder",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -10,
+                3
+              ],
+              "yaw": -35,
+              "do": "look-up",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ông ngoại tôi thì lỡ miệng *cả mùa hè*.",
+      "shots": [
+        {
+          "see": "Ông ngoại đứng ở bến xe giơ ngón cái, nháy mắt tinh nghịch, Bi đứng cạnh che miệng cười",
+          "cam": {
+            "on": "ong-ngoai",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 100,
+              "do": "hold-up",
+              "face": "sly"
+            },
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -10.2,
+                2.8
+              ],
+              "yaw": 70,
+              "do": "cover",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Hôm ông về thật, Na tự ra *tận bến*.",
+      "shots": [
+        {
+          "see": "Bến xe, Na áo mưa vàng đi tới đứng trước ông ngoại, ông xách giỏ cam",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -10.6,
+                4
+              ],
+              "to": [
+                -10.2,
+                3
+              ],
+              "yaw": -30,
+              "do": "walk",
+              "face": "calm"
+            },
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8,
+                1.6
+              ],
+              "yaw": 150,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "ong-ngoai": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Lần đầu tiên, Na vẫy tay: Tạm biệt ông, *hè sau gặp*!",
+      "shots": [
+        {
+          "see": "Cận Na vẫy tay thật to về phía máy, cười rạng rỡ",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -10.2,
+                3
+              ],
+              "yaw": 60,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Thế là Na phải ở lại thêm một ngày. Mà nhà Na *ở đây* mà.",
+      "shots": [
+        {
+          "see": "Na quay sang Bi, cả hai ôm bụng cười, ông ngoại vỗ vai Na",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -10.2,
+                3
+              ],
+              "yaw": 90,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -12,
+                3.4
+              ],
+              "yaw": 60,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "ong-ngoai",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.55,
+                  0.3
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "skin": [
+                  0.9,
+                  0.7,
+                  0.55
+                ],
+                "hair": [
+                  0.86,
+                  0.86,
+                  0.86
+                ],
+                "wear": [
+                  "greyhair",
+                  "glasses"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -8.6,
+                1.8
+              ],
+              "yaw": 150,
+              "do": "hand-shoulder",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, nói tạm biệt là được *ở lại*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Bến xe như khung đầu: cả bến vẫy tay theo xe dưới băng rôn HẸN GẶP LẠI, nhưng giờ Na đứng gần máy nhất, vẫy tay và cười tươi",
+          "cam": {
+            "on": [
+              35,
+              -7
+            ],
+            "size": "mid",
+            "az": 10,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "bus",
+              "off": [
+                -6.6,
+                4.6
+              ],
+              "yaw": 10,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 7,
+            "place": "bus",
+            "box": [
+              -16,
+              1,
+              -8,
+              6
+            ],
+            "look": [
+              46,
+              -12
+            ],
+            "do": "wave",
+            "face": "happy",
+            "seed": 1
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM NÓI TẠM BIỆT"
+    },
+    {
+      "line": 11,
+      "text": "ÔNG NÓI RỒI!"
+    },
+    {
+      "line": 31,
+      "text": "TẠM BIỆT, ÔNG!"
+    }
+  ],
+  "different": "Luật lấy đi một chữ để giữ lại một người: hình phạt ở lại thêm một ngày biến thành món quà, và người sợ chữ đó nhất là người nói nó đầu tiên."
+}

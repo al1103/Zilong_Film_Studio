@@ -1,0 +1,1350 @@
+{
+  "name": "dong-ho-cho",
+  "title": "Đồng hồ chợ CHẠY CHẬM 5 PHÚT, cấm chỉnh!",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CHẬM 5 PHÚT",
+  "premise": "Đồng hồ chợ Gạch Hồng chậm năm phút và cấm chỉnh, để người đi chậm nhất cũng kịp chuyến xe cuối.",
+  "town": {
+    "rule": "Đồng hồ chợ chậm năm phút, cấm ai chỉnh.",
+    "frame": "Góc chợ trước tiệm tạp hoá: cột đồng hồ xanh cao, kim chỉ chậm, người đi chợ tấp nập, biển CẤM CHỈNH GIỜ trên cột loa.",
+    "gags": [
+      "bác Lâm đeo hai đồng hồ, mỗi tay một cái",
+      "học sinh học hai loại giờ: giờ chợ và giờ thật",
+      "ông bán phở mở hàng đúng sáu giờ chợ",
+      "chuyến xe buýt cuối chạy theo giờ chợ",
+      "cô Tư hẹn khách bằng giờ chợ",
+      "con gà nhà cô Tư cũng gáy theo giờ chợ"
+    ],
+    "exception": "Bi thích đúng giờ, thấy đồng hồ chậm là chỉnh ngay.",
+    "cost": "Ai chỉnh đồng hồ, bác Lâm sẽ đọc giờ qua loa mỗi phút, suốt một tuần.",
+    "reveal": "Năm mươi năm trước bà Sáu chạy ra bến trễ năm phút, lỡ chuyến xe cuối và lỡ ngày nhập học ở thành phố; hôm sau cả thị trấn vặn đồng hồ chợ chậm năm phút để người đi chậm nhất cũng kịp xe.",
+    "resolve": "Bi lại chỉnh đồng hồ, điều bị cấm, nhưng lần này lùi đúng năm phút; bà Sáu kịp xe, Bi xách giỏ cho bà.",
+    "seeds": [
+      {
+        "id": "xe-cuoi",
+        "plant": 5,
+        "pay": 27,
+        "what": "chuyến xe buýt cuối chạy theo giờ chợ"
+      },
+      {
+        "id": "khong-lo",
+        "plant": 15,
+        "pay": 26,
+        "what": "xe cuối chưa từng bỏ ai ở lại"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 16,
+        "pay": 27,
+        "what": "bảng tin: 50 năm, không ai lỡ xe"
+      },
+      {
+        "id": "ba-sau",
+        "plant": 17,
+        "pay": 28,
+        "what": "chiều nào bà Sáu cũng đi chợ rất chậm"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu có thêm năm phút mỗi ngày, bạn sẽ làm gì?",
+    "sign": "CẤM CHỈNH GIỜ",
+    "board": {
+      "head": "50 NĂM XE CUỐI",
+      "count": "LỠ XE: 0 NGƯỜI",
+      "reveal": "ĐỂ AI CŨNG KỊP XE",
+      "tick": [
+        "LỠ XE: 0 NGƯỜI",
+        "LỠ XE: 1 NGƯỜI"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 50,
+        "suffix": " NĂM"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "dong-ho",
+        "kind": "clock",
+        "at": "shop",
+        "off": [
+          -8,
+          -5
+        ],
+        "color": [
+          0.2,
+          0.42,
+          0.75
+        ],
+        "camz": 7.0
+      },
+      {
+        "id": "dong-buoi",
+        "kind": "pile",
+        "at": "shop",
+        "off": [
+          -3.4,
+          -4.2
+        ],
+        "color": [
+          0.72,
+          0.86,
+          0.35
+        ]
+      },
+      {
+        "id": "bien-xe",
+        "kind": "signpost",
+        "at": "bus",
+        "off": [
+          -10,
+          3
+        ],
+        "yaw": 180,
+        "text": "XE CUỐI 5 GIỜ",
+        "color": [
+          0.98,
+          0.97,
+          0.94
+        ],
+        "textColor": [
+          0.15,
+          0.4,
+          0.75
+        ]
+      },
+      {
+        "id": "gio",
+        "kind": "basket",
+        "at": "bus",
+        "off": [
+          -11,
+          1.6
+        ],
+        "z": 1.4,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, đồng hồ chợ chạy chậm *năm phút*, cấm ai chỉnh.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Góc chợ nắng trước tiệm tạp hoá: cột đồng hồ xanh cao, đống bưởi, người đi chợ tấp nập",
+          "cam": {
+            "on": "dong-ho",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 9,
+            "place": "shop",
+            "box": [
+              -16,
+              -10,
+              2,
+              -6.6
+            ],
+            "do": "walk",
+            "look": "cafe",
+            "face": "calm",
+            "seed": 1
+          },
+          "props": {
+            "anim": {
+              "dong-ho": "spin"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển dưới loa phường ghi CẤM CHỈNH GIỜ, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác Lâm đeo *hai đồng hồ*, mỗi tay một cái.",
+      "shots": [
+        {
+          "see": "Bác Lâm tóc bạc giơ cả hai tay lên xem giờ, mặt nghiêm",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -6,
+                -8
+              ],
+              "yaw": -80,
+              "do": "hold-high",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh học hai loại giờ: *giờ chợ* và giờ thật.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao, nghiêng đầu nhìn bảng",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "think",
+            "face": "calm",
+            "seed": 2,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở mở hàng đúng *sáu giờ chợ*.",
+      "shots": [
+        {
+          "see": "Ông bán phở tạp dề trắng đứng cạnh nồi phở vẫy khách, trời sớm",
+          "cam": {
+            "on": "ong-pho",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "ong-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -70,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Chuyến xe buýt cuối cũng chạy theo *giờ chợ*.",
+      "shots": [
+        {
+          "see": "Bến xe: biển gỗ ghi XE CUỐI 5 GIỜ, phía sau xe buýt xanh lá đang đỗ",
+          "cam": {
+            "on": "bien-xe",
+            "size": "mid",
+            "az": 60,
+            "move": "drift"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: ai chỉnh đồng hồ, bác Lâm sẽ *đọc giờ* qua loa mỗi phút.",
+      "shots": [
+        {
+          "see": "Cận hai phễu loa phường rung, vòng sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Người đi chợ đứng bịt tai, mặt nhăn nhó",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -70,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 8,
+            "place": "shop",
+            "box": [
+              -14,
+              -9,
+              4,
+              -4
+            ],
+            "do": "cover",
+            "look": "cam",
+            "face": "sweat",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Suốt *một tuần* liền.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm hô vào loa cầm tay, máy rung",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": -70,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -6,
+                -8
+              ],
+              "yaw": -70,
+              "do": "shout",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới hôm thứ Ba. Tôi *rất thích* đúng giờ.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đi qua cổng thị trấn, nhìn đồng hồ đeo tay, mặt nghiêm túc",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                4,
+                0
+              ],
+              "to": [
+                -3,
+                0
+              ],
+              "yaw": 180,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Thấy đồng hồ chợ chậm, tôi vặn *cái núm* dưới chân cột.",
+      "shots": [
+        {
+          "see": "Bi đứng ở chân cột đồng hồ xanh, hai tay vặn núm, mặt chăm chú",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -8,
+                -6.0
+              ],
+              "yaw": 100,
+              "do": "pull",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Kim nhảy lên *năm phút*. Chuẩn rồi!",
+      "shots": [
+        {
+          "see": "Cận mặt đồng hồ xanh: hai kim quay vèo vèo rồi dừng",
+          "cam": {
+            "on": "dong-ho",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "dong-ho": "spin"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Bi quay lại giơ ngón tay, cười hớn hở",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -8,
+                -6.0
+              ],
+              "yaw": -60,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả chợ *quay lại* nhìn tôi.",
+      "shots": [
+        {
+          "see": "Người đi chợ đứng khựng, quay sang nhìn Bi ở chân cột đồng hồ",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -100,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -8,
+                -6.0
+              ],
+              "yaw": -100,
+              "do": "stand",
+              "face": "scared"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "shop",
+            "box": [
+              -20,
+              -2.6,
+              4,
+              3
+            ],
+            "do": "freeze",
+            "look": "bi",
+            "face": "shock",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Một phút sau, loa vang: *bốn giờ năm mốt*!",
+      "shots": [
+        {
+          "see": "Loa phường rung, sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -80,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          },
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Rồi *năm hai*. Rồi năm ba. Rồi năm tư.",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng dưới cột loa hô vào loa cầm tay, người đi qua bịt tai",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                -1.6,
+                -3.0
+              ],
+              "yaw": -70,
+              "do": "shout",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "loa",
+            "box": [
+              -10,
+              -4,
+              4,
+              2
+            ],
+            "do": "cover",
+            "look": "bac-lam",
+            "face": "sweat",
+            "seed": 5
+          },
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.6
+            },
+            {
+              "kind": "beep",
+              "at": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Na kéo tôi ra góc chợ, kể *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng kéo tay Bi ra góc chợ cạnh đống bưởi, chỉ tay",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -2.0,
+                -6.6
+              ],
+              "yaw": -60,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -4.4,
+                -7.2
+              ],
+              "yaw": -40,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Xe buýt chuyến cuối, *chưa từng* bỏ ai ở lại.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá đỗ ở bến, nhìn ngang thấy hàng người đu tay vịn",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "props": {
+            "bus_riders": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin ghi: *năm mươi năm*, không ai lỡ xe.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng ghi 50 NĂM XE CUỐI, LỠ XE: 0 NGƯỜI",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và chiều nào bà Sáu cũng đi chợ, *rất chậm*.",
+      "shots": [
+        {
+          "see": "Bà Sáu tóc bạc xách giỏ đi từng bước chậm qua chợ, về phía máy",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": -60,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "shop",
+              "off": [
+                -12,
+                -3
+              ],
+              "to": [
+                -11,
+                -4.6
+              ],
+              "yaw": -55,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chiều thứ Sáu, bà Sáu xách giỏ ra bến *như mọi khi*.",
+      "shots": [
+        {
+          "see": "Chiều cam: bà Sáu xách giỏ chậm rãi đi về phía bến xe, biển XE CUỐI 5 GIỜ ở phía trước",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": 20,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bus",
+              "off": [
+                -16,
+                4.2
+              ],
+              "to": [
+                -13,
+                3.6
+              ],
+              "yaw": -10,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Nhưng đồng hồ đã *đúng giờ*. Xe vừa chạy mất.",
+      "shots": [
+        {
+          "see": "Chiều cam: bà Sáu đứng một mình cạnh biển XE CUỐI 5 GIỜ, bến trống trơn",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": 95,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bus",
+              "off": [
+                -11.6,
+                3.2
+              ],
+              "yaw": 95,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "sau": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Tuần này, bà không đi thăm được *cháu nội*.",
+      "shots": [
+        {
+          "see": "Cận bà Sáu cúi đầu, giỏ hạ xuống, mắt buồn",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": 95,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bus",
+              "off": [
+                -11.6,
+                3.2
+              ],
+              "yaw": 95,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bảng tin đổi số: *một người* lỡ xe.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: LỠ XE: 0 NGƯỜI lật thành LỠ XE: 1 NGƯỜI",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "props": {
+            "calendar_tick": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Năm phút của tôi, thành *một tuần* của bà.",
+      "shots": [
+        {
+          "see": "Chiều tối, Bi đứng ở chân cột đồng hồ, người đi chợ lườm",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -6,
+                -8.4
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "shop",
+            "box": [
+              -20,
+              -6.4,
+              6,
+              -2.6
+            ],
+            "do": "stand",
+            "look": "bi",
+            "face": "angry",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, bác tài xế xe buýt *kể* cho tôi nghe.",
+      "shots": [
+        {
+          "see": "Đêm, bác tài xế đội mũ lưỡi trai ngồi ở bậc xe buýt, Bi đứng cạnh nghe",
+          "cam": {
+            "on": "tai-xe",
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "tai-xe",
+              "extra": {
+                "shirt": [
+                  0.3,
+                  0.55,
+                  0.4
+                ],
+                "pants": [
+                  0.2,
+                  0.2,
+                  0.25
+                ],
+                "hair": [
+                  0.75,
+                  0.75,
+                  0.75
+                ],
+                "skin": [
+                  0.88,
+                  0.68,
+                  0.52
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -6,
+                2.0
+              ],
+              "yaw": 80,
+              "do": "sit",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -8.4,
+                2.6
+              ],
+              "yaw": 20,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Năm mươi năm trước, có một cô gái chạy ra bến, *trễ năm phút*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng ánh vàng: cô gái áo xanh nhạt chạy hớt hải về phía máy, tới bến xe trống",
+          "cam": {
+            "on": "co-gai",
+            "size": "mid",
+            "az": 15,
+            "move": "pull"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "co-gai",
+              "extra": "young-woman",
+              "at": "bus",
+              "off": [
+                -20,
+                5
+              ],
+              "to": [
+                -13,
+                3.4
+              ],
+              "yaw": -15,
+              "do": "run",
+              "face": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Xe chạy mất. Cô lỡ *ngày nhập học* ở thành phố.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: cô gái đứng một mình ở bến cạnh biển XE CUỐI, ôm mặt khóc",
+          "cam": {
+            "on": "co-gai",
+            "size": "close",
+            "az": 95,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "co-gai",
+              "extra": "young-woman",
+              "at": "bus",
+              "off": [
+                -11.6,
+                3.2
+              ],
+              "yaw": 95,
+              "do": "cry",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hôm sau, cả thị trấn *vặn chậm* đồng hồ chợ năm phút.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: dân phố đứng vây quanh cột đồng hồ xanh, kim quay",
+          "cam": {
+            "on": "dong-ho",
+            "size": "mid",
+            "az": -90,
+            "move": "crane-down"
+          },
+          "light": "flash",
+          "crowd": {
+            "n": 9,
+            "place": "shop",
+            "box": [
+              -16,
+              -10,
+              0,
+              -6.6
+            ],
+            "do": "look-up",
+            "look": "dong-ho",
+            "face": "happy",
+            "seed": 7
+          },
+          "props": {
+            "anim": {
+              "dong-ho": "spin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Để người đi chậm nhất cũng *kịp chuyến* cuối.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: số năm quay lên 50, dòng đầu đổi thành ĐỂ AI CŨNG KỊP XE",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_spin": true,
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cô gái ấy, bây giờ là *bà Sáu*.",
+      "shots": [
+        {
+          "see": "Đêm, cận mặt bà Sáu đứng ở bến, mỉm cười buồn dưới đèn đường",
+          "cam": {
+            "on": "sau",
+            "size": "xclose",
+            "az": 95,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bus",
+              "off": [
+                -11.6,
+                3.2
+              ],
+              "yaw": 95,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Sáng ra, tôi lại tới *chân cột* đồng hồ.",
+      "shots": [
+        {
+          "see": "Sáng, Bi đi tới chân cột đồng hồ xanh, mặt quyết tâm",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -11,
+                -3.0
+              ],
+              "to": [
+                -8.4,
+                -6.0
+              ],
+              "yaw": -49,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi vặn núm, *lùi lại* đúng năm phút.",
+      "shots": [
+        {
+          "see": "Cận mặt đồng hồ xanh: hai kim quay ngược",
+          "cam": {
+            "on": "dong-ho",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "dong-ho": "spin"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        },
+        {
+          "see": "Bi đứng ở chân cột vặn núm, bác Lâm đứng sau nhìn",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -8,
+                -6.0
+              ],
+              "yaw": 100,
+              "do": "pull",
+              "face": "calm"
+            },
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -11.4,
+                -4.0
+              ],
+              "yaw": 140,
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác Lâm nhìn, lần này bác *gật đầu*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm gật đầu, mỉm cười, loa cầm tay hạ xuống",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -11.4,
+                -4.0
+              ],
+              "yaw": 150,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chiều đó, bà Sáu *kịp xe*. Tôi xách giỏ cho bà.",
+      "shots": [
+        {
+          "see": "Chiều cam: Bi xách giỏ đi cạnh bà Sáu tới bến, cả hai đi về phía máy và cười",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 15,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "bus",
+              "off": [
+                -15,
+                4.0
+              ],
+              "to": [
+                -11.4,
+                3.0
+              ],
+              "yaw": -15,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bus",
+              "off": [
+                -16.6,
+                5.2
+              ],
+              "to": [
+                -13,
+                4.2
+              ],
+              "yaw": -15,
+              "do": "walk",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "gio"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, chậm năm phút *cũng được*.",
+      "shots": [
+        {
+          "see": "Na và Bi đứng dưới cột đồng hồ xanh, giơ tay vẫy",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -6.6,
+                -7.6
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -9.4,
+                -7.6
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, ai cũng có thêm *năm phút*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Góc chợ nắng giống khung đầu: cột đồng hồ xanh cao, người đi chợ thong thả, bà Sáu xách giỏ cười",
+          "cam": {
+            "on": "dong-ho",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 9,
+            "place": "shop",
+            "box": [
+              -16,
+              -10,
+              2,
+              -6.6
+            ],
+            "do": "walk",
+            "look": "cafe",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "anim": {
+              "dong-ho": "spin"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CHẬM 5 PHÚT"
+    },
+    {
+      "line": 9,
+      "text": "AI CHỈNH?"
+    },
+    {
+      "line": 26,
+      "text": "NĂM PHÚT CHỜ"
+    }
+  ],
+  "different": "Lỗi của Bi là làm cho đúng, cái giá thật rơi vào một bà cụ lỡ xe; cú lật là năm phút chậm là món quà cả thị trấn để dành cho người chậm nhất, và cách giải là chỉnh đồng hồ thêm một lần nữa, lùi lại."
+}
