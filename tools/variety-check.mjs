@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// variety-check.mjs — stops a 100-day 3D Short from looking like the last few.
+//
+// Repo owner, 18 Dec 2026: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu"
+// (the 100-day videos keep repeating the same muscle-and-blood pictures). Two rules:
+//
+// 1. Subject: the body3d close-ups show what this habit really trains
+//    (shotcraft/body-subjects.json): jogging opens on the lungs, stairs on the knee,
+//    sleep on the brain, and so on. Every body3d set must be on the habit's list,
+//    the first close-up must be one of them, and the close-ups use at least
+//    `minPaths` different camera moves.
+// 2. Variety: compared with the last `recentVideos` 100-day videos (the log that
+//    make-habit.sh writes after each render) and any --recent briefs, it fails when
+//    the brief opens on the same organ with the same organs, when its shot list
+//    (scene, organ, camera move) is 60% or more the same, when it opens on the same
+//    organ with the same day-100 change, or when the same kind of habit reuses its colour.
+//
+//   node tools/variety-check.mjs <brief.json> [--recent a.json,b.json] [--log-file f]
+//   node tools/variety-check.mjs --log <brief.json>     (after a render: remember it)
+//
+// Exit 1 on a problem, with one line per problem. Runs before Blender, so nothing
+// is rendered for a brief that would repeat an earlier video.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { cameraOf } from './retention-rules.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const SUBJECTS_PATH = path.join(ROOT, 'shotcraft', 'body-subjects.json');
+export const loadSubjects = (file = SUBJECTS_PATH) => JSON.parse(fs.readFileSync(file, 'utf8'));
+export const defaultLog = () => process.env.VARIETY_LOG
+  || path.join(process.env.POLICY_RECENT || '/mnt/project-files/opuscraft/daily', 'variety-log.jsonl');
+
+// Same rule as body3d.py habit_kind(): habit.kind, else the first kind in the
+// table whose match words are in habit.daily or the brief name.
+export function habitKind(brief, table = loadSubjects()) {
+  const h = brief?.habit || {};
+  const kinds = table.habits || {};
+  if (h.kind && kinds[h.kind]) return h.kind;
+  const text = `${h.daily || ''} ${brief?.name || ''}`.toLowerCase();
+  for (const [kind, row] of Object.entries(kinds)) {
+    if ((row.match || []).some((w) => text.includes(w))) return kind;
+  }
+  return 'other';
+}
+
+const body3d = (brief) => (brief?.habit?.shots || []).filter((s) => s.scene === 'body3d');
+export const applies = (brief) => Number(brief?.habit?.days) >= 100 && brief?.habit?.look !== '2d' && body3d(brief).length > 0;
+
+export function fingerprint(brief, table = loadSubjects()) {
+  const kind = habitKind(brief, table);
+  const row = table.habits?.[kind] || table.other || {};
+  const shots = brief?.habit?.shots || [];
+  const inside = body3d(brief);
+  const late = inside.filter((s) => s.morph || Number(s.state) >= 0.8);
+  return {
+    name: brief?.name || '',
+    kind,
+    accent: brief?.habit?.accent || row.accent || 'gold',
+    lead: inside[0]?.set || 'heart',
+    sets: [...new Set(inside.map((s) => s.set || 'heart'))].sort(),
+    changes: [...new Set(late.filter((s) => (s.set || 'heart') === (inside[0]?.set || 'heart')).flatMap((s) => [].concat(s.change || [])))].sort(),
+    seq: shots.map((s) => `${s.scene}:${s.scene === 'body3d' ? s.set || 'heart' : ''}:${cameraOf(s)}`),
+  };
+}
+
+function lcs(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = 1; j <= b.length; j += 1) {
+      dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  return dp[a.length][b.length];
+}
+export const similarity = (a, b) => (a.length && b.length ? lcs(a, b) / Math.max(a.length, b.length) : 0);
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+// Rule 1: the inside of the body matches the habit.
+export function checkSubjects(brief, table = loadSubjects()) {
+  if (!applies(brief)) return [];
+  const issues = [];
+  const kind = habitKind(brief, table);
+  const row = table.habits?.[kind] || table.other || {};
+  const allowed = row.sets || [];
+  const inside = body3d(brief);
+  inside.forEach((s) => {
+    const set = s.set || 'heart';
+    if (!allowed.includes(set)) issues.push(`Shot "${s.text}": a ${kind} habit shows ${allowed.join(', ')} inside the body, not the ${set} (shotcraft/body-subjects.json).`);
+  });
+  if (row.lead && !allowed.includes(inside[0]?.set || 'heart')) issues.push(`The first 3D close-up should be the ${row.lead} for a ${kind} habit.`);
+  const minPaths = table.variety?.minPaths ?? 3;
+  const moves = new Set(inside.map(cameraOf));
+  if (moves.size < minPaths) issues.push(`The 3D close-ups move only ${moves.size} way(s) (${[...moves].join(', ')}): use at least ${minPaths} camera paths (orbit, spiral, crane, top, slide, through, pull).`);
+  const accent = brief?.habit?.accent;
+  if (accent && !['gold', 'teal', 'coral', 'violet', 'lime', 'aqua', 'magenta', 'blue'].includes(accent)) issues.push(`habit.accent "${accent}" is not a known colour.`);
+  return issues;
+}
+
+// Rule 2: not too close to a recent video.
+export function compare(mine, other, table = loadSubjects()) {
+  const issues = [];
+  const max = table.variety?.maxShotSimilarity ?? 0.6;
+  const who = other.name || 'a recent video';
+  if (mine.lead === other.lead && same(mine.sets, other.sets)) issues.push(`Same inside as "${who}": opens on the ${mine.lead} and shows ${mine.sets.join(', ')}. Open on another organ or change the organs.`);
+  const sim = similarity(mine.seq, other.seq);
+  if (sim >= max) issues.push(`Shot list is ${Math.round(sim * 100)}% the same as "${who}" (scene, organ, camera): change the order, organs or camera paths below ${Math.round(max * 100)}%.`);
+  if (mine.lead === other.lead && mine.changes.length && same(mine.changes, other.changes)) issues.push(`Same day-100 change on the same organ as "${who}" (${mine.lead}: ${mine.changes.join(', ')}).`);
+  if (mine.kind === other.kind && mine.accent === other.accent) issues.push(`Same habit kind (${mine.kind}) and colour (${mine.accent}) as "${who}": set "habit.accent" to another colour.`);
+  return issues;
+}
+
+export function readLog(file = defaultLog(), keep = loadSubjects().variety?.recentVideos ?? 6) {
+  let lines = [];
+  try { lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean); } catch { return []; }
+  return lines.map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean).slice(-keep);
+}
+
+export function remember(brief, file = defaultLog(), table = loadSubjects()) {
+  if (!applies(brief)) return false;
+  const fp = { ...fingerprint(brief, table), at: new Date().toISOString() };
+  const kept = (() => { try { return fs.readFileSync(file, 'utf8').split('\n').filter(Boolean); } catch { return []; } })()
+    .filter((l) => { try { return JSON.parse(l).name !== fp.name; } catch { return false; } });
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, [...kept, JSON.stringify(fp)].join('\n') + '\n');
+  return true;
+}
+
+export function checkVariety(brief, { recent = [], log = [] } = {}, table = loadSubjects()) {
+  if (!applies(brief)) return [];
+  const mine = fingerprint(brief, table);
+  const others = [...log, ...recent.map((b) => fingerprint(b, table))].filter((o) => o.name !== mine.name);
+  return [...checkSubjects(brief, table), ...others.flatMap((o) => compare(mine, o, table))];
+}
+
+function main(argv) {
+  const flag = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
+  const logFile = flag('--log-file') || defaultLog();
+  if (argv[0] === '--log') {
+    const brief = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
+    if (remember(brief, logFile)) console.log(`variety: remembered ${brief.name} in ${logFile}`);
+    return 0;
+  }
+  const file = argv.find((a) => a.endsWith('.json'));
+  if (!file) { console.error('usage: variety-check.mjs <brief.json> [--recent a.json,b.json] [--log-file f] | --log <brief.json>'); return 2; }
+  const brief = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const recent = (flag('--recent') || '').split(',').filter(Boolean).map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+  const issues = checkVariety(brief, { recent, log: readLog(logFile) });
+  if (!applies(brief)) { console.log('variety: not a 100-day 3D brief, nothing to check'); return 0; }
+  if (issues.length) {
+    console.error(`variety: FAIL for ${brief.name}`);
+    for (const line of issues) console.error(`- ${line}`);
+    return 1;
+  }
+  const fp = fingerprint(brief);
+  console.log(`variety: ok (${fp.kind}, opens on ${fp.lead}, ${fp.sets.join('/')}, ${fp.accent})`);
+  return 0;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));

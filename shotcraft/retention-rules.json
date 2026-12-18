@@ -101,7 +101,7 @@
   "look": {
     "doc": "docs/habit.md",
     "seeWords": [4, 30],
-    "changes": ["posture", "stride", "breathing", "heart", "vessel", "muscle-endurance"],
+    "changes": ["posture", "stride", "breathing", "heart", "vessel", "muscle-endurance", "leg-strength", "bone-loading", "sleep-depth"],
     "noSource": ["bigger", "bulk", "abs", "six-pack", "slimmer", "weight loss", "lose weight", "fat loss", "muscle size", "grows", "grow"],
     "body3dFromDays": 100,
     "minBody3d": 3,
@@ -110,7 +110,7 @@
     "hookShots": 2,
     "revealFrom": 0.5,
     "labelWords": 5,
-    "organWords": ["heart", "vessel", "muscle", "brain", "lung"],
+    "organWords": ["heart", "vessel", "muscle", "brain", "lung", "knee", "joint", "bone", "tendon"],
     "dayOne": 0.35,
     "dayLast": 0.8,
     "required": false

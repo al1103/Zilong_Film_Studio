@@ -15,6 +15,10 @@ NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1
 OUT=${2:-out/$NAME.mp4}
 WORK=${WORK:-out/work/$NAME}
 mkdir -p "$WORK" "$(dirname "$OUT")"
+# Variety check (repo owner 18/12: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu"):
+# the 3D close-ups show what this habit really trains (shotcraft/body-subjects.json) and must
+# not repeat the last few 100-day videos (VARIETY_LOG). Runs before Blender; nothing is rendered on a FAIL.
+node tools/variety-check.mjs "$BRIEF" ${RECENT_BRIEFS:+--recent "$RECENT_BRIEFS"}
 # Look check first (docs/habit.md): one frame per shot, checked against each shot's
 # "see" by tools/review-look.mjs (code checks, then a Claude reviewer). The full
 # render runs only when it passes; without Claude credentials a person looks at
@@ -64,3 +68,5 @@ node tools/qa-video.mjs --script "$BRIEF" --genre habit --style habit --layout "
 # claims, honest thumbnails, context on screen, variety against recent videos. Fails the run on a FAIL.
 FACTS="${BRIEF%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=""
 node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "${OUT%.mp4}.policy.md" "$OUT"
+# Remember this video so the next 100-day brief is checked against it (tools/variety-check.mjs).
+node tools/variety-check.mjs --log "$BRIEF"

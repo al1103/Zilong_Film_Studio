@@ -608,8 +608,13 @@ export function checkLook(script, rules = rulesFor(genreOf(script))) {
 // (push, pull, pan, tilt, a dive into the body, an orbit round an organ), never a
 // random shake; the camera flies into the body on the cut to the first close-up, and
 // no three shots in a row move the same way. Captions never move.
+// A body3d shot may name its own camera "path" (body3d.py path_eye): crane, top,
+// spiral, slide or through; a spiral circles the organ, so it counts as an orbit.
+export const BODY3D_PATHS = ['orbit', 'crane', 'top', 'spiral', 'slide', 'through'];
 export function cameraOf(shot) {
   if (shot.scene === 'body3d') {
+    if (shot.path === 'spiral') return 'orbit';
+    if (shot.path && shot.path !== 'orbit' && BODY3D_PATHS.includes(shot.path)) return shot.path;
     if (Math.abs(Number(shot.orbit ?? 10)) >= 25) return 'orbit';
     return Number(shot.push ?? 0.12) < 0 ? 'pull' : 'fly-in';
   }
@@ -636,7 +641,10 @@ export function checkCamera(shots, look = {}) {
       break;
     }
   }
-  if (!moves.includes('orbit')) issues.push('Camera: circle an organ at least once ("orbit" of 25 degrees or more on a body3d shot), so the 3D reads as 3D.');
+  shots.forEach((shot, i) => {
+    if (shot.scene === 'body3d' && shot.path && !BODY3D_PATHS.includes(shot.path)) issues.push(`Shot ${i + 1}: body3d path "${shot.path}" is not one of ${BODY3D_PATHS.join(', ')}.`);
+  });
+  if (!moves.includes('orbit')) issues.push('Camera: circle an organ at least once ("orbit" of 25 degrees or more, or "path": "spiral", on a body3d shot), so the 3D reads as 3D.');
   return issues;
 }
 
