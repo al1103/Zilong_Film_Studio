@@ -28,5 +28,6 @@ out/*-comic/
 *.mkv
 out/style-reel/
 out/blocky/
+out/blink/
 out/town/
 out/studio/

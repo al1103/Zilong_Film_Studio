@@ -233,6 +233,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   Giấy phép riêng: dùng miễn phí, không được bán, chia sẻ phải dẫn link kênh SyphoDev, nên không chép file của họ vào repo.
   Không dùng cookie `ROBLOSECURITY`, chỉ Open Cloud key từ biến môi trường. Chi tiết và việc từng skill làm:
   [docs/roblox.md](docs/roblox.md).
+- **Kênh "Every Time I BLINK" (18/12, chủ repo "thêm 1 kênh nũa", chọn "3D Blender"):** kênh truyện thiếu nhi tiếng
+  Anh, 16:9, chương 45–90 s, mỗi lần chớp mắt Toby già thêm một tuổi. `bash make-blink.sh examples/blink/blink-ch1.json`
+  (dừng ở sheet.jpg chờ duyệt). Nhân vật, tuổi, chỗ đứng: `shotcraft/blink-bible.json`; bộ kiểm `tools/blink/episode.mjs`;
+  hồ sơ studio `blink`. Chi tiết: [docs/blink.md](docs/blink.md).
 - **Video Roblox 6 s (18/12, chủ repo "làm 1 video 6s bằng roblox"):** `bash make-roblox.sh examples/roblox/last-jump.json`.
   Blender dựng bản xem trước kiểu khối R6 (EEVEE 720p ~10 s/khung, phóng lên 1080×1920), nhạc + SFX bằng code, `.srt`,
   kit, 3 thumbnail; kèm bộ cutscene `.rbxmx` cho Roblox Studio từ cùng spec để quay bản thật. Không logo/tài sản Roblox.

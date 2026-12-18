@@ -1,0 +1,566 @@
+{
+  "note": "Blink family: the fixed world and cast of the English kids' story channel \"Every Time I BLINK, I Get 1 Year OLDER!\" (docs/blink.md). One mechanic: every blink adds one year to the hero. Original design. The reference channels only taught the grammar (counter, HUD ruler, device insert, scale contrast, hidden gold letters); no character, line, title or trade dress is copied. The checker (tools/blink/episode.mjs) and the renderer read this file.",
+  "series": {
+    "name": "Blink family",
+    "title": "Every Time I BLINK, I Get 1 Year OLDER!",
+    "mechanic": "Every time Toby blinks, he gets one year older.",
+    "trigger": "blink",
+    "counter": {
+      "who": "toby",
+      "unit": "years",
+      "start": 9,
+      "step": 1,
+      "ruler": [
+        9,
+        16,
+        25,
+        40,
+        70,
+        100
+      ],
+      "device": "wrist counter on Toby's left wrist, round yellow face, the age in big white digits",
+      "say": "Age: {words}.",
+      "sfx": "BLINK!"
+    },
+    "letters": "YOUNG",
+    "letterColor": [
+      1.0,
+      0.84,
+      0.1
+    ]
+  },
+  "speakers": {
+    "toby": [
+      0.45,
+      0.92,
+      0.38
+    ],
+    "mom": [
+      1.0,
+      0.82,
+      0.2
+    ],
+    "dad": [
+      1.0,
+      0.45,
+      0.38
+    ],
+    "pip": [
+      0.3,
+      0.85,
+      0.85
+    ],
+    "counter": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "ages": {
+    "note": "Age is read by four signs that change together (pack section 1): height, hair colour + beard, glasses from 25, stoop + cane from 70. The star hoodie stays at every age so viewers know it is one person. Values between keys interpolate; hair/beard/glasses/cane switch at the key.",
+    "keys": [
+      {
+        "age": 9,
+        "cm": 132,
+        "hair": "black",
+        "beard": "none",
+        "glasses": false,
+        "stoop": 0.0,
+        "cane": false,
+        "voice": 1.0
+      },
+      {
+        "age": 12,
+        "cm": 150,
+        "hair": "black",
+        "beard": "none",
+        "glasses": false,
+        "stoop": 0.0,
+        "cane": false,
+        "voice": 0.95
+      },
+      {
+        "age": 16,
+        "cm": 170,
+        "hair": "black",
+        "beard": "none",
+        "glasses": false,
+        "stoop": 0.0,
+        "cane": false,
+        "voice": 0.85
+      },
+      {
+        "age": 25,
+        "cm": 178,
+        "hair": "black",
+        "beard": "none",
+        "glasses": true,
+        "stoop": 0.0,
+        "cane": false,
+        "voice": 0.8
+      },
+      {
+        "age": 40,
+        "cm": 178,
+        "hair": "grey-streak",
+        "beard": "stubble",
+        "glasses": true,
+        "stoop": 0.05,
+        "cane": false,
+        "voice": 0.78
+      },
+      {
+        "age": 55,
+        "cm": 176,
+        "hair": "grey",
+        "beard": "grey",
+        "glasses": true,
+        "stoop": 0.1,
+        "cane": false,
+        "voice": 0.76
+      },
+      {
+        "age": 70,
+        "cm": 170,
+        "hair": "white",
+        "beard": "white",
+        "glasses": true,
+        "stoop": 0.25,
+        "cane": true,
+        "voice": 0.72
+      },
+      {
+        "age": 100,
+        "cm": 160,
+        "hair": "white",
+        "beard": "long-white",
+        "glasses": true,
+        "stoop": 0.4,
+        "cane": true,
+        "voice": 0.68
+      }
+    ],
+    "hairColors": {
+      "black": [
+        0.06,
+        0.05,
+        0.05
+      ],
+      "grey-streak": [
+        0.32,
+        0.31,
+        0.3
+      ],
+      "grey": [
+        0.58,
+        0.58,
+        0.58
+      ],
+      "white": [
+        0.93,
+        0.93,
+        0.92
+      ]
+    },
+    "palette": {
+      "note": "the set cools and darkens with age (pack section 1)",
+      "keys": [
+        {
+          "age": 9,
+          "mood": "warm-bright",
+          "tint": [
+            1.0,
+            0.95,
+            0.85
+          ],
+          "light": 1.0
+        },
+        {
+          "age": 25,
+          "mood": "cool-blue",
+          "tint": [
+            0.82,
+            0.9,
+            1.0
+          ],
+          "light": 0.9
+        },
+        {
+          "age": 70,
+          "mood": "grey-brown",
+          "tint": [
+            0.85,
+            0.8,
+            0.72
+          ],
+          "light": 0.72
+        },
+        {
+          "age": 100,
+          "mood": "near-dark",
+          "tint": [
+            0.6,
+            0.62,
+            0.72
+          ],
+          "light": 0.45
+        }
+      ]
+    }
+  },
+  "sets": {
+    "kitchen": {
+      "look": "bright family kitchen: breakfast table with four chairs, cereal bowls, a giant cookie jar on the counter, toaster, fridge, a kitchen whiteboard on the wall, window onto the yard",
+      "chapters": [
+        1,
+        2,
+        6
+      ]
+    },
+    "living": {
+      "look": "living room: sofa, TV for the video call, family photo wall, rug",
+      "chapters": [
+        4,
+        5,
+        7,
+        12
+      ]
+    },
+    "bedroom": {
+      "look": "Toby's bedroom: bunk bed, toy shelf, mirror, height marks on the door frame",
+      "chapters": [
+        8,
+        11,
+        13
+      ]
+    },
+    "school": {
+      "look": "school corner: lockers, classroom door, a small desk he no longer fits",
+      "chapters": [
+        3
+      ]
+    },
+    "yard": {
+      "look": "yard and park: grass, fence, a park bench, pigeons",
+      "chapters": [
+        9,
+        10,
+        14
+      ]
+    }
+  },
+  "places": {
+    "table": {
+      "set": "kitchen",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "about": "breakfast table, 4.2 x 2.8, top at 2.6"
+    },
+    "chair": {
+      "set": "kitchen",
+      "at": [
+        0,
+        2.5,
+        0
+      ],
+      "yaw": -90,
+      "about": "Toby's chair behind the table, facing camera, seat 1.55"
+    },
+    "toby-stand": {
+      "set": "kitchen",
+      "at": [
+        1.3,
+        2.3,
+        0
+      ],
+      "yaw": -100,
+      "about": "Toby standing up beside his chair"
+    },
+    "behind": {
+      "set": "kitchen",
+      "at": [
+        1.3,
+        3.6,
+        0
+      ],
+      "yaw": -90,
+      "about": "right behind Toby when he stands (Mom covers his eyes from here)"
+    },
+    "chair-dad": {
+      "set": "kitchen",
+      "at": [
+        3.1,
+        0.4,
+        0
+      ],
+      "yaw": 180,
+      "about": "Dad's chair at the right end of the table"
+    },
+    "chair-pip": {
+      "set": "kitchen",
+      "at": [
+        -3.1,
+        0.4,
+        0
+      ],
+      "yaw": 0,
+      "about": "Pip's chair at the left end of the table"
+    },
+    "pip-stand": {
+      "set": "kitchen",
+      "at": [
+        -2.6,
+        2.6,
+        0
+      ],
+      "yaw": -75,
+      "about": "Pip standing next to Toby's chair"
+    },
+    "stove": {
+      "set": "kitchen",
+      "at": [
+        -5.6,
+        4.2,
+        0
+      ],
+      "yaw": -90,
+      "about": "stove and counter at the back left, Mom cooks here"
+    },
+    "counter-top": {
+      "set": "kitchen",
+      "at": [
+        -1.7,
+        5.0,
+        2.95
+      ],
+      "about": "counter top with the giant cookie jar"
+    },
+    "fridge": {
+      "set": "kitchen",
+      "at": [
+        6.0,
+        4.2,
+        0
+      ],
+      "about": "white fridge with magnets"
+    },
+    "board": {
+      "set": "kitchen",
+      "at": [
+        3.2,
+        5.95,
+        4.4
+      ],
+      "about": "kitchen whiteboard on the back wall, house rules"
+    },
+    "board-stand": {
+      "set": "kitchen",
+      "at": [
+        5.3,
+        4.5,
+        0
+      ],
+      "yaw": 160,
+      "about": "where Dad stands writing on the board"
+    },
+    "door": {
+      "set": "kitchen",
+      "at": [
+        8.0,
+        -1.2,
+        0
+      ],
+      "about": "doorway to the hall"
+    },
+    "window": {
+      "set": "kitchen",
+      "at": [
+        -1.0,
+        6.2,
+        4.6
+      ],
+      "about": "window onto the yard"
+    }
+  },
+  "props": {
+    "cookie-jar": "giant glass cookie jar, round lid, three cookies inside; first scale prop",
+    "cereal": "cereal bowl with a spoon; the table is low next to grown Toby",
+    "board-rules": "whiteboard: a drawn eye crossed out, 'NO DUST / NO FLASHES / NO SURPRISES'",
+    "tape": "roll of tape (chapter 2)",
+    "camera": "photo camera with a big flash (chapters 3, 7)",
+    "briefcase": "brown briefcase (chapter 6)",
+    "bench": "park bench (chapter 9)",
+    "baby-photo": "framed baby photo (chapter 13)"
+  },
+  "cast": {
+    "toby": {
+      "name": "Toby",
+      "role": "hero and narrator, 9 at the start; every blink makes him one year older",
+      "item": "green hoodie with a yellow star at every age, wrist counter on the left wrist",
+      "kid": true,
+      "wear": [
+        "bangs",
+        "hoodie",
+        "meter"
+      ],
+      "colors": {
+        "shirt": [
+          0.3,
+          0.72,
+          0.36
+        ],
+        "pants": [
+          0.2,
+          0.36,
+          0.8
+        ],
+        "skin": [
+          0.96,
+          0.78,
+          0.6
+        ],
+        "hair": [
+          0.06,
+          0.05,
+          0.05
+        ],
+        "item": [
+          1.0,
+          0.86,
+          0.2
+        ]
+      }
+    },
+    "mom": {
+      "name": "Mom",
+      "role": "quick and practical, makes the rules",
+      "item": "yellow top, low bun",
+      "kid": false,
+      "wear": [
+        "bun"
+      ],
+      "colors": {
+        "shirt": [
+          1.0,
+          0.8,
+          0.22
+        ],
+        "pants": [
+          0.3,
+          0.24,
+          0.22
+        ],
+        "skin": [
+          0.94,
+          0.75,
+          0.58
+        ],
+        "hair": [
+          0.3,
+          0.16,
+          0.08
+        ]
+      },
+      "scale": 1.1
+    },
+    "dad": {
+      "name": "Dad",
+      "role": "planner, writes everything on the kitchen board",
+      "item": "red-and-cream checked shirt, square black glasses",
+      "kid": false,
+      "wear": [
+        "hair",
+        "glasses"
+      ],
+      "colors": {
+        "shirt": [
+          0.96,
+          0.92,
+          0.82
+        ],
+        "shirt2": [
+          0.82,
+          0.25,
+          0.22
+        ],
+        "pants": [
+          0.22,
+          0.24,
+          0.3
+        ],
+        "skin": [
+          0.9,
+          0.7,
+          0.52
+        ],
+        "hair": [
+          0.12,
+          0.08,
+          0.06
+        ]
+      },
+      "scale": 1.15
+    },
+    "pip": {
+      "name": "Pip",
+      "role": "little sister, 6; causes the accidents, protects him later",
+      "item": "teal overalls, one high side ponytail with a red bow",
+      "kid": true,
+      "scale": 0.76,
+      "wear": [
+        "tuft",
+        "dress"
+      ],
+      "colors": {
+        "shirt": [
+          0.2,
+          0.7,
+          0.72
+        ],
+        "pants": [
+          0.2,
+          0.7,
+          0.72
+        ],
+        "skin": [
+          0.96,
+          0.8,
+          0.64
+        ],
+        "hair": [
+          0.45,
+          0.25,
+          0.1
+        ],
+        "item": [
+          0.9,
+          0.18,
+          0.2
+        ]
+      }
+    }
+  },
+  "avoid": {
+    "looks": [
+      "pink dress with twin braids (a reference channel's sister)",
+      "a family whose four outfit colours match a reference channel",
+      "the same cast as the Vietnamese 'Nhà Bin' channel side by side (Toby shares the star hoodie the owner chose; family colours differ)",
+      "Roblox logo, game name, UI or assets"
+    ],
+    "phrases": [
+      "every cute",
+      "shrinks me",
+      "every good night",
+      "twice as far",
+      "into the future",
+      "skylox",
+      "gelo",
+      "in this town"
+    ],
+    "note": "Reference analyses are for structure only. Do not translate or reuse their dialogue, titles, descriptions or chapter lists."
+  },
+  "units": "1 Blender unit is about 29 cm; an R6 person is 5.2 units tall at scale 1.0 (about 150 cm)"
+}

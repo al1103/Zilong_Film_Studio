@@ -1,0 +1,679 @@
+"""kitchen.py — render an "Every Time I BLINK" chapter (docs/blink.md) in Blender.
+
+The Blink family's kitchen is built once in code (breakfast table, four chairs, cereal, a giant cookie
+jar with the hidden gold letter, stove, fridge, a kitchen whiteboard for house rules) and the cast from
+shotcraft/blink-bible.json as blocky R6 people (tools/blocky/kit.py, shared with the Vietnamese
+blocky channel). The counter is Toby's age: the timeline's `ages` events grow him in place, and his
+four age signs follow tools/blink/episode.mjs ageLook (height, hair + beard colour, glasses from 25,
+stoop + cane from 70). A blink closes his eyes, sparkles burst around him and he grows. The wrist
+counter insert shows the age. The set's colour cools and darkens with age (the palette keys).
+Nothing comes from Roblox or any other channel. Every pose and camera is a pure function of time.
+
+  blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline tl.json --faces DIR --out DIR \
+      [--res 960 540] [--samples 8] [--frames 0-99] [--step 2] [--preview] [--shots 1,4,9] [--lineup]
+
+--lineup renders the age sheet instead: Toby at 9, 12, 16, 25, 40, 70 and 100 side by side.
+"""
+import argparse
+import json
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Euler, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'blocky'))
+from kit import *  # noqa: E402,F401,F403
+
+BIBLE = json.load(open(os.path.join(ROOT, 'shotcraft', 'blink-bible.json')))
+PLACES = BIBLE['places']
+COUNTER = BIBLE['series']['counter']
+HERO = COUNTER['who']
+UNIT_CM = 150.8 / 5.2 * 5.2   # an R6 person at scale 1.0 is ~150.8 cm
+TABLE_Z = 2.6
+SEAT_Z = 1.55
+INSERT = Vector((300, 0, 0))
+LINEUP = Vector((600, 0, 0))   # the age sheet's own stage   # the wrist-counter insert set, far from the kitchen
+PLACE_Z = {'table': 2.6, 'board': 4.4, 'fridge': 3.6, 'stove': 3.2, 'counter-top': 3.6, 'door': 3.0, 'window': 4.6}
+
+
+def place(name):
+    p = PLACES[name]['at'] if isinstance(name, str) else name
+    return Vector((p[0], p[1], p[2] if len(p) > 2 else 0.0))
+
+
+def plank_mat():
+    m = bpy.data.materials.new('planks')
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value = 0.5
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (0.35, 1.6, 1)
+    ck = nt.nodes.new('ShaderNodeTexChecker')
+    ck.inputs['Color1'].default_value = (0.78, 0.55, 0.33, 1)
+    ck.inputs['Color2'].default_value = (0.7, 0.48, 0.28, 1)
+    ck.inputs['Scale'].default_value = 1.0
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    nt.links.new(mp.outputs['Vector'], ck.inputs['Vector'])
+    nt.links.new(ck.outputs['Color'], b.inputs['Base Color'])
+    return m
+
+
+# ---------------------------------------------------------------- the kitchen
+def build_kitchen():
+    W = {}
+    wall = mat('wall', (0.78, 0.9, 0.93), 0.85)
+    trim = mat('trim', (0.97, 0.97, 0.95), 0.6)
+    wood = mat('wood', (0.86, 0.6, 0.34), 0.55)
+    wood_d = mat('wood_d', (0.55, 0.34, 0.18), 0.6)
+    white = mat('white', (0.97, 0.97, 0.95), 0.4)
+    red = mat('red', (0.88, 0.2, 0.18), 0.5)
+    floor = box('floor', (40, 30, 0.2), (0, 0, -0.1), plank_mat(), bevel=0)
+    floor.data.polygons.foreach_set('use_smooth', [False] * len(floor.data.polygons))
+    box('rug', (7.5, 5.6, 0.04), (0, 0.6, 0.02), mat('rug', (0.92, 0.42, 0.32), 0.9), bevel=0.02)
+    box('ceiling', (17.6, 14, 0.3), (0, 0, 9.1), mat('ceil', (0.98, 0.97, 0.94), 0.9), bevel=0)
+    box('backwall', (17.6, 0.4, 9), (0, 6.4, 4.5), wall, bevel=0)
+    box('leftwall', (0.4, 14, 9), (-8.6, 0, 4.5), wall, bevel=0)
+    box('rightwall_b', (0.4, 5.8, 9), (8.6, 3.6, 4.5), wall, bevel=0)
+    box('rightwall_f', (0.4, 3.4, 9), (8.6, -5.0, 4.5), wall, bevel=0)
+    box('lintel', (0.4, 3.6, 2.6), (8.6, -1.2, 7.7), wall, bevel=0)
+    box('skirting', (17.6, 0.5, 0.5), (0, 6.15, 0.25), trim, bevel=0)
+    # tile band behind the counter
+    box('tiles', (7.0, 0.1, 2.2), (-4.8, 6.17, 4.1), mat('tilesw', (0.98, 0.98, 1.0), 0.3), bevel=0)
+    box('outside', (90, 0.2, 40), (0, 27, 10), mat('yard', (0.62, 0.86, 0.98), 0.9, emit=0.6), bevel=0)
+    # window onto the yard, a tree and a fence
+    wx = PLACES['window']['at'][0]
+    box('win_hole', (4.2, 0.5, 3.0), (wx, 6.4, 4.8), mat('glass', (0.7, 0.92, 1.0), 0.1, emit=1.2), bevel=0)
+    for dz in (-1.55, 1.55):
+        box(f'win_h{dz}', (4.5, 0.6, 0.22), (wx, 6.2, 4.8 + dz), trim, bevel=0.04)
+    for dx in (-2.15, 0, 2.15):
+        box(f'win_v{dx}', (0.22, 0.6, 3.2), (wx + dx, 6.2, 4.8), trim, bevel=0.04)
+    box('tree', (2.6, 1.0, 2.2), (wx + 0.8, 9.0, 5.6), mat('leaves', (0.35, 0.7, 0.3), 0.8), bevel=0.4)
+    for k in range(6):
+        box(f'fence{k}', (0.25, 0.1, 1.4), (wx - 1.9 + k * 0.75, 8.0, 3.9), white, bevel=0.03)
+    # counter, stove, toaster, the giant cookie jar (scale prop, hidden letter)
+    sx, sy = PLACES['stove']['at'][:2]
+    box('counter', (7.0, 1.9, 2.9), (-4.8, sy + 1.2, 1.45), mat('cabinet', (0.98, 0.75, 0.42), 0.6), bevel=0.06)
+    box('countertop', (7.2, 2.0, 0.18), (-4.8, sy + 1.2, 2.95), mat('stone', (0.95, 0.95, 0.93), 0.3), bevel=0.04)
+    for k in range(3):
+        box(f'drawer{k}', (2.0, 0.05, 0.12), (-7.0 + k * 2.2, sy + 0.24, 2.4), wood_d, bevel=0.02)
+    cyl('stove_ring', 0.5, 0.08, (sx - 1.4, sy + 1.2, 3.08), mat('iron', (0.15, 0.15, 0.17), 0.4))
+    cyl('pan', 0.6, 0.2, (sx - 1.4, sy + 1.2, 3.22), mat('pan', (0.2, 0.2, 0.22), 0.3))
+    box('toaster', (0.9, 0.6, 0.7), (sx + 0.2, sy + 1.5, 3.4), red, bevel=0.15)
+    jx, jy, jz = PLACES['counter-top']['at']
+    cyl('jar', 0.85, 1.9, (jx, jy, jz + 0.95), mat('jarglass2', (0.82, 0.92, 0.98), 0.1, emit=0.15), 24)
+    cyl('jar_lid', 0.92, 0.3, (jx, jy, jz + 2.05), red, 24)
+    cyl('jar_knob', 0.25, 0.25, (jx, jy, jz + 2.3), red, 12)
+    cookie = mat('cookie', (0.78, 0.5, 0.24), 0.7)
+    for k, (dx, dz) in enumerate([(-0.3, 0.4), (0.25, 0.75), (-0.05, 1.15)]):
+        cyl(f'cookie{k}', 0.42, 0.14, (jx + dx, jy - 0.9, jz + dz), cookie, 16, rot=(math.radians(90), 0, 0))
+    box('jar_label', (1.1, 0.06, 0.6), (jx, jy - 0.86, jz + 1.45), white, bevel=0.03)
+    lc = tuple(BIBLE['series']['letterColor'])
+    W['letter'] = text('letter', 'Y', (jx + 0.05, jy - 0.92, jz + 1.3), 0.75, lc, extrude=0.06, emit=0.8)
+    # fridge with magnets
+    fx, fy = PLACES['fridge']['at'][:2]
+    box('fridge', (2.5, 2.0, 6.0), (fx, fy + 1.0, 3.0), white, bevel=0.2)
+    box('fridge_line', (2.52, 2.02, 0.06), (fx, fy + 1.0, 4.3), mat('gray', (0.7, 0.72, 0.75), 0.4), bevel=0)
+    box('fridge_handle', (0.12, 0.15, 1.4), (fx - 0.95, fy - 0.05, 3.4), mat('gray', (0.7, 0.72, 0.75), 0.4), bevel=0.04)
+    for k, (dx, dz, c) in enumerate([(-0.6, 4.9, (0.3, 0.7, 1.0)), (0.6, 5.2, (0.4, 0.85, 0.4)), (0.0, 1.7, (1.0, 0.5, 0.6))]):
+        box(f'magnet{k}', (0.3, 0.1, 0.3), (fx + dx, fy - 0.03, dz), mat(f'mag{k}', c, 0.4), bevel=0.05)
+    # kitchen whiteboard: a drawn eye, crossed out, then the three rules
+    bx, by, bz = PLACES['board']['at']
+    box('board_frame', (3.4, 0.12, 2.5), (bx, by, bz), mat('boardframe', (0.7, 0.5, 0.3), 0.5), bevel=0.04)
+    box('board', (3.2, 0.08, 2.3), (bx, by - 0.04, bz), mat('boardw', (1, 1, 1), 0.2, emit=0.1), bevel=0.02)
+    ink = (0.12, 0.25, 0.75)
+    eye = []
+    eye.append(ring('eye_ring', 0.42, 0.04, 0, mat('eyeink', ink, 0.4), flat=0.55))
+    eye[0].location = (bx - 0.9, by - 0.12, bz + 0.5)
+    eye[0].rotation_euler = (math.radians(90), 0, 0)
+    eye[0].scale = (1, 0.55, 1)
+    eye.append(cyl('eye_pupil', 0.14, 0.04, (bx - 0.9, by - 0.12, bz + 0.5), mat('eyeink', ink, 0.4), 16, rot=(math.radians(90), 0, 0)))
+    W['board_eye'] = eye
+    W['board_cross'] = [box(f'cross{k}', (1.25, 0.03, 0.1), (bx - 0.9, by - 0.15, bz + 0.5), mat('crossred', (0.9, 0.1, 0.1), 0.4),
+                            bevel=0.01, rot=(0, math.radians(r), 0)) for k, r in enumerate((32, -32))]
+    W['board_rules'] = []
+    for k, line in enumerate(['NO DUST', 'NO FLASHES', 'NO SURPRISES']):
+        o = text(f'rule{k}', line, (bx + 0.45, by - 0.12, bz + 0.55 - k * 0.5), 0.3, ink, extrude=0.005)
+        W['board_rules'].append(o)
+    o = text('rule_title', 'NEW RULE', (bx - 0.9, by - 0.12, bz - 0.55), 0.32, (0.85, 0.12, 0.12), extrude=0.005)
+    W['board_rules'].insert(0, o)
+    # table and four chairs
+    box('table_top', (4.2, 2.8, 0.2), (0, 0, TABLE_Z - 0.1), wood, bevel=0.05)
+    box('tablecloth', (4.3, 1.2, 0.04), (0, 0, TABLE_Z + 0.01), mat('cloth', (0.98, 0.96, 0.9), 0.8), bevel=0.01)
+    for dx in (-1.85, 1.85):
+        for dy in (-1.15, 1.15):
+            box(f'tleg{dx}{dy}', (0.25, 0.25, TABLE_Z - 0.2), (dx, dy, (TABLE_Z - 0.2) / 2), wood_d, bevel=0.03)
+
+    def chair(name, x, y, back_dx, back_dy, col):
+        cm = mat(f'{name}_m', col, 0.55)
+        box(f'{name}_seat', (1.5, 1.5, 0.15), (x, y, SEAT_Z - 0.07), cm, bevel=0.04)
+        for dx in (-0.6, 0.6):
+            for dy in (-0.6, 0.6):
+                box(f'{name}_l{dx}{dy}', (0.18, 0.18, SEAT_Z - 0.15), (x + dx, y + dy, (SEAT_Z - 0.15) / 2), wood_d, bevel=0.02)
+        box(f'{name}_back', (1.5 if back_dy else 0.15, 0.15 if back_dy else 1.5, 1.7),
+            (x + back_dx * 0.68, y + back_dy * 0.68, SEAT_Z + 0.85), cm, bevel=0.04)
+    cx, cy = PLACES['chair']['at'][:2]
+    chair('chair_toby', cx, cy, 0, 1, (0.35, 0.7, 0.4))
+    dx_, dy_ = PLACES['chair-dad']['at'][:2]
+    chair('chair_dad', dx_, dy_, 1, 0, (0.85, 0.35, 0.3))
+    px, py = PLACES['chair-pip']['at'][:2]
+    chair('chair_pip', px, py, -1, 0, (0.3, 0.7, 0.75))
+    # breakfast: cereal bowls, milk, juice, a plate of toast
+    tz = TABLE_Z
+    bowl = mat('bowl', (0.95, 0.95, 0.98), 0.3)
+    flakes = mat('flakes', (0.95, 0.72, 0.3), 0.8)
+    for k, (bx2, by2) in enumerate([(0.0, 0.75), (1.4, 0.2), (-1.4, 0.2)]):
+        cyl(f'bowl{k}', 0.42, 0.3, (bx2, by2, tz + 0.15), bowl, 18)
+        cyl(f'flakes{k}', 0.38, 0.1, (bx2, by2, tz + 0.3), flakes, 18)
+        box(f'spoon{k}', (0.08, 0.7, 0.05), (bx2 + 0.4, by2 - 0.2, tz + 0.08), mat('steel', (0.8, 0.8, 0.85), 0.2), bevel=0.02)
+    cyl('milk', 0.3, 0.9, (1.6, -0.8, tz + 0.45), white, 16)
+    box('milk_label', (0.62, 0.06, 0.3), (1.6, -1.1, tz + 0.55), mat('milkblue', (0.3, 0.55, 0.95), 0.4), bevel=0.02)
+    cyl('juice', 0.2, 0.55, (-0.6, -0.5, tz + 0.28), mat('juice', (1.0, 0.65, 0.15), 0.2), 16)
+    cyl('plate', 0.55, 0.05, (-1.0, -0.6, tz + 0.03), white, 24)
+    for k in range(2):
+        box(f'toast{k}', (0.55, 0.12, 0.55), (-1.1 + k * 0.25, -0.6, tz + 0.32), mat('toast', (0.88, 0.62, 0.32), 0.7), bevel=0.06,
+            rot=(math.radians(80), 0, math.radians(10 * k)))
+    # newspaper for Dad
+    W['paper'] = box('paper', (0.1, 1.5, 1.1), (0, 0, -50), mat('paper', (0.94, 0.93, 0.88), 0.8), bevel=0.02)
+    # blink sparkles: small yellow stars around the hero
+    spark = mat('spark', (1.0, 0.92, 0.35), 0.4, emit=3.0, emit_color=(1.0, 0.9, 0.3))
+    W['sparks'] = [box(f'spark{k}', (1, 1, 1), (0, 0, -50), spark, bevel=0.05, rot=(0, math.radians(45), 0)) for k in range(10)]
+    # sneeze dust: a cloud of cereal crumbs
+    dust = mat('dust', (0.95, 0.85, 0.6), 0.9, emit=0.4)
+    W['dust'] = [box(f'dust{k}', (1, 1, 1), (0, 0, -50), dust, bevel=0.2) for k in range(14)]
+    return W
+
+
+def build_insert():
+    """The wrist counter in close-up: forearm, green sleeve, round yellow face with the age."""
+    I = {}
+    o = INSERT
+    look = BIBLE['cast'][HERO]['colors']
+    box('ins_bg', (40, 0.3, 30), o + Vector((0, 8, 0)), mat('ins_bg', (0.55, 0.8, 0.95), 0.9, emit=0.3), bevel=0)
+    box('ins_floor', (40, 30, 0.3), o + Vector((0, 0, -1.6)), mat('ins_floor', (0.86, 0.62, 0.38), 0.9), bevel=0)
+    I['arm'] = box('ins_arm', (7.0, 1.5, 1.5), o + Vector((0.5, 0, 0)), mat('skin', tuple(look['skin']), 0.6), bevel=0.2)
+    box('ins_sleeve', (3.0, 1.9, 1.9), o + Vector((-3.6, 0, 0)), mat('shirt', tuple(look['shirt']), 0.7), bevel=0.25)
+    box('ins_band', (1.0, 1.68, 1.68), o + Vector((0.6, 0, 0)), mat('band', (0.12, 0.12, 0.14), 0.4), bevel=0.12)
+    cyl('ins_bezel', 1.05, 0.34, o + Vector((0.6, 0, 0.92)), mat('bezel', tuple(look['item']), 0.35), 32)
+    I['screen'] = mat('ins_screen', (0.08, 0.1, 0.14), 0.3, emit=0.3, emit_color=(0.2, 0.25, 0.35))
+    cyl('ins_screen', 0.86, 0.08, o + Vector((0.6, 0, 1.1)), I['screen'], 32)
+    I['num'] = text('ins_num', '9', o + Vector((0.6, -0.08, 1.15)), 0.82, (1.0, 1.0, 1.0), rot=(0, 0, 0), extrude=0.01, emit=4.0)
+    I['unit'] = text('ins_unit', 'AGE', o + Vector((0.6, 0.48, 1.15)), 0.24, (1.0, 0.86, 0.2), rot=(0, 0, 0), extrude=0.01, emit=3.0)
+    return I
+
+
+def build_world(sc):
+    world = bpy.data.worlds.new('room')
+    sc.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes['Background']
+    bg.inputs['Color'].default_value = (1.0, 0.96, 0.9, 1)
+    bg.inputs['Strength'].default_value = 0.55
+    bpy.ops.object.light_add(type='SUN')
+    sun = bpy.context.active_object
+    sun.rotation_euler = Euler((math.radians(50), math.radians(10), math.radians(200)))
+    sun.data.energy, sun.data.color = 2.6, (1.0, 0.94, 0.82)
+    sun.data.angle = math.radians(8)
+    bpy.ops.object.light_add(type='AREA', location=(0, -12, 10))
+    fill = bpy.context.active_object
+    fill.data.size = 14
+    fill.data.energy = 1800
+    fill.data.color = (1.0, 0.97, 0.93)
+    fill.rotation_euler = Euler((math.radians(55), 0, 0))
+    bpy.ops.object.light_add(type='AREA', location=(INSERT.x, -4, 8))
+    ins = bpy.context.active_object
+    ins.data.size = 6
+    ins.data.energy = 900
+    ins.rotation_euler = Euler((math.radians(30), 0, 0))
+    return dict(sun=sun, fill=fill, bg=bg)
+
+
+# ---------------------------------------------------------------- age
+def look_at_age(age):
+    """Mirror of episode.mjs ageLook: continuous height/stoop, stepped hair/beard/glasses/cane, palette."""
+    keys = BIBLE['ages']['keys']
+    a = keys[0]
+    b = keys[-1]
+    for i, k in enumerate(keys):
+        if k['age'] > age:
+            a, b = keys[max(0, i - 1)], k
+            break
+    else:
+        a = b = keys[-1]
+    f = 0 if b['age'] == a['age'] else (age - a['age']) / (b['age'] - a['age'])
+    pk = BIBLE['ages']['palette']['keys']
+    pa, pb = pk[0], pk[-1]
+    for i, k in enumerate(pk):
+        if k['age'] > age:
+            pa, pb = pk[max(0, i - 1)], k
+            break
+    else:
+        pa = pb = pk[-1]
+    q = 0 if pb['age'] == pa['age'] else (age - pa['age']) / (pb['age'] - pa['age'])
+    return dict(cm=lerp(a['cm'], b['cm'], f), stoop=lerp(a['stoop'], b['stoop'], f), hair=a['hair'], beard=a['beard'],
+                glasses=a['glasses'], cane=a['cane'], tint=[lerp(x, y, q) for x, y in zip(pa['tint'], pb['tint'])],
+                light=lerp(pa['light'], pb['light'], q))
+
+
+def age_at(A, t):
+    """(age now, blend 0..1 into it, the event) for the counter at time t."""
+    a, ev = A['open'], None
+    for e in A['events']:
+        if t < e['t']:
+            break
+        ev = e
+        a = e['to']
+    if ev and not ev.get('instant') and t < ev['t'] + ev['dur']:
+        return ev['from'], ev['to'], (t - ev['t']) / ev['dur'], ev
+    return a, a, 1.0, ev
+
+
+class AgeRig:
+    """Extra pieces on the hero that switch with age: glasses, beard, cane; hair recolours; stoop."""
+
+    def __init__(self, P):
+        self.P = P
+        n = P.name
+        before = set(bpy.data.objects.keys())
+        P.wear('glasses', {'colors': {}}, None)
+        self.glasses = [bpy.data.objects[k] for k in set(bpy.data.objects.keys()) - before]
+        self.beard_mat = mat('beard', (0.06, 0.05, 0.05), 0.8)
+        hd = P.neck
+        self.beard = {
+            'stubble': [box(f'{n}_stubble', (0.06, 0.8, 0.16), (0.63, 0, 0.12), self.beard_mat, hd, 0.03)],
+            'beard': [box(f'{n}_beard', (0.3, 1.2, 0.5), (0.55, 0, 0.06), self.beard_mat, hd, 0.15),
+                      box(f'{n}_moust', (0.1, 0.7, 0.16), (0.66, 0, 0.42), self.beard_mat, hd, 0.04)],
+            'long': [box(f'{n}_longbeard', (0.35, 1.1, 1.3), (0.55, 0, -0.3), self.beard_mat, hd, 0.25),
+                     box(f'{n}_moust2', (0.1, 0.8, 0.18), (0.66, 0, 0.42), self.beard_mat, hd, 0.04)],
+        }
+        hand = empty(f'{n}_hand_cane', (0, 0, -1.9), P.arm['r'])
+        cm = mat('cane', (0.45, 0.28, 0.15), 0.5)
+        self.cane = [box(f'{n}_cane', (0.18, 0.18, 2.4), (0.25, 0, -1.0), cm, hand, 0.04),
+                     box(f'{n}_canetop', (0.6, 0.2, 0.2), (0.45, 0, 0.18), cm, hand, 0.06)]
+        self.hair_objs = [o for o in bpy.data.objects if o.name.startswith(f'{n}_hair') or o.name.startswith(f'{n}_fringe')]
+        self.hair_mat = mat('hero_hair', tuple(BIBLE['cast'][HERO]['colors']['hair']), 0.7)
+        for o in self.hair_objs:
+            o.data.materials.clear()
+            o.data.materials.append(self.hair_mat)
+
+    def set(self, L):
+        hc = BIBLE['ages']['hairColors'][L['hair']]
+        bsdf = self.hair_mat.node_tree.nodes['Principled BSDF']
+        bsdf.inputs['Base Color'].default_value = (*hc, 1)
+        bb = self.beard_mat.node_tree.nodes['Principled BSDF']
+        bb.inputs['Base Color'].default_value = (*hc, 1)
+        kind = {'none': None, 'stubble': 'stubble', 'grey': 'beard', 'white': 'beard', 'long-white': 'long'}.get(L['beard'])
+        for k, objs in self.beard.items():
+            for o in objs:
+                o.hide_render = k != kind
+        for o in self.glasses:
+            o.hide_render = not L['glasses']
+        for o in self.cane:
+            o.hide_render = not L['cane']
+
+
+# ---------------------------------------------------------------- staging
+class Stage:
+    def __init__(self, faces_dir):
+        self.people = {}
+        for cid, look in BIBLE['cast'].items():
+            self.people[cid] = Person(cid, look, faces_dir)
+            self.people[cid].show(False)
+        self.rig = AgeRig(self.people[HERO])
+        self.faces_dir = faces_dir
+
+
+def hero_scale(cm):
+    return cm / 150.8
+
+
+def actor_pos(a, u):
+    at = place(a.get('at', 'table'))
+    off = a.get('off', [0, 0])
+    p = at + Vector((off[0], off[1], 0))
+    if a.get('from'):
+        f = place(a['from'])
+        k = smooth(min(1.0, u / 0.7))
+        p = f.lerp(p, k)
+    yaw = a.get('yaw', PLACES.get(a.get('at'), {}).get('yaw', -90) if isinstance(a.get('at'), str) else -90)
+    return p, yaw
+
+
+def stage_person(P, a, t, u, phase, stoop=0.0):
+    do = a.get('do', 'stand')
+    pos, yaw = actor_pos(a, u)
+    if a.get('from') and u < 0.7:
+        do = 'run' if do == 'run' else 'walk'
+    elif do == 'run':
+        do = 'stand'
+    s = P.scale
+    sitting = do.startswith('sit')
+    seat = (SEAT_Z / s) if sitting else SEAT
+    if do == 'talk':
+        p = dict(arms=(10, 30 + 20 * abs(math.sin(t * 5))), arm_out=(0, 6), head=(-3 + 3 * math.sin(t * 7), 0))
+    elif do == 'measure':  # flat hand over her own head
+        p = dict(arms=(4, 170), arm_out=(0, -40), head=(-10, 0))
+    else:
+        p = act(do, t, phase, seat)
+    bob = p.pop('bob', 0.0) * s
+    if stoop:
+        p['lean'] = p.get('lean', 0) + stoop * 60
+        p['head'] = (p.get('head', (0, 0))[0] - stoop * 30, p.get('head', (0, 0))[1])
+    P.pose((pos.x, pos.y, pos.z + bob), yaw=yaw, **p)
+    P.face(a.get('face', 'calm'))
+    P.show(True)
+    return pos, (SEAT_Z if sitting else pos.z)
+
+
+SIZES = {  # distance, camera height above the target base, aim height, lens (all x actor scale)
+    'close': (6.5, 0, 0, 45),
+    'xclose': (3.6, 0, 0, 50),
+    'mid': (11.5, 0, 0, 35),
+    'low': (5.2, 0, 0, 24),
+    'wide': (17.0, 7.0, 2.8, 28),
+    'prop': (8.0, 0, 0, 40),
+}
+
+
+def camera_for(cam_spec, u, t, actors):
+    on = cam_spec.get('on', 'table')
+    size = cam_spec.get('size', 'mid')
+    move = cam_spec.get('move', 'still')
+    if size == 'prop' and on == 'counter':
+        k = smooth(u)
+        pos = INSERT + Vector((-0.4 + lerp(-0.3, 0.3, k), -5.2 * lerp(1.08, 0.94, k), 4.6 * lerp(1.08, 0.94, k)))
+        return pos, INSERT + Vector((0.0, 0, 0.7)), 40
+    dist, h, aimz, lens = SIZES.get(size, SIZES['mid'])
+    az = cam_spec.get('az', -90)
+    if on in actors:
+        base, s, head, surface = actors[on]
+        tx, ty = base.x, base.y
+        bz = 0.0
+        if size != 'wide':
+            dist *= max(s, 0.8)
+            if size in ('close', 'xclose'):
+                h, aimz = head.z + 0.1 * s, head.z - 0.45 * s
+            elif size == 'mid':
+                h, aimz = head.z + 0.3 * s, head.z - 1.4 * s
+            else:  # low: lens at the table top, the grown hero towers over the bowls
+                h, aimz = TABLE_Z + 0.15, head.z - 0.6 * s
+    else:
+        p = place(on)
+        tx, ty, bz = p.x, p.y, 0.0
+        if size != 'wide':
+            aimz = PLACE_Z.get(on, aimz)
+            h = aimz + 0.3
+            dist *= 0.55
+    k = smooth(u)
+    if move == 'push':
+        dist *= lerp(1.12, 0.9, k)
+    elif move == 'pull':
+        dist *= lerp(0.9, 1.15, k)
+    elif move == 'drift':
+        az += lerp(-6, 6, k)
+    elif move == 'crane-up':
+        h += lerp(-0.2, 0.5, k) * max(0.4, dist * 0.25)
+    elif move == 'crane-down':
+        h += lerp(0.4, -0.25, k) * max(0.4, dist * 0.3)
+    else:
+        az += lerp(-1.2, 1.2, k)
+    a = math.radians(az)
+    pos = Vector((tx + dist * math.cos(a), ty + dist * math.sin(a), bz + h))
+    aim = Vector((tx, ty, bz + aimz))
+    if 'aimz' in cam_spec:
+        aim.z = cam_spec['aimz']
+    if 'lift' in cam_spec:
+        pos.z += cam_spec['lift']
+    if move == 'shake':
+        amp = (0.1 * math.exp(-u * 2.5) + 0.03) * max(0.15, dist / 8)
+        pos += Vector((amp * math.sin(t * 61), amp * math.sin(t * 47 + 1), amp * math.sin(t * 53 + 2)))
+    return pos, aim, lens
+
+
+def grade(G, W, L, flash=0.0):
+    """The set cools and darkens with age: tint + exposure from the palette keys."""
+    G['hs'].inputs['Saturation'].default_value = lerp(1.15, 0.8, max(0.0, 1 - L['light']) / 0.55)
+    G['mix'].inputs['Fac'].default_value = 0.35 if flash <= 0 else lerp(0.35, 0.9, flash)
+    col = L['tint'] if flash <= 0 else [lerp(c, 1.0, flash) for c in L['tint']]
+    G['mix'].inputs[2].default_value = (*col, 1)
+    bpy.context.scene.view_settings.exposure = math.log2(max(0.2, L['light']))
+
+
+def apply(S, W, I, G, cam, shot, t_abs, A):
+    u = (t_abs - shot['start']) / max(1e-6, shot['end'] - shot['start'])
+    t = t_abs - shot['start']
+    props = shot.get('props', [])
+    props = props if isinstance(props, list) else list(props)
+    a_from, a_to, k, ev = age_at(A, t_abs)
+    L0, L1 = look_at_age(a_from), look_at_age(a_to)
+    kk = smooth(min(1.0, max(0.0, k)))
+    L = dict(L1 if kk > 0.5 else L0)
+    L['cm'] = lerp(L0['cm'], L1['cm'], kk)
+    L['stoop'] = lerp(L0['stoop'], L1['stoop'], kk)
+    for P in S.people.values():
+        P.show(False)
+    hero = S.people[HERO]
+    hero.scale = hero_scale(L['cm'])
+    blinking = ev is not None and not ev.get('instant') and -0.25 <= t_abs - ev['t'] < 0.3
+    actors = {}
+    for i, a in enumerate(shot.get('actors', [])):
+        P = S.people[a['id']]
+        if a['id'] != HERO:
+            P.scale = P.base
+        pos, surface = stage_person(P, a, t, u, i * 1.3, L['stoop'] if a['id'] == HERO else 0.0)
+        if a['id'] == HERO and blinking:
+            P.face_plane.data.materials[0] = face_mat(S.faces_dir, 'blink')
+        actors[a['id']] = [pos, P.scale, None, surface]
+    if HERO in actors:
+        S.rig.set(L)   # after show(True): showing a person un-hides every piece, the age pieces included
+    bpy.context.view_layer.update()
+    for cid, v in actors.items():
+        n = S.people[cid].neck.matrix_world.translation
+        v[2] = Vector((n.x, n.y, n.z + 0.6 * S.people[cid].scale))
+    # sparkles at the blink, around the hero's head
+    show = ev is not None and not ev.get('instant') and 0 <= t_abs - ev['t'] < 0.7 and HERO in actors
+    for j, sp in enumerate(W['sparks']):
+        if show:
+            f = (t_abs - ev['t']) / 0.7
+            ang = j / len(W['sparks']) * 2 * math.pi + f * 1.5
+            r = hero.scale * (1.0 + 2.2 * f)
+            c = actors[HERO][2]
+            sp.location = (c.x + r * math.cos(ang) * 0.4, c.y + r * math.sin(ang) - 0.3, c.z + r * 0.55 * math.sin(ang * 2 + j))
+            sz = 0.35 * math.sin(min(1.0, f) * math.pi) + 1e-4
+            sp.scale = (sz, sz, sz)
+        else:
+            sp.location = (0, 0, -50)
+    # sneeze dust
+    for j, dd in enumerate(W['dust']):
+        if shot.get('fx') == 'dust' and HERO in actors and 'pip' in actors:
+            f = min(1.0, max(0.0, (u - 0.35) / 0.6))
+            src = actors['pip'][2]
+            dst = actors[HERO][2]
+            p = src.lerp(dst, f)
+            p += Vector((0.4 * math.sin(j * 2.1), 0.3 * math.cos(j * 1.7), 0.35 * math.sin(j * 3.3))) * (0.5 + f * 2)
+            dd.location = p
+            sz = (0.12 + 0.18 * f) * (0.6 + 0.4 * ((j * 7) % 5) / 5) if f > 0 else 1e-4
+            dd.scale = (sz, sz, sz)
+        else:
+            dd.location = (0, 0, -50)
+    # whiteboard: eye drawn, crossed out, then the rules written line by line
+    board = 'board-rules' in props
+    for o in W['board_eye']:
+        o.hide_render = not board
+    cross = smooth(min(1.0, max(0.0, (u - 0.05) / 0.2))) if board else 0
+    for c in W['board_cross']:
+        c.hide_render = cross <= 0
+        c.scale = (max(1e-3, cross), 1, 1)
+    for j, o in enumerate(W['board_rules']):
+        w = smooth(min(1.0, max(0.0, (u - 0.25 - j * 0.15) / 0.15))) if board else 0
+        o.hide_render = w <= 0
+        o.scale = (max(1e-3, w), 1, 1)
+    W['letter'].hide_render = not shot.get('letter')
+    # Dad's newspaper
+    if 'paper' in props and 'dad' in actors:
+        hand = S.people['dad'].arm['r'].matrix_world @ Vector((0.6, 0, -2.0))
+        W['paper'].location = hand
+        W['paper'].rotation_euler = (0, 0, S.people['dad'].root.rotation_euler.z)
+        W['paper'].scale = (S.people['dad'].scale,) * 3
+    else:
+        W['paper'].location = (0, 0, -50)
+    # wrist counter insert: ticks from the old age to the new one
+    if shot['cam'].get('on') == 'counter':
+        last = [e for e in A['events'] if e['t'] <= shot['end'] and not e.get('instant')]
+        e = last[-1] if last else None
+        n = a_to
+        if e and shot['start'] - e['t'] < 4.0:
+            n = e['from'] if t < 0.5 else e['to']
+        I['num'].data.body = str(n)
+        pop = 1.0 + 0.35 * max(0.0, 1 - abs(t - 0.5) / 0.25)
+        I['num'].scale = (pop, pop, pop)
+    flash = 0.0
+    if ev is not None and not ev.get('instant') and 0 <= t_abs - ev['t'] < 0.25 and HERO in actors:
+        flash = 1 - (t_abs - ev['t']) / 0.25
+    grade(G, W, L1 if kk > 0.5 else L0, flash * 0.5)
+    pos, aim, lens = camera_for(dict(shot['cam']), u, t, actors)
+    look_at(cam, pos, aim, lens)
+
+
+def lineup(S, W, G, cam, sc, out):
+    """Age sheet: Toby at the ruler ages side by side on a plain floor, each with his age sign."""
+    ages = [9, 12, 16, 25, 40, 70, 100]
+    sc.render.resolution_x, sc.render.resolution_y = 1920, 720
+    base = S.people[HERO]
+    # one stand-in per age: build extra heroes
+    look = BIBLE['cast'][HERO]
+    for i, age in enumerate(ages):
+        P = base if i == 0 else Person(f'toby{age}', look, S.faces_dir)
+        rig = S.rig if i == 0 else AgeRig(P)
+        L = look_at_age(age)
+        P.scale = hero_scale(L['cm'])
+        x = LINEUP.x + (i - 3) * 4.3
+        p = act('stand', 0.3, i)
+        p['lean'] = p.get('lean', 0) + L['stoop'] * 60
+        if L['cane']:
+            p['arms'] = (4, 30)
+        P.pose((x, LINEUP.y, 0), yaw=-90, **p)
+        P.face('happy' if age < 70 else 'calm')
+        P.show(True)
+        rig.set(L)
+        txt = text(f'age{age}', str(age), (x, LINEUP.y - 1.6, 0.3), 0.9, (1.0, 0.86, 0.2), rot=(math.radians(90), 0, 0), extrude=0.05, emit=1.0)
+        # each stand-in gets its own hair material colour (the rig recolours a shared one)
+        hc = BIBLE['ages']['hairColors'][L['hair']]
+        hm = mat(f'hair{age}', tuple(hc), 0.7)
+        for o in rig.hair_objs:
+            o.data.materials.clear()
+            o.data.materials.append(hm)
+        for objs in rig.beard.values():
+            for o in objs:
+                o.data.materials.clear()
+                o.data.materials.append(hm)
+    grade(G, W, look_at_age(9))
+    box('lineup_floor', (80, 40, 0.2), LINEUP + Vector((0, 0, -0.1)), mat('lu_floor', (0.86, 0.62, 0.38), 0.8), bevel=0)
+    box('lineup_bg', (80, 0.3, 30), LINEUP + Vector((0, 6, 10)), mat('lu_bg', (0.6, 0.84, 0.96), 0.9, emit=0.3), bevel=0)
+    bpy.ops.object.light_add(type='AREA', location=(LINEUP.x, LINEUP.y - 14, 12))
+    li = bpy.context.active_object
+    li.data.size, li.data.energy = 30, 6000
+    li.rotation_euler = Euler((math.radians(45), 0, 0))
+    look_at(cam, LINEUP + Vector((0, -40, 4.0)), LINEUP + Vector((0, 0, 3.0)), 38)
+    sc.render.filepath = os.path.join(os.path.abspath(out), 'lineup.png')
+    bpy.ops.render.render(write_still=True)
+    print('[blink] lineup', flush=True)
+
+
+def main():
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--timeline', required=True)
+    ap.add_argument('--faces', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--res', nargs=2, type=int, default=[960, 540])
+    ap.add_argument('--samples', type=int, default=8)
+    ap.add_argument('--frames', default='')
+    ap.add_argument('--step', type=int, default=1)
+    ap.add_argument('--preview', action='store_true')
+    ap.add_argument('--shots', default='')
+    ap.add_argument('--lineup', action='store_true')
+    args = ap.parse_args(argv)
+    tl = json.load(open(args.timeline))
+    A = tl['ages']
+    fps = tl.get('fps', 30)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = args.res
+    sc.render.fps = fps
+    sc.render.image_settings.file_format = 'PNG'
+    sc.view_settings.view_transform = 'Standard'
+    sc.render.engine = 'BLENDER_EEVEE'
+    sc.eevee.taa_render_samples = args.samples
+    sc.eevee.use_soft_shadows = True
+    sc.eevee.use_gtao = True
+    sc.eevee.gtao_distance = 1.0
+    sc.eevee.shadow_cascade_size = '2048'
+    sc.eevee.shadow_cube_size = '512'
+    sc.eevee.use_bloom = True
+    sc.eevee.bloom_intensity = 0.03
+    W = build_kitchen()
+    I = build_insert()
+    build_world(sc)
+    G = build_grade(sc)
+    S = Stage(os.path.abspath(args.faces))
+    cam_data = bpy.data.cameras.new('cam')
+    cam_data.sensor_fit = 'HORIZONTAL'
+    cam_data.sensor_width = 36
+    cam_data.clip_start = 0.01
+    cam_data.clip_end = 500
+    cam = bpy.data.objects.new('cam', cam_data)
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    os.makedirs(args.out, exist_ok=True)
+    if args.lineup:
+        lineup(S, W, G, cam, sc, args.out)
+        return
+    shots = tl['shots']
+    if args.preview:
+        pick = [int(x) for x in args.shots.split(',')] if args.shots else range(1, len(shots) + 1)
+        for i in pick:
+            s = shots[i - 1]
+            t = preview_time(s, A)
+            apply(S, W, I, G, cam, s, t, A)
+            sc.render.filepath = os.path.join(os.path.abspath(args.out), f'shot-{i:02d}.png')
+            bpy.ops.render.render(write_still=True)
+            json.dump({'t': t, 'id': s['id']}, open(os.path.join(os.path.abspath(args.out), f'shot-{i:02d}.json'), 'w'))
+            print(f'[blink] preview shot {i} {s["id"]} t={t:.2f}', flush=True)
+        return
+    total = round(tl['duration'] * fps)
+    lo, hi = (map(int, args.frames.split('-')) if args.frames else (0, total - 1))
+    for f in range(lo, hi + 1):
+        if f % args.step:
+            continue
+        path = os.path.join(os.path.abspath(args.out), f'{f:05d}.png')
+        if os.path.exists(path):
+            continue
+        t = (f + 0.5) / fps
+        s = next((x for x in shots if x['start'] <= t < x['end']), shots[-1])
+        apply(S, W, I, G, cam, s, t, A)
+        sc.render.filepath = path
+        bpy.ops.render.render(write_still=True)
+        print(f'[blink] frame {f} shot {s["id"]}', flush=True)
+
+
+def preview_time(s, A):
+    """The moment a preview frame shows: the blink itself, else 60% in (hook: 10%)."""
+    if s.get('blink'):
+        ev = next((e for e in A['events'] if e.get('shot') == s['id']), None)
+        if ev:
+            return ev['t'] + 0.05
+    if s.get('id') == 'hook':
+        return s['start'] + (s['end'] - s['start']) * 0.15
+    if s.get('cam', {}).get('on') == 'counter':
+        return s['start'] + 0.75
+    return s['start'] + (s['end'] - s['start']) * 0.6
+
+
+if __name__ == '__main__':
+    main()

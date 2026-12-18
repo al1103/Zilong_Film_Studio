@@ -4,7 +4,10 @@
     "backend": "auto",
     "motion": "continuous",
     "framesPerBeat": 90,
-    "resolution": [1080, 1920],
+    "resolution": [
+      1080,
+      1920
+    ],
     "samples": 16,
     "figures": "rigged"
   },
@@ -20,12 +23,30 @@
   "qa": {
     "minScore": 8,
     "brightness": {
-      "default": [35, 90],
-      "comic-history": [120, 190],
-      "kinetic": [70, 200],
-      "3d": [60, 200],
-      "habit": [45, 200],
-      "roblox": [110, 200]
+      "default": [
+        35,
+        90
+      ],
+      "comic-history": [
+        120,
+        190
+      ],
+      "kinetic": [
+        70,
+        200
+      ],
+      "3d": [
+        60,
+        200
+      ],
+      "habit": [
+        45,
+        200
+      ],
+      "roblox": [
+        110,
+        200
+      ]
     }
   },
   "comic": {
@@ -33,32 +54,61 @@
     "historyLook": "page"
   },
   "roblox": {
-    "res": [720, 1280],
+    "res": [
+      720,
+      1280
+    ],
     "samples": 32,
     "engine": "EEVEE"
   },
   "habit": {
     "formats": "shotcraft/habit-formats.json",
     "pickEachVideo": true,
-    "noRepeat": { "sounds": 3, "formats": 2, "pairs": 6 },
+    "noRepeat": {
+      "sounds": 3,
+      "formats": 2,
+      "pairs": 6
+    },
     "note": "owner 18/12: each 100-day video picks its own habit.sound and habit.format (node tools/variety-check.mjs --pick)"
   },
   "blocky": {
-    "town": { "res": [540, 960] },
-    "counter": { "res": [960, 540] },
+    "town": {
+      "res": [
+        540,
+        960
+      ]
+    },
+    "counter": {
+      "res": [
+        960,
+        540
+      ]
+    },
     "samples": 8,
     "step": 2,
     "jobs": 2,
-    "note": "owner 18/12 'dùng blender để render chứ': blocky stories render in Blender on twos, upscaled by tools/blocky/compose.py; make-blocky.sh stops after the look sheet until LOOK_APPROVED=1"
+    "note": "owner 18/12 'dùng blender để render chứ': blocky stories render in Blender on twos, upscaled by tools/blocky/compose.py; make-blocky.sh stops after the look sheet until LOOK_APPROVED=1",
+    "blink": {
+      "res": [
+        960,
+        540
+      ]
+    }
   },
   "town": {
     "syllablesPerSecond": 4.4,
-    "duration": [60, 100],
+    "duration": [
+      60,
+      100
+    ],
     "note": "Ở thị trấn này: 9:16, one narrator, 7 beats, 3-question rule check (docs/town-stories.md)"
   },
   "counter": {
     "syllablesPerSecond": 3.6,
-    "chapterDuration": [35, 150],
+    "chapterDuration": [
+      35,
+      150
+    ],
     "firstTrigger": 15,
     "firstMinuteTriggers": 3,
     "note": "mechanic + counter story: 16:9 chapters, HUD + device + scale shot after every trigger (docs/counter-stories.md)"
@@ -69,5 +119,17 @@
     "maxFixRounds": 3,
     "projectDir": "/mnt/project-files/out/studio",
     "note": "owner 18/12: every video project goes through the director and is split across agents A0-A10 (docs/studio-agents.md)"
+  },
+  "blink": {
+    "wordsPerSecond": 2.2,
+    "chapterDuration": [
+      45,
+      90
+    ],
+    "firstTrigger": 15,
+    "firstMinuteTriggers": 3,
+    "blinkTime": 0.35,
+    "bible": "shotcraft/blink-bible.json",
+    "note": "owner 18/12 'thêm 1 kênh nũa' + '3D Blender': English kids channel 'Every Time I BLINK, I Get 1 Year OLDER!', 16:9 chapters in Blender, age ruler HUD + wrist counter + scale shot after every blink (docs/blink.md)"
   }
 }
