@@ -17,15 +17,14 @@ export const EXCLUDED = {
 };
 
 // Files a demo keeps that the reel does not need or may not redistribute under MIT:
-// stills (CC BY pictures, large), image prompts and Markdown (CC BY-NC docs), dev tests.
+// stills (CC BY pictures, large), image prompts and Markdown (CC BY-NC docs). A demo's test.js is
+// a browser module its page imports (model sheets), so it stays; npm test only looks in test/ and tools/.
 export function keepDemoFile(rel) {
   const p = rel.split(path.sep).join('/');
   if (/(^|\/)stills\//.test(p)) return false;
   if (/(^|\/)prompts\//.test(p)) return false;
   if (/\.md$/i.test(p)) return false;
   if (/(^|\/)(out|node_modules|\.venv|test)\//.test(p)) return false;
-  // dev tests of the demo, not used by the page; `node --test` would pick them up as repo tests
-  if (/(^|\/)(test|test-[^/]*|[^/]*[.\-_]test)\.[cm]?js$/.test(p)) return false;
   return true;
 }
 
@@ -58,8 +57,11 @@ export function importOriginal(src) {
   for (const n of need) if (!fs.existsSync(path.join(src, n))) throw new Error(`${src} has no ${n}`);
   let rev = 'unknown';
   try { rev = execFileSync('git', ['-C', src, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
+  const notice = path.join(DEST, 'NOTICE.md'); // written here, not upstream: kept across imports
+  const kept = fs.existsSync(notice) ? fs.readFileSync(notice) : null;
   fs.rmSync(DEST, { recursive: true, force: true });
   fs.mkdirSync(DEST, { recursive: true });
+  if (kept) fs.writeFileSync(notice, kept);
   for (const n of ['LICENSE', 'REUSE.toml', 'package.json', 'package-lock.json', 'requirements.txt']) {
     if (fs.existsSync(path.join(src, n))) fs.copyFileSync(path.join(src, n), path.join(DEST, n));
   }

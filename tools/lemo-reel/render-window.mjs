@@ -31,13 +31,14 @@ await Promise.all([...Array(WK)].map(async (_, w) => {
   const fb = Math.min(F1, fa + per);
   if (fa >= fb) return;
   const { browser, page } = await openDemo(dir, { w: W, h: H });
+  page.setDefaultTimeout(900000); // software WebGL on a CI runner: a heavy 3D frame can take minutes
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', `seg_${w}.mp4`], { cwd: work, stdio: ['pipe', 'inherit', 'inherit'] });
   const closed = new Promise((r) => ff.on('close', r));
   try {
     for (let f = fa; f < fb && !failed; f++) {
       await page.evaluate((s) => window.render(s), f / FPS);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
+      const buf = await page.screenshot({ type: 'jpeg', quality: 92, timeout: 900000 });
       if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
       if ((f - fa) % 48 === 47) {
         const lost = await glLost(page);

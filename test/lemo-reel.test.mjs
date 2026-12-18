@@ -35,13 +35,15 @@ test('licence files and attribution sit next to the code', () => {
   assert.match(fs.readFileSync(`${DIR}/LICENSE`, 'utf8'), /MIT/);
 });
 
-test('no style guide, prompt, still, video or upstream test file was copied', () => {
+test('no style guide, prompt, still or video was copied; page modules named test.js stay', () => {
   const files = walk(`${DIR}/styles`);
   const md = files.filter((f) => f.endsWith('.md'));
   assert.deepEqual(md, []);
   assert.deepEqual(files.filter((f) => /\/(prompts|stills)\//.test(f)), []);
   assert.deepEqual(files.filter((f) => /\.(mp4|mov|webm|wav|mp3)$/i.test(f)), []);
-  assert.deepEqual(files.filter((f) => /(^|\/)(test|test-[^/]*|[^/]*[.\-_]test)\.[cm]?js$/.test(f)), []);
+  assert.ok(files.some((f) => f.endsWith('stained-glass/demo/test.js')), 'stained-glass imports ./test.js');
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  assert.doesNotMatch(pkg.scripts.test, /^node --test$/, 'npm test must not pick up demo test.js files');
 });
 
 test('keepDemoFile and windowFor', () => {
@@ -49,8 +51,8 @@ test('keepDemoFile and windowFor', () => {
   assert.equal(keepDemoFile('prompts/a.txt'), false);
   assert.equal(keepDemoFile('stills/frame.png'), false);
   assert.equal(keepDemoFile('notes.md'), false);
-  assert.equal(keepDemoFile('test.js'), false);
-  assert.equal(keepDemoFile('tools/render-test.mjs'), false);
+  assert.equal(keepDemoFile('test.js'), true);
+  assert.equal(keepDemoFile('test/a.js'), false);
   assert.equal(keepDemoFile('out/x.mp4'), false);
   assert.deepEqual(windowFor(22.3, 59.5), [18.3, 26.3]);
   assert.deepEqual(windowFor(1, 59.5), [0, 8]);
@@ -79,22 +81,29 @@ test('every style lands in exactly one shard', () => {
   assert.equal(new Set(shards.flat().map((s) => s.id)).size, 98);
 });
 
-test('prepPrefix stops before voice and render steps', () => {
+test('prepPrefix keeps the picture prep, drops voice and sound, ends at the render', () => {
   const sh = [
     '#!/bin/sh', 'set -e', 'sh "$LIB/tools/fonts.sh" a b',
     '[ -f "$LIB/core/render/video.mjs" ] || exit 1',
     'if [ ! -f out/voice.wav ]; then', '  "$PY" tts.py lines.json', 'fi',
+    '"$PY" "$HERE/audio.py"',
+    'python3 tools/data.py',
     'node "$LIB/core/render/video.mjs" demo out.mp4',
+    'python3 tools/after.py',
   ].join('\n');
   const p = prepPrefix(sh);
+  assert.match(p, /^set \+e$/m);
   assert.match(p, /fonts\.sh/);
   assert.match(p, /video\.mjs" \] \|\| exit 1/);
-  assert.doesNotMatch(p, /tts\.py/);
-  assert.doesNotMatch(p, /^if \[ ! -f out\/voice/m);
-  assert.doesNotMatch(p, /node "\$LIB\/core\/render\/video\.mjs" demo/);
+  assert.match(p, /tools\/data\.py/);
+  assert.doesNotMatch(p, /tts\.py|voice\.wav|audio\.py/);
+  assert.doesNotMatch(p, /node "\$LIB\/core\/render\/video\.mjs" demo|after\.py/);
+  assert.match(prepPrefix('node render.mjs events\nnode render.mjs video 6\n'), /render\.mjs events/);
   for (const s of reg.styles) {
     const b = `${DIR}/styles/${s.id}/demo/build.sh`;
-    if (fs.existsSync(b)) assert.doesNotMatch(prepPrefix(fs.readFileSync(b, "utf8")).replace(/(^|\s)#.*$/gm, "").replace(/\[ [^\]]* \]/g, ""), /tts(_zh)?\.py|make_voices|film\.py\s+render/, s.id);
+    if (!fs.existsSync(b)) continue;
+    const code = prepPrefix(fs.readFileSync(b, 'utf8')).replace(/(^|\s)#.*$/gm, '').replace(/\[ [^\]]* \]/g, '');
+    assert.doesNotMatch(code, /tts(_zh)?\.py|make_voices|film\.py\s+render|video\.mjs|mux\.sh/, s.id);
   }
 });
 

@@ -16,7 +16,7 @@ Left out on purpose:
   kept under `../styles/` with their own notice;
 - `living-screencast`: its demo draws Clawd and the Claude app's interface, which the upstream licence
   marks as not licensed (`LicenseRef-Clawd`, `ThirdPartyMarks`);
-- stills, films, posters, TTS voice tracks, `out/`, `node_modules/`, `.venv/` and the upstream test files.
+- stills, films, posters, TTS voice tracks, `out/`, `node_modules/`, `.venv/` and the upstream `test/` folders.
 
 `styles.json` is written by `tools/lemo-reel/import-original.mjs` (not upstream): the 98 imported
 styles, their 8 s scoring window around `frame_sec`, and what each demo needs. The Opuscraft repo's own

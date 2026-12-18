@@ -59,15 +59,23 @@ while read -r NUM ID T0 T1 KIND <&3; do
     # folders the upstream prep scripts expect but do not create
     case "$ID" in caption-news) mkdir -p "$DEMO/raw/report" ;; esac
     # "python3 tool.py" in the prep steps gets the venv (numpy, scipy, pillow, fonttools)
-    ( cd "$LIB" && PATH="$(dirname "$PY"):$PATH" LIB="$LIB" PY="$PY" timeout 900 sh "$DEMO/.reel-prep.sh" ) > "$WORK/prep-$ID.log" 2>&1 \
+    ( cd "$LIB" && PATH="$(dirname "$PY"):$PATH" PYTHONPATH="$REPO/tools/lemo-reel/pyshim" LIB="$LIB" PY="$PY" timeout 1800 sh "$DEMO/.reel-prep.sh" ) > "$WORK/prep-$ID.log" 2>&1 \
       || echo "::warning::$ID prep stopped early (exit $?): $(tail -3 "$WORK/prep-$ID.log" | tr '\n' ' ' | cut -c1-300)"
     tail -5 "$WORK/prep-$ID.log"
+  fi
+
+  # voice durations the page reads but the TTS step writes: rebuilt from the style's .srt
+  if [ "$KIND" = page ] && [ -f "$DEMO/voice/lines.json" ] && grep -q "out/voice/dur.json" "$DEMO"/*.js "$DEMO"/index.html 2>/dev/null \
+     && [ ! -f "$DEMO/out/voice/dur.json" ]; then
+    python3 tools/lemo-reel/voice-stub.py --dur "$LIB/styles/$ID" "$DEMO/out/voice" || true
   fi
 
   # 2. picture: the window from the original code
   case "$KIND" in
     page)
-      timeout 2400 node tools/lemo-reel/render-window.mjs "$DEMO" "$T0" "$T1" "$RAW" --fps 24 --workers "${REEL_WORKERS:-2}" || ok=0 ;;
+      # a page that times out with two browsers gets one more try alone (all the CPU for software WebGL)
+      timeout 5400 node tools/lemo-reel/render-window.mjs "$DEMO" "$T0" "$T1" "$RAW" --fps 24 --workers "${REEL_WORKERS:-2}" \
+        || { echo "retry $ID with one worker"; timeout 7200 node tools/lemo-reel/render-window.mjs "$DEMO" "$T0" "$T1" "$RAW" --fps 24 --workers 1; } || ok=0 ;;
     python)
       if [ "$ID" = firefly-pointillism ]; then
         ( cd "$LIB" && WORKERS=${REEL_WORKERS:-2} timeout 2400 "$PY" "$DEMO/film.py" render "$T0" "$T1" "$RAW" ) || ok=0

@@ -85,7 +85,7 @@ jobs:
           npm ci --no-audit --no-fund
           node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
           python3 -m venv .venv
-          .venv/bin/pip install -q -r requirements.txt brotli
+          .venv/bin/pip install -q -r requirements.txt brotli librosa
       - name: Current preset clips (latest style reel run)
         if: env.COMPARE == 'true'
         env:
