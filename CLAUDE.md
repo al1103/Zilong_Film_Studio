@@ -186,6 +186,11 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   bản không lời, `.srt`, kit, thumbnail và contact sheet.
 - **Tiêu đề thành video và Blender:** [docs/title-to-video.md](docs/title-to-video.md),
   [docs/narration.md](docs/narration.md), README mục 1.
+- **Làm Roblox (18/12, chủ repo "thêm roblox-ai-skills cho mục làm roblox"):** bộ skill của SyphoDev là git submodule
+  ở `roblox/roblox-ai-skills`, ghim một commit; lấy về bằng `git submodule update --init roblox/roblox-ai-skills`.
+  Giấy phép riêng: dùng miễn phí, không được bán, chia sẻ phải dẫn link kênh SyphoDev, nên không chép file của họ vào repo.
+  Không dùng cookie `ROBLOSECURITY`, chỉ Open Cloud key từ biến môi trường. Chi tiết và việc từng skill làm:
+  [docs/roblox.md](docs/roblox.md).
 - **Môi trường cloud của Claude:** Remotion không render được (tải Chrome bị chặn); Blender và
   ffmpeg chạy được. Một lần chạy GitHub Action comic-history mất khoảng 5 phút.
 
