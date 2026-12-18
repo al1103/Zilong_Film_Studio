@@ -451,7 +451,8 @@ def animate(W, shot, u, t, actors):
     fx = _fx(shot)
     # picture-day kit: only on picture day (setfx "picture-day" / "photo-light*") or when a shot uses its places
     photo = bool(fx & {'picture-day', 'photo-light', 'photo-light-twice'}) or shot.get('cam', {}).get('on') in PHOTO_PLACES or any(
-        a.get('at') in PHOTO_PLACES or a.get('from') in PHOTO_PLACES for a in shot.get('actors', []))
+        (isinstance(a.get('at'), str) and a['at'] in PHOTO_PLACES) or (isinstance(a.get('from'), str) and a['from'] in PHOTO_PLACES)
+        for a in shot.get('actors', []))
     for o in W['photo_kit']:
         o.hide_render = not photo
     # bell: the hammer rattles against the dome, the dome buzzes
