@@ -62,6 +62,15 @@ while read -r NUM ID T0 T1 KIND <&3; do
     # "python3 tool.py" in the prep steps gets the venv (numpy, scipy, pillow, fonttools)
     ( cd "$LIB" && PATH="$(dirname "$PY"):$PATH" PYTHONPATH="$REPO/tools/lemo-reel/pyshim" LIB="$LIB" PY="$PY" timeout 1800 sh "$DEMO/.reel-prep.sh" ) > "$WORK/prep-$ID.log" 2>&1 \
       || echo "::warning::$ID prep stopped early (exit $?): $(tail -3 "$WORK/prep-$ID.log" | tr '\n' ' ' | cut -c1-300)"
+    # a font a stylesheet names but the fetch did not write (Google Fonts answers CI runners unevenly):
+    # the prep runs once more after a wait; its steps skip what is already there
+    missing_fonts() { for c in "$DEMO"/*.css; do [ -f "$c" ] || continue
+      grep -oE "url\((fonts/[^)\"']+)\)" "$c" | sed -E 's/url\((.*)\)/\1/' | sort -u | while read -r F; do [ -f "$DEMO/$F" ] || echo "$F"; done; done; }
+    if [ -n "$(missing_fonts)" ]; then
+      echo "fonts missing after prep ($(missing_fonts | head -3 | tr '\n' ' ')), prep again"
+      sleep 60
+      ( cd "$LIB" && PATH="$(dirname "$PY"):$PATH" PYTHONPATH="$REPO/tools/lemo-reel/pyshim" LIB="$LIB" PY="$PY" timeout 1800 sh "$DEMO/.reel-prep.sh" ) >> "$WORK/prep-$ID.log" 2>&1 || true
+    fi
     # the first errors of every step (steps go on after a failure), then the end of the log
     grep -nE "Error|error:|Traceback|HTTP [0-9]{3}|timed out|refused|No such file" "$WORK/prep-$ID.log" | head -12 | cut -c1-240
     tail -5 "$WORK/prep-$ID.log"
