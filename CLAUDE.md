@@ -146,6 +146,12 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   subagent `video-reviewer` (`.claude/agents/video-reviewer.md`) chấm độc lập brief, bản xem trước hoặc mp4 theo 10
   mục (≥8 mỗi mục), kể cả chất lượng hình (`python3 tools/frame-quality.py`), ghi bằng chứng + cách sửa, kết luận
   ĐĂNG/SỬA. Chạy sau bản xem trước và trước khi đăng. Chi tiết: [docs/video-reviewer.md](docs/video-reviewer.md).
+- **Agent tự duyệt** (chủ repo 18/12: "có 1 con agent nữa tự duyệt"): subagent `video-approver`
+  (`.claude/agents/video-approver.md`) chạy sau `video-reviewer`, tự kiểm lại 7 cổng cứng (10 mục ≥8, không lỗi chặn,
+  khung đủ cỡ, không lặp, nguồn, luật máy), ghi `approval.md` DUYỆT/TỪ CHỐI; TỪ CHỐI thì sửa và chạy lại, tối đa 3
+  vòng rồi hỏi chủ repo. Thay chủ repo ở bước duyệt mô tả hình, mạch kể và bản xem trước; `make-habit.sh` đọc
+  `approval.md` qua `tools/approval-check.mjs` (mã băm khớp khung hiện tại). Vẫn là việc của chủ repo: vẽ ảnh mới,
+  tải lên YouTube, việc tốn tiền. Chi tiết: [docs/video-approver.md](docs/video-approver.md).
 - **Agent review kịch bản** (chủ repo, 16/12): `node tools/review-script.mjs brief.json --fix out.json`
   chấm kịch bản có giữ chân người xem không, chỉ đúng beat và câu yếu, rồi sửa đúng chỗ đó và chấm lại.
   Tự chạy sau `title-to-brief` và trong `make-comic.sh`; báo cáo `.review.md`; tắt bằng `REVIEW=0`.
@@ -200,13 +206,13 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Short habit:** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-habit.sh <brief>`
   (~1,5 phút cho 21 s). Không có giọng: mp4 có nhạc + tiếng động, .srt là chữ trên màn hình.
   Shot `"scene": "body3d"` là cận cảnh 3D Blender (tim, mạch máu, cơ chân; ngày 1 với ngày 100), xem docs/habit.md.
-- **Mô tả hình trước khi render (17/12, chủ repo):** mỗi shot habit có `"see"` (tả khung hình); `make-habit.sh` render một khung mỗi shot và `tools/review-look.mjs` chấm (code + agent Claude ≥8; không có khoá thì người duyệt `sheet.jpg` rồi `LOOK_APPROVED=1`) trước bản đầy đủ. Video 100 ngày mặc định 3D (≥3 shot `body3d`), đầu phải gây tò mò, cắt lớp 3D có nhãn bộ phận và so sánh ngày 1/ngày 100, cuối cho thấy cơ thể ngày 100 bằng `"change"` có nguồn (dáng, bước, thở, tim, mạch, sức bền cơ; không chân to). Chi tiết docs/habit.md. Gửi chủ repo mô tả hình để duyệt trước khi render.
+- **Mô tả hình trước khi render (17/12, chủ repo):** mỗi shot habit có `"see"` (tả khung hình); `make-habit.sh` render một khung mỗi shot và `tools/review-look.mjs` chấm (code + agent Claude ≥8; không có khoá thì agent `video-approver` ghi `approval.md`, hoặc chủ repo `LOOK_APPROVED=1`) trước bản đầy đủ. Video 100 ngày mặc định 3D (≥3 shot `body3d`), đầu phải gây tò mò, cắt lớp 3D có nhãn bộ phận và so sánh ngày 1/ngày 100, cuối cho thấy cơ thể ngày 100 bằng `"change"` có nguồn (dáng, bước, thở, tim, mạch, sức bền cơ; không chân to). Chi tiết docs/habit.md. Mô tả hình do `video-reviewer` chấm và `video-approver` duyệt trước khi render (18/12), không chờ chủ repo.
 - **Video 100 ngày 3D (17/12, chủ repo "dựng 3d", "tất", "lưu hết quy tắc"):** nhân vật 3D Blender theo bản vẽ
   của chủ repo, camera chuyển động mỗi shot, mở bằng tim ngày 100 rồi tua về ngày 1, một cú máy liền xuyên vào
   cơ thể, màu xám lạnh sang vàng ấm, tiếng tim theo ngày, khung cuối khớp khung đầu + câu hỏi. Chi tiết docs/habit.md.
   Code: `tools/comic-history/walker3d.py` (Blender) + `walker3dsprite.py`, `make-habit.sh` tự dựng; QA `checkCamera`.
   Dáng `gait` run/climb và cảnh cầu thang (18/12, video hằng ngày): `jogging-100-days`, `stairs-100-days`.
-- **Mạch truyện (17/12, chủ repo "Thêm mục chấm truyện"):** Short challenge/habit qua QA mục `arc` (`checkArc`): nhân vật vật lộn ≥2 lần với một lúc suýt bỏ từ 35%, twist 55–78%, câu cuối lặp từ của hook, mỗi chuỗi cảnh bên trong đi sau cảnh walker (≤3 liền). Viết beat list, gửi chủ repo duyệt mạch kể trước khi render 3D. Mẫu: `examples/comic-history/body-change-100-days.json`.
+- **Mạch truyện (17/12, chủ repo "Thêm mục chấm truyện"):** Short challenge/habit qua QA mục `arc` (`checkArc`): nhân vật vật lộn ≥2 lần với một lúc suýt bỏ từ 35%, twist 55–78%, câu cuối lặp từ của hook, mỗi chuỗi cảnh bên trong đi sau cảnh walker (≤3 liền). Viết beat list; `video-reviewer` chấm, `video-approver` duyệt mạch kể trước khi render 3D (18/12, thay bước chờ chủ repo). Mẫu: `examples/comic-history/body-change-100-days.json`.
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ
   tờ nhân vật và gửi ảnh.

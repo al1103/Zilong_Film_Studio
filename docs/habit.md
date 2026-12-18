@@ -113,13 +113,13 @@ rồi mới render, có sự khác biệt cơ thể thì biểu diễn vào hìn
 100 ngày là dạng 3d", và "đoạn đầu thì tò mò, cắt lớp 3d thì dễ hiểu". Từ đó:
 
 1. **Mỗi shot có `"see"`:** 4–30 từ tả khung hình sẽ thấy (nhân vật, góc máy, ánh sáng, thay đổi cơ thể).
-   Viết xong gửi chủ repo duyệt mô tả trước.
+   Viết xong cho `video-reviewer` chấm và `video-approver` duyệt mô tả (18/12, [video-approver.md](video-approver.md)).
 2. **Chấm trước khi render đầy đủ:** `make-habit.sh` tự render một khung giữa mỗi shot (`habit.py --preview`,
    plate 3D dùng lại cho bản đầy đủ), rồi `node tools/review-look.mjs <brief> <preview>`:
    - code: `checkLook` + độ sáng từng khung + khung ngày 100 phải khác rõ khung ngày 1 cùng bộ phận;
    - agent: một Claude xem từng khung cạnh dòng `see`, chấm 0–10, mọi shot phải ≥8.
-   Không có khoá Claude (máy cloud này): người xem `preview/sheet.jpg` và `look.md`, duyệt thì chạy lại
-   với `LOOK_APPROVED=1`. `PREVIEW_ONLY=1` dừng sau bước chấm. Giữ `look.md` cạnh brief (`<brief>.look.md`).
+   Không có khoá Claude (máy cloud này): `video-reviewer` chấm bản xem trước, `video-approver` duyệt và ghi
+   `approval.md` (mã băm khớp khung hiện tại), rồi chạy lại; chủ repo vẫn có thể tự duyệt bằng `LOOK_APPROVED=1`. `PREVIEW_ONLY=1` dừng sau bước chấm. Giữ `look.md` cạnh brief (`<brief>.look.md`).
 3. **Thay đổi cơ thể vẽ ra ở cuối:** sau ngày cuối phải có shot cho thấy cơ thể ngày 100 (split hai dáng đi,
    body3d ở state 1 hoặc morph) với `"change"` chỉ lấy từ danh sách có nguồn: posture, stride, breathing,
    heart, vessel, muscle-endurance. Không vẽ hay ghi chân to, cơ to, sáu múi, giảm cân khi không có nguồn

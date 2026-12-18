@@ -50,6 +50,10 @@ Trong Claude Code ở thư mục repo (file agent được nạp khi mở phiên
 Hoặc `/agents` để xem và chọn. Agent ghi báo cáo vào chỗ được giao (mặc định `<tên>.verdict.md` cạnh video,
 hoặc `out/reviews/`). Khi chấm nhiều video một lần, báo cáo có thêm bảng tổng và mục "Lặp lại trong loạt".
 
+## Sau khi chấm
+
+Agent [`video-approver`](video-approver.md) đọc bảng chấm này, tự kiểm lại các cổng cứng và ghi DUYỆT hoặc TỪ CHỐI.
+
 ## Khi nào chạy
 
 - Sau bản xem trước (`make-habit.sh` dừng ở bước look check), trước khi dựng bản đầy đủ: rẻ nhất để sửa.
