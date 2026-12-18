@@ -63,7 +63,7 @@ while read -r NUM ID <&3; do
   if [ $ok = 1 ] && [ "${REEL_LOG_PREVIEW:-0}" = 1 ]; then
     for T in 1 3; do
       printf 'PREVIEW %s %s ' "$ID" "$T"
-      ffmpeg -nostdin -loglevel error -ss "$T" -i "$OUT/$NUM-$ID.mp4" -frames:v 1 -vf scale=96:54 -f rawvideo -pix_fmt rgb24 - | base64 -w0
+      ffmpeg -nostdin -loglevel error -ss "$T" -i "$OUT/$NUM-$ID.mp4" -frames:v 1 -vf scale=192:108 -f rawvideo -pix_fmt rgb24 - | base64 -w0
       echo
     done
   fi

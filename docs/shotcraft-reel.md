@@ -12,7 +12,8 @@ code Remotion của repo gốc (giấy phép Apache 2.0), khung 1920×1080, 30 f
      `shotcraft/library.json`.
    - `shards`: số máy chạy song song (mặc định 10, mỗi máy ~15 style).
    - `compare`: chấm độ giống từng style so với video mẫu của repo gốc (mặc định bật, tải ~320 MB mỗi máy).
-   - `log_preview`: in một khung nhỏ của mỗi đoạn vào log.
+   - `log_preview`: in khung giây 1 và 3 của mỗi đoạn (192×108, base64) vào log, để Claude xem kết quả khi
+     không tải được artifact về máy cloud.
 3. Xong thì mở lần chạy, kéo xuống **Artifacts**:
    - `shotcraft-reel`: `shotcraft-reel.mp4` (hoặc `shotcraft-reel-part-NN.mp4`, mỗi file dưới 100 MB), `.srt`
      chương, `styles.md` (mục lục, style lỗi, bảng độ giống), ảnh contact.
@@ -42,6 +43,7 @@ khung đầu. Video mẫu chỉ tải về máy GitHub để chấm, không vào
 
 ## Giới hạn
 
-- Chưa dựng thử ở máy cloud của Claude (không có Chrome); lần chạy đầu trên GitHub là lần kiểm thật.
+- Máy cloud của Claude không dựng được (không có Chrome) và không tải được artifact; lần thử 11 style trên
+  GitHub ngày 18/12 dựng đủ 11/11, giống bản gốc 90,6–99,6%.
 - Reel là video tham khảo style: không nhạc, không giọng.
 - 150 style × vài giây mỗi cái tốn phút GitHub Actions; thử vài style bằng ô `styles` trước.

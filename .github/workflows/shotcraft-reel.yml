@@ -6,11 +6,6 @@
 name: shotcraft reel
 
 on:
-  # TEMP: a push of this file on the PR branch runs a small sample, so the workflow is
-  # registered and can be dispatched on the branch before it reaches main. Remove before merge.
-  push:
-    branches: [claude/project-thread-e8egdi]
-    paths: [.github/workflows/shotcraft-reel.yml]
   workflow_dispatch:
     inputs:
       styles:
@@ -37,11 +32,6 @@ concurrency:
   group: shotcraft-reel-${{ github.run_id }}
 
 env:
-  # Inputs with defaults for a push run (TEMP sample: one style from each group).
-  RUN_STYLES: ${{ github.event_name == 'push' && 'crash-zoom-punch,blur-slide,card-flip-reveal,brand-ink-open,grain-dissolve,oscilloscope-stream,paparazzi-flash,card-stack,panel-to-canvas,aurora-bloom-bg-flip,flash-cut' || inputs.styles }}
-  RUN_SHARDS: ${{ github.event_name == 'push' && '4' || inputs.shards }}
-  RUN_COMPARE: ${{ github.event_name == 'push' || inputs.compare }}
-  RUN_PREVIEW: ${{ github.event_name == 'push' || inputs.log_preview }}
   # The gallery clips the demos are scored against (Apache-2.0 repo, public release).
   GALLERY_ZIP: https://github.com/Vincentwei1021/video-shotcraft/releases/download/gallery-media/gallery-media.zip
 
@@ -57,8 +47,8 @@ jobs:
           node-version: 22
       - id: plan
         env:
-          STYLES: ${{ env.RUN_STYLES }}
-          SHARDS: ${{ env.RUN_SHARDS }}
+          STYLES: ${{ inputs.styles }}
+          SHARDS: ${{ inputs.shards }}
         run: |
           [[ "$SHARDS" =~ ^[0-9]+$ ]] || { echo "::error::shards must be a number"; exit 1; }
           MATRIX=$(node tools/shotcraft-reel/reel.mjs matrix --styles "$STYLES" --shards "$SHARDS")
@@ -91,7 +81,7 @@ jobs:
           npx remotion browser ensure
           npx remotion bundle shotcraft/remotion/index.jsx --public-dir shotcraft/remotion/public --out-dir out/shotcraft-reel/bundle
       - name: Fetch the gallery clips to compare against
-        if: ${{ env.RUN_COMPARE == 'true' }}
+        if: ${{ inputs.compare }}
         run: |
           mkdir -p out/shotcraft-reel/reference
           curl -fsSL --retry 3 -o out/shotcraft-reel/gallery.zip "$GALLERY_ZIP"
@@ -100,10 +90,10 @@ jobs:
           ls out/shotcraft-reel/reference | wc -l
       - name: Render this shard
         env:
-          STYLES: ${{ env.RUN_STYLES }}
-          SHARDS: ${{ env.RUN_SHARDS }}
-          REEL_LOG_PREVIEW: ${{ env.RUN_PREVIEW == 'true' && '1' || '0' }}
-          REEL_REFERENCE: ${{ env.RUN_COMPARE == 'true' && 'out/shotcraft-reel/reference' || '' }}
+          STYLES: ${{ inputs.styles }}
+          SHARDS: ${{ inputs.shards }}
+          REEL_LOG_PREVIEW: ${{ inputs.log_preview && '1' || '0' }}
+          REEL_REFERENCE: ${{ inputs.compare && 'out/shotcraft-reel/reference' || '' }}
           REMOTION_ENTRY: out/shotcraft-reel/bundle
           CONCURRENCY: 2
         run: bash tools/shotcraft-reel/render-shard.sh "${{ matrix.shard }}" "$SHARDS" "$STYLES" out/shotcraft-reel/clips
