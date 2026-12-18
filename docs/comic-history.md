@@ -389,6 +389,8 @@ only whether the key is set; GitHub masks the value.
   When the story names a real ruler or general, use their figure; otherwise use the
   outfit of the side's army or people in that year. See every look at once with
   `python3 tools/comic-history/flatcast.py --gallery OUT_DIR`.
+  Before and after: [docs/img/flat-figures-so-sanh-truoc-sau.jpg](img/flat-figures-so-sanh-truoc-sau.jpg);
+  every outfit and figure: [docs/img/flat-figures-bo-trang-phuc-va-nhan-vat.jpg](img/flat-figures-bo-trang-phuc-va-nhan-vat.jpg).
   No portrait faces, no living or modern political people, no flags, badges or
   symbols. Old briefs (`hat`, `beard: true`, `cape`) still work.
   `"characters": "none"` keeps the old rule (no sheet, no puppet).
