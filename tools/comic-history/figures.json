@@ -106,5 +106,34 @@
       {"url": "https://en.wikipedia.org/wiki/Ruff_(clothing)", "says": "ruffs were mostly Elizabethan; only modest ones in the 1530s"}
     ],
     "unverified": "beard colour"
+  },
+  "mansa-musa": {
+    "name": "Mansa Musa",
+    "when": "reigned c. 1312-1337, Mali; in Cairo July-October 1324",
+    "look": "white cotton robe and wide trousers; a white turban with one end hanging down in front (the king's sign); no crown (the Catalan Atlas crown is a European emblem drawn 50 years later)",
+    "outfit": "mali-court-1300s",
+    "turbanTail": true,
+    "skin": "#8a5a3c",
+    "beard": "none",
+    "trim": "#deb24a",
+    "sources": [
+      {
+        "url": "https://dhspriory.org/kenny/NWAfr/a11.htm",
+        "says": "al-Umari citing Ibn Amir Hajib: turbans tied under the chin, the king alone lets a turban-end dangle down in front of him; white cotton cloth; jubba and durra'a without slit; the king's big trousers of about twenty pieces; the king's sword, javelin, quiver, bow and arrows all of gold; a silk parasol with a dome and a gold falcon-shaped bird"
+      },
+      {
+        "url": "https://caravans.library.northwestern.edu/tour/mansa-musas-hajj-to-mecca",
+        "says": "(read by A0) the sultan's robe of honour for Musa: gold-threaded cloak with fur trim, gold fastenings, silk skullcap, gold-inlaid belt, sword, gold-embroidered kerchief"
+      },
+      {
+        "url": "https://smarthistory.org/?p=66163",
+        "says": "(read by A0) the Catalan Atlas (1375) gives him a crown, orb and sceptre, traditional emblems of European kings; the ruler images are not accurate renderings of the people"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+        "says": "(read by A0) later Cairo writers describe him as a young, brown-skinned man with a pleasant face"
+      }
+    ],
+    "unverified": "no source describes his beard, hair or the colour of his own robe (white is the people's cloth); the gold hem stands for the court's gold, not a described garment; birth year unknown"
   }
 }

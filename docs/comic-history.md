@@ -381,11 +381,16 @@ only whether the key is set; GitHub masks the value.
   - `outfit`: a period preset: baroque-noble, baroque-soldier, tricorne-soldier,
     napoleonic, kepi-soldier, ww1, roman, medieval, viking, king, queen, lady-1800s,
     civilian-1800s, gentleman-1900s, tudor, ottoman, sailor, arctic, hessian-grenadier
-    (1776, mitre cap), townsfolk-1518, townswoman-1518 (veil). Hats `mitre` and `veil`
-    can also be set by hand.
+    (1776, mitre cap), townsfolk-1518, townswoman-1518 (veil), dai-viet-1288 (Trần, short
+    hair, round-necked tunic, no armour), yuan-lamellar (cone helmet of iron plates with a plated
+    neck guard, `lamellar-helmet`; laced `lamellar` armour over a thick coat), regency-official
+    (1800-1820 tailcoat, cravat, top hat), mali-court-1300s (white cotton robe and turban),
+    mamluk-1300s (qaba closed to the right, `collar: "crossover"`, belt, turban). Hats `mitre`,
+    `veil` and `lamellar-helmet`, `armour: "lamellar"` (`armourColour`), `collar: "round"` and
+    `"turbanTail": true` (a turban end down the chest, the Mali king's sign) can also be set by hand.
   - `figure`: a famous long-dead person from `tools/comic-history/figures.json`
     (louis-xiv, philip-iv, napoleon, washington, lincoln, julius-caesar,
-    queen-victoria, henry-viii), known by dress, hair and hat only.
+    queen-victoria, henry-viii, mansa-musa), known by dress, hair and hat only.
   - Any single key overrides both: hat, hair, hairColour, beard, coat, coat2, vest,
     trim, coatLength, collar, lapels, epaulettes, crossbelt, sash, armour, cape,
     arms, cuffs, legs, legsColour, heel, feather, plume (full list in the

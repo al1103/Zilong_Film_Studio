@@ -135,5 +135,62 @@
     "sources": [
       {"url": "https://fashionhistory.fitnyc.edu/1510-1519/", "says": "German women 1510-1519: gowns with narrow sleeves and deep bodices over an embroidered chemise; hair covered by a fine linen veil (Steuchlein) tied at the nape over a padded support cap (Wulsthaube)"}
     ]
+  },
+  "dai-viet-1288": {
+    "era": "Trần dynasty Đại Việt, about 1225-1400 (soldiers and boatmen at Bạch Đằng 1288)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Vietnamese_clothing",
+        "says": "Vietnamese men had shaven head or short hair during the Trần dynasty (the painting The Mahasattva Trúc Lâm Coming Out of the Mountains shows Trần Nhân Tông and his men); the round-necked áo tứ điên was especially popular in the Lý and Trần dynasties"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam",
+        "says": "the medieval Vietnamese army was mostly lightly armoured and able to fight on water (so no helmet or armour is drawn; no source read names a battle hat)"
+      }
+    ]
+  },
+  "yuan-lamellar": {
+    "era": "Mongol and Yuan armies, 13th-14th century",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Mongol_military_tactics_and_organization",
+        "says": "helmets were cone shaped, of iron or steel plates of different sizes, with iron-plated neck guards; armour of small scales of iron, chain mail or hard leather sewn together with leather thongs, worn over thick coats"
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/25112",
+        "says": "lamellar helmet of iron and leather, Mongolian or Tibetan, 13th-15th century; carbon-14 date of its lacing 1271-1431"
+      }
+    ]
+  },
+  "regency-official": {
+    "era": "about 1800-1820, Europe (officials and gentlemen of the 1815-1816 settlements)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1795%E2%80%931820_in_Western_fashion",
+        "says": "coats cutaway in front with long tails behind and tall standing collars; cravats wrapped up to the chin; breeches replaced by pantaloons or trousers; Hessian then Wellington boots; a tall hat soon displaced by the top hat; short natural hair with long sideburns"
+      }
+    ]
+  },
+  "mali-court-1300s": {
+    "era": "Mali Empire, 14th century (al-Umari's informants on Mansa Musa's reign)",
+    "sources": [
+      {
+        "url": "https://dhspriory.org/kenny/NWAfr/a11.htm",
+        "says": "al-Umari: they wear turbans with ends tied under the chin like the Arabs; their cloth is white, of cotton they grow and weave; their dress is a jubba and a durra'a without slit, like the people of the Maghrib; the king wears big trousers cut from about twenty pieces"
+      }
+    ]
+  },
+  "mamluk-1300s": {
+    "era": "Mamluk Egypt and Syria, about 1250-1400 (amirs and officials)",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Qaba",
+        "says": "the Tatar-style qaba preferred by Mamluk amirs fastened on the wearer's right side with buttons or strings tied in bows, had a waist seam and was most commonly worn with a belt"
+      },
+      {
+        "url": "https://knowledge.uchicago.edu/record/1015/files/MSR_IV_2000-Walker_18MB.pdf",
+        "says": "Walker 2000, Rethinking Mamluk Textiles (read by A0): amirs wore the Tatar qaba belted, gold belts and gold-brocaded court cloth; Mamluk silks mostly blue, brown and ivory; turbans wound with an embroidered tiraz band (no lettering is drawn)"
+      }
+    ]
   }
 }
