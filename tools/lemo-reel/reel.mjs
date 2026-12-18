@@ -22,9 +22,13 @@ export function registry() {
 // git: the original code cannot draw them here, so they are skipped and listed, not counted as failed.
 export const PAID_NEEDS = { 'image-generation': 'ảnh do Codex CLI (công cụ trả phí) vẽ, upstream không đưa ảnh vào git' };
 
+// Films drawn by Python although their demo has a page (city-symphony's index.html only feeds the
+// reading-time check; tools/render.py composites the picture).
+export const PYTHON_FILMS = new Set(['city-symphony']);
+
 export function kindOf(s) {
   if ((s.needs || []).some((n) => PAID_NEEDS[n])) return 'skip';
-  return s.demo ? 'page' : 'python';
+  return s.demo && !PYTHON_FILMS.has(s.id) ? 'page' : 'python';
 }
 
 export function allLemo(reg = registry()) {

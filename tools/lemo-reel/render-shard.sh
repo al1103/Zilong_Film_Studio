@@ -46,6 +46,7 @@ blank() { ffmpeg -nostdin -y -loglevel error -f lavfi -i "color=c=0x202020:s=480
 while read -r NUM ID T0 T1 KIND <&3; do
   [ -n "$ID" ] || continue
   echo "::group::#$NUM $ID ($KIND, $T0-$T1 s)"
+  LEN=$(awk -v a="$T0" -v b="$T1" 'BEGIN{printf "%.3f", b-a}')
   START=$SECONDS
   DEMO=$LIB/styles/$ID/demo
   RAW="$WORK/raw-$ID.mp4"
@@ -91,6 +92,10 @@ while read -r NUM ID T0 T1 KIND <&3; do
         ( cd "$DEMO" && rm -rf out/raw && mkdir -p out/raw \
           && XPM_VOICE="$WORK/voice-$ID" XPM_MEDIA="$DEMO/out/manim" timeout 2400 .venv/bin/python film.py render "$T0" "$T1" out/raw \
           && .venv/bin/python post.py "$T0" "$T1" out/raw "$RAW" ) || ok=0
+      elif [ "$ID" = city-symphony ]; then
+        # the prep steps run its tools/render.py, which writes the whole picture: the window is cut from it
+        [ -s "$DEMO/out/picture.mp4" ] && ffmpeg -nostdin -y -loglevel error -ss "$T0" -i "$DEMO/out/picture.mp4" -t "$LEN" -an \
+          -vf "fps=24,scale=1920:1080" -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p "$RAW" || ok=0
       else
         echo "no renderer for $ID"; ok=0
       fi ;;
