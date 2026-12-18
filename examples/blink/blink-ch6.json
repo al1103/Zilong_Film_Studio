@@ -1,0 +1,754 @@
+{
+  "name": "blink-ch6",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 6)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "HIDE FROM GRANDMA?!",
+  "premise": "Every blink makes Toby one year older; Grandma's video call keeps making him blink.",
+  "blink": {
+    "chapter": 6,
+    "chapterTitle": "Grandma on video call",
+    "set": "living",
+    "setfx": "tv-call",
+    "start": 20,
+    "letter": {
+      "char": "Y",
+      "place": "living-sofa"
+    },
+    "next": "Glasses on"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "grandma",
+      "text": "Where's my little *Toby*?",
+      "shots": [
+        {
+          "see": "Video call: Grandma June in her peach room waves at the screen, red scarf, warm lamp behind her; dark call border, red live dot",
+          "cam": {
+            "on": "grandma",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "wave",
+              "face": "happy",
+              "wear": "scarf"
+            }
+          ],
+          "id": "hook"
+        }
+      ]
+    },
+    {
+      "beat": "open",
+      "who": "toby",
+      "text": "Grandma can't see me like *this*!",
+      "shots": [
+        {
+          "see": "Wide living room: the TV glows warm with the call, Mom waves from the sofa, Pip on the rug; the gold Y glints on the clock above the sofa",
+          "cam": {
+            "on": "mom",
+            "size": "wide",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "happy"
+            },
+            {
+              "id": "pip",
+              "at": "living-center",
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "letter": true
+        },
+        {
+          "see": "Twenty-year-old Toby flattens himself in the hall doorway, hands over his mouth, peeking at the TV",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-door",
+              "do": "cover",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "look",
+      "who": "pip",
+      "text": "Toby! Look at *Grandma*!",
+      "shots": [
+        {
+          "see": "Pip points at the TV and waves Toby over; Toby shuffles out of the doorway toward the screen",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "drift",
+            "shift": [
+              2.2,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "living-center",
+              "do": "point",
+              "face": "happy"
+            },
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "sweat",
+              "from": "living-door"
+            }
+          ]
+        }
+      ],
+      "story": "proof",
+      "tone": "pain"
+    },
+    {
+      "beat": "look",
+      "who": "grandma",
+      "text": "*Peekaboo!*",
+      "shots": [
+        {
+          "see": "Grandma leans right into her camera: her big happy face fills the whole call screen",
+          "cam": {
+            "on": "grandma",
+            "size": "xclose",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "stand",
+              "face": "happy",
+              "wear": "scarf"
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby face to face with the giant Grandma on the TV, he flinches, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "blink": {
+            "to": 21,
+            "at": 0.45
+          },
+          "setfx": "tv-call"
+        }
+      ]
+    },
+    {
+      "beat": "look",
+      "who": "counter",
+      "text": "Age: *twenty-one*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 0
+          }
+        }
+      ]
+    },
+    {
+      "beat": "look",
+      "who": "grandma",
+      "text": "Who is that tall young *man*?",
+      "shots": [
+        {
+          "see": "Low angle from the rug: Toby towers next to the TV, Pip only reaches his belt, both stare at the screen",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -100
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "pip",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "shock",
+              "off": [
+                -1.5,
+                -0.6
+              ]
+            }
+          ],
+          "compare": "pip"
+        }
+      ]
+    },
+    {
+      "beat": "frozen",
+      "who": "dad",
+      "text": "He's... um... Oh! She *froze*!",
+      "shots": [
+        {
+          "see": "Dad jumps up in front of his green armchair, party camera in hand, lost for words",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "living-armchair",
+              "do": "shock",
+              "face": "shock",
+              "off": [
+                -1.0,
+                -1.4
+              ]
+            }
+          ],
+          "props": [
+            "camera"
+          ]
+        },
+        {
+          "see": "The call is stuck: Grandma frozen mid-wave, mouth open, a loading spinner turns over her picture",
+          "cam": {
+            "on": "call",
+            "size": "mid",
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "freeze",
+              "face": "shock",
+              "wear": "scarf"
+            }
+          ],
+          "setfx": "call-frozen"
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "frozen",
+      "who": "toby",
+      "text": "Is she stuck? I can't look *away*...",
+      "shots": [
+        {
+          "see": "Toby leans in to the frozen TV, eyes wide, waiting for Grandma to move",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "strain"
+            }
+          ],
+          "setfx": "call-frozen"
+        },
+        {
+          "see": "Extreme close on Toby's dry eyes in the TV glow, the lids drop, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "xclose",
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "strain"
+            }
+          ],
+          "blink": {
+            "to": 22,
+            "at": 0.55
+          }
+        }
+      ]
+    },
+    {
+      "beat": "frozen",
+      "who": "counter",
+      "text": "Age: *twenty-two*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "frozen",
+      "who": "mom",
+      "text": "You're taller than *me*!",
+      "shots": [
+        {
+          "see": "Mom jumps up from the sofa and measures with a flat hand above her own head: Toby is taller than her",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift",
+            "shift": [
+              -0.9,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "mom",
+              "at": "living-tv",
+              "do": "measure",
+              "face": "shock",
+              "off": [
+                -1.8,
+                -0.5
+              ],
+              "yaw": -60
+            }
+          ],
+          "compare": "mom"
+        }
+      ]
+    },
+    {
+      "beat": "hello",
+      "who": "pip",
+      "text": "No sound! *Louder!*",
+      "shots": [
+        {
+          "see": "The call is moving again but silent; Pip grabs the remote and jabs the volume button, up, up, up",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "living-center",
+              "do": "stand",
+              "face": "sly",
+              "hold": "remote"
+            }
+          ]
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "hello",
+      "who": "grandma",
+      "text": "*HELLO?!* Can you hear me?!",
+      "shots": [
+        {
+          "see": "Grandma shouts into her camera with both arms up, the call screen shakes",
+          "cam": {
+            "on": "grandma",
+            "size": "close",
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "shout",
+              "face": "shout",
+              "wear": "scarf"
+            }
+          ]
+        },
+        {
+          "see": "The blast hits Toby at the TV: he jumps, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "blink": {
+            "to": 23,
+            "at": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "hello",
+      "who": "counter",
+      "text": "Age: *twenty-three*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "mixup",
+      "who": "grandma",
+      "text": "Oh, hello, dear! New *hoodie*?",
+      "shots": [
+        {
+          "see": "Low angle: twenty-three-year-old Toby, now a little taller than Dad beside him, gets a big wave from Grandma on the TV",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -105
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "dad",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "calm",
+              "off": [
+                -1.7,
+                -0.4
+              ]
+            }
+          ],
+          "compare": "dad"
+        },
+        {
+          "see": "Toby points at himself, confused: she thinks he is Dad",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -75
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "point",
+              "face": "shock"
+            }
+          ]
+        }
+      ],
+      "role": "twist"
+    },
+    {
+      "beat": "mixup",
+      "who": "dad",
+      "text": "Hi, June! I'm right *here*!",
+      "shots": [
+        {
+          "see": "Dad leans into the picture beside Toby and waves at the TV, the two of them side by side",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "still",
+            "shift": [
+              0.8,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "living-tv",
+              "do": "wave",
+              "face": "happy",
+              "off": [
+                -1.7,
+                -0.4
+              ]
+            },
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "mixup",
+      "who": "grandma",
+      "text": "*Two* of you?!",
+      "shots": [
+        {
+          "see": "Grandma pulls back from her screen, both hands up, eyes huge",
+          "cam": {
+            "on": "grandma",
+            "size": "close",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "shock",
+              "face": "shock",
+              "wear": "scarf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "warm",
+      "who": "toby",
+      "text": "Grandma, it's me. *Toby*.",
+      "shots": [
+        {
+          "see": "Toby steps up to the TV and gives Grandma a shy little wave",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -80
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ],
+      "story": "human",
+      "tone": "reward"
+    },
+    {
+      "beat": "warm",
+      "who": "grandma",
+      "text": "Oh, sweetie... same old *smile*.",
+      "shots": [
+        {
+          "see": "Grandma's face softens, she presses a hand to her heart, warm lamp glow",
+          "cam": {
+            "on": "grandma",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "hand-shoulder",
+              "face": "happy",
+              "wear": "scarf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "warm",
+      "who": "grandma",
+      "text": "Big or small, you're *my* Toby.",
+      "shots": [
+        {
+          "see": "Grandma smiles and blows a kiss across the call",
+          "cam": {
+            "on": "grandma",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "wave",
+              "face": "happy",
+              "wear": "scarf"
+            }
+          ]
+        },
+        {
+          "see": "Wide: the whole family around the TV laughing, Toby in the middle, the gold Y glints on the clock",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "dad",
+              "at": "living-tv",
+              "do": "laugh",
+              "face": "happy",
+              "off": [
+                -1.7,
+                -0.4
+              ]
+            },
+            {
+              "id": "mom",
+              "at": "living-sofa-r",
+              "do": "sit",
+              "face": "happy"
+            },
+            {
+              "id": "pip",
+              "at": "living-center",
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "letter": true,
+          "fx": "sparkle"
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "toby",
+      "text": "Wait... Grandma, why are you so *blurry*?",
+      "shots": [
+        {
+          "see": "Toby squints hard at the TV, leaning closer and closer",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -75
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tv",
+              "do": "stand",
+              "face": "sweat"
+            }
+          ]
+        },
+        {
+          "see": "On the call Grandma waves and leans close to her screen, small and far away; cut to black, the chapter 7 card",
+          "cam": {
+            "on": "grandma",
+            "size": "mid",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "grandma",
+              "at": "call",
+              "do": "wave",
+              "face": "happy",
+              "wear": "scarf"
+            }
+          ]
+        }
+      ],
+      "hold": 0.6
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 4,
+      "text": "PEEKABOO = +1 YEAR?!"
+    },
+    {
+      "line": 15,
+      "text": "TWO OF YOU?!"
+    },
+    {
+      "line": 12,
+      "text": "HELLO?! BLINK!"
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}

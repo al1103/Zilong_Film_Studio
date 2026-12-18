@@ -1,0 +1,17 @@
+# blink-ch3: sự thật và nguồn
+
+Truyện hư cấu, không có sự thật về người, nơi hay sự kiện có thật cần kiểm. Không có số liệu sức khoẻ
+(không nói giấc ngủ dài bao nhiêu giờ hay ngủ có lợi gì; "một, hai giờ sáng" chỉ là giờ trong truyện).
+
+- Cơ chế, nhân vật, phòng ngủ và tên chương "The longest night" từ bộ hồ sơ và kế hoạch mùa của chủ repo
+  (`shotcraft/blink-season.json`, chương 3: cái ngáp, rồi giấc ngủ; một cái chớp dài vẫn là một cái chớp).
+- Nối mạch chương 2: chương 2 kết bằng câu hỏi "ngủ cả đêm có phải chỉ một cái chớp không?", chương 3 trả lời.
+  Chữ vàng U trên khối gỗ ở kệ đồ chơi (`bedroom-shelf`, letterPlace của phòng ngủ). Nhử sang chương 4
+  "School calls me Uncle".
+
+**Khác ở đâu:** không phải bữa sáng sáng sủa hay ba lần chớp liên tiếp, không bảng luật. Đây là một đêm tối, Toby
+tự đặt ra một kế hoạch (thức trắng) và tự thua nó: Pip ngáp, cái ngáp lây sang Toby (14 → 15), cậu thức một mình
+bên đèn bàn nhấp nháy và cửa sổ gió lùa, rồi ngủ thiếp (15 → 16). Twist không đến từ người khác mà từ tấm gương:
+cậu sợ tỉnh dậy thành ông cụ nhưng gương chỉ cho thấy một cậu 16 tuổi, mẹ nói "một cái chớp dài vẫn chỉ là một
+cái chớp". Cảnh so cỡ dùng vạch chiều cao trên khung cửa và gương, không dùng bàn bếp. Gia đình, màu áo và câu chốt
+là của kênh này (danh sách `avoid` trong shotcraft/blink-bible.json).

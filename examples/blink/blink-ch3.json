@@ -1,0 +1,653 @@
+{
+  "name": "blink-ch3",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 3)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "ONE NIGHT = HOW OLD?!",
+  "premise": "Every blink makes Toby one year older, so one night of sleep scares him.",
+  "blink": {
+    "chapter": 3,
+    "chapterTitle": "The longest night",
+    "set": "bedroom",
+    "time": "night",
+    "start": 14,
+    "letter": {
+      "char": "U",
+      "place": "bedroom-shelf"
+    },
+    "next": "School calls me Uncle"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "toby",
+      "text": "How old will I be after one night's *sleep*?",
+      "shots": [
+        {
+          "see": "Extreme close in the dark: fourteen-year-old Toby's eyes wide open, lit by the star nightlight, a clock ticking",
+          "cam": {
+            "on": "toby",
+            "size": "xclose",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed",
+              "do": "sit",
+              "face": "scared",
+              "hold": "pillow"
+            }
+          ],
+          "id": "hook"
+        },
+        {
+          "see": "Wide night bedroom: Toby on the edge of the lower bunk hugging a pillow, Pip beside the bunk with a fat story book, Mom in the doorway; moon in the window, the gold U glints on the toy shelf blocks",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed",
+              "do": "sit",
+              "face": "scared",
+              "hold": "pillow"
+            },
+            {
+              "id": "pip",
+              "at": "bedroom-pip",
+              "do": "stand",
+              "face": "happy",
+              "hold": "book"
+            },
+            {
+              "id": "mom",
+              "at": "bedroom-door",
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "bedtime",
+      "who": "mom",
+      "text": "Lights out, sweetie!",
+      "shots": [
+        {
+          "see": "Mom in the doorway, hand by the light switch, smiling",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "bedroom-door",
+              "do": "talk",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "bedtime",
+      "who": "pip",
+      "text": "Story first! Once upon a... *yaaawn*!",
+      "shots": [
+        {
+          "see": "Pip opens the big blue story book, then gives a huge sleepy yawn right at Toby",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "bedroom-pip",
+              "do": "stand",
+              "face": "sleepy",
+              "hold": "book"
+            },
+            {
+              "id": "toby",
+              "at": "bedroom-bed",
+              "do": "sit",
+              "face": "calm"
+            }
+          ]
+        }
+      ],
+      "story": "proof"
+    },
+    {
+      "beat": "bedtime",
+      "who": "toby",
+      "text": "Don't yawn! Yawns are... *yaaawn*!",
+      "shots": [
+        {
+          "see": "Close on Toby catching the yawn: mouth wide, eyes squeeze shut, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed",
+              "do": "sit",
+              "face": "sleepy"
+            }
+          ],
+          "blink": {
+            "to": 15,
+            "at": 0.55
+          },
+          "fx": "sparkle"
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "bedtime",
+      "who": "counter",
+      "text": "Age: *fifteen*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert in the nightlight glow: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 0
+          }
+        }
+      ]
+    },
+    {
+      "beat": "grow",
+      "who": "mom",
+      "text": "A brand new *line*!",
+      "shots": [
+        {
+          "see": "Low angle at the door: Toby stands against the height strip, his head way above the old birthday marks; a fresh red pencil line slides across at the top of his head",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-door",
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "setfx": "door-mark",
+          "compare": "door-marks"
+        }
+      ]
+    },
+    {
+      "beat": "plan",
+      "who": "toby",
+      "text": "No sleep tonight. Not one *wink*!",
+      "shots": [
+        {
+          "see": "Close on Toby, jaw set, eyes forced wide",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-center",
+              "do": "point",
+              "face": "strain"
+            }
+          ]
+        },
+        {
+          "see": "Pip and Mom tiptoe out; Toby alone on the rug in the middle of the dark room, pillow thrown aside",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-center",
+              "do": "stand",
+              "face": "strain"
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "plan",
+      "who": "toby",
+      "text": "Lamp on. Window open. Cold *air*!",
+      "shots": [
+        {
+          "see": "Insert: the arched desk lamp clicks on, warm light spills on the yellow chair",
+          "cam": {
+            "on": "bedroom-lamp",
+            "size": "prop",
+            "move": "push"
+          },
+          "setfx": "lamp-on"
+        },
+        {
+          "see": "Toby at the open window, curtains blowing into the room, cold air in his face, the moon behind him",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-window",
+              "do": "stand",
+              "face": "strain"
+            }
+          ],
+          "setfx": [
+            "curtain-wind",
+            "lamp-on"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "night",
+      "who": "toby",
+      "text": "One o'clock... two o'clock... so *heavy*...",
+      "shots": [
+        {
+          "see": "Toby slumped on the desk chair under the flickering lamp, lids half down",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-desk",
+              "do": "sit",
+              "face": "droop"
+            }
+          ],
+          "setfx": "lamp-flicker"
+        },
+        {
+          "see": "Wide of the sleeping house at night: stars twinkle, the lamp flickers, Toby tiny and alone at the desk",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-desk",
+              "do": "sit",
+              "face": "droop"
+            }
+          ],
+          "setfx": "lamp-flicker"
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "night",
+      "who": "toby",
+      "text": "Just resting my eyes... for one... *second*...",
+      "shots": [
+        {
+          "see": "Toby crawls into the lower bunk and lies on his side under the star quilt, lids sinking",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed-lie",
+              "do": "sleep-lean",
+              "face": "droop"
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby's face on the pillow: his eyes close and stay closed, one long BLINK! The nightlight glows",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed-lie",
+              "do": "sleep-lean",
+              "face": "droop"
+            }
+          ],
+          "blink": {
+            "to": 16,
+            "at": 0.75
+          }
+        }
+      ]
+    },
+    {
+      "beat": "night",
+      "who": "counter",
+      "text": "Age: *sixteen*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert on the quilt, moonlight: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "wake",
+      "who": "toby",
+      "text": "I slept for HOURS! Am I a *grandpa*?!",
+      "shots": [
+        {
+          "see": "Low angle: Toby bolts up on the edge of the bunk and bonks his head on the upper bunk; his legs reach halfway across the rug",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed",
+              "do": "sit",
+              "face": "scared"
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby feeling his chin and hair in a panic",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed",
+              "do": "sit",
+              "face": "scared"
+            }
+          ]
+        }
+      ],
+      "tone": "pain",
+      "story": "human"
+    },
+    {
+      "beat": "mirror",
+      "who": "toby",
+      "text": "No beard. No grey hair. Just... *sixteen*?",
+      "shots": [
+        {
+          "see": "Toby rushes to the tall purple mirror; his mirror twin is a lanky sixteen-year-old in the same star hoodie, no beard, black hair",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-mirror",
+              "do": "look-hands",
+              "face": "shock"
+            }
+          ],
+          "compare": "mirror"
+        },
+        {
+          "see": "Close on Toby's face breaking into a slow grin: black hair, no beard, still a kid",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -60
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-mirror",
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ],
+      "role": "twist",
+      "tone": "mechanism"
+    },
+    {
+      "beat": "mirror",
+      "who": "mom",
+      "text": "Sweetie, one long blink is still just one *blink*.",
+      "shots": [
+        {
+          "see": "Mom back in the doorway, smiling softly at the noise",
+          "cam": {
+            "on": "mom",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "bedroom-door",
+              "do": "talk",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Mom beside tall Toby at the mirror, both reflected; he is now as tall as her",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-mirror",
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "mom",
+              "at": "bedroom-mirror",
+              "do": "stand",
+              "face": "happy",
+              "off": [
+                1.0,
+                1.8
+              ]
+            }
+          ],
+          "compare": "mom"
+        }
+      ]
+    },
+    {
+      "beat": "tuck",
+      "who": "toby",
+      "text": "So I can sleep like a normal *kid*?",
+      "shots": [
+        {
+          "see": "Toby back under the star quilt, feet sticking out past the end of the bunk",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed-lie",
+              "do": "sleep-lean",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby on the pillow, hopeful",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed-lie",
+              "do": "sleep-lean",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "tuck",
+      "who": "mom",
+      "text": "Like a very *tall* kid.",
+      "shots": [
+        {
+          "see": "Wide: Mom at the head of the bunk tucks the quilt in and laughs; Pip peeks in at the door with her book; the gold U on the shelf blocks",
+          "cam": {
+            "on": "mom",
+            "size": "wide",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "bedroom-pip",
+              "do": "talk",
+              "face": "happy"
+            },
+            {
+              "id": "toby",
+              "at": "bedroom-bed-lie",
+              "do": "sleep-lean",
+              "face": "happy"
+            },
+            {
+              "id": "pip",
+              "at": "bedroom-door",
+              "do": "wave",
+              "face": "happy",
+              "hold": "book"
+            }
+          ],
+          "letter": true
+        }
+      ],
+      "tone": "reward"
+    },
+    {
+      "beat": "hook-next",
+      "who": "toby",
+      "text": "School tomorrow? My class will call me *Uncle*!",
+      "shots": [
+        {
+          "see": "Close on Toby in the bunk, eyes popping open in the dark",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed-lie",
+              "do": "sleep-lean",
+              "face": "shock"
+            }
+          ]
+        },
+        {
+          "see": "Extreme close on Toby's wide eyes, frame shakes; cut to black, the chapter 4 card",
+          "cam": {
+            "on": "toby",
+            "size": "xclose",
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "bedroom-bed-lie",
+              "do": "sleep-lean",
+              "face": "scared"
+            }
+          ]
+        }
+      ],
+      "hold": 0.6
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 4,
+      "text": "ONE YAWN = +1 YEAR?!"
+    },
+    {
+      "line": 7,
+      "text": "NO SLEEP TONIGHT!"
+    },
+    {
+      "line": 12,
+      "text": "AM I A GRANDPA?!"
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}
