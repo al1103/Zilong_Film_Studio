@@ -183,6 +183,55 @@ def tags(brief):
     return out
 
 
+HEALTH_WORDS = re.compile(r'\b(heart|walk|walking|jog|jogging|run|running|steps|stairs|blood|muscle|health|exercise|'
+                          r'calorie|weight|sleep|diet|habit)\b', re.I)
+
+
+def music_info(brief, timeline):
+    """Where the film's music comes from, for the kit and docs/youtube-policy.md."""
+    pub = brief.get('publish', {}).get('music')
+    if isinstance(pub, dict) and pub.get('source'):
+        return {k: pub[k] for k in ('source', 'licence', 'credit', 'variant') if k in pub}
+    if timeline.get('music'):
+        return dict(timeline['music'])
+    score = brief.get('comic', {}).get('music', 'march')
+    return {'source': 'original, made in code (tools/comic-history/audio.py)', 'variant': score}
+
+
+def ai_disclosure(brief):
+    """The answer for YouTube Studio's "Altered or synthetic content" question (docs/youtube-policy.md).
+    Our films are drawn or rendered in code and look clearly unreal, which YouTube says needs no
+    disclosure. publish.realistic true (a lifelike person, place or event that did not happen, or
+    AI-made music as the focus) or publish.aiDisclosure "yes" makes it Yes."""
+    pub = brief.get('publish', {})
+    answer = str(pub.get('aiDisclosure', '')).lower()
+    if pub.get('realistic') or answer == 'yes':
+        return 'Yes', 'it shows something realistic that did not happen or was made with AI'
+    return 'No', 'animated and clearly not real (drawn/rendered in code); no real person, place or event is faked'
+
+
+def upload_section(brief, timeline, text):
+    """What to set in YouTube Studio when uploading (docs/youtube-policy.md)."""
+    ai, why = ai_disclosure(brief)
+    m = music_info(brief, timeline)
+    music = m['source'] + (f" ({m['variant']})" if m.get('variant') else '')
+    if m.get('licence'):
+        music += f"; licence: {m['licence']}"
+    if m.get('credit'):
+        music += f"; credit in the description: {m['credit']}"
+    elif 'original' in m['source']:
+        music += '; no licence or credit needed'
+    lines = ['## YouTube upload',
+             f'- AI use / altered or synthetic content: {ai} ({why})',
+             f'- Music and sound: {music}',
+             '- Made for kids: No',
+             '- Paid promotion: No',
+             '- Upload the no-voice cut with your own voice; never the narrated reference (machine voice)']
+    if HEALTH_WORDS.search(text):
+        lines.append('- Health: keep "not medical advice" in the description; every number must be in the .facts.md')
+    return '\n'.join(lines) + '\n'
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
@@ -211,6 +260,7 @@ def main(argv):
         for n, p in enumerate(plans, start=1):
             fh.write(f'{n}. "{p["text"]}" on the frame at {p["at"]}s: {os.path.basename(base)}-thumb-{n}.png\n')
         fh.write(f'\n## Captions\n{os.path.basename(base)}.srt\n')
+        fh.write('\n' + upload_section(brief, timeline, f'{title} {desc} {" ".join(tag_list)}'))
 
     thumbs = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -226,7 +276,8 @@ def main(argv):
             if title_overlap(p['text'], title) > max_overlap:
                 problems.append(f'thumbnail {n} "{p["text"]}" repeats the title: say something the title does not')
             thumbs.append(info)
-    result = {'srt': base + '.srt', 'kit': base + '.kit.md', 'thumbnails': thumbs, 'problems': problems}
+    result = {'srt': base + '.srt', 'kit': base + '.kit.md', 'thumbnails': thumbs, 'problems': problems,
+              'music': music_info(brief, timeline), 'aiDisclosure': ai_disclosure(brief)[0]}
     with open(base + '.kit.json', 'w') as fh:
         json.dump(result, fh, indent=1)
     print(json.dumps(result))
