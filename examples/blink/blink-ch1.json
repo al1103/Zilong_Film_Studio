@@ -19,7 +19,6 @@
       "char": "Y",
       "place": "cookie-jar"
     },
-    "music": "phieu",
     "next": "Tape my eyes open"
   },
   "lines": [
@@ -97,12 +96,13 @@
             "cake",
             "camera"
           ],
-          "fx": "flash"
+          "fx": "flash",
+          "letter": true
         }
       ]
     },
     {
-      "beat": "first",
+      "beat": "proof",
       "who": "counter",
       "text": "Age: *ten*.",
       "shots": [
@@ -110,13 +110,15 @@
           "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
           "cam": {
             "on": "counter",
-            "size": "prop"
+            "size": "prop",
+            "variant": 0
           }
         }
-      ]
+      ],
+      "story": "proof"
     },
     {
-      "beat": "first",
+      "beat": "proof",
       "who": "toby",
       "text": "Why are my sleeves so *short*?",
       "shots": [
@@ -142,7 +144,8 @@
           ],
           "compare": "table"
         }
-      ]
+      ],
+      "tone": "pain"
     },
     {
       "beat": "second",
@@ -155,7 +158,11 @@
             "on": "pip",
             "size": "mid",
             "move": "drift",
-            "az": -128
+            "az": -90,
+            "shift": [
+              1.9,
+              0
+            ]
           },
           "actors": [
             {
@@ -173,7 +180,7 @@
           ],
           "blink": {
             "to": 11,
-            "at": 0.7
+            "at": 0.3
           },
           "props": [
             "popper",
@@ -192,7 +199,8 @@
           "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
           "cam": {
             "on": "counter",
-            "size": "prop"
+            "size": "prop",
+            "variant": 1
           }
         }
       ]
@@ -203,7 +211,7 @@
       "text": "Sweetie... you were *this* small a minute ago!",
       "shots": [
         {
-          "see": "Toby stands up next to Mom; she holds a flat hand at her shoulder where he used to reach, he is already past it",
+          "see": "Mom holds a flat hand out at her shoulder, where Toby's head used to reach",
           "cam": {
             "on": "mom",
             "size": "mid",
@@ -224,14 +232,47 @@
             }
           ],
           "compare": "mom"
+        },
+        {
+          "see": "Close on Toby looking down at his own hands, sleeves halfway up his arms",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "scared"
+            }
+          ]
         }
-      ]
+      ],
+      "tone": "pain"
     },
     {
-      "beat": "rule",
+      "beat": "realize",
       "who": "toby",
       "text": "Every time I *blink*... I get one year *older*!",
       "shots": [
+        {
+          "see": "Close on Toby, eyes wide: he has worked it out",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "point",
+              "face": "shock"
+            }
+          ]
+        },
         {
           "see": "Wide: the whole family frozen around the cake, staring at Toby",
           "cam": {
@@ -272,7 +313,7 @@
       ]
     },
     {
-      "beat": "rule",
+      "beat": "wish",
       "who": "mom",
       "text": "Okay... cake! Close your eyes and make a *wish*!",
       "shots": [
@@ -320,22 +361,24 @@
           "props": [
             "cake",
             "candles"
-          ]
+          ],
+          "letter": true
         }
-      ]
+      ],
+      "role": "twist"
     },
     {
-      "beat": "third",
+      "beat": "wish",
       "who": "dad",
       "text": "Wait! Not your *eyes*!",
       "shots": [
         {
-          "see": "Close on Dad, camera dropped, shouting",
+          "see": "Close on Dad lowering the camera, shouting",
           "cam": {
             "on": "dad",
             "size": "close",
             "move": "push",
-            "az": 118
+            "az": 168
           },
           "actors": [
             {
@@ -344,6 +387,9 @@
               "do": "shout",
               "face": "shock"
             }
+          ],
+          "props": [
+            "camera"
           ]
         },
         {
@@ -370,10 +416,11 @@
             "candles"
           ]
         }
-      ]
+      ],
+      "tone": "pain"
     },
     {
-      "beat": "third",
+      "beat": "wish",
       "who": "counter",
       "text": "Age: *twelve*.",
       "shots": [
@@ -381,13 +428,14 @@
           "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
           "cam": {
             "on": "counter",
-            "size": "prop"
+            "size": "prop",
+            "variant": 2
           }
         }
       ]
     },
     {
-      "beat": "twist",
+      "beat": "stop",
       "who": "toby",
       "text": "I wish... I could just stop *blinking*.",
       "shots": [
@@ -424,15 +472,17 @@
           ],
           "compare": "mom"
         }
-      ]
+      ],
+      "story": "human",
+      "tone": "mechanism"
     },
     {
       "beat": "hook-next",
       "who": "toby",
-      "text": "My eyes... are getting so *dry*...",
+      "text": "My eyes are so dry... Best *birthday* ever...",
       "shots": [
         {
-          "see": "Close on Toby trying hard not to blink, eyes wide and watering",
+          "see": "Close on Toby fighting not to blink: eyes huge, red lines, a tear in each corner",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -443,12 +493,12 @@
               "id": "toby",
               "at": "toby-stand",
               "do": "stand",
-              "face": "sweat"
+              "face": "strain"
             }
           ]
         },
         {
-          "see": "Extreme close on Toby's eyes, both eyelids starting to drop, frame shakes, cut to black with the chapter 2 card",
+          "see": "Extreme close on Toby's eyes, lids half down and dropping, frame shakes; cut to black, the chapter 2 card",
           "cam": {
             "on": "toby",
             "size": "xclose",
@@ -459,7 +509,7 @@
               "id": "toby",
               "at": "toby-stand",
               "do": "stand",
-              "face": "blink"
+              "face": "droop"
             }
           ]
         }

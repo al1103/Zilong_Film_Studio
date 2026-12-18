@@ -12,7 +12,10 @@
 //     and by a scale shot (cam.size "low" or a shot with `compare`);
 //   - all four shot sizes (face, mid, wide, prop), ~3 s per image, no shot over 5.5 s;
 //   - one hidden gold letter of YOUNG on screen >= 1.5 s; a cliffhanger into the next chapter;
-//   - English lines with a known speaker (caption colour), kid-safe words, nothing from the avoid list.
+//   - English lines with a known speaker (caption colour), kid-safe words, nothing from the avoid list;
+//   - the repo's story rules on the beats (checkBriefRetention + checkArc): consecutive lines with the same
+//     `beat` form one beat; its first line may tag `role` (hook/twist/payoff), `story` (proof/human) and
+//     `tone` (pain/mechanism/reward) for the arc.
 // It writes a timeline with `ages` (the counter over time) and the age look per shot (height, hair,
 // beard, glasses, stoop, cane, palette) for the renderer, captions and sound.
 //
@@ -24,10 +27,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planTimeline as planShared, plain, tokens } from '../blocky/timeline.mjs';
+import { checkArc, checkBriefRetention } from '../retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const DEFAULTS = {
-  wordsPerSecond: 2.2, pause: 0.9, sentencePause: 0.3, lead: 0.1, tail: 0.8, blinkHold: 1.0,
+  wordsPerSecond: 2.2, pause: 0.9, sentencePause: 0.3, lead: 0.1, tail: 0.8, blinkHold: 1.0, cardTime: 2.2,
   chapterDuration: [45, 90], firstTrigger: 15, firstMinuteTriggers: 3, followShots: 3,
   shotAvg: [2.0, 4.0], shotHardMax: 5.5, letterMin: 1.5, blinkTime: 0.35, captionWords: [1, 5],
 };
@@ -122,10 +126,32 @@ export function planTimeline(brief, cfg = config(), bible = loadBible()) {
     s.ageEnd = ageAt(tl.ages, s.end - 1e-3);
     s.look = ageLook(s.ageEnd, bible);
   }
+  // the chapter ends on black with the next chapter's card (review 18/12): no frames, compose draws it
+  if (brief.blink?.next) {
+    const start = r3(tl.duration);
+    tl.card = { start, end: r3(start + cfg.cardTime), chapter: (brief.blink.chapter || 1) + 1, title: brief.blink.next };
+    tl.duration = tl.card.end;
+  }
   tl.format = 'blink';
   tl.lang = 'en';
   tl.ruler = bible.series.counter.ruler;
   return tl;
+}
+
+/** The chapter as story beats for the shared rules: consecutive lines with the same `beat` are one beat. */
+export function storyBeats(brief) {
+  const beats = [];
+  for (const l of brief.lines) {
+    const last = beats[beats.length - 1];
+    if (last && last.beat === l.beat) {
+      last.narration += ' ' + plain(l.text);
+      for (const k of ['role', 'story', 'tone']) if (l[k] && !last[k]) last[k] = l[k];
+    } else {
+      beats.push({ beat: l.beat, narration: plain(l.text), role: l.role, story: l.story, tone: l.tone });
+    }
+  }
+  if (beats.length) { beats[0].role ??= 'hook'; beats[beats.length - 1].role ??= 'payoff'; }
+  return beats.map((b) => ({ ...b, role: b.role || 'reveal' }));
 }
 
 export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}) {
@@ -209,6 +235,11 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
     }
   }
 
+  // the repo's shared story rules (genre "story"), on the chapter's beats
+  const script = { ...brief, genre: 'story', beats: storyBeats(brief) };
+  for (const e of checkBriefRetention(script)) errors.push(`story: ${e}`);
+  for (const e of checkArc(script)) errors.push(`arc: ${e}`);
+
   // hidden letter and the hook into the next chapter
   const L = brief.blink?.letter;
   if (!L) errors.push('each chapter hides one gold letter (blink.letter)');
@@ -251,5 +282,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (opt('--write')) { fs.mkdirSync(path.dirname(path.resolve(opt('--write'))), { recursive: true }); fs.writeFileSync(opt('--write'), JSON.stringify({ ...tl, brief }, null, 1)); }
   if (opt('--beats')) fs.writeFileSync(opt('--beats'), beatList(brief, tl, bible));
   if (errors.length) { for (const e of errors) console.log(`  ✗ ${e}`); process.exit(1); }
-  console.log('  ✓ early blinks, +1 year each, counter insert + scale shot after every blink, 4 shot sizes, gold letter, hook to next chapter, kid-safe English');
+  console.log('  ✓ early blinks, +1 year each, counter insert + scale shot after every blink, 4 shot sizes, gold letter, hook to next chapter, kid-safe English, story beats + arc');
 }

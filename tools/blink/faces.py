@@ -24,11 +24,41 @@ def blink(d):
     d.ellipse([238, 318, 274, 354], fill=blocky.INK)
 
 
+RED = (225, 60, 60, 255)
+
+
+def strain(d):
+    """Fighting the blink: eyes forced wide, red veins, a tear on each side."""
+    for cx in (188, 324):
+        d.ellipse([cx - 44, 175, cx + 44, 285], fill=blocky.WHITE, outline=blocky.INK, width=10)
+        d.ellipse([cx - 14, 214, cx + 14, 246], fill=blocky.INK)
+        for a, b in (((cx - 40, 220), (cx - 20, 228)), ((cx + 40, 236), (cx + 20, 230)),
+                     ((cx - 34, 252), (cx - 16, 244))):
+            d.line([a, b], fill=RED, width=5)
+        d.ellipse([cx + 30, 280, cx + 52, 318], fill=blocky.TEAR)
+    blocky.brows(d, -16, y=138)
+    d.rectangle([214, 330, 298, 350], fill=blocky.INK)       # gritted mouth
+    for x in (235, 256, 277):
+        d.line([(x, 330), (x, 350)], fill=blocky.WHITE, width=4)
+
+
+def droop(d):
+    """Losing the fight: lids half down, eyes still open underneath."""
+    for cx in (188, 324):
+        d.ellipse([cx - 32, 215, cx + 32, 275], fill=blocky.INK)
+        d.rectangle([cx - 40, 190, cx + 40, 240], fill=(0, 0, 0, 0))
+        d.line([(cx - 40, 240), (cx + 40, 240)], fill=blocky.INK, width=12)
+        d.ellipse([cx + 26, 282, cx + 44, 312], fill=blocky.TEAR)
+    blocky.brows(d, 4, y=185)
+    d.arc([226, 320, 286, 360], 200, 340, fill=blocky.INK, width=12)
+
+
 def main(out):
     blocky.main(out)
-    im = Image.new('RGBA', (blocky.S, blocky.S), (0, 0, 0, 0))
-    blink(ImageDraw.Draw(im))
-    im.save(os.path.join(out, 'blink.png'))
+    for name, fn in (('blink', blink), ('strain', strain), ('droop', droop)):
+        im = Image.new('RGBA', (blocky.S, blocky.S), (0, 0, 0, 0))
+        fn(ImageDraw.Draw(im))
+        im.save(os.path.join(out, name + '.png'))
     print(f'[blink-faces] {out}')
 
 

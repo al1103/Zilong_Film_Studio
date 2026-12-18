@@ -206,12 +206,17 @@ def events(tl):
     last = shots[-1]
     if (last.get('cam') or {}).get('move') == 'shake':
         prev = shots[-2]
-        ev.append((prev['start'], 'sfx', ('heartbeat', last['end'] - prev['start']), 0.8))
+        ev.append((prev['start'], 'sfx', ('heartbeat', last['end'] - prev['start']), 0.35))
         ev.append((last['end'] - 0.35, 'sfx', 'hit', 1.0))
+    if tl.get('card'):   # the chapter card after the cut to black: one soft sparkle, then quiet
+        ev.append((tl['card']['start'] + 0.3, 'sfx', 'sparkle', 0.4))
     for ln in lines:  # the counter's line gets its own beep, the dub goes on top
         if ln.get('who') == 'counter':
             ev.append((ln['start'] - 0.05, 'sfx', 'beep', 0.5))
     return ev
+
+
+CEIL = 10 ** (-2 / 20)
 
 
 def make(tl):
@@ -235,13 +240,17 @@ def make(tl):
     fade = np.minimum(1, t_axis(dur) / 0.05)          # opens loud at frame 0, no fade-in
     for at, layer, what, gain in events(tl):
         sig = getattr(kit, what[0])(what[1]) if isinstance(what, tuple) else getattr(kit, what)()
+        sig = sig / max(1.0, float(np.max(np.abs(sig))))   # hot synth hits (flash, popper) clip into square edges
         put({'amb': amb, 'foley': foley, 'sfx': sfx}[layer], at, sig, gain)
-    end = int(max(0, dur - 0.4) * SR)
-    amb[end:] *= np.linspace(1, 0, n - end)       # ambience drops out under the hit to black
-    stems = {'ambience': amb * fade, 'foley': foley, 'sfx': sfx}
-    mix = np.tanh((amb * 0.7 + foley * 0.9 + sfx) * 0.9)
-    peak = np.max(np.abs(mix)) + 1e-9
-    return mix / peak * 0.9, {k2: v / peak * 0.9 for k2, v in stems.items()}
+    end = int(max(0, (tl['card']['start'] if tl.get('card') else dur) - 0.4) * SR)
+    amb[end:] *= np.clip(np.linspace(1, -4, n - end), 0, 1)   # ambience drops out under the hit to black
+    stems = {'ambience': amb * fade * 0.7, 'foley': foley * 0.9, 'sfx': sfx}
+    mix = np.tanh(sum(stems.values()) * 0.9)
+    # sample peak at -2 dBFS keeps the AAC true peak under -1 dBTP (review 18/12)
+    mix *= CEIL / (np.max(np.abs(mix)) + 1e-9)
+    # the stems share one gain (no clipping) so the dub mixer gets them at the same balance as the mix
+    g = CEIL / max(np.max(np.abs(v)) + 1e-9 for v in stems.values())
+    return mix, {k2: v * g for k2, v in stems.items()}
 
 
 if __name__ == '__main__':
@@ -256,5 +265,5 @@ if __name__ == '__main__':
     if a.stems:
         os.makedirs(a.stems, exist_ok=True)
         for name, x in stems.items():
-            blocky.write(os.path.join(a.stems, f'{name}.wav'), np.clip(x, -1, 1))
+            blocky.write(os.path.join(a.stems, f'{name}.wav'), x)
     print(f'[blink-audio] {a.out} (ambience + foley + hard SFX, no music, no voice)')

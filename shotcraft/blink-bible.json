@@ -407,12 +407,12 @@
     "photo": {
       "set": "kitchen",
       "at": [
-        3.6,
-        -2.4,
+        3.9,
+        1.5,
         0
       ],
-      "yaw": 126,
-      "about": "in front of the table on the right, Dad aims the party camera at Toby"
+      "yaw": 168,
+      "about": "right of the table, side-on to camera, Dad aims the party camera at Toby"
     }
   },
   "props": {

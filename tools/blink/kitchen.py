@@ -160,10 +160,7 @@ def build_kitchen():
             (x + back_dx * 0.68, y + back_dy * 0.68, SEAT_Z + 0.85), cm, bevel=0.04)
     cx, cy = PLACES['chair']['at'][:2]
     chair('chair_toby', cx, cy, 0, 1, (0.35, 0.7, 0.4))
-    dx_, dy_ = PLACES['chair-dad']['at'][:2]
-    chair('chair_dad', dx_, dy_, 1, 0, (0.85, 0.35, 0.3))
-    px, py = PLACES['chair-pip']['at'][:2]
-    chair('chair_pip', px, py, -1, 0, (0.3, 0.7, 0.75))
+    # only Toby sits in chapter 1; Dad's and Pip's chairs blocked the low and side angles (review 18/12)
     # birthday morning: a two-tier cake in front of Toby, plates, party cups
     tz = TABLE_Z
     cx2, cy2 = 0.0, 0.55
@@ -230,7 +227,7 @@ def build_insert():
     I['screen'] = mat('ins_screen', (0.08, 0.1, 0.14), 0.3, emit=0.3, emit_color=(0.2, 0.25, 0.35))
     cyl('ins_screen', 0.86, 0.08, o + Vector((0.6, 0, 1.1)), I['screen'], 32)
     I['num'] = text('ins_num', '9', o + Vector((0.6, -0.08, 1.15)), 0.82, (1.0, 1.0, 1.0), rot=(0, 0, 0), extrude=0.01, emit=4.0)
-    I['unit'] = text('ins_unit', 'AGE', o + Vector((0.6, 0.48, 1.15)), 0.24, (1.0, 0.86, 0.2), rot=(0, 0, 0), extrude=0.01, emit=3.0)
+    I['unit'] = text('ins_unit', 'AGE', o + Vector((0.6, 0.52, 1.15)), 0.3, (1.0, 0.86, 0.2), rot=(0, 0, 0), extrude=0.01, emit=3.0)
     return I
 
 
@@ -353,6 +350,19 @@ class Stage:
             self.people[cid].show(False)
         self.rig = AgeRig(self.people[HERO])
         self.faces_dir = faces_dir
+        wrist_counter(self.people[HERO])
+
+
+def wrist_counter(P):
+    """Toby's counter matches the insert: a round yellow bezel with a dark face, not the kit's green strip."""
+    scr = bpy.data.objects.get(f'{P.name}_screen')
+    if scr is not None:
+        bpy.data.objects.remove(scr, do_unlink=True)
+    look = BIBLE['cast'][HERO]['colors']
+    cyl(f'{P.name}_bezel', 0.42, 0.14, (0.6, 0, -1.4), mat('bezel', tuple(look['item']), 0.35), 24,
+        parent=P.arm['l'], rot=(0, math.pi / 2, 0))
+    cyl(f'{P.name}_dial', 0.32, 0.05, (0.68, 0, -1.4), mat('dial', (0.08, 0.1, 0.14), 0.3, emit=0.6,
+        emit_color=(1.0, 0.86, 0.2)), 24, parent=P.arm['l'], rot=(0, math.pi / 2, 0))
 
 
 def hero_scale(cm):
@@ -371,6 +381,9 @@ def actor_pos(a, u):
     return p, yaw
 
 
+OWN_FACES = ('blink', 'strain', 'droop')
+
+
 def stage_person(P, a, t, u, phase, stoop=0.0):
     do = a.get('do', 'stand')
     pos, yaw = actor_pos(a, u)
@@ -383,8 +396,8 @@ def stage_person(P, a, t, u, phase, stoop=0.0):
     seat = (SEAT_Z / s) if sitting else SEAT
     if do == 'talk':
         p = dict(arms=(10, 30 + 20 * abs(math.sin(t * 5))), arm_out=(0, 6), head=(-3 + 3 * math.sin(t * 7), 0))
-    elif do == 'measure':  # flat hand over her own head
-        p = dict(arms=(4, 170), arm_out=(0, -40), head=(-10, 0))
+    elif do == 'measure':  # "this small": flat hand held out at hip height, face clear
+        p = dict(arms=(4, 55), arm_out=(0, 18), head=(8, 0))
     else:
         p = act(do, t, phase, seat)
     bob = p.pop('bob', 0.0) * s
@@ -392,7 +405,12 @@ def stage_person(P, a, t, u, phase, stoop=0.0):
         p['lean'] = p.get('lean', 0) + stoop * 60
         p['head'] = (p.get('head', (0, 0))[0] - stoop * 30, p.get('head', (0, 0))[1])
     P.pose((pos.x, pos.y, pos.z + bob), yaw=yaw, **p)
-    P.face(a.get('face', 'calm'))
+    face = a.get('face', 'calm')
+    if face in OWN_FACES:          # Blink-only decals (tools/blink/faces.py); the kit knows the rest
+        P.face('calm')
+        P.face_plane.data.materials[0] = face_mat(P.faces_dir, face)
+    else:
+        P.face(face)
     P.show(True)
     return pos, (SEAT_Z if sitting else pos.z)
 
@@ -412,14 +430,23 @@ def camera_for(cam_spec, u, t, actors):
     size = cam_spec.get('size', 'mid')
     move = cam_spec.get('move', 'still')
     if size == 'prop' and on == 'counter':
+        # three inserts in a chapter, three angles: front push, low side slide, top-down snap zoom
         k = smooth(u)
+        v = cam_spec.get('variant', 0) % 3
+        if v == 1:   # high three-quarter from the hand side, sliding in
+            pos = INSERT + Vector((lerp(3.4, 2.6, k), -3.2, 4.4))
+            return pos, INSERT + Vector((0.6, 0, 1.1)), 44
+        if v == 2:
+            z = lerp(7.5, 5.6, min(1.0, u * 3))
+            return INSERT + Vector((0.6, -0.9, z)), INSERT + Vector((0.6, 0.05, 1.1)), 46
         pos = INSERT + Vector((-0.4 + lerp(-0.3, 0.3, k), -5.2 * lerp(1.08, 0.94, k), 4.6 * lerp(1.08, 0.94, k)))
         return pos, INSERT + Vector((0.0, 0, 0.7)), 40
     dist, h, aimz, lens = SIZES.get(size, SIZES['mid'])
     az = cam_spec.get('az', -90)
     if on in actors:
-        base, s, head, surface = actors[on]
-        tx, ty = base.x, base.y
+        base, s, head, surface = actors[on][:4]
+        sh = cam_spec.get('shift', [0, 0])   # frame two people: aim between the target and the other one
+        tx, ty = base.x + sh[0], base.y + sh[1]
         bz = 0.0
         if size != 'wide':
             dist *= max(s, 0.8)
@@ -496,7 +523,7 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
         pos, surface = stage_person(P, a, t, u, i * 1.3, L['stoop'] if a['id'] == HERO else 0.0)
         if a['id'] == HERO and (blinking or a.get('face') == 'blink'):
             P.face_plane.data.materials[0] = face_mat(S.faces_dir, 'blink')
-        actors[a['id']] = [pos, P.scale, None, surface]
+        actors[a['id']] = [pos, P.scale, None, surface, a.get('do', 'stand')]
     if HERO in actors:
         S.rig.set(L)   # after show(True): showing a person un-hides every piece, the age pieces included
     bpy.context.view_layer.update()
@@ -551,7 +578,9 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
         D = S.people['dad']
         yawr = D.root.rotation_euler.z
         fwd = Vector((math.cos(yawr), math.sin(yawr), 0))
-        c = actors['dad'][2] + fwd * (0.9 * D.scale) + Vector((0, 0, -0.55 * D.scale))
+        # aiming: at his face; shouting: dropped to his belly so the open mouth reads
+        drop = -2.4 if actors['dad'][4] == 'shout' else -0.55
+        c = actors['dad'][2] + fwd * (0.9 * D.scale) + Vector((0, 0, drop * D.scale))
         W['camera'].location = c
         W['camera'].rotation_euler = (0, 0, yawr)
         W['camera'].scale = (D.scale,) * 3
@@ -605,7 +634,11 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
     flash = 0.0
     if ev is not None and not ev.get('instant') and 0 <= t_abs - ev['t'] < 0.25 and HERO in actors:
         flash = 1 - (t_abs - ev['t']) / 0.25
-    grade(G, W, L1 if kk > 0.5 else L0, flash * 0.5)
+    if shot.get('fx') == 'flash' and ev is not None and 0 <= t_abs - ev['t'] < 0.35:
+        flash = max(flash, 1 - (t_abs - ev['t']) / 0.35) * 1.0   # Dad's camera flash: a full white pop
+    else:
+        flash *= 0.5
+    grade(G, W, L1 if kk > 0.5 else L0, flash)
     pos, aim, lens = camera_for(dict(shot['cam']), u, t, actors)
     look_at(cam, pos, aim, lens)
 
@@ -716,7 +749,7 @@ def main():
             json.dump({'t': t, 'id': s['id']}, open(os.path.join(os.path.abspath(args.out), f'shot-{i:02d}.json'), 'w'))
             print(f'[blink] preview shot {i} {s["id"]} t={t:.2f}', flush=True)
         return
-    total = round(tl['duration'] * fps)
+    total = round((tl['card']['start'] if tl.get('card') else tl['duration']) * fps)   # the end card is 2D
     lo, hi = (map(int, args.frames.split('-')) if args.frames else (0, total - 1))
     for f in range(lo, hi + 1):
         if f % args.step:

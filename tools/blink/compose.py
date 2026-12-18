@@ -109,8 +109,18 @@ def blink_burst(im, W, H, t, tl):
         im.paste(layer, (int(W * 0.01), int(H * 0.07)), layer)
 
 
+def camera_flash(im, tl, t):
+    """Dad's photo flash: a white pop over the whole frame that fades in 0.3 s (shots with fx flash)."""
+    for e in tl['ages']['events']:
+        s = next((x for x in tl['shots'] if x.get('id') == e.get('shot')), None)
+        if s and s.get('fx') == 'flash' and e['t'] - 0.06 <= t < e['t'] + 0.3:
+            a = 0.7 * (1 - max(0.0, t - e['t']) / 0.3)
+            im.paste(Image.blend(im, Image.new('RGB', im.size, WHITE), a))
+
+
 def overlay(im, tl, t, colors, caps_state):
     W, H = im.size
+    camera_flash(im, tl, t)
     d = ImageDraw.Draw(im)
     hud(d, W, H, t, tl)
     blink_burst(im, W, H, t, tl)
@@ -186,6 +196,20 @@ kids story, 3d animation, family story, blocky animation, funny kids cartoon, gr
     open(base + '.kit.md', 'w').write(kit)
 
 
+def chapter_card(W, H, tl, t):
+    """Black end card: CHAPTER N in yellow, the next chapter's title in white, popping in."""
+    c = tl['card']
+    im = Image.new('RGB', (W, H), INK)
+    d = ImageDraw.Draw(im)
+    k = min(1.0, max(0.0, (t - c['start']) / 0.25))
+    s = 0.85 + 0.15 * k
+    f1, f2 = font(int(H * 0.07 * s)), font(int(H * 0.11 * s))
+    for txt, f, y, col in ((f'CHAPTER {c["chapter"]}', f1, 0.38, YELLOW), (c['title'].upper(), f2, 0.54, WHITE)):
+        w = d.textlength(txt, font=f)
+        d.text(((W - w) / 2, H * y), txt, font=f, fill=col, stroke_width=max(2, int(H * 0.006)), stroke_fill=INK)
+    return im
+
+
 def preview(tl, src, out, colors):
     os.makedirs(out, exist_ok=True)
     W, H = tl.get('size', [1920, 1080])
@@ -223,11 +247,13 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     base = os.path.join(a.out, name)
     total = round(tl['duration'] * fps)
+    endcard = tl.get('card')
+    shot_frames = round(endcard['start'] * fps) if endcard else total
     have = sorted(int(f[:-4]) for f in os.listdir(a.frames) if re.fullmatch(r'\d{5}\.png', f))
     if not have:
         sys.exit('[blink-compose] no frames')
-    if total - 1 - have[-1] > a.step:
-        sys.exit(f'[blink-compose] last frame is {have[-1]}, needs {total - 1}')
+    if shot_frames - 1 - have[-1] > a.step:
+        sys.exit(f'[blink-compose] last frame is {have[-1]}, needs {shot_frames - 1}')
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                            '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', a.audio,
                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
@@ -236,6 +262,9 @@ def main():
     cache, state = (None, None), [0]
     for i in range(total):
         t = (i + 0.5) / fps
+        if endcard and t >= endcard['start']:
+            ff.stdin.write(chapter_card(W, H, tl, t).tobytes())
+            continue
         k = max(f for f in have if f <= i) if have[0] <= i else have[0]
         if cache[0] != k:
             im = Image.open(os.path.join(a.frames, f'{k:05d}.png')).convert('RGB')
