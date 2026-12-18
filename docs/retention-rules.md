@@ -98,12 +98,33 @@ Nguồn: phân tích OverSimplified và GeoGlobeTales, cùng bài học từ kê
 2. **Leo thang:** sau hook là 4–6 nhịp tiết lộ, mỗi nhịp 7–25 giây, nhịp sau tăng mức độ so với nhịp trước (nhân → leo thang → cao trào → hậu quả).
 3. **Twist** (đảo ngược hoặc chướng ngại cuối) rơi vào khoảng 60–75% lời dẫn.
 4. **Kết** bằng câu chốt tối đa 12 từ quay về hook (lặp một từ khóa của câu đầu). Câu đó có thể mang cảm xúc, nhưng chỉ sau khi sự thật đã rõ. Không bắt buộc câu hỏi mở.
-5. **Một sân khấu:** mọi cảnh ở cùng một bản đồ hay địa điểm, camera bay liên tục, cứ 2–5 giây có một thay đổi nhìn thấy được (zoom, màu tô, nhãn, đường vẽ thêm, vật thể mới).
+5. **Một sân khấu:** mọi cảnh ở cùng một trang giấy, camera bay liên tục, cứ 2–4 giây có một thay đổi nhìn thấy được (cắt cảnh, vật thể mới, phản ứng, zoom, màu tô). Bản đồ chỉ là mỏ neo ngắn, xem "Sân khấu lịch sử" bên dưới.
 6. **Số lớn trên hình:** con số chính của nhịp nằm ngay trong tiêu đề trên màn hình ("300", "480 TCN", "2 ngày").
 7. **Tốc độ đọc:** khoảng 180–200 từ/phút, câu ngắn; joke nhẹ chen giữa các sự kiện, không thay sự kiện.
 8. **Câu chuyện:** chủ đề người xem đã biết một nửa, mở bằng mặt có khuyết điểm hoặc bất ngờ, neo năm và nơi chốn trong hai nhịp đầu.
 9. **Tiền đề (`premise`)** là nghịch lý mà video giải thích, nói như một sự thật. Không dùng nhãn `story`.
 10. **Độ dài:** 43–65 giây; rõ ràng quan trọng hơn độ dài cố định.
+
+### Sân khấu lịch sử: bớt bản đồ (chủ repo 18/12)
+
+Chủ repo: "phần lịch sử nâng cấp thêm vì mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem".
+Bản đồ chỉ neo năm và nơi chốn (thường là hook và câu kết); phần lớn thời gian ở nơi chuyện xảy ra:
+
+- **Cảnh vẽ ngoài bản đồ:** panel `kind: "scene"` với bộ dựng lịch sử (tường thành, tháp, tàu, thuyền, trại, nhà,
+  làng trên đồi, băng, biển, xích cảng, gỗ lăn, đại bác, mặt trời, trăng, lửa), nhân vật 2D phẳng đứng trong đó.
+- **Một người sống trong hậu quả:** puppet `close: true` lấp khung bằng đầu và ngực, dùng cho phản ứng (sốc, buồn, reo).
+- **Đồ vật cận cảnh:** sự kiện `prop` (thư, đồng xu, đạn đại bác, lịch, đồng hồ, đồng hồ cát, thùng hàng, chìa khóa).
+- **Số đếm chạy:** sự kiện `counter` (số tiền, số giờ, số người tăng dần, có tiếng tích tắc).
+- **Chia đôi thì xưa và nay:** panel scene có `split` (ví dụ "Today | Tomorrow").
+- **So sánh quy mô** bằng `compare` dưới số, **âm thanh** riêng cho mỗi thứ mới (đồ vật rơi, đồng xu leng keng, đạn rơi
+  nặng, số đếm tích tắc), và **cắt cảnh mỗi 2–4 giây**.
+
+Kiểm tra `checkStage` (tools/retention-rules.mjs, mức trong `stage` của shotcraft/retention-rules.json) chặn
+make-comic.sh trước khi đọc và dựng, và trừ điểm QA mục `visual`, khi một Short lịch sử: quá 40% lời đọc nằm trên
+bản đồ, ít hơn 3 nhịp ở cảnh vẽ, ít hơn 2 cận cảnh (`prop`, `counter` hoặc puppet `close`), hoặc có quãng quá 4 giây
+không có gì mới. `STAGE_CHECK=0` bỏ qua cho một lần chạy. Ví dụ mẫu: `examples/comic-history/diomede-tomorrow-island.json`
+(bản đồ ở hook, nhịp 2 và câu kết; phòng mua bán 1867, chia đôi Today | Tomorrow, đêm Ice Curtain, vượt biển 1987).
+Các brief lịch sử cũ chỉ có bản đồ sẽ không qua bước này; viết lại khi dựng lại.
 
 ## Thể loại story: kể theo phong cách truyện
 

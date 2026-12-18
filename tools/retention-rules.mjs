@@ -455,6 +455,58 @@ export function checkScenes(script, allRules = loadRetentionRules()) {
   return problems;
 }
 
+// History stage (QA area "visual", docs/retention-rules.md "Sân khấu lịch sử"): the owner
+// found that maps and arrows alone don't hold viewers (Dec 18). A history Short keeps the
+// map to a short anchor: at most maxMapShare of its words are spoken over a map panel, at
+// least minSceneBeats beats play on a drawn scene panel, at least minCloseUps close-ups
+// (a "prop" object, a "counter", or a puppet with "close": true), and something new lands
+// at least every maxCutSeconds.
+export function checkStage(script, allRules = loadRetentionRules()) {
+  const stage = allRules.stage;
+  const comic = script?.comic;
+  const beats = script?.beats || [];
+  if (!stage || !comic?.panels || !beats.length || comic.look === 'kinetic' || comic.look === '3d') return [];
+  if (!(stage.genres || ['history']).includes(genreOf(script)) || script.format === 'long') return [];
+  const kinds = {};
+  for (const panel of comic.panels) kinds[panel.id] = panel;
+  const kindOf = (id) => {
+    const panel = kinds[id];
+    if (!panel) return 'atlas';
+    return panel.copyOf ? (kinds[panel.copyOf]?.kind || 'atlas') : (panel.kind || 'atlas');
+  };
+  const problems = [];
+  let panel = comic.panels[0]?.id;
+  let mapWords = 0;
+  let allWords = 0;
+  let sceneBeats = 0;
+  let closeUps = 0;
+  const wpm = stage.wordsPerMinute || 185;
+  const most = stage.maxCutSeconds ?? 4;
+  const gaps = [];
+  beats.forEach((beat, index) => {
+    panel = beat.camera?.panel || panel;
+    const words = Math.max(1, wordCount(beat.say || beat.narration || ''));
+    allWords += words;
+    if (kindOf(panel) === 'scene') sceneBeats += 1;
+    else mapWords += words;
+    const events = beat.events || [];
+    closeUps += events.filter((e) => (stage.closeUps || []).includes(e.do) || (e.do === 'puppet' && e.close)).length;
+    const seconds = Number(beat.durationSeconds) || (words / wpm) * 60;
+    const times = [0, ...events.map((e) => Number(e.at) || 0).filter((t) => t >= 0 && t < seconds), seconds].sort((a, b) => a - b);
+    let gap = 0;
+    for (let k = 1; k < times.length; k += 1) gap = Math.max(gap, times[k] - times[k - 1]);
+    if (gap > most + 0.05) gaps.push(`beat ${index + 1} (${gap.toFixed(1)}s)`);
+  });
+  const share = mapWords / allWords;
+  if (share > (stage.maxMapShare ?? 0.4)) {
+    problems.push(`${Math.round(share * 100)}% of the narration plays over a map (keep it to ${Math.round((stage.maxMapShare ?? 0.4) * 100)}%): use the map as a short anchor and move beats to drawn scene panels (a wall, ships, a camp, one person living it).`);
+  }
+  if (sceneBeats < (stage.minSceneBeats ?? 3)) problems.push(`Only ${sceneBeats} beat${sceneBeats === 1 ? '' : 's'} on a scene panel: give at least ${stage.minSceneBeats ?? 3} beats a drawn place off the map.`);
+  if (closeUps < (stage.minCloseUps ?? 2)) problems.push(`Only ${closeUps} close-up${closeUps === 1 ? '' : 's'}: show at least ${stage.minCloseUps ?? 2} (a "prop" object like a letter, coin or cannonball, a ticking "counter", or a puppet with "close": true).`);
+  if (gaps.length) problems.push(`Nothing new lands for more than ${most}s in ${gaps.slice(0, 3).join(', ')}${gaps.length > 3 ? ` and ${gaps.length - 3} more` : ''}: add a cut, an object or a reaction every 2 to 4 seconds.`);
+  return problems;
+}
+
 // Story arc (QA area "arc", docs/retention-rules.md "Mạch truyện"): a challenge or
 // habit Short can pass every countable rule and still tell no story. It needs
 // the character struggling (at least two pain moments, the last of them late,

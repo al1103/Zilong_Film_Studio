@@ -54,6 +54,20 @@ if [ "${REVIEW:-1}" != 0 ] && ! { [ -f "$REVIEW_NOTE" ] && [ "$REVIEW_NOTE" -nt 
   fi
 fi
 
+# History stage (owner, Dec 18: "mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem"):
+# a history Short that is mostly map, has too few drawn scenes or close-ups, or goes more than
+# 4 s with nothing new stops here, before any narration or render (checkStage in
+# tools/retention-rules.mjs, limits in shotcraft/retention-rules.json "stage"). STAGE_CHECK=0 skips it.
+if [ "${STAGE_CHECK:-1}" != 0 ]; then
+  node --input-type=module -e '
+    import fs from "node:fs";
+    import { checkStage } from "./tools/retention-rules.mjs";
+    const problems = checkStage(JSON.parse(fs.readFileSync(process.argv[1], "utf8")));
+    for (const p of problems) console.error("[comic] stage: " + p);
+    process.exit(problems.length ? 1 : 0);
+  ' "$BRIEF" || { echo "[comic] the brief is mostly map: fix the stage notes above (docs/retention-rules.md, Sân khấu lịch sử)" >&2; exit 1; }
+fi
+
 # The built-in voice for this style: flite "rms", at the speed in opuscraft.config.json:
 # narration.shortTempo 1.23 (Shorts, about 185 words a minute while talking; the user's
 # choice on Dec 16, 1.36 read too fast) and narration.longTempo 1.06 (long-form, about 165),

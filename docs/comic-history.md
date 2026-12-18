@@ -126,6 +126,9 @@ A panel with `copyOf` repeats another panel, with that panel's paper already pas
 - **scene** (a flat stage for people, rooms and title cards; no `center`): positions are
   fractions of the panel. `image` (a backdrop the owner drew, looked up in `$BACKDROPS`),
   `horizon`, `indoor`, `sky`, `ground`, `props` [{kind: hill|water|wheat|bush|fence|desk|screen|shelf|window, at, w, h}].
+  History sets (tools/comic-history/histprops.py): `wall`, `tower`, `ship`, `boat`, `tent`, `house`, `hill-town`, `ice`,
+  `sea`, `chain`, `logs`, `cannon`, `sun`, `moon`, `fire`; a prop may take `side` (its colour) or `colour`.
+  `split` {left: {label, sky, ground}, right: {...}} shows then | now side by side with a label on each half.
   The side key is shown on map panels only.
 - **field** (a battlefield drawn as a paper map): `rivers`, `woods`, `roads`
   {path, width}, `ridges` {path, slope}, `villages` [name, at, n], `farms`,
@@ -251,7 +254,9 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 | `cut`, `tear` | scissors along `poly`; tear `target` into `pieces` |
 | `route` | `path`, `side`, `style` (`march` or `trail`) |
 | `rain` | `until` |
-| `puppet` | `side` or `who` (a `comic.cast` member), `where` (feet), `act`, `target`, `then`, `until`, `face`, `size`, `enter` |
+| `puppet` | `side` or `who` (a `comic.cast` member), `where` (feet), `act`, `target`, `then`, `until`, `face`, `size`, `enter`; `close: true` fills the panel with the head and chest (a reaction or one person living the consequence) |
+| `prop` | `object` (`letter`, `coin`, `cannonball`, `calendar`, `clock`, `hourglass`, `crate`, `key`), `text` (a letter's lines split by `/`, a coin's value, a calendar's `MONTH/DAY`, a clock's `9:00`), `where`, `size`, `side` |
+| `counter` | `from`, `to`, `count` (seconds of ticking, default 1.6), `format` (`{:,.0f}`), `prefix`, `suffix`, `sub`, `compare`, `where`, `until` |
 
 A puppet hops in 0.8 s before its `at` and hops out for 0.8 s after its `until`. If the same character stays on one panel across beats, keep one puppet event (its `until` and `then` times count from its own beat, so they may run past that beat) instead of ending it and starting a new one: two copies of the same face cross each other on screen otherwise (seen 18/12 in Constantinople and Diomede).
 

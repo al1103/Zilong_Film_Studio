@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
 import { narrationGaps } from '../src/briefVideoUtils.js';
-import { checkArc, checkBriefRetention, checkLook, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
+import { checkArc, checkBriefRetention, checkLook, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkStage, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ALL_RULES = loadRetentionRules();
 
@@ -162,6 +162,7 @@ export function scoreMeasurements(m, script, options = {}) {
     const problems = [
       ...checkVisual(script, ALL_RULES),
       ...checkScenes(script, ALL_RULES),
+      ...checkStage(script, ALL_RULES),
       ...(options.layout ? checkFeedLegibility(options.layout, RULES) : []),
       ...still.map((s) => `still for ${s.duration.toFixed(1)}s at ${s.start.toFixed(1)}s (keep under ${visual.maxStillSeconds ?? 3}s)`),
     ];

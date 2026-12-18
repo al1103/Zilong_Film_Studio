@@ -248,6 +248,18 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
             fx += 0.5 * q * bandnoise(120, 700) * env(at, 0.003, 0.09)
         elif kind == 'stamp':
             fx += stamp(at, q)
+        elif kind == 'prop':                     # a close-up object lands: a soft slap and a paper slide
+            fx += slap(at, 0.6 * q) + slide(at - 0.25, at, 0.06 * q)
+            if e.get('object') in ('coin', 'key'):
+                fx += 0.18 * q * tone(2093.0, at + 0.02, 0.03, (1, 0.4, 0.2), 0.001, 0.6)
+            elif e.get('object') == 'cannonball':
+                fx += stamp(at, 0.9 * q)
+        elif kind == 'counter':                  # the number ticks up, then lands
+            dur = float(e.get('count', 1.6))
+            for k in range(12):
+                x = at + 0.3 + dur * (1 - (1 - k / 12) ** 2)
+                fx += 0.16 * q * bandnoise(2500, 7000) * env(x, 0.0005, 0.01)
+            fx += slap(at + 0.3 + dur, 0.55 * q)
         elif kind == 'tick':                     # a pen crossing off days: one dry click per X
             for x in e.get('times', []):
                 fx += 0.22 * q * bandnoise(2500, 7000) * env(x, 0.0005, 0.012) + 0.12 * q * bandnoise(1200, 3000) * env(x + 0.03, 0.0005, 0.01)
