@@ -159,6 +159,7 @@ is not drawn again.
 
 ### Look: page (Lemo demo film)
 
+Default for history briefs since 18/12 (owner's choice): a `genre: "history"` brief with no `comic.look` gets `comic.historyLook` from opuscraft.config.json (`"page"`); write `"look": "paper"` to keep the old look.
 `"comic": {"look": "page"}` is the paper look as the Lemo comic-history demo film plays it
 (shotcraft/lemo-opuscar/styles/comic-history/STYLE.md; demo "One Piece of Paper"): the same
 map, cards and paper actions, but the story is told by two big characters bickering over the
