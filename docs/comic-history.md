@@ -245,7 +245,7 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 |---|---|
 | `tag`, `slip` | `text` (year tag; small paper slip) |
 | `number` | `text`, `sub`, `where`, `compare` |
-| `pin`, `stamp` | `text`, `where`, `size`; a pin also `label` (`left`) |
+| `pin`, `stamp` | `text`, `where`, `size`; a pin also `label` (`left`); a stamp also `light` (cream ink for a night or dark panel) |
 | `title` | `text`, `sub`, `y` |
 | `patch` | `poly`, `side`, `label`, `labelSize` |
 | `band` | `path`, `widthKm`, `side`, `label` |

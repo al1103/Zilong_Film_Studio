@@ -650,13 +650,13 @@ def big_number(text, sub, seed, compare=None):
     return card((w_, h_), draw, seed)
 
 
-def stamp_sprite(text, size=66):
+def stamp_sprite(text, size=66, light=False):
     f = font(SC, size)
     tw = text_width(text, f)
     w, h = int(tw + 60 * S), int(size * S * 1.5)
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    ink = (58, 40, 30)
+    ink = (244, 232, 204) if light else (58, 40, 30)      # cream ink for a night or dark panel
     d.rectangle((4 * S, 4 * S, w - 4 * S, h - 4 * S), outline=ink + (255,), width=int(5 * S))
     d.text((w / 2, h / 2), text, font=f, fill=ink + (255,), anchor='mm')
     a = np.asarray(img.split()[3], np.float32) * (np.random.default_rng(9).random((h, w)) > 0.18)   # dry ink
@@ -1130,7 +1130,7 @@ class Film:
                 e['xy'] = (x - anchor[0], y - anchor[1])
                 e['pinned'] = (x, y)
             elif kind == 'stamp':
-                e['sprite'] = stamp_sprite(e['text'].upper(), e.get('size', 66))
+                e['sprite'] = stamp_sprite(e['text'].upper(), e.get('size', 66), bool(e.get('light')))
                 x, y = proj(e['where'])
                 e['xy'] = (x - e['sprite'].width / 2, y - e['sprite'].height / 2)
             elif kind == 'prop':                      # a close-up object dropped on the panel

@@ -1,0 +1,33 @@
+{
+ "srt": "out/dio-v2/diomede-tomorrow-island.srt",
+ "kit": "out/dio-v2/diomede-tomorrow-island.kit.md",
+ "thumbnails": [
+  {
+   "path": "out/dio-v2/diomede-tomorrow-island-thumb-1.png",
+   "textPx": 166,
+   "lines": 2,
+   "at": 2.05,
+   "text": "21 HOURS APART"
+  },
+  {
+   "path": "out/dio-v2/diomede-tomorrow-island-thumb-2.png",
+   "textPx": 190,
+   "lines": 1,
+   "at": 32.42,
+   "text": "3.8 KM"
+  },
+  {
+   "path": "out/dio-v2/diomede-tomorrow-island-thumb-3.png",
+   "textPx": 124,
+   "lines": 1,
+   "at": 40.35,
+   "text": "ICE CURTAIN"
+  }
+ ],
+ "problems": [],
+ "music": {
+  "source": "original, made in code (tools/comic-history/audio.py)",
+  "variant": "mystery"
+ },
+ "aiDisclosure": "No"
+}

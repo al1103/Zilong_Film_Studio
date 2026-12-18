@@ -904,7 +904,7 @@
           "at": 0.3,
           "act": "stand",
           "size": 340,
-          "until": 5.8
+          "until": 5.4
         },
         {
           "do": "stamp",
@@ -915,7 +915,8 @@
           ],
           "at": 1.4,
           "size": 66,
-          "until": 4.2
+          "until": 4.2,
+          "light": true
         },
         {
           "do": "tag",
@@ -936,13 +937,13 @@
             0.86
           ],
           "widthKm": 2.2,
-          "at": 5.0
+          "at": 4.7
         },
         {
           "do": "puppet",
           "side": "B",
           "close": true,
-          "at": 6.2,
+          "at": 5.6,
           "act": "stand",
           "then": [
             {
@@ -954,7 +955,7 @@
         {
           "do": "slip",
           "text": "Moved to the mainland",
-          "at": 7.6,
+          "at": 6.8,
           "until": 9.6
         }
       ]
@@ -1023,7 +1024,8 @@
             0.36
           ],
           "size": 190,
-          "at": 2.2
+          "at": 2.2,
+          "until": 4.6
         },
         {
           "do": "slip",
@@ -1038,19 +1040,19 @@
             0.5,
             0.44
           ],
-          "at": 4.6,
+          "at": 3.5,
           "size": 56,
-          "until": 7.4
+          "until": 4.7
         },
         {
           "do": "puppet",
           "side": "A",
           "close": true,
-          "at": 5.6,
+          "at": 5.8,
           "act": "stand",
           "then": [
             {
-              "at": 6.1,
+              "at": 6.2,
               "act": "cheer"
             }
           ]
