@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkSubjects, checkVariety, fingerprint, habitKind, loadSubjects, readLog, remember, similarity } from '../tools/variety-check.mjs';
+import { checkMechanism, checkSubjects, checkVariety, fingerprint, habitKind, loadSubjects, readLog, remember, similarity } from '../tools/variety-check.mjs';
 import { cameraOf } from '../tools/retention-rules.mjs';
 
 const inside = (set, state, extra = {}) => ({ text: `${set} ${state}`, scene: 'body3d', set, state, label: set.toUpperCase(), ...extra });
@@ -67,4 +67,29 @@ test('make-habit remembers each rendered video and checks the next one against i
   const sh = fs.readFileSync(new URL('../make-habit.sh', import.meta.url), 'utf8');
   assert.ok(sh.indexOf('variety-check.mjs "$BRIEF"') < sh.indexOf('blender'), 'checked before Blender');
   assert.match(sh, /variety-check\.mjs --log "\$BRIEF"/);
+});
+
+test('every inside shot says what the habit does there, in a short line that the facts file backs', () => {
+  const b = brief('jog-how', '10-minute jog', [
+    inside('lung', 0, { path: 'through', how: 'SHORT, FAST, SHALLOW BREATHS' }),
+    inside('heart', 1, { how: 'FULLER SQUEEZE, SLOWER BEAT' }),
+  ]);
+  const facts = '- Lungs, "SHORT, FAST, SHALLOW BREATHS": Cleveland Clinic ...\n- Heart, "FULLER SQUEEZE, SLOWER BEAT": Cleveland Clinic ...';
+  assert.deepEqual(checkMechanism(b, facts), []);
+  assert.match(checkMechanism(b, null).join(' '), /facts\.md/);
+  assert.match(checkMechanism(b, '- Lungs, "SHORT, FAST, SHALLOW BREATHS"').join(' '), /FULLER SQUEEZE.*not in the facts file/);
+  const bare = brief('jog-bare', '10-minute jog', [inside('bone', 0, { path: 'crane' })]);
+  assert.match(checkMechanism(bare, '').join(' '), /needs a "how" caption/);
+  const long = brief('jog-long', '10-minute jog', [inside('bone', 0, { how: 'EVERY SINGLE STRIDE PUTS A LOAD ON THE BONE' })]);
+  assert.match(checkMechanism(long, 'EVERY SINGLE STRIDE PUTS A LOAD ON THE BONE').join(' '), /longer than 6 words/);
+  assert.deepEqual(checkMechanism(brief('two-d', '10-minute jog', [inside('bone', 0)], { look: '2d' }), ''), []);
+});
+
+test('the re-rendered jogging and stairs briefs pass the subject and mechanism rules', () => {
+  for (const name of ['jogging-100-days', 'stairs-100-days']) {
+    const file = path.join('examples/comic-history', `${name}.json`);
+    const b = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const facts = fs.readFileSync(file.replace(/\.json$/, '.facts.md'), 'utf8');
+    assert.deepEqual([...checkSubjects(b), ...checkMechanism(b, facts)], [], name);
+  }
 });

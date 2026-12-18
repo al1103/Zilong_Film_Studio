@@ -12,17 +12,19 @@
     "walker": "3d",
     "shots": [
       {
-        "text": "10 MIN. / THIS HEART?",
+        "text": "10 MIN. / THESE LUNGS?",
         "scene": "body3d",
-        "set": "heart",
+        "set": "lung",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
         "day": 100,
-        "label": "HEART · DAY 100",
+        "label": "LUNGS · DAY 100",
+        "how": "SLOW, DEEP BREATHS",
+        "path": "orbit",
         "orbit": 30,
         "push": 0.0,
-        "see": "Opening on the result: the glowing day-100 3D heart, gold coronary vessels, warm light, the camera circling it slowly."
+        "see": "Opening on the result: the day-100 3D lungs, the airway tree taking slow deep breaths, air sacs swelling in teal light, the camera circling slowly."
       },
       {
         "text": "BACK TO / DAY 1...",
@@ -51,28 +53,32 @@
         "see": "The 3D runner jogging slowly on a street at dawn, sweating, mouth open, the countdown timer running, the camera dives fast into the chest until the frame floods red."
       },
       {
-        "text": "HEART / HAMMERING.",
+        "text": "LUNGS / CAN'T KEEP UP.",
+        "scene": "body3d",
+        "set": "lung",
+        "zoom": 1.0,
+        "state": 0,
+        "tone": "pain",
+        "through": true,
+        "label": "LUNGS · DAY 1",
+        "how": "SHORT, FAST, SHALLOW BREATHS",
+        "path": "through",
+        "push": 0.25,
+        "see": "Day 1 inside the chest: down the windpipe into the airway tree, air sacs puffing in quick shallow breaths, dull pink light."
+      },
+      {
+        "text": "HEART / RACING.",
         "scene": "body3d",
         "set": "heart",
         "zoom": 1.0,
         "state": 0,
         "tone": "pain",
         "label": "HEART · DAY 1",
-        "orbit": 22,
-        "push": 0.25,
-        "see": "3D close-up of a dull red heart beating fast against a dark glow, coronary vessels faint, the camera still flying in from the dive.",
-        "through": true
-      },
-      {
-        "text": "BLOOD / CRAWLING.",
-        "scene": "body3d",
-        "set": "vessel",
-        "zoom": 1.0,
-        "state": 0,
-        "tone": "pain",
-        "label": "BLOOD VESSEL · DAY 1",
-        "push": 0.3,
-        "see": "3D flight inside a narrow dim blood vessel on day 1, red cells drifting slowly, dark walls."
+        "how": "SMALL SQUEEZE, FAST BEAT",
+        "path": "spiral",
+        "orbit": -40,
+        "push": 0.2,
+        "see": "Day-1 heart beating fast with a small squeeze, only a short slug of blood cells pushed up the see-through aorta each beat, camera spiralling in."
       },
       {
         "text": "DAY 2",
@@ -124,16 +130,18 @@
         "see": "The 3D runner on a bright daytime street at an easy jog, calm smile, camera tracking sideways with the runner."
       },
       {
-        "text": "LEGS / WAKE UP.",
+        "text": "BONES / FEEL IT.",
         "scene": "body3d",
-        "set": "muscle",
+        "set": "bone",
         "zoom": 1.0,
         "state": 0.35,
         "tone": "mechanism",
-        "label": "LEG MUSCLE · DAY 10",
-        "orbit": 26,
+        "label": "SHIN BONE · DAY 10",
+        "how": "EACH STRIDE LOADS THE BONE",
+        "path": "crane",
+        "orbit": 20,
         "push": 0.1,
-        "see": "3D close-up of the leg muscle, first gold pulses running along a few fibres, camera sliding along them."
+        "see": "Inside the cut-open shin bone, a load signal running up the lattice of struts on each stride, camera rising from below."
       },
       {
         "text": "DAY 25",
@@ -208,51 +216,58 @@
         "see": "Day-100 runner jogging under a gold sunset sky, upright and smiling, same body size; gold sparks rise from the feet into the chest as the camera dives in."
       },
       {
-        "text": "SLOWER BEAT. / STRONGER.",
+        "text": "SAME LUNGS. / CALMER.",
+        "scene": "body3d",
+        "set": "lung",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "through": true,
+        "label": "LUNGS · DAY 100",
+        "how": "SAME LUNGS, USED BETTER",
+        "path": "top",
+        "orbit": 24,
+        "push": 0.12,
+        "change": [
+          "breathing"
+        ],
+        "see": "Still one move: the day-100 lungs from above, slower deeper breaths, every air sac filling, warm teal glow, same size as day 1."
+      },
+      {
+        "text": "MORE BLOOD / PER BEAT.",
         "scene": "body3d",
         "set": "heart",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
+        "through": true,
         "label": "HEART · DAY 100",
+        "how": "FULLER SQUEEZE, SLOWER BEAT",
+        "path": "orbit",
         "orbit": 45,
         "push": 0.12,
-        "see": "Still one move: inside the chest, the day-100 heart bright red with gold coronary vessels, slower stronger beat, camera circling.",
         "change": [
           "heart"
         ],
-        "through": true
+        "see": "Still one move: the day-100 heart with a fuller squeeze, a long slug of blood cells pushed up the see-through aorta on each slower beat."
       },
       {
-        "text": "BLOOD / RUSHING.",
+        "text": "BONE / REBUILDS.",
         "scene": "body3d",
-        "set": "vessel",
+        "set": "bone",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
-        "label": "BLOOD VESSEL · DAY 100",
-        "push": 0.4,
-        "see": "Still one move: flying forward down a wide blood vessel, cells streaming fast, warm glowing walls, open space ahead.",
+        "through": true,
+        "label": "SHIN BONE · DAY 100",
+        "how": "LOAD SWAPS OLD BONE FOR NEW",
+        "path": "spiral",
+        "orbit": 40,
+        "push": 0.3,
         "change": [
-          "vessel"
+          "bone-loading"
         ],
-        "through": true
-      },
-      {
-        "text": "LEGS / KEEP GOING.",
-        "scene": "body3d",
-        "set": "muscle",
-        "zoom": 1.0,
-        "state": 1.0,
-        "tone": "reward",
-        "label": "LEG MUSCLE · DAY 100",
-        "orbit": 32,
-        "push": 0.1,
-        "see": "Still one move: along the leg muscle, fibres firing bright gold pulses, same size as day 1.",
-        "change": [
-          "muscle-endurance"
-        ],
-        "through": true
+        "see": "Still one move: inside the bone on day 100, a bright load signal climbing the struts with every stride, struts slightly fuller, camera spiralling in."
       },
       {
         "text": "1,000 MINUTES / TOTAL.",
@@ -286,14 +301,16 @@
           1
         ],
         "tone": "reward",
+        "beats": 3,
         "label": "HEART · DAY 1 TO 100",
+        "how": "FEWER BEATS, MORE PER BEAT",
+        "path": "orbit",
         "orbit": 70,
         "push": -0.15,
-        "see": "3D heart turning while the camera circles it, morphing from the dull fast day-1 beat to the bright gold-vessel day-100 beat.",
         "change": [
           "heart"
         ],
-        "beats": 3
+        "see": "3D heart turning while the camera circles it, morphing from the fast small day-1 beat to the slower fuller day-100 beat that pushes more blood up the aorta."
       },
       {
         "text": "45% LOWER / RISK.",
@@ -335,27 +352,30 @@
         "see": "The 3D runner upright and smiling on a street under a gold sunset sky, long light strides, camera slowly pushing in, a faint day-1 ghost runner one step behind."
       },
       {
-        "text": "WHICH HEART / IS YOURS?",
+        "text": "WHICH LUNGS / ARE YOURS?",
         "scene": "body3d",
-        "set": "heart",
+        "set": "lung",
         "zoom": 1.0,
         "state": 1.0,
         "tone": "reward",
-        "label": "HEART · DAY 100",
+        "label": "LUNGS · DAY 100",
+        "how": "SLOW, DEEP BREATHS",
+        "path": "orbit",
         "orbit": -30,
         "push": 0.0,
-        "see": "Back to the first frame: the glowing day-100 heart circling the other way until it matches the opening, asking which heart is yours."
+        "see": "Back to the first frame: the day-100 lungs breathing slow and deep, circling the other way until it matches the opening, asking which lungs are yours."
       }
     ]
   },
   "publish": {
     "title": "100 Days of Jogging 10 Minutes",
-    "description": "What an easy 10-minute jog a day for 100 days is linked to, shown as 3D close-ups of the heart, a blood vessel and a leg muscle on day 1 and day 100. A study of 55,137 adults followed for 15 years (Lee et al., Journal of the American College of Cardiology, 2014) found that runners, even those running 5 to 10 minutes a day at slow speeds, had a 30% lower risk of death from any cause and a 45% lower risk of death from heart disease or stroke than non-runners; those who kept running for years gained the most. These are links seen in a study, not a promise for one person, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a health condition.\n\nSource: American College of Cardiology, 'Running Reduces Risk of Death Regardless of Duration, Speed', 29 July 2014.",
+    "description": "What an easy 10-minute jog a day for 100 days is linked to, shown as 3D close-ups of the lungs, the heart and the shin bone on day 1 and day 100, each with a line on what the jogging does there: the same lungs used better (slower, deeper breaths), a stronger heart that pushes more blood per beat so it can beat slower, and each stride loading the bone, which tells it to replace old bone with new. A study of 55,137 adults followed for 15 years (Lee et al., Journal of the American College of Cardiology, 2014) found that runners, even those running 5 to 10 minutes a day at slow speeds, had a 30% lower risk of death from any cause and a 45% lower risk of death from heart disease or stroke than non-runners; those who kept running for years gained the most. These are links seen in a study, not a promise for one person, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a health condition.\n\nSource: American College of Cardiology, 'Running Reduces Risk of Death Regardless of Duration, Speed', 29 July 2014.",
     "tags": [
       "100 days",
       "running",
       "jogging",
       "10 minute run",
+      "lungs",
       "heart",
       "3d animation",
       "shorts"

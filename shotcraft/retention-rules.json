@@ -101,7 +101,7 @@
   "look": {
     "doc": "docs/habit.md",
     "seeWords": [4, 30],
-    "changes": ["posture", "stride", "breathing", "heart", "vessel", "muscle-endurance", "leg-strength", "bone-loading", "sleep-depth"],
+    "changes": ["posture", "stride", "breathing", "heart", "vessel", "muscle-endurance", "leg-strength", "bone-loading", "sleep-depth", "joint-fluid"],
     "noSource": ["bigger", "bulk", "abs", "six-pack", "slimmer", "weight loss", "lose weight", "fat loss", "muscle size", "grows", "grow"],
     "body3dFromDays": 100,
     "minBody3d": 3,
