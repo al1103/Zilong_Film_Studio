@@ -33,6 +33,7 @@ PLACES = {k: tuple(v['at']) for k, v in BIBLE['town']['places'].items()}
 
 # stool rings around the banyan: (radius, count); slot 0 (inner ring, angle 0) is the gap
 RINGS = [(5.5, 25), (7.5, 33), (9.5, 42)]
+CHAIN_Z = SEAT + 0.28  # the chain lies across the seats
 STEP_TOP = 1.0         # Bi's front step
 
 
@@ -46,6 +47,7 @@ def stool_slots():
 
 
 SLOTS = stool_slots()
+RING_START = [sum(n for _, n in RINGS[:i]) for i in range(len(RINGS))]
 
 
 # ---------------------------------------------------------------- the town
@@ -125,7 +127,7 @@ def build_town(rng):
 
     # stools: 99 red + the blue one (slot 0)
     red = mat('stoolred', (0.9, 0.12, 0.12), 0.35)
-    blue = mat('stoolblue', (0.15, 0.45, 0.95), 0.35)
+    blue = mat('stoolblue', (0.18, 0.78, 0.32), 0.35)  # 'ghế xanh': green, so it never melts into Bi's blue shirt
     W['stools'] = []
     for k, (x, y, a) in enumerate(SLOTS):
         s = make_stool(f'stool{k}', blue if k == 0 else red)
@@ -133,8 +135,32 @@ def build_town(rng):
         s.rotation_euler = (0, 0, math.radians(a))
         W['stools'].append(s)
     W['blue'] = W['stools'][0]
-    chain = mat('chain', (0.3, 0.3, 0.33), 0.4)
-    W['chains'] = [ring(f'chain{r}', r, 0.07, SEAT + 0.05, chain) for r, _ in RINGS]
+    chain = mat('chain', (0.78, 0.8, 0.86), 0.25)
+    chain.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.8
+    # chains are real links (one shared mesh), parented to one empty per ring so they can fall together
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.055, major_segments=12, minor_segments=5)
+    link = bpy.context.active_object
+    link.scale = (1.7, 1.0, 1.0)
+    bpy.ops.object.transform_apply(scale=True)
+    link.data.materials.append(chain)
+    link_mesh = link.data
+    bpy.data.objects.remove(link)
+    W['chains'] = []
+    for r, _ in RINGS:
+        root = empty(f'chain{r}', (0, 0, CHAIN_Z))
+        n = int(2 * math.pi * r / 0.5)
+        kids = []
+        for i in range(n):
+            a = i / n * 2 * math.pi
+            o = bpy.data.objects.new(f'link{r}_{i}', link_mesh)
+            bpy.context.collection.objects.link(o)
+            o.parent = root
+            o.location = (r * math.cos(a), r * math.sin(a), 0)
+            o.rotation_euler = Euler((math.pi / 2 if i % 2 else 0, 0, a + math.pi / 2), 'XYZ')  # every other link turned
+            kids.append(o)
+        root['kids'] = len(kids)
+        W.setdefault('chain_links', []).append(kids)
+        W['chains'].append(root)
 
     # loudspeaker pole with its sign
     lx, ly = PLACES['loa']
@@ -150,8 +176,8 @@ def build_town(rng):
     W['waves'] = []
     for k in range(4):  # rings leave each horn's mouth
         a = (-2.4, -0.9)[k % 2]
-        w = ring(f'wave{k}', 1.0, 0.07, 10.6, mat('wave', (1, 1, 0.9), 0.3, emit=2.5))
-        w.location = (lx + 2.3 * math.cos(a), ly + 2.3 * math.sin(a), 10.6)
+        w = ring(f'wave{k}', 1.0, 0.035, 10.9, mat('wave', (1, 1, 0.9), 0.3, emit=1.2))
+        w.location = (lx + 3.0 * math.cos(a), ly + 3.0 * math.sin(a), 10.9)   # at the horn's mouth, above the sign
         w.rotation_euler = Euler((math.pi / 2, 0, a + math.pi / 2))
         W['waves'].append(w)
     box('loa_sign', (4.6, 0.25, 1.7), (lx, ly - 0.55, 8.3), mat('signwhite', (0.98, 0.97, 0.94), 0.6), bevel=0.06)
@@ -161,7 +187,7 @@ def build_town(rng):
     bx, by = PLACES['board']
     box('board', (6.5, 0.6, 4.6), (bx, by + 1.2, 3.2), mat('boardwall', (0.98, 0.82, 0.3), 0.8), bevel=0.15)
     box('board_paper', (5.4, 0.2, 2.6), (bx, by + 0.85, 3.4), mat('paper', (0.99, 0.98, 0.93), 0.6), bevel=0.04)
-    text('board_head', 'CHỜ BÀ VỀ', (bx, by + 0.7, 4.35), 0.55, (0.2, 0.2, 0.25))
+    W['board_head'] = text('board_head', 'ĐẾM NGÀY', (bx, by + 0.7, 4.35), 0.55, (0.2, 0.2, 0.25))
     W['counter'] = text('board_count', '14.610 NGÀY', (bx, by + 0.7, 3.25), 0.9, (0.8, 0.1, 0.1))
 
     # houses: north row (front y=18) and south row (front y=-18)
@@ -383,7 +409,7 @@ def set_light(L, mood, W):
 
 # ---------------------------------------------------------------- staging
 LOOKS = {
-    'cook': dict(colors=dict(shirt=(0.97, 0.97, 0.95), pants=(0.25, 0.28, 0.35), skin=(0.88, 0.66, 0.5), hair=(0.1, 0.08, 0.06)), wear=['apron']),
+    'cook': dict(colors=dict(shirt=(0.2, 0.55, 0.85), pants=(0.25, 0.28, 0.35), skin=(0.88, 0.66, 0.5), hair=(0.1, 0.08, 0.06)), wear=['apron']),
     'granny': dict(colors=dict(shirt=(0.55, 0.42, 0.32), pants=(0.15, 0.15, 0.18), skin=(0.92, 0.74, 0.6), hair=(0.85, 0.85, 0.85)), wear=['bun']),
     'young-woman': dict(colors=dict(shirt=(0.6, 0.8, 0.95), pants=(0.12, 0.12, 0.14), skin=(0.95, 0.77, 0.62), hair=(0.08, 0.06, 0.05)), wear=['longhair']),
     'boy': dict(kid=True, colors=dict(shirt=(0.97, 0.97, 0.95), pants=(0.2, 0.3, 0.6), skin=(0.92, 0.72, 0.55), hair=(0.08, 0.06, 0.05)), wear=['hair']),
@@ -393,7 +419,7 @@ NPC_SHIRTS = [(0.95, 0.45, 0.35), (0.35, 0.6, 0.9), (0.95, 0.8, 0.3), (0.5, 0.8,
               (0.4, 0.75, 0.8), (0.9, 0.6, 0.3), (0.6, 0.5, 0.9), (0.95, 0.65, 0.7)]
 NPC_PANTS = [(0.2, 0.25, 0.4), (0.15, 0.15, 0.18), (0.45, 0.4, 0.35), (0.25, 0.4, 0.3), (0.55, 0.55, 0.6)]
 NPC_SKIN = [(0.96, 0.78, 0.62), (0.9, 0.7, 0.52), (0.82, 0.6, 0.44), (0.98, 0.84, 0.7)]
-NPC_HAIR = [['hair'], ['bun'], ['cap'], ['hair'], ['longhair'], ['nonla']]
+NPC_HAIR = [['hair'], ['bun'], ['cap'], ['hair'], ['longhair'], ['hair']]  # nón lá is cô Tư's own sign
 POOL = 112
 
 
@@ -469,7 +495,17 @@ def crowd_spots(c, used_slots, rng):
     n = c.get('n', 10)
     do = c.get('do', 'stand')
     if do in ('sit-stools', 'sit-struggle') or c.get('place') == 'stools' and do.startswith('sit'):
-        slots = [k for k in range(len(SLOTS)) if k not in used_slots]
+        # keep an aisle free in front of the named actors (every ring, `clear` inner-ring steps either side),
+        # so no neighbour's arm crosses a face and the outer rings don't hide the hero
+        clear = c.get('clear', 0)
+        step = 360.0 / RINGS[0][1]
+        near = set()
+        for u0 in used_slots:
+            a0 = SLOTS[u0][2]
+            for k, (_, _, ak) in enumerate(SLOTS):
+                if abs((ak - a0 + 180) % 360 - 180) <= clear * step + 1e-6:
+                    near.add(k)
+        slots = [k for k in range(len(SLOTS)) if k not in used_slots and k not in near]
         rng.shuffle(slots)
         return [('slot', k) for k in sorted(slots[:n])]
     if c.get('grid') == 'desks':
@@ -569,6 +605,7 @@ def camera_for(cam_spec, u, t, actors_pos, actors_scale):
         h, aimz = 4.6 * s + 0.1, 4.55 * s
     if size == 'wide' and on == 'square':
         aimz = 3.0
+    h, aimz = cam_spec.get('h', h), cam_spec.get('aimz', aimz)  # per-shot override, e.g. to see a stool under a sitter
     k = smooth(u)
     if move == 'push':
         dist *= lerp(1.14, 0.9, k)
@@ -651,25 +688,41 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
         hx, hy, hz = holder.root.location
         yaw = holder.root.rotation_euler.z
         do = next((a.get('do') for a in shot.get('actors', []) if a['id'] == ('bi' if blue == 'hand' else blue)), 'carry')
-        fwd, up = (0.9, 5.7) if do == 'hold-up' else (1.35, 2.2)
         s = holder.scale
-        b.location = (hx + fwd * s * math.cos(yaw), hy + fwd * s * math.sin(yaw), hz + up * s - SEAT * 0.4)
-        b.rotation_euler = (0, 0, yaw)
+        if do == 'hold-up':  # the seat sits between both hands, legs hanging: reads as a stool, face stays clear
+            bpy.context.view_layer.update()
+            hands = [holder.arm[sd].matrix_world @ Vector((0, 0, -1.85)) for sd in ('l', 'r')]
+            m = (hands[0] + hands[1]) / 2
+            b.location = (m.x, m.y, m.z - (SEAT - 0.15) * 0.8)
+            b.rotation_euler = Euler((0, math.radians(38), yaw), 'XYZ')  # seat tipped toward the lens: reads as a stool
+            b = None
+        else:
+            fwd, up = 1.35, 2.2
+            b.location = (hx + fwd * s * math.cos(yaw), hy + fwd * s * math.sin(yaw), hz + up * s - SEAT * 0.4)
+        if b is not None:
+            b.rotation_euler = (0, 0, yaw)
     else:
         set_hidden(b, True)
     chains = props.get('chains', True)
     for k, ch in enumerate(W['chains']):
+        for o in W['chain_links'][k]:
+            o.hide_render = chains is False
         if chains is False:
             ch.hide_render = True
         elif chains == 'falling':
             ch.hide_render = False
-            f = smooth(u / 0.5)
-            ch.location = (0, 0, lerp(0, -SEAT + 0.08, f))
-            ch.rotation_euler = (math.radians(4 * f * (k - 1)), math.radians(3 * f), 0)
+            # the ring first loosens past the seat edges, then drops to the ground (never through a seat)
+            f1 = smooth(min(1.0, max(0.0, (u - 0.08) / 0.32)))
+            f2 = smooth(min(1.0, max(0.0, (u - 0.38) / 0.45)))
+            grow = 1.0 + 0.85 / RINGS[k][0] * f1
+            ch.scale = (grow, grow, 1.0)
+            ch.location = (0, 0, lerp(CHAIN_Z, 0.12, f2))
+            ch.rotation_euler = (math.radians(3 * f2 * (k - 1)), math.radians(2 * f2), 0)
         else:
             ch.hide_render = False
-            ch.location = (0, 0, 0)
+            ch.location = (0, 0, CHAIN_Z)   # was (0, 0, 0): the chain sat under the stools and never showed
             ch.rotation_euler = (0, 0, 0)
+            ch.scale = (1, 1, 1)
     for bl in W['bulbs']:
         set_hidden(bl, not props.get('lights') or shot['cam'].get('size') == 'top')
     for c in W['canopy']:
@@ -679,13 +732,14 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
         if props.get('loa_wave'):
             f = ((t * 1.6) + (k // 2) / 2) % 1.0
             w.hide_render = False
-            w.scale = (0.4 + f * 1.4,) * 3
-            w.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3 * (1 - f)
+            w.scale = (0.3 + f * 1.1,) * 3
+            w.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.2 * (1 - f)
         else:
             w.hide_render = True
     for h in W['horns']:
         h.scale = (1 + 0.06 * math.sin(t * 80) * bool(props.get('loa_wave')),) * 3
     # day counter
+    W['board_head'].data.body = 'CHỜ BÀ VỀ' if props.get('board_reveal') else 'ĐẾM NGÀY'  # the why stays hidden till the twist
     if props.get('calendar_spin'):
         n = int(lerp(0, 14610, smooth(u * 1.15)))
         W['counter'].data.body = f'{n:,}'.replace(',', '.') + ' NGÀY'
@@ -733,11 +787,11 @@ def main():
     sc.render.image_settings.file_format = 'PNG'
     sc.view_settings.view_transform = 'Standard'
     sc.view_settings.look = 'None'
-    sc.view_settings.exposure = 0.0
+    sc.view_settings.exposure = 0.75  # palettes are now linearised (kit.lin), which darkens them
     if args.engine == 'EEVEE':
         sc.render.engine = 'BLENDER_EEVEE'
         sc.eevee.taa_render_samples = args.samples
-        sc.eevee.use_soft_shadows = True
+        sc.eevee.use_soft_shadows = False  # soft shadows at 8 samples leave stepped, doubled edges
         sc.eevee.use_gtao = True
         sc.eevee.gtao_distance = 1.5
         sc.eevee.shadow_cascade_size = '2048'

@@ -6,8 +6,8 @@ mỗi lần cơ chế xảy ra thì một con số đổi và thế giới quanh
 
 Truyện, nhân vật, tên và lời là của mình. Không dùng tài sản, tiêu đề, kịch bản hay câu chữ của Skylox hay
 Gelo; `shotcraft/counter-bible.json` → `avoid` liệt kê cụm từ và kiểu nhân vật phải tránh. Gói "1:1" chủ repo
-gửi chỉ là tài liệu nền: tiền đề "bị khen thì nhỏ đi" và tiêu đề kiểu "Mỗi lần bị gọi..." vẫn sát video gốc,
-nên đổi cơ chế hoặc từ khoá trước khi đăng (xem "Kiểm tra trước khi đăng").
+gửi chỉ là tài liệu nền. Tiền đề "bị khen thì nhỏ đi" sát video gốc, nên 18/12 (chủ repo giao tự quyết) cơ chế đổi
+thành **bị giục "nhanh lên" thì nhỏ đi**: chuyện buổi sáng đi học quen với trẻ Việt Nam, không còn trùng ý video nào.
 
 Dùng chung bộ dựng với [town-stories.md](town-stories.md): `bash make-blocky.sh <brief>` đọc `format`.
 
@@ -22,13 +22,13 @@ Dùng chung bộ dựng với [town-stories.md](town-stories.md): `bash make-blo
 | Một nhà, nhiều thế giới | một căn bếp (`house`), mỗi lần nhỏ đi là một thế giới mới trên cùng mặt bàn |
 | 4 cỡ cảnh, ~3 s mỗi hình | bộ kiểm buộc đủ mặt / trung / toàn-thấp / đồ vật, trung bình 2–4 s, cứng 5,5 s |
 | Phụ đề màu theo người nói | `speakers` trong bible: Bin xanh lá, Mẹ vàng, Bố xanh dương, Mít cam, đồng hồ trắng |
-| Trò chữ vàng giấu | mỗi chương giấu một chữ của "TRỞ VỀ" (`counter.letter`), trên hình ≥ 1,5 s |
+| Trò chữ vàng giấu | mỗi chương giấu một chữ của "BÌNH TĨNH" (`counter.letter`), trên hình ≥ 1,5 s |
 | Thư viện tài sản trước, truyện sau | `tools/blocky/kit.py` (người khối, đồ mặc, tư thế), dùng chung với khuôn thị trấn |
 
 ## Thế giới cố định
 
-**Nhà Bin** (`shotcraft/counter-bible.json`). Cơ chế: *Ai khen Bin "dễ thương" thì Bin nhỏ đi một nửa.*
-Thang: 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1 cm. Đồng hồ ở cổ tay trái Bin kêu "Bíp! {n} xăng-ti-mét."
+**Nhà Bin** (`shotcraft/counter-bible.json`). Cơ chế: *Mỗi lần bị giục "nhanh lên", Bin bé đi một nửa.*
+Thang: 112 → 56 → 28 → 14 → 7 cm (`danger` 14: từ đó số đo nháy đỏ). Đồng hồ ở cổ tay trái Bin kêu "Bíp! {n} xăng-ti-mét."
 
 | Nhân vật | Món đồ |
 |---|---|
@@ -40,7 +40,7 @@ Thang: 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1 cm. Đồng hồ ở c�
 ## Brief
 
 `examples/counter/*.json`: `format: "counter"`, `size: [1920,1080]`, `hook`, `premise`, khối `counter`
-(`open`: cỡ ở khung đầu nếu mở bằng kết quả, `chapter`, `chapterTitle`, `letter` {char, place}, `music`,
+(`open`: cỡ ở khung đầu nếu mở bằng kết quả, `chapter`, `chapterTitle`, `letter` {char, place},
 `comment`), `lines` (mỗi câu có `who` để tô màu phụ đề) và `shots` (`see`, `cam` {on, size, az, move},
 `actors`, `props`, `shrink` {to, at} khi cơ chế xảy ra, `set` để đặt lại cỡ khi tua).
 
@@ -54,14 +54,14 @@ Luật bộ kiểm (`node tools/counter/episode.mjs brief.json`):
 ## Chữ và âm thanh
 
 - Phụ đề từng chữ ở đáy khung, màu của người nói, `*từ nhấn*` trắng và to hơn. `.srt` có tên người nói ở đầu.
-- HUD: thước log bên phải với thang cỡ, mũi tên màu Bin, nhãn "16 CM" (đỏ nhấp nháy khi ≤ 16), "CHƯƠNG n".
-- Âm thanh (`tools/blocky/audio.py`): khói "pụp" mỗi lần nhỏ đi, "bíp" mỗi câu của đồng hồ, "vút" khi tua, nhạc `nha`.
+- HUD: thước log bên phải với thang cỡ, mũi tên màu Bin, nhãn "14 CM" (đỏ nhấp nháy khi ≤ `danger`), "CHƯƠNG n".
+- Âm thanh (`tools/blocky/audio.py`): tiếng nền bếp (máy lạnh tủ, đồng hồ treo tường, chim ngoài sân, xe máy xa), tiếng động tay chân (bước, ghế, vải), hiệu ứng: khói "pụp" mỗi lần nhỏ đi, "bíp" mỗi câu của đồng hồ, "vút" khi tua, còi xe `honk`. Không nhạc (bản giao không lời, không nhạc). Mỗi cảnh cận đồng hồ trong một tập có góc máy riêng (4 góc xoay vòng).
 
 ## Chương mẫu
 
-`examples/counter/bin-chuong-1.json` "Ba câu khen": mở bằng Bin chỉ còn 16 cm cạnh cái bánh bao, tua lại
-mười phút; Mẹ khen một lần, Mít khen hai lần (128 → 64 → 32 → 16); cả nhà gạch chữ "dễ thương" trên bảng
-tủ lạnh (chữ vàng "T"); bà ngoại gọi video. 55 s, 24 shot. Chủ repo đã xem ảnh duyệt, chưa dựng đủ (18/12).
+`examples/counter/bin-chuong-1.json` "Ba lần giục": mở bằng Bin chỉ còn 14 cm cạnh cái bánh bao lúc bảy giờ sáng, tua lại
+năm phút; Mẹ, Bố, Mít mỗi người giục một lần (112 → 56 → 28 → 14); Mẹ gạch "NHANH LÊN!" trên bảng tủ lạnh (chữ vàng "B");
+Bin hỏi ai đưa đi học, rồi bác xe ôm ngoài cổng bấm còi: "Bin ơi, nhanh lên!". 58 s, 26 shot, 1280×720 phóng lên 1920×1080.
 
 ## Kiểm tra trước khi đăng
 

@@ -31,6 +31,12 @@ def lerp(a, b, t):
 _mats = {}
 
 
+def lin(c):
+    """Palettes are written as screen (sRGB) colours; Blender wants linear ones. Without this the skin
+    tones render pale and turn grey in the shade (reviewer 18/12: 'mặt xám')."""
+    return tuple((x / 12.92) if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c[:3])
+
+
 def mat(name, color, rough=0.55, emit=0.0, emit_color=None):
     key = (name, tuple(round(c, 3) for c in color), rough, emit)
     if key in _mats:
@@ -38,12 +44,12 @@ def mat(name, color, rough=0.55, emit=0.0, emit_color=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (*color, 1)
+    b.inputs['Base Color'].default_value = (*lin(color), 1)
     b.inputs['Roughness'].default_value = rough
     if 'Specular IOR Level' in b.inputs:
         b.inputs['Specular IOR Level'].default_value = 0.25
     if emit:
-        b.inputs['Emission Color'].default_value = (*(emit_color or color), 1)
+        b.inputs['Emission Color'].default_value = (*lin(emit_color or color), 1)
         b.inputs['Emission Strength'].default_value = emit
     _mats[key] = m
     return m
@@ -57,9 +63,9 @@ def brick_mat(name, c1, c2, mortar, scale=0.6):
     b.inputs['Roughness'].default_value = 0.8
     tc = nt.nodes.new('ShaderNodeTexCoord')
     br = nt.nodes.new('ShaderNodeTexBrick')
-    br.inputs['Color1'].default_value = (*c1, 1)
-    br.inputs['Color2'].default_value = (*c2, 1)
-    br.inputs['Mortar'].default_value = (*mortar, 1)
+    br.inputs['Color1'].default_value = (*lin(c1), 1)
+    br.inputs['Color2'].default_value = (*lin(c2), 1)
+    br.inputs['Mortar'].default_value = (*lin(mortar), 1)
     br.inputs['Scale'].default_value = scale
     br.inputs['Mortar Size'].default_value = 0.025
     nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
@@ -78,9 +84,9 @@ def stripe_mat(name, c1, c2, scale=6.0):
     w.inputs['Distortion'].default_value = 0
     ramp = nt.nodes.new('ShaderNodeValToRGB')
     ramp.color_ramp.interpolation = 'CONSTANT'
-    ramp.color_ramp.elements[0].color = (*c1, 1)
+    ramp.color_ramp.elements[0].color = (*lin(c1), 1)
     ramp.color_ramp.elements[1].position = 0.5
-    ramp.color_ramp.elements[1].color = (*c2, 1)
+    ramp.color_ramp.elements[1].color = (*lin(c2), 1)
     nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
     nt.links.new(w.outputs['Fac'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
@@ -415,7 +421,7 @@ def act(do, t, phase=0.0, seat=SEAT):
     if do == 'rub-back':
         return dict(arms=(-35, -35), arm_out=(10, 10), lean=-12, head=(-10, 0))
     if do == 'hold-up':
-        return dict(arms=(150, 150), arm_out=(-6, -6), head=(-14, 0), lean=-5)
+        return dict(arms=(80, 80), arm_out=(-12, -12), head=(-6, 0), lean=-4)  # a stool held out in front, proud
     if do == 'cry':
         return dict(arms=(4, 130), arm_out=(0, -22), head=(16, 0), lean=6)
     if do == 'hand-shoulder':
@@ -454,8 +460,8 @@ def set_grade(G, mood, tint):
     fac, col = 0.0, (1, 1, 1)
     if tint == 'warm':
         fac, col = 0.12, (1.0, 0.93, 0.85)
-    if mood == 'flash':
-        sat, fac, col = 0.25, 0.75, (1.0, 0.82, 0.58)
+    if mood == 'flash':  # old-photo warmth, but the blue stool must still read blue
+        sat, fac, col = 0.85, 0.3, (1.0, 0.86, 0.66)
     G['hs'].inputs['Saturation'].default_value = sat
     G['mix'].inputs['Fac'].default_value = fac
     G['mix'].inputs[2].default_value = (*col, 1)

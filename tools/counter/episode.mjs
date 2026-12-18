@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // episode.mjs — the "truyện có bộ đếm" story format (docs/counter-stories.md).
 //
-// One mechanic ("ai khen Bin dễ thương thì Bin nhỏ đi một nửa"); every time it fires the counter
+// One mechanic ("mỗi lần bị giục nhanh lên, Bin bé đi một nửa"); every time it fires the counter
 // moves one rung of the ladder and the world around the hero changes scale. The state is always on
 // screen three ways: the HUD ruler (compose), the device on the hero's wrist (a beep line + an insert
 // shot) and the environment (a low shot where props tower over the hero).
