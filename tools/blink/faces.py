@@ -2,6 +2,7 @@
 """faces.py OUT_DIR — face decals for the Blink family: the shared blocky set plus `blink`.
 
 `yawn` (eyes squeezed, mouth a tall open oval) is for the contagious yawns of the night chapters.
+`squint` (narrow slits, brows down, mouth pressed flat) is for peering at something far, small or blurry.
 `blink` is the mechanic's own face: both eyes shut as two downward arcs and a small round mouth,
 used for the few frames around every blink (docs/blink.md). Everything else comes from
 tools/blocky/faces.py so both channels draw faces the same way.
@@ -72,9 +73,22 @@ def yawn(d):
     d.ellipse([234, 372, 278, 418], fill=(230, 110, 120, 255))                       # tongue
 
 
+def squint(d):
+    """Peering hard at something far or small: eyes narrowed to slits under heavy lids, brows pulled down and
+    together, mouth pressed flat. Not shut (that is `blink`) and not sleepy: the pupils still show."""
+    for cx in (188, 324):
+        d.ellipse([cx - 30, 222, cx + 30, 246], fill=blocky.INK)                         # the narrow eye
+        d.ellipse([cx - 9, 226, cx + 3, 236], fill=blocky.WHITE)                         # glint: still looking
+        d.line([(cx - 44, 218), (cx + 44, 214)], fill=blocky.INK, width=12)              # upper lid pressed down
+        d.line([(cx - 36, 254), (cx + 36, 252)], fill=blocky.INK, width=7)               # lower lid pushed up
+    blocky.brows(d, 10, y=186)
+    d.line([(228, 340), (288, 334)], fill=blocky.INK, width=11)                         # mouth pressed flat, a bit askew
+
+
 def main(out):
     blocky.main(out)
-    for name, fn in (('blink', blink), ('strain', strain), ('droop', droop), ('shout', shout), ('yawn', yawn)):
+    for name, fn in (('blink', blink), ('strain', strain), ('droop', droop), ('shout', shout), ('yawn', yawn),
+                     ('squint', squint)):
         im = Image.new('RGBA', (blocky.S, blocky.S), (0, 0, 0, 0))
         fn(ImageDraw.Draw(im))
         im.save(os.path.join(out, name + '.png'))

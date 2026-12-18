@@ -33,7 +33,7 @@
       "yaw": -90,
       "camAz": -50,
       "do": "sleep-lean",
-      "about": "lying on his side in the lower bunk, head on the pillow at the left end, face to the front; camAz -50 looks past Pip at bedroom-pip, quilt over him (do sleep-lean/stand, or setfx lie); the camera target moves to his face"
+      "about": "lying on his back in the lower bunk, head on the pillow at the left end turned to the front, the quilt flat over him to the collar (arms tucked under it); camAz -50 looks past Pip at bedroom-pip, quilt over him (do sleep-lean/stand, or setfx lie); the camera target moves to his face"
     },
     "bedroom-desk": {
       "at": [

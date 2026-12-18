@@ -39,22 +39,38 @@ blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline tl.js
 |---|---|
 | `tools/blink/episode.mjs` | kế hoạch thời gian, sự kiện tuổi, bộ kiểm chương, bảng beat |
 | `tools/blink/kitchen.py` | bếp 3D, dàn nhân vật, Toby theo tuổi, đồng hồ cổ tay, lấp lánh khi chớp, bụi hắt hơi, bảng luật |
-| `tools/blink/faces.py` | mặt khối + mặt `blink` (mắt nhắm), `yawn` (ngáp: mắt híp, miệng mở cao, nước mắt) |
+| `tools/blink/faces.py` | mặt khối + mặt `blink` (mắt nhắm), `yawn` (ngáp: mắt híp, miệng mở cao, nước mắt), `squint` (nheo mắt nhìn: khe mắt hẹp còn thấy con ngươi, mày cau, miệng mím) |
 | `tools/blink/compose.py` | thước tuổi, BLINK!, phụ đề, `.srt`, kit tiếng Anh, thumbnail; `--preview` cho ảnh duyệt |
 | `tools/blink/audio.py` | âm thanh bằng code: ambience + foley + hard SFX, không nhạc, không lời; `--stems` tách 3 lớp |
+| `tools/blink/loudness.py` | đưa mix về −14 LUFS ±0,2 (đo trên bản AAC thử), true peak ≤ −1 dBTP; `--check` đo lại mp4 giao |
 | `tools/blink/probe.py` | đọc `letters.json` / `overlap.json`, in cảnh hỏng; `--full` gộp số đo của bản đầy đủ |
 
 ### Kiểm thư vàng trên màn hình (`letters.json`)
 
 Bản xem trước chiếu thư vàng (`gold-letter`, `W['letter']`) lên camera bằng `world_to_camera_view` mỗi 0,1 s của
 mọi cảnh có thư, cho cả chương (kể cả khi chỉ dựng lại vài cảnh). Thư "thấy được" khi nằm trước camera, ≥ 50% khung
-bao trong hình, cao ≥ 40 px ở 1080p, và ≤ 50% bị che (bắn tia từ camera, bỏ vật ẩn). Kết quả ở `<work>/letters.json`
+bao trong hình, cao ≥ 40 px ở 1080p, và ≤ 50% bị che (bắn tia từ camera, bỏ vật ẩn). Giây "đọc được" (`visibleSec`) chỉ đếm mẫu đạt
+**cả ba** điều kiện (trong khung, ≥ 40 px, ≤ 50% bị che; 18/12: trước đó chữ bị tay che hết vẫn được tính).
+`letters.json` giữ từng mẫu (`rows`), `probe.py` đếm lại theo đúng luật này (`readable()`), bản đầy đủ cũng vậy. Kết quả ở `<work>/letters.json`
 (mỗi cảnh: `visibleSec`, `offscreenSec`, `smallSec`, `occludedSec`, `maxHeightPx`; tổng `visibleTotal`).
 `make-blink.sh` chạy `python3 tools/blink/probe.py <work> --min 1.5` sau sheet và **dừng khi tổng dưới 1,5 s**
 (`blink.letterMin` trong `opuscraft.config.json` nếu có), in cảnh nào ngoài khung, nhỏ dưới 40 px hay bị che.
 `LETTER_CHECK=0` bỏ qua cho một lần chạy. Bản đầy đủ ghi số đo từng khung vào `<work>/probe/render-*.json`;
 `probe.py <work> --full` gộp thành `letters-full.json` (chỉ báo, không dừng). Chỉ đo, không dựng lại:
 `kitchen.py ... --preview --probe-only`.
+
+### Dòng thêm cho mô tả kit (`kit.notes`)
+
+Brief có thể ghi `"kit": { "notes": ["..."] }`: tối đa 3 dòng, mỗi dòng ≤ 160 ký tự, không link, qua bộ kiểm chữ an
+toàn cho trẻ. `compose.py` (`write_kit`) chèn chúng ngay dưới `premise` trong mục Description của `.kit.md`. Dùng cho
+câu an toàn dưới một trò đùa trẻ có thể bắt chước, ví dụ chương 2:
+`"kit": { "notes": ["Cartoon gag: never tape your eyes open, this is just a cartoon. Blinking keeps eyes safe."] }`.
+
+### Tư thế riêng của kênh (`do`)
+
+Ngoài các tư thế của bộ khối (`act()` trong tools/blocky/kit.py), `kitchen.py` `stage_person` có thêm: `photo`,
+`look-hands`, `measure`, `crouch` (cúi rạp người núp: hông hạ, đùi ra trước, người gập trên gối, mặt vẫn ngẩng lên),
+`point-self` ("tớ á?": tay phải đặt lên ngực mình, tay trái buông).
 
 ### Diễn viên chồng lên nhau (`overlap.json`)
 
@@ -83,6 +99,8 @@ Bộ kiểm chữ an toàn cho trẻ cho phép "date" (Save the date); "dating" 
 | | `call-blur` | cùng ảnh nhưng mờ; ở cảnh gọi toàn màn hình thì camera lấy nét sâu (DOF) làm phòng nhoè |
 | school | `photo-light` / `flash-off` | đèn máy ảnh nháy; `flash-off`: đèn và mặt đèn máy ảnh cầm tay tắt hẳn, tiếng click |
 | bedroom | (biến thể `night`) | đèn đầy 500, nền 0,2: tối nhưng vẫn thấy mặt |
+| | (nằm ở `bedroom-bed-lie`) | nằm ngửa, đầu trên gối quay ra máy, chăn phẳng bo tròn phủ từ chân tới cổ (tay giấu dưới chăn) |
+| school | `bell` | chuông reo 1,5 s rồi búa dừng, chuông ngân tắt dần ~1 s (âm thanh và hình cùng nhịp) |
 
 Đồ cầm tay mới: `photo-print` (ảnh in ba đứa trẻ, quay ra camera khi `do` là `phone` hoặc `point`). `tape-eyes`
 là hai dải băng trong dán đúng mí mắt mọi cỡ tuổi (Toby 9–34, Pip), đầu băng màu vàng nằm trước tóc mái.
@@ -106,6 +124,8 @@ Mạch chương 1 không theo bản nháp bữa sáng + bảng luật của bộ
 dựng 3D). Ba lần chớp đến từ chính truyền thống sinh nhật: đèn flash máy ảnh của bố, pháo giấy của Pip, mẹ bảo
 "nhắm mắt ước đi". Kết: mắt Toby khô dần, sắp phải chớp, mở sang chương 2 "Tape my eyes open".
 
-Ghi chú âm thanh (18/12): mix hoàn chỉnh đi qua `loudness.sh ... -13.3 0.7` (true peak AAC dưới −1 dBTP), nên đo ra
-khoảng −14,9 LUFS, chừa chỗ cho giọng chủ repo lồng sau. Ba stem trong `stems/` dùng chung một hệ số (không cắt đỉnh),
+Ghi chú âm thanh (18/12): chương 1 giao qua `loudness.sh ... -13.3 0.7` và đo ra −14,9 LUFS (bộ giới hạn ăn mất
+phần tăng, 3 vòng không đủ). Từ chương 2, `make-blink.sh` dùng `tools/blink/loudness.py`: tăng + giới hạn đỉnh lặp
+tới khi mix nằm trong −14 ±0,2 LUFS, đo trên bản AAC 192k thử (true peak ≤ −1 dBTP), rồi đo lại mp4 giao
+(`--check`, báo nếu lệch quá ±0,5). Chương 1 không dựng lại. Ba stem trong `stems/` dùng chung một hệ số (không cắt đỉnh),
 nên tổng của chúng nhỏ hơn mix khoảng 6–7 dB; khi trộn với giọng thì kéo cả ba lên cùng một mức.

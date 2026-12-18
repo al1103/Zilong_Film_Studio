@@ -47,3 +47,40 @@ test('kid-safe words: "Save the date" is fine, "dating" is not', () => {
   assert.ok(!blink.UNSAFE.includes('date'));
   assert.ok(blink.UNSAFE.includes('dating'));
 });
+
+test('letter probe: a covered letter is not readable, even when letters.json said so', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'blink-probe-'));
+  const row = (occluded, heightPx = 50) => ({ inFrame: true, heightPx, occluded });
+  // chapter 3 shot 10: fully covered by an arm the whole shot, yet the old count said 1.96 s
+  const covered = { n: 10, id: 's10', start: 0, end: 2, preview: { inFrame: true, heightPx: 50 }, samples: 20,
+    visibleSec: 1.96, offscreenSec: 0, smallSec: 0, occludedSec: 2, maxHeightPx: 50, rows: Array(20).fill(row(1.0)) };
+  const half = { n: 11, id: 's11', start: 2, end: 4, preview: { inFrame: true, heightPx: 60 }, samples: 20,
+    visibleSec: 0, offscreenSec: 0, smallSec: 0, occludedSec: 0, maxHeightPx: 60,
+    rows: [...Array(10).fill(row(0.4)), ...Array(5).fill(row(0.6)), ...Array(5).fill(row(0, 30))] };
+  fs.writeFileSync(path.join(work, 'letters.json'), JSON.stringify({ minPx: 40, shots: [covered, half], visibleTotal: 1.96 }));
+  let r = spawnSync('python3', ['tools/blink/probe.py', work, '--min', '1.5'], { encoding: 'utf8' });
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stdout, /shot 10 s10 .*readable 0\.0 s/);
+  assert.match(r.stdout, /readable on screen 1\.00 s/);   // only the 10 samples <= 50 % covered and >= 40 px
+  // the full render's per-frame probes use the same rule
+  fs.mkdirSync(path.join(work, 'probe'));
+  const frames = [...Array(30).fill({ n: 10, id: 's10', letter: row(1.0) }), ...Array(30).fill({ n: 11, id: 's11', letter: row(0.2) })];
+  fs.writeFileSync(path.join(work, 'probe', 'render-0.json'), JSON.stringify({ fps: 30, step: 2, minPx: 40, frames }));
+  r = spawnSync('python3', ['tools/blink/probe.py', work, '--full'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(work, 'letters-full.json'), 'utf8')).visibleTotal, 2);
+  fs.rmSync(work, { recursive: true });
+});
+
+test('kit.notes: short description lines, checked like the script', () => {
+  const ok = { ...structuredClone(brief), kit: { notes: ['Cartoon gag: never tape your eyes. Blinking keeps eyes safe.'] } };
+  assert.deepEqual(blink.checkEpisode(ok), []);
+  const bad = (notes) => blink.checkEpisode({ ...structuredClone(brief), kit: { notes } });
+  assert.ok(bad('one string').some((e) => /kit\.notes/.test(e)));
+  assert.ok(bad(['x'.repeat(200)]).some((e) => /characters/.test(e)));
+  assert.ok(bad(['see https://example.com']).some((e) => /no links/.test(e)));
+  assert.ok(bad(['Do not be stupid.']).some((e) => /not kid-safe/.test(e)));
+});

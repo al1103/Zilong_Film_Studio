@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'blocky'))
 from kit import *  # noqa: E402,F401,F403
 HERE = os.path.dirname(os.path.abspath(__file__))   # kit exports its own HERE
 sys.path.insert(0, HERE)
+from probe import covered, readable  # noqa: E402
 from props import Particles, Props  # noqa: E402
 
 BIBLE = json.load(open(os.path.join(ROOT, 'shotcraft', 'blink-bible.json')))
@@ -471,7 +472,7 @@ def actor_pos(a, u):
     return p, yaw
 
 
-OWN_FACES = ('blink', 'strain', 'droop', 'shout', 'yawn')
+OWN_FACES = ('blink', 'strain', 'droop', 'shout', 'yawn', 'squint')
 
 
 def stage_person(P, a, t, u, phase, stoop=0.0):
@@ -492,6 +493,12 @@ def stage_person(P, a, t, u, phase, stoop=0.0):
         p = dict(arms=(55, 55), arm_out=(-12, -12), head=(26, 0))
     elif do == 'measure':  # "this small": flat hand held out at hip height, face clear
         p = dict(arms=(4, 55), arm_out=(0, 18), head=(8, 0))
+    elif do == 'crouch':   # ducking down: hips low, thighs forward, body bent over the knees, face still up
+        # the legs hang from the hips and turn with the lean: forward 75 deg in the world, feet stay on the floor
+        p = dict(drop=1.35, lean=40, legs=(115, 115), arms=(85, 85), arm_out=(-12, -12),
+                 head=(-28 + math.sin(t * 2.2) * 1.5, 0))
+    elif do == 'point-self':   # "me?": right hand flat on his own chest, left arm down
+        p = dict(arms=(2, 58), arm_out=(0, -40), head=(-4 + math.sin(t * 2.2) * 1.5, 0), lean=-2)
     else:
         p = act(do, t, phase, seat)
     bob = p.pop('bob', 0.0) * s
@@ -908,14 +915,14 @@ def probe_preview(S, W, I, G, cam, sc, shots, A, work, pick):
                 rows.append(probe_letter(sc, cam, W) or {'inFrame': False, 'heightPx': 0.0, 'occluded': 0.0})
             apply(S, W, I, G, cam, s, preview_time(s, A), A)
             prev = probe_letter(sc, cam, W) or {'inFrame': False, 'heightPx': 0.0, 'occluded': 0.0}
-            vis = [r['inFrame'] and r['heightPx'] >= LETTER_PX for r in rows]
             dt = (b - a) / n
+            # readable = in frame, >= 40 px AND at most half covered (probe.readable; covered letters used to count)
             letters.append({'n': i, 'id': s['id'], 'start': a, 'end': b, 'preview': prev, 'samples': n,
-                            'visibleSec': round(sum(vis) * dt, 2),
+                            'visibleSec': round(sum(readable(r, LETTER_PX) for r in rows) * dt, 2),
                             'offscreenSec': round(sum(not r['inFrame'] for r in rows) * dt, 2),
                             'smallSec': round(sum(r['inFrame'] and r['heightPx'] < LETTER_PX for r in rows) * dt, 2),
-                            'occludedSec': round(sum(r['inFrame'] and r['occluded'] >= 0.5 for r in rows) * dt, 2),
-                            'maxHeightPx': max(r['heightPx'] for r in rows)})
+                            'occludedSec': round(sum(covered(r, LETTER_PX) for r in rows) * dt, 2),
+                            'maxHeightPx': max(r['heightPx'] for r in rows), 'rows': rows})
         seen = {}
         for uu in (0.1, 0.5, 0.9):
             actors = apply(S, W, I, G, cam, s, a + uu * (b - a), A)

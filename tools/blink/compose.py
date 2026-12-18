@@ -163,6 +163,8 @@ def write_srt(tl, path):
 def write_kit(tl, base, thumbs):
     b = tl['brief']
     bl = b.get('blink', {})
+    # brief "kit": {"notes": [...]}: extra description lines, e.g. a safety line under a gag kids could copy
+    notes = ''.join(f'{n.strip()}\n\n' for n in (b.get('kit') or {}).get('notes', []))
     kit = f"""# {b['title']}
 
 ## Title
@@ -171,7 +173,7 @@ def write_kit(tl, base, thumbs):
 ## Description
 {b.get('premise', '')}
 
-3D block-style animation made in code in Blender. The family, the town and the story belong to this channel; it is not affiliated with or endorsed by Roblox.
+{notes}3D block-style animation made in code in Blender. The family, the town and the story belong to this channel; it is not affiliated with or endorsed by Roblox.
 
 Find the gold letters hidden in every chapter. Can you spell the secret word?
 

@@ -1,0 +1,1009 @@
+{
+  "name": "blink-ch9",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 9)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "ONION TEARS = OLDER?!",
+  "premise": "Chopping onions for Mom makes Toby's eyes water, and every teary blink makes him one year older.",
+  "blink": {
+    "chapter": 9,
+    "chapterTitle": "Onion tears",
+    "set": "kitchen",
+    "start": 29,
+    "letter": {
+      "char": "N",
+      "place": "counter-top"
+    },
+    "next": "Bubble trouble"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "pip",
+      "text": "Mom! Toby's eyes are *leaking*!",
+      "shots": [
+        {
+          "see": "Close on twenty-nine-year-old Toby in his glasses at the kitchen counter, a purple onion in his hand, chop-chop with both hands, two big tears rolling down",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "knit",
+              "face": "cry",
+              "hold": "onion"
+            }
+          ],
+          "id": "hook",
+          "sfx": [
+            {
+              "kind": "chop",
+              "at": 0.1
+            },
+            {
+              "kind": "chop",
+              "at": 0.45
+            },
+            {
+              "kind": "chop",
+              "at": 0.8
+            }
+          ]
+        },
+        {
+          "see": "Pip at the counter end points up at her big brother, eyes round",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "push",
+            "az": -110
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                -2.0,
+                2.9
+              ],
+              "do": "point",
+              "face": "shock",
+              "yaw": -150
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "drip",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "open",
+      "who": "toby",
+      "text": "No, it's the *onions*!",
+      "shots": [
+        {
+          "see": "Two-shot: Toby holds the onion out like it is to blame, cheeks wet; Pip giggles beside him",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift",
+            "az": -100,
+            "shift": [
+              1.3,
+              -0.2
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "phone",
+              "face": "sweat",
+              "hold": "onion",
+              "yaw": -75
+            },
+            {
+              "id": "pip",
+              "at": [
+                -2.0,
+                2.9
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "yaw": -140
+            }
+          ],
+          "sfx": [
+            "whoosh"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "first",
+      "who": "toby",
+      "text": "Don't blink... don't *blink*...",
+      "story": "proof",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Close on Toby chopping again, eyes huge and red, fighting the sting",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -80
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "knit",
+              "face": "strain",
+              "hold": "onion"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "chop",
+              "at": 0.15
+            },
+            {
+              "kind": "chop",
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "see": "Extreme close on Toby's watering eyes, a tear spills, the lids slam shut, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "xclose",
+            "move": "shake",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "knit",
+              "face": "strain",
+              "hold": "onion"
+            }
+          ],
+          "blink": {
+            "to": 30,
+            "at": 0.55
+          },
+          "sfx": [
+            {
+              "kind": "drip",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "first",
+      "who": "counter",
+      "text": "Age: *thirty*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 0
+          }
+        }
+      ]
+    },
+    {
+      "beat": "first",
+      "who": "toby",
+      "text": "Thirty! Why do I *love* vegetables now?",
+      "shots": [
+        {
+          "see": "Low angle from the counter top: thirty-year-old Toby towers over the lens, gazing up at the onion in his hand like it is a treasure",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -75
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "phone",
+              "face": "happy",
+              "hold": "onion",
+              "yaw": -95
+            }
+          ],
+          "compare": "counter",
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "more",
+      "who": "mom",
+      "text": "Great chopping! Only nine more *onions*!",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Mom at the stove holds up another purple onion by her face, beaming, the soup pan behind her",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "push",
+            "az": -75
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": [
+                -7.4,
+                3.6
+              ],
+              "do": "phone",
+              "face": "happy",
+              "hold": "onion",
+              "yaw": -75
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "more",
+      "who": "toby",
+      "text": "*Nine?!*",
+      "shots": [
+        {
+          "see": "Close on Toby, jaw dropped, glasses slipping",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -100
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "shock",
+              "face": "shock",
+              "hold": "onion"
+            }
+          ],
+          "sfx": [
+            "boing"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "sniff",
+      "who": "pip",
+      "text": "Smell this one! It's *super* strong!",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Two-shot: Pip stretches up on tiptoe and pushes an onion right under Toby's nose; he leans back",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -100,
+            "shift": [
+              1.3,
+              -0.2
+            ]
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                -2.0,
+                2.9
+              ],
+              "do": "phone",
+              "face": "sly",
+              "hold": "onion",
+              "yaw": -150
+            },
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "scared",
+              "yaw": -60
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.3
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby taking one tiny sniff: his eyes flood, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "still",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "cry"
+            }
+          ],
+          "blink": {
+            "to": 31,
+            "at": 0.55
+          },
+          "sfx": [
+            {
+              "kind": "sneeze",
+              "at": 0.25,
+              "gain": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "sniff",
+      "who": "counter",
+      "text": "Age: *thirty-one*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "fridge",
+      "who": "mom",
+      "text": "Psst! Cold onions don't make *tears*.",
+      "shots": [
+        {
+          "see": "Mom taps the side of her nose and points across the kitchen at the white fridge",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "drift",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": [
+                -7.4,
+                3.6
+              ],
+              "do": "point",
+              "face": "sly",
+              "yaw": -40
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "click",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "fridge",
+      "who": "toby",
+      "text": "Brr! Chill out, little *onions*!",
+      "shots": [
+        {
+          "see": "Low angle: thirty-one-year-old Toby at the white fridge, holding an onion up before it goes into the cold",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -55
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                3.6,
+                3.3
+              ],
+              "do": "phone",
+              "face": "happy",
+              "hold": "onion",
+              "yaw": -80
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "latch",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Wide: Toby shuts the fridge door; across the kitchen Mom stirs at the stove and Pip waits by the counter",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull",
+            "az": -95,
+            "shift": [
+              -4.5,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                3.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "happy",
+              "yaw": -120
+            },
+            {
+              "id": "mom",
+              "at": [
+                -7.4,
+                3.6
+              ],
+              "do": "knit",
+              "face": "happy",
+              "yaw": -60
+            },
+            {
+              "id": "pip",
+              "at": [
+                -2.0,
+                2.9
+              ],
+              "do": "stand",
+              "face": "happy",
+              "yaw": -90
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.15,
+              "gain": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cold",
+      "who": "toby",
+      "text": "No tears! I did it, *Mom*!",
+      "tone": "reward",
+      "shots": [
+        {
+          "see": "Close on Toby back at the counter chopping a cold onion, eyes dry, grinning",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -85
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "knit",
+              "face": "happy",
+              "hold": "onion"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "chop",
+              "at": 0.1
+            },
+            {
+              "kind": "chop",
+              "at": 0.35
+            },
+            {
+              "kind": "chop",
+              "at": 0.6
+            },
+            {
+              "kind": "sparkle",
+              "at": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "toby",
+      "text": "Mom? Why are *you* crying?",
+      "role": "twist",
+      "story": "human",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Two-shot: Toby turns from the counter; at the stove Mom has a hand at her eyes, tears on her cheeks",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -100,
+            "shift": [
+              -1.4,
+              0.15
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "shock",
+              "yaw": -125
+            },
+            {
+              "id": "mom",
+              "at": [
+                -7.4,
+                3.6
+              ],
+              "do": "cry",
+              "face": "cry",
+              "yaw": -70
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "drip",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "mom",
+      "text": "Not onion tears. You grew so *fast*.",
+      "shots": [
+        {
+          "see": "Close on Mom, wet eyes, a small proud smile",
+          "cam": {
+            "on": "mom",
+            "size": "close",
+            "move": "push",
+            "az": -75
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": [
+                -7.4,
+                3.6
+              ],
+              "do": "stand",
+              "face": "sad",
+              "yaw": -70
+            }
+          ]
+        },
+        {
+          "see": "Mid: Mom steps over and rests a hand on Toby's shoulder; he looks down at her, both faces to camera",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift",
+            "az": -95,
+            "shift": [
+              -1.3,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "sad",
+              "yaw": -110
+            },
+            {
+              "id": "mom",
+              "at": [
+                -7.2,
+                3.4
+              ],
+              "do": "hand-shoulder",
+              "face": "happy",
+              "yaw": -55
+            }
+          ],
+          "sfx": [
+            "cloth"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "toby",
+      "text": "Aw, Mom... now *I'm* crying.",
+      "shots": [
+        {
+          "see": "Close on Toby: his chin wobbles, happy tears well up behind his glasses, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "cry"
+            }
+          ],
+          "blink": {
+            "to": 32,
+            "at": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "hug",
+      "who": "counter",
+      "text": "Age: *thirty-two*.",
+      "tone": "reward",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "hug",
+      "who": "mom",
+      "text": "Thirty-two... and still my *boy*.",
+      "shots": [
+        {
+          "see": "Low angle by the counter: thirty-two-year-old Toby stands tall beside the giant cookie jar, which looks small next to him now",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -60
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -3.6,
+                3.4
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "yaw": -100
+            }
+          ],
+          "compare": "cookie-jar",
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "hug",
+      "who": "pip",
+      "text": "Group hug! Then *cookies*!",
+      "shots": [
+        {
+          "see": "Wide: the family laughs together at the counter, Pip hugging Toby's legs, Mom's hand on his arm",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": [
+                -7.4,
+                3.5
+              ],
+              "do": "hand-shoulder",
+              "face": "happy",
+              "yaw": -55
+            },
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "yaw": -95
+            },
+            {
+              "id": "pip",
+              "at": [
+                -4.1,
+                1.9
+              ],
+              "do": "hold-up",
+              "face": "happy",
+              "yaw": -90
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.3
+            }
+          ]
+        },
+        {
+          "see": "Close on the giant cookie jar: the lid lifts with a clink and a gold N glints on the glass",
+          "cam": {
+            "on": "counter-top",
+            "size": "prop",
+            "move": "push",
+            "az": -90
+          },
+          "letter": true,
+          "w": 1.8,
+          "sfx": [
+            {
+              "kind": "clink",
+              "at": 0.3
+            },
+            {
+              "kind": "sparkle",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "pip",
+      "text": "Toby! Let's blow *bubbles* outside!",
+      "shots": [
+        {
+          "see": "Two-shot: Pip holds up her pink bubble wand; a stream of bubbles drifts at Toby's face",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -100,
+            "shift": [
+              1.3,
+              -0.2
+            ]
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                -2.0,
+                2.9
+              ],
+              "do": "phone",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "yaw": -150
+            },
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "shock",
+              "yaw": -70
+            }
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "pip"
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.6
+            },
+            {
+              "kind": "pop",
+              "at": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "toby",
+      "text": "Bubbles?! Popping right by my *eyes*?",
+      "hold": 0.6,
+      "shots": [
+        {
+          "see": "Close on Toby, eyes wide behind his glasses as the first bubble pops near him",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "strain"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.4
+            }
+          ]
+        },
+        {
+          "see": "Extreme close on Toby's wide, worried eyes, the frame shakes; cut to black, the chapter 10 card",
+          "cam": {
+            "on": "toby",
+            "size": "xclose",
+            "move": "shake",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -4.6,
+                3.3
+              ],
+              "do": "stand",
+              "face": "strain"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 0,
+      "text": "ONION TEARS = +1 YEAR?!"
+    },
+    {
+      "line": 6,
+      "text": "NINE MORE ONIONS?!"
+    },
+    {
+      "line": 12,
+      "text": "NOT ONION TEARS..."
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}

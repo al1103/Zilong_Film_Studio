@@ -447,6 +447,9 @@ def build(places, bible):
     return W
 
 
+BELL_RING = 1.5   # seconds the school bell rings before the hammer stops (review: a 4 s bell was the loudest thing)
+
+
 def _pop(u, at, w=0.06):
     return max(0.0, 1.0 - abs(u - at) / w) if u >= at - w * 0.25 else 0.0
 
@@ -460,10 +463,13 @@ def animate(W, shot, u, t, actors):
     for o in W['photo_kit']:
         o.hide_render = not photo
     # bell: the hammer rattles against the dome, the dome buzzes
+    # for BELL_RING s, then the hammer rests and the dome rings out (audio.py Foley.bell: the same 1.5 s)
     if 'bell' in fx:
-        env = 0.5 + 0.5 * min(1.0, u * 8)
+        k = t - shot.get('start', t - u * 2.0)
+        on = k < BELL_RING
+        env = (0.5 + 0.5 * min(1.0, k / 0.4)) if on else 0.0
         W['bell_piv'].rotation_euler = (math.radians(28 * env * math.sin(t * 55)), 0, 0)
-        W['bell_dome'].rotation_euler = (math.radians(3 * math.sin(t * 90)), 0, 0)
+        W['bell_dome'].rotation_euler = (math.radians(3 * (1.0 if on else math.exp(-(k - BELL_RING) / 0.35)) * math.sin(t * 90)), 0, 0)
     else:
         W['bell_piv'].rotation_euler = (0, 0, 0)
         W['bell_dome'].rotation_euler = (0, 0, 0)

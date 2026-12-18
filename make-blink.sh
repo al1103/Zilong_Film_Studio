@@ -7,8 +7,9 @@
 #      the gold letter must read on screen >= 1.5 s (letters.json, else exit 1), close actors (overlap.json)
 #      -> stops here until the look is approved (video-reviewer + video-approver, or LOOK_APPROVED=1)
 #   3. full render "on twos" in BLINK_JOBS parallel Blender processes
-#   4. sound in code at -14 LUFS: ambience + foley + hard SFX, no music, no voice (owner 18/12: the owner dubs
-#      the voice from the .srt), stems/ beside it; captions, age ruler, BLINK!, kit, 3 thumbnails
+#   4. sound in code: ambience + foley + hard SFX, no music, no voice (owner 18/12: the owner dubs the voice
+#      from the .srt), stems/ beside it; -14 LUFS +-0.5, true peak <= -1 dBTP (tools/blink/loudness.py, checked
+#      again on the mp4); captions, age ruler, BLINK!, kit, 3 thumbnails
 #   Delivered: <name>-no-voice.mp4 + <name>.srt
 #   5. QA (tools/qa-video.mjs) and the YouTube policy check (tools/policy-check.mjs)
 # Defaults: opuscraft.config.json "blocky" (samples, step, jobs; res under blocky.blink) and "blink".
@@ -56,8 +57,10 @@ for p in "${pids[@]}"; do wait "$p"; done
 python3 tools/blink/probe.py "$WORK" --full   # report only: the letter and overlaps over every rendered frame
 
 python3 tools/blink/audio.py "$WORK/tl.json" "$WORK/mix.wav" --stems "$OUT/stems"
-bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav" -13.3 0.7   # aim -14, the limiter takes ~1.5 dB back; SFX transients keep the AAC true peak <= -1 dBTP
+# -14 LUFS +-0.2 and true peak <= -1 dBTP measured on an AAC test encode (gain + limiter passes until it lands)
+python3 tools/blink/loudness.py "$WORK/mix.wav" "$WORK/mix14.wav" --target -14 --tp -1.0
 python3 tools/blink/compose.py "$WORK/tl.json" "$WORK/frames" "$WORK/mix14.wav" "$OUT" --step "$STEP"
+python3 tools/blink/loudness.py --check "$OUT/$NAME-no-voice.mp4" --target -14 --tp -1.0 || echo "[make-blink] loudness off: see the line above"
 node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$NAME-no-voice.mp4" | tee "$OUT/qa.txt"
 FACTS="${BRIEF%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=
 node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "$OUT/$NAME.policy.md" "$OUT/$NAME"

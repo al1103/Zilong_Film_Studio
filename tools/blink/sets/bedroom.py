@@ -11,8 +11,8 @@ frame (shared meshes, so faces and age pieces follow). A round rug in the
 middle, a star nightlight by the bed, a little rocking chair by the window for when he is old.
 
 Data: shotcraft/blink-sets/bedroom.json (places, placeZ, lowZ, world + the "night" variant, setfx).
-Someone at bedroom-bed-lie with do "sleep-lean" (or setfx "lie") is laid down on his side in the lower bunk,
-facing the camera, under a quilt; the camera target is moved to his head.
+Someone at bedroom-bed-lie with do "sleep-lean" (or setfx "lie") is laid down on his back in the lower bunk,
+head on the pillow turned to the camera, the quilt flat over him; the camera target is moved to his head.
 """
 import math
 
@@ -25,6 +25,8 @@ OFF = (0, 0, -50)
 MATTRESS = 1.55        # lower bunk quilt top = the engine's SEAT_Z
 HEAD_X = -7.75         # where a lying head ends (pillow end of the lower bunk)
 LIE_Y = 4.45
+PILLOW = 0.3           # pillow under a lying head (squashed)
+COVER_Y = (2.6, 6.0)   # the lying quilt spans the lower bunk front to back and hangs over its front edge
 MIRROR_Y, MIRROR_Z = (-4.8, -1.6), (0.5, 6.9)   # the mirror opening in the left wall
 MIRROR_X = -8.4        # the reflecting plane = the left wall's inner face
 REFLECT = Matrix(((-1, 0, 0, 2 * MIRROR_X), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))
@@ -453,7 +455,10 @@ def build(places, bible):
     W['rocker'] = [bpy.data.objects[k] for k in set(bpy.data.objects.keys()) - before]
 
     # ------------------------------------------------ lying in bed: the quilt that covers him, and the moth
-    W['cover'] = box('bedroom_cover', (1, 1, 1), OFF, W['quilt_m'], bevel=0.12)
+    W['cover'] = box('bedroom_cover', (1, 1, 1), OFF, W['quilt_m'], bevel=0.3)   # soft rounded edges (scaled per sleeper)
+    W['cover'].modifiers['bevel'].segments = 5
+    for f in W['cover'].data.polygons:
+        f.use_smooth = True
     W['cover_stars'] = _star('bedroom_coverstar', OFF, 0.35, starq)
     mothm = mat('bedroom_moth', (0.78, 0.72, 0.62), 0.8, emit=0.15)
     W['moth'] = box('bedroom_moth', (0.12, 0.12, 0.3), OFF, mothm, bevel=0.04)
@@ -476,39 +481,50 @@ def _is_night():
 
 
 def _lay_down(W, aid, a):
-    """Lay the actor on his side in the lower bunk, face to the camera, under the quilt."""
+    """Lay the actor on his back in the lower bunk, head on the pillow turned to the camera, the quilt flat over
+    him up to the collar. (On his side a block body is 4 units tall and the quilt over it stood like a plank,
+    review ch3 18/12.) The arms are tucked under the quilt (hidden: shoulder to shoulder he is wider than the bunk)."""
     root = bpy.data.objects.get(f'{aid}_root')
     if root is None:
         return
     s = a[1]
-    # local x (face) -> -y, local y -> +z, local z (head) -> -x
-    root.rotation_euler = Matrix(((0, 0, -1), (-1, 0, 0), (0, 1, 0))).to_euler()
     length = 5.35 * s
     fx = HEAD_X + length
-    z = MATTRESS + 1.9 * s
-    root.location = (fx, LIE_Y, z)
-    for k in ('hips',):
-        o = bpy.data.objects.get(f'{aid}_{k}')
-        if o is not None:
-            o.rotation_euler = (0, 0, 0)
+    # back on the mattress, head end raised by the pillow: local x (face) -> up, local z (head) -> -x, tilted
+    rise = PILLOW + 0.625 * s - 0.5 * s            # head centre over the body line at the pillow
+    tilt = math.atan2(rise, 4.0 * s)
+    M = Matrix.Rotation(tilt, 3, 'Y') @ Matrix(((0, 0, -1), (0, 1, 0), (1, 0, 0)))
+    root.rotation_euler = M.to_euler()
+    root.location = (fx, LIE_Y, MATTRESS + 0.5 * s)
+    o = bpy.data.objects.get(f'{aid}_hips')
+    if o is not None:
+        o.rotation_euler = (0, 0, 0)
     for side in ('l', 'r'):
         leg = bpy.data.objects.get(f'{aid}_hip_{side}')
         if leg is not None:
             leg.rotation_euler = (0, 0, 0)
+        arm = bpy.data.objects.get(f'{aid}_sh_{side}')
+        if arm is not None:
+            for c in _descendants(arm):
+                c.hide_render = True
     neck = bpy.data.objects.get(f'{aid}_neck')
     if neck is not None:
-        neck.rotation_euler = (math.radians(6), 0, 0)
+        neck.rotation_euler = (0, math.radians(-4), math.radians(-90))   # face turned to the open side (-y)
     bpy.context.view_layer.update()
     head = bpy.data.objects[f'{aid}_head'].matrix_world.translation.copy()
-    # pillow under the cheek
-    W['pillow'].scale = (1, 1, max(1.0, (head.z - 0.62 * s - MATTRESS) / 0.5))
-    W['pillow'].location.z = MATTRESS + (head.z - 0.62 * s - MATTRESS) / 2
-    # quilt lump from the feet to the chest
-    x0, x1 = fx + 0.25, fx - 2.9 * s
-    W['cover'].location = ((x0 + x1) / 2, LIE_Y - 0.05, MATTRESS + (2.05 * s + 1.9 * s) / 2)
-    W['cover'].scale = (abs(x0 - x1), 1.25 * s, 2.05 * s + 1.9 * s)
-    for j, st in enumerate(W['cover_stars']):
-        st.location = ((x0 + x1) / 2 + 0.4, LIE_Y - 0.67 * s - 0.05, MATTRESS + 2.0 * s)
+    # a thin pillow under the back of the head
+    top = max(MATTRESS + 0.15, head.z - 0.625 * s)
+    W['pillow'].scale = (1, 1, (top - MATTRESS) / 0.5)
+    W['pillow'].location.z = (MATTRESS + top) / 2
+    # the quilt lies flat over him from the feet to the collar, bunk wide, rounded edges
+    x0, x1 = fx + 0.3, fx - 3.85 * s
+    thick = 1.0 * s + 0.35
+    W['cover'].rotation_euler = (0, tilt, 0)
+    xc, rise_at = (x0 + x1) / 2, lambda x: (fx - x) * math.tan(tilt)   # the body line climbs toward the pillow
+    W['cover'].location = (xc, (COVER_Y[0] + COVER_Y[1]) / 2, MATTRESS + thick / 2 + rise_at(xc))
+    W['cover'].scale = (abs(x0 - x1), COVER_Y[1] - COVER_Y[0], thick)
+    for j, st in enumerate(W['cover_stars']):   # the quilt's star on its front, under his hip
+        st.location = (fx - 2.0 * s, COVER_Y[0] - 0.05, MATTRESS + thick * 0.55 + rise_at(fx - 2.0 * s))
     # the camera follows his face: base just behind the head, "head" a little above it
     a[0] = Vector((head.x + 1.1 * s, head.y, 0.0))
     a[2] = Vector((head.x, head.y, head.z + 0.8 * s))

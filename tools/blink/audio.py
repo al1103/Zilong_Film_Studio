@@ -551,19 +551,26 @@ class Foley(blocky.Kit):
         out[:len(tail)] += tail
         return out
 
-    def bell(self, d):
-        """The school's electric bell (school.py "bell"): the hammer hits the dome ~17 times a second for the whole shot."""
-        out = np.zeros(int((d + 0.6) * SR))
+    def bell(self, d, ring=1.5):
+        """The school's electric bell (school.py "bell"): the hammer hits the dome ~17 times a second for `ring` s
+        (review 18/12: a bell over the whole 4 s shot was ~-8.5 LUFS short-term, the loudest thing in chapter 4),
+        then it stops and the dome rings out (~1 s)."""
+        ring = min(d, ring)
+        out = np.zeros(int((ring + 1.3) * SR))
         t = t_axis(0.35)
         f0 = self.rng.uniform(1150, 1300)
-        strike = sum(np.sin(2 * np.pi * f0 * r * t) * g * np.exp(-t * (7 + 9 * k)) for k, (r, g) in enumerate(((1, 1.0), (2.32, 0.5), (4.1, 0.3), (5.9, 0.15))))
+        parts = ((1, 1.0), (2.32, 0.5), (4.1, 0.3), (5.9, 0.15))
+        strike = sum(np.sin(2 * np.pi * f0 * r * t) * g * np.exp(-t * (7 + 9 * k)) for k, (r, g) in enumerate(parts))
         strike += band(self.noise(0.35), lo=2000, hi=7000) * env(len(t), 0.0002, 0.002) * 0.5
         strike = edge(strike, 0.0003, 0.02)
         at = 0.0
-        while at < d:
-            g = 0.5 + 0.5 * min(1.0, at / d * 8)
+        while at < ring:
+            g = 0.5 + 0.5 * min(1.0, at / 0.4)
             add(out, at, strike, g * self.rng.uniform(0.85, 1.0))
             at += 1 / 17.5 * self.rng.uniform(0.97, 1.03)
+        tt = t_axis(1.2)   # the dome rings on after the last hit, the high partials die first
+        tail = sum(np.sin(2 * np.pi * f0 * r * tt) * g * np.exp(-tt * (3.5 + 5 * k)) for k, (r, g) in enumerate(parts))
+        add(out, at, edge(tail, 0.002, 0.05), 0.45)
         return edge(band(out, hi=6000), 0.002, 0.05)
 
     def sneeze(self, scale=1.0):
@@ -838,7 +845,7 @@ def story_events(tl):
         held = {x.get('hold') for x in acts if x.get('hold')}
         # --- school
         if 'bell' in fx:
-            ev.append((a, 'sfx', ('bell', d), 0.4))
+            ev.append((a, 'sfx', ('bell', d), 0.25))
         if 'chalk-write' in fx:
             ev.append((a, 'foley', ('chalk_write', d), 0.5))
         if kind == 'chalk':   # the chalk snaps and its dust bursts (props.py burst from 20% of the shot)

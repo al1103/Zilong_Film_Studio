@@ -34,6 +34,7 @@ export const DEFAULTS = {
   wordsPerSecond: 2.2, pause: 0.9, sentencePause: 0.3, lead: 0.1, tail: 0.8, blinkHold: 1.0, cardTime: 2.2,
   chapterDuration: [45, 90], firstTrigger: 15, firstMinuteTriggers: 3, followShots: 3,
   shotAvg: [2.0, 4.0], shotHardMax: 5.5, letterMin: 1.5, blinkTime: 0.35, captionWords: [1, 5],
+  kitNotes: [3, 160],
 };
 // romance stays out ("girlfriend", "boyfriend", "dating"); plain "date" is allowed (a calendar date, picture-day date)
 export const UNSAFE = ['kill', 'dead', 'die', 'blood', 'gun', 'knife', 'stupid', 'idiot', 'shut up', 'hate you', 'fat', 'girlfriend', 'boyfriend', 'dating'];
@@ -224,8 +225,21 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
   if (tl.duration < lo || tl.duration > hi) errors.push(`chapter runs ${tl.duration.toFixed(1)} s, needs ${lo}-${hi} s`);
   if (!brief.hook || tokens(brief.hook).length > 5) errors.push('hook (frame-0 card) needs 1-5 words');
 
+  // kit.notes: extra lines for the YouTube description (compose.py write_kit), e.g. a safety line under a gag
+  const notes = brief.kit?.notes;
+  if (brief.kit != null && (typeof brief.kit !== 'object' || Array.isArray(brief.kit))) errors.push('kit must be an object, e.g. {"notes": ["..."]}');
+  else if (notes != null) {
+    if (!Array.isArray(notes) || notes.length > cfg.kitNotes[0]) errors.push(`kit.notes must be a list of at most ${cfg.kitNotes[0]} short lines`);
+    else notes.forEach((n, i) => {
+      if (typeof n !== 'string' || !n.trim()) errors.push(`kit.notes[${i}] must be a non-empty string`);
+      else if (n.length > cfg.kitNotes[1]) errors.push(`kit.notes[${i}] has ${n.length} characters (max ${cfg.kitNotes[1]})`);
+      else if (/\n|https?:|www\./i.test(n)) errors.push(`kit.notes[${i}]: one line, no links`);
+    });
+  }
+
   // words
-  const allText = lowerEn(brief.lines.map((l) => plain(l.text)).join(' ') + ' ' + (brief.title || '') + ' ' + (brief.hook || ''));
+  const kitText = Array.isArray(notes) ? notes.filter((n) => typeof n === 'string').join(' ') : '';
+  const allText = lowerEn(brief.lines.map((l) => plain(l.text)).join(' ') + ' ' + (brief.title || '') + ' ' + (brief.hook || '') + ' ' + kitText);
   brief.lines.forEach((l, i) => {
     if (!speakers.includes(l.who)) errors.push(`line ${i + 1}: "who" must be one of ${speakers.join(', ')}`);
     if (/\d/.test(l.text)) errors.push(`line ${i + 1}: write numbers as words so the timing is right`);
