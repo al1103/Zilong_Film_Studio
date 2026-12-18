@@ -15,6 +15,10 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   viết sẵn prompt để chủ repo dán vào app vẽ, chờ họ gửi ảnh về rồi mới render. Không render
   bằng hình thay thế vẽ bằng code. Với nhân vật rối giấy, chạy
   `python3 tools/comic-history/sheets.py <brief> <thư mục>` không có key để lấy `prompts.json`.
+  **Ngoại lệ kênh lịch sử (chủ repo 18/12, chọn "2D phẳng"):** nhân vật lịch sử được tự vẽ bằng code,
+  kiểu 2D phẳng khớp bản đồ màu phẳng (`tools/comic-history/flatcast.py`, `comic.characters: "flat"`,
+  mặc định trong `opuscraft.config.json`). Tờ nhân vật chủ repo tự vẽ (`PUPPET_SHEETS`) vẫn được ưu tiên.
+  Không vẽ mặt người thật, cờ hay biểu tượng chính trị; nhân vật là lính/dân chung chung theo phe.
 - **Kể cuốn hút nhất, tò mò từ khung đầu, hình đẹp nhất** cho mọi video (chủ repo 17/12): mở bằng câu hỏi
   hoặc kết quả, leo thang, twist mạnh, khung cuối khớp khung đầu. Chi tiết docs/retention-rules.md.
 - **Gợi ý nâng cấp: con gợi ý đề xuất, con chính tự quyết** (chủ repo 17/12 và 18/12: "sau sẽ là 1 con gợi ý nâng cấp
@@ -24,6 +28,8 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   đã chọn gì. Mục cần ảnh mới vẫn gửi prompt trước.
 - **Video 100 ngày: 5 nâng cấp mặc định (18/12):** tiếng bước chân theo ngày, đồng hồ 11:00 đếm ngược, chia đôi màn
   hình ở đoạn kết, hạt sáng vàng vào ngực, trời đổi theo tiến độ. Tắt từng cái bằng `habit.upgrades`. Chi tiết docs/habit.md.
+  Con chính tự chọn thêm 3 cái từ con gợi ý (18/12): hơi thở theo ngày (`breath`), ngắt nhạc một phách trước ngày 100
+  (`drop`), bóng mờ ngày 1 đi sau nhân vật ngày 100 (`ghost`).
 - **Không bao giờ để API key trong chat, trong repo hay trong log.** Key chỉ đọc từ biến môi
   trường hoặc secret của repo. Không xin key qua chat.
 
@@ -161,6 +167,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   của chủ repo, camera chuyển động mỗi shot, mở bằng tim ngày 100 rồi tua về ngày 1, một cú máy liền xuyên vào
   cơ thể, màu xám lạnh sang vàng ấm, tiếng tim theo ngày, khung cuối khớp khung đầu + câu hỏi. Chi tiết docs/habit.md.
   Code: `tools/comic-history/walker3d.py` (Blender) + `walker3dsprite.py`, `make-habit.sh` tự dựng; QA `checkCamera`.
+  Dáng `gait` run/climb và cảnh cầu thang (18/12, video hằng ngày): `jogging-100-days`, `stairs-100-days`.
 - **Mạch truyện (17/12, chủ repo "Thêm mục chấm truyện"):** Short challenge/habit qua QA mục `arc` (`checkArc`): nhân vật vật lộn ≥2 lần với một lúc suýt bỏ từ 35%, twist 55–78%, câu cuối lặp từ của hook, mỗi chuỗi cảnh bên trong đi sau cảnh walker (≤3 liền). Viết beat list, gửi chủ repo duyệt mạch kể trước khi render 3D. Mẫu: `examples/comic-history/body-change-100-days.json`.
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ

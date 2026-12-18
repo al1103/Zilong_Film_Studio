@@ -60,6 +60,10 @@ BAND = (235, 64, 64)
 CYAN, RED, GOLD = (90, 220, 255), (240, 70, 80), (255, 196, 40)
 GREY_HAIR = (205, 205, 210)
 CYCLE = 1.05                                    # seconds per stride (two steps)
+CYCLES = {'walk': CYCLE, 'run': 0.75, 'climb': 1.2}   # jogging ~160 steps/min, stairs ~100
+# stairs under a climbing walker, in figure heights (walker3dsprite sets them from the 3D sprites):
+# step k's top at height rise*k, its tread from riser - tread + tread*k to riser + tread*k, at phase 0
+STAIRS = dict(tread=0.15, rise=0.09, riser=0.272, sx=1.0, sy=0.0)
 
 P = dict(head=0.078, neck=0.035, torso=0.29, thigh=0.25, shin=0.24, foot=0.12, heel=0.03,
          uarm=0.17, farm=0.16, leg_w=0.072, arm_w=0.056, torso_w=0.135, hip_w=0.15)
@@ -126,8 +130,12 @@ def gait(phase, mood='steady', walk=True):
     return {'hip': hip, 'shoulder': shoulder, 'head': head, 'legs': legs, 'arms': arms, 'mood': mood}
 
 
-def stride_length(mood='steady'):
+def stride_length(mood='steady', gait_name='walk'):
     """How far the ground moves in one stride, in figure heights, so a stance foot stays put."""
+    if gait_name == 'climb':
+        return 2 * STAIRS['tread'] * STAIRS['sx']
+    if gait_name == 'run':
+        return 2.0 * stride_length(mood)
     m = MOODS.get(mood, MOODS['steady'])
     _, front, _, _ = _leg(m['stride'], 4, 0)
     _, back, _, _ = _leg(-m['stride'], 4, 0)
@@ -144,7 +152,7 @@ def _capsule(d, pts, width, fill):
 FEET_HF, FEET_X = 1.6, 0.40   # shoe close-up: figure height (frame heights) and x (frame widths)
 
 
-def walker(out, x, y, hf, phase, mood='steady', walk=True, xray=False, hair=None, flip=False, alpha=1.0, sweat_t=0.0):
+def walker(out, x, y, hf, phase, mood='steady', walk=True, xray=False, hair=None, flip=False, alpha=1.0, sweat_t=0.0, **kw):
     """Draw the walker onto out (RGBA) with the ground point under the hip at (x, y)
     and a height of hf pixels. Returns frame points for labels."""
     g = gait(phase, mood, walk)
@@ -391,6 +399,8 @@ class Scenes:
         names = sky if isinstance(sky, list) else [sky]
         if rain and not isinstance(sky, list):
             names = ['rain']
+        gname = p.get('gait', 'walk')
+        cyc = CYCLES.get(gname, CYCLE)
         hf = hf or 0.34 * H
         foot_y = foot_y or 0.69 * H
         wx = walker_x if walker_x is not None else 0.46 * W
@@ -404,15 +414,27 @@ class Scenes:
             s2 = self._sky(names[1]).copy()
             s2.putalpha(int(255 * u))
             out.alpha_composite(s2)
-        speed = stride_length(mood) * hf / CYCLE if walk else 0.0
+        speed = stride_length(mood, gname) * hf / cyc if walk else 0.0
         dist = speed * t
         city = self._skyline(names[-1] if u > 0.5 else names[0], horizon)
         off = int(dist * 0.12) % city.width
-        out.alpha_composite(city, (-off, 0))
-        out.alpha_composite(city, (city.width - off, 0))
+        rise = int(min(0.12 * H, dist * 0.04)) if gname == 'climb' else 0   # the city sinks as we climb
+        out.alpha_composite(city, (-off, rise))
+        out.alpha_composite(city, (city.width - off, rise))
         d = ImageDraw.Draw(out)
         night = names[-1 if u > 0.5 else 0] != 'day'
         lamps_on = night and (len(names) == 1 or u > 0.6)
+        if gname == 'climb':
+            self.stairs(out, t, hf, foot_y, wx, night, walk, cyc)
+            if p.get('dim'):
+                out.alpha_composite(Image.new('RGBA', (W, H), (8, 8, 18, int(255 * float(p['dim'])))))
+                return {}
+            phase = (t / cyc) if walk else 0.0
+            self.ghost(out, t, p, wx, foot_y, hf, walk, gname, cyc)
+            marks = walker(out, wx, foot_y, hf, phase, mood, walk, hair=p.get('hair'), sweat_t=t, gait=gname)
+            if rain:
+                self.rain(out, t, foot_y)
+            return marks
         pave_top = int(foot_y - 0.07 * hf)
         pave = (58, 58, 74) if night else (150, 150, 160)
         road = (30, 30, 42) if night else (90, 90, 100)
@@ -446,11 +468,72 @@ class Scenes:
         sh = Image.new('RGBA', (int(hf * 0.7), int(hf * 0.09)), (0, 0, 0, 0))
         ImageDraw.Draw(sh).ellipse((0, 0, sh.width - 1, sh.height - 1), fill=(0, 0, 0, 110))
         out.alpha_composite(sh, (int(wx - sh.width / 2), int(foot_y - sh.height / 2 + 4)))
-        phase = (t / CYCLE) if walk else 0.0
-        marks = walker(out, wx, foot_y, hf, phase, mood, walk, hair=p.get('hair'), sweat_t=t)
+        phase = (t / cyc) if walk else 0.0
+        self.ghost(out, t, p, wx, foot_y, hf, walk, gname, cyc)
+        marks = walker(out, wx, foot_y, hf, phase, mood, walk, hair=p.get('hair'), sweat_t=t, gait=gname)
         if rain:
             self.rain(out, t, foot_y)
         return marks
+
+    def ghost(self, out, t, p, wx, foot_y, hf, walk, gname, cyc):
+        """Day 1 as a faint ghost a step behind the day-100 walker (p["ghost"], habit upgrade
+        "ghost"): the same street, the old tired pace beside the new one."""
+        if not p.get('ghost'):
+            return
+        dx = 0.2 * W
+        gy = foot_y
+        if gname == 'climb':                       # a step lower down the same flight
+            gy += dx * STAIRS['rise'] / STAIRS['tread'] * STAIRS['sx']
+        phase = (t / cyc + 0.37) if walk else 0.0
+        walker(out, wx - dx, gy, hf, phase, 'tired', walk, alpha=0.36, sweat_t=t, gait=gname)
+
+    def stairs(self, out, t, hf, foot_y, wx, night, walk=True, cyc=1.2):
+        """Outdoor concrete steps going up to the right, moving back and down under the climber's
+        planted feet (STAIRS from the 3D sprites), with a rail and a soft top face for the 3/4 view."""
+        S = STAIRS
+        k_px = hf * getattr(walker, 'scale_k', 1.0)
+        ph = ((t / cyc) % 1.0) if walk else 0.0   # one cycle = two treads, so the flight repeats seamlessly
+        sx, sy = S['sx'], S['sy']
+
+        def P(x, z):
+            return (wx + x * k_px * sx, foot_y - z * k_px + x * k_px * sy)
+        top = (120, 118, 134) if night else (222, 214, 200)
+        face = (70, 68, 84) if night else (168, 158, 146)
+        nose = (150, 148, 166) if night else (246, 240, 228)
+        side = (48, 46, 60) if night else (128, 120, 112)
+        depth = 0.075 * k_px                     # the visible top face of each tread (3/4 view)
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        ks = range(-16, 17)
+        # the mass under the flight, then each step: riser, tread top, lit nose
+        poly = []
+        for k in ks:
+            z = S['rise'] * k - 2 * S['rise'] * ph
+            x0 = S['riser'] - S['tread'] + S['tread'] * k - 2 * S['tread'] * ph
+            poly += [P(x0, z), P(x0 + S['tread'], z)]
+        poly += [(poly[-1][0], H + 10), (poly[0][0], H + 10)]
+        d.polygon(poly, fill=side)
+        for k in ks:
+            z = S['rise'] * k - 2 * S['rise'] * ph
+            x0 = S['riser'] - S['tread'] + S['tread'] * k - 2 * S['tread'] * ph
+            a, b = P(x0, z), P(x0 + S['tread'], z)
+            c = P(x0 + S['tread'], z + S['rise'])
+            d.polygon([(b[0], b[1] + depth * 0.45), (c[0], c[1] + depth * 0.45), (c[0], c[1] - depth * 0.55),
+                       (b[0], b[1] - depth * 0.55)], fill=face)
+            d.polygon([(a[0], a[1] - depth * 0.55), (b[0], b[1] - depth * 0.55), (b[0], b[1] + depth * 0.45),
+                       (a[0], a[1] + depth * 0.45)], fill=top)
+            d.line([(a[0], a[1] + depth * 0.45), (b[0], b[1] + depth * 0.45)], fill=nose, width=max(3, int(0.012 * k_px)))
+        # handrail on the far side: posts every two steps, a rail parallel to the flight
+        rail_h = 0.55
+        for k in range(-16, 17, 2):
+            z = S['rise'] * k - 2 * S['rise'] * ph
+            x0 = S['riser'] - S['tread'] * 0.5 + S['tread'] * k - 2 * S['tread'] * ph
+            p0, p1 = P(x0, z), P(x0, z + rail_h)
+            d.line([(p0[0], p0[1] - depth * 0.5), (p1[0], p1[1] - depth * 0.5)], fill=(60, 64, 80), width=max(6, int(0.02 * k_px)))
+        ra = P(-3.0, -3.0 * S['rise'] / S['tread'] + rail_h)
+        rb = P(3.0, 3.0 * S['rise'] / S['tread'] + rail_h)
+        d.line([(ra[0], ra[1] - depth * 0.5), (rb[0], rb[1] - depth * 0.5)], fill=(60, 64, 80), width=max(10, int(0.03 * k_px)))
+        out.alpha_composite(layer)
 
     def rain(self, out, t, ground):
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -479,6 +562,8 @@ class Scenes:
         p = dict(p)
         p.setdefault('sky', 'night')
         self.street(out, t, lt, p, hf=hf, foot_y=foot_y, walker_x=FEET_X * W)
+        if p.get('gait', 'walk') != 'walk':
+            return {}
         # a puff of dust on each heel strike: the near foot at phase .25, the far one at .75
         ph = (t / CYCLE) % 1
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -650,12 +735,13 @@ class Scenes:
     # ---------------------------------------------------------- split
     def split(self, out, t, lt, p):
         left = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        gname = p.get('gait', 'walk')
         prog = 'sky_f' in p                       # sky by progress: day-1 morning against the day-100 sunset
-        self.street(left, t, lt, {'mood': 'tired', 'sky_f': 0.0} if prog else {'mood': 'tired', 'rain': True},
-                    walker_x=0.25 * W, hf=0.30 * H)
+        self.street(left, t, lt, {'mood': 'tired', 'sky_f': 0.0, 'gait': gname} if prog
+                    else {'mood': 'tired', 'rain': True, 'gait': gname}, walker_x=0.25 * W, hf=0.30 * H)
         right = Image.new('RGBA', (W, H), (0, 0, 0, 255))
-        self.street(right, t, lt, {'mood': 'strong', 'sky_f': 1.0} if prog else {'mood': 'strong', 'sky': 'dusk'},
-                    walker_x=0.73 * W, hf=0.30 * H)
+        self.street(right, t, lt, {'mood': 'strong', 'sky_f': 1.0, 'gait': gname} if prog
+                    else {'mood': 'strong', 'sky': 'dusk', 'gait': gname}, walker_x=0.73 * W, hf=0.30 * H)
         g = ImageOps.grayscale(left.convert('RGB')).convert('RGBA')
         left = Image.blend(left, g, 0.55)
         u = ease(lt / 0.35)

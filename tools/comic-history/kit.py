@@ -192,9 +192,10 @@ def music_info(brief, timeline):
     pub = brief.get('publish', {}).get('music')
     if isinstance(pub, dict) and pub.get('source'):
         return {k: pub[k] for k in ('source', 'licence', 'credit', 'variant') if k in pub}
-    if timeline.get('music'):
+    if isinstance(timeline.get('music'), dict):          # habit.py writes {source, variant}
         return dict(timeline['music'])
-    score = brief.get('comic', {}).get('music', 'march')
+    # comic-history timelines keep the score's name there ("march", "mystery", ...)
+    score = timeline.get('music') if isinstance(timeline.get('music'), str) else brief.get('comic', {}).get('music', 'march')
     return {'source': 'original, made in code (tools/comic-history/audio.py)', 'variant': score}
 
 

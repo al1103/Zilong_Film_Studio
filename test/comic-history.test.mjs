@@ -79,7 +79,7 @@ test('kit.py writes captions, the kit text and three thumbnails', { skip: spawnS
     const brief = { name: 'test', title: 'Six minutes at Midway', beats: [{ role: 'hook', narration: 'Six minutes.' }, { role: 'twist' }, { role: 'payoff' }],
       comic: { sides: { A: { name: 'United States' }, B: { name: 'Japan' } } },
       publish: { thumbnails: [{ text: '4 carriers vs 3' }, { text: 'Six minutes at Midway', at: 1 }] } };
-    const timeline = { beats: [0.25, 1, 2], end: 3, captions: [[0.25, 1.2, 'Six minutes.'], [1.2, 2.5, 'That is all it took.']] };
+    const timeline = { beats: [0.25, 1, 2], end: 3, music: 'mystery', captions: [[0.25, 1.2, 'Six minutes.'], [1.2, 2.5, 'That is all it took.']] };
     writeFileSync(path.join(tmp, 'b.json'), JSON.stringify(brief));
     writeFileSync(path.join(tmp, 't.json'), JSON.stringify(timeline));
     const run = spawnSync('python3', ['tools/comic-history/kit.py', path.join(tmp, 'b.json'), path.join(tmp, 't.json'), video], { encoding: 'utf8' });
@@ -91,6 +91,8 @@ test('kit.py writes captions, the kit text and three thumbnails', { skip: spawnS
     assert.match(srt, /^1\n00:00:00,250 --> 00:00:01,200\nSix minutes\.\n/);
     const kit = readFileSync(path.join(tmp, 'film.kit.md'), 'utf8');
     assert.match(kit, /## Tags\ntest, history, battle, map, shorts, united states, japan/);
+    // a comic timeline keeps the score's name as a string (18/12: kit.py crashed on it)
+    assert.match(kit, /Music and sound: original, made in code \(tools\/comic-history\/audio\.py\) \(mystery\)/);
     for (const n of [1, 2, 3]) assert.ok(readdirSync(tmp).includes(`film-thumb-${n}.png`));
   } finally {
     rmSync(tmp, { recursive: true, force: true });

@@ -29,9 +29,10 @@ export const CATALOG = [
     used: (b) => shotsOf(b).slice(-5, -1).some((s) => s.scene === 'split') },
   { id: 'spark', name: 'Hạt sáng vàng từ bước chân vào ngực', gain: 'nối cảnh ngoài và trong thành một ý', cost: 'free', built: true, used: builtIn('spark') },
   { id: 'sky', name: 'Trời đổi theo tiến độ', gain: 'sáng sớm ngày 1 đến hoàng hôn vàng ngày 100, màu tự kể chuyện', cost: 'free', built: true, used: builtIn('sky') },
-  { id: 'breath', name: 'Hơi thở theo ngày (ngày 1 thở dốc, ngày 100 đều)', gain: 'thêm một tín hiệu cơ thể nghe được', cost: 'free', built: false, used: () => false },
-  { id: 'beat-drop', name: 'Ngắt nhạc một phách trước "BUT INSIDE..."', gain: 'twist rơi đúng chỗ, người xem giật mình', cost: 'free', built: false, used: () => false },
-  { id: 'ghost', name: 'Bóng mờ ngày 1 đi cạnh nhân vật ngày 100', gain: 'so sánh trong cùng một khung', cost: 'free', built: false, used: () => false },
+  // breath, beat-drop and ghost: picked by the main agent on 18/12 and built in since.
+  { id: 'breath', name: 'Hơi thở theo ngày (ngày 1 thở dốc, ngày 100 đều)', gain: 'thêm một tín hiệu cơ thể nghe được', cost: 'free', built: true, used: builtIn('breath') },
+  { id: 'beat-drop', name: 'Ngắt nhạc một phách trước khi ngày 100 hiện ra', gain: 'twist rơi đúng chỗ, người xem giật mình', cost: 'free', built: true, used: builtIn('drop') },
+  { id: 'ghost', name: 'Bóng mờ ngày 1 đi cạnh nhân vật ngày 100', gain: 'so sánh trong cùng một khung', cost: 'free', built: true, used: builtIn('ghost') },
   { id: 'freeze', name: 'Dừng hình + khoanh đỏ ở lúc suýt bỏ', gain: 'nhấn điểm thấp nhất của truyện', cost: 'length', built: false, used: () => false },
   { id: 'speed-ramp', name: 'Chậm lại ở lúc suýt bỏ rồi bật nhanh', gain: 'nhịp có độ nén và độ bung', cost: 'length', built: false, used: () => false },
   { id: 'route-map', name: 'Bản đồ quãng đường dài dần theo ngày', gain: 'thấy được tổng quãng đã đi', cost: 'claim', built: false, used: () => false },

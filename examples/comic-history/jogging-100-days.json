@@ -1,0 +1,387 @@
+{
+  "name": "jogging-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of Jogging 10 Minutes",
+  "habit": {
+    "daily": "10-minute easy jog",
+    "days": 100,
+    "session": 600,
+    "bpm": 140,
+    "walker": "3d",
+    "shots": [
+      {
+        "text": "10 MIN. / THIS HEART?",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "day": 100,
+        "label": "HEART · DAY 100",
+        "orbit": 30,
+        "push": 0.0,
+        "see": "Opening on the result: the glowing day-100 3D heart, gold coronary vessels, warm light, the camera circling it slowly."
+      },
+      {
+        "text": "BACK TO / DAY 1...",
+        "scene": "street",
+        "gait": "run",
+        "sky": "day",
+        "mood": "tired",
+        "day": 1,
+        "cam": "pull",
+        "zoom": 1.15,
+        "rewind": true,
+        "see": "Rewind to day 1: the 3D runner on a cold street at dawn, pale pink sky, jogging backwards fast, scan lines and a rewind sign."
+      },
+      {
+        "text": "MINUTE 2: / NO AIR.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "run",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.5
+        ],
+        "see": "The 3D runner jogging slowly on a street at dawn, sweating, mouth open, the countdown timer running, the camera dives fast into the chest until the frame floods red."
+      },
+      {
+        "text": "HEART / HAMMERING.",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 0,
+        "tone": "pain",
+        "label": "HEART · DAY 1",
+        "orbit": 22,
+        "push": 0.25,
+        "see": "3D close-up of a dull red heart beating fast against a dark glow, coronary vessels faint, the camera still flying in from the dive.",
+        "through": true
+      },
+      {
+        "text": "BLOOD / CRAWLING.",
+        "scene": "body3d",
+        "set": "vessel",
+        "zoom": 1.0,
+        "state": 0,
+        "tone": "pain",
+        "label": "BLOOD VESSEL · DAY 1",
+        "push": 0.3,
+        "see": "3D flight inside a narrow dim blood vessel on day 1, red cells drifting slowly, dark walls."
+      },
+      {
+        "text": "DAY 2",
+        "scene": "calendar",
+        "flash": true,
+        "day": 2,
+        "see": "Calendar card with day 2 crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "SHINS / ACHE.",
+        "tone": "pain",
+        "scene": "feet",
+        "gait": "run",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "tilt-down",
+        "zoom": 1.12,
+        "see": "Close view of the 3D runner's orange shoes landing heavily on the pavement at dawn, short shuffling steps, camera tilting down onto the shins."
+      },
+      {
+        "text": "RAIN. / SKIP.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "run",
+        "sky": "day",
+        "rain": true,
+        "walk": false,
+        "mood": "tired",
+        "cam": "pull",
+        "zoom": 1.18,
+        "see": "The 3D runner standing still in the rain on the street, tired face, grey sky, camera pulling back to leave the runner small."
+      },
+      {
+        "text": "DAY 10",
+        "scene": "calendar",
+        "flash": true,
+        "day": 10,
+        "see": "Calendar card with day 10 crossed off, white flash."
+      },
+      {
+        "text": "SLOWER. / BUT DONE.",
+        "tone": "mechanism",
+        "scene": "street",
+        "gait": "run",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pan-right",
+        "zoom": 1.14,
+        "see": "The 3D runner on a bright daytime street at an easy jog, calm smile, camera tracking sideways with the runner."
+      },
+      {
+        "text": "LEGS / WAKE UP.",
+        "scene": "body3d",
+        "set": "muscle",
+        "zoom": 1.0,
+        "state": 0.35,
+        "tone": "mechanism",
+        "label": "LEG MUSCLE · DAY 10",
+        "orbit": 26,
+        "push": 0.1,
+        "see": "3D close-up of the leg muscle, first gold pulses running along a few fibres, camera sliding along them."
+      },
+      {
+        "text": "DAY 25",
+        "scene": "calendar",
+        "flash": true,
+        "day": 25,
+        "see": "Calendar card with day 25 crossed off, red crosses on most of the month."
+      },
+      {
+        "text": "STILL / HEAVY.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "run",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "tilt-up",
+        "zoom": 1.15,
+        "see": "The 3D runner on a daytime street, leaning and sweating again, heavy short steps, camera tilting up to the face."
+      },
+      {
+        "text": "DAY 40",
+        "scene": "calendar",
+        "flash": true,
+        "day": 40,
+        "see": "Calendar card with day 40 crossed off, more than a month of red crosses."
+      },
+      {
+        "text": "ALMOST / QUIT.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "run",
+        "sky": "day",
+        "rain": true,
+        "walk": false,
+        "mood": "tired",
+        "cam": "push",
+        "zoom": 1.3,
+        "fx": 0.47,
+        "fy": 0.42,
+        "see": "The 3D runner stopped in the rain, head down, tired face, dark street, camera pushing in slowly on the lowered head."
+      },
+      {
+        "text": "JUST / 10 MINUTES.",
+        "scene": "feet",
+        "gait": "run",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pan-left",
+        "zoom": 1.12,
+        "see": "The 3D runner's orange shoes setting off again on a bright day street, light steady steps, camera tracking with the shoes."
+      },
+      {
+        "text": "DAY 100",
+        "scene": "calendar",
+        "flash": true,
+        "day": 100,
+        "see": "Calendar card with all 100 days crossed off, gold flash on the cut."
+      },
+      {
+        "text": "SAME BODY. / NEW ENGINE?",
+        "tone": "mechanism",
+        "scene": "street",
+        "gait": "run",
+        "sky": "dusk",
+        "mood": "strong",
+        "day": 100,
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.5
+        ],
+        "see": "Day-100 runner jogging under a gold sunset sky, upright and smiling, same body size; gold sparks rise from the feet into the chest as the camera dives in."
+      },
+      {
+        "text": "SLOWER BEAT. / STRONGER.",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "label": "HEART · DAY 100",
+        "orbit": 45,
+        "push": 0.12,
+        "see": "Still one move: inside the chest, the day-100 heart bright red with gold coronary vessels, slower stronger beat, camera circling.",
+        "change": [
+          "heart"
+        ],
+        "through": true
+      },
+      {
+        "text": "BLOOD / RUSHING.",
+        "scene": "body3d",
+        "set": "vessel",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "label": "BLOOD VESSEL · DAY 100",
+        "push": 0.4,
+        "see": "Still one move: flying forward down a wide blood vessel, cells streaming fast, warm glowing walls, open space ahead.",
+        "change": [
+          "vessel"
+        ],
+        "through": true
+      },
+      {
+        "text": "LEGS / KEEP GOING.",
+        "scene": "body3d",
+        "set": "muscle",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "label": "LEG MUSCLE · DAY 100",
+        "orbit": 32,
+        "push": 0.1,
+        "see": "Still one move: along the leg muscle, fibres firing bright gold pulses, same size as day 1.",
+        "change": [
+          "muscle-endurance"
+        ],
+        "through": true
+      },
+      {
+        "text": "1,000 MINUTES / TOTAL.",
+        "tone": "reward",
+        "scene": "feet",
+        "gait": "run",
+        "sky": "dusk",
+        "mood": "strong",
+        "hud": {
+          "total": [
+            0,
+            1000
+          ],
+          "unit": "MIN"
+        },
+        "see": "The 3D runner's orange shoes on a sunset-lit street, light strong strides, coming out of the body onto the shoes, the clock turning into a running total of 1,000 minutes.",
+        "cam": "emerge",
+        "zoom": 3.0,
+        "at": [
+          0.45,
+          0.55
+        ]
+      },
+      {
+        "text": "OLD HEART. / NEW HEART.",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "morph": [
+          0,
+          1
+        ],
+        "tone": "reward",
+        "label": "HEART · DAY 1 TO 100",
+        "orbit": 70,
+        "push": -0.15,
+        "see": "3D heart turning while the camera circles it, morphing from the dull fast day-1 beat to the bright gold-vessel day-100 beat.",
+        "change": [
+          "heart"
+        ],
+        "beats": 3
+      },
+      {
+        "text": "45% LOWER / RISK.",
+        "tone": "reward",
+        "scene": "bars",
+        "drop": 45,
+        "title": "HEART & STROKE DEATHS",
+        "see": "Bar chart titled heart and stroke deaths, non-runners against runners, the runners bar drops by 45 percent in gold.",
+        "names": [
+          "NON-RUNNERS",
+          "RUNNERS"
+        ],
+        "source": "LINKED · 55,137 ADULTS · 15 YEARS"
+      },
+      {
+        "text": "LIGHT FEET. / EASY BREATH.",
+        "tone": "reward",
+        "scene": "split",
+        "gait": "run",
+        "change": [
+          "posture",
+          "stride",
+          "breathing"
+        ],
+        "see": "Split screen, one camera angle: day-1 runner grey and slumped at dawn, day-100 runner warm at sunset, upright, long light strides, same body size.",
+        "cam": "pull"
+      },
+      {
+        "text": "10 MINUTES. / WORTH IT.",
+        "tone": "reward",
+        "scene": "street",
+        "gait": "run",
+        "sky": "dusk",
+        "mood": "strong",
+        "cam": "push",
+        "zoom": 1.12,
+        "fade": 0.8,
+        "beats": 2,
+        "see": "The 3D runner upright and smiling on a street under a gold sunset sky, long light strides, camera slowly pushing in, a faint day-1 ghost runner one step behind."
+      },
+      {
+        "text": "WHICH HEART / IS YOURS?",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "label": "HEART · DAY 100",
+        "orbit": -30,
+        "push": 0.0,
+        "see": "Back to the first frame: the glowing day-100 heart circling the other way until it matches the opening, asking which heart is yours."
+      }
+    ]
+  },
+  "publish": {
+    "title": "100 Days of Jogging 10 Minutes",
+    "description": "What an easy 10-minute jog a day for 100 days is linked to, shown as 3D close-ups of the heart, a blood vessel and a leg muscle on day 1 and day 100. A study of 55,137 adults followed for 15 years (Lee et al., Journal of the American College of Cardiology, 2014) found that runners, even those running 5 to 10 minutes a day at slow speeds, had a 30% lower risk of death from any cause and a 45% lower risk of death from heart disease or stroke than non-runners; those who kept running for years gained the most. These are links seen in a study, not a promise for one person, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a health condition.\n\nSource: American College of Cardiology, 'Running Reduces Risk of Death Regardless of Duration, Speed', 29 July 2014.",
+    "tags": [
+      "100 days",
+      "running",
+      "jogging",
+      "10 minute run",
+      "heart",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "SLUMPED VS LIGHT",
+        "at": 18.0,
+        "clean": true
+      },
+      {
+        "text": "ALMOST QUIT",
+        "at": 12.4,
+        "clean": true
+      },
+      {
+        "text": "NEW ENGINE?",
+        "at": 15.0,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "jogging body change",
+    "lang": "en"
+  }
+}

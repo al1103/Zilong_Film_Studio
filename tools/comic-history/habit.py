@@ -78,7 +78,8 @@ def lerp(a, b, u):
 
 
 # ------------------------------------------------------------------ plan
-UPGRADES = ('steps', 'countdown', 'spark', 'sky')   # the end split is a brief rule, checked in QA
+UPGRADES = ('steps', 'countdown', 'spark', 'sky',   # the end split is a brief rule, checked in QA
+            'breath', 'drop', 'ghost')                 # picked by the main agent on 18/12 (suggest-upgrades.mjs)
 
 
 class Plan:
@@ -464,7 +465,7 @@ class Inside:
         drop = float(p.get('drop', 23)) / 100
         u = ease((lt - 0.1) / 0.45)
         cols = [(150, 150, 165), GOLD]
-        names = p.get('names', ['NO EXERCISE', '11 MIN A DAY'])
+        names = p.get('names', ['WITHOUT', 'WITH THE HABIT'])   # say what the study compared
         for k, (x, frac) in enumerate(((0.32 * W, 1.0), (0.68 * W, lerp(1.0, 1 - drop, u)))):
             h = full * frac
             d.rounded_rectangle((x - 110 + 10, base_y - h + 10, x + 110 + 10, base_y + 10), 18, fill=(0, 0, 0, 120))
@@ -476,7 +477,7 @@ class Inside:
             yy = base_y - full * (1 - drop) - 70
             img = stroke_text(f'-{int(round(drop * 100))}%', 120, GOLD + (a,), INK + (a,))
             out.alpha_composite(img, (int(x - img.width / 2), int(yy - img.height / 2)))
-        d.text((W / 2, base_y + 100), p.get('source', 'LINKED · 196 STUDIES · 30M PEOPLE'), font=font(BOLD, 34), fill=(170, 175, 200), anchor='mm')
+        d.text((W / 2, base_y + 100), p.get('source', ''), font=font(BOLD, 34), fill=(170, 175, 200), anchor='mm')
         return None
 
 
@@ -512,6 +513,8 @@ def draw_set(out, s, t, lt, plan):
             p.setdefault('labels', [])
         if plan.up['sky'] and scene in ('street', 'feet', 'split'):
             p['sky_f'] = min(1.0, max(0.0, (s['day'] - 1) / max(1, plan.days - 1)))
+        if plan.up['ghost'] and scene == 'street' and s['day'] >= plan.days and s.get('cam') != 'dive':
+            p['ghost'] = True
         SCENES.draw(layer, scene, t, lt, p)
         if plan.up['spark'] and s.get('cam') == 'dive' and s['day'] >= plan.days:
             sparks(layer, lt, s)
@@ -864,14 +867,36 @@ def music(plan, path, variant=None):
                 continue
             f = min(1.0, max(0.0, (s['day'] - 1) / max(1, plan.days - 1)))
             near = 1.5 if s.get('scene') == 'feet' else 1.0
-            for kk in range(int(np.ceil(s['t'] / beat - 1e-6)), int(s['t_end'] / beat - 1e-6) + 1):
-                w = kk * beat + 0.035 * (1 - f)
+            # a walk steps on the beat; a run or a climb steps on its own legs' heel strikes
+            # (figure.CYCLES: two strikes a cycle, at phase .22 and .72)
+            gcyc = FIG.CYCLES.get(s.get('gait', 'walk'))
+            step = beat if s.get('gait', 'walk') == 'walk' or not gcyc else gcyc / 2
+            lead = 0.0 if step == beat else 0.22 * gcyc
+            for kk in range(int(np.ceil((s['t'] - lead) / step - 1e-6)), int((s['t_end'] - lead) / step - 1e-6) + 1):
+                w = lead + kk * step + 0.035 * (1 - f)
+                if w < s['t']:
+                    continue
                 if w >= s['t_end']:
                     continue
                 out += near * 0.11 * (1 - f) * scuff_n * env(w, 0.012, 0.10)
                 out += near * 0.10 * f * click_n * env(w, 0.001, 0.022)
                 ph = 2 * np.pi * np.cumsum(85 + 40 * np.exp(-np.maximum(0, t - w) / 0.02)) / SR
                 out += near * (0.06 + 0.12 * f) * np.sin(ph) * env(w, 0.002, 0.05)
+    # Breathing by day (upgrade "breath"): day 1 a short, loud pant on every beat, day 100 one slow,
+    # soft breath every four beats, while the walker is on screen.
+    if plan.up['breath']:
+        breath_n = noise_band(300, 1600)
+        for s in plan.shots:
+            if s.get('scene', 'street') not in ('street', 'feet', 'split') or s.get('walk') is False:
+                continue
+            f = min(1.0, max(0.0, (s['day'] - 1) / max(1, plan.days - 1)))
+            every = 1 if f < 0.35 else (2 if f < 0.7 else 4)
+            for kk in range(int(np.ceil(s['t'] / beat - 1e-6)), int(s['t_end'] / beat - 1e-6) + 1):
+                w = kk * beat + beat * 0.5
+                if kk % every or w >= s['t_end'] - 0.05:
+                    continue
+                ln = beat * (0.35 + 0.9 * f)                    # a pant is short, a calm breath long
+                out += (0.07 - 0.04 * f) * breath_n * env(w, ln * 0.35, ln * 0.45)
     low = next((s['index'] for s in plan.shots if s['day'] < plan.days), 0)   # skip an opening on the result
     last = [s for s in plan.shots[low:] if s['day'] >= plan.days]
     if last:                                                # a riser into the final day
@@ -879,6 +904,11 @@ def music(plan, path, variant=None):
         seg = (t > a - 2.2) & (t < a)
         u = (t[seg] - (a - 2.2)) / 2.2
         out[seg] += 0.10 * air[seg] * u ** 2 + 0.06 * np.sin(2 * np.pi * (300 + 1500 * u ** 2) * t[seg]) * u ** 2
+    if plan.up['drop'] and last:                            # one beat of silence before day 100 lands
+        a = last[0]['t']
+        seg = (t >= a - beat) & (t < a)
+        fade = np.clip((t[seg] - (a - beat)) / 0.02, 0, 1)
+        out[seg] *= 1 - 0.94 * fade
     out[-int(0.006 * SR):] *= np.linspace(1, 0, int(0.006 * SR))   # the hard stop
     out /= np.abs(out).max() * 1.05
     pcm = (np.repeat(out[:, None], 2, axis=1) * 32767).astype(np.int16)

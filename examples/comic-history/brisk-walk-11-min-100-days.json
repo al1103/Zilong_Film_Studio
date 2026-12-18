@@ -7,7 +7,7 @@
  "habit": {
   "daily": "11-minute brisk walk",
   "days": 100,
-    "look": "2d",
+  "look": "2d",
   "session": 660,
   "bpm": 140,
   "shots": [
@@ -46,7 +46,7 @@
     "tone": "mechanism",
     "scene": "vessel",
     "open": true,
-    "label": "LEG MUSCLES \u00b7 BLOOD FLOW"
+    "label": "LEG MUSCLES · BLOOD FLOW"
    },
    {
     "text": "DAY 1",
@@ -85,7 +85,7 @@
     "tone": "mechanism",
     "scene": "brain",
     "lift": 0.7,
-    "label": "BRAIN \u00b7 MOOD"
+    "label": "BRAIN · MOOD"
    },
    {
     "text": "YOUR BODY / LEARNS.",
@@ -146,7 +146,12 @@
     "tone": "reward",
     "scene": "bars",
     "drop": 23,
-    "title": "RISK OF EARLY DEATH"
+    "title": "RISK OF EARLY DEATH",
+    "names": [
+     "NO EXERCISE",
+     "11 MIN A DAY"
+    ],
+    "source": "LINKED · 196 STUDIES · 30M PEOPLE"
    },
    {
     "text": "DAY 100",

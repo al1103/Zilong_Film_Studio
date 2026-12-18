@@ -6,6 +6,12 @@ Run inside Blender:
 Sets (each a folder in OUT_DIR with 0000.png.. and meta.json):
     full-tired, full-steady, full-strong, full-tired-stand   whole figure, 3/4 side view
     feet-tired, feet-steady, feet-strong                      legs only, high resolution, for close-ups
+    full-<mood>-run, feet-<mood>-run                          jogging (not in the default list)
+    full-<mood>-climb, feet-<mood>-climb                      climbing stairs step over step (not in the default list)
+
+Run and climb sets keep the hip still and move the ground: meta.json carries "gait", "stride" (ground
+units per cycle) and, for climb, "stairs" (tread, rise and the riser in front of the near foot at
+phase 0), so the 2D stairs in figure.py move under planted feet.
 
 The look follows the owner's sheet (puppet-sheets/steps-walker/walker.png): dark brown hair, red
 headband, cream T-shirt, navy shorts, white socks, orange trainers with white soles. Proportions and
@@ -35,6 +41,21 @@ MOODS = {
     'steady': dict(lean=6, head=2, swing=22, stride=24),
     'strong': dict(lean=3, head=-3, swing=30, stride=27),
 }
+# jogging: bigger thigh swing, a heel kick, arms bent near 90 degrees
+RUN = {
+    'tired': dict(lean=9, head=12, swing=26, thigh=26, kick=80),
+    'steady': dict(lean=7, head=2, swing=36, thigh=34, kick=95),
+    'strong': dict(lean=6, head=-3, swing=42, thigh=40, kick=105),
+}
+# stairs, step over step: tread and rise in figure heights (about 28 cm and 17 cm on a 1.75 m person)
+TREAD, RISE = 0.15, 0.09
+CLIMB = {
+    'tired': dict(lean=24, head=18, swing=8, lift=0.12),
+    'steady': dict(lean=15, head=4, swing=20, lift=0.13),
+    'strong': dict(lean=9, head=-4, swing=28, lift=0.14),
+}
+ANK_F = (0.12, -0.39)          # near ankle at phase 0 (start of stance on the higher step), from the hip
+SOLE_H = 0.059                  # ankle to the bottom of the sole
 YAW = math.radians(28)        # camera turned toward the walker's front: a 3/4 view
 PITCH = math.radians(7)
 OUTLINE = 0.0065
@@ -392,6 +413,85 @@ def pose(phase, mood, walk):
     return dict(legs=legs, arms=arms, hip=-low + bob, lean=math.radians(m['lean']), head=math.radians(m['head']))
 
 
+def leg_ik(ax, az):
+    """Thigh and shin angles (from straight down, + forward) putting the ankle at (ax, az) from the hip,
+    knee bent forward."""
+    T, S = P['thigh'], P['shin']
+    d = min(T + S - 1e-4, math.hypot(ax, az))
+    a = math.atan2(ax, -az)
+    al = math.acos(max(-1.0, min(1.0, (T * T + d * d - S * S) / (2 * T * d))))
+    t = a + al
+    kx, kz = T * math.sin(t), -T * math.cos(t)
+    k = math.atan2(ax - kx, -(az - kz))
+    return t, k
+
+
+def smooth(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def pose_climb(phase, mood):
+    """Step over step up stairs that move back and down under a still hip: stance on one step while the
+    stairs drop one step, then the foot lifts two steps up to land at the start again."""
+    m = CLIMB[mood]
+    fx, fz = ANK_F
+    legs = []
+    for off in (0.0, 0.5):
+        u = (phase + off) % 1.0
+        if u < 0.5:                              # stance: carried back and down with the stairs
+            v = u / 0.5
+            ax, az = fx - TREAD * v, fz - RISE * v
+        else:                                    # swing: up first, then forward, over the next nose
+            v = (u - 0.5) / 0.5
+            ax = fx - TREAD + TREAD * smooth((v - 0.12) / 0.78)
+            az = fz - RISE + RISE * smooth(v / 0.8) + m['lift'] * math.sin(math.pi * v)
+        t, k = leg_ik(ax, az)
+        legs.append((t, k, 0.0))
+    arms = []
+    for off in (0.5, 0.0):
+        f = 2 * math.pi * (phase + off)
+        a = math.radians(m['swing'] * math.sin(f) + m['lean'] * 0.4)
+        arms.append((a, a + math.radians(30)))
+    hip = -fz + SOLE_H                           # the near sole sits on z 0 at phase 0
+    return dict(legs=legs, arms=arms, hip=hip, lean=math.radians(m['lean']), head=math.radians(m['head']))
+
+
+def pose_run(phase, mood):
+    m = RUN[mood]
+    legs = []
+    for off in (0.0, 0.5):
+        f = 2 * math.pi * (phase + off)
+        th = 6 + m['thigh'] * math.sin(f)
+        knb = 18 + m['kick'] * max(0.0, math.cos(f + 0.9)) ** 1.3
+        t = math.radians(th)
+        k = math.radians(th - knb)
+        legs.append((t, k, -0.45 * k))
+    low = 0.0
+    for t, k, foot in legs:
+        knee = (P['thigh'] * math.sin(t), -P['thigh'] * math.cos(t))
+        ank = (knee[0] + P['shin'] * math.sin(k), knee[1] - P['shin'] * math.cos(k))
+        for fx in (-0.05, 0.145):
+            low = min(low, ank[1] - 0.058 - fx * math.sin(foot))
+    arms = []
+    for off in (0.5, 0.0):
+        f = 2 * math.pi * (phase + off)
+        a = math.radians(m['swing'] * math.sin(f) + m['lean'] * 0.4)
+        arms.append((a, a + math.radians(88)))
+    bob = 0.025 * abs(math.sin(2 * math.pi * phase))   # a little float between the strides
+    return dict(legs=legs, arms=arms, hip=-low + bob, lean=math.radians(m['lean']), head=math.radians(m['head']))
+
+
+def run_stride(mood):
+    """Ground per cycle that keeps a stance foot nearly planted (as figure.stride_length)."""
+    m = RUN[mood]
+    xs = []
+    for th in (6 + m['thigh'], 6 - m['thigh']):
+        t, k = math.radians(th), math.radians(th - 18)
+        xs.append(P['thigh'] * math.sin(t) + P['shin'] * math.sin(k))
+    return 2 * (xs[0] - xs[1]) * 0.92
+
+
 def apply(q, mood, breathe=0.0):
     hip.location = (0, 0, q['hip'])
     torso_j.rotation_euler = (0, q['lean'], 0)
@@ -419,12 +519,19 @@ VIEWS = {
     'full': ((0.06, 0, 0.54), 1.3, (1000, 1000)),
     'feet': ((0.05, 0, 0.4), 1.0, (1400, 2000)),   # up to the hips, so its top edge sits above the frame
 }
+# climbing reaches a step below z 0 and a knee above the hip line: a taller frame
+VIEWS_CLIMB = {
+    'full': ((0.06, 0, 0.48), 1.5, (1000, 1150)),
+    'feet': ((0.05, 0, 0.32), 1.15, (1400, 2000)),
+}
 
 os.makedirs(OUT, exist_ok=True)
 for name in SETS:
-    view, mood = name.split('-')[0], name.split('-')[1]
+    parts = name.split('-')
+    view, mood = parts[0], parts[1]
+    gait = parts[2] if len(parts) > 2 and parts[2] in ('run', 'climb') else 'walk'
     walk = not name.endswith('-stand')
-    target, scale, res = VIEWS[view]
+    target, scale, res = (VIEWS_CLIMB if gait == 'climb' else VIEWS)[view]
     aim(target, scale, res)
     d = os.path.join(OUT, name)
     if '--skip-existing' in argv and os.path.exists(os.path.join(d, 'meta.json')):
@@ -433,10 +540,18 @@ for name in SETS:
     o, top, fwd = project((0, 0, 0)), project((0, 0, 1)), project((1, 0, 0))
     ppu = math.dist(o, top)
     meta = dict(frames=FRAMES if walk else 1, origin=o, ppu=ppu, stride_x=(fwd[0] - o[0]) / ppu,
-                size=list(res), mood=mood, walk=walk, view=view)
+                stride_y=(fwd[1] - o[1]) / ppu, size=list(res), mood=mood, walk=walk, view=view, gait=gait)
+    if gait == 'run':
+        meta['stride'] = run_stride(mood)
+    if gait == 'climb':
+        # the riser in front of the near foot's toe at phase 0; step k's top is at z = RISE * k,
+        # its tread from riser - TREAD + TREAD * k to riser + TREAD * k (all move by -2 steps per cycle)
+        meta['stairs'] = dict(tread=TREAD, rise=RISE, riser=ANK_F[0] + 0.152 - 0.0, stride=2 * TREAD)
+        meta['stride'] = 2 * TREAD
     n = FRAMES if walk else 1
     for i in range(n):
-        q = pose(i / n, mood, walk)
+        q = (pose_run(i / n, mood) if gait == 'run' else pose_climb(i / n, mood) if gait == 'climb'
+             else pose(i / n, mood, walk))
         apply(q, mood)
         sc.render.filepath = os.path.join(d, f'{i:04d}.png')
         bpy.ops.render.render(write_still=True)

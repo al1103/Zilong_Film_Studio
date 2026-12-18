@@ -84,3 +84,19 @@ print(a == habit.music_label(habit.music_variant({'name': 'jogging-100-days', 'h
   assert.equal(parsed.ai, 'No');
   assert.match(parsed.music, /original/);
 });
+
+test('a copy of the same video in the daily folder is not counted as a repeat of itself', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { loadRecent } = await import('../tools/policy-check.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'policy-'));
+  fs.mkdirSync(path.join(dir, 'out'));
+  fs.mkdirSync(path.join(dir, 'daily', 'stairs'), { recursive: true });
+  const kit = '# 100 Days of Taking the Stairs\n';
+  fs.writeFileSync(path.join(dir, 'out', 'stairs.kit.md'), kit);
+  fs.writeFileSync(path.join(dir, 'daily', 'stairs', 'stairs.kit.md'), kit);
+  fs.writeFileSync(path.join(dir, 'daily', 'stairs', 'other.kit.md'), '# 100 Days of Jogging\n');
+  const recent = loadRecent([path.join(dir, 'daily')], path.join(dir, 'out', 'stairs'));
+  assert.equal(recent.length, 1);
+});

@@ -5,9 +5,9 @@ import { suggestUpgrades, toMarkdown, CATALOG } from '../tools/suggest-upgrades.
 
 const body = JSON.parse(fs.readFileSync(new URL('../examples/comic-history/body-change-100-days.json', import.meta.url)));
 
-test('the five 18/12 upgrades count as used in the 100-day example, the rest are suggested', () => {
+test('the 18/12 upgrades count as used in the 100-day example, the rest are suggested', () => {
   const res = suggestUpgrades(body);
-  for (const id of ['steps', 'countdown', 'split-end', 'spark', 'sky']) assert.ok(res.used.includes(id), id);
+  for (const id of ['steps', 'countdown', 'split-end', 'spark', 'sky', 'breath', 'beat-drop', 'ghost']) assert.ok(res.used.includes(id), id);
   assert.ok(res.suggestions.length >= 3 && res.suggestions.length <= 5);
   assert.ok(res.suggestions.every((u) => !res.used.includes(u.id)));
 });

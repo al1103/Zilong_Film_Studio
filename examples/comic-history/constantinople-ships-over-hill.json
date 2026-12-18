@@ -1,0 +1,1340 @@
+{
+  "name": "constantinople-ships-over-hill",
+  "title": "The Navy That Sailed Over a Hill",
+  "genre": "history",
+  "style": "comic-history",
+  "brief": {
+    "rhythm": "vo",
+    "format": "9:16",
+    "orientation": "vertical",
+    "style": "comic-history",
+    "shot": 1
+  },
+  "comic": {
+    "hook": {
+      "text": "Warships over a hill"
+    },
+    "sides": {
+      "A": {
+        "name": "Ottomans",
+        "instrument": "drum",
+        "puppet": {
+          "flat": {
+            "hat": "turban",
+            "beard": true
+          }
+        }
+      },
+      "B": {
+        "name": "Byzantines",
+        "instrument": "horn",
+        "puppet": {
+          "flat": {
+            "hat": "helmet",
+            "cape": true
+          }
+        }
+      }
+    },
+    "credits": "Coastlines simplified by hand from modern maps. Walls, camp, chain, fleet and the overland road are diagrams.",
+    "ending": {
+      "do": "pullback",
+      "at": -0.2,
+      "hold": 0.5
+    },
+    "music": "march",
+    "panels": [
+      {
+        "id": "city",
+        "kind": "field",
+        "center": [
+          28.956,
+          41.03
+        ],
+        "spanDeg": 0.14,
+        "water": [
+          [
+            [
+              28.88,
+              40.93
+            ],
+            [
+              28.88,
+              40.978
+            ],
+            [
+              28.9,
+              40.982
+            ],
+            [
+              28.922,
+              40.991
+            ],
+            [
+              28.945,
+              40.997
+            ],
+            [
+              28.965,
+              41.002
+            ],
+            [
+              28.978,
+              41.007
+            ],
+            [
+              28.987,
+              41.013
+            ],
+            [
+              28.983,
+              41.018
+            ],
+            [
+              28.977,
+              41.0185
+            ],
+            [
+              28.979,
+              41.0235
+            ],
+            [
+              28.986,
+              41.027
+            ],
+            [
+              28.993,
+              41.032
+            ],
+            [
+              29.001,
+              41.038
+            ],
+            [
+              29.01,
+              41.043
+            ],
+            [
+              29.02,
+              41.048
+            ],
+            [
+              29.03,
+              41.055
+            ],
+            [
+              29.04,
+              41.075
+            ],
+            [
+              29.045,
+              41.13
+            ],
+            [
+              29.07,
+              41.13
+            ],
+            [
+              29.06,
+              41.08
+            ],
+            [
+              29.04,
+              41.05
+            ],
+            [
+              29.028,
+              41.036
+            ],
+            [
+              29.014,
+              41.027
+            ],
+            [
+              29.011,
+              41.012
+            ],
+            [
+              29.018,
+              40.998
+            ],
+            [
+              29.024,
+              40.99
+            ],
+            [
+              29.026,
+              40.98
+            ],
+            [
+              29.04,
+              40.97
+            ],
+            [
+              29.07,
+              40.93
+            ]
+          ],
+          [
+            [
+              28.976,
+              41.017
+            ],
+            [
+              28.968,
+              41.0205
+            ],
+            [
+              28.958,
+              41.0255
+            ],
+            [
+              28.95,
+              41.0305
+            ],
+            [
+              28.943,
+              41.0365
+            ],
+            [
+              28.936,
+              41.0435
+            ],
+            [
+              28.931,
+              41.05
+            ],
+            [
+              28.932,
+              41.054
+            ],
+            [
+              28.939,
+              41.0535
+            ],
+            [
+              28.946,
+              41.046
+            ],
+            [
+              28.953,
+              41.041
+            ],
+            [
+              28.961,
+              41.0365
+            ],
+            [
+              28.967,
+              41.032
+            ],
+            [
+              28.974,
+              41.0275
+            ],
+            [
+              28.98,
+              41.024
+            ]
+          ]
+        ],
+        "placeNames": [
+          [
+            "Galata",
+            34,
+            [
+              28.975,
+              41.031
+            ]
+          ],
+          [
+            "Golden Horn",
+            30,
+            [
+              28.946,
+              41.048
+            ]
+          ],
+          [
+            "Bosphorus",
+            32,
+            [
+              29.018,
+              41.062
+            ]
+          ],
+          [
+            "Sea of Marmara",
+            34,
+            [
+              28.95,
+              40.975
+            ]
+          ]
+        ],
+        "compass": [
+          880,
+          330
+        ],
+        "scaleBar": [
+          80,
+          1360
+        ]
+      },
+      {
+        "id": "world",
+        "kind": "atlas",
+        "center": [
+          31.0,
+          40.5
+        ],
+        "spanDeg": 12,
+        "owners": {},
+        "labels": [
+          [
+            "Black Sea",
+            44,
+            [
+              33.0,
+              43.3
+            ]
+          ],
+          [
+            "Mediterranean",
+            36,
+            [
+              27.0,
+              35.8
+            ]
+          ],
+          [
+            "Anatolia",
+            40,
+            [
+              33.5,
+              39.0
+            ]
+          ]
+        ],
+        "towns": [],
+        "compass": [
+          880,
+          330
+        ],
+        "scaleBar": [
+          80,
+          1360
+        ]
+      },
+      {
+        "id": "city2",
+        "copyOf": "city"
+      },
+      {
+        "id": "city3",
+        "copyOf": "city",
+        "dark": true
+      },
+      {
+        "id": "city4",
+        "copyOf": "city"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "say": "In fourteen fifty three, an army sailed its warships over a hill.",
+      "narration": "In 1453, an army sailed its warships over a hill.",
+      "camera": {
+        "panel": "city",
+        "enter": "punch",
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.53,
+            0.46
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "patch",
+          "id": "city0",
+          "side": "B",
+          "at": 0.0,
+          "poly": [
+            [
+              28.922,
+              40.993
+            ],
+            [
+              28.945,
+              40.998
+            ],
+            [
+              28.965,
+              41.003
+            ],
+            [
+              28.978,
+              41.008
+            ],
+            [
+              28.986,
+              41.014
+            ],
+            [
+              28.976,
+              41.0175
+            ],
+            [
+              28.968,
+              41.021
+            ],
+            [
+              28.958,
+              41.026
+            ],
+            [
+              28.95,
+              41.031
+            ],
+            [
+              28.943,
+              41.037
+            ],
+            [
+              28.939,
+              41.04
+            ],
+            [
+              28.933,
+              41.022
+            ],
+            [
+              28.926,
+              41.006
+            ]
+          ],
+          "label": "Constantinople",
+          "labelSize": 28
+        },
+        {
+          "do": "patch",
+          "id": "fleet0",
+          "side": "A",
+          "at": 0.0,
+          "poly": [
+            [
+              28.9865,
+              41.035
+            ],
+            [
+              28.9955,
+              41.035
+            ],
+            [
+              28.9955,
+              41.039
+            ],
+            [
+              28.9865,
+              41.039
+            ]
+          ],
+          "label": "Ships",
+          "labelSize": 28
+        },
+        {
+          "do": "route",
+          "id": "r0",
+          "side": "A",
+          "path": [
+            [
+              28.989,
+              41.035
+            ],
+            [
+              28.986,
+              41.04
+            ],
+            [
+              28.976,
+              41.043
+            ],
+            [
+              28.966,
+              41.039
+            ],
+            [
+              28.957,
+              41.0335
+            ]
+          ],
+          "style": "march",
+          "at": 0.2
+        },
+        {
+          "do": "stamp",
+          "text": "Over a hill?",
+          "where": [
+            28.976,
+            41.062
+          ],
+          "at": 2.0,
+          "size": 60,
+          "until": 3.6
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "April, fourteen fifty three. Constantinople, the last great city of the Byzantine Empire, a thousand years old.",
+      "narration": "April 1453. Constantinople, the last great city of the Byzantine Empire, a thousand years old.",
+      "camera": {
+        "panel": "world",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.15
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.47,
+            0.47
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "1453",
+          "at": 0.1,
+          "until": 6.0
+        },
+        {
+          "do": "pin",
+          "text": "Constantinople",
+          "where": [
+            28.97,
+            41.01
+          ],
+          "at": 1.2,
+          "until": 6.0
+        },
+        {
+          "do": "slip",
+          "text": "Byzantine Empire",
+          "at": 3.2,
+          "until": 6.0
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "Young Sultan Mehmed the Second arrives with around sixty thousand men. Inside the walls, about seven thousand.",
+      "narration": "Young Sultan Mehmed II arrives with around 60,000 men. Inside the walls, about 7,000.",
+      "camera": {
+        "panel": "city2",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.44,
+            0.52
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "patch",
+          "id": "city",
+          "side": "B",
+          "at": 0.0,
+          "poly": [
+            [
+              28.922,
+              40.993
+            ],
+            [
+              28.945,
+              40.998
+            ],
+            [
+              28.965,
+              41.003
+            ],
+            [
+              28.978,
+              41.008
+            ],
+            [
+              28.986,
+              41.014
+            ],
+            [
+              28.976,
+              41.0175
+            ],
+            [
+              28.968,
+              41.021
+            ],
+            [
+              28.958,
+              41.026
+            ],
+            [
+              28.95,
+              41.031
+            ],
+            [
+              28.943,
+              41.037
+            ],
+            [
+              28.939,
+              41.04
+            ],
+            [
+              28.933,
+              41.022
+            ],
+            [
+              28.926,
+              41.006
+            ]
+          ],
+          "label": "Constantinople",
+          "labelSize": 28
+        },
+        {
+          "do": "patch",
+          "id": "camp",
+          "side": "A",
+          "at": 0.6,
+          "poly": [
+            [
+              28.9,
+              40.985
+            ],
+            [
+              28.919,
+              40.992
+            ],
+            [
+              28.925,
+              41.006
+            ],
+            [
+              28.931,
+              41.022
+            ],
+            [
+              28.937,
+              41.041
+            ],
+            [
+              28.926,
+              41.05
+            ],
+            [
+              28.9,
+              41.05
+            ]
+          ],
+          "label": "Ottomans",
+          "labelSize": 26
+        },
+        {
+          "do": "number",
+          "text": "60,000",
+          "sub": "Ottoman army",
+          "compare": "about a sold-out Emirates Stadium",
+          "where": [
+            28.93,
+            41.075
+          ],
+          "at": 1.8,
+          "until": 4.6
+        },
+        {
+          "do": "number",
+          "text": "7,000",
+          "sub": "defenders",
+          "compare": "about 18 jumbo jets full",
+          "where": [
+            28.955,
+            40.99
+          ],
+          "at": 5.0,
+          "until": 7.6
+        },
+        {
+          "side": "A",
+          "where": [
+            28.915,
+            41.035
+          ],
+          "at": 0.6,
+          "until": 6.5,
+          "act": "stand",
+          "then": [
+            {
+              "at": 1.9,
+              "act": "cheer"
+            }
+          ],
+          "size": 280,
+          "do": "puppet"
+        },
+        {
+          "side": "B",
+          "where": [
+            28.983,
+            41.02
+          ],
+          "at": 4.4,
+          "until": 11.8,
+          "act": "stand",
+          "then": [
+            {
+              "at": 5.1,
+              "act": "shock"
+            },
+            {
+              "at": 8.6,
+              "act": "cheer"
+            }
+          ],
+          "size": 280,
+          "do": "puppet"
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "Their pride: a giant iron chain across the Golden Horn harbour. No enemy ship gets in.",
+      "narration": "Their pride: a giant iron chain across the Golden Horn harbour. No enemy ship gets in.",
+      "camera": {
+        "panel": "city2",
+        "enter": "stay",
+        "zoom": [
+          1.1,
+          1.45
+        ],
+        "focus": [
+          [
+            0.44,
+            0.52
+          ],
+          [
+            0.62,
+            0.47
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "band",
+          "id": "chain",
+          "side": "B",
+          "path": [
+            [
+              28.978,
+              41.0175
+            ],
+            [
+              28.979,
+              41.0236
+            ]
+          ],
+          "widthKm": 0.2,
+          "at": 0.5,
+          "label": "Chain"
+        },
+        {
+          "do": "patch",
+          "id": "fleet",
+          "side": "A",
+          "at": 2.2,
+          "poly": [
+            [
+              28.9865,
+              41.035
+            ],
+            [
+              28.9955,
+              41.035
+            ],
+            [
+              28.9955,
+              41.039
+            ],
+            [
+              28.9865,
+              41.039
+            ]
+          ],
+          "label": "Ships",
+          "labelSize": 28
+        },
+        {
+          "do": "stamp",
+          "text": "Locked",
+          "where": [
+            28.965,
+            41.06
+          ],
+          "at": 3.6,
+          "size": 58,
+          "until": 5.6
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "For weeks, giant cannons pound the land walls. Then three Genoese ships smash through Mehmed's fleet. He is furious.",
+      "narration": "For weeks, giant cannons pound the land walls. Then three Genoese ships smash through Mehmed's fleet. He is furious.",
+      "camera": {
+        "panel": "city2",
+        "enter": "stay",
+        "zoom": [
+          1.45,
+          1.15
+        ],
+        "focus": [
+          [
+            0.62,
+            0.47
+          ],
+          [
+            0.45,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "April 1453",
+          "at": 0.1,
+          "until": 7.0
+        },
+        {
+          "do": "arrow",
+          "id": "gun",
+          "side": "A",
+          "from": [
+            28.905,
+            41.02
+          ],
+          "to": [
+            28.928,
+            41.018
+          ],
+          "widthKm": 0.3,
+          "at": 0.6,
+          "big": true
+        },
+        {
+          "do": "blot",
+          "colour": "fire",
+          "where": [
+            28.93,
+            41.016
+          ],
+          "radiusKm": 0.25,
+          "at": 1.6
+        },
+        {
+          "do": "arrow",
+          "id": "gen",
+          "side": "B",
+          "from": [
+            28.996,
+            41.004
+          ],
+          "to": [
+            28.979,
+            41.021
+          ],
+          "widthKm": 0.25,
+          "at": 3.6
+        },
+        {
+          "do": "stamp",
+          "text": "Furious",
+          "where": [
+            28.965,
+            41.06
+          ],
+          "at": 5.4,
+          "size": 56,
+          "until": 7.2
+        },
+        {
+          "side": "A",
+          "where": [
+            28.926,
+            41.035
+          ],
+          "at": 0.4,
+          "until": 6.4,
+          "act": "stand",
+          "then": [
+            {
+              "at": 4.9,
+              "act": "angry"
+            }
+          ],
+          "size": 280,
+          "do": "puppet"
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "say": "So on April twenty second, his men drag about seventy ships on greased logs, over the hill behind Galata, into the harbour.",
+      "narration": "So on April 22, his men drag about 70 ships on greased logs, over the hill behind Galata, into the harbour.",
+      "camera": {
+        "panel": "city3",
+        "enter": "drop",
+        "zoom": [
+          1.15,
+          1.4
+        ],
+        "focus": [
+          [
+            0.55,
+            0.45
+          ],
+          [
+            0.5,
+            0.44
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "slip",
+          "text": "22 April",
+          "at": 0.1,
+          "until": 7.5
+        },
+        {
+          "do": "patch",
+          "id": "fleet3",
+          "side": "A",
+          "at": 0.0,
+          "poly": [
+            [
+              28.9865,
+              41.035
+            ],
+            [
+              28.9955,
+              41.035
+            ],
+            [
+              28.9955,
+              41.039
+            ],
+            [
+              28.9865,
+              41.039
+            ]
+          ],
+          "label": "Ships",
+          "labelSize": 28
+        },
+        {
+          "do": "route",
+          "id": "over",
+          "side": "A",
+          "path": [
+            [
+              28.989,
+              41.035
+            ],
+            [
+              28.986,
+              41.04
+            ],
+            [
+              28.976,
+              41.043
+            ],
+            [
+              28.966,
+              41.039
+            ],
+            [
+              28.957,
+              41.0335
+            ]
+          ],
+          "style": "march",
+          "at": 1.0,
+          "big": true
+        },
+        {
+          "do": "number",
+          "text": "70",
+          "sub": "ships over land",
+          "where": [
+            28.985,
+            41.058
+          ],
+          "at": 2.8,
+          "until": 6.0
+        },
+        {
+          "do": "patch",
+          "id": "inside",
+          "side": "A",
+          "at": 5.2,
+          "poly": [
+            [
+              28.946,
+              41.033500000000004
+            ],
+            [
+              28.958000000000002,
+              41.033500000000004
+            ],
+            [
+              28.958000000000002,
+              41.0385
+            ],
+            [
+              28.946,
+              41.0385
+            ]
+          ],
+          "label": "Ships",
+          "labelSize": 24
+        },
+        {
+          "side": "A",
+          "where": [
+            28.948,
+            41.05
+          ],
+          "at": 0.5,
+          "until": 7.0,
+          "act": "stand",
+          "then": [
+            {
+              "at": 1.4,
+              "act": "point",
+              "target": [
+                28.985,
+                41.045
+              ]
+            }
+          ],
+          "size": 280,
+          "do": "puppet"
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "Now the harbour walls need guards too. Stretched thin, the city falls on May twenty ninth, after fifty three days.",
+      "narration": "Now the harbour walls need guards too. Stretched thin, the city falls on May 29, after 53 days.",
+      "camera": {
+        "panel": "city4",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.47,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "band",
+          "id": "chain4",
+          "side": "B",
+          "path": [
+            [
+              28.978,
+              41.0175
+            ],
+            [
+              28.979,
+              41.0236
+            ]
+          ],
+          "widthKm": 0.2,
+          "at": 0.0
+        },
+        {
+          "do": "patch",
+          "id": "in4",
+          "side": "A",
+          "at": 0.0,
+          "poly": [
+            [
+              28.946,
+              41.033500000000004
+            ],
+            [
+              28.958000000000002,
+              41.033500000000004
+            ],
+            [
+              28.958000000000002,
+              41.0385
+            ],
+            [
+              28.946,
+              41.0385
+            ]
+          ],
+          "label": "Ships",
+          "labelSize": 24
+        },
+        {
+          "do": "arrow",
+          "id": "a4",
+          "side": "A",
+          "from": [
+            28.952,
+            41.039
+          ],
+          "to": [
+            28.95,
+            41.03
+          ],
+          "widthKm": 0.12,
+          "at": 0.8
+        },
+        {
+          "do": "patch",
+          "id": "fall",
+          "side": "A",
+          "at": 3.6,
+          "poly": [
+            [
+              28.922,
+              40.993
+            ],
+            [
+              28.945,
+              40.998
+            ],
+            [
+              28.965,
+              41.003
+            ],
+            [
+              28.978,
+              41.008
+            ],
+            [
+              28.986,
+              41.014
+            ],
+            [
+              28.976,
+              41.0175
+            ],
+            [
+              28.968,
+              41.021
+            ],
+            [
+              28.958,
+              41.026
+            ],
+            [
+              28.95,
+              41.031
+            ],
+            [
+              28.943,
+              41.037
+            ],
+            [
+              28.939,
+              41.04
+            ],
+            [
+              28.933,
+              41.022
+            ],
+            [
+              28.926,
+              41.006
+            ]
+          ],
+          "label": "Fallen",
+          "labelSize": 34
+        },
+        {
+          "do": "number",
+          "text": "53",
+          "sub": "days of siege",
+          "where": [
+            28.955,
+            40.988
+          ],
+          "at": 4.6,
+          "until": 7.4
+        },
+        {
+          "side": "B",
+          "where": [
+            28.985,
+            41.012
+          ],
+          "at": 0.4,
+          "until": 6.2,
+          "act": "stand",
+          "then": [
+            {
+              "at": 4.0,
+              "act": "slump"
+            }
+          ],
+          "size": 280,
+          "do": "puppet"
+        }
+      ]
+    },
+    {
+      "role": "payoff",
+      "say": "The chain never broke. They just went over the hill.",
+      "narration": "The chain never broke. They just went over the hill.",
+      "camera": {
+        "panel": "city4",
+        "enter": "stay",
+        "zoom": [
+          1.12,
+          1.3
+        ],
+        "focus": [
+          [
+            0.47,
+            0.5
+          ],
+          [
+            0.6,
+            0.47
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "route",
+          "id": "over5",
+          "side": "A",
+          "path": [
+            [
+              28.989,
+              41.035
+            ],
+            [
+              28.986,
+              41.04
+            ],
+            [
+              28.976,
+              41.043
+            ],
+            [
+              28.966,
+              41.039
+            ],
+            [
+              28.957,
+              41.0335
+            ]
+          ],
+          "style": "march",
+          "at": 0.2
+        },
+        {
+          "do": "title",
+          "text": "Over the hill",
+          "sub": "Constantinople, 1453",
+          "at": 1.6,
+          "y": 0.28
+        },
+        {
+          "side": "A",
+          "where": [
+            28.938,
+            41.012
+          ],
+          "at": 0.3,
+          "act": "cheer",
+          "size": 280,
+          "do": "puppet"
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "title": "The Navy That Sailed Over a Hill (1453)",
+    "description": "Spring 1453: a chain shuts Constantinople's harbour, so Sultan Mehmed II has about 70 ships hauled over the hill behind Galata into the Golden Horn. Five weeks later the city falls. Told on a paper map. Sources: Encyclopaedia Britannica and World History Encyclopedia (Fall of Constantinople); army sizes are modern estimates.",
+    "tags": [
+      "fall of constantinople",
+      "1453",
+      "mehmed ii",
+      "byzantine empire",
+      "ottoman empire",
+      "golden horn",
+      "siege",
+      "history map",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "Ships on a hill"
+      },
+      {
+        "text": "The chain held"
+      },
+      {
+        "text": "53 days"
+      }
+    ]
+  },
+  "series": {
+    "kind": "battle",
+    "era": "medieval",
+    "subject": "Constantinople",
+    "lang": "en"
+  }
+}
