@@ -536,5 +536,10 @@
       "line": 10,
       "text": "I'M 12 NOW?!"
     }
-  ]
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
 }

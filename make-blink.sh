@@ -46,7 +46,7 @@ done
 for p in "${pids[@]}"; do wait "$p"; done
 
 python3 tools/blink/audio.py "$WORK/tl.json" "$WORK/mix.wav" --stems "$OUT/stems"
-bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav" -14 0.65   # SFX transients: room for AAC, true peak <= -1 dBTP
+bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav" -13.3 0.7   # aim -14, the limiter takes ~1.5 dB back; SFX transients keep the AAC true peak <= -1 dBTP
 python3 tools/blink/compose.py "$WORK/tl.json" "$WORK/frames" "$WORK/mix14.wav" "$OUT" --step "$STEP"
 node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$NAME-no-voice.mp4" | tee "$OUT/qa.txt"
 node tools/policy-check.mjs --write "$OUT/$NAME.policy.md" "$OUT/$NAME-no-voice.mp4"

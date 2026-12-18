@@ -62,6 +62,6 @@ Mạch chương 1 không theo bản nháp bữa sáng + bảng luật của bộ
 dựng 3D). Ba lần chớp đến từ chính truyền thống sinh nhật: đèn flash máy ảnh của bố, pháo giấy của Pip, mẹ bảo
 "nhắm mắt ước đi". Kết: mắt Toby khô dần, sắp phải chớp, mở sang chương 2 "Tape my eyes open".
 
-Ghi chú âm thanh (18/12): mix hoàn chỉnh đi qua `loudness.sh ... -14 0.65` (true peak AAC dưới −1 dBTP), nên đo ra
-khoảng −15 LUFS, chừa chỗ cho giọng chủ repo lồng sau. Ba stem trong `stems/` dùng chung một hệ số (không cắt đỉnh),
+Ghi chú âm thanh (18/12): mix hoàn chỉnh đi qua `loudness.sh ... -13.3 0.7` (true peak AAC dưới −1 dBTP), nên đo ra
+khoảng −14,9 LUFS, chừa chỗ cho giọng chủ repo lồng sau. Ba stem trong `stems/` dùng chung một hệ số (không cắt đỉnh),
 nên tổng của chúng nhỏ hơn mix khoảng 6–7 dB; khi trộn với giọng thì kéo cả ba lên cùng một mức.
