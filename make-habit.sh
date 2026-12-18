@@ -22,8 +22,8 @@ mkdir -p "$WORK" "$(dirname "$OUT")"
 node tools/variety-check.mjs "$BRIEF" ${RECENT_BRIEFS:+--recent "$RECENT_BRIEFS"}
 # Look check first (docs/habit.md): one frame per shot, checked against each shot's
 # "see" by tools/review-look.mjs (code checks, then a Claude reviewer). The full
-# render runs only when it passes; without Claude credentials a person looks at
-# $WORK/preview/sheet.jpg and $WORK/look.md and reruns with LOOK_APPROVED=1.
+# render runs only when it passes; without Claude credentials the video-approver
+# agent writes $WORK/approval.md (or a person reruns with LOOK_APPROVED=1).
 export PLATES=${PLATES:-$WORK/plates}
 if grep -q '"body3d"' "$BRIEF"; then
   mkdir -p "$PLATES"
@@ -52,8 +52,12 @@ node tools/review-look.mjs "$BRIEF" "$WORK/preview" --report "$WORK/look.md" > /
 LOOK=$?
 set -e
 if [ "$LOOK" = 1 ]; then echo "look check failed: see $WORK/look.md" >&2; exit 1; fi
+# Without Claude credentials the video-approver agent (docs/video-approver.md) looks
+# instead of a person: its DUYỆT in $WORK/approval.md counts only for these exact frames.
+if [ "$LOOK" != 0 ] && [ "${LOOK_APPROVED:-}" != 1 ] && [ -f "$WORK/approval.md" ] \
+   && node tools/approval-check.mjs "$WORK/approval.md" "$WORK/preview"; then LOOK_APPROVED=1; fi
 if [ "$LOOK" != 0 ] && [ "${LOOK_APPROVED:-}" != 1 ]; then
-  echo "look check needs a person: look at $WORK/preview/sheet.jpg and $WORK/look.md, then rerun with LOOK_APPROVED=1" >&2; exit 3
+  echo "look check needs approval: run video-reviewer then video-approver on $WORK/preview (writes $WORK/approval.md), then rerun" >&2; exit 3
 fi
 [ "${PREVIEW_ONLY:-}" = 1 ] && exit 0
 if grep -q '"body3d"' "$BRIEF"; then          # 3D close-ups: Blender plates first, two halves side by side

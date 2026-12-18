@@ -1,0 +1,146 @@
+# Render every shotcraft style (150, the original video-shotcraft Remotion demos in
+# shotcraft/remotion/, 1920x1080) on GitHub's runners, score each against the
+# library's gallery clip, join them into a reel and attach everything to the run.
+# Remotion cannot render in Claude's cloud (no Chrome download), so it runs here.
+# See docs/shotcraft-reel.md.
+name: shotcraft reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      styles:
+        description: '"all" or style ids separated by commas'
+        default: all
+        required: false
+      shards:
+        description: Parallel jobs
+        default: '10'
+        required: false
+      compare:
+        description: Score each render against the gallery clip of video-shotcraft (SSIM)
+        type: boolean
+        default: true
+      log_preview:
+        description: Print a tiny preview of each clip in the log (for checking a run)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shotcraft-reel-${{ github.run_id }}
+
+env:
+  # The gallery clips the demos are scored against (Apache-2.0 repo, public release).
+  GALLERY_ZIP: https://github.com/Vincentwei1021/video-shotcraft/releases/download/gallery-media/gallery-media.zip
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        env:
+          STYLES: ${{ inputs.styles }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          [[ "$SHARDS" =~ ^[0-9]+$ ]] || { echo "::error::shards must be a number"; exit 1; }
+          MATRIX=$(node tools/shotcraft-reel/reel.mjs matrix --styles "$STYLES" --shards "$SHARDS")
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "$MATRIX"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -q
+          # Inter, JetBrains Mono, URW (Helvetica/Palatino/Times metrics), Liberation (Arial), Noto CJK.
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core fonts-inter fonts-jetbrains-mono \
+            fonts-urw-base35 fonts-liberation fonts-noto-cjk
+          fc-cache -f >/dev/null
+      - run: npm ci
+      - name: Bundle the shotcraft entry once
+        run: |
+          npx remotion browser ensure
+          npx remotion bundle shotcraft/remotion/index.jsx --public-dir shotcraft/remotion/public --out-dir out/shotcraft-reel/bundle
+      - name: Fetch the gallery clips to compare against
+        if: ${{ inputs.compare }}
+        run: |
+          mkdir -p out/shotcraft-reel/reference
+          curl -fsSL --retry 3 -o out/shotcraft-reel/gallery.zip "$GALLERY_ZIP"
+          unzip -q -j -o out/shotcraft-reel/gallery.zip '*.mp4' -d out/shotcraft-reel/reference
+          rm out/shotcraft-reel/gallery.zip
+          ls out/shotcraft-reel/reference | wc -l
+      - name: Render this shard
+        env:
+          STYLES: ${{ inputs.styles }}
+          SHARDS: ${{ inputs.shards }}
+          REEL_LOG_PREVIEW: ${{ inputs.log_preview && '1' || '0' }}
+          REEL_REFERENCE: ${{ inputs.compare && 'out/shotcraft-reel/reference' || '' }}
+          REMOTION_ENTRY: out/shotcraft-reel/bundle
+          CONCURRENCY: 2
+        run: bash tools/shotcraft-reel/render-shard.sh "${{ matrix.shard }}" "$SHARDS" "$STYLES" out/shotcraft-reel/clips
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shotcraft-clips-${{ matrix.shard }}
+          if-no-files-found: warn
+          retention-days: 3
+          path: out/shotcraft-reel/clips/
+
+  join:
+    needs: render
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shotcraft-clips-*
+          merge-multiple: true
+          path: out/shotcraft-reel/clips
+      - name: Join into parts under 100 MB
+        run: |
+          D=out/shotcraft-reel
+          cat $D/clips/failed-*.txt 2>/dev/null | sort -u > $D/failed.txt || true
+          cat $D/clips/similarity-*.txt 2>/dev/null | sort > $D/similarity.txt || true
+          node tools/shotcraft-reel/reel.mjs join $D/clips $D/reel --max-mb 95 --failed $D/failed.txt --similarity $D/similarity.txt
+          ls -la $D/reel
+          cat $D/reel/styles.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the reel
+        uses: actions/upload-artifact@v4
+        with:
+          name: shotcraft-reel
+          retention-days: 30
+          path: out/shotcraft-reel/reel/
+      - name: Upload every clip in one zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: shotcraft-clips
+          retention-days: 30
+          path: out/shotcraft-reel/clips/*.mp4
