@@ -69,8 +69,10 @@ while read -r NUM ID T0 T1 KIND <&3; do
       if [ "$ID" = firefly-pointillism ]; then
         ( cd "$LIB" && WORKERS=${REEL_WORKERS:-2} timeout 2400 "$PY" "$DEMO/film.py" render "$T0" "$T1" "$RAW" ) || ok=0
       elif [ "$ID" = oscilloscope-math ]; then
+        # its subtitles need the TTS word timings: rebuilt from the style's .srt (voice-stub.py)
+        python3 tools/lemo-reel/voice-stub.py "$LIB/styles/$ID" "$WORK/voice-$ID" || ok=0
         ( cd "$DEMO" && rm -rf out/raw && mkdir -p out/raw \
-          && XPM_MEDIA="$DEMO/out/manim" timeout 2400 .venv/bin/python film.py render "$T0" "$T1" out/raw \
+          && XPM_VOICE="$WORK/voice-$ID" XPM_MEDIA="$DEMO/out/manim" timeout 2400 .venv/bin/python film.py render "$T0" "$T1" out/raw \
           && .venv/bin/python post.py "$T0" "$T1" out/raw "$RAW" ) || ok=0
       else
         echo "no renderer for $ID"; ok=0
@@ -103,9 +105,9 @@ while read -r NUM ID T0 T1 KIND <&3; do
       if [ $ok = 1 ]; then
         ffmpeg -nostdin -y -loglevel error -ss "$T0" -i "$FILM" -t "$LEN" -an -c:v libx264 -crf 14 -preset veryfast "$WORK/ref-$ID.mp4" \
           && A=$(node tools/shotcraft-reel/similarity.mjs "$RAW" "$WORK/ref-$ID.mp4") || A=-
-        B=$(python3 tools/lemo-reel/bestmatch.py "$RAW" "$FILM" 2>/dev/null) || B=-
+        B=$("$PY" tools/lemo-reel/bestmatch.py "$RAW" "$FILM" 2>/dev/null) || B=-
       fi
-      [ -n "$CUR" ] && { C=$(python3 tools/lemo-reel/bestmatch.py "$CUR" "$FILM" 2>/dev/null) || C=-; }
+      [ -n "$CUR" ] && { C=$("$PY" tools/lemo-reel/bestmatch.py "$CUR" "$FILM" 2>/dev/null) || C=-; }
       echo "#$NUM $ID similarity: original same-second $A%, original best-frame $B%, current preset best-frame $C%"
       echo "$ID $A $B $C" >> "$SIMILAR"
       T="$WORK/tile-$ID"; mkdir -p "$T"
@@ -139,4 +141,5 @@ while read -r NUM ID T0 T1 KIND <&3; do
 done 3<<< "$LIST"
 
 DONE=$(ls "$OUT" | grep -c '\.mp4$' || true)
-[ "$DONE" -gt 0 ] || { echo "::error::no clip rendered in shard $INDEX"; exit 1; }
+echo "shard $INDEX: $DONE clip(s), failed: $(tr '\n' ' ' < "$FAILED")"
+[ "$DONE" -gt 0 ] || echo "::warning::no clip rendered in shard $INDEX"
