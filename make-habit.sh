@@ -60,3 +60,7 @@ bash tools/comic-history/loudness.sh "$WORK/music.wav" "$WORK/mix.wav" -14
 AUDIO="$WORK/mix.wav" STYLE=kinetic bash grade.sh "$WORK/frames/frame-%05d.png" "$OUT"
 python3 tools/comic-history/kit.py "$WORK/kit-brief.json" "$WORK/timeline.json" "$OUT"
 node tools/qa-video.mjs --script "$BRIEF" --genre habit --style habit --layout "$WORK/timeline.json" --kit auto "$OUT"
+# YouTube policy check (docs/youtube-policy.md): AI-disclosure answer, music source, sourced health
+# claims, honest thumbnails, context on screen, variety against recent videos. Fails the run on a FAIL.
+FACTS="${BRIEF%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=""
+node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "${OUT%.mp4}.policy.md" "$OUT"

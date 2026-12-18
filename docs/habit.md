@@ -20,6 +20,15 @@ Không có `WALKER_SHEETS` thì dùng nhân vật vẽ bằng code (figure.py).
 Không có giọng đọc: file mp4 chỉ có nhạc và tiếng động, file .srt có đúng các chữ trên màn hình
 nếu muốn thu giọng sau.
 
+## Nhạc khác nhau mỗi video (chính sách YouTube, 18/12)
+
+Luật spam của YouTube lấy "kênh dùng đúng một bản nhạc nền trên nhiều video" làm ví dụ sản xuất hàng loạt
+(docs/youtube-policy.md). Vẫn 140 BPM, nhưng `habit.py` chọn giọng (A/B/C/D/E/G minor), vòng hợp âm
+(`Am F C G`, `Am G F G`, `Am Dm F E`, `F G Am Am`), kiểu hi-hat (`offbeat`, `shuffle`, `sixteenths`) và tiếng
+stab (`saw`, `square`, `pluck`) theo tên brief, ghi vào `timeline.json` và kit (`music.variant`). Ghim bằng
+`"habit": {"music": {"key": "D minor", "loop": "Am G F G", "hats": "shuffle", "stab": "pluck"}}`;
+`"music": "classic"` chơi lại bản cũ. Policy-check cảnh báo khi 2–3 video liền trước cùng bản.
+
 ## Brief
 
 Viết tay (title-to-brief không sinh được loại này). Xem ví dụ `examples/comic-history/brisk-walk-11-min-100-days.json`.

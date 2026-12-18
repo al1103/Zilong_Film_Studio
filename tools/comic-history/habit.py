@@ -37,6 +37,7 @@ checked by tools/review-look.mjs before the full render), "change" (the body
 changes a day-100 shot shows: posture, stride, breathing, heart, vessel,
 muscle-endurance).
 """
+import hashlib
 import json
 import math
 import os
@@ -675,10 +676,59 @@ def render_frame(args):
 SR = 48000
 
 
-def music(plan, path):
-    """Our own 140 BPM drive: kick on every beat, a clap on 2 and 4, off-beat hats,
-    an A minor sub bass and a saw stab that opens up by day 30, a riser into day 100,
-    a hit on every new day, and a hard stop on the last downbeat (the loop point)."""
+# Music variety (docs/youtube-policy.md): YouTube's spam policy gives "channels that use the exact
+# same background music ... across many videos" as its example of mass production, so every brief
+# gets its own take on the track: key, chord loop, hat feel and stab sound are picked from the brief's
+# name. "habit": {"music": "classic"} plays the old fixed track (A minor, Am F C G, off-beat hats, saw);
+# "habit": {"music": {"key": "D minor", "loop": "Am G F G", "hats": "shuffle", "stab": "pluck"}} pins one.
+MUSIC_KEYS = {'A minor': 0, 'B minor': 2, 'C minor': 3, 'D minor': 5, 'E minor': -5, 'G minor': -2}
+# chord loops written in A minor (transposed by the key): bass root per bar, triad per two bars
+MUSIC_LOOPS = {
+    'Am F C G': ((55.0, 43.65, 65.41, 49.0),
+                 ((220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7))),
+    'Am G F G': ((55.0, 49.0, 43.65, 49.0),
+                 ((220.0, 261.6, 329.6), (196.0, 246.9, 293.7), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7))),
+    'Am Dm F E': ((55.0, 73.42, 43.65, 41.2),
+                  ((220.0, 261.6, 329.6), (146.8, 174.6, 220.0), (174.6, 220.0, 261.6), (164.8, 207.7, 246.9))),
+    'F G Am Am': ((43.65, 49.0, 55.0, 55.0),
+                  ((174.6, 220.0, 261.6), (196.0, 246.9, 293.7), (220.0, 261.6, 329.6), (220.0, 261.6, 329.6))),
+}
+MUSIC_HATS = ('offbeat', 'shuffle', 'sixteenths')
+MUSIC_STABS = ('saw', 'square', 'pluck')
+MUSIC_CLASSIC = {'key': 'A minor', 'loop': 'Am F C G', 'hats': 'offbeat', 'stab': 'saw'}
+
+
+def music_variant(brief):
+    """The take on our track this brief gets: picked from its name unless habit.music pins one."""
+    spec = brief.get('habit', {}).get('music')
+    if spec == 'classic':
+        return dict(MUSIC_CLASSIC)
+    seed = int(hashlib.sha1(str(brief.get('name', '')).encode()).hexdigest(), 16)
+    pick = {}
+    for field, options in (('key', list(MUSIC_KEYS)), ('loop', list(MUSIC_LOOPS)),
+                           ('hats', list(MUSIC_HATS)), ('stab', list(MUSIC_STABS))):
+        pick[field] = options[seed % len(options)]
+        seed //= len(options)
+    if isinstance(spec, dict):
+        pick.update({k: v for k, v in spec.items() if k in pick})
+    if pick['key'] not in MUSIC_KEYS or pick['loop'] not in MUSIC_LOOPS or pick['hats'] not in MUSIC_HATS \
+            or pick['stab'] not in MUSIC_STABS:
+        raise ValueError(f'habit.music: unknown choice in {pick}')
+    return pick
+
+
+def music_label(v):
+    return f"{v['key']} · {v['loop']} · {v['hats']} hats · {v['stab']} stab"
+
+
+def music(plan, path, variant=None):
+    """Our own 140 BPM drive: kick on every beat, a clap on 2 and 4, hats, a minor sub bass
+    and a stab that opens up by day 7, a riser into day 100, a hit on every new day, and a hard
+    stop on the last downbeat (the loop point). The key, chord loop, hat feel and stab come from
+    `variant` (music_variant)."""
+    v = variant or dict(MUSIC_CLASSIC)
+    shift = 2 ** (MUSIC_KEYS[v['key']] / 12)
+    roots, triads = MUSIC_LOOPS[v['loop']]
     N = int(SR * plan.end)
     t = np.arange(N) / SR
     rng = np.random.default_rng(7)
@@ -702,8 +752,9 @@ def music(plan, path):
     hat_n, clap_n, air = noise_band(7000, 14000), noise_band(900, 5000), noise_band(400, 9000)
     scuff_n, click_n = noise_band(500, 2400), noise_band(2200, 8000)
     out = np.zeros(N)
-    bass_notes = [55.0, 55.0, 43.65, 43.65, 65.41, 65.41, 49.0, 49.0]   # A F C G, two bars each... per beat pairs
-    chords = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7)]
+    bass_notes = [r * shift for r in roots for _ in (0, 1)]          # one root per bar
+    chords = [tuple(f * shift for f in ch) for ch in triads]
+    hat_at = {'offbeat': 0.5, 'shuffle': 2 / 3, 'sixteenths': 0.5}[v['hats']]
     k = 0
     x = 0.0
     full_from = None
@@ -716,8 +767,8 @@ def music(plan, path):
         out += 0.55 * np.sin(ph) * env(x, 0.002, 0.18)
         if k % 2 == 1:
             out += 0.22 * clap_n * env(x, 0.001, 0.07)
-        out += 0.07 * hat_n * env(x + beat / 2, 0.001, 0.035)
-        if x >= full_from:
+        out += 0.07 * hat_n * env(x + beat * hat_at, 0.001, 0.035)
+        if x >= full_from or v['hats'] == 'sixteenths':
             out += 0.04 * hat_n * env(x + beat / 4, 0.001, 0.02) + 0.04 * hat_n * env(x + 3 * beat / 4, 0.001, 0.02)
         f = bass_notes[(k // 2) % 8]
         for h in (0, 0.5):
@@ -730,8 +781,11 @@ def music(plan, path):
             for fr in ch:
                 seg = (t >= x) & (t < x + beat * 1.6)
                 tt = t[seg] - x
-                saw = 2 * ((fr * tt) % 1) - 1
-                out[seg] += g * saw * np.exp(-tt / 0.35)
+                if v['stab'] == 'square':
+                    wave_ = np.sign(np.sin(2 * np.pi * fr * tt)) * 0.8
+                else:
+                    wave_ = 2 * ((fr * tt) % 1) - 1
+                out[seg] += g * wave_ * np.exp(-tt / (0.14 if v['stab'] == 'pluck' else 0.35))
         x += beat
         k += 1
     # a hit and a sub drop on each new day, a whoosh on every cut
@@ -819,7 +873,8 @@ def main(brief_path, work):
     count = int(round(plan.end * FPS))
     with Pool(int(os.environ.get('JOBS', os.cpu_count() or 2))) as pool:
         reports = pool.map(render_frame, [(brief, n, frames_dir) for n in range(count)], chunksize=4)
-    music(plan, os.path.join(work, 'music.wav'))
+    variant = music_variant(brief)
+    music(plan, os.path.join(work, 'music.wav'), variant)
     kb = kit_brief(brief, plan)
     for k, spec in enumerate(kb.get('publish', {}).get('thumbnails', [])):
         if spec.get('clean') and 'at' in spec:
@@ -840,6 +895,7 @@ def main(brief_path, work):
     first = plan.shots[0]
     timeline = {
         'look': 'kinetic', 'end': plan.end, 'bpm': plan.bpm,
+        'music': {'source': 'original, made in code (tools/comic-history/habit.py)', 'variant': music_label(variant)},
         'beats': [s['t'] for s in plan.shots],
         'shots': [{k: s[k] for k in ('t', 't_end', 'text', 'tone', 'day', 'scene') if k in s} for s in plan.shots],
         'captions': [[s['t'], s['t_end'], s['text'].replace('/', ' ')] for s in plan.shots],

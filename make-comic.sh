@@ -22,6 +22,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 BRIEF=${1:?Usage: bash make-comic.sh <brief.json> [out.mp4]}
+BRIEF_IN=$BRIEF   # the brief as given (its .facts.md sits beside it)
 NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).name)' "$BRIEF")
 OUT=${2:-out/${NAME}-comic-history.mp4}
 WORK=out/${NAME}-comic
@@ -142,6 +143,10 @@ AUDIO="$WORK/mix.wav" STYLE=$GRADE_STYLE bash grade.sh "$WORK/frames/frame-%05d.
 # Publishing kit beside the video: .srt, .kit.md (title, description, tags), 3 thumbnails.
 python3 tools/comic-history/kit.py "$NARRATED" "$WORK/timeline.json" "$OUT" >&2
 node tools/qa-video.mjs --script "$NARRATED" --style "$GRADE_STYLE" --layout "$WORK/timeline.json" --kit auto "$OUT"
+# YouTube policy check (docs/youtube-policy.md): AI-disclosure answer, music source, sourced health
+# claims, honest thumbnails, context on screen, variety against recent videos. Fails the run on a FAIL.
+FACTS="${BRIEF_IN%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=""
+node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "${OUT%.mp4}.policy.md" "$OUT"
 if [ "$(node tools/quality-config.mjs narration.noVoiceCut)" = true ]; then
   python3 tools/comic-history/audio.py --no-voice "$WORK/timeline.json" "$TRACK" "$WORK/bed-raw.wav"
   bash tools/comic-history/loudness.sh "$WORK/bed-raw.wav" "$WORK/bed.wav" -20
