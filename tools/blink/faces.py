@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """faces.py OUT_DIR — face decals for the Blink family: the shared blocky set plus `blink`.
 
+`yawn` (eyes squeezed, mouth a tall open oval) is for the contagious yawns of the night chapters.
 `blink` is the mechanic's own face: both eyes shut as two downward arcs and a small round mouth,
 used for the few frames around every blink (docs/blink.md). Everything else comes from
 tools/blocky/faces.py so both channels draw faces the same way.
@@ -61,9 +62,19 @@ def shout(d):
     d.rectangle([218, 300, 294, 322], fill=blocky.WHITE)
 
 
+def yawn(d):
+    """A big yawn: eyes squeezed into tight arcs with a tear in the corner, brows up, mouth a tall open oval."""
+    for cx in (188, 324):
+        d.arc([cx - 38, 200, cx + 38, 250], 200, 340, fill=blocky.INK, width=14)    # squeezed lids, curved up
+        d.ellipse([cx + (30 if cx > 256 else -50), 238, cx + (50 if cx > 256 else -30), 270], fill=blocky.TEAR)
+    blocky.brows(d, -10, y=160)
+    d.ellipse([214, 282, 298, 430], fill=blocky.INK)                                 # wide open mouth
+    d.ellipse([234, 372, 278, 418], fill=(230, 110, 120, 255))                       # tongue
+
+
 def main(out):
     blocky.main(out)
-    for name, fn in (('blink', blink), ('strain', strain), ('droop', droop), ('shout', shout)):
+    for name, fn in (('blink', blink), ('strain', strain), ('droop', droop), ('shout', shout), ('yawn', yawn)):
         im = Image.new('RGBA', (blocky.S, blocky.S), (0, 0, 0, 0))
         fn(ImageDraw.Draw(im))
         im.save(os.path.join(out, name + '.png'))

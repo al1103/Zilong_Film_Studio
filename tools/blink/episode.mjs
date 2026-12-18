@@ -35,7 +35,8 @@ export const DEFAULTS = {
   chapterDuration: [45, 90], firstTrigger: 15, firstMinuteTriggers: 3, followShots: 3,
   shotAvg: [2.0, 4.0], shotHardMax: 5.5, letterMin: 1.5, blinkTime: 0.35, captionWords: [1, 5],
 };
-export const UNSAFE = ['kill', 'dead', 'die', 'blood', 'gun', 'knife', 'stupid', 'idiot', 'shut up', 'hate you', 'fat', 'girlfriend', 'boyfriend', 'date'];
+// romance stays out ("girlfriend", "boyfriend", "dating"); plain "date" is allowed (a calendar date, picture-day date)
+export const UNSAFE = ['kill', 'dead', 'die', 'blood', 'gun', 'knife', 'stupid', 'idiot', 'shut up', 'hate you', 'fat', 'girlfriend', 'boyfriend', 'dating'];
 export const SIZE_KIND = { close: 'face', xclose: 'face', mid: 'mid', wide: 'wide', low: 'wide', prop: 'prop' };
 const MOVES = ['push', 'pull', 'still', 'drift', 'crane-up', 'crane-down', 'shake'];
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
@@ -67,7 +68,7 @@ export function loadBible() {
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
       const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-      bible.setPlaces[d.set] = Object.keys(d.places || {});
+      bible.setPlaces[d.set] = [...new Set([...(bible.setPlaces[d.set] || []), ...Object.keys(d.places || {})])];   // kitchen.json adds setfx only
       bible.setFx = { ...(bible.setFx || {}), [d.set]: d.setfx || [] };
       for (const [k, v] of Object.entries(d.places || {})) bible.places[k] = { ...v, set: d.set };
     }
@@ -77,6 +78,34 @@ export function loadBible() {
   const sf = path.join(ROOT, 'shotcraft/blink-season.json');
   bible.season = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).chapters : [];
   return bible;
+}
+
+/** The names a shot's "sfx" may use: the keys of SHOT_SFX in tools/blink/audio.py (read from the file, one list). */
+export function shotSfxNames() {
+  const src = fs.readFileSync(path.join(ROOT, 'tools/blink/audio.py'), 'utf8');
+  const m = src.match(/^SHOT_SFX = \{([\s\S]*?)^\}/m);
+  return m ? [...m[1].matchAll(/'([a-z0-9-]+)':\s*\(/g)].map((x) => x[1]) : [];
+}
+
+/** Problems with one shot's "sfx": a name, {kind, at, gain}, or a list of them; at = seconds into the shot. */
+export function checkShotSfx(s, names = shotSfxNames()) {
+  if (s.sfx == null) return [];
+  const errors = [];
+  const list = Array.isArray(s.sfx) ? s.sfx : [s.sfx];
+  const d = s.end != null && s.start != null ? s.end - s.start : null;
+  list.forEach((e, i) => {
+    const where = list.length > 1 ? `sfx[${i}]` : 'sfx';
+    const kind = typeof e === 'string' ? e : e && typeof e === 'object' ? e.kind : undefined;
+    if (typeof kind !== 'string') { errors.push(`${where} must be a sound name or {"kind", "at", "gain"}`); return; }
+    if (!names.includes(kind)) errors.push(`${where} "${kind}" is not a sound in tools/blink/audio.py SHOT_SFX (${names.join(', ')})`);
+    if (typeof e === 'object') {
+      for (const k of Object.keys(e)) if (!['kind', 'at', 'gain'].includes(k)) errors.push(`${where}: unknown key "${k}" (kind, at, gain)`);
+      if (e.at != null && (typeof e.at !== 'number' || e.at < 0)) errors.push(`${where}.at must be seconds into the shot (>= 0)`);
+      else if (e.at != null && d != null && e.at > d) errors.push(`${where}.at ${e.at} s is past the end of the shot (${d.toFixed(2)} s)`);
+      if (e.gain != null && (typeof e.gain !== 'number' || e.gain <= 0 || e.gain > 2)) errors.push(`${where}.gain must be a number in (0, 2]`);
+    }
+  });
+  return errors;
 }
 
 export const FX_KINDS = ['flash', 'confetti', 'dust', 'pepper', 'bubbles', 'chalk', 'smoke', 'popcorn', 'feathers', 'steam', 'leaves', 'snow', 'sparkle'];
@@ -210,6 +239,7 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
 
   // shots
   const kinds = new Set();
+  const sfxNames = shotSfxNames();
   let age = brief.blink?.start ?? C.start;
   tl.shots.forEach((s) => {
     const cam = s.cam || {};
@@ -225,6 +255,7 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
       for (const w of ['hold', 'wear']) if (a[w] && !bible.handProps.includes(a[w])) errors.push(`${s.id}: ${w} "${a[w]}" is not in blink-props.json`);
     }
     for (const f of [s.setfx || []].flat()) if (!(bible.setFx?.[room] || []).includes(f)) errors.push(`${s.id}: setfx "${f}" is not in the ${room} set`);
+    for (const e of checkShotSfx(s, sfxNames)) errors.push(`${s.id}: ${e}`);
     const fx = typeof s.fx === 'object' && s.fx ? s.fx.kind : s.fx;
     if (fx && !FX_KINDS.includes(fx)) errors.push(`${s.id}: fx "${fx}" must be one of ${FX_KINDS.join('/')}`);
     for (const p of s.props || []) if (!props.includes(p)) errors.push(`${s.id}: prop "${p}" is not in blink-bible`);

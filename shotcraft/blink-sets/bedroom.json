@@ -168,14 +168,14 @@
           0.2,
           0.45
         ],
-        "strength": 0.36,
+        "strength": 0.2,
         "sun": 0.35,
         "sunColor": [
           0.6,
           0.7,
           1.0
         ],
-        "fill": 1050
+        "fill": 500
       }
     },
     "morning": {

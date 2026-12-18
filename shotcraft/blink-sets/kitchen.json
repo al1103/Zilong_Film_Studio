@@ -1,0 +1,13 @@
+{
+  "set": "kitchen",
+  "look": "The Blink family's kitchen (chapter 1's birthday morning), built in tools/blink/kitchen.py build_kitchen: table with the cake, counter with stove, toaster and the giant cookie jar (gold letter), fridge, whiteboard, window onto the yard. Its places live in shotcraft/blink-bible.json (places); this file only adds the set's setfx.",
+  "lowZ": 2.75,
+  "letterPlace": "counter-top",
+  "places": {},
+  "setfx": ["steam", "toaster-pop", "lights-dim"],
+  "setfxAbout": {
+    "steam": "a blue kettle appears on the stove ring and breathes white steam puffs from its spout; a mug anyone holds in the shot steams too (the steam fx in a shot's \"fx\" is the hero-hand particle stream, this is the set's own)",
+    "toaster-pop": "the toaster's lever is down, two slices of toast jump up at 40% of the shot and settle sticking out",
+    "lights-dim": "the room light sinks to about 35% over the first 40% of the shot (power cut, bedtime, a spooky beat); faces stay readable"
+  }
+}

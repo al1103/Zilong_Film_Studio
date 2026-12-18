@@ -121,6 +121,28 @@ def build_kitchen():
     cyl('stove_ring', 0.5, 0.08, (sx - 1.4, sy + 1.2, 3.08), mat('iron', (0.15, 0.15, 0.17), 0.4))
     cyl('pan', 0.6, 0.2, (sx - 1.4, sy + 1.2, 3.22), mat('pan', (0.2, 0.2, 0.22), 0.3))
     box('toaster', (0.9, 0.6, 0.7), (sx + 0.2, sy + 1.5, 3.4), red, bevel=0.15)
+    # setfx dressing (shotcraft/blink-sets/kitchen.json), hidden unless a shot asks: toast that pops, a kettle that steams
+    toast = mat('toast', (0.86, 0.6, 0.3), 0.8)
+    W['toast'] = [box(f'toast{k}', (0.5, 0.12, 0.5), (sx + 0.2, sy + 1.5 + dy, 3.45), toast, bevel=0.06)
+                  for k, dy in enumerate((-0.11, 0.11))]
+    W['toast_home'] = [o.location.copy() for o in W['toast']]
+    W['toast_lever'] = box('toast_lever', (0.08, 0.14, 0.08), (sx + 0.67, sy + 1.5, 3.55), mat('lever', (0.15, 0.15, 0.17), 0.4), bevel=0.02)
+    W['toast_lever_home'] = W['toast_lever'].location.copy()
+    kx, ky = sx - 1.4, sy + 1.2
+    kettle_m = mat('kettle', (0.35, 0.62, 0.85), 0.35)
+    W['kettle'] = [cyl('kettle_body', 0.48, 0.75, (kx, ky, 3.75), kettle_m, 20),
+                   cone('kettle_top', 0.48, 0.2, 0.25, (kx, ky, 4.25), kettle_m, 20),
+                   cyl('kettle_knob', 0.1, 0.12, (kx, ky, 4.42), mat('kettle_knob', (0.15, 0.15, 0.17), 0.4), 10),
+                   cone('kettle_spout', 0.12, 0.06, 0.6, (kx + 0.55, ky - 0.1, 3.95), kettle_m, 10, rot=(0, math.radians(55), 0)),
+                   box('kettle_handle', (0.12, 0.7, 0.12), (kx - 0.5, ky, 4.2), mat('kettle_knob', (0.15, 0.15, 0.17), 0.4), bevel=0.04)]
+    W['spout'] = Vector((kx + 0.8, ky - 0.1, 4.15))
+    steam = mat('kitchen_steam', (1.0, 1.0, 1.0), 0.9, emit=0.5)
+    steam.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.45
+    steam.blend_method = 'BLEND'
+    steam.shadow_method = 'NONE'
+    W['steam'] = [box(f'kitchen_steam{k}', (1, 1, 1), (0, 0, -50), steam, bevel=0.5) for k in range(24)]
+    for o in [*W['toast'], W['toast_lever'], *W['kettle'], *W['steam']]:
+        o.hide_render = True
     jx, jy, jz = PLACES['counter-top']['at']
     cyl('jar', 0.85, 1.9, (jx, jy, jz + 0.95), mat('jarglass2', (0.82, 0.92, 0.98), 0.1, emit=0.15), 24)
     cyl('jar_lid', 0.92, 0.3, (jx, jy, jz + 2.05), red, 24)
@@ -212,6 +234,51 @@ def build_kitchen():
         box(f'flag{k}', (0.6, 0.05, 0.7), (x, 6.15, 7.6 - 0.25 * math.sin(k / 8 * math.pi)), mat(f'flagc{k % 5}', bcols[k % 5], 0.6),
             bevel=0.02, rot=(0, math.radians(45), 0))
     return W
+
+
+def animate_kitchen(W, shot, u, t, actors):
+    """Kitchen setfx (shotcraft/blink-sets/kitchen.json): steam, toaster-pop, lights-dim. Chapter 1 uses none."""
+    fx = shot.get('setfx') or []
+    fx = {fx} if isinstance(fx, str) else set(fx)
+    # toaster-pop: the lever is down, the toast jumps up at 40 % of the shot and settles sticking out
+    pop = 'toaster-pop' in fx
+    for o, home in zip(W['toast'], W['toast_home']):
+        o.hide_render = not pop
+        w = min(1.0, max(0.0, (u - 0.4) / 0.25)) if pop else 0.0
+        z = 0.42 * smooth(min(1.0, w * 3)) + 0.45 * math.sin(math.pi * w)
+        o.location = home + Vector((0, 0, z))
+    W['toast_lever'].hide_render = not pop
+    W['toast_lever'].location = W['toast_lever_home'] + Vector((0, 0, -0.25 if pop and u < 0.4 else 0))
+    # steam: the kettle on the stove (and any mug held in the shot) breathes white puffs
+    steam = 'steam' in fx
+    for o in W['kettle']:
+        o.hide_render = not steam
+    srcs = [W['spout']] if steam else []
+    if steam:
+        for name in ('prop_mug_0', 'prop_mug_1'):
+            m = bpy.data.objects.get(name)
+            if m is not None and m.matrix_world.translation.z > -40:
+                srcs.append(m.matrix_world @ Vector((0.75, 0, -1.55)))
+    n = len(W['steam'])
+    for j, o in enumerate(W['steam']):
+        if not srcs:
+            o.hide_render = True
+            o.location = (0, 0, -50)
+            continue
+        c = srcs[j % len(srcs)]
+        ph = (u * 1.3 + j / n * 1.7) % 1.0
+        o.hide_render = False
+        o.location = c + Vector((0.25 * math.sin(t * 2.4 + j) + 0.5 * ph, 0.15 * math.cos(t * 1.9 + j), ph * 2.2))
+        sz = 0.07 + 0.26 * ph * (1 - ph) * 2
+        o.scale = (sz, sz, sz * 1.2)
+    # lights-dim: the room light sinks to ~35 % over the first 40 % of the shot (power cut, bedtime, a spooky beat)
+    base = W.get('_world_base')
+    wl = W.get('_world')
+    if base and wl:
+        k = lerp(1.0, 0.35, smooth(min(1.0, u / 0.4))) if 'lights-dim' in fx else 1.0
+        wl['bg'].inputs['Strength'].default_value = base['bg'] * k
+        wl['sun'].data.energy = base['sun'] * k
+        wl['fill'].data.energy = base['fill'] * k
 
 
 def build_common(W):
@@ -404,7 +471,7 @@ def actor_pos(a, u):
     return p, yaw
 
 
-OWN_FACES = ('blink', 'strain', 'droop', 'shout')
+OWN_FACES = ('blink', 'strain', 'droop', 'shout', 'yawn')
 
 
 def stage_person(P, a, t, u, phase, stoop=0.0):
@@ -695,6 +762,175 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
     grade(G, W, L1 if kk > 0.5 else L0, flash)
     pos, aim, lens = camera_for(dict(shot['cam']), u, t, actors)
     look_at(cam, pos, aim, lens)
+    return actors
+
+
+# ---------------------------------------------------------------- probes: is the letter on screen, do actors overlap
+LETTER_PX = 40          # a letter shorter than this (at 1920x1080) does not read
+INSIDE = 1.2            # actor roots closer than this (x their mean scale) are always "inside"
+# footprints in person units (x scale), half-depth along the facing, half-width across it:
+TORSO = (0.5, 1.0)      # torsos overlap -> "inside" (one person stands in the other)
+REACH = (0.6, 2.0)      # shoulders + arms overlap -> "tight" (reviewers: off +-1.7 too close, +-2.4 safe side by side)
+SINK = 0.05             # torsos overlapping deeper than this (x scale) -> "inside" (0.08 already shows an arm in a body); an edge touch is "tight"
+
+
+def _project(sc, cam, pts):
+    """Camera-view box of world points: (x0, y0, x1, y1) in 0..1, clipped, the unclipped box, and all in front."""
+    from bpy_extras.object_utils import world_to_camera_view
+    v = [world_to_camera_view(sc, cam, p) for p in pts]
+    front = all(p.z > 0 for p in v)
+    xs, ys = [p.x for p in v], [p.y for p in v]
+    full = (min(xs), min(ys), max(xs), max(ys))
+    clip = (max(0.0, full[0]), max(0.0, full[1]), min(1.0, full[2]), min(1.0, full[3]))
+    return clip, full, front
+
+
+def _area(b):
+    return max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+
+
+def _occluded(sc, cam, obj, targets):
+    """Share of target points whose ray from the camera hits something rendered before the object."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    o = cam.matrix_world.translation
+    hit_n = 0
+    for p in targets:
+        d = p - o
+        dist = d.length
+        d.normalize()
+        start, left = o.copy(), dist
+        for _ in range(8):
+            ok, loc, _n, _i, hit, _m = sc.ray_cast(dg, start, d, distance=left)
+            if not ok:
+                break
+            h = hit.original if hasattr(hit, 'original') else hit
+            if h == obj or (h.parent is not None and h.parent == obj):
+                break
+            if h.hide_render or (loc - o).length > dist - 0.05:
+                step = (loc - start).length + 1e-3
+                start, left = loc + d * 1e-3, left - step
+                if left <= 0:
+                    break
+                continue
+            hit_n += 1
+            break
+    return hit_n / max(1, len(targets))
+
+
+def probe_letter(sc, cam, W):
+    """The gold letter seen from the camera: in frame, height in px at 1920x1080, share occluded."""
+    o = W.get('letter')
+    if o is None or o.hide_render:
+        return None
+    bpy.context.view_layer.update()
+    corners = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    clip, full, front = _project(sc, cam, corners)
+    frac = _area(clip) / max(1e-9, _area(full))
+    in_frame = front and frac >= 0.5
+    h = (clip[3] - clip[1]) * 1080 if front else 0.0
+    occ = 0.0
+    if in_frame:
+        c = sum(corners, Vector()) / 8
+        occ = _occluded(sc, cam, o, [c] + [c.lerp(k, 0.5) for k in corners[::2]])
+    return {'inFrame': bool(in_frame), 'heightPx': round(max(0.0, h), 1), 'occluded': round(occ, 2)}
+
+
+def _footprint(P, half):
+    """Floor rectangle of a person: centre, facing axis, side axis, half-extents (scaled)."""
+    m = P.root.matrix_world
+    c = m.translation
+    fx = (m.to_3x3() @ Vector((1, 0, 0)))
+    fx.z = 0
+    fx = fx.normalized() if fx.length > 1e-6 else Vector((1, 0, 0))
+    return Vector((c.x, c.y)), Vector((fx.x, fx.y)), Vector((-fx.y, fx.x)), (half[0] * P.scale, half[1] * P.scale)
+
+
+def _penetration(r1, r2):
+    """How deep two oriented floor rectangles overlap (separating-axis test): <= 0 apart, > 0 the overlap."""
+    c1, a1, b1, h1 = r1
+    c2, a2, b2, h2 = r2
+    d = c2 - c1
+    pen = 1e9
+    for ax in (a1, b1, a2, b2):
+        p1 = h1[0] * abs(a1.dot(ax)) + h1[1] * abs(b1.dot(ax))
+        p2 = h2[0] * abs(a2.dot(ax)) + h2[1] * abs(b2.dot(ax))
+        pen = min(pen, p1 + p2 - abs(d.dot(ax)))
+    return pen
+
+
+def probe_overlap(sc, cam, S, actors):
+    """Pairs of staged actors on screen that stand in each other: kind "inside" (torsos overlap, or roots nearer
+    than INSIDE x scale) or "tight" (shoulders/arms overlap), root distance, share of the smaller screen box overlapped."""
+    boxes = {}
+    for aid, v in actors.items():
+        P = S.people[aid]
+        base, s = P.root.matrix_world.translation.copy(), P.scale
+        top = (v[2].z if v[2] is not None else base.z + 5.2 * s) + 0.7 * s
+        pts = [Vector((base.x + dx * s, base.y + dy * s, z)) for dx in (-0.8, 0.8) for dy in (-0.8, 0.8) for z in (base.z, top)]
+        clip, _full, front = _project(sc, cam, pts)
+        boxes[aid] = (P, base, s, clip if front and _area(clip) > 0 else None)
+    out = []
+    ids = sorted(boxes)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            Pa, pa, sa, ba = boxes[a]
+            Pb, pb, sb, bb = boxes[b]
+            if ba is None or bb is None or abs(pa.z - pb.z) > 3.0:
+                continue
+            d = math.hypot(pa.x - pb.x, pa.y - pb.y)
+            m = (sa + sb) / 2
+            torso = _penetration(_footprint(Pa, TORSO), _footprint(Pb, TORSO))
+            reach = _penetration(_footprint(Pa, REACH), _footprint(Pb, REACH))
+            if d < INSIDE * m or torso > SINK * m:
+                kind = 'inside'
+            elif reach > 0:
+                kind = 'tight'
+            else:
+                continue
+            inter = (max(ba[0], bb[0]), max(ba[1], bb[1]), min(ba[2], bb[2]), min(ba[3], bb[3]))
+            share = _area(inter) / max(1e-9, min(_area(ba), _area(bb)))
+            out.append({'a': a, 'b': b, 'dist': round(d, 2), 'kind': kind, 'torso': round(max(0.0, torso), 2),
+                        'reach': round(max(0.0, reach), 2), 'screenOverlap': round(share, 2)})
+    return out
+
+
+def probe_preview(S, W, I, G, cam, sc, shots, A, work, pick):
+    """Sample every letter shot each 0.1 s and every shot at 10/50/90 % (no render) -> letters.json, overlap.json."""
+    letters, overlap = [], []
+    for i in pick:
+        s = shots[i - 1]
+        a, b = s['start'], s['end']
+        if s.get('letter'):
+            n = max(1, int((b - a) / 0.1))
+            rows = []
+            for k in range(n):
+                apply(S, W, I, G, cam, s, a + (k + 0.5) * (b - a) / n, A)
+                rows.append(probe_letter(sc, cam, W) or {'inFrame': False, 'heightPx': 0.0, 'occluded': 0.0})
+            apply(S, W, I, G, cam, s, preview_time(s, A), A)
+            prev = probe_letter(sc, cam, W) or {'inFrame': False, 'heightPx': 0.0, 'occluded': 0.0}
+            vis = [r['inFrame'] and r['heightPx'] >= LETTER_PX for r in rows]
+            dt = (b - a) / n
+            letters.append({'n': i, 'id': s['id'], 'start': a, 'end': b, 'preview': prev, 'samples': n,
+                            'visibleSec': round(sum(vis) * dt, 2),
+                            'offscreenSec': round(sum(not r['inFrame'] for r in rows) * dt, 2),
+                            'smallSec': round(sum(r['inFrame'] and r['heightPx'] < LETTER_PX for r in rows) * dt, 2),
+                            'occludedSec': round(sum(r['inFrame'] and r['occluded'] >= 0.5 for r in rows) * dt, 2),
+                            'maxHeightPx': max(r['heightPx'] for r in rows)})
+        seen = {}
+        for uu in (0.1, 0.5, 0.9):
+            actors = apply(S, W, I, G, cam, s, a + uu * (b - a), A)
+            bpy.context.view_layer.update()
+            for w in probe_overlap(sc, cam, S, actors):
+                k = (w['a'], w['b'])
+                if k not in seen or w['dist'] < seen[k]['dist']:
+                    seen[k] = dict(w, at=uu)
+        for w in seen.values():
+            overlap.append({'n': i, 'id': s['id'], **w})
+    total = round(sum(x['visibleSec'] for x in letters), 2)
+    json.dump({'res': [1920, 1080], 'minPx': LETTER_PX, 'shots': letters, 'visibleTotal': total},
+              open(os.path.join(work, 'letters.json'), 'w'), indent=1)
+    json.dump({'inside': INSIDE, 'torso': TORSO, 'reach': REACH, 'sink': SINK, 'pairs': overlap}, open(os.path.join(work, 'overlap.json'), 'w'), indent=1)
+    print(f'[blink] probe: letter visible {total:.2f} s in {len(letters)} letter shots, {len(overlap)} close actor pairs', flush=True)
 
 
 def lineup(S, W, G, cam, sc, out):
@@ -756,7 +992,10 @@ def main():
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--shots', default='')
     ap.add_argument('--lineup', action='store_true')
+    ap.add_argument('--probe', default='', help='where letters.json / overlap.json go (default: the parent of --out)')
+    ap.add_argument('--probe-only', action='store_true', help='with --preview: only the probes, no frames')
     args = ap.parse_args(argv)
+    work = os.path.abspath(args.probe or os.path.dirname(os.path.abspath(args.out)))
     tl = json.load(open(args.timeline)) if args.timeline else {'ages': {'open': 14, 'events': []}, 'fps': 30, 'shots': []}
     if args.setcheck:
         tl['set'] = args.setcheck
@@ -778,8 +1017,10 @@ def main():
     sc.eevee.use_bloom = True
     sc.eevee.bloom_intensity = 0.03
     set_name = tl.get('set', 'kitchen')
+    mod = None
     if set_name == 'kitchen':
         W = build_kitchen()
+        W['_animate'] = animate_kitchen
     else:
         spec = importlib.util.spec_from_file_location(f'blinkset_{set_name}', os.path.join(HERE, 'sets', f'{set_name}.py'))
         mod = importlib.util.module_from_spec(spec)
@@ -793,6 +1034,7 @@ def main():
         W['letter'].data.body = tl['letter']
     I = build_insert()
     world = build_world(sc)
+    W['_world'] = world
     wl = SETS.get(set_name, {}).get('world')
     vt = SETS.get(set_name, {}).get('variants', {}).get(tl.get('time', ''), {})
     W['_time'] = tl.get('time', '')   # sets may read it (night lamp, moon ...)
@@ -805,6 +1047,8 @@ def main():
         world['sun'].data.energy = wl.get('sun', 2.6)
         world['sun'].data.color = tuple(wl.get('sunColor', (1.0, 0.94, 0.82)))
         world['fill'].data.energy = wl.get('fill', 1800)
+    W['_world_base'] = dict(bg=world['bg'].inputs['Strength'].default_value, sun=world['sun'].data.energy,
+                            fill=world['fill'].data.energy)
     G = build_grade(sc)
     S = Stage(os.path.abspath(args.faces))
     cam_data = bpy.data.cameras.new('cam')
@@ -819,12 +1063,28 @@ def main():
     if args.lineup:
         lineup(S, W, G, cam, sc, args.out)
         return
+    if mod is not None and hasattr(mod, 'prepare'):   # e.g. the living room renders Grandma for the TV once
+        def still(shot, path, res=(480, 270)):
+            keep = (sc.render.resolution_x, sc.render.resolution_y, sc.render.filepath)
+            sc.render.resolution_x, sc.render.resolution_y = res
+            apply(S, W, I, G, cam, shot, shot['start'] + 0.6 * (shot['end'] - shot['start']), A)
+            tmp = f'{path}.{os.getpid()}.png'
+            sc.render.filepath = tmp
+            bpy.ops.render.render(write_still=True)
+            os.replace(tmp, path)
+            sc.render.resolution_x, sc.render.resolution_y, sc.render.filepath = keep
+        os.makedirs(work, exist_ok=True)
+        mod.prepare(W, tl, still, work)
     if args.setcheck:
         setcheck(S, W, I, G, cam, sc, args.out, args.setcheck)
         return
     shots = tl['shots']
     if args.preview:
         pick = [int(x) for x in args.shots.split(',')] if args.shots else range(1, len(shots) + 1)
+        os.makedirs(work, exist_ok=True)
+        probe_preview(S, W, I, G, cam, sc, shots, A, work, range(1, len(shots) + 1))   # always the whole chapter
+        if args.probe_only:
+            return
         for i in pick:
             s = shots[i - 1]
             t = preview_time(s, A)
@@ -836,18 +1096,30 @@ def main():
         return
     total = round((tl['card']['start'] if tl.get('card') else tl['duration']) * fps)   # the end card is 2D
     lo, hi = (map(int, args.frames.split('-')) if args.frames else (0, total - 1))
+    rows = []   # what the probes saw on every frame of this job (tools/blink/probe.py --full merges the jobs)
     for f in range(lo, hi + 1):
         if f % args.step:
             continue
         path = os.path.join(os.path.abspath(args.out), f'{f:05d}.png')
-        if os.path.exists(path):
-            continue
         t = (f + 0.5) / fps
         s = next((x for x in shots if x['start'] <= t < x['end']), shots[-1])
-        apply(S, W, I, G, cam, s, t, A)
+        actors = apply(S, W, I, G, cam, s, t, A)
+        bpy.context.view_layer.update()
+        row = {'f': f, 'n': shots.index(s) + 1, 'id': s['id']}
+        if s.get('letter'):
+            row['letter'] = probe_letter(sc, cam, W)
+        close = probe_overlap(sc, cam, S, actors)
+        if close:
+            row['overlap'] = close
+        rows.append(row)
+        if os.path.exists(path):
+            continue
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
         print(f'[blink] frame {f} shot {s["id"]}', flush=True)
+    os.makedirs(os.path.join(work, 'probe'), exist_ok=True)
+    json.dump({'fps': fps, 'step': args.step, 'minPx': LETTER_PX, 'frames': rows},
+              open(os.path.join(work, 'probe', f'render-{lo:05d}-{hi:05d}.json'), 'w'))
 
 
 def setcheck(S, W, I, G, cam, sc, out, name):

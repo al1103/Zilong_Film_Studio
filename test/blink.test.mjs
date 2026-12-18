@@ -32,3 +32,18 @@ test('the checker catches a blink with no counter insert and a copied catchphras
   c.lines[0].text = 'Every cute shrinks me!';
   assert.ok(blink.checkEpisode(c).length > 0);
 });
+
+test('shot sfx: names come from audio.py SHOT_SFX, at stays inside the shot', () => {
+  const names = blink.shotSfxNames();
+  assert.ok(names.includes('pop') && names.includes('tv-on'));
+  const shot = { start: 1, end: 3 };
+  assert.deepEqual(blink.checkShotSfx({ ...shot, sfx: 'pop' }, names), []);
+  assert.deepEqual(blink.checkShotSfx({ ...shot, sfx: [{ kind: 'ding', at: 0.5, gain: 0.8 }, 'tink'] }, names), []);
+  assert.ok(blink.checkShotSfx({ ...shot, sfx: 'kaboom' }, names).length);
+  assert.ok(blink.checkShotSfx({ ...shot, sfx: { kind: 'pop', at: 5 } }, names).some((e) => /past the end/.test(e)));
+});
+
+test('kid-safe words: "Save the date" is fine, "dating" is not', () => {
+  assert.ok(!blink.UNSAFE.includes('date'));
+  assert.ok(blink.UNSAFE.includes('dating'));
+});

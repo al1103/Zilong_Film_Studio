@@ -3,7 +3,8 @@
 # English kids story channel, 16:9, rendered in Blender (owner 18/12: "3D Blender").
 # Steps:
 #   1. check the chapter (tools/blink/episode.mjs): timing, blinks, counter insert + scale shot, letters, beats.md
-#   2. faces, one preview frame per shot, HUD + captions on top, labelled look sheet (sheet.jpg)
+#   2. faces, one preview frame per shot, HUD + captions on top, labelled look sheet (sheet.jpg); probes:
+#      the gold letter must read on screen >= 1.5 s (letters.json, else exit 1), close actors (overlap.json)
 #      -> stops here until the look is approved (video-reviewer + video-approver, or LOOK_APPROVED=1)
 #   3. full render "on twos" in BLINK_JOBS parallel Blender processes
 #   4. sound in code at -14 LUFS: ambience + foley + hard SFX, no music, no voice (owner 18/12: the owner dubs
@@ -25,10 +26,16 @@ mkdir -p "$WORK/frames" "$WORK/prev" "$WORK/prevc"
 
 node tools/blink/episode.mjs "$BRIEF" --write "$WORK/tl.json" --beats "$OUT/beats.md"
 python3 tools/blink/faces.py "$WORK/faces"
+rm -f "$WORK/letters.json" "$WORK/overlap.json"   # Blender exits 0 on a Python error: never read an old probe
 blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline "$WORK/tl.json" --faces "$WORK/faces" \
   --out "$WORK/prev" --res $RES --samples "$SAMPLES" --preview > "$WORK/preview.log" 2>&1
 python3 tools/blink/compose.py "$WORK/tl.json" "$WORK/prev" --preview "$WORK/prevc"
 python3 tools/blocky/sheet.py "$WORK/tl.json" "$WORK/prevc" "$OUT/sheet.jpg"
+# the gold letter really on screen (letters.json) and actors standing inside each other (overlap.json, warnings);
+# fails here when the letter reads < 1.5 s. LETTER_CHECK=0 only reports.
+if ! python3 tools/blink/probe.py "$WORK" --min "$(node -e 'console.log((JSON.parse(require("fs").readFileSync("opuscraft.config.json")).blink||{}).letterMin??1.5)')"; then
+  [ "${LETTER_CHECK:-1}" = 0 ] || { echo "[make-blink] gold letter check failed: $WORK/letters.json (sheet: $OUT/sheet.jpg)"; exit 1; }
+fi
 if [ "${LOOK_APPROVED:-0}" != 1 ]; then
   echo "[make-blink] look sheet $OUT/sheet.jpg + $OUT/beats.md: video-reviewer + video-approver, then LOOK_APPROVED=1"
   exit 0
@@ -38,6 +45,7 @@ FRAMES=$(node -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1])
 PER=$(( (FRAMES + JOBS - 1) / JOBS ))
 pids=()
 [ "${REUSE_FRAMES:-0}" = 1 ] && JOBS=0   # REUSE_FRAMES=1: frames already rendered, only redo sound, mux, QA
+[ "$JOBS" -gt 0 ] && rm -rf "$WORK/probe"
 for ((j = 0; j < JOBS; j++)); do
   a=$(( j * PER )); b=$(( a + PER - 1 )); [ $b -ge "$FRAMES" ] && b=$(( FRAMES - 1 ))
   blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline "$WORK/tl.json" --faces "$WORK/faces" \
@@ -45,6 +53,7 @@ for ((j = 0; j < JOBS; j++)); do
   pids+=($!)
 done
 for p in "${pids[@]}"; do wait "$p"; done
+python3 tools/blink/probe.py "$WORK" --full   # report only: the letter and overlaps over every rendered frame
 
 python3 tools/blink/audio.py "$WORK/tl.json" "$WORK/mix.wav" --stems "$OUT/stems"
 bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav" -13.3 0.7   # aim -14, the limiter takes ~1.5 dB back; SFX transients keep the AAC true peak <= -1 dBTP

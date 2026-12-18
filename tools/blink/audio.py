@@ -7,6 +7,7 @@ và srt"), so the mix has no music and no voice, only three layers:
 - ambience: the place the chapter is in (tl.set) at its time of day (tl.time), dipped 4 dB under every
   line so the dub sits on top, a tight dry tone under the wrist-counter insert:
     kitchen  room tone, the fridge hum, birds through the window (night: crickets instead of birds);
+    (kitchen setfx: toaster-pop = lever latch + pop, steam = the kettle's hiss, lights-dim = a switch click)
     living   room tone, a soft wall-clock tick-tock, faint birds outside by day, the TV's hum only in shots
              whose setfx has tv-on / tv-call;
     bedroom  a quieter room, a small ticking clock, birds by day (a dawn chorus in "morning"); at night
@@ -900,6 +901,18 @@ def story_events(tl):
             ev.append((blink['t'] - 0.15, 'sfx', 'tink', 0.25))
         if kind == 'sparkle' and not blink:
             ev.append((a + 0.25 * d, 'sfx', 'sparkle', 0.3))
+        # --- the kitchen (kitchen.py animate_kitchen): lever down + pop at 40 %, the kettle's hiss, a dimming click
+        if 'toaster-pop' in fx:
+            ev.append((a + 0.05, 'foley', 'latch', 0.4))
+            ev.append((a + 0.4 * d, 'sfx', 'pop', 0.6))
+            ev.append((a + 0.42 * d, 'sfx', 'tink', 0.3))
+        if 'steam' in fx and kind != 'steam':
+            ev.append((a, 'foley', ('steam', d), 0.5))
+        if 'lights-dim' in fx:
+            ev.append((a + 0.05, 'foley', 'lamp_click', 0.5))
+        # --- school: the camera flash switched off
+        if 'flash-off' in new:
+            ev.append((a + 0.1, 'foley', 'remote_click', 0.4))
         # --- the living room: TV, video call, self-timer
         if 'tv-on' in new:
             ev.append((a + 0.05, 'sfx', 'tv_on', 0.5))

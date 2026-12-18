@@ -5,6 +5,9 @@ each prop is a list of parts in the local frame of a hand or a head:
   hand frame: the arm hangs along -z, the palm is near z = -2.0, +x points where the arm points
   head frame: +x is the face, +z up, the eyes at about (0.62, +-0.25, 0.7)
 An actor in a shot carries one with  "hold": "<prop>"  (right hand) and/or  "wear": "<prop>"  (head).
+A part may set "alpha" (0..1) to be see-through, e.g. the clear tape over the eyelids.
+The face decal (tools/blocky/kit.py) is a 1.16 square at x 0.617, centred at z 0.6: the eyes of the stock
+faces sit at y +-0.154, z ~0.55-0.75 (wide-eyed "strain" up to 0.78), the brows at z ~0.82-0.87.
 
 Particles: one pool of small blocks re-skinned per shot. "fx" in a shot is a kind name or
 {"kind": ..., "from": actor id}. Motions: stream (from an actor to the hero), fall (from above, around the
@@ -44,6 +47,11 @@ def _part(name, p, parent):
     col = tuple(p.get('color', (0.8, 0.8, 0.8)))
     m = mat(f'prop_{name}', col, p.get('rough', 0.5), emit=p.get('emit', 0.0),
             emit_color=tuple(p['emitColor']) if p.get('emitColor') else None)
+    if p.get('alpha') is not None:   # see-through part (clear tape over the eyelids): alpha blend, no shadow
+        m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = p['alpha']
+        m.blend_method = 'BLEND'
+        m.shadow_method = 'NONE'
+        m.show_transparent_back = False
     rot = tuple(math.radians(r) for r in p.get('rot', (0, 0, 0)))
     at = tuple(p.get('at', (0, 0, 0)))
     s = p.get('shape', 'box')

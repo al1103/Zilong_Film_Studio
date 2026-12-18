@@ -4,9 +4,12 @@ Built by tools/blink/kitchen.py when a chapter has "set": "living" (data: shotcr
 Floor z=0, back wall y=6.4, side walls x=+-8.6, ceiling 9.1, open toward -y (the cameras).
 The sofa seat tops sit at 1.55 (kitchen SEAT_Z). The gold letter is the face of the big wall clock over the sofa.
 Grandma's call stage lives far away at x=-300; when a shot's camera is on it, a dark screen border is parented
-to the render camera so the view reads as a video call.
+to the render camera so the view reads as a video call. For setfx tv-call, prepare() renders Grandma there once
+per chapter (<work>/tv-call.png) and the TV shows that picture; call-blur softens the TV picture and the
+full-screen call view (depth of field focused on the screen border).
 """
 import math
+import os
 import sys
 
 import bpy
@@ -308,6 +311,8 @@ def build(places, bible):
     box('living_tv', (4.8, 0.3, 2.9), cab + Vector((0, 0, 3.45)), dark, bevel=0.08, rot=(0, 0, rz))
     W['screen_mat'] = _unique_mat('living_screen', (0.04, 0.05, 0.07), 0.15, emit=0.0)
     W['screen'] = box('living_screen', (4.4, 0.06, 2.5), cab + n * 0.17 + Vector((0, 0, 3.45)), W['screen_mat'], bevel=0.0, rot=(0, 0, rz))
+    W['screen_home'] = W['screen_mat']
+    W['call_mats'] = {}   # tv-call / call-blur pictures of Grandma, made by prepare() once per chapter
     W['tv_light'] = _light('living_tv_light', 'AREA', cab + n * 0.6 + Vector((0, 0, 3.45)), 0, (0.6, 0.75, 1.0), size=4.0)
     # aim the TV light along the screen normal
     W['tv_light'].rotation_euler = (-Vector((n.x, n.y, -0.05))).to_track_quat('Z', 'Y').to_euler()
@@ -445,6 +450,63 @@ def _on_call(shot, actors):
     return on in actors and actors[on][0].x < -150
 
 
+# ---------------------------------------------------------------- Grandma on the TV
+def _picture_mat(name, img, strength):
+    """An emissive screen showing img (u = the screen's local x, v = its height), a slow push for life."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.02, 0.02, 0.03, 1)
+    b.inputs['Roughness'].default_value = 0.2
+    b.inputs['Emission Strength'].default_value = strength
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    comb = nt.nodes.new('ShaderNodeCombineXYZ')
+    mp = nt.nodes.new('ShaderNodeMapping')
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = img
+    tex.interpolation = 'Cubic'
+    tex.extension = 'EXTEND'
+    nt.links.new(tc.outputs['Generated'], sep.inputs['Vector'])
+    nt.links.new(sep.outputs['X'], comb.inputs['X'])
+    nt.links.new(sep.outputs['Z'], comb.inputs['Y'])
+    nt.links.new(comb.outputs['Vector'], mp.inputs['Vector'])
+    nt.links.new(mp.outputs['Vector'], tex.inputs['Vector'])
+    nt.links.new(tex.outputs['Color'], b.inputs['Emission Color'])
+    m['mapping'] = mp.name
+    return m
+
+
+def _uses_call(tl):
+    fx = set(tl.get('setfx') or [])
+    for s in tl.get('shots', []):
+        f = s.get('setfx') or []
+        fx |= {f} if isinstance(f, str) else set(f)
+    return bool(fx & {'tv-call', 'call-blur'})
+
+
+def prepare(W, tl, still, work):
+    """Render Grandma June in her call room once (head and shoulders, waving) and put it on the TV for tv-call.
+
+    The picture is cached as <work>/tv-call.png; call-blur shows a soft copy (the same picture shrunk to 1/12
+    and drawn back up with cubic filtering)."""
+    if not _uses_call(tl):
+        return
+    path = os.path.join(work, 'tv-call.png')
+    if not os.path.exists(path):
+        shot = {'id': '_tvgrab', 'start': 0.0, 'end': 1.0, '_grab': True, 'setfx': [],
+                'cam': {'on': 'grandma', 'size': 'close', 'move': 'still'},
+                'actors': [{'id': 'grandma', 'at': 'call', 'do': 'wave', 'face': 'happy'}]}
+        still(shot, path, (480, 270))
+    img = bpy.data.images.load(path, check_existing=True)
+    soft = img.copy()
+    soft.name = 'tv-call-soft'
+    soft.scale(40, 22)
+    W['call_mats'] = {'tv-call': _picture_mat('living_screen_call', img, 1.3),
+                      'call-blur': _picture_mat('living_screen_blur', soft, 1.3)}
+
+
 # ---------------------------------------------------------------- per frame
 def animate(W, shot, u, t, actors):
     fx = _fx(shot)
@@ -455,15 +517,24 @@ def animate(W, shot, u, t, actors):
     for h, ln in zip(W['hands'], (0.38, 0.55)):
         a = h.rotation_euler.y
         h.location = (c.x + 0.5 * ln * math.sin(a), h.location.y, c.z + 0.5 * ln * math.cos(a))
-    # TV: off / movie glow with flicker / warm video call
+    # TV: off / movie glow with flicker / Grandma's video call (sharp or blurry)
+    W['screen'].active_material = W['screen_home']
     if 'tv-on' in fx:
         fl = 1.0 + 0.18 * math.sin(t * 23) + 0.12 * math.sin(t * 7.3 + 1) + (0.35 if (int(t * 6) % 7) == 3 else 0)
         _emit(W['screen_mat'], 6.0 * fl, (0.7, 0.85, 1.0))
         W['tv_light'].data.energy = 1800 * fl
         W['tv_light'].data.color = (0.6, 0.75, 1.0)
-    elif 'tv-call' in fx:
-        _emit(W['screen_mat'], 4.0 + 0.3 * math.sin(t * 3), (1.0, 0.8, 0.62))
-        W['tv_light'].data.energy = 1200
+    elif fx & {'tv-call', 'call-blur'}:
+        pic = W['call_mats'].get('call-blur' if 'call-blur' in fx else 'tv-call')
+        if pic is not None:   # Grandma on the screen (prepare); a slow push keeps the picture alive
+            W['screen'].active_material = pic
+            z = 1.0 - 0.04 * smooth(u)
+            mp = pic.node_tree.nodes[pic['mapping']]
+            mp.inputs['Scale'].default_value = (z, z, 1)
+            mp.inputs['Location'].default_value = ((1 - z) / 2, (1 - z) / 2 * 1.2, 0)
+        else:
+            _emit(W['screen_mat'], 1.3, (1.0, 0.8, 0.62))
+        W['tv_light'].data.energy = 600
         W['tv_light'].data.color = (1.0, 0.82, 0.65)
     else:
         _emit(W['screen_mat'], 0.0, (0.05, 0.06, 0.08))
@@ -504,7 +575,14 @@ def animate(W, shot, u, t, actors):
 def _call_screen(W, shot, u, t, actors, fx):
     sc = bpy.context.scene
     cam = sc.camera
-    if cam is None or not _on_call(shot, actors):
+    # call-blur: the full-screen call goes soft (focus on the screen border, Grandma far behind it)
+    if cam is not None:
+        blur = 'call-blur' in fx and _on_call(shot, actors) and not shot.get('_grab')
+        cam.data.dof.use_dof = blur
+        if blur:
+            cam.data.dof.focus_distance = 0.5
+            cam.data.dof.aperture_fstop = 6.0   # ~2 % of the frame width of blur: soft, Grandma still readable
+    if cam is None or not _on_call(shot, actors) or shot.get('_grab'):
         for o in W['call_parts']:
             o.location = OFF
             o.hide_render = True

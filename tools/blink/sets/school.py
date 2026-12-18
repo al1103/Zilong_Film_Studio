@@ -12,7 +12,7 @@ A bright primary-school classroom corner in the same chunky block style as the k
 The room faces the camera at -y like the kitchen; the class "front" is the left wall, so the kids sit
 turned a little towards the board. Nothing here copies a real school, brand or flag; the only text is
 the alphabet strip and the letter. setfx (animate): bell, projector, photo-light, photo-light-twice,
-chalk-write, clock-spin, door-open, door-closed, picture-day. The picture-day kit only shows on picture day:
+chalk-write, clock-spin, door-open, door-closed, picture-day, flash-off. The picture-day kit only shows on picture day:
 in a shot whose setfx has "picture-day" or "photo-light*", or that stages someone (or aims the camera) at
 school-photo-stool / school-photographer / school-tripod; otherwise it would stand in the board and desk shots.
 """
@@ -270,7 +270,11 @@ def build(places, bible):
     box('school_cam_body', (0.7, 0.95, 0.65), (tx, ty, 4.45), mat('school_cambody', (0.2, 0.2, 0.24), 0.4), bevel=0.1, rot=(0, 0, taim))
     cyl('school_cam_lens', 0.24, 0.5, (tx + 0.5 * math.cos(taim), ty + 0.5 * math.sin(taim), 4.45), dark, 16,
         rot=(0, math.pi / 2, taim))
-    box('school_cam_top', (0.3, 0.4, 0.18), (tx, ty, 4.85), red, bevel=0.04, rot=(0, 0, taim))
+    # the flash head on top: a white face that glows softly when ready, pops with photo-light, dark with flash-off
+    box('school_cam_top', (0.3, 0.4, 0.18), (tx, ty, 4.85), dark, bevel=0.04, rot=(0, 0, taim))
+    W['camflash_mat'] = own_mat('school_camflash', (0.9, 0.9, 0.92), 0.3, emit=0.5, emit_color=(1.0, 1.0, 0.98))
+    box('school_cam_flash', (0.04, 0.34, 0.13), (tx + 0.16 * math.cos(taim), ty + 0.16 * math.sin(taim), 4.85),
+        W['camflash_mat'], bevel=0.01, rot=(0, 0, taim))
 
     W['photo_kit'] = [bpy.data.objects[k] for k in set(bpy.data.objects.keys()) - before]
 
@@ -487,6 +491,17 @@ def animate(W, shot, u, t, actors):
     p = max([_pop(u, a) for a in pops] or [0.0])
     _emit(W['soft_mat'], 1.2 + 15 * p)
     W['flash'].data.energy = 2200 * p
+    # the camera's own flash head (and the photographer's hand-held camera): ready glow, pop, or switched off
+    off = 'flash-off' in fx
+    _emit(W['camflash_mat'], 0.0 if off else 0.5 + 30 * p)
+    W['camflash_mat'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = \
+        (0.18, 0.18, 0.2, 1) if off else (0.9, 0.9, 0.92, 1)
+    for k in (0, 1):
+        o = bpy.data.objects.get(f'prop_big-camera_{k}_2')
+        if o is not None and o.active_material is not None:
+            b = o.active_material.node_tree.nodes['Principled BSDF']
+            b.inputs['Emission Strength'].default_value = 0.0 if off else 2.0
+            b.inputs['Base Color'].default_value = (0.18, 0.18, 0.2, 1) if off else (0.98, 0.98, 1.0, 1)
     # chalk lines write themselves row by row
     rows = W['chalk_rows']
     total = sum(len(r) for r in rows)

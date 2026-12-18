@@ -4,7 +4,7 @@
   "lowZ": 2.35,
   "letterPlace": "school-front",
   "world": {"bg": [1.0, 0.97, 0.9], "strength": 0.6, "sun": 2.4, "sunColor": [1.0, 0.95, 0.84], "fill": 1900},
-  "setfx": ["bell", "projector", "photo-light", "photo-light-twice", "chalk-write", "clock-spin", "door-open", "door-closed", "picture-day"],
+  "setfx": ["bell", "projector", "photo-light", "photo-light-twice", "chalk-write", "clock-spin", "door-open", "door-closed", "picture-day", "flash-off"],
   "setfxAbout": {
     "bell": "the wall bell's hammer rattles against the dome for the whole shot",
     "projector": "the screen rolls down over the chalkboard (first 40% of the shot), then glows white; the ceiling projector's lens lights up",
@@ -14,6 +14,7 @@
     "clock-spin": "the wall clock's hands race round (time flying)",
     "door-open": "the classroom door swings from shut to open in the first half of the shot (by default it stands open)",
     "door-closed": "the door stays shut (nobody can stand in the doorway then)",
+    "flash-off": "the photographer's flash is switched off: the white flash head on the tripod camera and on the hand-held big camera go dark grey and never pop (the softbox keeps its own glow and still pops with photo-light)",
     "picture-day": "show the picture-day kit (blue backdrop, stool, softbox, tripod camera). It also shows by itself in shots with photo-light* or anyone at school-photo-stool / school-photographer; put it in every shot of the picture-day chapter so it does not pop in and out between cuts"
   },
   "placeZ": {
