@@ -36,8 +36,14 @@ W3D=$(python3 -c 'import json,sys; h=json.load(open(sys.argv[1])).get("habit",{}
 if [ "$W3D" = 1 ]; then
   export WALKER3D=${WALKER3D:-$WORK/walker3d}
   mkdir -p "$WALKER3D"
+  # Shots with "gait": "run" or "climb" need their own sets (full and feet, three moods).
+  SETS=$(python3 -c 'import json,sys
+h=json.load(open(sys.argv[1])).get("habit",{})
+g=sorted({s.get("gait") for s in h.get("shots",[])} & {"run","climb"})
+base="full-tired,full-steady,full-strong,full-tired-stand,feet-tired,feet-steady,feet-strong"
+print(",".join([base]+[f"{v}-{m}-{x}" for x in g for v in ("full","feet") for m in ("tired","steady","strong")]))' "$BRIEF")
   blender -b --factory-startup --python tools/comic-history/walker3d.py -- "$WALKER3D" \
-    --samples "${SAMPLES:-8}" --skip-existing > "$WALKER3D/render.log" 2>&1
+    --sets "$SETS" --samples "${SAMPLES:-8}" --skip-existing > "$WALKER3D/render.log" 2>&1
 fi
 python3 tools/comic-history/habit.py --preview "$BRIEF" "$WORK/preview"
 set +e

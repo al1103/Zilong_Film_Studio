@@ -125,15 +125,32 @@ if [ -n "${PUPPET_SHEETS:-}" ]; then
 fi
 python3 tools/comic-history/sheets.py "$NARRATED" "$SHEETS" >&2 || echo "[comic] puppet sheets failed; going on without the missing ones" >&2
 PUPPET_ARGS=()
+FROM_SHEETS=""
 for sheet in "$SHEETS"/*.png; do
   [ -e "$sheet" ] || continue
   side=$(basename "$sheet" .png)
   if python3 tools/comic-history/extract.py "$sheet" "$WORK/puppets/$side" >&2; then
     PUPPET_ARGS=(--puppets "$WORK/puppets")
+    FROM_SHEETS="$FROM_SHEETS$side,"
   else
     echo "[comic] could not cut puppet $side; it is left out" >&2
   fi
 done
+# Flat 2D characters drawn in code (comic.characters "flat", the default in opuscraft.config.json;
+# "none" keeps the old rule): every side or cast member with a "puppet" but no rig from a sheet
+# gets one from tools/comic-history/flatcast.py, so history videos never wait for drawings.
+CHARACTERS=$(python3 -c 'import json,sys
+b=json.load(open(sys.argv[1])); c=json.load(open("opuscraft.config.json"))
+print(b.get("comic",{}).get("characters") or c.get("comic",{}).get("characters","none"))' "$NARRATED")
+if [ "$CHARACTERS" = "flat" ]; then
+  # Only rigs cut from a sheet in this run are kept; flat rigs are drawn again every run, so a
+  # look changed in the brief is never hidden by a rig left over from an earlier run.
+  if python3 tools/comic-history/flatcast.py "$NARRATED" "$WORK/puppets" --skip "$FROM_SHEETS" --sheet >&2; then
+    [ -n "$(ls "$WORK/puppets" 2>/dev/null)" ] && PUPPET_ARGS=(--puppets "$WORK/puppets")
+  else
+    echo "[comic] flat characters failed; going on without them" >&2
+  fi
+fi
 python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
 fi
 python3 tools/comic-history/audio.py "$WORK/timeline.json" "$TRACK" "$WORK/mix-raw.wav"

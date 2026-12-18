@@ -282,7 +282,12 @@
         "scene": "bars",
         "drop": 23,
         "title": "RISK OF EARLY DEATH",
-        "see": "Bar chart titled risk of early death, the second bar drops by 23 percent in gold."
+        "see": "Bar chart titled risk of early death, the second bar drops by 23 percent in gold.",
+        "names": [
+          "NO EXERCISE",
+          "11 MIN A DAY"
+        ],
+        "source": "LINKED · 196 STUDIES · 30M PEOPLE"
       },
       {
         "text": "1,100 MINUTES / TOTAL.",

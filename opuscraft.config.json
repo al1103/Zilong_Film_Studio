@@ -26,5 +26,8 @@
       "3d": [60, 200],
       "habit": [45, 200]
     }
+  },
+  "comic": {
+    "characters": "flat"
   }
 }

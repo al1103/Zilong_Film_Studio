@@ -253,6 +253,8 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 | `rain` | `until` |
 | `puppet` | `side` or `who` (a `comic.cast` member), `where` (feet), `act`, `target`, `then`, `until`, `face`, `size`, `enter` |
 
+A puppet hops in 0.8 s before its `at` and hops out for 0.8 s after its `until`. If the same character stays on one panel across beats, keep one puppet event (its `until` and `then` times count from its own beat, so they may run past that beat) instead of ending it and starting a new one: two copies of the same face cross each other on screen otherwise (seen 18/12 in Constantinople and Diomede).
+
 ## Puppets
 
 A side's puppet sheet is `<side>.png` (`A.png`). A long film with several characters a side lists
@@ -349,8 +351,13 @@ only whether the key is set; GitHub masks the value.
 
 ## Limits
 
-- Puppets need an image generator (Gemini key or your own sheets); without one
-  the film has none, rather than code-drawn stand-ins.
+- Puppets come from your own sheets first, then Gemini; for any side still without
+  a rig, `comic.characters: "flat"` (the default since Dec 18, owner's choice
+  "2D phẳng") draws a flat 2D character in code (`tools/comic-history/flatcast.py`):
+  round head, dot eyes, a coat in the side's colour, an optional hat
+  (`puppet.flat`: hat turban|helmet|cap|hood|fez|none, coat, skin, beard, cape).
+  Generic soldiers and villagers only: no real faces, flags or symbols.
+  `"characters": "none"` keeps the old rule (no sheet, no puppet).
 - Gemini's free tier gives the image model no quota (HTTP 429, limit 0): the key's
   Google project needs billing on, or draw the sheets in another app.
 - No speech bubbles; fonts are open stand-ins (`tools/comic-history/fonts/README.md`).

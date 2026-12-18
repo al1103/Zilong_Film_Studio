@@ -34,9 +34,13 @@ class Walker3D:
         self.k = SIZE
         self._raw, self._scaled = {}, {}
 
-    def _pick(self, mood, walk, hf):
+    def _pick(self, mood, walk, hf, gait='walk'):
         """A close-up (a figure taller than the frame) takes the legs-only set when there is one."""
         names = []
+        if gait in ('run', 'climb') and walk:
+            if hf > 0.9 * FIG.H:
+                names.append(f'feet-{mood}-{gait}')
+            names += [f'full-{mood}-{gait}', f'full-steady-{gait}']
         if hf > 0.9 * FIG.H:
             names.append(f'feet-{mood}')
         names.append(f'full-{mood}' + ('' if walk else '-stand'))
@@ -68,7 +72,7 @@ class Walker3D:
         if xray or scan:
             return self.fallback(out, x, y, hf, phase, mood, walk, xray=xray, hair=hair, flip=flip, alpha=alpha,
                                  sweat_t=sweat_t, **({'scan': scan} if scan else {}))
-        name = self._pick(mood, walk, hf)
+        name = self._pick(mood, walk, hf, kw.get('gait') or 'walk')
         meta = self.sets[name]
         n = meta['frames']
         i = int(round((phase % 1.0) * n)) % n if (walk and n > 1) else 0
@@ -108,9 +112,22 @@ class Walker3D:
         """Swap figure.walker for this one. The 3D stride is seen at a slant, so the ground scrolls
         a little slower to keep a planted foot planted."""
         FIG.walker = self.draw
+        self.draw.__func__.scale_k = self.k
         k = self.sets.get('full-steady', next(iter(self.sets.values())))['stride_x']
         base = FIG.stride_length
-        FIG.stride_length = lambda mood='steady': base(mood) * k * self.k
+        sets = self.sets
+
+        def stride(mood='steady', gait_name='walk'):
+            for n in (f'full-{mood}-{gait_name}', f'full-steady-{gait_name}'):
+                if gait_name != 'walk' and n in sets:
+                    return sets[n]['stride'] * sets[n]['stride_x'] * self.k
+            return base(mood) * k * self.k
+        FIG.stride_length = stride
+        climb = next((m for n, m in sets.items() if n.startswith('full-') and m.get('gait') == 'climb'), None)
+        if climb:      # the 2D stairs follow the sprites' steps (figure heights, before SIZE)
+            st = climb['stairs']
+            FIG.STAIRS = dict(tread=st['tread'], rise=st['rise'], riser=st['riser'], sx=climb['stride_x'],
+                              sy=climb.get('stride_y', 0.0))
         # the shoe close-up: both shoes and the shins in frame, a little left of centre
         FIG.FEET_HF, FIG.FEET_X = FEET_HF, FEET_X
         return self

@@ -40,13 +40,15 @@ Viết tay (title-to-brief không sinh được loại này). Xem ví dụ `exam
   - `day`: ngày của shot, giữ nguyên nếu bỏ trống; chỉ được tăng dần và phải tới ngày cuối.
   - `beats`: số phách nhạc (mặc định 2, ≈0,86 s ở 140 BPM).
   - `scene` và các khóa của cảnh:
-    - `street` (`sky` night/dusk/day hoặc 2 giá trị để chuyển, `rain`, `mood` tired/steady/strong, `walk`)
+    - `street` (`sky` night/dusk/day hoặc 2 giá trị để chuyển, `rain`, `mood` tired/steady/strong, `walk`,
+      `gait` walk/run/climb: `run` chạy bộ, `climb` leo cầu thang có vẽ bậc, tay vịn; `feet` và `split` cũng nhận `gait`)
     - `feet`, `xray` (`labels`: heart, thigh, calf), `split` (ngày 1 bên trái, ngày cuối bên phải)
     - `vessel` (`open` mạch nở ra, `wide`, `warm` 0–1)
     - `muscle` (`strength`, `grow`: thớ cơ chân phồng theo bước, thanh sức mạnh 10 vạch)
     - `brain` (`lift` 0–1: mạng nơ-ron sáng dần từ xanh sang vàng)
     - `calendar` (lịch 100 ô, gạch X từ ngày trước đến ngày của shot)
-    - `bars` (`drop` %, `title`, `names`, `source`: hai cột, cột sau thấp xuống)
+    - `bars` (`drop` %, `title`, `names`, `source`: hai cột, cột sau thấp xuống; luôn ghi `names` và `source`
+      của đúng nghiên cứu, mặc định chỉ là WITHOUT / WITH THE HABIT và không có dòng nguồn)
   - `label`: nhãn nhỏ dưới chữ to cho cảnh bên trong.
   - `flash`: chớp trắng khi cắt vào (dùng cho mỗi ngày mới).
   - `hud`: `{"total": [0, 1100], "unit": "MIN"}`: đồng hồ thành tổng cộng dồn.
@@ -184,6 +186,10 @@ WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker \
 - `make-habit.sh` tự dựng sprite nhân vật 3D bằng Blender (`tools/comic-history/walker3d.py`, 7 bộ: toàn thân
   tired/steady/strong + đứng, cận giày tired/steady/strong, 32 khung mỗi bước) vào `$WORK/walker3d`; đặt
   `WALKER3D=<thư mục>` để dùng lại bộ đã dựng (`--skip-existing` bỏ qua bộ đã có `meta.json`).
+- Dáng chạy và leo (18/12): `walker3d.py` dựng thêm bộ `full-<mood>-run`, `feet-<mood>-run`, `full-<mood>-climb`,
+  `feet-<mood>-climb` (chạy: hai chân rời đất, tay gập; leo: nâng gối, người đổ về bậc, mắt cá đi đúng bậc 15 x 9).
+  `make-habit.sh` tự dựng các bộ này khi brief có shot `"gait": "run"` hoặc `"climb"`. Mẫu:
+  `examples/comic-history/jogging-100-days.json`, `examples/comic-history/stairs-100-days.json`.
 - `tools/comic-history/walker3dsprite.py` thay `walker()` của figure.py bằng sprite 3D: mood theo ngày,
   khung theo nhịp bước, cỡ người `SIZE` 0,82 so với tờ vẽ, cảnh cận giày dùng bộ `feet-*`.
 - Trường shot mới: `"cam"`, `"zoom"`, `"fx"`/`"fy"` (điểm tâm khung), `"at"` (điểm lao vào / kéo ra, [x, y] theo
@@ -194,7 +200,7 @@ WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker \
 ## Năm nâng cấp mặc định (chủ repo 18/12)
 
 Chủ repo chọn cả 5 gợi ý sau bản 3D đầu tiên. Mặc định bật cho mọi brief `days` ≥ 100; tắt từng cái bằng
-`"habit": {"upgrades": {"steps": false}}` (khoá: `steps`, `countdown`, `spark`, `sky`, `split`).
+`"habit": {"upgrades": {"steps": false}}` (khoá: `steps`, `countdown`, `spark`, `sky`, `split`, và `breath`, `drop`, `ghost` ở dưới).
 
 1. **Tiếng bước chân theo ngày** (`steps`, habit.py `music()`): mỗi phách khi nhân vật đi (street, feet, split):
    ngày 1 tiếng lê dép trễ nhịp một chút, ngày 100 tiếng gót giày giòn kèm tiếng dậm trầm đúng phách; cảnh cận giày to hơn.
@@ -206,6 +212,17 @@ Chủ repo chọn cả 5 gợi ý sau bản 3D đầu tiên. Mặc định bật
    lên điểm `at` (ngực) trước khi máy lao vào.
 5. **Trời đổi theo tiến độ** (`sky`, figure.py `_sky_at`): bầu trời cảnh phố, cận giày và chia đôi theo số ngày, từ
    sáng sớm (ngày 1) qua giữa trưa đến hoàng hôn vàng (ngày 100), thay cho `"sky"` của brief; cảnh mưa giữ mưa.
+
+## Ba nâng cấp con chính tự chọn (18/12)
+
+Con gợi ý đề xuất, con chính chọn (không hỏi chủ repo vì không thêm độ dài, không cần ảnh mới). Bật mặc định
+như năm cái trên; khoá tắt: `breath`, `drop`, `ghost`.
+
+6. **Hơi thở theo ngày** (`breath`, `music()`): khi nhân vật trên màn hình, ngày 1 thở dốc ngắn mỗi phách, ngày 100
+   một hơi dài nhẹ mỗi 4 phách.
+7. **Ngắt nhạc một phách** (`drop`, `music()`): gần như im một phách ngay trước khi ngày 100 hiện ra lần cuối.
+8. **Bóng mờ ngày 1** (`ghost`, figure.py `ghost()`): ở cảnh phố ngày 100 (trừ shot lao vào), bóng mờ dáng mệt của
+   ngày 1 đi lùi sau một bước, để so sánh ngay trong một khung.
 
 ## Gợi ý nâng cấp: con gợi ý đề xuất, con chính tự quyết (chủ repo 18/12)
 

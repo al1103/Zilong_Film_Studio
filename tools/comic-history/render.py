@@ -14,8 +14,9 @@ pull back).
 
 Puppets: with --puppets DIR (DIR/<side>/index.json from extract.py, cut from
 part sheets an image generator made: sheets.py) "puppet" events put rigged paper
-puppets on the map. Without a rig for a side its puppet events are skipped: the
-guide forbids stand-in puppets drawn in code, so nothing is drawn in their place.
+puppets on the map. Without a rig for a side its puppet events are skipped. make-comic.sh fills the
+gap with flat 2D characters drawn in code (flatcast.py, comic.characters "flat",
+the owner's choice for the history lane), written as the same kind of rig.
 A film with more characters than sides lists them in comic.cast ({"meredith":
 {"side": "A", ...}}); a puppet event with "who": "meredith" uses DIR/meredith/.
 

@@ -180,7 +180,10 @@ function findKits(dir, out = []) {
 
 export function loadRecent(dirs, selfBase, limit = 30) {
   const self = path.resolve(`${selfBase}.kit.md`);
-  return dirs.flatMap((d) => findKits(d)).filter((p) => path.resolve(p) !== self)
+  // A kit with the same file name is this video (a copy already put in the daily folder, or an
+  // earlier render of it), not another video: it must not count as a repeat of itself.
+  const name = path.basename(self);
+  return dirs.flatMap((d) => findKits(d)).filter((p) => path.resolve(p) !== self && path.basename(p) !== name)
     .map((p) => ({ p, t: fs.statSync(p).mtimeMs })).sort((a, b) => b.t - a.t).slice(0, limit)
     .map(({ p }) => {
       const base = p.replace(/\.kit\.md$/, '');

@@ -1,0 +1,1426 @@
+{
+  "name": "diomede-tomorrow-island",
+  "title": "The Island Where You Can See Tomorrow",
+  "genre": "history",
+  "style": "comic-history",
+  "brief": {
+    "rhythm": "vo",
+    "format": "9:16",
+    "orientation": "vertical",
+    "style": "comic-history",
+    "shot": 1
+  },
+  "comic": {
+    "hook": {
+      "text": "You can see tomorrow"
+    },
+    "sides": {
+      "A": {
+        "name": "USA",
+        "instrument": "horn",
+        "puppet": {
+          "flat": {
+            "hat": "hood"
+          }
+        }
+      },
+      "B": {
+        "name": "Russia",
+        "instrument": "drum",
+        "puppet": {
+          "flat": {
+            "hat": "hood"
+          }
+        }
+      },
+      "C": {
+        "name": "Border",
+        "instrument": "bell"
+      }
+    },
+    "credits": "Coasts: Natural Earth, modern. Island outlines, border and date line simplified.",
+    "ending": {
+      "do": "pullback",
+      "at": -0.2,
+      "hold": 0.5
+    },
+    "music": "mystery",
+    "panels": [
+      {
+        "id": "strait",
+        "kind": "field",
+        "center": [
+          -168.985,
+          65.772
+        ],
+        "spanDeg": 0.3,
+        "water": [
+          [
+            [
+              -169.4,
+              65.5
+            ],
+            [
+              -168.6,
+              65.5
+            ],
+            [
+              -168.6,
+              66.05
+            ],
+            [
+              -169.4,
+              66.05
+            ]
+          ]
+        ],
+        "placeNames": [
+          [
+            "Bering Strait",
+            32,
+            [
+              -168.985,
+              65.89
+            ]
+          ],
+          [
+            "Little Diomede",
+            30,
+            [
+              -168.87,
+              65.725
+            ]
+          ],
+          [
+            "Big Diomede",
+            30,
+            [
+              -169.1,
+              65.835
+            ]
+          ]
+        ],
+        "compass": [
+          880,
+          330
+        ],
+        "scaleBar": [
+          80,
+          1360
+        ]
+      },
+      {
+        "id": "bering",
+        "kind": "atlas",
+        "center": [
+          -169.0,
+          65.6
+        ],
+        "spanDeg": 7,
+        "owners": {},
+        "labels": [
+          [
+            "Alaska",
+            46,
+            [
+              -165.6,
+              65.3
+            ]
+          ],
+          [
+            "Russia",
+            46,
+            [
+              -172.4,
+              66.0
+            ]
+          ],
+          [
+            "Bering Strait",
+            30,
+            [
+              -168.2,
+              66.5
+            ]
+          ]
+        ],
+        "towns": [],
+        "compass": [
+          880,
+          330
+        ],
+        "scaleBar": [
+          80,
+          1360
+        ]
+      },
+      {
+        "id": "bering2",
+        "copyOf": "bering"
+      },
+      {
+        "id": "strait2",
+        "copyOf": "strait"
+      },
+      {
+        "id": "strait3",
+        "copyOf": "strait",
+        "dark": true
+      },
+      {
+        "id": "strait4",
+        "copyOf": "strait"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "say": "From this island, you can see tomorrow.",
+      "narration": "From this island, you can see tomorrow.",
+      "camera": {
+        "panel": "strait",
+        "enter": "punch",
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.47,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "patch",
+          "id": "little",
+          "side": "A",
+          "at": 0.0,
+          "poly": [
+            [
+              -168.87573,
+              65.75944
+            ],
+            [
+              -168.88276,
+              65.76463
+            ],
+            [
+              -168.88994,
+              65.76971
+            ],
+            [
+              -168.90116,
+              65.77172
+            ],
+            [
+              -168.91202,
+              65.77122
+            ],
+            [
+              -168.92302,
+              65.77033
+            ],
+            [
+              -168.93118,
+              65.76639
+            ],
+            [
+              -168.93272,
+              65.76048
+            ],
+            [
+              -168.93399,
+              65.75459
+            ],
+            [
+              -168.92792,
+              65.74913
+            ],
+            [
+              -168.91876,
+              65.74539
+            ],
+            [
+              -168.90896,
+              65.74184
+            ],
+            [
+              -168.89724,
+              65.74128
+            ],
+            [
+              -168.88803,
+              65.74445
+            ],
+            [
+              -168.87907,
+              65.7477
+            ],
+            [
+              -168.87642,
+              65.75342
+            ]
+          ],
+          "label": "USA",
+          "labelSize": 28
+        },
+        {
+          "do": "patch",
+          "id": "big",
+          "side": "B",
+          "at": 0.0,
+          "poly": [
+            [
+              -169.02649,
+              65.77723
+            ],
+            [
+              -169.02099,
+              65.78991
+            ],
+            [
+              -169.01293,
+              65.80322
+            ],
+            [
+              -169.01945,
+              65.81108
+            ],
+            [
+              -169.02562,
+              65.81881
+            ],
+            [
+              -169.0409,
+              65.81786
+            ],
+            [
+              -169.05517,
+              65.81856
+            ],
+            [
+              -169.07231,
+              65.80947
+            ],
+            [
+              -169.09018,
+              65.80168
+            ],
+            [
+              -169.10129,
+              65.78843
+            ],
+            [
+              -169.11222,
+              65.77558
+            ],
+            [
+              -169.11167,
+              65.76488
+            ],
+            [
+              -169.11334,
+              65.7532
+            ],
+            [
+              -169.1017,
+              65.74962
+            ],
+            [
+              -169.09189,
+              65.7441
+            ],
+            [
+              -169.07426,
+              65.74949
+            ],
+            [
+              -169.05716,
+              65.7546
+            ],
+            [
+              -169.04244,
+              65.76626
+            ]
+          ],
+          "label": "Russia",
+          "labelSize": 30
+        },
+        {
+          "do": "stamp",
+          "text": "Today",
+          "where": [
+            -168.89,
+            65.8
+          ],
+          "at": 1.9,
+          "size": 56,
+          "until": 4.0
+        },
+        {
+          "do": "stamp",
+          "text": "Tomorrow",
+          "where": [
+            -169.07,
+            65.705
+          ],
+          "at": 2.5,
+          "size": 56,
+          "until": 4.0
+        },
+        {
+          "side": "A",
+          "where": [
+            -168.9,
+            65.752
+          ],
+          "at": 0.2,
+          "act": "stand",
+          "size": 300,
+          "then": [
+            {
+              "at": 0.9,
+              "act": "point",
+              "target": [
+                -169.04,
+                65.8
+              ]
+            }
+          ],
+          "do": "puppet",
+          "until": 2.6
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "Two islands in the Bering Strait, between Alaska and Russia. Big Diomede and Little Diomede, under four kilometres apart.",
+      "narration": "Two islands in the Bering Strait, between Alaska and Russia. Big Diomede and Little Diomede, under 4 km apart.",
+      "camera": {
+        "panel": "bering",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "pin",
+          "text": "Diomede Islands",
+          "where": [
+            -169.0,
+            65.77
+          ],
+          "at": 1.0,
+          "until": 7.0,
+          "label": "left"
+        },
+        {
+          "do": "slip",
+          "text": "3.8 km apart",
+          "at": 4.4,
+          "until": 7.0
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "In eighteen sixty seven, America buys Alaska from Russia for seven point two million dollars. The new border runs right between them.",
+      "narration": "In 1867, America buys Alaska from Russia for $7.2 million. The new border runs right between them.",
+      "camera": {
+        "panel": "bering2",
+        "enter": "stay",
+        "zoom": [
+          1.2,
+          1.05
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.48
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "tag",
+          "text": "1867",
+          "at": 0.1,
+          "until": 7.5
+        },
+        {
+          "do": "number",
+          "text": "$7.2 million",
+          "sub": "for Alaska",
+          "compare": "about 2 cents an acre",
+          "where": [
+            -164.5,
+            63.9
+          ],
+          "at": 1.4,
+          "until": 4.6
+        },
+        {
+          "do": "band",
+          "id": "b1867",
+          "side": "C",
+          "path": [
+            [
+              -168.6,
+              63.0
+            ],
+            [
+              -168.977,
+              65.0
+            ],
+            [
+              -168.977,
+              65.77
+            ],
+            [
+              -168.97,
+              66.8
+            ],
+            [
+              -168.9,
+              68.0
+            ]
+          ],
+          "widthKm": 9,
+          "at": 4.8,
+          "label": "1867 border",
+          "big": true
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "That border is also the International Date Line. Big Diomede is twenty one hours ahead.",
+      "narration": "That border is also the International Date Line. Big Diomede is 21 hours ahead.",
+      "camera": {
+        "panel": "strait2",
+        "enter": "drop",
+        "zoom": [
+          1.0,
+          1.15
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "patch",
+          "id": "little",
+          "side": "A",
+          "at": 0.0,
+          "poly": [
+            [
+              -168.87573,
+              65.75944
+            ],
+            [
+              -168.88276,
+              65.76463
+            ],
+            [
+              -168.88994,
+              65.76971
+            ],
+            [
+              -168.90116,
+              65.77172
+            ],
+            [
+              -168.91202,
+              65.77122
+            ],
+            [
+              -168.92302,
+              65.77033
+            ],
+            [
+              -168.93118,
+              65.76639
+            ],
+            [
+              -168.93272,
+              65.76048
+            ],
+            [
+              -168.93399,
+              65.75459
+            ],
+            [
+              -168.92792,
+              65.74913
+            ],
+            [
+              -168.91876,
+              65.74539
+            ],
+            [
+              -168.90896,
+              65.74184
+            ],
+            [
+              -168.89724,
+              65.74128
+            ],
+            [
+              -168.88803,
+              65.74445
+            ],
+            [
+              -168.87907,
+              65.7477
+            ],
+            [
+              -168.87642,
+              65.75342
+            ]
+          ],
+          "label": "USA",
+          "labelSize": 28
+        },
+        {
+          "do": "patch",
+          "id": "big",
+          "side": "B",
+          "at": 0.0,
+          "poly": [
+            [
+              -169.02649,
+              65.77723
+            ],
+            [
+              -169.02099,
+              65.78991
+            ],
+            [
+              -169.01293,
+              65.80322
+            ],
+            [
+              -169.01945,
+              65.81108
+            ],
+            [
+              -169.02562,
+              65.81881
+            ],
+            [
+              -169.0409,
+              65.81786
+            ],
+            [
+              -169.05517,
+              65.81856
+            ],
+            [
+              -169.07231,
+              65.80947
+            ],
+            [
+              -169.09018,
+              65.80168
+            ],
+            [
+              -169.10129,
+              65.78843
+            ],
+            [
+              -169.11222,
+              65.77558
+            ],
+            [
+              -169.11167,
+              65.76488
+            ],
+            [
+              -169.11334,
+              65.7532
+            ],
+            [
+              -169.1017,
+              65.74962
+            ],
+            [
+              -169.09189,
+              65.7441
+            ],
+            [
+              -169.07426,
+              65.74949
+            ],
+            [
+              -169.05716,
+              65.7546
+            ],
+            [
+              -169.04244,
+              65.76626
+            ]
+          ],
+          "label": "Russia",
+          "labelSize": 30
+        },
+        {
+          "do": "band",
+          "id": "dl",
+          "side": "C",
+          "path": [
+            [
+              -168.977,
+              65.6
+            ],
+            [
+              -168.977,
+              65.95
+            ]
+          ],
+          "widthKm": 0.4,
+          "at": 0.6,
+          "label": "Date line"
+        },
+        {
+          "do": "number",
+          "text": "21",
+          "sub": "hours ahead",
+          "where": [
+            -169.06,
+            65.845
+          ],
+          "at": 3.0,
+          "until": 6.4
+        },
+        {
+          "side": "A",
+          "where": [
+            -168.9,
+            65.752
+          ],
+          "at": 0.3,
+          "act": "stand",
+          "size": 300,
+          "then": [
+            {
+              "at": 3.4,
+              "act": "shrug"
+            }
+          ],
+          "do": "puppet",
+          "until": 5.2
+        },
+        {
+          "side": "B",
+          "where": [
+            -169.04,
+            65.776
+          ],
+          "at": 0.6,
+          "act": "stand",
+          "size": 300,
+          "then": [
+            {
+              "at": 3.2,
+              "act": "cheer"
+            }
+          ],
+          "do": "puppet",
+          "until": 5.2
+        }
+      ]
+    },
+    {
+      "role": "reveal",
+      "say": "Then the Cold War. The gap becomes the Ice Curtain. After nineteen forty eight, the Soviets turn Big Diomede into a base and move its people to the mainland.",
+      "narration": "Then the Cold War. The gap becomes the Ice Curtain. After 1948, the Soviets turn Big Diomede into a base and move its people to the mainland.",
+      "camera": {
+        "panel": "strait3",
+        "enter": "drop",
+        "zoom": [
+          1.0,
+          1.18
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.42,
+            0.47
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "patch",
+          "id": "little3",
+          "side": "A",
+          "at": 0.0,
+          "poly": [
+            [
+              -168.87573,
+              65.75944
+            ],
+            [
+              -168.88276,
+              65.76463
+            ],
+            [
+              -168.88994,
+              65.76971
+            ],
+            [
+              -168.90116,
+              65.77172
+            ],
+            [
+              -168.91202,
+              65.77122
+            ],
+            [
+              -168.92302,
+              65.77033
+            ],
+            [
+              -168.93118,
+              65.76639
+            ],
+            [
+              -168.93272,
+              65.76048
+            ],
+            [
+              -168.93399,
+              65.75459
+            ],
+            [
+              -168.92792,
+              65.74913
+            ],
+            [
+              -168.91876,
+              65.74539
+            ],
+            [
+              -168.90896,
+              65.74184
+            ],
+            [
+              -168.89724,
+              65.74128
+            ],
+            [
+              -168.88803,
+              65.74445
+            ],
+            [
+              -168.87907,
+              65.7477
+            ],
+            [
+              -168.87642,
+              65.75342
+            ]
+          ],
+          "label": "USA",
+          "labelSize": 28
+        },
+        {
+          "do": "patch",
+          "id": "big3",
+          "side": "B",
+          "at": 0.0,
+          "poly": [
+            [
+              -169.02649,
+              65.77723
+            ],
+            [
+              -169.02099,
+              65.78991
+            ],
+            [
+              -169.01293,
+              65.80322
+            ],
+            [
+              -169.01945,
+              65.81108
+            ],
+            [
+              -169.02562,
+              65.81881
+            ],
+            [
+              -169.0409,
+              65.81786
+            ],
+            [
+              -169.05517,
+              65.81856
+            ],
+            [
+              -169.07231,
+              65.80947
+            ],
+            [
+              -169.09018,
+              65.80168
+            ],
+            [
+              -169.10129,
+              65.78843
+            ],
+            [
+              -169.11222,
+              65.77558
+            ],
+            [
+              -169.11167,
+              65.76488
+            ],
+            [
+              -169.11334,
+              65.7532
+            ],
+            [
+              -169.1017,
+              65.74962
+            ],
+            [
+              -169.09189,
+              65.7441
+            ],
+            [
+              -169.07426,
+              65.74949
+            ],
+            [
+              -169.05716,
+              65.7546
+            ],
+            [
+              -169.04244,
+              65.76626
+            ]
+          ],
+          "label": "Russia",
+          "labelSize": 30
+        },
+        {
+          "do": "band",
+          "id": "ic",
+          "side": "C",
+          "path": [
+            [
+              -168.977,
+              65.6
+            ],
+            [
+              -168.977,
+              65.95
+            ]
+          ],
+          "widthKm": 0.45,
+          "at": 0.4,
+          "label": "Ice Curtain"
+        },
+        {
+          "do": "stamp",
+          "text": "Ice Curtain",
+          "where": [
+            -168.985,
+            65.85
+          ],
+          "at": 1.4,
+          "size": 56,
+          "until": 4.2
+        },
+        {
+          "do": "patch",
+          "id": "base",
+          "side": "B",
+          "at": 4.6,
+          "poly": [
+            [
+              -169.02649,
+              65.77723
+            ],
+            [
+              -169.02099,
+              65.78991
+            ],
+            [
+              -169.01293,
+              65.80322
+            ],
+            [
+              -169.01945,
+              65.81108
+            ],
+            [
+              -169.02562,
+              65.81881
+            ],
+            [
+              -169.0409,
+              65.81786
+            ],
+            [
+              -169.05517,
+              65.81856
+            ],
+            [
+              -169.07231,
+              65.80947
+            ],
+            [
+              -169.09018,
+              65.80168
+            ],
+            [
+              -169.10129,
+              65.78843
+            ],
+            [
+              -169.11222,
+              65.77558
+            ],
+            [
+              -169.11167,
+              65.76488
+            ],
+            [
+              -169.11334,
+              65.7532
+            ],
+            [
+              -169.1017,
+              65.74962
+            ],
+            [
+              -169.09189,
+              65.7441
+            ],
+            [
+              -169.07426,
+              65.74949
+            ],
+            [
+              -169.05716,
+              65.7546
+            ],
+            [
+              -169.04244,
+              65.76626
+            ]
+          ],
+          "label": "Base",
+          "labelSize": 34
+        },
+        {
+          "do": "arrow",
+          "id": "moved",
+          "side": "B",
+          "from": [
+            -169.09,
+            65.78
+          ],
+          "to": [
+            -169.18,
+            65.78
+          ],
+          "widthKm": 0.6,
+          "at": 5.6
+        },
+        {
+          "side": "B",
+          "where": [
+            -169.045,
+            65.79
+          ],
+          "at": 0.5,
+          "act": "stand",
+          "size": 300,
+          "until": 6.6,
+          "then": [
+            {
+              "at": 4.4,
+              "act": "slump"
+            }
+          ],
+          "do": "puppet"
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "say": "In nineteen eighty seven, swimmer Lynne Cox crosses anyway. Two hours in freezing water, from today into tomorrow. Gorbachev toasts her courage.",
+      "narration": "In 1987, swimmer Lynne Cox crosses anyway. Two hours in freezing water, from today into tomorrow. Gorbachev toasts her courage.",
+      "camera": {
+        "panel": "strait4",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.15
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "patch",
+          "id": "little4",
+          "side": "A",
+          "at": 0.0,
+          "poly": [
+            [
+              -168.87573,
+              65.75944
+            ],
+            [
+              -168.88276,
+              65.76463
+            ],
+            [
+              -168.88994,
+              65.76971
+            ],
+            [
+              -168.90116,
+              65.77172
+            ],
+            [
+              -168.91202,
+              65.77122
+            ],
+            [
+              -168.92302,
+              65.77033
+            ],
+            [
+              -168.93118,
+              65.76639
+            ],
+            [
+              -168.93272,
+              65.76048
+            ],
+            [
+              -168.93399,
+              65.75459
+            ],
+            [
+              -168.92792,
+              65.74913
+            ],
+            [
+              -168.91876,
+              65.74539
+            ],
+            [
+              -168.90896,
+              65.74184
+            ],
+            [
+              -168.89724,
+              65.74128
+            ],
+            [
+              -168.88803,
+              65.74445
+            ],
+            [
+              -168.87907,
+              65.7477
+            ],
+            [
+              -168.87642,
+              65.75342
+            ]
+          ],
+          "label": "USA",
+          "labelSize": 28
+        },
+        {
+          "do": "patch",
+          "id": "big4",
+          "side": "B",
+          "at": 0.0,
+          "poly": [
+            [
+              -169.02649,
+              65.77723
+            ],
+            [
+              -169.02099,
+              65.78991
+            ],
+            [
+              -169.01293,
+              65.80322
+            ],
+            [
+              -169.01945,
+              65.81108
+            ],
+            [
+              -169.02562,
+              65.81881
+            ],
+            [
+              -169.0409,
+              65.81786
+            ],
+            [
+              -169.05517,
+              65.81856
+            ],
+            [
+              -169.07231,
+              65.80947
+            ],
+            [
+              -169.09018,
+              65.80168
+            ],
+            [
+              -169.10129,
+              65.78843
+            ],
+            [
+              -169.11222,
+              65.77558
+            ],
+            [
+              -169.11167,
+              65.76488
+            ],
+            [
+              -169.11334,
+              65.7532
+            ],
+            [
+              -169.1017,
+              65.74962
+            ],
+            [
+              -169.09189,
+              65.7441
+            ],
+            [
+              -169.07426,
+              65.74949
+            ],
+            [
+              -169.05716,
+              65.7546
+            ],
+            [
+              -169.04244,
+              65.76626
+            ]
+          ],
+          "label": "Russia",
+          "labelSize": 30
+        },
+        {
+          "do": "band",
+          "id": "dl4",
+          "side": "C",
+          "path": [
+            [
+              -168.977,
+              65.6
+            ],
+            [
+              -168.977,
+              65.95
+            ]
+          ],
+          "widthKm": 0.4,
+          "at": 0.0
+        },
+        {
+          "do": "tag",
+          "text": "1987",
+          "at": 0.1,
+          "until": 7.6
+        },
+        {
+          "do": "route",
+          "id": "swim",
+          "side": "A",
+          "path": [
+            [
+              -168.925,
+              65.758
+            ],
+            [
+              -168.955,
+              65.768
+            ],
+            [
+              -168.985,
+              65.776
+            ],
+            [
+              -169.03,
+              65.782
+            ]
+          ],
+          "style": "march",
+          "at": 1.2,
+          "big": true
+        },
+        {
+          "do": "slip",
+          "text": "6°C water",
+          "at": 3.0,
+          "until": 7.6
+        },
+        {
+          "do": "stamp",
+          "text": "Into tomorrow",
+          "where": [
+            -169.065,
+            65.84
+          ],
+          "at": 4.8,
+          "size": 52,
+          "until": 7.6
+        },
+        {
+          "side": "A",
+          "where": [
+            -168.9,
+            65.752
+          ],
+          "at": 0.4,
+          "act": "stand",
+          "size": 300,
+          "then": [
+            {
+              "at": 4.6,
+              "act": "cheer"
+            },
+            {
+              "at": 8.75,
+              "act": "point",
+              "target": [
+                -169.04,
+                65.8
+              ]
+            }
+          ],
+          "do": "puppet"
+        }
+      ]
+    },
+    {
+      "role": "payoff",
+      "say": "Today, Little Diomede still looks across the water into tomorrow.",
+      "narration": "Today, Little Diomede still looks across the water into tomorrow.",
+      "camera": {
+        "panel": "strait4",
+        "enter": "stay",
+        "zoom": [
+          1.15,
+          1.35
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.53,
+            0.5
+          ]
+        ]
+      },
+      "events": [
+        {
+          "do": "title",
+          "text": "Tomorrow",
+          "sub": "3.8 km away, Diomede Islands",
+          "at": 1.4,
+          "y": 0.28
+        }
+      ]
+    }
+  ],
+  "publish": {
+    "title": "The Island Where You Can See Tomorrow",
+    "description": "Big Diomede (Russia) and Little Diomede (USA) sit 3.8 km apart in the Bering Strait, with the 1867 border and the International Date Line between them, so Big Diomede is 21 hours ahead. Told on a paper map. Sources: Wikipedia (Diomede Islands, Alaska Purchase, Lynne Cox), Encyclopaedia Britannica.",
+    "tags": [
+      "diomede islands",
+      "big diomede",
+      "little diomede",
+      "international date line",
+      "bering strait",
+      "alaska",
+      "russia",
+      "border",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "21 hours apart"
+      },
+      {
+        "text": "3.8 km"
+      },
+      {
+        "text": "Ice Curtain"
+      }
+    ]
+  },
+  "series": {
+    "kind": "border",
+    "era": "modern",
+    "subject": "Bering Strait",
+    "lang": "en"
+  }
+}

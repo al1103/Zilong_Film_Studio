@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const root = new URL('..', import.meta.url).pathname;
+const load = (name) => JSON.parse(fs.readFileSync(path.join(root, 'examples/comic-history', `${name}.json`), 'utf8'));
+
+test('flat 2D characters are the default for the history lane (owner 18/12: "2D phẳng")', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'opuscraft.config.json'), 'utf8'));
+  assert.equal(config.comic.characters, 'flat');
+  const sh = fs.readFileSync(path.join(root, 'make-comic.sh'), 'utf8');
+  assert.match(sh, /flatcast\.py "\$NARRATED" "\$WORK\/puppets" --skip/);
+});
+
+test('flatcast.py writes a full rig puppet.py can pose, one per side with a puppet', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'flatcast-'));
+  const brief = path.join(dir, 'b.json');
+  fs.writeFileSync(brief, JSON.stringify({ comic: { sides: {
+    A: { name: 'A', puppet: { flat: { hat: 'turban', beard: true } } },
+    B: { name: 'B', puppet: { flat: { hat: 'hood' } } },
+    C: { name: 'C' },
+  } } }));
+  const run = spawnSync('python3', [path.join(root, 'tools/comic-history/flatcast.py'), brief, path.join(dir, 'out')], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout).flat, ['A', 'B']);
+  const pose = spawnSync('python3', ['-c', `
+import sys; sys.path.insert(0, ${JSON.stringify(path.join(root, 'tools/comic-history'))})
+from puppet import Puppet, has_rig, act_pose
+for k in ('A', 'B'):
+    d = ${JSON.stringify(path.join(dir, 'out'))} + '/' + k
+    assert has_rig(d), k
+    img, feet = Puppet(d, 300, 'left').draw(act_pose('cheer', 0.5, (90, -30), None))
+    assert 250 < img.height < 420, img.size
+print('ok')`], { encoding: 'utf8' });
+  assert.equal(pose.status, 0, pose.stderr);
+  assert.match(pose.stdout, /ok/);
+});
+
+for (const name of ['constantinople-ships-over-hill', 'diomede-tomorrow-island']) {
+  test(`${name}: every puppet belongs to a side with a flat look`, () => {
+    const b = load(name);
+    const puppets = b.beats.flatMap((beat) => (beat.events || []).filter((e) => e.do === 'puppet'));
+    assert.ok(puppets.length >= 4);
+    for (const e of puppets) assert.ok(b.comic.sides[e.side]?.puppet?.flat, e.side);
+  });
+}
