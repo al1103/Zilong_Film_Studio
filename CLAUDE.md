@@ -50,6 +50,14 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   hình ở đoạn kết, hạt sáng vàng vào ngực, trời đổi theo tiến độ. Tắt từng cái bằng `habit.upgrades`. Chi tiết docs/habit.md.
   Con chính tự chọn thêm 3 cái từ con gợi ý (18/12): hơi thở theo ngày (`breath`), ngắt nhạc một phách trước ngày 100
   (`drop`), bóng mờ ngày 1 đi sau nhân vật ngày 100 (`ghost`).
+- **Mỗi video 100 ngày một âm thanh và một khuôn dựng riêng (chủ repo 18/12: "mỗi 1 video âm thanh khác nhau và format
+  làm khác nhau của 100day"):** brief 100 ngày ghi `habit.sound` (drive, halftime, strings, clock, tribal, synthwave:
+  nhạc, tiếng ngày mới, tiếng cắt cảnh, cách kết, tiếng tim, mặt đường bước chân, tempo) và `habit.format` (rewind,
+  versus, checkpoints, inside-out, myth: cách mở, cấu trúc giữa, cách kết, HUD/chữ/chuyển cảnh), danh sách ở
+  `shotcraft/habit-formats.json`. Chọn bằng `node tools/variety-check.mjs --pick`; variety-check chặn trước Blender khi
+  âm thanh trùng 3 video gần nhất, khuôn trùng 2 video gần nhất hoặc shot list không theo khuôn. Không ghi `habit.bpm`
+  (tempo theo bộ âm thanh). Video cũ không dựng lại (chủ repo 18/12: "config vào repo chứ không dựng lại video").
+  Chi tiết docs/habit.md.
 - **Không bao giờ để API key trong chat, trong repo hay trong log.** Key chỉ đọc từ biến môi
   trường hoặc secret của repo. Không xin key qua chat.
 

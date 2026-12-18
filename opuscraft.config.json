@@ -36,5 +36,11 @@
     "res": [720, 1280],
     "samples": 32,
     "engine": "EEVEE"
+  },
+  "habit": {
+    "formats": "shotcraft/habit-formats.json",
+    "pickEachVideo": true,
+    "noRepeat": { "sounds": 3, "formats": 2, "pairs": 6 },
+    "note": "owner 18/12: each 100-day video picks its own habit.sound and habit.format (node tools/variety-check.mjs --pick)"
   }
 }

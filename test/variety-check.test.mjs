@@ -44,7 +44,7 @@ test('the same inside, shot list or colour as a recent video fails; a different 
   const stairs = brief('stairs-a', 'stairs', [
     inside('knee', 0, { orbit: 30 }), inside('muscle', 0, { path: 'slide' }), inside('bone', 0, { path: 'crane' }),
     inside('knee', 1, { path: 'spiral' }), inside('bone', 1), inside('muscle', 1, { path: 'top' }),
-  ]);
+  ], { sound: 'clock', format: 'versus' });
   assert.deepEqual(checkVariety(stairs, { recent: [jog] }), []);
   assert.ok(similarity(fingerprint(stairs).seq, fingerprint(jog).seq) < 0.6);
 });

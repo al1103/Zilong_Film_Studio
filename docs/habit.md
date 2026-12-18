@@ -23,11 +23,61 @@ nếu muốn thu giọng sau.
 ## Nhạc khác nhau mỗi video (chính sách YouTube, 18/12)
 
 Luật spam của YouTube lấy "kênh dùng đúng một bản nhạc nền trên nhiều video" làm ví dụ sản xuất hàng loạt
-(docs/youtube-policy.md). Vẫn 140 BPM, nhưng `habit.py` chọn giọng (A/B/C/D/E/G minor), vòng hợp âm
+(docs/youtube-policy.md). Tempo theo bộ âm thanh `habit.sound` (mục dưới), và `habit.py` chọn giọng (A/B/C/D/E/G minor), vòng hợp âm
 (`Am F C G`, `Am G F G`, `Am Dm F E`, `F G Am Am`), kiểu hi-hat (`offbeat`, `shuffle`, `sixteenths`) và tiếng
 stab (`saw`, `square`, `pluck`) theo tên brief, ghi vào `timeline.json` và kit (`music.variant`). Ghim bằng
 `"habit": {"music": {"key": "D minor", "loop": "Am G F G", "hats": "shuffle", "stab": "pluck"}}`;
 `"music": "classic"` chơi lại bản cũ. Policy-check cảnh báo khi 2–3 video liền trước cùng bản.
+
+## Âm thanh và khuôn dựng riêng cho mỗi video (chủ repo 18/12)
+
+Chủ repo: "mỗi 1 video âm thanh khác nhau và format làm khác nhau của 100day". Sáu video 100 ngày đầu
+cùng một khuôn (mở ngày 100, tua về ngày 1, các tờ lịch, chia đôi, câu hỏi cuối), cùng 140 BPM, cùng bộ
+trống. Từ nay mỗi brief 100 ngày chọn **một bộ âm thanh** (`habit.sound`) và **một khuôn dựng**
+(`habit.format`) trong `shotcraft/habit-formats.json`, khác với các video gần nhất.
+
+Bộ âm thanh (nhạc, tiếng mỗi ngày mới, tiếng cắt cảnh, đoạn dâng vào ngày 100, cách kết, tiếng tim, mặt
+đường của tiếng bước chân; giọng/vòng hợp âm ở mục trên vẫn đổi theo tên brief):
+
+| `habit.sound` | BPM | Nhạc | Ngày mới | Cắt cảnh | Kết | Tim | Bước chân |
+|---|---|---|---|---|---|---|---|
+| `drive` | 140 | kick mỗi phách, clap, hat, stab (bản cũ) | sub drop | whoosh | dừng cứng | trầm | nhựa đường |
+| `halftime` | 150 | half-time trap, 808 trượt, hat cuộn, chuông | 808 boom | tick | băng chậm dần | điện tử | đường chạy |
+| `strings` | 136 | dây staccato, pizzicato, pad dây | timpani | swell | hợp âm lớn | đục | sỏi |
+| `clock` | 128 | tiếng đồng hồ, kick nhẹ, piano rải | chuông | lật giấy | "ding" | trầm | sàn gỗ |
+| `tribal` | 144 | trống tom, shaker, drone | gong | shaker | gong | đục | sỏi |
+| `synthwave` | 124 | arpeggio, snare gated, pad | swell ngược | zap | swell ngược | điện tử | nhựa đường |
+
+Không ghi `habit.bpm` để dùng tempo của bộ âm thanh (ghi thì brief thắng). Tempo chậm thì video dài hơn:
+27 shot × 2 phách ở 124 BPM là 26 s, quá 25 s, nên bớt shot.
+
+Khuôn dựng (cấu trúc, cách mở, cách kết, nhịp lịch, tỉ lệ cảnh trong người, và bố cục HUD/chữ/chuyển cảnh):
+
+| `habit.format` | Mở | Giữa | Kết | HUD / chữ / cắt |
+|---|---|---|---|---|
+| `rewind` | bên trong ngày 100 + câu hỏi, shot 2 tua về ngày 1 | đếm ngày lên, 4–6 tờ lịch | chia đôi gần cuối, shot cuối quay lại cảnh shot 1 bằng câu hỏi | hộp / giữa / chớp trắng |
+| `versus` | chia đôi ngày 1 và ngày 100, hỏi đâu là ngày 100 | từng cặp ngày 1 / ngày 100 (phố, chân, cơ quan), 0–2 tờ lịch | chia đôi trả lời, không hỏi | dải trên / trái / lia ngang |
+| `checkpoints` | người đi ngày 1 hỏi "đến ngày 100 thì sao?" | mỗi tờ lịch là một trạm, ngay sau là cận cảnh 3D ở mốc đó | chia đôi gần cuối, câu chốt | vòng tròn / băng màu / nhiễu glitch |
+| `inside-out` | lặn thẳng vào cơ quan ngày 1 | 45–70% shot ở bên trong, tối đa 5 cảnh trong liền nhau | bay ra khỏi ngực ra phố ngày 100 (`cam: emerge`) | dải trên / giữa / mở tròn |
+| `myth` | nêu lời đồn thành câu hỏi ("10 MIN / DOES NOTHING?") | biểu đồ bằng chứng ở giữa video | phán quyết, tone `reward` | vòng tròn / trái / chớp trắng |
+
+`habit.layout` ghi đè bố cục của khuôn: `{"hud": "boxes|strip|corner", "words": "center|left|band",
+"cut": "flash|whip|glitch|iris"}`. Mọi khuôn vẫn giữ luật chung: hook trong 3 s có câu hỏi, không giọng đọc,
+có `.srt`, nhạc và tiếng động tự làm, cận cảnh 3D theo đúng thói quen, cho thấy cơ thể ngày 100.
+
+**Chặn trùng trước Blender:** `tools/variety-check.mjs` (make-habit.sh tự chạy) báo FAIL khi bộ âm thanh giống
+1 trong 3 video 100 ngày gần nhất, khuôn giống 1 trong 2 video gần nhất, cặp âm thanh + khuôn giống 1 trong 6
+video gần nhất, hoặc shot list không theo đúng khuôn đã chọn (`tools/habit-format.mjs`), hoặc độ dài ở tempo đó
+ngoài 15–25 s. Video cũ trong log không ghi gì được tính là `drive` + `rewind`. Viết brief mới thì hỏi cặp kế
+tiếp trước:
+
+```
+node tools/variety-check.mjs --pick
+```
+
+rồi ghi `"sound"` và `"format"` vào `habit`, viết shot list theo bảng trên. QA (`checkLook`, `checkHabit`,
+`checkArc`) đọc khuôn: chỉ `rewind` bắt shot cuối quay lại shot 1 bằng câu hỏi; `versus` cho ngày 1 và ngày 100
+xen nhau và lộ cơ thể ngày 100 sớm; `inside-out` cho ở trong người 5 cảnh liền.
 
 ## Brief
 
