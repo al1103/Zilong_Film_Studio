@@ -23,7 +23,7 @@
     "instrument": "horn",
     "puppet": {
      "flat": {
-      "hat": "cap"
+      "figure": "louis-xiv"
      }
     }
    },
@@ -32,7 +32,7 @@
     "instrument": "reed",
     "puppet": {
      "flat": {
-      "hat": "helmet"
+      "figure": "philip-iv"
      }
     }
    }

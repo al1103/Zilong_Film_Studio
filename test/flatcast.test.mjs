@@ -47,3 +47,34 @@ for (const name of ['constantinople-ships-over-hill', 'diomede-tomorrow-island']
     for (const e of puppets) assert.ok(b.comic.sides[e.side]?.puppet?.flat, e.side);
   });
 }
+
+test('every outfit and figure builds a rig puppet.py can pose (owner 18/12: đúng người, đúng thời)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'flatcast-gallery-'));
+  const run = spawnSync('python3', [path.join(root, 'tools/comic-history/flatcast.py'), '--gallery', dir], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(JSON.parse(run.stdout).gallery >= 20);
+  assert.ok(fs.existsSync(path.join(dir, 'flatcast-gallery.png')));
+  assert.equal(run.stderr, '', 'no unknown outfit or figure');
+  const napoleon = JSON.parse(fs.readFileSync(path.join(dir, 'figure-napoleon', 'index.json'), 'utf8'));
+  assert.ok(napoleon.parts.hat, 'napoleon has his bicorne');
+  for (const role of ['head_calm', 'head_angry', 'head_happy', 'head_shocked', 'torso', 'upper_arm', 'forearm', 'leg']) {
+    assert.ok(napoleon.parts[role], role);
+  }
+});
+
+test('figures.json holds only long-dead people, each with a known outfit', () => {
+  const figures = JSON.parse(fs.readFileSync(path.join(root, 'tools/comic-history/figures.json'), 'utf8'));
+  const src = fs.readFileSync(path.join(root, 'tools/comic-history/flatcast.py'), 'utf8');
+  for (const [key, f] of Object.entries(figures)) {
+    if (key.startsWith('_')) continue;
+    assert.match(src, new RegExp(`'${f.outfit}':`), `${key} outfit ${f.outfit}`);
+    const died = Number((f.when.match(/-(\d{1,4})/) || [])[1]);
+    assert.ok(died && died < 1950, `${key} must be long dead`);
+  }
+});
+
+test('pheasant-island-page dresses France and Spain as Louis XIV and Philip IV (1659)', () => {
+  const b = load('pheasant-island-page');
+  assert.equal(b.comic.sides.C.puppet.flat.figure, 'louis-xiv');
+  assert.equal(b.comic.sides.D.puppet.flat.figure, 'philip-iv');
+});

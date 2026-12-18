@@ -1,0 +1,46 @@
+{
+  "_note": "Famous long-dead people for flatcast.py, known by dress, hair and hat only (owner, Dec 18: characters closer to the real people in the story). No portrait faces, no living or modern political people, no flags, badges or symbols. A brief uses comic.sides.<k>.puppet.flat.figure; any flat key in the brief overrides these.",
+  "louis-xiv": {
+    "name": "Louis XIV", "when": "1638-1715, France",
+    "outfit": "baroque-noble", "coat": "#2c3f8f", "trim": "#e0b548", "hairColour": "#3b2a20",
+    "beard": "thin", "heel": "#c43a30", "hatColour": "#2a2630", "plume": "#f4efe4",
+    "legsColour": "#2c3f8f", "sash": "#3e6cc2"
+  },
+  "philip-iv": {
+    "name": "Philip IV of Spain", "when": "1605-1665, Spain",
+    "outfit": "baroque-noble", "coat": "#29262e", "trim": "#c9c4bc", "collar": "golilla",
+    "hair": "long", "hairColour": "#6e4a2a", "skin": "#e9c4a4", "beard": "curled", "feather": false,
+    "cuffs": "plain", "legsColour": "#29262e", "stockings": "#3a363e", "heel": null, "buttons": "row"
+  },
+  "napoleon": {
+    "name": "Napoleon", "when": "1769-1821, France",
+    "outfit": "napoleonic", "hat": "bicorne", "coat": "#2e3d74", "coat2": "#f2eee4", "trim": "#e0b548",
+    "hairColour": "#3a2a22", "crossbelt": null, "vest": "#f2eee4", "collar": "high", "lapels": true,
+    "legsColour": "#f2eee4", "cuffs": "wide"
+  },
+  "washington": {
+    "name": "George Washington", "when": "1732-1799, America",
+    "outfit": "tricorne-soldier", "coat": "#2b3c6e", "coat2": "#d8bf8c", "vest": "#d8bf8c",
+    "legsColour": "#d8bf8c", "trim": "#e0b548", "epaulettes": true, "crossbelt": null,
+    "hairColour": "#ece8e0"
+  },
+  "lincoln": {
+    "name": "Abraham Lincoln", "when": "1809-1865, America",
+    "outfit": "civilian-1800s", "coat": "#24222a", "vest": "#24222a", "hairColour": "#2a2220",
+    "beard": "chin", "collar": "bow", "legsColour": "#24222a"
+  },
+  "julius-caesar": {
+    "name": "Julius Caesar", "when": "100-44 BC, Rome",
+    "outfit": "roman", "hat": "laurel", "armour": null, "coat": "#efe8da", "trim": "#7a2a4a",
+    "cape": true, "capeColour": "#7a2a4a", "hairColour": "#4a3a2c", "sash": "#7a2a4a"
+  },
+  "queen-victoria": {
+    "name": "Queen Victoria", "when": "1819-1901, Britain",
+    "outfit": "queen", "coat": "#26232b", "hairColour": "#8a8078", "cape": false
+  },
+  "henry-viii": {
+    "name": "Henry VIII", "when": "1491-1547, England",
+    "outfit": "tudor", "coat": "#7a2a32", "trim": "#e0b548", "hairColour": "#9a5a34",
+    "legsColour": "#f0ebe0", "sash": null
+  }
+}

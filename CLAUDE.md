@@ -18,7 +18,14 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   **Ngoại lệ kênh lịch sử (chủ repo 18/12, chọn "2D phẳng"):** nhân vật lịch sử được tự vẽ bằng code,
   kiểu 2D phẳng khớp bản đồ màu phẳng (`tools/comic-history/flatcast.py`, `comic.characters: "flat"`,
   mặc định trong `opuscraft.config.json`). Tờ nhân vật chủ repo tự vẽ (`PUPPET_SHEETS`) vẫn được ưu tiên.
-  Không vẽ mặt người thật, cờ hay biểu tượng chính trị; nhân vật là lính/dân chung chung theo phe.
+  Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
+- **Nhân vật lịch sử đúng người, đúng thời (chủ repo 18/12: "vẽ nhân vật đẹp hơn ... dính liền với thực tế
+  trong câu truyện"):** mỗi phe mặc đồ của thời và nơi trong câu chuyện, chọn trong `puppet.flat`:
+  `outfit` (18 bộ: baroque-noble, tricorne-soldier, napoleonic, roman, medieval, viking, king, queen, ww1...)
+  hoặc `figure` cho người nổi tiếng đã mất từ lâu (`tools/comic-history/figures.json`: louis-xiv, philip-iv,
+  napoleon, washington, lincoln, julius-caesar, queen-victoria, henry-viii), nhận ra qua trang phục, tóc, mũ,
+  không vẽ chân dung. Khi viết brief lịch sử: câu chuyện có vua/tướng có thật thì dùng `figure`, còn lại
+  dùng `outfit` của quân/dân phe đó năm đó. Xem tất cả: `python3 tools/comic-history/flatcast.py --gallery <thư mục>`.
 - **Lịch sử bớt bản đồ (chủ repo 18/12: "mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem"):** bản đồ
   chỉ là mỏ neo ngắn; phần lớn video ở cảnh vẽ (tường, tàu, trại...), một người sống trong hậu quả (puppet
   `close`), đồ vật cận cảnh (`prop`), số đếm chạy (`counter`), chia đôi thì xưa/nay (`split`), cắt mỗi 2–4 giây,
