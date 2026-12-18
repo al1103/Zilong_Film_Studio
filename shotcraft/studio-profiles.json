@@ -167,6 +167,38 @@
       "a0": "if-real-facts",
       "status": "chưa có khuôn dựng trong repo: A1 đo ≥ 3 video mẫu, đạo diễn đề xuất khuôn dựng, chủ repo quyết có làm không",
       "checks": {}
+    },
+    "blink": {
+      "label": "Every Time I BLINK: English kids story channel, age counter, chapters",
+      "promptProfile": "4.1",
+      "genre": "story",
+      "dimension": {
+        "default": "3d",
+        "allowed": [
+          "3d"
+        ],
+        "note": "chủ repo 18/12 chọn '3D Blender' cho kênh này (bộ hồ sơ ghi 2D vector, đã đổi)"
+      },
+      "frame": [
+        1920,
+        1080
+      ],
+      "length": "45–90 s mỗi chương, 14 chương = 12–16 phút",
+      "rhythm": "lần chớp đầu trước 15 s, 3 lần chớp trong phút đầu của chương 1, đổi hình ~3 s, sau mỗi lần chớp: đồng hồ cổ tay + 'Age: <số bằng chữ>.' + cảnh so sánh cỡ",
+      "voice": "bản không lời + .srt tiếng Anh, tên người nói ở đầu; mỗi người một màu phụ đề (blink-bible speakers)",
+      "structure": "hook ≤ 5 từ, luật một câu, leo thang theo tuổi, chữ vàng YOUNG giấu mỗi chương, chương kết bằng câu nhử sang chương sau",
+      "packaging": "tools/blink/compose.py (kit tiếng Anh, 3 thumbnail); không logo/chữ Roblox",
+      "pipeline": "bash make-blink.sh <brief.json>",
+      "docs": [
+        "docs/blink.md",
+        "docs/retention-rules.md"
+      ],
+      "a0": "if-real-facts",
+      "checks": {
+        "A2": [
+          "node tools/blink/episode.mjs <brief>"
+        ]
+      }
     }
   }
 }

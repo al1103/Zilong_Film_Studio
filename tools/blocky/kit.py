@@ -1,0 +1,468 @@
+"""kit.py — the shared blocky asset library for code-built Roblox-style stories (Blender).
+
+Used by tools/town/town.py ("Ở thị trấn này") and tools/counter/counter.py (truyện có bộ đếm):
+materials, box meshes, the R6-style Person with its identifying items, face decals swapped per
+expression (tools/blocky/faces.py), the action poses, the colour grade and the camera aim.
+Everything is a pure function of time so any frame renders alone. Nothing here comes from Roblox
+or another channel.
+"""
+import math
+import os
+
+import bpy
+from mathutils import Euler, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+FONT = os.path.join(ROOT, 'tools', 'comic-history', 'fonts', 'Inter-Black.otf')
+EXPRESSIONS = ['calm', 'happy', 'shock', 'scared', 'angry', 'sad', 'sleepy', 'cry', 'sly', 'blush', 'sweat']
+SEAT = 1.15            # default seat height (a plastic stool)
+
+def smooth(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+# ---------------------------------------------------------------- materials and meshes
+_mats = {}
+
+
+def mat(name, color, rough=0.55, emit=0.0, emit_color=None):
+    key = (name, tuple(round(c, 3) for c in color), rough, emit)
+    if key in _mats:
+        return _mats[key]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*color, 1)
+    b.inputs['Roughness'].default_value = rough
+    if 'Specular IOR Level' in b.inputs:
+        b.inputs['Specular IOR Level'].default_value = 0.25
+    if emit:
+        b.inputs['Emission Color'].default_value = (*(emit_color or color), 1)
+        b.inputs['Emission Strength'].default_value = emit
+    _mats[key] = m
+    return m
+
+
+def brick_mat(name, c1, c2, mortar, scale=0.6):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value = 0.8
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.inputs['Color1'].default_value = (*c1, 1)
+    br.inputs['Color2'].default_value = (*c2, 1)
+    br.inputs['Mortar'].default_value = (*mortar, 1)
+    br.inputs['Scale'].default_value = scale
+    br.inputs['Mortar Size'].default_value = 0.025
+    nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
+    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    return m
+
+
+def stripe_mat(name, c1, c2, scale=6.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.inputs['Scale'].default_value = scale
+    w.inputs['Distortion'].default_value = 0
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.interpolation = 'CONSTANT'
+    ramp.color_ramp.elements[0].color = (*c1, 1)
+    ramp.color_ramp.elements[1].position = 0.5
+    ramp.color_ramp.elements[1].color = (*c2, 1)
+    nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
+    nt.links.new(w.outputs['Fac'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    return m
+
+
+def box(name, size, loc=(0, 0, 0), material=None, parent=None, bevel=0.1, rot=(0, 0, 0)):
+    sx, sy, sz = (s / 2 for s in size)
+    me = bpy.data.meshes.new(name)
+    v = [(x * sx, y * sy, z * sz) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+    f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    me.from_pydata(v, [], f)
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
+    if bevel:
+        mod = o.modifiers.new('bevel', 'BEVEL')
+        mod.width = min(bevel, min(size) * 0.45)
+        mod.segments = 2
+        mod.limit_method = 'NONE'
+    for p in me.polygons:
+        p.use_smooth = False
+    if material:
+        me.materials.append(material)
+    if parent:
+        o.parent = parent
+    return o
+
+
+def prism(name, w, d, h, loc, material, parent=None, rot=(0, 0, 0)):
+    """A gabled roof: ridge along x."""
+    me = bpy.data.meshes.new(name)
+    x, y = w / 2, d / 2
+    v = [(-x, -y, 0), (x, -y, 0), (x, y, 0), (-x, y, 0), (-x, 0, h), (x, 0, h)]
+    f = [(0, 1, 2, 3), (0, 4, 5, 1), (3, 2, 5, 4), (0, 3, 4), (1, 5, 2)]
+    me.from_pydata(v, [], f)
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
+    me.materials.append(material)
+    if parent:
+        o.parent = parent
+    return o
+
+
+def cone(name, r1, r2, depth, loc, material, verts=12, parent=None, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r1, radius2=r2, depth=depth, location=(0, 0, 0))
+    o = bpy.context.active_object
+    o.name = name
+    o.data.materials.append(material)
+    if parent:
+        o.parent = parent
+    o.location = loc
+    o.rotation_euler = rot
+    return o
+
+
+def cyl(name, r, depth, loc, material, verts=16, parent=None, rot=(0, 0, 0)):
+    return cone(name, r, r, depth, loc, material, verts, parent, rot)
+
+
+def ring(name, radius, minor, z, material, flat=1.0):
+    bpy.ops.mesh.primitive_torus_add(major_radius=radius, minor_radius=minor, major_segments=96, minor_segments=6, location=(0, 0, z))
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = (1, 1, flat)
+    o.data.materials.append(material)
+    return o
+
+
+def empty(name, loc=(0, 0, 0), parent=None):
+    e = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(e)
+    e.parent = parent
+    e.location = loc
+    return e
+
+
+def text(name, body, loc, size, color, rot=(math.pi / 2, 0, 0), extrude=0.04, emit=0.0):
+    cu = bpy.data.curves.new(name, 'FONT')
+    cu.body = body
+    cu.font = bpy.data.fonts.load(FONT, check_existing=True)
+    cu.size = size
+    cu.align_x = 'CENTER'
+    cu.align_y = 'CENTER'
+    cu.extrude = extrude
+    o = bpy.data.objects.new(name, cu)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
+    cu.materials.append(mat(name + '_m', color, 0.5, emit=emit))
+    return o
+
+
+def set_hidden(o, hidden):
+    o.hide_render = hidden
+    for c in o.children:
+        set_hidden(c, hidden)
+
+
+# ---------------------------------------------------------------- people
+_face_mats = {}
+
+
+def face_mat(faces_dir, expr):
+    if expr not in _face_mats:
+        m = bpy.data.materials.new('face_' + expr)
+        m.use_nodes = True
+        m.blend_method = 'CLIP'
+        m.shadow_method = 'NONE'
+        nt = m.node_tree
+        b = nt.nodes['Principled BSDF']
+        tex = nt.nodes.new('ShaderNodeTexImage')
+        tex.image = bpy.data.images.load(os.path.join(faces_dir, f'{expr}.png'))
+        tex.extension = 'CLIP'
+        b.inputs['Roughness'].default_value = 0.5
+        nt.links.new(tex.outputs['Color'], b.inputs['Base Color'])
+        nt.links.new(tex.outputs['Alpha'], b.inputs['Alpha'])
+        _face_mats[expr] = m
+    return _face_mats[expr]
+
+
+class Person:
+    """R6 layout facing +X: legs 1x1x2, torso 1x2x2, arms 1x1x2, head ~1.2 cube. Root at the feet."""
+
+    def __init__(self, name, look, faces_dir):
+        c = look['colors']
+        self.name = name
+        self.base = look.get('scale', 0.85 if look.get('kid') else 1.0)
+        self.scale = self.base
+        skin = mat('skin', tuple(c['skin']), 0.6)
+        if 'shirt2' in c:  # striped shirt (two fixed colours)
+            shirt = stripe_mat(f'{name}_stripes', tuple(c['shirt']), tuple(c['shirt2']), 7.0)
+        else:
+            shirt = mat('shirt', tuple(c['shirt']), 0.7)
+        pants = mat('pants', tuple(c['pants']), 0.75)
+        hair = mat('hair', tuple(c.get('hair', (0.1, 0.08, 0.06))), 0.7)
+        self.root = empty(f'{name}_root')
+        self.hips = empty(f'{name}_hips', (0, 0, 2.0), self.root)
+        self.torso = box(f'{name}_torso', (1.0, 2.0, 2.0), (0, 0, 1.0), shirt, self.hips, 0.12)
+        self.neck = empty(f'{name}_neck', (0, 0, 2.0), self.hips)
+        self.head = box(f'{name}_head', (1.2, 1.25, 1.2), (0, 0, 0.62), skin, self.neck, 0.28)
+        me = bpy.data.meshes.new(f'{name}_face')
+        me.from_pydata([(0, -0.58, -0.58), (0, 0.58, -0.58), (0, 0.58, 0.58), (0, -0.58, 0.58)], [], [(0, 1, 2, 3)])
+        me.uv_layers.new()
+        for i, uv in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+            me.uv_layers[0].data[i].uv = uv
+        me.materials.append(face_mat(faces_dir, 'calm'))
+        self.face_plane = bpy.data.objects.new(f'{name}_face', me)
+        bpy.context.collection.objects.link(self.face_plane)
+        self.face_plane.parent = self.neck
+        self.face_plane.location = (0.617, 0, 0.6)
+        self.faces_dir = faces_dir
+        self.arm, self.leg = {}, {}
+        for side, y in (('l', 1.5), ('r', -1.5)):
+            sh = empty(f'{name}_sh_{side}', (0, y, 1.75), self.hips)
+            box(f'{name}_arm_{side}', (1.0, 1.0, 2.0), (0, 0, -0.75), skin, sh, 0.12)
+            box(f'{name}_sleeve_{side}', (1.04, 1.04, 0.9), (0, 0, -0.2), shirt, sh, 0.1)
+            self.arm[side] = sh
+            hp = empty(f'{name}_hip_{side}', (0, y / 3, 0), self.hips)
+            box(f'{name}_leg_{side}', (1.0, 1.0, 2.0), (0, 0, -1.0), pants, hp, 0.1)
+            self.leg[side] = hp
+        for item in look.get('wear', []):
+            self.wear(item, look, hair)
+
+    # --- what makes each one readable in one frame
+    def wear(self, item, look, hair):
+        n, hd, t = self.name, self.neck, self.torso
+        col = tuple(look['colors'].get('item', (1, 1, 1)))
+        if item == 'hair':
+            box(f'{n}_hair', (1.28, 1.33, 0.42), (-0.04, 0, 1.18), hair, hd, 0.16)
+            box(f'{n}_hairback', (0.3, 1.33, 0.9), (-0.52, 0, 0.85), hair, hd, 0.1)
+        elif item == 'longhair':
+            box(f'{n}_hair', (1.28, 1.33, 0.4), (-0.04, 0, 1.18), hair, hd, 0.16)
+            box(f'{n}_hairback', (0.35, 1.35, 1.9), (-0.55, 0, 0.45), hair, hd, 0.12)
+        elif item == 'bun':
+            box(f'{n}_hair', (1.28, 1.33, 0.36), (-0.04, 0, 1.18), hair, hd, 0.16)
+            box(f'{n}_bun', (0.6, 0.6, 0.55), (-0.45, 0, 1.4), hair, hd, 0.25)
+        elif item == 'greyhair':
+            box(f'{n}_hair', (1.26, 1.33, 0.3), (-0.06, 0, 1.15), hair, hd, 0.12)
+            box(f'{n}_hairside', (0.9, 1.34, 0.45), (-0.2, 0, 0.88), hair, hd, 0.1)
+            box(f'{n}_mustache', (0.08, 0.62, 0.16), (0.64, 0, 0.36), hair, hd, 0.04)
+        elif item == 'backpack':
+            bag = mat('backpack', col, 0.65)
+            box(f'{n}_bag', (0.95, 1.75, 2.15), (-0.98, 0, 0.25), bag, t, 0.22)
+            box(f'{n}_bagtop', (0.5, 0.7, 0.25), (-0.98, 0, 1.38), mat('bagdark', (0.6, 0.25, 0.05)), t, 0.08)
+            box(f'{n}_star', (0.06, 0.6, 0.6), (-1.47, 0, 0.35), mat('star', (1.0, 0.92, 0.2), 0.4), t, 0.05, rot=(math.radians(45), 0, 0))
+            for y in (0.55, -0.55):
+                box(f'{n}_strap{y}', (0.08, 0.28, 1.9), (0.52, y, 0.1), mat('bagdark', (0.6, 0.25, 0.05)), t, 0.03)
+        elif item == 'raincoat':
+            coat = mat('raincoat', col, 0.35)
+            box(f'{n}_hood', (1.3, 1.42, 1.34), (-0.16, 0, 0.7), coat, hd, 0.3)
+            box(f'{n}_hem', (1.12, 2.1, 0.7), (0, 0, -0.2), coat, t, 0.12)
+            for side in ('l', 'r'):
+                box(f'{n}_coatsleeve_{side}', (1.08, 1.08, 1.7), (0, 0, -0.55), coat, self.arm[side], 0.12)
+        elif item == 'megaphone':
+            white = mat('megaphone', (0.95, 0.95, 0.93), 0.4)
+            red = mat('megared', col, 0.4)
+            hand = empty(f'{n}_hand_r', (0, 0, -1.85), self.arm['r'])
+            cone(f'{n}_mega', 0.62, 0.22, 1.3, (0, 0, -0.65), white, 14, hand, (math.pi, 0, 0))
+            cyl(f'{n}_megaring', 0.66, 0.12, (0, 0, -1.25), red, 14, hand, (math.pi, 0, 0))
+            box(f'{n}_megagrip', (0.3, 0.3, 0.5), (0, 0, 0.15), red, hand, 0.06)
+        elif item == 'nonla':
+            straw = mat('nonla', col, 0.7)
+            cone(f'{n}_nonla', 1.75, 0.04, 0.95, (0, 0, 1.55), straw, 16, hd)
+            cyl(f'{n}_nonlaband', 1.0, 0.08, (0, 0, 1.2), mat('band', (0.8, 0.2, 0.3)), 16, hd)
+        elif item == 'apron':
+            box(f'{n}_apron', (0.08, 1.6, 2.6), (0.54, 0, -0.3), mat('apron', (0.97, 0.97, 0.95), 0.6), t, 0.04)
+            box(f'{n}_cookcap', (1.0, 1.1, 0.6), (0, 0, 1.45), mat('apron', (0.97, 0.97, 0.95), 0.6), hd, 0.2)
+        elif item == 'bangs':
+            box(f'{n}_hair', (1.28, 1.33, 0.42), (-0.04, 0, 1.18), hair, hd, 0.16)
+            box(f'{n}_hairback', (0.3, 1.33, 0.9), (-0.52, 0, 0.85), hair, hd, 0.1)
+            box(f'{n}_fringe', (0.16, 1.3, 0.34), (0.58, 0, 1.02), hair, hd, 0.05)
+        elif item == 'hoodie':
+            hood = mat('hood', tuple(look['colors']['shirt']), 0.75)
+            box(f'{n}_hood', (0.5, 1.5, 0.75), (-0.6, 0, 0.75), hood, t, 0.2)
+            box(f'{n}_chest_star', (0.06, 0.62, 0.62), (0.52, 0, 0.2), mat('star', col, 0.4), t, 0.05,
+                rot=(math.radians(45), 0, 0))
+            box(f'{n}_pocket', (0.06, 1.3, 0.45), (0.52, 0, -0.6), hood, t, 0.05)
+        elif item == 'meter':
+            # wrist height meter on the LEFT arm: band + glowing screen (the in-story counter)
+            box(f'{n}_band', (1.1, 1.1, 0.34), (0, 0, -1.4), mat('band', (0.12, 0.12, 0.14), 0.4), self.arm['l'], 0.08)
+            box(f'{n}_screen', (0.08, 0.7, 0.3), (0.57, 0, -1.4),
+                mat('screen', (0.2, 1.0, 0.45), 0.3, emit=2.5, emit_color=(0.2, 1.0, 0.45)), self.arm['l'], 0.02)
+        elif item == 'glasses':  # square black frames, open lenses (blocky, eyes stay readable)
+            frame = mat('frames', (0.08, 0.08, 0.1), 0.3)
+            for y in (0.28, -0.28):
+                for dz, w, h in ((0.2, 0.46, 0.06), (-0.2, 0.46, 0.06)):
+                    box(f'{n}_gl{y}{dz}', (0.05, w, h), (0.64, y, 0.6 + dz), frame, hd, 0.01)
+                for dy in (0.2, -0.2):
+                    box(f'{n}_gl{y}{dy}v', (0.05, 0.06, 0.46), (0.64, y + dy, 0.6), frame, hd, 0.01)
+            box(f'{n}_bridge', (0.05, 0.16, 0.05), (0.64, 0, 0.66), frame, hd, 0.01)
+        elif item == 'tuft':
+            box(f'{n}_hair', (1.28, 1.33, 0.36), (-0.04, 0, 1.18), hair, hd, 0.16)
+            box(f'{n}_tuft', (0.5, 0.5, 0.55), (0, 0, 1.55), hair, hd, 0.22, rot=(0, math.radians(-15), 0))
+            bow = mat('bow', col, 0.45)
+            for y in (0.28, -0.28):
+                box(f'{n}_bow{y}', (0.2, 0.38, 0.3), (0, y, 1.42), bow, hd, 0.08, rot=(math.radians(25 if y > 0 else -25), 0, 0))
+        elif item == 'dress':
+            box(f'{n}_skirt', (1.45, 2.4, 0.9), (0, 0, -0.9), mat('dress', tuple(look['colors']['shirt']), 0.7), t, 0.15)
+        elif item == 'cap':
+            capm = mat('cap', col, 0.5)
+            box(f'{n}_cap', (1.3, 1.35, 0.4), (0, 0, 1.18), capm, hd, 0.14)
+            box(f'{n}_brim', (0.7, 1.2, 0.12), (0.72, 0, 1.02), capm, hd, 0.05)
+
+    def face(self, expr):
+        expr = expr if expr in EXPRESSIONS else 'calm'
+        self.face_plane.data.materials[0] = face_mat(self.faces_dir, expr)
+
+    def show(self, on):
+        set_hidden(self.root, not on)
+
+    def pose(self, loc, yaw=0.0, lean=0.0, roll=0.0, drop=0.0, arms=(0.0, 0.0), arm_out=(0.0, 0.0),
+             legs=(0.0, 0.0), head=(0.0, 0.0), squash=1.0):
+        """Angles in degrees; arms/legs swing forward (+); drop lowers the hips (sitting)."""
+        s = self.scale
+        self.root.location = (loc[0], loc[1], loc[2] - drop * s)
+        self.root.rotation_euler = Euler((0, 0, math.radians(yaw)))
+        self.root.scale = (s, s, s * squash)
+        self.hips.rotation_euler = Euler((math.radians(roll), math.radians(lean), 0))
+        self.neck.rotation_euler = Euler((0, math.radians(head[0]), math.radians(head[1])))
+        for i, side in enumerate(('l', 'r')):
+            out = arm_out[i] if side == 'l' else -arm_out[i]
+            self.arm[side].rotation_euler = Euler((math.radians(out), math.radians(-arms[i]), 0))
+            self.leg[side].rotation_euler = Euler((0, math.radians(-legs[i]), 0))
+
+
+def act(do, t, phase=0.0, seat=SEAT):
+    """Pose kwargs for an action at time t (s) into the shot; phase de-syncs a crowd."""
+    ph = t * 2 * math.pi + phase
+    breathe = math.sin(ph * 0.35) * 1.5
+    sit_drop = 2.0 - (seat + 0.5)
+    sitting = dict(drop=sit_drop, legs=(88, 88), lean=-4)
+    if do in ('walk', 'carry'):
+        sw = 32 * math.sin(ph * 1.7)
+        p = dict(arms=(-sw, sw), legs=(sw, -sw), lean=4, bob=abs(math.sin(ph * 1.7)) * 0.12)
+        if do == 'carry':
+            p['arms'] = (62, 62)
+            p['arm_out'] = (-8, -8)
+        return p
+    if do == 'run':
+        sw = 55 * math.sin(ph * 2.6)
+        return dict(arms=(-sw, sw), legs=(sw, -sw), lean=14, bob=abs(math.sin(ph * 2.6)) * 0.3, arm_out=(0, 0))
+    if do == 'stand':
+        return dict(lean=breathe * 0.5, arms=(2 + breathe, 2 - breathe), head=(breathe, 0))
+    if do == 'sit':
+        return dict(**sitting, arms=(25, 25), arm_out=(4, 4), head=(breathe, 0))
+    if do == 'sit-low':
+        return dict(**sitting, arms=(35, 35), head=(breathe - 3, 0))
+    if do == 'sit-low-thumb':
+        return dict(**sitting, arms=(35, 150 + 5 * math.sin(ph * 2)), arm_out=(0, 10), head=(-6, 0))
+    if do == 'sit-stools':
+        return dict(**sitting, arms=(30, 30), head=(breathe * 2, 6 * math.sin(ph * 0.5)))
+    if do == 'sit-struggle':
+        lift = max(0.0, math.sin(ph * 1.3)) * 0.35
+        return dict(drop=sit_drop - lift, legs=(88, 88), arms=(-30, -30), arm_out=(18, 18), lean=18 * lift / 0.35)
+    if do == 'wave':
+        return dict(arms=(10, 165), arm_out=(0, 18 + 25 * math.sin(ph * 2.2)), head=(breathe, 0))
+    if do == 'point':
+        return dict(arms=(4, 92), arm_out=(0, 6), head=(-4, 0))
+    if do == 'shout':
+        return dict(arms=(10, 98), lean=-6 + 3 * math.sin(ph * 3), head=(-8, 0))
+    if do == 'sleep-lean':
+        return dict(roll=-12 + breathe, arms=(4, 4), head=(14, 10), legs=(0, -6))
+    if do == 'knit':
+        k = 10 * math.sin(ph * 3)
+        return dict(arms=(62 + k, 62 - k), arm_out=(-14, -14), head=(18, 0))
+    if do == 'drink':
+        up = smooth(math.sin(ph * 0.7) * 0.5 + 0.5)
+        return dict(arms=(4, lerp(60, 140, up)), arm_out=(0, lerp(0, -14, up)), head=(lerp(0, -10, up), 0))
+    if do == 'chin':
+        return dict(lean=18, arms=(80, 80), arm_out=(-6, -6), head=(-12 + breathe, 0))
+    if do == 'hang':
+        return dict(arms=(4, 172), arm_out=(0, -4), roll=4 * math.sin(ph * 0.8), head=(breathe, 0))
+    if do == 'dance':
+        a = math.sin(ph * 2.4)
+        return dict(arms=(150 * (a > 0) + 20, 150 * (a <= 0) + 20), arm_out=(25, 25), legs=(30 * max(a, 0), 30 * max(-a, 0)),
+                    bob=abs(a) * 0.35, roll=8 * a, head=(0, 10 * a))
+    if do == 'freeze':
+        return dict(arms=(160, 30), arm_out=(25, 10), legs=(40, 0), roll=6, head=(-6, 0))
+    if do == 'shock':
+        j = max(0.0, math.sin(min(t, 0.5) / 0.5 * math.pi))
+        return dict(arms=(160, 160), arm_out=(22, 22), bob=j * 0.5, head=(-10, 0), lean=-6)
+    if do == 'pull':
+        return dict(arms=(75, 75), arm_out=(-10, -10), lean=-16 - 4 * math.sin(ph * 2), legs=(18, -10))
+    if do == 'wipe':
+        return dict(arms=(4, 150), arm_out=(0, -30), head=(-6, 0), lean=-3)
+    if do == 'rub-back':
+        return dict(arms=(-35, -35), arm_out=(10, 10), lean=-12, head=(-10, 0))
+    if do == 'hold-up':
+        return dict(arms=(150, 150), arm_out=(-6, -6), head=(-14, 0), lean=-5)
+    if do == 'cry':
+        return dict(arms=(4, 130), arm_out=(0, -22), head=(16, 0), lean=6)
+    if do == 'hand-shoulder':
+        return dict(arms=(4, 70), arm_out=(0, 14), head=(6, 0))
+    if do == 'laugh':
+        b = abs(math.sin(ph * 3))
+        return dict(arms=(25, 25), arm_out=(-14, -14), lean=-12 * b, bob=0.15 * b, head=(-14 * b, 0))
+    if do == 'cover':  # both hands over the mouth
+        return dict(arms=(108, 108), arm_out=(-24, -24), head=(-4 + breathe, 0), lean=4)
+    if do == 'nod':
+        return dict(arms=(4, 4), head=(10 * max(0.0, math.sin(ph * 1.6)), 0), lean=2)
+    if do == 'phone':  # right hand holds a phone up at face height, screen to the camera
+        return dict(arms=(4, 118), arm_out=(0, -8), head=(-4, 0))
+    if do == 'chair':
+        return dict(**sitting)
+    return dict(arms=(2, 2))
+
+
+def build_grade(sc):
+    sc.use_nodes = True
+    ct = sc.node_tree
+    ct.nodes.clear()
+    rl = ct.nodes.new('CompositorNodeRLayers')
+    hs = ct.nodes.new('CompositorNodeHueSat')
+    mix = ct.nodes.new('CompositorNodeMixRGB')
+    mix.blend_type = 'MULTIPLY'
+    comp = ct.nodes.new('CompositorNodeComposite')
+    ct.links.new(rl.outputs['Image'], hs.inputs['Image'])
+    ct.links.new(hs.outputs['Image'], mix.inputs[1])
+    ct.links.new(mix.outputs['Image'], comp.inputs['Image'])
+    return dict(hs=hs, mix=mix)
+
+
+def set_grade(G, mood, tint):
+    sat = 1.18
+    fac, col = 0.0, (1, 1, 1)
+    if tint == 'warm':
+        fac, col = 0.12, (1.0, 0.93, 0.85)
+    if mood == 'flash':
+        sat, fac, col = 0.25, 0.75, (1.0, 0.82, 0.58)
+    G['hs'].inputs['Saturation'].default_value = sat
+    G['mix'].inputs['Fac'].default_value = fac
+    G['mix'].inputs[2].default_value = (*col, 1)
+
+
+def look_at(cam, pos, aim, lens):
+    cam.location = pos
+    d = Vector(aim) - Vector(pos)
+    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    cam.data.lens = lens

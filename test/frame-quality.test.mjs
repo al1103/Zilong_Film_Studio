@@ -40,3 +40,32 @@ test('frame-quality flags blank, repeated and wrong-size frames and passes a bus
   execFileSync('python3', [TOOL, path.join(dir, 'shot-03.png'), '--width', '720', '--height', '1280', '--json', out]);
   assert.ok(JSON.parse(fs.readFileSync(out, 'utf8')).rows[0].flags[0].startsWith('size 1080x1920'));
 });
+
+test('frame-quality: a 4x upscaled clean frame is not "compression blocks", real 8x8 blocks still are', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fq-up-'));
+  execFileSync('python3', ['-c', `
+import sys
+import numpy as np
+from PIL import Image, ImageDraw
+d = sys.argv[1]
+# a flat-shaded "render" at 480x270 (soft-edged shapes), drawn up 4x like the Blink previews
+im = Image.new('RGB', (480, 270), (200, 215, 225))
+dr = ImageDraw.Draw(im)
+for k in range(14):
+    x, y = 17 + k * 31, 30 + (k * 37) % 180
+    dr.ellipse([x, y, x + 45, y + 60], fill=(60 + k * 12, 120, 200 - k * 9))
+    dr.rectangle([x + 5, y + 70, x + 33, y + 95], fill=(230, 160 - k * 5, 80))
+a = np.asarray(im).astype(np.float32) + np.random.default_rng(2).normal(0, 6, (270, 480, 1))   # EEVEE sample noise
+Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((1920, 1080), Image.BICUBIC).save(d + '/shot-01.png')
+# real codec blocks: 8x8 tiles of flat grey on the codec grid
+rng = np.random.default_rng(1)
+t = np.kron(rng.integers(60, 200, (135, 240)), np.ones((8, 8))) + rng.normal(0, 2, (1080, 1920))   # a little grain inside
+Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)).convert('RGB').save(d + '/shot-02.png')
+`, dir]);
+  const out = path.join(dir, 'q.json');
+  execFileSync('python3', [TOOL, dir, '--width', '1920', '--height', '1080', '--json', out]);
+  const rows = JSON.parse(fs.readFileSync(out, 'utf8')).rows;
+  assert.ok(!rows[0].flags.some((f) => f.startsWith('compression blocks')), rows[0].flags.join('; '));
+  assert.ok(rows[1].flags.some((f) => f.startsWith('compression blocks')), rows[1].flags.join('; '));
+  fs.rmSync(dir, { recursive: true });
+});

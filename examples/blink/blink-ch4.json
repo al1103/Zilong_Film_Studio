@@ -1,0 +1,676 @@
+{
+  "name": "blink-ch4",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 4)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "UNCLE TOBY?!",
+  "premise": "Sixteen-year-old Toby tries to act normal in his old class, but chalk dust and the bell keep making him blink.",
+  "blink": {
+    "chapter": 4,
+    "chapterTitle": "School calls me Uncle",
+    "set": "school",
+    "start": 16,
+    "letter": {
+      "char": "N",
+      "place": "school-front"
+    },
+    "next": "Picture day"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "mia",
+      "text": "Who is the *giant* in Toby's seat?",
+      "shots": [
+        {
+          "see": "Mid on Mia at her tiny desk, turning in her chair and staring up, mouth open",
+          "cam": {
+            "on": "mia",
+            "size": "mid",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "mia",
+              "at": "school-desk-1",
+              "do": "sit",
+              "face": "shock",
+              "yaw": -40
+            }
+          ],
+          "id": "hook"
+        },
+        {
+          "see": "Wide classroom: sixteen-year-old Toby folded into a kid desk, knees over the top; Leo and Mia gape; the gold N glints at the end of the alphabet strip",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-desk-2",
+              "do": "sit-struggle",
+              "face": "sweat"
+            },
+            {
+              "id": "mia",
+              "at": "school-desk-1",
+              "do": "sit",
+              "face": "shock"
+            },
+            {
+              "id": "leo",
+              "at": "school-desk-3",
+              "do": "sit",
+              "face": "shock"
+            },
+            {
+              "id": "teacher",
+              "at": "school-teacher",
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "plan",
+      "who": "toby",
+      "text": "It's *me*. Just act normal...",
+      "shots": [
+        {
+          "see": "Close on Toby, elbows out, sweating, forcing a smile",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-desk-2",
+              "do": "sit-struggle",
+              "face": "sweat"
+            }
+          ]
+        },
+        {
+          "see": "Insert: the gold N glints on its dark card at the end of the alphabet strip above the board",
+          "cam": {
+            "on": "school-alphabet",
+            "size": "prop",
+            "move": "push",
+            "az": 0,
+            "shift": [
+              0,
+              2.35
+            ]
+          },
+          "letter": true,
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.3
+            }
+          ]
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "chalk",
+      "who": "teacher",
+      "text": "Toby? Please write your *name*.",
+      "shots": [
+        {
+          "see": "Ms. Okafor at the chalkboard holds out a stick of chalk, kind smile; chalk rows scribble on the board",
+          "cam": {
+            "on": "teacher",
+            "size": "mid",
+            "move": "drift",
+            "az": -30
+          },
+          "actors": [
+            {
+              "id": "teacher",
+              "at": "school-board",
+              "do": "talk",
+              "face": "happy",
+              "hold": "chalk"
+            }
+          ],
+          "setfx": "chalk-write"
+        },
+        {
+          "see": "Close on Toby at the board: a white chalk-dust cloud puffs into his face, he blinks, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "still",
+            "az": -40
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-board",
+              "do": "stand",
+              "face": "scared",
+              "hold": "chalk"
+            }
+          ],
+          "fx": "chalk",
+          "blink": {
+            "to": 17,
+            "at": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chalk",
+      "who": "counter",
+      "text": "Age: *seventeen*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 0
+          }
+        }
+      ],
+      "story": "proof"
+    },
+    {
+      "beat": "chalk",
+      "who": "leo",
+      "text": "Whoa! You're taller than Ms. *Okafor*!",
+      "shots": [
+        {
+          "see": "At the board: Toby, seventeen, stands taller than Ms. Okafor beside him; both stare",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "crane-up",
+            "az": -50,
+            "shift": [
+              1.3,
+              1.05
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-board",
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "teacher",
+              "at": "school-front",
+              "do": "stand",
+              "face": "shock",
+              "off": [
+                1.0,
+                1.2
+              ]
+            }
+          ],
+          "compare": "teacher",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "see": "Leo half out of his seat, pointing at Toby, cap pushed back",
+          "cam": {
+            "on": "leo",
+            "size": "mid",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "leo",
+              "at": "school-desk-3",
+              "do": "point",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            "scrape"
+          ]
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "uncle",
+      "who": "mia",
+      "text": "Wait... are you Toby's *uncle*?",
+      "shots": [
+        {
+          "see": "Close on Mia, eyes narrow, looking way up at the tall stranger",
+          "cam": {
+            "on": "mia",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "mia",
+              "at": "school-desk-1",
+              "do": "sit",
+              "face": "squint"
+            }
+          ],
+          "sfx": [
+            "tink"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "uncle",
+      "who": "toby",
+      "text": "Yes! I'm... Uncle *Toby*!",
+      "shots": [
+        {
+          "see": "Toby gives a stiff grown-up wave, sweat on his face, the alphabet strip behind him",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "still",
+            "az": -30
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-board",
+              "do": "wave",
+              "face": "sweat"
+            }
+          ]
+        }
+      ],
+      "story": "human"
+    },
+    {
+      "beat": "uncle",
+      "who": "leo",
+      "text": "Hi, Uncle *Toby*!",
+      "shots": [
+        {
+          "see": "Wide: Leo and Mia wave from their tiny desks; Ms. Okafor raises one eyebrow at the back",
+          "cam": {
+            "on": "leo",
+            "size": "wide",
+            "move": "drift",
+            "shift": [
+              -3.0,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "leo",
+              "at": "school-desk-3",
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "mia",
+              "at": "school-desk-1",
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "teacher",
+              "at": "school-teacher",
+              "do": "stand",
+              "face": "sly"
+            },
+            {
+              "id": "toby",
+              "at": "school-board",
+              "do": "stand",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "escape",
+      "who": "toby",
+      "text": "Now sneak out before the *bell*...",
+      "shots": [
+        {
+          "see": "Toby tiptoes from the board toward the open door, knees high, past the little desks",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift",
+            "az": -140
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "stand",
+              "face": "strain",
+              "from": "school-board"
+            }
+          ]
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "bell",
+      "who": "teacher",
+      "text": "And that's the *bell*! Recess!",
+      "shots": [
+        {
+          "see": "Low on Toby in the doorway: the red bell right above his head rattles, he jumps and blinks, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "shake",
+            "az": -150
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "freeze",
+              "face": "shock"
+            }
+          ],
+          "setfx": "bell",
+          "blink": {
+            "to": 18,
+            "at": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "beat": "bell",
+      "who": "counter",
+      "text": "Age: *eighteen*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "bell",
+      "who": "mia",
+      "text": "He's as tall as the *door*!",
+      "shots": [
+        {
+          "see": "Low on Toby, eighteen, in the doorway, his head nearly touching the top of the door frame; little Mia beside him stares way up",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -150,
+            "shift": [
+              -0.9,
+              0.85
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "mia",
+              "at": [
+                6.45,
+                -1.04,
+                0
+              ],
+              "do": "stand",
+              "face": "shock",
+              "yaw": -135
+            }
+          ],
+          "compare": "door",
+          "sfx": [
+            "boing"
+          ]
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "caught",
+      "who": "teacher",
+      "text": "Nice try. Uncles don't sit in Toby's *seat*.",
+      "shots": [
+        {
+          "see": "Ms. Okafor beside the door nods with a small knowing smile; tall Toby frozen in the doorway",
+          "cam": {
+            "on": "teacher",
+            "size": "mid",
+            "move": "push",
+            "az": -140,
+            "shift": [
+              0.95,
+              -0.8
+            ]
+          },
+          "actors": [
+            {
+              "id": "teacher",
+              "at": [
+                5.85,
+                -1.7,
+                0
+              ],
+              "do": "nod",
+              "face": "sly",
+              "yaw": -110
+            },
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby, eyes wide, mouth open, hand on his chest: caught",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -150
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "point-self",
+              "face": "shock"
+            }
+          ]
+        }
+      ],
+      "role": "twist"
+    },
+    {
+      "beat": "warm",
+      "who": "teacher",
+      "text": "Any age, Toby... you're still in my *class*.",
+      "shots": [
+        {
+          "see": "Ms. Okafor steps close to tall Toby with a warm smile; he smiles for the first time",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -130,
+            "shift": [
+              -0.75,
+              0.6
+            ]
+          },
+          "actors": [
+            {
+              "id": "teacher",
+              "at": [
+                5.6,
+                -1.6,
+                0
+              ],
+              "do": "talk",
+              "face": "happy",
+              "yaw": -100
+            },
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            "tink"
+          ]
+        }
+      ],
+      "tone": "reward"
+    },
+    {
+      "beat": "next",
+      "who": "mia",
+      "text": "Tomorrow is *picture day*!",
+      "shots": [
+        {
+          "see": "Mia by the door waves goodbye, bouncing, tall Toby beside her",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -110,
+            "shift": [
+              -0.9,
+              0.7
+            ]
+          },
+          "actors": [
+            {
+              "id": "mia",
+              "at": [
+                6.0,
+                -1.8,
+                0
+              ],
+              "do": "wave",
+              "face": "happy",
+              "yaw": -135
+            },
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "toby",
+      "text": "Picture day? Big flash... Don't *blink*, Toby!",
+      "shots": [
+        {
+          "see": "Close on Toby, smile dropping as he works it out",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -150
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        },
+        {
+          "see": "Extreme close on Toby's eyes, wide open, refusing to blink; cut to black, the chapter 5 card",
+          "cam": {
+            "on": "toby",
+            "size": "xclose",
+            "move": "shake",
+            "az": -155,
+            "aimz": 5.25
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "school-door",
+              "do": "stand",
+              "face": "strain"
+            }
+          ]
+        }
+      ],
+      "hold": 0.6
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "WHO IS THE GIANT?!"
+    },
+    {
+      "line": 6,
+      "text": "ARE YOU TOBY'S UNCLE?"
+    },
+    {
+      "line": 12,
+      "text": "AS TALL AS THE DOOR?!"
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}

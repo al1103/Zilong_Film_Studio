@@ -1,0 +1,310 @@
+{
+  "note": "Nhà Bin: bối cảnh và dàn nhân vật cố định của khuôn 'truyện có bộ đếm' (docs/counter-stories.md). Một cơ chế, mỗi lần xảy ra thì đồng hồ đếm và thế giới đổi theo. Tự thiết kế; không chép nhà, nhân vật, tiêu đề hay câu thoại của kênh nào. Blender (tools/counter/house.py), bộ kiểm tra (tools/counter/episode.mjs) và ghép hình (tools/blocky/compose.py) cùng đọc file này.",
+  "series": {
+    "name": "Nhà Bin",
+    "mechanic": "Ai khen Bin dễ thương thì Bin nhỏ đi một nửa.",
+    "trigger": "dễ thương",
+    "counter": {
+      "who": "bin",
+      "unit": "cm",
+      "start": 128,
+      "ladder": [
+        128,
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "device": "đồng hồ đo chiều cao ở cổ tay trái Bin, màn hình xanh lá",
+      "beep": "Bíp! {n} xăng-ti-mét."
+    },
+    "letters": "TRỞ VỀ",
+    "letterColor": [
+      1.0,
+      0.84,
+      0.1
+    ]
+  },
+  "speakers": {
+    "bin": [
+      0.45,
+      0.92,
+      0.38
+    ],
+    "me": [
+      1.0,
+      0.82,
+      0.2
+    ],
+    "bo": [
+      0.45,
+      0.78,
+      1.0
+    ],
+    "mit": [
+      1.0,
+      0.62,
+      0.28
+    ],
+    "meter": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "house": {
+    "look": "bếp nhà Việt Nam dựng bằng khối: sàn gạch bông, tường kem, bàn gỗ, nồi cơm điện, tủ lạnh có bảng viết, cửa sổ ra sân có bụi chuối, ánh sáng sáng ấm",
+    "unit": "1 đơn vị Blender ≈ 29 cm; người lớn 5,2 đơn vị ≈ 150 cm; Bin 128 cm ≈ 4,4",
+    "places": {
+      "table": {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "about": "bàn ăn gỗ 4,2 × 2,8, cao 2,6"
+      },
+      "top": {
+        "at": [
+          0.3,
+          -0.1,
+          2.6
+        ],
+        "about": "mặt bàn, chỗ Bin đứng khi còn nhỏ, cạnh đĩa bánh bao"
+      },
+      "chair": {
+        "at": [
+          0,
+          2.5,
+          0
+        ],
+        "yaw": -90,
+        "about": "ghế Bin phía sau bàn, quay ra máy quay, mặt ngồi cao 1,55"
+      },
+      "chair-mit": {
+        "at": [
+          -3.1,
+          0.4,
+          0
+        ],
+        "yaw": 0,
+        "about": "ghế đầu bàn bên trái"
+      },
+      "stove": {
+        "at": [
+          -4.8,
+          4.2,
+          0
+        ],
+        "about": "bếp và kệ sau, nồi cơm điện"
+      },
+      "fridge": {
+        "at": [
+          5.6,
+          4.0,
+          0
+        ],
+        "about": "tủ lạnh trắng có bảng viết và nam châm"
+      },
+      "door": {
+        "at": [
+          7.0,
+          -1.2,
+          0
+        ],
+        "about": "cửa vào bếp bên phải"
+      },
+      "window": {
+        "at": [
+          -1.0,
+          5.9,
+          3.6
+        ],
+        "about": "cửa sổ ra sân, bụi chuối"
+      },
+      "floor": {
+        "at": [
+          0,
+          -3.5,
+          0
+        ],
+        "about": "sàn gạch trước bàn"
+      },
+      "entry": {
+        "at": [
+          2.9,
+          -0.6,
+          0
+        ],
+        "about": "chỗ đứng cạnh bàn khi vừa vào"
+      }
+    }
+  },
+  "cast": {
+    "bin": {
+      "name": "Bin",
+      "role": "nhân vật chính, 9 tuổi, người kể",
+      "item": "đồng hồ đo chiều cao ở cổ tay trái",
+      "kid": true,
+      "wear": [
+        "bangs",
+        "hoodie",
+        "meter"
+      ],
+      "colors": {
+        "shirt": [
+          0.3,
+          0.72,
+          0.36
+        ],
+        "pants": [
+          0.16,
+          0.2,
+          0.35
+        ],
+        "skin": [
+          0.96,
+          0.78,
+          0.6
+        ],
+        "hair": [
+          0.06,
+          0.05,
+          0.05
+        ],
+        "item": [
+          1.0,
+          0.86,
+          0.2
+        ]
+      }
+    },
+    "me": {
+      "name": "Mẹ",
+      "role": "mẹ Bin, nhanh tay, hay khen",
+      "item": "áo vàng, tóc búi thấp",
+      "kid": false,
+      "wear": [
+        "bun",
+        "apron"
+      ],
+      "colors": {
+        "shirt": [
+          1.0,
+          0.8,
+          0.22
+        ],
+        "pants": [
+          0.3,
+          0.24,
+          0.22
+        ],
+        "skin": [
+          0.94,
+          0.75,
+          0.58
+        ],
+        "hair": [
+          0.08,
+          0.06,
+          0.05
+        ]
+      }
+    },
+    "bo": {
+      "name": "Bố",
+      "role": "bố Bin, cận, đi đâu cũng lau kính",
+      "item": "kính gọng vuông đen",
+      "kid": false,
+      "wear": [
+        "hair",
+        "glasses"
+      ],
+      "colors": {
+        "shirt": [
+          0.96,
+          0.97,
+          0.96
+        ],
+        "shirt2": [
+          0.2,
+          0.62,
+          0.66
+        ],
+        "pants": [
+          0.22,
+          0.24,
+          0.3
+        ],
+        "skin": [
+          0.9,
+          0.7,
+          0.52
+        ],
+        "hair": [
+          0.07,
+          0.06,
+          0.06
+        ]
+      }
+    },
+    "mit": {
+      "name": "Mít",
+      "role": "em gái 5 tuổi, nói gì cũng nhắc lại",
+      "item": "chỏm tóc trên đỉnh đầu buộc nơ xanh",
+      "kid": true,
+      "scale": 0.68,
+      "wear": [
+        "tuft",
+        "dress"
+      ],
+      "colors": {
+        "shirt": [
+          1.0,
+          0.55,
+          0.22
+        ],
+        "pants": [
+          1.0,
+          0.55,
+          0.22
+        ],
+        "skin": [
+          0.96,
+          0.8,
+          0.64
+        ],
+        "hair": [
+          0.08,
+          0.06,
+          0.05
+        ],
+        "item": [
+          0.25,
+          0.55,
+          1.0
+        ]
+      }
+    }
+  },
+  "avoid": {
+    "looks": [
+      "váy hồng hai bím tóc",
+      "gia đình 4 người trùng màu áo của kênh mẫu",
+      "logo, tên game, giao diện Roblox"
+    ],
+    "phrases": [
+      "every cute",
+      "shrinks me",
+      "so cute",
+      "the c word",
+      "in this town",
+      "skylox",
+      "gelo"
+    ],
+    "note": "Bản phân tích kênh mẫu chỉ để học cấu trúc (bộ đếm, HUD, tương phản tỉ lệ, chữ vàng giấu). Không dịch thoại, tiêu đề, mô tả hay danh sách chương của họ."
+  }
+}
