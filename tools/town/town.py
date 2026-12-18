@@ -228,7 +228,7 @@ def build_rest(W, rng, red):
 
     # houses: north row (front y=18) and south row (front y=-18)
     xs = list(range(-66, -18, 8)) + list(range(20, 70, 8))
-    awn = [stripe_mat('awn1', (0.95, 0.3, 0.3), (0.98, 0.95, 0.9)), stripe_mat('awn2', (0.2, 0.6, 0.85), (0.98, 0.95, 0.9))]
+    awn = [stripe_mat('awn1', (0.95, 0.3, 0.3), (0.98, 0.95, 0.9), 1.6), stripe_mat('awn2', (0.2, 0.6, 0.85), (0.98, 0.95, 0.9), 1.6)]  # wide bands: fine ones turned to moiré
     for k, x in enumerate(xs):
         for side, yf in ((1, 18.0), (-1, -18.0)):
             if side == 1 and -50 <= x <= -38:
@@ -546,7 +546,7 @@ def place_person(P, a, t, u, phase=0.0):
     yaw = a.get('yaw', 0)
     if yaw == 'out':
         yaw = slot_ang or 0
-    P.pose((pos[0], pos[1], pos[2] + bob), yaw=yaw, **p)
+    P.pose((pos[0], pos[1], pos[2] + bob), yaw=yaw, gift=bool(a.get('gift')), **p)
     P.face(a.get('face', 'calm'))
     P.show(True)
     return pos
@@ -621,7 +621,7 @@ def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
             yaw = -90
         p = act(do, t + rng.uniform(0, 0.3), phase)
         bob = p.pop('bob', 0.0)
-        P.pose((x, y, bob), yaw=yaw, **p)
+        P.pose((x, y, bob), yaw=yaw, gift=c.get('gift', do == 'carry'), **p)
         if c.get('kids'):
             P.root.scale = (0.85, 0.85, 0.85)
         P.face(c.get('face', 'calm'))

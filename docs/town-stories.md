@@ -63,6 +63,7 @@ Một giọng kể duy nhất (Bi, ngôi thứ nhất), giữ nguyên qua mọi 
 `premise`, khối `town` (luật, khung, cách lách, cái giá, ngoại lệ, lý do thật, cách giải, manh mối gieo
 và trả, câu hỏi bình luận), `lines` (mỗi câu một `beat`, `*từ*` để tô vàng) và `shots` dưới mỗi câu
 (`see`, `cam` {on, size, az, move}, `actors`, `crowd`, `props`). Shot luôn có `see` tả khung hình.
+Đám đông `do: "carry"` tự ôm hộp quà đỏ buộc nơ vàng (tắt bằng `crowd.gift: false`); một nhân vật muốn ôm quà thì ghi `actors[x].gift: true` cùng `do: "carry"`.
 
 ### Ba câu hỏi luật (kiểm trước khi viết tiếp)
 

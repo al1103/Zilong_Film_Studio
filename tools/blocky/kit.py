@@ -83,9 +83,11 @@ def stripe_mat(name, c1, c2, scale=6.0):
     w.inputs['Scale'].default_value = scale
     w.inputs['Distortion'].default_value = 0
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.interpolation = 'CONSTANT'
+    # soft band edges: hard CONSTANT bands shimmer into moiré on far or tilted faces (awnings, umbrellas)
+    ramp.color_ramp.interpolation = 'EASE'
+    ramp.color_ramp.elements[0].position = 0.35
     ramp.color_ramp.elements[0].color = (*lin(c1), 1)
-    ramp.color_ramp.elements[1].position = 0.5
+    ramp.color_ramp.elements[1].position = 0.65
     ramp.color_ramp.elements[1].color = (*lin(c2), 1)
     nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
     nt.links.new(w.outputs['Fac'], ramp.inputs['Fac'])
@@ -245,6 +247,12 @@ class Person:
         self.face_plane.location = (0.617, 0, 0.6)
         self.faces_dir = faces_dir
         self.arm, self.leg = {}, {}
+        # a wrapped gift held in front of the chest, shown with pose(gift=True) (arms in the 'carry' pose)
+        self.gift = box(f'{name}_gift', (1.1, 1.9, 1.0), (1.5, 0, 0.95), mat('gift', (0.85, 0.18, 0.2), 0.5), self.hips, 0.06)
+        ribbon = mat('ribbon', (1.0, 0.85, 0.2), 0.4)
+        box(f'{name}_giftrib1', (1.14, 0.22, 1.04), (0, 0, 0), ribbon, self.gift, 0.02)
+        box(f'{name}_giftrib2', (0.22, 1.94, 1.04), (0, 0, 0), ribbon, self.gift, 0.02)
+        self.gift_on = False
         for side, y in (('l', 1.5), ('r', -1.5)):
             sh = empty(f'{name}_sh_{side}', (0, y, 1.75), self.hips)
             box(f'{name}_arm_{side}', (1.0, 1.0, 1.96), (0, 0, -0.77), skin, sh, 0.12)  # top sits under the sleeve top: coplanar tops z-fought into a skin grid
@@ -342,11 +350,15 @@ class Person:
 
     def show(self, on):
         set_hidden(self.root, not on)
+        if on:
+            set_hidden(self.gift, not self.gift_on)
 
     def pose(self, loc, yaw=0.0, lean=0.0, roll=0.0, drop=0.0, arms=(0.0, 0.0), arm_out=(0.0, 0.0),
-             legs=(0.0, 0.0), head=(0.0, 0.0), squash=1.0):
+             legs=(0.0, 0.0), head=(0.0, 0.0), squash=1.0, gift=False):
         """Angles in degrees; arms/legs swing forward (+); drop lowers the hips (sitting)."""
         s = self.scale
+        self.gift_on = gift
+        set_hidden(self.gift, not gift)
         self.root.location = (loc[0], loc[1], loc[2] - drop * s)
         self.root.rotation_euler = Euler((0, 0, math.radians(yaw)))
         self.root.scale = (s, s, s * squash)
