@@ -99,9 +99,10 @@ export function contactSheet(clips, outFile, cols = 6) {
 
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
 
-// Join every NNN-id.mp4 in clipsDir into style-reel[-part-NN].mp4 plus .srt and index.
-export function join(clipsDir, outDir, { maxMb = 95, failed = [] } = {}) {
-  const meta = new Map(allStyles().map((s) => [s.id, s]));
+// Join every NNN-id.mp4 in clipsDir into <name>[-part-NN].mp4 plus .srt and index.
+// The shotcraft reel reuses this with its own style list, name and title.
+export function join(clipsDir, outDir, { maxMb = 95, failed = [], styles = allStyles(), name = 'style-reel', title = 'Style reel', notes = [] } = {}) {
+  const meta = new Map(styles.map((s) => [s.id, s]));
   const clips = fs.readdirSync(clipsDir)
     .filter((f) => /^\d{3}-[a-z0-9-]+\.mp4$/.test(f))
     .sort()
@@ -113,9 +114,9 @@ export function join(clipsDir, outDir, { maxMb = 95, failed = [] } = {}) {
   if (!clips.length) throw new Error(`no clips in ${clipsDir}`);
   fs.mkdirSync(outDir, { recursive: true });
   const parts = groupParts(clips, maxMb * 1024 * 1024);
-  const index = ['# Style reel', '', `${clips.length} style, ${parts.length} file. Mỗi đoạn có số và tên style ở góc trên; file .srt cùng tên là danh sách chương.`, ''];
+  const index = [`# ${title}`, '', `${clips.length} style, ${parts.length} file. Mỗi đoạn có số và tên style ở góc trên; file .srt cùng tên là danh sách chương.`, ''];
   parts.forEach((part, i) => {
-    const base = parts.length === 1 ? 'style-reel' : `style-reel-part-${String(i + 1).padStart(2, '0')}`;
+    const base = parts.length === 1 ? name : `${name}-part-${String(i + 1).padStart(2, '0')}`;
     const list = path.join(outDir, `${base}.txt`);
     fs.writeFileSync(list, part.map((c) => `file '${path.resolve(c.file)}'`).join('\n') + '\n');
     const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', path.join(outDir, `${base}.mp4`)], { stdio: 'inherit' });
@@ -133,6 +134,7 @@ export function join(clipsDir, outDir, { maxMb = 95, failed = [] } = {}) {
   if (contactSheet(clips, path.join(outDir, 'styles-contact.jpg'))) {
     index.splice(3, 0, 'Ảnh `styles-contact.jpg` có một khung của mỗi style để xem nhanh.', '');
   }
+  if (notes.length) index.push(...notes, '');
   if (failed.length) index.push('## Không dựng được', '', ...failed.map((id) => `- ${id}`), '');
   fs.writeFileSync(path.join(outDir, 'styles.md'), index.join('\n'));
   return { clips: clips.length, parts: parts.length };
