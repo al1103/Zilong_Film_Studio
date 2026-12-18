@@ -85,6 +85,7 @@ SC = 'IMFeENsc28P.ttf'
 NUM_B = 'OldStandard-Bold.ttf'
 NUM_R = 'OldStandard-Regular.ttf'
 NUM_I = 'OldStandard-Italic.ttf'
+SHOUT = 'Inter-Black.otf'                   # speech bubbles: one heavy face (OFL)
 _fonts = {}
 # Phone legibility (Shorts lessons, shotcraft/retention-rules.json safeZone): map words are
 # printed bigger, never under LABEL_MIN, with a paper halo so they read on any fill.
@@ -696,6 +697,80 @@ def title_card(text, sub, seed):
     return card((max(520, tw + 120), 250), draw, seed)
 
 
+def wrap_words(text, f, max_w):
+    lines, line = [], ''
+    for word in text.split():
+        trial = (line + ' ' + word).strip()
+        if line and text_width(trial, f) > max_w:
+            lines.append(line)
+            line = word
+        else:
+            line = trial
+    return lines + ([line] if line else [])
+
+
+def bubble_sprite(text, box, mouth, size=60, seed=0):
+    """A speech bubble (STYLE.md §4): an opaque card with an ink border, the shout in one heavy face,
+    and a tail that grows from the bubble edge toward the speaker's mouth. box = (x, y, w, h) of the
+    body in panel px, mouth = (x, y) in panel px. Returns the sprite and its top-left in panel px."""
+    f = font(SHOUT, size)
+    lines = wrap_words(text, f, 560 * S)
+    lw = max(text_width(l, f) for l in lines)
+    bx, by, bw, bh = box
+    tip = None
+    if mouth is not None:                    # the tail ends part of the way to the mouth, never on it
+        cx, cy = bx + bw / 2, by + bh / 2
+        dx, dy = mouth[0] - cx, mouth[1] - cy
+        dist = math.hypot(dx, dy) or 1
+        edge = min(bw / 2 / max(abs(dx) / dist, 1e-3), bh / 2 / max(abs(dy) / dist, 1e-3))
+        reach = min(dist - edge - 40 * S, 120 * S)
+        if reach > 20 * S:
+            tip = (cx + dx / dist * (edge + reach), cy + dy / dist * (edge + reach))
+    xs = [bx, bx + bw] + ([tip[0]] if tip else [])
+    ys = [by, by + bh] + ([tip[1]] if tip else [])
+    pad = int(12 * S)
+    ox, oy = min(xs) - pad, min(ys) - pad
+    img = Image.new('RGBA', (int(max(xs) - ox + pad), int(max(ys) - oy + pad)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    lw_ = int(5 * S)
+    r = min(bh / 2, 46 * S)
+    body = (bx - ox, by - oy, bx - ox + bw, by - oy + bh)
+    if tip:                                  # the tail: a wedge from the body's centre out to the tip
+        cx, cy = (body[0] + body[2]) / 2, (body[1] + body[3]) / 2
+        tx, ty = tip[0] - ox, tip[1] - oy
+        a = math.atan2(ty - cy, tx - cx)
+        half = min(bw, bh) * 0.16
+        base = [(cx + math.cos(a + math.pi / 2) * half, cy + math.sin(a + math.pi / 2) * half),
+                (cx + math.cos(a - math.pi / 2) * half, cy + math.sin(a - math.pi / 2) * half)]
+        d.polygon(base + [(tx, ty)], fill=INK + (255,))
+        shrink = lw_ * 1.6
+        d.polygon([(base[0][0] - math.cos(a + math.pi / 2) * shrink * 0.5, base[0][1] - math.sin(a + math.pi / 2) * shrink * 0.5),
+                   (base[1][0] - math.cos(a - math.pi / 2) * shrink * 0.5, base[1][1] - math.sin(a - math.pi / 2) * shrink * 0.5),
+                   (tx - math.cos(a) * shrink * 1.4, ty - math.sin(a) * shrink * 1.4)], fill=(252, 247, 234, 255))
+    d.rounded_rectangle(body, radius=r, fill=INK + (255,))
+    d.rounded_rectangle((body[0] + lw_, body[1] + lw_, body[2] - lw_, body[3] - lw_), radius=max(1, r - lw_), fill=(252, 247, 234, 255))
+    if tip:                                   # cover the seam so the tail grows out of the bubble
+        cx, cy = (body[0] + body[2]) / 2, (body[1] + body[3]) / 2
+        tx, ty = tip[0] - ox, tip[1] - oy
+        a = math.atan2(ty - cy, tx - cx)
+        half = min(bw, bh) * 0.16 - lw_
+        d.polygon([(cx + math.cos(a + math.pi / 2) * half, cy + math.sin(a + math.pi / 2) * half),
+                   (cx + math.cos(a - math.pi / 2) * half, cy + math.sin(a - math.pi / 2) * half),
+                   (tx - math.cos(a) * lw_ * 2.2, ty - math.sin(a) * lw_ * 2.2)], fill=(252, 247, 234, 255))
+    lh = size * S * 1.12
+    top = (body[1] + body[3]) / 2 - lh * (len(lines) - 1) / 2
+    for k, line in enumerate(lines):
+        d.text(((body[0] + body[2]) / 2, top + k * lh), line, font=f, fill=INK + (255,), anchor='mm')
+    return textured(img, seed, 0.35), (ox, oy)
+
+
+def bubble_box(text, size=60):
+    f = font(SHOUT, size)
+    lines = wrap_words(text, f, 560 * S)
+    lw = max(text_width(l, f) for l in lines)
+    return lw + 90 * S, size * S * 1.12 * len(lines) + 62 * S
+
+
 def patch_sprite(poly, colour, seed, label=None, label_size=34, dash=True, label_at=None):
     """Opaque card cut to a polygon (panel px): a dashed line printed inside the
     edge and a thin cream rim. Returns the sprite and its top-left in the panel."""
@@ -855,7 +930,7 @@ def grade_dark(img):
 
 # ------------------------------------------------------------------ the film
 PROP_TEXT = {'letter': 0.085, 'coin': 0.32, 'cannonball': 0.13, 'calendar': 0.13, 'crate': 0.14}   # printed text size per prop width
-CARD_KINDS = {'tag', 'slip', 'number', 'pin', 'stamp', 'title', 'prop', 'counter'}
+CARD_KINDS = {'tag', 'slip', 'number', 'pin', 'stamp', 'title', 'prop', 'counter', 'bubble'}
 SLAP_SHAKE = {'tag': 3, 'pin': 6, 'patch': 6, 'band': 7, 'arrow': 8, 'stamp': 9, 'number': 0, 'title': 3}
 
 
@@ -1170,6 +1245,11 @@ class Film:
             elif kind == 'puppet':
                 self.rig_puppet(e, proj)
         for e in self.events:
+            if e['do'] == 'bubble':
+                self.place_bubble(e, self.proj[e['panel']])
+            elif e['do'] == 'stack':
+                self.build_stack(e, self.proj[e['panel']])
+        for e in self.events:
             if e['do'] == 'tear':
                 target = self.by_id[e['target']]
                 e['pieces'] = tear_pieces(target['sprite'], int(e.get('pieces', 3)), e['seed'], e.get('across', False))
@@ -1253,6 +1333,81 @@ class Film:
                 e['xy'] = (nx, ny)
                 e['nudged'] = [round(dx), round(dy)]
 
+    def speaker(self, e):
+        """The puppet a bubble belongs to: the latest one of that side (or cast member) on the panel."""
+        want = e.get('who') or e.get('side')
+        best = None
+        for q in self.events:
+            if q['do'] != 'puppet' or q['panel'] != e['panel'] or 'puppet' not in q:
+                continue
+            if want is not None and want not in (q.get('who'), q.get('side')):
+                continue
+            if q['t'] - 0.9 <= e['t'] and (q.get('t_end') is None or q['t_end'] > e['t']):
+                if best is None or q['t'] >= best['t']:
+                    best = q
+        return best
+
+    def place_bubble(self, e, proj):
+        """A speech bubble above its speaker's head (STYLE.md §4: upper half, tail to the mouth).
+        Only what a character says; narration stays in the captions."""
+        size = float(e.get('size', 60))
+        bw, bh = bubble_box(e['text'], size)
+        who = self.speaker(e)
+        top_limit = PH * 0.15
+        if who is not None:
+            fx, fy = who['xy']
+            h = who['puppet'].height
+            head = fy - h                                   # top of the hat
+            mouth = (fx, fy - h * 0.74)
+            x = fx - bw / 2
+            y = head - bh - 30 * S
+            if y < top_limit:                               # no room above: beside the head, toward the middle
+                y = top_limit
+                if y + bh > head + h * 0.08:
+                    toward = 1 if fx < PW / 2 else -1
+                    x = fx + toward * (h * 0.22) + (0 if toward > 0 else -bw)
+        else:
+            cx, cy = proj(e.get('where', [0.5, 0.25]))
+            x, y, mouth = cx - bw / 2, cy - bh / 2, None
+        x = min(max(x, PW * 0.05), PW * 0.86 - bw)
+        y = max(y, top_limit)
+        e['sprite'], e['xy'] = bubble_sprite(e['text'], (x, y, bw, bh), mouth, size, e['seed'])
+        e['body'] = (x, y, bw, bh)
+
+    def build_stack(self, e, proj):
+        """Layer on layer (STYLE.md §8): the same piece of land pasted again and again, one slab per
+        owner, oldest at the bottom, rising out of the map so the pile itself is the count."""
+        poly = [proj(p) for p in e['poly']]
+        layers = e.get('layers') or ['A', 'B']
+        lift = float(e.get('lift', 26)) * S
+        slabs = []
+        for k, side in enumerate(layers):
+            colour = lighter(side_colour(side), 0.12)
+            top, xy = patch_sprite(poly, colour, e['seed'] + k, None, 34, dash=True)
+            a = np.asarray(top, np.float32)
+            edge = a.copy()
+            edge[..., :3] = edge[..., :3] * 0.55 + np.array(INK, np.float32) * 0.2
+            slabs.append((top, Image.fromarray(edge.clip(0, 255).astype(np.uint8)), xy))
+        e['slabs'] = slabs
+        e['lift'] = lift
+        every = float(e.get('every', 0.22))
+        e['times'] = [round(e['t'] + k * every, 3) for k in range(len(layers))]
+        e['sprite'], e['xy'] = slabs[-1][0], slabs[-1][2]
+
+    def draw_stack(self, img, e, t, tp, landed):
+        lift = e['lift']
+        for k, (top, edge, xy) in enumerate(e['slabs']):
+            t_land = e['times'][k]
+            if not landed and tp < t_land - 0.45:
+                break
+            x, y = xy[0], xy[1] - k * lift
+            for j in range(int(lift), 0, -max(1, int(3 * S))):   # the slab's thickness, dark paper edge
+                img.paste(edge, (int(x), int(y + j)), edge.split()[3])
+            if landed or tp >= t_land:
+                paste_paper(img, top, (x, y), 0)
+            else:
+                carried(img, top, (x, y), t, tp, t_land, 420, DIRS['up'], False)
+
     def rig_puppet(self, e, proj):
         """A puppet event: feet at 'where', acts over time, hops in at 'at' and out at 'until'."""
         if e.get('close'):                     # a close-up: the puppet fills the panel, feet below the frame
@@ -1261,7 +1416,7 @@ class Film:
         fx, fy = proj(e['where'])
         e['xy'] = (fx, fy)
         face = e.get('face') or ('right' if fx < PW / 2 else 'left')
-        height = float(e.get('size', 380)) * S
+        height = float(e.get('size', 380 * (1.3 if self.brief['comic'].get('look') == 'page' else 1.0))) * S
         pup = Puppet(self.rigs[rig_key(e)], height, face)
         e['puppet'] = pup
         root = (fx, fy - pup.leg_len)
@@ -1412,6 +1567,8 @@ class Film:
                 carried(img, e['sprite'], e['xy'], t, tp, e['t'], 900 if e.get('big') else 500, direction, landed)
             elif kind == 'cut':
                 self.draw_cut(img, d, e, t, tp, landed)
+            elif kind == 'stack':
+                self.draw_stack(img, e, t, tp, landed)
             elif kind == 'rain' and not landed and e['t'] <= tp <= e.get('t_end', e['t'] + 2):
                 rain(d, tp, e['seed'])
         for e in puppets:                        # puppets stand on the map, under the cards
@@ -1425,8 +1582,20 @@ class Film:
             end = e.get('t_end')
             if end is not None and tp >= end:
                 # 'until': the card is lifted off the way it came, then gone
-                if tp < end + 0.6 and not landed:
+                if tp < end + 0.6 and not landed and kind != 'bubble':      # a bubble just goes
                     carried(img, e['sprite'], e['xy'], t, e['t'] - (tp - end), e['t'], 650, DIRS['up'], False)
+                continue
+            if kind == 'bubble':
+                if landed or tp < e['t']:
+                    continue
+                u = min(1.0, (tp - e['t']) / 0.18)
+                s_ = 0.55 + 0.45 * u + spring(tp - e['t'] - 0.18, 0.06) if u >= 1 else 0.55 + 0.45 * ease(u)
+                spr = e['sprite'] if abs(s_ - 1) < 0.01 else e['sprite'].resize((max(1, int(e['sprite'].width * s_)), max(1, int(e['sprite'].height * s_))), Image.BICUBIC)
+                bx, by, bw, bh = e['body']
+                cx, cy = bx + bw / 2, by + bh / 2          # grows from the body's centre
+                ox, oy = e['xy']
+                px, py = cx - (cx - ox) * s_, cy - (cy - oy) * s_
+                paste_paper(img, spr, (px, py), 0.12)
                 continue
             if kind == 'stamp' and not landed:
                 if tp >= e['t'] - 0.2:
@@ -1674,7 +1843,7 @@ class Film:
 
     # -------------------------------------------------------------- layout report
     READ_KINDS = {'number': lambda e: 92, 'pin': lambda e: 44, 'stamp': lambda e: e.get('size', 66),
-                  'slip': lambda e: 44, 'tag': lambda e: 60, 'title': lambda e: 80, 'counter': lambda e: 92,
+                  'slip': lambda e: 44, 'tag': lambda e: 60, 'bubble': lambda e: e.get('size', 60), 'title': lambda e: 80, 'counter': lambda e: 92,
                   'prop': lambda e: float(e.get('size', 420)) * PROP_TEXT.get(e.get('object'), 0) if e.get('text') and PROP_TEXT.get(e.get('object')) else 60}
 
     def layout_report(self, rules):
@@ -1801,7 +1970,7 @@ class Film:
                 'hookUntil': (self.hook or {}).get('until'), 'enter': enter, 'captionStart': cap0}
 
     def timeline(self):
-        keep = ('do', 't', 't_end', 'panel', 'side', 'who', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped', 'count', 'object')
+        keep = ('do', 't', 't_end', 'panel', 'side', 'who', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped', 'count', 'object', 'times')
         return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
                 'pull': self.pull, 'captions': self.captions,
                 'opening': {'enter': self.plan[0]['enter'] if self.plan else None,

@@ -157,6 +157,17 @@ rendered, set `"music"` in its `timeline.json`, run `audio.py` (and `--no-voice`
 `loudness.sh` again, and copy the new audio onto the existing mp4 with ffmpeg; the picture
 is not drawn again.
 
+### Look: page (Lemo demo film)
+
+`"comic": {"look": "page"}` is the paper look as the Lemo comic-history demo film plays it
+(shotcraft/lemo-opuscar/styles/comic-history/STYLE.md; demo "One Piece of Paper"): the same
+map, cards and paper actions, but the story is told by two big characters bickering over the
+land. Puppets are drawn 1.3× bigger, and the brief leans on `bubble` events (each side shouts
+its claim: "MINE!", "MY TURN!") and ends on a `stack` climax (the land rising one layer per
+change of hands). The stage rules (checkStage) stay as they are. Tested 18/12 on
+`examples/comic-history/pheasant-island-page.json`: QA 12/12, sample in
+pheasant-island/v2/. Only the style is recreated in code; no Lemo asset is copied.
+
 ### Look: kinetic
 
 `comic.look` picks the picture: `"paper"` (default: the paper map, cards and puppets, all of
@@ -257,6 +268,8 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 | `puppet` | `side` or `who` (a `comic.cast` member), `where` (feet), `act`, `target`, `then`, `until`, `face`, `size`, `enter`; `close: true` fills the panel with the head and chest (a reaction or one person living the consequence) |
 | `prop` | `object` (`letter`, `coin`, `cannonball`, `calendar`, `clock`, `hourglass`, `crate`, `key`), `text` (a letter's lines split by `/`, a coin's value, a calendar's `MONTH/DAY`, a clock's `9:00`), `where`, `size`, `side` |
 | `counter` | `from`, `to`, `count` (seconds of ticking, default 1.6), `format` (`{:,.0f}`), `prefix`, `suffix`, `sub`, `compare`, `where`, `until` |
+| `bubble` | `side` or `who` (the speaker: the latest puppet of that side on the panel), `text` (a short shout, 1–3 words), `size` (default 60), `where` (only without a speaker), `until`. An opaque speech card in a heavy face above the speaker's head, its tail to the mouth; it pops in and just goes. One bubble on screen at a time, upper half only |
+| `stack` | `poly` (the land, map or panel coords), `layers` (sides in order, default `["A","B"]`), `every` (seconds between slabs, default 0.22), `lift` (px per layer, default 26). The land rises as a pile of paper slabs, one per change of hands, each in its side's colour: the "four layers, one lifetime" climax |
 
 A puppet hops in 0.8 s before its `at` and hops out for 0.8 s after its `until`. If the same character stays on one panel across beats, keep one puppet event (its `until` and `then` times count from its own beat, so they may run past that beat) instead of ending it and starting a new one: two copies of the same face cross each other on screen otherwise (seen 18/12 in Constantinople and Diomede).
 
