@@ -27,7 +27,8 @@ Workflow **lemo reel** (`.github/workflows/lemo-reel.yml`, chạy tay; input `st
    trước bước render phim (`tools/lemo-reel/prep.mjs`); giữ bước tải font, dữ liệu, sinh khung. Không cần
    key nào. Trang nào đọc độ dài câu thoại (`out/voice/dur.json`) thì lấy từ `.srt` của style
    (`tools/lemo-reel/voice-stub.py`). Python của bước prep gửi một user-agent chung
-   (`tools/lemo-reel/pyshim/`), vì vài nguồn dữ liệu công khai chặn user-agent mặc định của urllib.
+   và chờ rồi thử lại khi nguồn báo quá tải (429, 503) (`tools/lemo-reel/pyshim/`), vì vài nguồn dữ liệu
+   công khai chặn user-agent mặc định của urllib và archive.org giới hạn máy CI.
 3. Dựng đoạn 8 giây quanh khung style ở 1920×1080, 24 fps: trang HTML qua `window.render(t)`
    (`tools/lemo-reel/render-window.mjs`, dùng `core/render/page.mjs` gốc; mỗi khung chờ tối đa 15 phút vì
    WebGL chạy bằng CPU, trượt thì thử lại một trình duyệt); `firefly-pointillism` và
