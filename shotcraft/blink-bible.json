@@ -54,6 +54,31 @@
       1.0,
       1.0,
       1.0
+    ],
+    "grandma": [
+      0.8,
+      0.65,
+      1.0
+    ],
+    "teacher": [
+      1.0,
+      0.7,
+      0.3
+    ],
+    "leo": [
+      1.0,
+      0.6,
+      0.25
+    ],
+    "mia": [
+      0.75,
+      0.55,
+      1.0
+    ],
+    "snap": [
+      0.8,
+      0.8,
+      0.85
     ]
   },
   "ages": {
@@ -429,7 +454,8 @@
     },
     "cake": "two-tier birthday cake with five candles in front of Toby (chapter 1)",
     "candles": "the cake candles lit, for the wish",
-    "popper": "Pip's pink confetti popper; the burst flies at Toby"
+    "popper": "Pip's pink confetti popper; the burst flies at Toby",
+    "tripod": "the family camera on a tripod with a self-timer light (living room)"
   },
   "cast": {
     "toby": {
@@ -575,6 +601,171 @@
           0.9,
           0.18,
           0.2
+        ]
+      }
+    },
+    "grandma": {
+      "name": "Grandma June",
+      "role": "Mom's mother, lives far away, calls on video; loud and loving",
+      "item": "lilac cardigan, grey bun",
+      "kid": false,
+      "scale": 1.0,
+      "wear": [
+        "bun"
+      ],
+      "colors": {
+        "shirt": [
+          0.72,
+          0.6,
+          0.88
+        ],
+        "pants": [
+          0.35,
+          0.3,
+          0.45
+        ],
+        "skin": [
+          0.93,
+          0.76,
+          0.62
+        ],
+        "hair": [
+          0.78,
+          0.78,
+          0.8
+        ]
+      }
+    },
+    "teacher": {
+      "name": "Ms. Okafor",
+      "role": "Toby's class teacher, kind and unflappable",
+      "item": "mustard cardigan, long dark hair",
+      "kid": false,
+      "scale": 1.05,
+      "wear": [
+        "longhair"
+      ],
+      "colors": {
+        "shirt": [
+          0.88,
+          0.66,
+          0.2
+        ],
+        "pants": [
+          0.2,
+          0.25,
+          0.4
+        ],
+        "skin": [
+          0.55,
+          0.36,
+          0.24
+        ],
+        "hair": [
+          0.08,
+          0.06,
+          0.05
+        ]
+      }
+    },
+    "leo": {
+      "name": "Leo",
+      "role": "Toby's best friend in class, says what everyone thinks",
+      "item": "orange T-shirt, red cap",
+      "kid": true,
+      "scale": 0.85,
+      "wear": [
+        "cap"
+      ],
+      "colors": {
+        "shirt": [
+          0.98,
+          0.55,
+          0.15
+        ],
+        "pants": [
+          0.25,
+          0.3,
+          0.35
+        ],
+        "skin": [
+          0.8,
+          0.6,
+          0.45
+        ],
+        "hair": [
+          0.15,
+          0.1,
+          0.06
+        ],
+        "item": [
+          0.85,
+          0.15,
+          0.15
+        ]
+      }
+    },
+    "mia": {
+      "name": "Mia",
+      "role": "classmate, asks the questions nobody else dares",
+      "item": "purple T-shirt, long hair",
+      "kid": true,
+      "scale": 0.83,
+      "wear": [
+        "longhair"
+      ],
+      "colors": {
+        "shirt": [
+          0.62,
+          0.35,
+          0.85
+        ],
+        "pants": [
+          0.2,
+          0.3,
+          0.6
+        ],
+        "skin": [
+          0.95,
+          0.8,
+          0.68
+        ],
+        "hair": [
+          0.85,
+          0.65,
+          0.25
+        ]
+      }
+    },
+    "snap": {
+      "name": "Mr. Snap",
+      "role": "the school photographer, huge camera, always says 'Big smile!'",
+      "item": "black vest, grey hair",
+      "kid": false,
+      "scale": 1.05,
+      "wear": [
+        "greyhair"
+      ],
+      "colors": {
+        "shirt": [
+          0.15,
+          0.15,
+          0.18
+        ],
+        "pants": [
+          0.3,
+          0.3,
+          0.32
+        ],
+        "skin": [
+          0.9,
+          0.72,
+          0.56
+        ],
+        "hair": [
+          0.7,
+          0.7,
+          0.72
         ]
       }
     }

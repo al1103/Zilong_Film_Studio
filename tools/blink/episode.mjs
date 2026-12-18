@@ -60,8 +60,26 @@ export function config() {
 }
 
 export function loadBible() {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, 'shotcraft/blink-bible.json'), 'utf8'));
+  const bible = JSON.parse(fs.readFileSync(path.join(ROOT, 'shotcraft/blink-bible.json'), 'utf8'));
+  // the season's other rooms (shotcraft/blink-sets/<set>.json) and the hand/head props (blink-props.json)
+  const dir = path.join(ROOT, 'shotcraft/blink-sets');
+  bible.setPlaces = { kitchen: Object.keys(bible.places) };
+  if (fs.existsSync(dir)) {
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+      const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      bible.setPlaces[d.set] = Object.keys(d.places || {});
+      bible.setFx = { ...(bible.setFx || {}), [d.set]: d.setfx || [] };
+      for (const [k, v] of Object.entries(d.places || {})) bible.places[k] = { ...v, set: d.set };
+    }
+  }
+  const pf = path.join(ROOT, 'shotcraft/blink-props.json');
+  bible.handProps = fs.existsSync(pf) ? Object.keys(JSON.parse(fs.readFileSync(pf, 'utf8')).props) : [];
+  const sf = path.join(ROOT, 'shotcraft/blink-season.json');
+  bible.season = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).chapters : [];
+  return bible;
 }
+
+export const FX_KINDS = ['flash', 'confetti', 'dust', 'pepper', 'bubbles', 'chalk', 'smoke', 'popcorn', 'feathers', 'steam', 'leaves', 'snow', 'sparkle'];
 
 const lowerEn = (s) => s.toLowerCase();
 const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -133,6 +151,9 @@ export function planTimeline(brief, cfg = config(), bible = loadBible()) {
     tl.duration = tl.card.end;
   }
   tl.format = 'blink';
+  tl.set = brief.blink?.set || 'kitchen';
+  if (brief.blink?.time) tl.time = brief.blink.time;
+  if (brief.blink?.letter?.char) tl.letter = brief.blink.letter.char;
   tl.lang = 'en';
   tl.ruler = bible.series.counter.ruler;
   return tl;
@@ -159,7 +180,10 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
   const tl = planTimeline(brief, cfg, bible);
   const C = bible.series.counter;
   const cast = Object.keys(bible.cast);
-  const places = Object.keys(bible.places);
+  const room = brief.blink?.set || 'kitchen';
+  const places = bible.setPlaces?.[room] || Object.keys(bible.places);
+  if (bible.setPlaces && !bible.setPlaces[room]) errors.push(`blink.set "${room}" has no shotcraft/blink-sets/${room}.json`);
+  const step = brief.blink?.step ?? C.step;
   const props = Object.keys(bible.props);
   const speakers = Object.keys(bible.speakers);
   if (brief.format !== 'blink') errors.push('format must be "blink"');
@@ -194,8 +218,13 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
     const staged = (s.actors || []).map((a) => a.id);
     for (const a of s.actors || []) {
       if (!cast.includes(a.id)) errors.push(`${s.id}: actor "${a.id}" is not in blink-bible`);
-      if (a.at && !Array.isArray(a.at) && !places.includes(a.at)) errors.push(`${s.id}: place "${a.at}" is not in blink-bible`);
+      if (a.at && !Array.isArray(a.at) && !places.includes(a.at)) errors.push(`${s.id}: place "${a.at}" is not in the ${room} set`);
+      if (a.from && !places.includes(a.from)) errors.push(`${s.id}: place "${a.from}" is not in the ${room} set`);
+      for (const w of ['hold', 'wear']) if (a[w] && !bible.handProps.includes(a[w])) errors.push(`${s.id}: ${w} "${a[w]}" is not in blink-props.json`);
     }
+    for (const f of [s.setfx || []].flat()) if (!(bible.setFx?.[room] || []).includes(f)) errors.push(`${s.id}: setfx "${f}" is not in the ${room} set`);
+    const fx = typeof s.fx === 'object' && s.fx ? s.fx.kind : s.fx;
+    if (fx && !FX_KINDS.includes(fx)) errors.push(`${s.id}: fx "${fx}" must be one of ${FX_KINDS.join('/')}`);
     for (const p of s.props || []) if (!props.includes(p)) errors.push(`${s.id}: prop "${p}" is not in blink-bible`);
     if (cam.size === 'prop') {
       if (!['counter', ...places].includes(cam.on)) errors.push(`${s.id}: a prop shot needs cam.on "counter" or a place`);
@@ -203,7 +232,7 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
       errors.push(`${s.id}: camera looks at "${cam.on}" who is not in the shot`);
     }
     if (s.blink) {
-      if (s.blink.to !== age + C.step) errors.push(`${s.id}: a blink adds ${C.step} year (from ${age} to ${age + C.step}, not ${s.blink.to})`);
+      if (s.blink.to !== age + step) errors.push(`${s.id}: a blink adds ${step} year (from ${age} to ${age + step}, not ${s.blink.to})`);
       if (!staged.includes(C.who)) errors.push(`${s.id}: ${C.who} must be in frame when he blinks`);
       age = s.blink.to;
     }
@@ -248,7 +277,7 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
     const on = tl.shots.filter((s) => s.letter).reduce((a, s) => a + s.end - s.start, 0);
     if (on < cfg.letterMin) errors.push(`gold letter on screen ${on.toFixed(1)} s, needs >= ${cfg.letterMin} s`);
   }
-  if ((brief.blink?.chapter || 1) < 14 && !brief.blink?.next) errors.push('a chapter before the last ends on a hook into the next one (blink.next)');
+  if ((brief.blink?.chapter || 1) < (bible.season?.length || 14) && !brief.blink?.next) errors.push('a chapter before the last ends on a hook into the next one (blink.next)');
   return errors;
 }
 

@@ -16,6 +16,7 @@ Nothing comes from Roblox or any other channel. Every pose and camera is a pure 
 --lineup renders the age sheet instead: Toby at 9, 12, 16, 25, 40, 70 and 100 side by side.
 """
 import argparse
+import importlib.util
 import json
 import math
 import os
@@ -28,6 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'blocky'))
 from kit import *  # noqa: E402,F401,F403
+HERE = os.path.dirname(os.path.abspath(__file__))   # kit exports its own HERE
+sys.path.insert(0, HERE)
+from props import Particles, Props  # noqa: E402
 
 BIBLE = json.load(open(os.path.join(ROOT, 'shotcraft', 'blink-bible.json')))
 PLACES = BIBLE['places']
@@ -39,6 +43,17 @@ SEAT_Z = 1.55
 INSERT = Vector((300, 0, 0))
 LINEUP = Vector((600, 0, 0))   # the age sheet's own stage   # the wrist-counter insert set, far from the kitchen
 PLACE_Z = {'table': 2.6, 'board': 4.4, 'fridge': 3.6, 'stove': 3.2, 'counter-top': 3.6, 'door': 3.0, 'window': 4.6}
+# the other rooms (season plan shotcraft/blink-season.json): shotcraft/blink-sets/<set>.json + tools/blink/sets/<set>.py
+SETDIR = os.path.join(ROOT, 'shotcraft', 'blink-sets')
+SETS = {'kitchen': {'set': 'kitchen', 'lowZ': TABLE_Z + 0.15}}
+for _fn in sorted(os.listdir(SETDIR)) if os.path.isdir(SETDIR) else []:
+    if _fn.endswith('.json'):
+        _d = json.load(open(os.path.join(SETDIR, _fn)))
+        SETS[_d['set']] = _d
+        for _k, _v in _d.get('places', {}).items():
+            PLACES[_k] = dict(_v, set=_d['set'])
+        PLACE_Z.update(_d.get('placeZ', {}))
+LOW_Z = [TABLE_Z + 0.15]   # the "low" camera's lens height in the current set
 
 
 def place(name):
@@ -196,6 +211,12 @@ def build_kitchen():
         x = -4.0 + k * 1.0
         box(f'flag{k}', (0.6, 0.05, 0.7), (x, 6.15, 7.6 - 0.25 * math.sin(k / 8 * math.pi)), mat(f'flagc{k % 5}', bcols[k % 5], 0.6),
             bevel=0.02, rot=(0, math.radians(45), 0))
+    return W
+
+
+def build_common(W):
+    """Props and effects every set shares: Dad's camera, the popper and confetti, the paper, sparkles, dust."""
+    bcols = [(0.95, 0.3, 0.35), (0.35, 0.6, 0.95), (1.0, 0.8, 0.2), (0.45, 0.82, 0.5), (0.85, 0.45, 0.9)]
     # the party camera (Dad) and the confetti popper (Pip)
     W['camera'] = box('camera', (0.5, 0.9, 0.6), (0, 0, -50), mat('cam', (0.15, 0.15, 0.18), 0.4), bevel=0.08)
     W['camflash'] = box('camflash', (0.1, 0.4, 0.2), (0, 0, -50), mat('camflash', (1, 1, 1), 0.2, emit=0.5, emit_color=(1, 1, 1)), bevel=0.02)
@@ -351,6 +372,8 @@ class Stage:
         self.rig = AgeRig(self.people[HERO])
         self.faces_dir = faces_dir
         wrist_counter(self.people[HERO])
+        self.props = Props()
+        self.fx = Particles()
 
 
 def wrist_counter(P):
@@ -459,7 +482,7 @@ def camera_for(cam_spec, u, t, actors):
             elif size == 'mid':
                 h, aimz = head.z + 0.3 * s, head.z - 1.4 * s
             else:  # low: lens at the table top, the grown hero towers over the bowls
-                h, aimz = TABLE_Z + 0.15, head.z - 0.6 * s
+                h, aimz = LOW_Z[0], head.z - 0.6 * s
     else:
         p = place(on)
         sh = cam_spec.get('shift', [0, 0])   # aim between a place and who stands at it
@@ -534,6 +557,15 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
     for cid, v in actors.items():
         n = S.people[cid].neck.matrix_world.translation
         v[2] = Vector((n.x, n.y, n.z + 0.6 * S.people[cid].scale))
+    # held and worn props (shotcraft/blink-props.json), and the particle effects of the shot
+    S.props.reset()
+    for a in shot.get('actors', []):
+        for where in ('hold', 'wear'):
+            if a.get(where):
+                S.props.attach(a[where], S.people[a['id']], where)
+    S.fx.run(shot.get('fx'), u, t, actors, HERO)
+    if W.get('_animate'):
+        W['_animate'](W, shot, u, t, actors)
     # sparkles at the blink, around the hero's head
     show = ev is not None and not ev.get('instant') and 0 <= t_abs - ev['t'] < 0.7 and HERO in actors
     for j, sp in enumerate(W['sparks']):
@@ -562,19 +594,19 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
             dd.location = (0, 0, -50)
     # whiteboard: eye drawn, crossed out, then the rules written line by line
     board = 'board-rules' in props
-    for o in W['board_eye']:
+    for o in W.get('board_eye', []):
         o.hide_render = not board
     cross = smooth(min(1.0, max(0.0, (u - 0.05) / 0.2))) if board else 0
-    for c in W['board_cross']:
+    for c in W.get('board_cross', []):
         c.hide_render = cross <= 0
         c.scale = (max(1e-3, cross), 1, 1)
-    for j, o in enumerate(W['board_rules']):
+    for j, o in enumerate(W.get('board_rules', [])):
         w = smooth(min(1.0, max(0.0, (u - 0.25 - j * 0.15) / 0.15))) if board else 0
         o.hide_render = w <= 0
         o.scale = (max(1e-3, w), 1, 1)
     W['letter'].hide_render = not shot.get('letter')
     # candles lit only when the shot asks for them
-    for fl in W['flames']:
+    for fl in W.get('flames', []):
         fl.hide_render = 'candles' not in props
         fl.scale = (1, 1, 1 + 0.15 * math.sin(t * 17 + fl.location.x * 9))
     # Dad's camera in front of his face; the flash pops at the shot's blink
@@ -696,7 +728,8 @@ def lineup(S, W, G, cam, sc, out):
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument('--timeline', required=True)
+    ap.add_argument('--timeline', default='')
+    ap.add_argument('--setcheck', default='', help='render a set on its own: a wide and one mid shot per place')
     ap.add_argument('--faces', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--res', nargs=2, type=int, default=[960, 540])
@@ -707,7 +740,9 @@ def main():
     ap.add_argument('--shots', default='')
     ap.add_argument('--lineup', action='store_true')
     args = ap.parse_args(argv)
-    tl = json.load(open(args.timeline))
+    tl = json.load(open(args.timeline)) if args.timeline else {'ages': {'open': 14, 'events': []}, 'fps': 30, 'shots': []}
+    if args.setcheck:
+        tl['set'] = args.setcheck
     A = tl['ages']
     fps = tl.get('fps', 30)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -725,9 +760,32 @@ def main():
     sc.eevee.shadow_cube_size = '512'
     sc.eevee.use_bloom = True
     sc.eevee.bloom_intensity = 0.03
-    W = build_kitchen()
+    set_name = tl.get('set', 'kitchen')
+    if set_name == 'kitchen':
+        W = build_kitchen()
+    else:
+        spec = importlib.util.spec_from_file_location(f'blinkset_{set_name}', os.path.join(HERE, 'sets', f'{set_name}.py'))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        W = mod.build(PLACES, BIBLE)
+        if hasattr(mod, 'animate'):   # set-only motion: pigeons, swing, TV screen ... (shot "setfx")
+            W['_animate'] = mod.animate
+    LOW_Z[0] = SETS.get(set_name, {}).get('lowZ', TABLE_Z + 0.15)
+    build_common(W)
+    if tl.get('letter') and W.get('letter') is not None:
+        W['letter'].data.body = tl['letter']
     I = build_insert()
-    build_world(sc)
+    world = build_world(sc)
+    wl = SETS.get(set_name, {}).get('world')
+    vt = SETS.get(set_name, {}).get('variants', {}).get(tl.get('time', ''), {})
+    if vt.get('world'):   # e.g. the bedroom at night
+        wl = {**(wl or {}), **vt['world']}
+    if wl:   # outdoor sky, night bedroom ...
+        world['bg'].inputs['Color'].default_value = (*wl.get('bg', (1.0, 0.96, 0.9)), 1)
+        world['bg'].inputs['Strength'].default_value = wl.get('strength', 0.55)
+        world['sun'].data.energy = wl.get('sun', 2.6)
+        world['sun'].data.color = tuple(wl.get('sunColor', (1.0, 0.94, 0.82)))
+        world['fill'].data.energy = wl.get('fill', 1800)
     G = build_grade(sc)
     S = Stage(os.path.abspath(args.faces))
     cam_data = bpy.data.cameras.new('cam')
@@ -741,6 +799,9 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     if args.lineup:
         lineup(S, W, G, cam, sc, args.out)
+        return
+    if args.setcheck:
+        setcheck(S, W, I, G, cam, sc, args.out, args.setcheck)
         return
     shots = tl['shots']
     if args.preview:
@@ -768,6 +829,24 @@ def main():
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
         print(f'[blink] frame {f} shot {s["id"]}', flush=True)
+
+
+def setcheck(S, W, I, G, cam, sc, out, name):
+    """The set alone: a wide from the front, then Toby (14) at each place in a mid shot from the place's camera side."""
+    A = {'open': 14, 'events': []}
+    room = [k for k, v in PLACES.items() if v.get('set', 'kitchen') == name and 'yaw' in v]
+    shots = [{'id': 'wide', 'start': 0, 'end': 1, 'cam': {'on': room[0] if room else 'table', 'size': 'wide'},
+              'actors': [{'id': 'toby', 'at': room[0], 'face': 'happy'}] if room else []}]
+    for k in room:
+        shots.append({'id': k, 'start': 0, 'end': 1, 'cam': {'on': 'toby', 'size': 'mid', 'az': PLACES[k].get('camAz', -90)},
+                      'actors': [{'id': 'toby', 'at': k, 'do': PLACES[k].get('do', 'stand'), 'face': 'happy'}], 'letter': True})
+    for s in shots:
+        apply(S, W, I, G, cam, s, 0.6, A)
+        if s['id'] == 'wide':   # the whole room from the front, high
+            look_at(cam, Vector((0, -19, 9)), Vector((0, 1.5, 2.5)), 24)
+        sc.render.filepath = os.path.join(os.path.abspath(out), f'set-{name}-{s["id"]}.png')
+        bpy.ops.render.render(write_still=True)
+        print(f'[blink] setcheck {name} {s["id"]}', flush=True)
 
 
 def preview_time(s, A):

@@ -1,0 +1,245 @@
+{
+  "note": "Season 1 of 'Every Time I BLINK, I Get 1 Year OLDER!': 30 clips of 45-60 s. Each chapter: one set, one new blink trigger (never reused), ages rise 9 -> 100, then reverse to 9. Letters cycle Y O U N G (chapter n hides YOUNG[(n-1) % 5]); chapter 30 asks for the word. Plan made 18/12 when D asked for 30 clips per format. Kept clear of the Bin counter stories: no shrinking, no rule board after chapter 1, triggers are everyday family moments.",
+  "chapters": [
+    {
+      "n": 1,
+      "title": "The birthday blink",
+      "set": "kitchen",
+      "from": 9,
+      "to": 12,
+      "trigger": "party camera flash, candle smoke, confetti popper"
+    },
+    {
+      "n": 2,
+      "title": "Tape my eyes open",
+      "set": "kitchen",
+      "from": 12,
+      "to": 14,
+      "trigger": "Pip's sneeze, tape gives way, goggles fog up"
+    },
+    {
+      "n": 3,
+      "title": "The longest night",
+      "set": "bedroom",
+      "from": 14,
+      "to": 16,
+      "trigger": "a yawn, then sleep: one long blink is still a blink"
+    },
+    {
+      "n": 4,
+      "title": "School calls me Uncle",
+      "set": "school",
+      "from": 16,
+      "to": 18,
+      "trigger": "chalk dust, the school bell"
+    },
+    {
+      "n": 5,
+      "title": "Picture day",
+      "set": "school",
+      "from": 18,
+      "to": 20,
+      "trigger": "the photographer's flash, twice"
+    },
+    {
+      "n": 6,
+      "title": "Grandma on video call",
+      "set": "living",
+      "from": 20,
+      "to": 23,
+      "trigger": "'Look at Grandma!', a frozen screen, a loud hello"
+    },
+    {
+      "n": 7,
+      "title": "Glasses on",
+      "set": "living",
+      "from": 23,
+      "to": 26,
+      "trigger": "tiny remote buttons, squinting at 25, new glasses"
+    },
+    {
+      "n": 8,
+      "title": "First job at breakfast",
+      "set": "kitchen",
+      "from": 26,
+      "to": 29,
+      "trigger": "coffee steam, a briefcase that pops open"
+    },
+    {
+      "n": 9,
+      "title": "Onion tears",
+      "set": "kitchen",
+      "from": 29,
+      "to": 32,
+      "trigger": "chopping onions for Mom"
+    },
+    {
+      "n": 10,
+      "title": "Bubble trouble",
+      "set": "yard",
+      "from": 32,
+      "to": 35,
+      "trigger": "Pip's bubble wand, bubbles pop on his nose"
+    },
+    {
+      "n": 11,
+      "title": "The family photo",
+      "set": "living",
+      "from": 35,
+      "to": 38,
+      "trigger": "the self-timer flash, three tries"
+    },
+    {
+      "n": 12,
+      "title": "Operation Don't Blink",
+      "set": "bedroom",
+      "from": 38,
+      "to": 41,
+      "trigger": "a staring contest with Pip"
+    },
+    {
+      "n": 13,
+      "title": "The eyelid machine",
+      "set": "bedroom",
+      "from": 41,
+      "to": 44,
+      "trigger": "Dad's cardboard eyelid holder, eye drops"
+    },
+    {
+      "n": 14,
+      "title": "Windy day",
+      "set": "yard",
+      "from": 44,
+      "to": 47,
+      "trigger": "a gust of leaves, a kite string"
+    },
+    {
+      "n": 15,
+      "title": "My teacher is younger",
+      "set": "school",
+      "from": 47,
+      "to": 50,
+      "trigger": "the projector light, a surprise quiz"
+    },
+    {
+      "n": 16,
+      "title": "Movie night",
+      "set": "living",
+      "from": 50,
+      "to": 53,
+      "trigger": "a jump scare, popcorn everywhere"
+    },
+    {
+      "n": 17,
+      "title": "Pepper sneeze",
+      "set": "kitchen",
+      "from": 53,
+      "to": 56,
+      "trigger": "Dad's pepper shaker"
+    },
+    {
+      "n": 18,
+      "title": "Sports day",
+      "set": "yard",
+      "from": 56,
+      "to": 60,
+      "trigger": "the whistle, a ball straight at him"
+    },
+    {
+      "n": 19,
+      "title": "Dad's magic trick",
+      "set": "living",
+      "from": 60,
+      "to": 63,
+      "trigger": "'Watch closely!', a puff of smoke"
+    },
+    {
+      "n": 20,
+      "title": "Pigeons",
+      "set": "yard",
+      "from": 63,
+      "to": 66,
+      "trigger": "a flock taking off at once"
+    },
+    {
+      "n": 21,
+      "title": "Grandpa at the park",
+      "set": "yard",
+      "from": 66,
+      "to": 70,
+      "trigger": "kids call him Grandpa, a cane at 70, the swing"
+    },
+    {
+      "n": 22,
+      "title": "Pip protects me",
+      "set": "bedroom",
+      "from": 70,
+      "to": 73,
+      "trigger": "Pip shields his eyes; a moth gets past"
+    },
+    {
+      "n": 23,
+      "title": "Show and tell",
+      "set": "school",
+      "from": 73,
+      "to": 76,
+      "trigger": "Pip brings him to class; thirty camera phones"
+    },
+    {
+      "n": 24,
+      "title": "Birthday every blink",
+      "set": "kitchen",
+      "from": 76,
+      "to": 80,
+      "trigger": "the family sings, candles again"
+    },
+    {
+      "n": 25,
+      "title": "The slowest breakfast",
+      "set": "kitchen",
+      "from": 80,
+      "to": 85,
+      "trigger": "dozing over cereal, a nap is a blink"
+    },
+    {
+      "n": 26,
+      "title": "First snow",
+      "set": "yard",
+      "from": 85,
+      "to": 90,
+      "trigger": "snowflakes land on his eyelashes"
+    },
+    {
+      "n": 27,
+      "title": "One hundred",
+      "set": "living",
+      "from": 90,
+      "to": 100,
+      "trigger": "the whole family gathers; ten blinks in a row"
+    },
+    {
+      "n": 28,
+      "title": "The last blink",
+      "set": "bedroom",
+      "from": 100,
+      "to": 99,
+      "trigger": "nobody knows what comes after 100; he holds on, then blinks and the counter says 99"
+    },
+    {
+      "n": 29,
+      "title": "Blink backwards",
+      "set": "bedroom",
+      "from": 99,
+      "to": 9,
+      "trigger": "blinking at his baby photo turns the counter back, faster and faster"
+    },
+    {
+      "n": 30,
+      "title": "Find the word",
+      "set": "kitchen",
+      "from": 9,
+      "to": 9,
+      "trigger": "back at the birthday table; the letters spell YOUNG; then Pip blinks"
+    }
+  ]
+}
