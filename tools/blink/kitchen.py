@@ -129,18 +129,18 @@ def build_kitchen():
     ink = (0.12, 0.25, 0.75)
     eye = []
     eye.append(ring('eye_ring', 0.42, 0.04, 0, mat('eyeink', ink, 0.4), flat=0.55))
-    eye[0].location = (bx - 0.9, by - 0.12, bz + 0.5)
+    eye[0].location = (bx - 0.9, by - 0.12, bz + 0.05)
     eye[0].rotation_euler = (math.radians(90), 0, 0)
     eye[0].scale = (1, 0.55, 1)
-    eye.append(cyl('eye_pupil', 0.14, 0.04, (bx - 0.9, by - 0.12, bz + 0.5), mat('eyeink', ink, 0.4), 16, rot=(math.radians(90), 0, 0)))
+    eye.append(cyl('eye_pupil', 0.14, 0.04, (bx - 0.9, by - 0.12, bz + 0.05), mat('eyeink', ink, 0.4), 16, rot=(math.radians(90), 0, 0)))
     W['board_eye'] = eye
-    W['board_cross'] = [box(f'cross{k}', (1.25, 0.03, 0.1), (bx - 0.9, by - 0.15, bz + 0.5), mat('crossred', (0.9, 0.1, 0.1), 0.4),
+    W['board_cross'] = [box(f'cross{k}', (1.25, 0.03, 0.1), (bx - 0.9, by - 0.15, bz + 0.05), mat('crossred', (0.9, 0.1, 0.1), 0.4),
                             bevel=0.01, rot=(0, math.radians(r), 0)) for k, r in enumerate((32, -32))]
     W['board_rules'] = []
     for k, line in enumerate(['NO DUST', 'NO FLASHES', 'NO SURPRISES']):
-        o = text(f'rule{k}', line, (bx + 0.45, by - 0.12, bz + 0.55 - k * 0.5), 0.3, ink, extrude=0.005)
+        o = text(f'rule{k}', line, (bx + 0.55, by - 0.12, bz + 0.4 - k * 0.45), 0.26, ink, extrude=0.005)
         W['board_rules'].append(o)
-    o = text('rule_title', 'NEW RULE', (bx - 0.9, by - 0.12, bz - 0.55), 0.32, (0.85, 0.12, 0.12), extrude=0.005)
+    o = text('rule_title', 'NEW RULE', (bx, by - 0.12, bz + 0.85), 0.32, (0.85, 0.12, 0.12), extrude=0.005)
     W['board_rules'].insert(0, o)
     # table and four chairs
     box('table_top', (4.2, 2.8, 0.2), (0, 0, TABLE_Z - 0.1), wood, bevel=0.05)
@@ -467,7 +467,7 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
         if a['id'] != HERO:
             P.scale = P.base
         pos, surface = stage_person(P, a, t, u, i * 1.3, L['stoop'] if a['id'] == HERO else 0.0)
-        if a['id'] == HERO and blinking:
+        if a['id'] == HERO and (blinking or a.get('face') == 'blink'):
             P.face_plane.data.materials[0] = face_mat(S.faces_dir, 'blink')
         actors[a['id']] = [pos, P.scale, None, surface]
     if HERO in actors:

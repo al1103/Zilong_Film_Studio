@@ -428,7 +428,7 @@
               "id": "toby",
               "at": "toby-stand",
               "do": "stand",
-              "face": "scared"
+              "face": "blink"
             }
           ],
           "fx": "dust"
