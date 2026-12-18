@@ -61,7 +61,7 @@ def ruler_y(v, ruler, top, bot):
 def hud(d, W, H, t, tl):
     ruler = tl.get('ruler') or BIBLE['series']['counter']['ruler']
     top, bot = H * 0.1, H * 0.7
-    x = W * 0.955
+    x = W * 0.93   # inside the 16:9 action-safe area (review 18/12)
     d.rounded_rectangle((x - W * 0.007, top - H * 0.02, x + W * 0.007, bot + H * 0.02), radius=int(W * 0.007),
                         fill=(250, 246, 235), outline=INK, width=4)
     f = font(H * 0.026)
@@ -78,7 +78,7 @@ def hud(d, W, H, t, tl):
     tag = f'AGE {round(a)}'
     ft = font(H * 0.034)
     tw = d.textlength(tag, font=ft)
-    bx, by = W - tw - W * 0.02, bot + H * 0.05
+    bx, by = x + W * 0.02 - tw, bot + H * 0.05
     d.rounded_rectangle((bx - W * 0.008, by - H * 0.006, bx + tw + W * 0.008, by + H * 0.046), radius=10,
                         fill=RED, outline=INK, width=4)
     d.text((bx, by), tag, font=ft, fill=WHITE, stroke_width=2, stroke_fill=INK)
@@ -155,7 +155,8 @@ def write_srt(tl, path):
         text = plain(line['text'])
         if who:
             text = f'{nm.get(who, who)}: {text}'
-        out += [str(i), f'{srt_time(line["start"])} --> {srt_time(line["end"])}', text, '']
+        end = min(line['end'], tl['card']['start']) if tl.get('card') else line['end']   # never over the end card
+        out += [str(i), f'{srt_time(line["start"])} --> {srt_time(end)}', text, '']
     open(path, 'w').write('\n'.join(out))
 
 

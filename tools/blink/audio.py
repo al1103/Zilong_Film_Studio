@@ -174,6 +174,7 @@ def events(tl):
         if i and s.get('beat') != shots[i - 1].get('beat'):
             ev.append((a - 0.25, 'sfx', 'whoosh', 0.35))
         if s.get('id') == 'hook':
+            ev.append((0.0, 'sfx', 'pop', 0.7))   # something to hear on frame 0
             for k in range(3):
                 ev.append((a + 0.3 + k * 0.7, 'foley', 'clink', 0.25))
         if 'camera' in props and 'dad' in acts and blink:
@@ -207,7 +208,7 @@ def events(tl):
     if (last.get('cam') or {}).get('move') == 'shake':
         prev = shots[-2]
         ev.append((prev['start'], 'sfx', ('heartbeat', last['end'] - prev['start']), 0.35))
-        ev.append((last['end'] - 0.35, 'sfx', 'hit', 1.0))
+        ev.append((last['end'] - 0.04, 'sfx', 'hit', 1.0))   # lands on the cut to black
     if tl.get('card'):   # the chapter card after the cut to black: one soft sparkle, then quiet
         ev.append((tl['card']['start'] + 0.3, 'sfx', 'sparkle', 0.4))
     for ln in lines:  # the counter's line gets its own beep, the dub goes on top

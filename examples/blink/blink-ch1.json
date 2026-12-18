@@ -56,7 +56,7 @@
             {
               "id": "dad",
               "at": "photo",
-              "do": "stand",
+              "do": "photo",
               "face": "happy"
             }
           ],
@@ -84,7 +84,7 @@
             {
               "id": "dad",
               "at": "photo",
-              "do": "stand",
+              "do": "photo",
               "face": "calm"
             }
           ],
@@ -168,8 +168,9 @@
             {
               "id": "pip",
               "at": "pip-stand",
-              "do": "wave",
-              "face": "happy"
+              "do": "point",
+              "face": "happy",
+              "yaw": -30
             },
             {
               "id": "toby",
@@ -234,17 +235,18 @@
           "compare": "mom"
         },
         {
-          "see": "Close on Toby looking down at his own hands, sleeves halfway up his arms",
+          "see": "Toby stares down at his own arms: the green sleeves stop halfway to his wrists",
           "cam": {
             "on": "toby",
-            "size": "close",
-            "move": "push"
+            "size": "mid",
+            "move": "push",
+            "az": -70
           },
           "actors": [
             {
               "id": "toby",
               "at": "toby-stand",
-              "do": "stand",
+              "do": "look-hands",
               "face": "scared"
             }
           ]
@@ -262,7 +264,8 @@
           "cam": {
             "on": "toby",
             "size": "close",
-            "move": "push"
+            "move": "push",
+            "az": -40
           },
           "actors": [
             {
@@ -307,7 +310,8 @@
             }
           ],
           "props": [
-            "cake"
+            "cake",
+            "camera"
           ]
         }
       ]
@@ -322,7 +326,8 @@
           "cam": {
             "on": "mom",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -60
           },
           "actors": [
             {
@@ -347,8 +352,9 @@
           "see": "Close on Toby leaning over the cake, little flames dancing under his chin",
           "cam": {
             "on": "toby",
-            "size": "close",
-            "move": "push"
+            "size": "low",
+            "move": "push",
+            "az": -110
           },
           "actors": [
             {
@@ -385,7 +391,7 @@
               "id": "dad",
               "at": "photo",
               "do": "shout",
-              "face": "shock"
+              "face": "shout"
             }
           ],
           "props": [
@@ -486,7 +492,8 @@
           "cam": {
             "on": "toby",
             "size": "close",
-            "move": "push"
+            "move": "push",
+            "az": -70
           },
           "actors": [
             {

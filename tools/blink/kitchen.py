@@ -359,9 +359,9 @@ def wrist_counter(P):
     if scr is not None:
         bpy.data.objects.remove(scr, do_unlink=True)
     look = BIBLE['cast'][HERO]['colors']
-    cyl(f'{P.name}_bezel', 0.42, 0.14, (0.6, 0, -1.4), mat('bezel', tuple(look['item']), 0.35), 24,
+    cyl(f'{P.name}_bezel', 0.27, 0.14, (0.6, 0, -1.4), mat('bezel', tuple(look['item']), 0.35), 24,
         parent=P.arm['l'], rot=(0, math.pi / 2, 0))
-    cyl(f'{P.name}_dial', 0.32, 0.05, (0.68, 0, -1.4), mat('dial', (0.08, 0.1, 0.14), 0.3, emit=0.6,
+    cyl(f'{P.name}_dial', 0.2, 0.05, (0.68, 0, -1.4), mat('dial', (0.08, 0.1, 0.14), 0.3, emit=0.6,
         emit_color=(1.0, 0.86, 0.2)), 24, parent=P.arm['l'], rot=(0, math.pi / 2, 0))
 
 
@@ -381,7 +381,7 @@ def actor_pos(a, u):
     return p, yaw
 
 
-OWN_FACES = ('blink', 'strain', 'droop')
+OWN_FACES = ('blink', 'strain', 'droop', 'shout')
 
 
 def stage_person(P, a, t, u, phase, stoop=0.0):
@@ -396,6 +396,10 @@ def stage_person(P, a, t, u, phase, stoop=0.0):
     seat = (SEAT_Z / s) if sitting else SEAT
     if do == 'talk':
         p = dict(arms=(10, 30 + 20 * abs(math.sin(t * 5))), arm_out=(0, 6), head=(-3 + 3 * math.sin(t * 7), 0))
+    elif do == 'photo':   # both hands up holding the party camera at his face
+        p = dict(arms=(92, 92), arm_out=(-14, -14), head=(0, 0))
+    elif do == 'look-hands':   # staring down at his own short sleeves
+        p = dict(arms=(55, 55), arm_out=(-12, -12), head=(26, 0))
     elif do == 'measure':  # "this small": flat hand held out at hip height, face clear
         p = dict(arms=(4, 55), arm_out=(0, 18), head=(8, 0))
     else:
@@ -579,7 +583,7 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
         yawr = D.root.rotation_euler.z
         fwd = Vector((math.cos(yawr), math.sin(yawr), 0))
         # aiming: at his face; shouting: dropped to his belly so the open mouth reads
-        drop = -2.4 if actors['dad'][4] == 'shout' else -0.55
+        drop = -1.2 if actors['dad'][4] == 'shout' else -0.55
         c = actors['dad'][2] + fwd * (0.9 * D.scale) + Vector((0, 0, drop * D.scale))
         W['camera'].location = c
         W['camera'].rotation_euler = (0, 0, yawr)
@@ -602,7 +606,8 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
         W['popper'].location = (0, 0, -50)
     for j, cf in enumerate(W['confetti']):
         if shot.get('fx') == 'confetti' and HERO in actors and 'pip' in actors:
-            f = min(1.0, max(0.0, (u - 0.3) / 0.6))
+            at = (shot.get('blink') or {}).get('at', 0.5)
+            f = min(1.0, max(0.0, (u - (at - 0.25)) / 0.25))   # reaches his face as he blinks
             src, dst = actors['pip'][2], actors[HERO][2]
             pp = src.lerp(dst + Vector((0, 0, 1.0)), f)
             pp += Vector((0.9 * math.sin(j * 2.3), 0.6 * math.cos(j * 1.3), 0.8 * math.sin(j * 3.1))) * (0.3 + f * 2.2)

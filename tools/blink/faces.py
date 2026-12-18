@@ -53,9 +53,17 @@ def droop(d):
     d.arc([226, 320, 286, 360], 200, 340, fill=blocky.INK, width=12)
 
 
+def shout(d):
+    """Dad's warning: brows up, eyes wide, mouth a big open shout."""
+    blocky.eyes(d, 30, 40, y=225)
+    blocky.brows(d, -12, y=145)
+    d.rounded_rectangle([200, 300, 312, 410], radius=40, fill=blocky.INK)
+    d.rectangle([218, 300, 294, 322], fill=blocky.WHITE)
+
+
 def main(out):
     blocky.main(out)
-    for name, fn in (('blink', blink), ('strain', strain), ('droop', droop)):
+    for name, fn in (('blink', blink), ('strain', strain), ('droop', droop), ('shout', shout)):
         im = Image.new('RGBA', (blocky.S, blocky.S), (0, 0, 0, 0))
         fn(ImageDraw.Draw(im))
         im.save(os.path.join(out, name + '.png'))
