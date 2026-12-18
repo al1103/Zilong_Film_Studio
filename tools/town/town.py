@@ -642,6 +642,8 @@ PLACE_Z = {'loa': 10.6, 'board': 3.4, 'stools': 1.4, 'banyan': 5.0, 'steps': 1.6
 
 def camera_for(cam_spec, u, t, actors_pos, actors_scale):
     on = cam_spec.get('on', 'square')
+    if isinstance(on, list):  # a point on the ground [x, y]
+        on = tuple(on)
     size = cam_spec.get('size', 'mid')
     move = cam_spec.get('move', 'still')
     dist, h, aimz, lens = SIZES[size]
