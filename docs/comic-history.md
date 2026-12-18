@@ -393,6 +393,23 @@ only whether the key is set; GitHub masks the value.
   every outfit and figure: [docs/img/flat-figures-bo-trang-phuc-va-nhan-vat.jpg](img/flat-figures-bo-trang-phuc-va-nhan-vat.jpg).
   No portrait faces, no living or modern political people, no flags, badges or
   symbols. Old briefs (`hat`, `beard: true`, `cape`) still work.
+- **Research before drawing** (owner 18/12: "mỗi lần vẽ về lịch sử thì phải tìm hiểu thông tin
+  trên mạng trước khi vẽ"). Before any history character is drawn, look up on the web what the real
+  people wore at that place and date (museum pages, portraits' catalogue notes, encyclopaedia pages),
+  and the events and places too. Every look must point at what was read:
+  - each figure in `figures.json` carries `sources` ([{url, says}]), and `unverified` for what no
+    source settled;
+  - each outfit has an `era` and `sources` in `tools/comic-history/outfit-sources.json`;
+  - any key a brief sets itself (hat, coat, armour...) needs `puppet.flat.sources` in that brief, and a
+    `notes` line where no source describes the side exactly.
+  `python3 tools/comic-history/flatcast.py --check BRIEF` lists what is missing (exit 1); `make-comic.sh`
+  stops when flatcast finds research missing (exit 3). Sides drawn from the owner's own sheets are not
+  checked. The first check (18/12) corrected: Henry VIII and `tudor` had a ruff (Elizabethan, too late),
+  Napoleon's usual coat is the green chasseur coat with a plain bicorne, Victoria's crown is the small
+  silver-diamond one over a widow's cap, Philip IV's trim is gold with a golilla collar, Louis XIV holds
+  his hat in Rigaud's portrait, legionaries wear mail, janissaries a white börk and a moustache only,
+  and Lincoln's beard dates from November 1860. Old briefs cannae, hastings, midway and waterloo have
+  puppets with only a `look` prompt and fail the check: research them before they render without sheets.
   `"characters": "none"` keeps the old rule (no sheet, no puppet).
 - Gemini's free tier gives the image model no quota (HTTP 429, limit 0): the key's
   Google project needs billing on, or draw the sheets in another app.

@@ -19,8 +19,8 @@ test('flatcast.py writes a full rig puppet.py can pose, one per side with a pupp
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'flatcast-'));
   const brief = path.join(dir, 'b.json');
   fs.writeFileSync(brief, JSON.stringify({ comic: { sides: {
-    A: { name: 'A', puppet: { flat: { hat: 'turban', beard: true } } },
-    B: { name: 'B', puppet: { flat: { hat: 'hood' } } },
+    A: { name: 'A', puppet: { flat: { hat: 'turban', beard: true, sources: [{ url: 'https://en.wikipedia.org/wiki/Turban', says: 'test' }] } } },
+    B: { name: 'B', puppet: { flat: { outfit: 'medieval' } } },
     C: { name: 'C' },
   } } }));
   const run = spawnSync('python3', [path.join(root, 'tools/comic-history/flatcast.py'), brief, path.join(dir, 'out')], { encoding: 'utf8' });
@@ -77,4 +77,54 @@ test('pheasant-island-page dresses France and Spain as Louis XIV and Philip IV (
   const b = load('pheasant-island-page');
   assert.equal(b.comic.sides.C.puppet.flat.figure, 'louis-xiv');
   assert.equal(b.comic.sides.D.puppet.flat.figure, 'philip-iv');
+});
+
+const flatcast = path.join(root, 'tools/comic-history/flatcast.py');
+const https = (list) => Array.isArray(list) && list.length > 0 && list.every((x) => /^https:\/\//.test(x.url) && x.says);
+
+test('every outfit has web sources (owner 18/12: tìm hiểu trên mạng trước khi vẽ)', () => {
+  const list = spawnSync('python3', ['-c', `
+import sys, json; sys.path.insert(0, ${JSON.stringify(path.join(root, 'tools/comic-history'))})
+import flatcast; print(json.dumps(sorted(flatcast.OUTFITS)))`], { encoding: 'utf8' });
+  assert.equal(list.status, 0, list.stderr);
+  const keys = JSON.parse(list.stdout);
+  assert.ok(keys.length >= 18, `found ${keys.length} outfits`);
+  const sources = JSON.parse(fs.readFileSync(path.join(root, 'tools/comic-history/outfit-sources.json'), 'utf8'));
+  for (const k of keys) {
+    assert.ok(sources[k], `${k} missing from outfit-sources.json`);
+    assert.ok(sources[k].era, `${k} era`);
+    assert.ok(https(sources[k].sources), `${k} sources`);
+  }
+});
+
+test('every figure has web sources', () => {
+  const figures = JSON.parse(fs.readFileSync(path.join(root, 'tools/comic-history/figures.json'), 'utf8'));
+  for (const [key, f] of Object.entries(figures)) {
+    if (key.startsWith('_')) continue;
+    assert.ok(https(f.sources), `${key} sources`);
+  }
+});
+
+for (const name of ['constantinople-ships-over-hill', 'diomede-tomorrow-island', 'pheasant-island-page']) {
+  test(`${name}: --check finds the research done`, () => {
+    const run = spawnSync('python3', [flatcast, '--check', path.join(root, 'examples/comic-history', `${name}.json`)], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    assert.equal(JSON.parse(run.stdout.trim().split('\n').pop()).problems, 0);
+  });
+}
+
+test('a brief that draws its own look with no sources is refused (exit 3)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'flatcast-nosrc-'));
+  const brief = path.join(dir, 'b.json');
+  fs.writeFileSync(brief, JSON.stringify({ comic: { sides: { A: { name: 'A', puppet: { flat: { hat: 'turban' } } } } } }));
+  const run = spawnSync('python3', [flatcast, brief, path.join(dir, 'out')], { encoding: 'utf8' });
+  assert.equal(run.status, 3, run.stdout + run.stderr);
+  assert.match(run.stderr, /sources/);
+  const check = spawnSync('python3', [flatcast, '--check', brief], { encoding: 'utf8' });
+  assert.equal(check.status, 1);
+});
+
+test('make-comic.sh stops when the research is missing', () => {
+  const sh = fs.readFileSync(path.join(root, 'make-comic.sh'), 'utf8');
+  assert.match(sh, /FLAT_RC" = 3/);
 });

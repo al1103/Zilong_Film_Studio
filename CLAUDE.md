@@ -10,6 +10,10 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
 - **Mọi quy tắc, cài đặt và quyết định mới thì tự lưu vào git ngay** (chủ repo 18/12: "lưu hết vào git sau không cần
   nhắc lại"): ghi vào file này hoặc tài liệu liên quan, config vào `opuscraft.config.json`, rồi push và merge
   trong cùng lượt làm, không chờ được nhắc. Video vẫn không bao giờ lên git.
+- **Vẽ lịch sử thì tra cứu trên mạng trước khi vẽ** (chủ repo 18/12: "mỗi lần vẽ về lịch sử thì phải tìm hiểu
+  thông tin trên mạng trước khi vẽ"): tra người thật, trang phục, nơi chốn và sự kiện đúng năm, rồi ghi nguồn
+  (`figures.json`, `tools/comic-history/outfit-sources.json`, `puppet.flat.sources` trong brief). Kiểm bằng
+  `flatcast.py --check BRIEF`; `make-comic.sh` dừng nếu thiếu nguồn. Áp dụng cả video hằng ngày.
 - **Cài đặt nào chủ repo đã chọn thì lưu thành mặc định trong repo** (`opuscraft.config.json`,
   README mục "Cấu hình chất lượng mặc định"), để lần sau không phải dặn lại.
 - **Video đầu ra phải đạt tối thiểu 8/10** theo [docs/output-rubric.md](docs/output-rubric.md);
