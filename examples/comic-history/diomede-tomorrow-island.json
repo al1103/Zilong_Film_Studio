@@ -155,17 +155,246 @@
         ]
       },
       {
-        "id": "bering2",
-        "copyOf": "bering"
+        "id": "deal",
+        "kind": "scene",
+        "indoor": true,
+        "props": [
+          {
+            "kind": "window",
+            "at": [
+              0.74,
+              0.33
+            ],
+            "w": 0.26,
+            "h": 0.2
+          },
+          {
+            "kind": "shelf",
+            "at": [
+              0.17,
+              0.74
+            ],
+            "w": 0.22,
+            "h": 0.3
+          },
+          {
+            "kind": "desk",
+            "at": [
+              0.5,
+              0.8
+            ],
+            "w": 0.52,
+            "h": 0.12
+          }
+        ]
       },
       {
-        "id": "strait2",
-        "copyOf": "strait"
+        "id": "dateline",
+        "kind": "scene",
+        "horizon": 0.66,
+        "ground": [
+          150,
+          176,
+          186
+        ],
+        "split": {
+          "left": {
+            "label": "Today",
+            "sky": [
+              170,
+              206,
+              230
+            ]
+          },
+          "right": {
+            "label": "Tomorrow",
+            "sky": [
+              240,
+              206,
+              168
+            ]
+          }
+        },
+        "props": [
+          {
+            "kind": "hill",
+            "at": [
+              0.25,
+              0.66
+            ],
+            "w": 0.4,
+            "h": 0.1
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.25,
+              0.63
+            ],
+            "w": 0.15,
+            "h": 0.13,
+            "side": "A"
+          },
+          {
+            "kind": "hill",
+            "at": [
+              0.75,
+              0.66
+            ],
+            "w": 0.4,
+            "h": 0.1
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.75,
+              0.63
+            ],
+            "w": 0.15,
+            "h": 0.13,
+            "side": "B"
+          }
+        ]
       },
       {
-        "id": "strait3",
-        "copyOf": "strait",
-        "dark": true
+        "id": "curtain",
+        "kind": "scene",
+        "sky": [
+          52,
+          62,
+          96
+        ],
+        "ground": [
+          206,
+          218,
+          226
+        ],
+        "horizon": 0.6,
+        "props": [
+          {
+            "kind": "moon",
+            "at": [
+              0.2,
+              0.25
+            ],
+            "w": 0.09,
+            "h": 0.09,
+            "colour": [
+              44,
+              52,
+              78
+            ]
+          },
+          {
+            "kind": "tower",
+            "at": [
+              0.82,
+              0.6
+            ],
+            "w": 0.12,
+            "h": 0.2,
+            "side": "B"
+          },
+          {
+            "kind": "house",
+            "at": [
+              0.17,
+              0.6
+            ],
+            "w": 0.15,
+            "h": 0.13
+          },
+          {
+            "kind": "sea",
+            "at": [
+              0.5,
+              0.76
+            ],
+            "w": 1.0,
+            "h": 0.12,
+            "colour": [
+              70,
+              100,
+              122
+            ]
+          },
+          {
+            "kind": "ice",
+            "at": [
+              0.5,
+              0.7
+            ],
+            "w": 0.9,
+            "h": 0.07
+          }
+        ]
+      },
+      {
+        "id": "swim",
+        "kind": "scene",
+        "sky": [
+          176,
+          208,
+          222
+        ],
+        "ground": [
+          128,
+          172,
+          192
+        ],
+        "horizon": 0.56,
+        "props": [
+          {
+            "kind": "sun",
+            "at": [
+              0.84,
+              0.24
+            ],
+            "w": 0.1,
+            "h": 0.1
+          },
+          {
+            "kind": "hill",
+            "at": [
+              0.06,
+              0.57
+            ],
+            "w": 0.32,
+            "h": 0.09
+          },
+          {
+            "kind": "hill",
+            "at": [
+              0.96,
+              0.57
+            ],
+            "w": 0.32,
+            "h": 0.09
+          },
+          {
+            "kind": "sea",
+            "at": [
+              0.5,
+              0.98
+            ],
+            "w": 1.0,
+            "h": 0.36,
+            "colour": [
+              110,
+              160,
+              184
+            ]
+          },
+          {
+            "kind": "ice",
+            "at": [
+              0.5,
+              0.62
+            ],
+            "w": 0.7,
+            "h": 0.05
+          }
+        ]
       },
       {
         "id": "strait4",
@@ -446,11 +675,11 @@
       "say": "In eighteen sixty seven, America buys Alaska from Russia for seven point two million dollars. The new border runs right between them.",
       "narration": "In 1867, America buys Alaska from Russia for $7.2 million. The new border runs right between them.",
       "camera": {
-        "panel": "bering2",
-        "enter": "stay",
+        "panel": "deal",
+        "enter": "slide",
         "zoom": [
-          1.2,
-          1.05
+          1.0,
+          1.12
         ],
         "focus": [
           [
@@ -459,7 +688,7 @@
           ],
           [
             0.5,
-            0.48
+            0.55
           ]
         ]
       },
@@ -468,50 +697,83 @@
           "do": "tag",
           "text": "1867",
           "at": 0.1,
-          "until": 7.5
+          "until": 7.0
         },
         {
-          "do": "number",
-          "text": "$7.2 million",
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            0.28,
+            0.84
+          ],
+          "at": 0.2,
+          "act": "stand",
+          "size": 440,
+          "then": [
+            {
+              "at": 2.2,
+              "act": "point",
+              "target": [
+                0.5,
+                0.45
+              ]
+            }
+          ]
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            0.73,
+            0.84
+          ],
+          "at": 0.4,
+          "act": "stand",
+          "size": 440,
+          "then": [
+            {
+              "at": 5.0,
+              "act": "shrug"
+            }
+          ]
+        },
+        {
+          "do": "counter",
+          "from": 0,
+          "to": 7.2,
+          "format": "{:.1f}",
+          "prefix": "$",
+          "suffix": " million",
           "sub": "for Alaska",
           "compare": "about 2 cents an acre",
           "where": [
-            -164.5,
-            63.9
+            0.5,
+            0.38
           ],
           "at": 1.4,
-          "until": 4.6
+          "count": 1.8,
+          "until": 5.0
         },
         {
-          "do": "band",
-          "id": "b1867",
-          "side": "C",
-          "path": [
-            [
-              -168.6,
-              63.0
-            ],
-            [
-              -168.977,
-              65.0
-            ],
-            [
-              -168.977,
-              65.77
-            ],
-            [
-              -168.97,
-              66.8
-            ],
-            [
-              -168.9,
-              68.0
-            ]
+          "do": "prop",
+          "object": "crate",
+          "text": "ALASKA",
+          "where": [
+            0.5,
+            0.6
           ],
-          "widthKm": 9,
-          "at": 4.8,
-          "label": "1867 border",
-          "big": true
+          "size": 330,
+          "at": 4.4
+        },
+        {
+          "do": "stamp",
+          "text": "Sold",
+          "where": [
+            0.5,
+            0.42
+          ],
+          "at": 6.0,
+          "size": 70
         }
       ]
     },
@@ -520,11 +782,11 @@
       "say": "That border is also the International Date Line. Big Diomede is twenty one hours ahead.",
       "narration": "That border is also the International Date Line. Big Diomede is 21 hours ahead.",
       "camera": {
-        "panel": "strait2",
+        "panel": "dateline",
         "enter": "drop",
         "zoom": [
           1.0,
-          1.15
+          1.1
         ],
         "focus": [
           [
@@ -539,225 +801,73 @@
       },
       "events": [
         {
-          "do": "patch",
-          "id": "little",
-          "side": "A",
-          "at": 0.0,
-          "poly": [
-            [
-              -168.87573,
-              65.75944
-            ],
-            [
-              -168.88276,
-              65.76463
-            ],
-            [
-              -168.88994,
-              65.76971
-            ],
-            [
-              -168.90116,
-              65.77172
-            ],
-            [
-              -168.91202,
-              65.77122
-            ],
-            [
-              -168.92302,
-              65.77033
-            ],
-            [
-              -168.93118,
-              65.76639
-            ],
-            [
-              -168.93272,
-              65.76048
-            ],
-            [
-              -168.93399,
-              65.75459
-            ],
-            [
-              -168.92792,
-              65.74913
-            ],
-            [
-              -168.91876,
-              65.74539
-            ],
-            [
-              -168.90896,
-              65.74184
-            ],
-            [
-              -168.89724,
-              65.74128
-            ],
-            [
-              -168.88803,
-              65.74445
-            ],
-            [
-              -168.87907,
-              65.7477
-            ],
-            [
-              -168.87642,
-              65.75342
-            ]
-          ],
-          "label": "USA",
-          "labelSize": 28
-        },
-        {
-          "do": "patch",
-          "id": "big",
-          "side": "B",
-          "at": 0.0,
-          "poly": [
-            [
-              -169.02649,
-              65.77723
-            ],
-            [
-              -169.02099,
-              65.78991
-            ],
-            [
-              -169.01293,
-              65.80322
-            ],
-            [
-              -169.01945,
-              65.81108
-            ],
-            [
-              -169.02562,
-              65.81881
-            ],
-            [
-              -169.0409,
-              65.81786
-            ],
-            [
-              -169.05517,
-              65.81856
-            ],
-            [
-              -169.07231,
-              65.80947
-            ],
-            [
-              -169.09018,
-              65.80168
-            ],
-            [
-              -169.10129,
-              65.78843
-            ],
-            [
-              -169.11222,
-              65.77558
-            ],
-            [
-              -169.11167,
-              65.76488
-            ],
-            [
-              -169.11334,
-              65.7532
-            ],
-            [
-              -169.1017,
-              65.74962
-            ],
-            [
-              -169.09189,
-              65.7441
-            ],
-            [
-              -169.07426,
-              65.74949
-            ],
-            [
-              -169.05716,
-              65.7546
-            ],
-            [
-              -169.04244,
-              65.76626
-            ]
-          ],
-          "label": "Russia",
-          "labelSize": 30
-        },
-        {
-          "do": "band",
-          "id": "dl",
-          "side": "C",
-          "path": [
-            [
-              -168.977,
-              65.6
-            ],
-            [
-              -168.977,
-              65.95
-            ]
-          ],
-          "widthKm": 0.4,
-          "at": 0.6,
-          "label": "Date line"
-        },
-        {
-          "do": "number",
-          "text": "21",
-          "sub": "hours ahead",
-          "where": [
-            -169.06,
-            65.845
-          ],
-          "at": 3.0,
-          "until": 6.4
-        },
-        {
+          "do": "puppet",
           "side": "A",
           "where": [
-            -168.9,
-            65.752
+            0.17,
+            0.72
           ],
           "at": 0.3,
           "act": "stand",
-          "size": 300,
-          "then": [
-            {
-              "at": 3.4,
-              "act": "shrug"
-            }
-          ],
-          "do": "puppet",
-          "until": 5.2
-        },
-        {
-          "side": "B",
-          "where": [
-            -169.04,
-            65.776
-          ],
-          "at": 0.6,
-          "act": "stand",
-          "size": 300,
+          "size": 340,
           "then": [
             {
               "at": 3.2,
+              "act": "shrug"
+            }
+          ]
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "where": [
+            0.83,
+            0.72
+          ],
+          "at": 0.5,
+          "act": "stand",
+          "size": 340,
+          "then": [
+            {
+              "at": 3.0,
               "act": "cheer"
             }
+          ]
+        },
+        {
+          "do": "prop",
+          "object": "clock",
+          "text": "9:00",
+          "where": [
+            0.25,
+            0.42
           ],
-          "do": "puppet",
-          "until": 5.2
+          "size": 250,
+          "at": 0.9
+        },
+        {
+          "do": "prop",
+          "object": "clock",
+          "text": "6:00",
+          "where": [
+            0.75,
+            0.42
+          ],
+          "size": 250,
+          "at": 1.6
+        },
+        {
+          "do": "counter",
+          "from": 0,
+          "to": 21,
+          "sub": "hours ahead",
+          "where": [
+            0.5,
+            0.58
+          ],
+          "at": 2.6,
+          "count": 1.2,
+          "until": 6.0
         }
       ]
     },
@@ -766,333 +876,8 @@
       "say": "Then the Cold War. The gap becomes the Ice Curtain. After nineteen forty eight, the Soviets turn Big Diomede into a base and move its people to the mainland.",
       "narration": "Then the Cold War. The gap becomes the Ice Curtain. After 1948, the Soviets turn Big Diomede into a base and move its people to the mainland.",
       "camera": {
-        "panel": "strait3",
+        "panel": "curtain",
         "enter": "drop",
-        "zoom": [
-          1.0,
-          1.18
-        ],
-        "focus": [
-          [
-            0.5,
-            0.5
-          ],
-          [
-            0.42,
-            0.47
-          ]
-        ]
-      },
-      "events": [
-        {
-          "do": "patch",
-          "id": "little3",
-          "side": "A",
-          "at": 0.0,
-          "poly": [
-            [
-              -168.87573,
-              65.75944
-            ],
-            [
-              -168.88276,
-              65.76463
-            ],
-            [
-              -168.88994,
-              65.76971
-            ],
-            [
-              -168.90116,
-              65.77172
-            ],
-            [
-              -168.91202,
-              65.77122
-            ],
-            [
-              -168.92302,
-              65.77033
-            ],
-            [
-              -168.93118,
-              65.76639
-            ],
-            [
-              -168.93272,
-              65.76048
-            ],
-            [
-              -168.93399,
-              65.75459
-            ],
-            [
-              -168.92792,
-              65.74913
-            ],
-            [
-              -168.91876,
-              65.74539
-            ],
-            [
-              -168.90896,
-              65.74184
-            ],
-            [
-              -168.89724,
-              65.74128
-            ],
-            [
-              -168.88803,
-              65.74445
-            ],
-            [
-              -168.87907,
-              65.7477
-            ],
-            [
-              -168.87642,
-              65.75342
-            ]
-          ],
-          "label": "USA",
-          "labelSize": 28
-        },
-        {
-          "do": "patch",
-          "id": "big3",
-          "side": "B",
-          "at": 0.0,
-          "poly": [
-            [
-              -169.02649,
-              65.77723
-            ],
-            [
-              -169.02099,
-              65.78991
-            ],
-            [
-              -169.01293,
-              65.80322
-            ],
-            [
-              -169.01945,
-              65.81108
-            ],
-            [
-              -169.02562,
-              65.81881
-            ],
-            [
-              -169.0409,
-              65.81786
-            ],
-            [
-              -169.05517,
-              65.81856
-            ],
-            [
-              -169.07231,
-              65.80947
-            ],
-            [
-              -169.09018,
-              65.80168
-            ],
-            [
-              -169.10129,
-              65.78843
-            ],
-            [
-              -169.11222,
-              65.77558
-            ],
-            [
-              -169.11167,
-              65.76488
-            ],
-            [
-              -169.11334,
-              65.7532
-            ],
-            [
-              -169.1017,
-              65.74962
-            ],
-            [
-              -169.09189,
-              65.7441
-            ],
-            [
-              -169.07426,
-              65.74949
-            ],
-            [
-              -169.05716,
-              65.7546
-            ],
-            [
-              -169.04244,
-              65.76626
-            ]
-          ],
-          "label": "Russia",
-          "labelSize": 30
-        },
-        {
-          "do": "band",
-          "id": "ic",
-          "side": "C",
-          "path": [
-            [
-              -168.977,
-              65.6
-            ],
-            [
-              -168.977,
-              65.95
-            ]
-          ],
-          "widthKm": 0.45,
-          "at": 0.4,
-          "label": "Ice Curtain"
-        },
-        {
-          "do": "stamp",
-          "text": "Ice Curtain",
-          "where": [
-            -168.985,
-            65.85
-          ],
-          "at": 1.4,
-          "size": 56,
-          "until": 4.2
-        },
-        {
-          "do": "patch",
-          "id": "base",
-          "side": "B",
-          "at": 4.6,
-          "poly": [
-            [
-              -169.02649,
-              65.77723
-            ],
-            [
-              -169.02099,
-              65.78991
-            ],
-            [
-              -169.01293,
-              65.80322
-            ],
-            [
-              -169.01945,
-              65.81108
-            ],
-            [
-              -169.02562,
-              65.81881
-            ],
-            [
-              -169.0409,
-              65.81786
-            ],
-            [
-              -169.05517,
-              65.81856
-            ],
-            [
-              -169.07231,
-              65.80947
-            ],
-            [
-              -169.09018,
-              65.80168
-            ],
-            [
-              -169.10129,
-              65.78843
-            ],
-            [
-              -169.11222,
-              65.77558
-            ],
-            [
-              -169.11167,
-              65.76488
-            ],
-            [
-              -169.11334,
-              65.7532
-            ],
-            [
-              -169.1017,
-              65.74962
-            ],
-            [
-              -169.09189,
-              65.7441
-            ],
-            [
-              -169.07426,
-              65.74949
-            ],
-            [
-              -169.05716,
-              65.7546
-            ],
-            [
-              -169.04244,
-              65.76626
-            ]
-          ],
-          "label": "Base",
-          "labelSize": 34
-        },
-        {
-          "do": "arrow",
-          "id": "moved",
-          "side": "B",
-          "from": [
-            -169.09,
-            65.78
-          ],
-          "to": [
-            -169.18,
-            65.78
-          ],
-          "widthKm": 0.6,
-          "at": 5.6
-        },
-        {
-          "side": "B",
-          "where": [
-            -169.045,
-            65.79
-          ],
-          "at": 0.5,
-          "act": "stand",
-          "size": 300,
-          "until": 6.6,
-          "then": [
-            {
-              "at": 4.4,
-              "act": "slump"
-            }
-          ],
-          "do": "puppet"
-        }
-      ]
-    },
-    {
-      "role": "twist",
-      "say": "In nineteen eighty seven, swimmer Lynne Cox crosses anyway. Two hours in freezing water, from today into tomorrow. Gorbachev toasts her courage.",
-      "narration": "In 1987, swimmer Lynne Cox crosses anyway. Two hours in freezing water, from today into tomorrow. Gorbachev toasts her courage.",
-      "camera": {
-        "panel": "strait4",
-        "enter": "slide",
         "zoom": [
           1.0,
           1.15
@@ -1104,257 +889,171 @@
           ],
           [
             0.5,
-            0.5
+            0.45
           ]
         ]
       },
       "events": [
         {
-          "do": "patch",
-          "id": "little4",
-          "side": "A",
-          "at": 0.0,
-          "poly": [
-            [
-              -168.87573,
-              65.75944
-            ],
-            [
-              -168.88276,
-              65.76463
-            ],
-            [
-              -168.88994,
-              65.76971
-            ],
-            [
-              -168.90116,
-              65.77172
-            ],
-            [
-              -168.91202,
-              65.77122
-            ],
-            [
-              -168.92302,
-              65.77033
-            ],
-            [
-              -168.93118,
-              65.76639
-            ],
-            [
-              -168.93272,
-              65.76048
-            ],
-            [
-              -168.93399,
-              65.75459
-            ],
-            [
-              -168.92792,
-              65.74913
-            ],
-            [
-              -168.91876,
-              65.74539
-            ],
-            [
-              -168.90896,
-              65.74184
-            ],
-            [
-              -168.89724,
-              65.74128
-            ],
-            [
-              -168.88803,
-              65.74445
-            ],
-            [
-              -168.87907,
-              65.7477
-            ],
-            [
-              -168.87642,
-              65.75342
-            ]
-          ],
-          "label": "USA",
-          "labelSize": 28
-        },
-        {
-          "do": "patch",
-          "id": "big4",
+          "do": "puppet",
           "side": "B",
-          "at": 0.0,
-          "poly": [
-            [
-              -169.02649,
-              65.77723
-            ],
-            [
-              -169.02099,
-              65.78991
-            ],
-            [
-              -169.01293,
-              65.80322
-            ],
-            [
-              -169.01945,
-              65.81108
-            ],
-            [
-              -169.02562,
-              65.81881
-            ],
-            [
-              -169.0409,
-              65.81786
-            ],
-            [
-              -169.05517,
-              65.81856
-            ],
-            [
-              -169.07231,
-              65.80947
-            ],
-            [
-              -169.09018,
-              65.80168
-            ],
-            [
-              -169.10129,
-              65.78843
-            ],
-            [
-              -169.11222,
-              65.77558
-            ],
-            [
-              -169.11167,
-              65.76488
-            ],
-            [
-              -169.11334,
-              65.7532
-            ],
-            [
-              -169.1017,
-              65.74962
-            ],
-            [
-              -169.09189,
-              65.7441
-            ],
-            [
-              -169.07426,
-              65.74949
-            ],
-            [
-              -169.05716,
-              65.7546
-            ],
-            [
-              -169.04244,
-              65.76626
-            ]
+          "where": [
+            0.62,
+            0.67
           ],
-          "label": "Russia",
-          "labelSize": 30
+          "at": 0.3,
+          "act": "stand",
+          "size": 340,
+          "until": 5.8
         },
         {
-          "do": "band",
-          "id": "dl4",
-          "side": "C",
-          "path": [
-            [
-              -168.977,
-              65.6
-            ],
-            [
-              -168.977,
-              65.95
-            ]
+          "do": "stamp",
+          "text": "Ice Curtain",
+          "where": [
+            0.5,
+            0.36
           ],
-          "widthKm": 0.4,
-          "at": 0.0
+          "at": 1.4,
+          "size": 66,
+          "until": 4.2
         },
+        {
+          "do": "tag",
+          "text": "1948",
+          "at": 3.6,
+          "until": 9.5
+        },
+        {
+          "do": "arrow",
+          "id": "moved",
+          "side": "B",
+          "from": [
+            0.6,
+            0.86
+          ],
+          "to": [
+            0.97,
+            0.86
+          ],
+          "widthKm": 2.2,
+          "at": 5.0
+        },
+        {
+          "do": "puppet",
+          "side": "B",
+          "close": true,
+          "at": 6.2,
+          "act": "stand",
+          "then": [
+            {
+              "at": 6.9,
+              "act": "slump"
+            }
+          ]
+        },
+        {
+          "do": "slip",
+          "text": "Moved to the mainland",
+          "at": 7.6,
+          "until": 9.6
+        }
+      ]
+    },
+    {
+      "role": "twist",
+      "say": "In nineteen eighty seven, swimmer Lynne Cox crosses anyway. Two hours in freezing water, from today into tomorrow. Gorbachev toasts her courage.",
+      "narration": "In 1987, swimmer Lynne Cox crosses anyway. Two hours in freezing water, from today into tomorrow. Gorbachev toasts her courage.",
+      "camera": {
+        "panel": "swim",
+        "enter": "slide",
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "focus": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.55
+          ]
+        ]
+      },
+      "events": [
         {
           "do": "tag",
           "text": "1987",
           "at": 0.1,
-          "until": 7.6
+          "until": 7.4
         },
         {
           "do": "route",
           "id": "swim",
           "side": "A",
+          "style": "march",
           "path": [
             [
-              -168.925,
-              65.758
+              0.08,
+              0.66
             ],
             [
-              -168.955,
-              65.768
+              0.33,
+              0.7
             ],
             [
-              -168.985,
-              65.776
+              0.6,
+              0.64
             ],
             [
-              -169.03,
-              65.782
+              0.9,
+              0.68
             ]
           ],
-          "style": "march",
           "at": 1.2,
+          "until": 4.6,
           "big": true
+        },
+        {
+          "do": "prop",
+          "object": "hourglass",
+          "where": [
+            0.8,
+            0.36
+          ],
+          "size": 190,
+          "at": 2.2
         },
         {
           "do": "slip",
           "text": "6°C water",
           "at": 3.0,
-          "until": 7.6
+          "until": 7.4
         },
         {
           "do": "stamp",
           "text": "Into tomorrow",
           "where": [
-            -169.065,
-            65.84
+            0.5,
+            0.44
           ],
-          "at": 4.8,
-          "size": 52,
-          "until": 7.6
+          "at": 4.6,
+          "size": 56,
+          "until": 7.4
         },
         {
+          "do": "puppet",
           "side": "A",
-          "where": [
-            -168.9,
-            65.752
-          ],
-          "at": 0.4,
+          "close": true,
+          "at": 5.6,
           "act": "stand",
-          "size": 300,
           "then": [
             {
-              "at": 4.6,
+              "at": 6.1,
               "act": "cheer"
-            },
-            {
-              "at": 8.75,
-              "act": "point",
-              "target": [
-                -169.04,
-                65.8
-              ]
             }
-          ],
-          "do": "puppet"
+          ]
         }
       ]
     },
@@ -1364,10 +1063,10 @@
       "narration": "Today, Little Diomede still looks across the water into tomorrow.",
       "camera": {
         "panel": "strait4",
-        "enter": "stay",
+        "enter": "slide",
         "zoom": [
-          1.15,
-          1.35
+          1.0,
+          1.3
         ],
         "focus": [
           [
@@ -1381,6 +1080,27 @@
         ]
       },
       "events": [
+        {
+          "do": "puppet",
+          "side": "A",
+          "where": [
+            -168.9,
+            65.752
+          ],
+          "at": 0.3,
+          "act": "stand",
+          "size": 300,
+          "then": [
+            {
+              "at": 0.9,
+              "act": "point",
+              "target": [
+                -169.04,
+                65.8
+              ]
+            }
+          ]
+        },
         {
           "do": "title",
           "text": "Tomorrow",

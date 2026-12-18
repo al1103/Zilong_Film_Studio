@@ -19,6 +19,11 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   kiểu 2D phẳng khớp bản đồ màu phẳng (`tools/comic-history/flatcast.py`, `comic.characters: "flat"`,
   mặc định trong `opuscraft.config.json`). Tờ nhân vật chủ repo tự vẽ (`PUPPET_SHEETS`) vẫn được ưu tiên.
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị; nhân vật là lính/dân chung chung theo phe.
+- **Lịch sử bớt bản đồ (chủ repo 18/12: "mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem"):** bản đồ
+  chỉ là mỏ neo ngắn; phần lớn video ở cảnh vẽ (tường, tàu, trại...), một người sống trong hậu quả (puppet
+  `close`), đồ vật cận cảnh (`prop`), số đếm chạy (`counter`), chia đôi thì xưa/nay (`split`), cắt mỗi 2–4 giây,
+  âm thanh cho mỗi thứ mới. `checkStage` chặn brief quá 40% bản đồ trước khi dựng. Chi tiết docs/retention-rules.md
+  (Sân khấu lịch sử) và docs/comic-history.md.
 - **Kể cuốn hút nhất, tò mò từ khung đầu, hình đẹp nhất** cho mọi video (chủ repo 17/12): mở bằng câu hỏi
   hoặc kết quả, leo thang, twist mạnh, khung cuối khớp khung đầu. Chi tiết docs/retention-rules.md.
 - **Gợi ý nâng cấp: con gợi ý đề xuất, con chính tự quyết** (chủ repo 17/12 và 18/12: "sau sẽ là 1 con gợi ý nâng cấp

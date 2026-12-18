@@ -25,6 +25,11 @@ classroom, an office, a dam): the user's own backdrop picture ("image", looked
 up beside the brief or in $BACKDROPS), or flat colour with a ground strip and a
 few simple props. Points on a scene panel are [x, y] fractions of the panel
 (0..1 from the top left); "...Km" sizes there are percent of the panel height.
+History sets (owner, Dec 18: maps and arrows alone don't hold viewers): scene props
+also take histprops.py set pieces (wall, tower, ship, boat, tent, house, hill-town,
+ice, sea, chain, logs, cannon, sun, moon, fire), a scene panel with "split" shows then
+and now side by side, "prop" events drop a close-up object (letter, coin, cannonball,
+calendar, clock, hourglass, crate, key) and "counter" events tick a big number up.
 
 Usage:
   python3 tools/comic-history/render.py BRIEF.json CHUNKS.json REGION.json OUT_DIR [--puppets DIR] [--only 0,30] [--every N] [--missing] [--layout]
@@ -50,6 +55,7 @@ from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from puppet import Puppet, has_rig, pose_at  # noqa: E402
+import histprops  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
@@ -517,6 +523,12 @@ def build_scene(panel, proj, seed, brief_dir=None):
     d = ImageDraw.Draw(img)
     hy = horizon * PH
     d.rectangle((0, hy, PW, PH), fill=ground)
+    split = panel.get('split')
+    if split:                                     # then | now: each half has its own sky and ground
+        for half, x0 in (('left', 0), ('right', PW / 2)):
+            h_ = split.get(half, {})
+            d.rectangle((x0, 0, x0 + PW / 2, hy), fill=tuple(h_.get('sky', sky)))
+            d.rectangle((x0, hy, x0 + PW / 2, PH), fill=tuple(h_.get('ground', ground)))
     d.line([(0, hy), (PW, hy)], fill=INK, width=int(4 * S))
     rng = np.random.default_rng(seed)
     line = max(2, int(3 * S))
@@ -566,6 +578,19 @@ def build_scene(panel, proj, seed, brief_dir=None):
             d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=SKY, outline=INK, width=line * 2)
             d.line([(x, y - h / 2), (x, y + h / 2)], fill=INK, width=line)
             d.line([(x - w / 2, y), (x + w / 2, y)], fill=INK, width=line)
+        elif not histprops.setpiece(d, kind, x, y, w, h, line, rng,
+                                    prop.get('colour') or (side_colour(prop['side']) if prop.get('side') else None)):
+            print(f"[comic-history] unknown scene prop {kind!r} on panel {panel['id']}", file=sys.stderr)
+    if split:                                     # the divider and a printed label on each half
+        d.rectangle((PW / 2 - 7 * S, 0, PW / 2 + 7 * S, PH), fill=INK)
+        for half, cx in (('left', PW * 0.25), ('right', PW * 0.75)):
+            label = str(split.get(half, {}).get('label', '')).upper()
+            if label:
+                f = font(NUM_B, 74)
+                tw = text_width(label, f)
+                box = (cx - tw / 2 - 30 * S, PH * 0.17, cx + tw / 2 + 30 * S, PH * 0.17 + 110 * S)
+                d.rectangle(box, fill=CARD, outline=INK, width=int(4 * S))
+                d.text((cx, (box[1] + box[3]) / 2), label, font=f, fill=INK, anchor='mm')
     return textured(img, seed)
 
 
@@ -829,7 +854,8 @@ def grade_dark(img):
 
 
 # ------------------------------------------------------------------ the film
-CARD_KINDS = {'tag', 'slip', 'number', 'pin', 'stamp', 'title'}
+PROP_TEXT = {'letter': 0.085, 'coin': 0.32, 'cannonball': 0.13, 'calendar': 0.13, 'crate': 0.14}   # printed text size per prop width
+CARD_KINDS = {'tag', 'slip', 'number', 'pin', 'stamp', 'title', 'prop', 'counter'}
 SLAP_SHAKE = {'tag': 3, 'pin': 6, 'patch': 6, 'band': 7, 'arrow': 8, 'stamp': 9, 'number': 0, 'title': 3}
 
 
@@ -1107,6 +1133,20 @@ class Film:
                 e['sprite'] = stamp_sprite(e['text'].upper(), e.get('size', 66))
                 x, y = proj(e['where'])
                 e['xy'] = (x - e['sprite'].width / 2, y - e['sprite'].height / 2)
+            elif kind == 'prop':                      # a close-up object dropped on the panel
+                colour = side_colour(e['side']) if e.get('side') else None
+                e['sprite'] = histprops.object_card(e['object'], e.get('text', ''), float(e.get('size', 420)) * S, e['seed'], colour)
+                x, y = proj(e.get('where', [0.5, 0.45]))
+                e['xy'] = (x - e['sprite'].width / 2, y - e['sprite'].height / 2)
+            elif kind == 'counter':                   # a big number that ticks from "from" to "to" over "count" seconds
+                a, b = float(e['from']), float(e['to'])
+                n = int(min(40, abs(b - a) + 1)) if float(a).is_integer() and float(b).is_integer() else 30
+                fmt = e.get('format', '{:,.0f}')
+                e['sprites'] = [big_number(e.get('prefix', '') + fmt.format(a + (b - a) * k / max(1, n - 1)) + e.get('suffix', ''),
+                                           e.get('sub'), e['seed'], e.get('compare')) for k in range(n)]
+                e['sprite'] = e['sprites'][-1]
+                x, y = proj(e.get('where', [0.5, 0.45]))
+                e['xy'] = (x - e['sprite'].width / 2, y - e['sprite'].height / 2)
             elif kind == 'title':
                 e['sprite'] = title_card(e['text'], e.get('sub'), e['seed'])
                 e['xy'] = (PW / 2 - e['sprite'].width / 2, PH * e.get('y', 0.735) - e['sprite'].height / 2)
@@ -1135,9 +1175,12 @@ class Film:
                 e['pieces'] = tear_pieces(target['sprite'], int(e.get('pieces', 3)), e['seed'], e.get('across', False))
         self.scissors = {k: scissors_sprite(k) for k in (4, 22)}
         self.keep_safe()
+        for e in self.events:                         # counters keep their centre while the number widens
+            if e['do'] == 'counter':
+                e['centre'] = (e['xy'][0] + e['sprite'].width / 2, e['xy'][1] + e['sprite'].height / 2)
         self.world = self.build_world()
 
-    SAFE_KINDS = ('number', 'stamp', 'title')
+    SAFE_KINDS = ('number', 'stamp', 'title', 'prop', 'counter')
 
     def in_rail(self, e, right, rail):
         """Does the card run under the right button rail while it is read?"""
@@ -1212,6 +1255,9 @@ class Film:
 
     def rig_puppet(self, e, proj):
         """A puppet event: feet at 'where', acts over time, hops in at 'at' and out at 'until'."""
+        if e.get('close'):                     # a close-up: the puppet fills the panel, feet below the frame
+            e.setdefault('size', 1500)
+            e.setdefault('where', [0.5, 1.18])
         fx, fy = proj(e['where'])
         e['xy'] = (fx, fy)
         face = e.get('face') or ('right' if fx < PW / 2 else 'left')
@@ -1372,6 +1418,10 @@ class Film:
             self.draw_puppet(img, e, tp)
         for e, landed in cards:
             kind = e['do']
+            if kind == 'counter':
+                u = 1.0 if landed else min(1.0, max(0.0, (tp - e['t'] - 0.3) / max(0.1, float(e.get('count', 1.6)))))
+                spr = e['sprites'][round(ease(u) * (len(e['sprites']) - 1))]
+                e = dict(e, sprite=spr, xy=(e['centre'][0] - spr.width / 2, e['centre'][1] - spr.height / 2))
             end = e.get('t_end')
             if end is not None and tp >= end:
                 # 'until': the card is lifted off the way it came, then gone
@@ -1624,7 +1674,8 @@ class Film:
 
     # -------------------------------------------------------------- layout report
     READ_KINDS = {'number': lambda e: 92, 'pin': lambda e: 44, 'stamp': lambda e: e.get('size', 66),
-                  'slip': lambda e: 44, 'tag': lambda e: 60, 'title': lambda e: 80}
+                  'slip': lambda e: 44, 'tag': lambda e: 60, 'title': lambda e: 80, 'counter': lambda e: 92,
+                  'prop': lambda e: float(e.get('size', 420)) * PROP_TEXT.get(e.get('object'), 0) if e.get('text') and PROP_TEXT.get(e.get('object')) else 60}
 
     def layout_report(self, rules):
         """Where each text card sits on the phone screen while it is read (0.5-2.5 s after it lands):
@@ -1750,7 +1801,7 @@ class Film:
                 'hookUntil': (self.hook or {}).get('until'), 'enter': enter, 'captionStart': cap0}
 
     def timeline(self):
-        keep = ('do', 't', 't_end', 'panel', 'side', 'who', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped')
+        keep = ('do', 't', 't_end', 'panel', 'side', 'who', 'big', 'id', 'beat', 'advance', 'act_times', 'hop', 'text', 'nudged', 'flipped', 'count', 'object')
         return {'beats': self.B, 'segments': self.seg, 'vo': self.vo, 'end': self.end, 'frames': self.frames,
                 'pull': self.pull, 'captions': self.captions,
                 'opening': {'enter': self.plan[0]['enter'] if self.plan else None,

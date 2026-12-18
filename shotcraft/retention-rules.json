@@ -361,6 +361,18 @@
       }
     }
   },
+  "stage": {
+    "doc": "docs/retention-rules.md (Sân khấu lịch sử: bớt bản đồ, chủ repo 18/12)",
+    "why": "Owner, Dec 18: \"mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem\". A history Short uses the map as a short anchor and spends most of its time in drawn places (a wall, ships, a camp), on one person living the consequence, and on close-up objects.",
+    "genres": ["history"],
+    "maxMapShare": 0.4,
+    "minSceneBeats": 3,
+    "minCloseUps": 2,
+    "closeUps": ["prop", "counter"],
+    "maxCutSeconds": 4,
+    "wordsPerMinute": 185,
+    "ideas": ["a drawn set off the map: wall, ships, camp, harbour chain", "one person living the consequence, close", "a prop shot: letter, coin, cannonball, calendar, clock", "a reaction face", "then | now split screen", "a scale comparison with an everyday object", "a ticking counter or clock", "a sound cue on every new thing"]
+  },
   "scenes": {
     "doc": "docs/longform.md (T1-T8)",
     "types": {
