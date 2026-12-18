@@ -7,7 +7,12 @@ FRAME_DIR=${2:?frame output directory required}
 QUALITY=${3:?JPEG quality required}
 STYLE=${4:-${STYLE:-lowpoly-island}}
 PROPS=${5:-}
-CHROME=${CHROME:-$(command -v google-chrome-stable || command -v google-chrome || command -v chromium || true)}
+# CHROME=none lets Remotion use its own headless shell (GitHub Actions does this).
+if [ "${CHROME:-}" = none ]; then
+  CHROME=""
+else
+  CHROME=${CHROME:-$(command -v google-chrome-stable || command -v google-chrome || command -v chromium || true)}
+fi
 if [ -z "$CHROME" ] && [ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]; then
   CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 fi
@@ -19,6 +24,9 @@ RENDER_ARGS=(
   --bundle-cache=false
 )
 [ -z "$CHROME" ] || RENDER_ARGS+=("--browser-executable=$CHROME")
+# REMOTION_FRAMES=90-299 renders a range; REMOTION_ENTRY=<bundle dir> skips re-bundling.
+[ -z "${REMOTION_FRAMES:-}" ] || RENDER_ARGS+=("--frames=$REMOTION_FRAMES")
+ENTRY=${REMOTION_ENTRY:-src/index.js}
 if [ "$COMP" = BriefVideo ]; then
   [ -n "$PROPS" ] || { echo "BriefVideo requires serialized script props" >&2; exit 1; }
   case "$STYLE" in
@@ -42,4 +50,4 @@ fi
 
 rm -rf "$FRAME_DIR"
 mkdir -p "$FRAME_DIR"
-npx remotion render src/index.js "$COMP" "$FRAME_DIR" "${RENDER_ARGS[@]}"
+npx remotion render "$ENTRY" "$COMP" "$FRAME_DIR" "${RENDER_ARGS[@]}"
