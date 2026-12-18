@@ -305,6 +305,8 @@ SKIES = {
     'day': ((96, 160, 236), (206, 228, 250)),
     'rain': ((18, 24, 40), (56, 66, 88)),
 }
+# The sky by progress (100-day videos, docs/habit.md): early morning on day 1, midday, a gold sunset on day 100.
+SKY_PATH = (((150, 170, 215), (252, 214, 196)), SKIES['day'], ((64, 52, 128), (255, 160, 70)))
 
 
 class Scenes:
@@ -315,6 +317,20 @@ class Scenes:
         key = ('sky', name)
         if key not in self._cache:
             top, bot = SKIES[name]
+            img = Image.new('RGB', (1, H))
+            for yy in range(H):
+                img.putpixel((0, yy), mix(top, bot, min(1.0, yy / (H * 0.66))))
+            self._cache[key] = img.resize((W, H)).convert('RGBA')
+        return self._cache[key]
+
+    def _sky_at(self, f):
+        f = round(min(1.0, max(0.0, f)), 2)
+        key = ('skyf', f)
+        if key not in self._cache:
+            k = min(1, int(f * 2))
+            u = f * 2 - k
+            (t0, b0), (t1, b1) = SKY_PATH[k], SKY_PATH[k + 1]
+            top, bot = mix(t0, t1, u), mix(b0, b1, u)
             img = Image.new('RGB', (1, H))
             for yy in range(H):
                 img.putpixel((0, yy), mix(top, bot, min(1.0, yy / (H * 0.66))))
@@ -379,8 +395,11 @@ class Scenes:
         foot_y = foot_y or 0.69 * H
         wx = walker_x if walker_x is not None else 0.46 * W
         horizon = int(0.66 * H)
+        prog = p.get('sky_f') if not rain else None
+        if prog is not None:                      # the sky follows the day count, not the brief's sky
+            names = ['day' if prog < 0.6 else 'dusk']
         u = ease(lt / float(p.get('fade', 2.0))) if len(names) > 1 else 0.0
-        out.alpha_composite(self._sky(names[0]))
+        out.alpha_composite(self._sky(names[0]) if prog is None else self._sky_at(prog))
         if u > 0:
             s2 = self._sky(names[1]).copy()
             s2.putalpha(int(255 * u))
@@ -631,9 +650,12 @@ class Scenes:
     # ---------------------------------------------------------- split
     def split(self, out, t, lt, p):
         left = Image.new('RGBA', (W, H), (0, 0, 0, 255))
-        self.street(left, t, lt, {'mood': 'tired', 'rain': True}, walker_x=0.25 * W, hf=0.30 * H)
+        prog = 'sky_f' in p                       # sky by progress: day-1 morning against the day-100 sunset
+        self.street(left, t, lt, {'mood': 'tired', 'sky_f': 0.0} if prog else {'mood': 'tired', 'rain': True},
+                    walker_x=0.25 * W, hf=0.30 * H)
         right = Image.new('RGBA', (W, H), (0, 0, 0, 255))
-        self.street(right, t, lt, {'mood': 'strong', 'sky': 'dusk'}, walker_x=0.73 * W, hf=0.30 * H)
+        self.street(right, t, lt, {'mood': 'strong', 'sky_f': 1.0} if prog else {'mood': 'strong', 'sky': 'dusk'},
+                    walker_x=0.73 * W, hf=0.30 * H)
         g = ImageOps.grayscale(left.convert('RGB')).convert('RGBA')
         left = Image.blend(left, g, 0.55)
         u = ease(lt / 0.35)

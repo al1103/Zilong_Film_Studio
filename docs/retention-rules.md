@@ -176,10 +176,11 @@ rồi "lưu quy tắc này lại". Áp cho mọi thể loại, trên các quy t�
    kéo bình luận ("WHICH HEART / IS YOURS?").
 4. **Hình đẹp nhất có thể:** 3D khi chủ đề là cơ thể hay vật thể, camera luôn chuyển động có chủ đích, màu kể
    chuyện (xem [habit.md](habit.md)). Chữ không bao giờ chuyển động theo camera.
-5. **Tự đưa gợi ý nâng cấp trước mỗi lần duyệt (bắt buộc):** chủ repo 17/12: "vậy tại sao không gợi ý mấy cái
-   đó cho tôi đến khi tôi nói mới bảo". Mỗi lần gửi beat list, mô tả hình hay ảnh xem trước, kèm 3–5 gợi ý cụ thể
-   mà bản hiện tại chưa dùng (camera, hook, chuyển cảnh, âm thanh, màu, nhịp), mỗi gợi ý một dòng: được gì và
-   phải đánh đổi gì (thời gian render, độ dài). Ghi vào `<brief>.review.md` mục "Gợi ý nâng cấp".
+5. **Gợi ý nâng cấp mỗi video (bắt buộc):** chủ repo 17/12: "vậy tại sao không gợi ý mấy cái đó cho tôi đến khi
+   tôi nói mới bảo", rồi 18/12: "sau sẽ là 1 con gợi ý nâng cấp và con chính sẽ quyết định thay tôi đẩy config này
+   lên git ko đẩy video lên". Mỗi video chạy `tools/suggest-upgrades.mjs` (3–5 gợi ý chưa dùng, được gì và đánh đổi
+   gì, ghi vào `<brief>.review.md` mục "Gợi ý nâng cấp"); con chính tự chọn, làm, lưu config vào git, không đẩy video
+   (xem [habit.md](habit.md)).
 
 ## Ba loại kẹt view (mọi Short)
 

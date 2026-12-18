@@ -21,3 +21,8 @@ __pycache__/
 .cache/
 out/cache/
 out/*-comic/
+# Videos never go to git (repo owner 18/12): only config, code and docs.
+*.mp4
+*.mov
+*.webm
+*.mkv

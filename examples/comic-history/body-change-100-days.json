@@ -304,17 +304,10 @@
       {
         "text": "11 MINUTES. / WORTH IT.",
         "tone": "reward",
-        "scene": "street",
-        "sky": [
-          "dusk",
-          "day"
-        ],
-        "fade": 0.8,
-        "mood": "strong",
-        "zoom": 1.12,
-        "beats": 2,
-        "see": "The 3D walker upright and smiling on a street going from dusk to day, long stride, camera slowly pushing in.",
-        "cam": "push"
+        "scene": "split",
+        "cam": "push",
+        "zoom": 1.1,
+        "see": "Split screen, one camera: the hunched day-1 walker under a pale morning sky, the upright day-100 walker under a gold sunset, walking in step."
       },
       {
         "text": "WHICH HEART / IS YOURS?",

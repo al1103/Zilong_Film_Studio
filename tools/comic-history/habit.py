@@ -77,6 +77,9 @@ def lerp(a, b, u):
 
 
 # ------------------------------------------------------------------ plan
+UPGRADES = ('steps', 'countdown', 'spark', 'sky')   # the end split is a brief rule, checked in QA
+
+
 class Plan:
     def __init__(self, brief):
         h = brief['habit']
@@ -84,6 +87,11 @@ class Plan:
         self.session = float(h.get('session', 60))
         self.bpm = float(h.get('bpm', 140))
         self.beat = 60.0 / self.bpm
+        # The five upgrades the repo owner picked on 18/12 (docs/habit.md), on by default for
+        # 100-day videos; "habit": {"upgrades": {"steps": false, ...}} turns one off.
+        on = self.days >= 100
+        self.up = {k: on for k in UPGRADES}
+        self.up.update(h.get('upgrades', {}))
         self.shots = []
         t, day = 0.0, 1
         for k, s in enumerate(h['shots']):
@@ -217,7 +225,11 @@ def draw_hud(out, plan, s, t, report):
     else:
         a, b = s['clock_span']
         u = min(1.0, max(0.0, (t - a) / max(0.1, b - a)))
-        big, small, col = clock_text(u * plan.session), f'/ {clock_text(plan.session)}', WHITE
+        if plan.up['countdown']:                       # 11:00 down to 0:00, gold once the session is done
+            left = (1 - u) * plan.session
+            big, small, col = clock_text(left), 'LEFT', GOLD if left < 0.5 else WHITE
+        else:
+            big, small, col = clock_text(u * plan.session), f'/ {clock_text(plan.session)}', WHITE
     fb, fsm = font(BLACK, 84), font(BOLD, 36)
     bw = max(text_w(big, fb), text_w(small, fsm)) + 64
     x1 = 0.95 * W
@@ -496,7 +508,11 @@ def draw_set(out, s, t, lt, plan):
     else:
         if scene == 'xray':
             p.setdefault('labels', [])
+        if plan.up['sky'] and scene in ('street', 'feet', 'split'):
+            p['sky_f'] = min(1.0, max(0.0, (s['day'] - 1) / max(1, plan.days - 1)))
         SCENES.draw(layer, scene, t, lt, p)
+        if plan.up['spark'] and s.get('cam') == 'dive' and s['day'] >= plan.days:
+            sparks(layer, lt, s)
     z, fx, fy, at = camera_move(s, lt)
     if s['index'] and lt < 0.12:
         z *= 1.0 + 0.09 * (1 - ease(lt / 0.12))
@@ -555,6 +571,33 @@ def grade(layer, s, plan):
     rgb = np.clip(rgb * tint * expo, 0, 255)
     a[..., :3] = rgb
     layer.paste(Image.fromarray(a.astype(np.uint8), 'RGBA'))
+
+
+def sparks(layer, lt, s):
+    """Gold sparks rise from the feet into the chest on the day-100 dive (docs/habit.md):
+    the walk turns into what changes inside."""
+    ax, ay = (s.get('at') or [0.47, 0.5])
+    glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(glow)
+    rnd = random.Random(11)
+    pts = []
+    for i in range(44):
+        x0 = (ax + rnd.uniform(-0.10, 0.10)) * W
+        y0 = 0.69 * H + rnd.uniform(-0.01, 0.02) * H
+        sway = rnd.uniform(-0.06, 0.06) * W
+        u = (lt * rnd.uniform(1.0, 1.6) + i / 44) % 1.0
+        e = u * u * (3 - 2 * u)
+        x = x0 + (ax * W - x0) * e + sway * math.sin(math.pi * u)
+        y = y0 + (ay * H - y0) * e
+        a = math.sin(math.pi * u) * min(1.0, lt / 0.15)
+        r = 7 + 9 * (1 - u)
+        pts.append((x, y, r, a))
+        d.ellipse((x - 3 * r, y - 3 * r, x + 3 * r, y + 3 * r), fill=(255, 190, 60, int(150 * a)))
+    glow = glow.filter(ImageFilter.GaussianBlur(14))
+    d = ImageDraw.Draw(glow)
+    for x, y, r, a in pts:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 236, 150, int(255 * a)))
+    layer.alpha_composite(glow)
 
 
 def rewind_overlay(layer, lt):
@@ -657,6 +700,7 @@ def music(plan, path):
         return y / (np.abs(y).max() + 1e-9)
 
     hat_n, clap_n, air = noise_band(7000, 14000), noise_band(900, 5000), noise_band(400, 9000)
+    scuff_n, click_n = noise_band(500, 2400), noise_band(2200, 8000)
     out = np.zeros(N)
     bass_notes = [55.0, 55.0, 43.65, 43.65, 65.41, 65.41, 49.0, 49.0]   # A F C G, two bars each... per beat pairs
     chords = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7)]
@@ -719,6 +763,22 @@ def music(plan, path):
                 for dd, gg in ((0.0, 1.0), (0.14 + 0.04 * f, 0.55 + 0.2 * f)):
                     ph = 2 * np.pi * np.cumsum(46 + 30 * np.exp(-np.maximum(0, t - (w + dd)) / 0.04)) / SR
                     out += gain * gg * np.sin(ph) * env(w + dd, 0.003, 0.10 + 0.06 * f)
+    # Footsteps by day (docs/habit.md): on every beat while the walker walks; day 1 a dragging
+    # scuff a little behind the beat, day 100 a crisp heel click with a low thud right on it.
+    if plan.up['steps']:
+        for s in plan.shots:
+            if s.get('scene', 'street') not in ('street', 'feet', 'split') or s.get('walk') is False:
+                continue
+            f = min(1.0, max(0.0, (s['day'] - 1) / max(1, plan.days - 1)))
+            near = 1.5 if s.get('scene') == 'feet' else 1.0
+            for kk in range(int(np.ceil(s['t'] / beat - 1e-6)), int(s['t_end'] / beat - 1e-6) + 1):
+                w = kk * beat + 0.035 * (1 - f)
+                if w >= s['t_end']:
+                    continue
+                out += near * 0.11 * (1 - f) * scuff_n * env(w, 0.012, 0.10)
+                out += near * 0.10 * f * click_n * env(w, 0.001, 0.022)
+                ph = 2 * np.pi * np.cumsum(85 + 40 * np.exp(-np.maximum(0, t - w) / 0.02)) / SR
+                out += near * (0.06 + 0.12 * f) * np.sin(ph) * env(w, 0.002, 0.05)
     low = next((s['index'] for s in plan.shots if s['day'] < plan.days), 0)   # skip an opening on the result
     last = [s for s in plan.shots[low:] if s['day'] >= plan.days]
     if last:                                                # a riser into the final day

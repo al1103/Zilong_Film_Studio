@@ -595,7 +595,11 @@ export function checkLook(script, rules = rulesFor(genreOf(script))) {
     if (shots.length > 2 && (a.scene !== z.scene || (a.set || '') !== (z.set || ''))) {
       issues.push(`Loop: end on the same scene as shot 1 (${a.scene}${a.set ? ` ${a.set}` : ''}), so the Short repeats without a seam.`);
     }
-    if (shots.length > 2 && !/\?/.test(String(z.text))) issues.push(`Loop: the last shot asks the viewer something ("DAY 1 / OR DAY 100?"), so they answer in the comments.`);
+    if (shots.length > 2 && !/\?/.test(String(z.text))) issues.push(`Loop: the last shot asks the viewer something ("WHICH HEART / IS YOURS?"), so they answer in the comments.`);
+    const tail = shots.slice(-5, -1);
+    if (shots.length > 6 && script?.habit?.upgrades?.split !== false && !tail.some((shot) => shot.scene === 'split')) {
+      issues.push('Ending: put a "split" shot (day 1 beside day 100, one camera) in the 4 shots before the last, so the change is seen side by side (repo owner 18/12).');
+    }
   }
   return issues;
 }
