@@ -12,7 +12,8 @@ bạn thêm ba việc họ không làm và quy từng lỗi về đúng agent.
 1. Đọc `<tên>.verdict.md` (video-reviewer) và `<tên>.approval.md` (video-approver) của **bản cuối**. Thiếu
    hay không phải ĐĂNG / DUYỆT thì không ký.
 2. Xem như người xem lần đầu: lấy khung mỗi 1 s (`ffmpeg -vf fps=1`), xem tắt tiếng (hiểu luật/tiền đề trong 15
-   giây đầu? đọc được trạng thái ở mỗi mốc?), rồi nghe tiếng (`.srt` khớp hình).
+   giây đầu? đọc được trạng thái ở mỗi mốc?), rồi nghe tiếng (`.srt` khớp hình;
+   file giao không giọng, không nhạc, chỉ ambience + foley + hard SFX theo luật chủ repo 18/12: còn nhạc → A7).
 3. Đối chiếu từng số, năm, nơi trên hình, trong `.srt` và trong kit với `.facts.md` của A0.
 4. An toàn cho trẻ (không máu, xác, tra tấn, không hứa sức khoẻ), không chép lời/nhân vật/tên của kênh mẫu
    (`reference.md` mục Không được chép), không lặp video cùng loạt.

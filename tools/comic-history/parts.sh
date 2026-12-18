@@ -37,7 +37,9 @@ for key in tease opener; do
   python3 tools/comic-history/render.py "$W/narrated.json" "$W/chunks.json" "$W/region.json" "$W" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
   python3 tools/comic-history/audio.py "$W/timeline.json" "$TRACK" "$W/mix-raw.wav"
   bash tools/comic-history/loudness.sh "$W/mix-raw.wav" "$W/mix.wav" -14
-  python3 tools/comic-history/audio.py --no-voice "$W/timeline.json" "$TRACK" "$W/bed-raw.wav"
+  DELIVER_FLAGS=(--no-voice)                    # the delivered cut: delivery.audio (owner 18/12)
+  [ "$(node tools/quality-config.mjs delivery.music)" = true ] || DELIVER_FLAGS+=(--no-music)
+  python3 tools/comic-history/audio.py "${DELIVER_FLAGS[@]}" "$W/timeline.json" "$TRACK" "$W/bed-raw.wav"
   bash tools/comic-history/loudness.sh "$W/bed-raw.wav" "$W/bed.wav" -20
   AUDIO="$W/mix.wav" STYLE=comic-history GRADE_PRESET=${GRADE_PRESET:-medium} bash grade.sh "$W/frames/frame-%05d.png" "$W/clip.mp4"
   ffmpeg -v error -y -i "$W/clip.mp4" -i "$W/bed.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$W/clip-no-voice.mp4"

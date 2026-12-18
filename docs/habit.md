@@ -17,8 +17,10 @@ WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker \
 `tools/qa-video.mjs --genre habit`. Khoảng 1,5 phút cho 21 giây trên 4 CPU.
 Không có `WALKER_SHEETS` thì dùng nhân vật vẽ bằng code (figure.py).
 
-Không có giọng đọc: file mp4 chỉ có nhạc và tiếng động, file .srt có đúng các chữ trên màn hình
-nếu muốn thu giọng sau.
+Không có giọng đọc và không nhạc (chủ repo 18/12: "chỉ có âm thanh Ambience, Foley, Hard SFX và srt"): file mp4 chỉ có
+ambience (gió phố, tiếng trong cơ thể, phòng), foley (bước chân, hơi thở, tim) và hard SFX (`sfx.wav` của `habit.py`);
+nhạc theo `habit.sound` vẫn làm nhưng chỉ nằm ở `music-stem.wav` trong thư mục work (`DELIVER_MUSIC=1` đưa lại).
+File .srt có đúng các chữ trên màn hình để chủ repo tự thu giọng sau.
 
 ## Nhạc khác nhau mỗi video (chính sách YouTube, 18/12)
 

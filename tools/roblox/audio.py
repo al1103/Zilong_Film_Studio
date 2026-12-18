@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""audio.py SPEC OUT.wav — music and sound effects for a Roblox-style Short, made in code.
+"""audio.py SPEC OUT.wav [--no-music] [--music-stem=PATH] — music and sound effects for a
+Roblox-style Short, made in code. --no-music (the delivered file) keeps only ambience, foley
+and hard SFX; --music-stem=PATH writes the music alone.
 
 No voice (the owner records their own from the .srt). A 150 BPM minor-key pulse that ducks
 and goes muffled in the slow-motion shot, footsteps in the run shot, and the spec's `sfx`
@@ -132,7 +134,10 @@ def heartbeat():
 SFX = {'hit': hit, 'whoosh': whoosh, 'thud': thud, 'crumble': crumble, 'ding': bell, 'drop': drop}
 
 
-def make(spec):
+def make(spec, with_music=True, stem=None):
+    """The mix. with_music=False (the delivered file, owner 18/12: delivery.audio in
+    opuscraft.config.json) leaves the bass line, drums and riser out and lays a wind ambience
+    under the foley and hard SFX instead; stem, when given, gets the music alone."""
     total = spec['shots'][-1]['end']
     n = int(total * SR)
     music = np.zeros(n)
@@ -151,12 +156,17 @@ def make(spec):
     t = np.arange(n) / SR
     rise = np.clip((t - 0.9) / 2.7, 0, 1) * (t < 3.6)
     music += np.sin(2 * np.pi * np.cumsum(220 + 660 * rise) / SR) * rise ** 2 * 0.12
-    # slow motion: muffle and duck the music, add a heartbeat
+    # slow motion: muffle and duck the music (or the wind), add a heartbeat
     slow = next((s for s in spec['shots'] if s['camera'] == 'low'), None)
-    mix = music.copy()
-    if slow:
+    if stem:
+        write(stem, music / (np.max(np.abs(music)) + 1e-9) * 0.9)
+    if with_music:
+        mix = music.copy()
+    else:                                     # ambience: wind across the obby, a little stronger mid-jump
+        mix = lowpass(np.random.default_rng(11).standard_normal(n), 900) * (0.10 + 0.08 * rise)
+    if slow:                                  # the music (or the wind) goes muffled in slow motion
         i0, i1 = int(slow['start'] * SR), int(slow['end'] * SR)
-        mix[i0:i1] = lowpass(music[i0:i1], 380) * 0.8
+        mix[i0:i1] = lowpass((music if with_music else mix)[i0:i1], 380 if with_music else 300) * 0.8
         add(mix, slow['start'] + 0.15, heartbeat(), 0.9)
         add(mix, slow['start'] + 0.7, heartbeat(), 0.9)
     # footsteps in the run shot (two per stride, matching the run cycle of obby_short.py)
@@ -188,6 +198,9 @@ def write(path, x):
 
 
 if __name__ == '__main__':
-    spec = json.load(open(sys.argv[1]))
-    write(sys.argv[2], make(spec))
+    flags = [a for a in sys.argv[1:] if a.startswith('--')]
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    spec = json.load(open(args[0]))
+    stem = next((a.split('=', 1)[1] for a in flags if a.startswith('--music-stem=')), None)
+    write(args[1], make(spec, with_music='--no-music' not in flags, stem=stem))
     print(f'[audio] {sys.argv[2]}')

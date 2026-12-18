@@ -40,6 +40,20 @@ function tempo(value, name) {
   return n;
 }
 
+const AUDIO_LAYERS = ['ambience', 'foley', 'sfx', 'music'];
+
+function deliveryConfig(d = {}, env = {}) {
+  const audio = (d.audio ?? ['ambience', 'foley', 'sfx', 'music']).map((layer) => oneOf(layer, AUDIO_LAYERS, 'delivery.audio'));
+  const forced = env.DELIVER_MUSIC === '1' ? true : env.DELIVER_MUSIC === '0' ? false : undefined;
+  const music = forced ?? audio.includes('music');
+  return {
+    voice: d.voice === true,
+    audio: music ? [...new Set([...audio, 'music'])] : audio.filter((layer) => layer !== 'music'),
+    music,
+    musicStem: d.musicStem !== false,
+  };
+}
+
 export function loadQualityConfig({ env = process.env, file } = {}) {
   const config = file || JSON.parse(fs.readFileSync(env.OPUSCRAFT_CONFIG || DEFAULT_CONFIG_PATH, 'utf8'));
   const scenes = config.scenes || {};
@@ -67,6 +81,11 @@ export function loadQualityConfig({ env = process.env, file } = {}) {
       shortTempo: tempo(pick('OPUSCRAFT_FLITE_TEMPO', config.narration?.shortTempo ?? 1.23), 'narration.shortTempo (OPUSCRAFT_FLITE_TEMPO)'),
       longTempo: tempo(pick('OPUSCRAFT_FLITE_TEMPO', config.narration?.longTempo ?? 1.06), 'narration.longTempo (OPUSCRAFT_FLITE_TEMPO)'),
     },
+    // What goes into the delivered file (owner 18/12: "1 bản video không có tiếng chỉ có âm thanh
+    // Ambience, Foley, Hard SFX và srt, tôi tự lồng tiếng sau"): no voice, no music, only these layers,
+    // plus the .srt. DELIVER_MUSIC=1 or 0 puts the music back or keeps it out for one run. musicStem
+    // keeps the score as its own WAV in the work folder, never in the delivered file.
+    delivery: deliveryConfig(config.delivery, env),
     qa: {
       minScore: Number(pick('OPUSCRAFT_QA_MIN', config.qa?.minScore ?? 8)),
       brightness: { default: [35, 90], 'comic-history': [120, 190], ...(config.qa?.brightness || {}) },
@@ -83,7 +102,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     } else {
       const value = key.split('.').reduce((node, part) => (node == null ? undefined : node[part]), settings);
       if (value === undefined) throw new Error(`Unknown setting ${key}`);
-      console.log(Array.isArray(value) ? value.join('x') : String(value));
+      console.log(Array.isArray(value) ? value.join(typeof value[0] === 'number' ? 'x' : ',') : String(value));
     }
   } catch (error) {
     console.error(error.message);
