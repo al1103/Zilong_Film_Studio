@@ -279,7 +279,7 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -90,
+            "az": -104,
             "move": "pull"
           },
           "crowd": {
@@ -287,7 +287,7 @@
             "grid": "desks",
             "do": "think",
             "face": "happy",
-            "seed": 2,
+            "seed": 87,
             "kids": true
           }
         }
@@ -814,7 +814,7 @@
           "cam": {
             "on": "bus",
             "size": "mid",
-            "az": 75,
+            "az": 61,
             "move": "drift"
           },
           "props": {

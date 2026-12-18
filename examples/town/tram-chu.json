@@ -224,7 +224,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -60,
+            "az": -80,
             "move": "shake"
           },
           "props": {

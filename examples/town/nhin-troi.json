@@ -494,7 +494,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -60,
+            "az": -42,
             "move": "shake"
           },
           "light": "night",

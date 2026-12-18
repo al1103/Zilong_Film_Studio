@@ -77,7 +77,7 @@
         "at": "board",
         "off": [
           -8.4,
-          -2.0
+          -2
         ],
         "color": [
           0.98,
@@ -99,7 +99,8 @@
           0.5,
           0.32
         ],
-        "text": "BƯU ĐIỆN"
+        "text": "BƯU ĐIỆN",
+        "scale": 1.6
       },
       {
         "id": "quay",
@@ -151,7 +152,7 @@
         "at": "square",
         "off": [
           0,
-          -3.2
+          -9
         ],
         "color": [
           0.98,
@@ -164,7 +165,8 @@
           0.3,
           0.7
         ],
-        "hidden": true
+        "hidden": true,
+        "scale": 2.5
       }
     ]
   },
@@ -175,12 +177,17 @@
       "shots": [
         {
           "id": "hook",
-          "see": "Trước bưu điện nắng: hòm thư vàng to, băng rôn xanh BƯU ĐIỆN, một hàng người xếp hàng trước quầy gỗ",
+          "see": "Trước bưu điện nắng: bà Sáu sau quầy gỗ dưới băng rôn xanh BƯU ĐIỆN, hòm thư vàng to bên phải, một hàng người cầm thư xếp hàng",
           "cam": {
-            "on": "hom-thu",
+            "on": [
+              -24.6,
+              12.4
+            ],
             "size": "mid",
-            "az": -100,
-            "move": "push"
+            "az": -95,
+            "move": "push",
+            "h": 3.8,
+            "aimz": 3.2
           },
           "actors": [
             {
@@ -222,13 +229,13 @@
             }
           ],
           "crowd": {
-            "n": 6,
+            "n": 3,
             "place": "board",
             "box": [
-              -19,
-              -6.4,
-              -6,
-              -4.4
+              -15.5,
+              -9,
+              -14.3,
+              -2
             ],
             "do": "hold",
             "look": "quay",
@@ -297,7 +304,7 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -90,
+            "az": -76,
             "move": "pull"
           },
           "crowd": {
@@ -305,7 +312,7 @@
             "grid": "desks",
             "do": "think",
             "face": "happy",
-            "seed": 2,
+            "seed": 73,
             "kids": true
           }
         }
@@ -418,11 +425,38 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -60,
+            "az": -46,
             "move": "shake"
           },
           "props": {
             "loa_wave": true
+          }
+        },
+        {
+          "see": "Người trên quảng trường dưới cột loa bịt tai, mặt hoảng",
+          "cam": {
+            "on": [
+              12,
+              7
+            ],
+            "size": "mid",
+            "az": -100,
+            "move": "drift",
+            "h": 5,
+            "aimz": 4
+          },
+          "crowd": {
+            "n": 6,
+            "place": "loa",
+            "box": [
+              -6,
+              -6,
+              4,
+              -1
+            ],
+            "do": "cover",
+            "face": "shock",
+            "seed": 12
           }
         }
       ]
@@ -529,7 +563,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -80,
+            "az": -66,
             "move": "shake"
           },
           "props": {
@@ -712,7 +746,7 @@
               ],
               "yaw": -100,
               "do": "hold",
-              "face": "calm"
+              "face": "sleepy"
             }
           ],
           "props": {
@@ -741,6 +775,15 @@
               "at": 0.3
             }
           ]
+        },
+        {
+          "see": "Cận hòm thư vàng to trước bưu điện, khe thư sáng",
+          "cam": {
+            "on": "hom-thu",
+            "size": "close",
+            "az": -110,
+            "move": "push"
+          }
         }
       ]
     },
@@ -801,21 +844,24 @@
       "text": "Loa đọc to. Cả trường *chạy ùa* tới tiệm.",
       "shots": [
         {
-          "see": "Học sinh chạy ào qua phố về phía tiệm tạp hoá, mặt hớn hở",
+          "see": "Học sinh hớn hở chạy ùa qua phố về phía tiệm tạp hoá",
           "cam": {
-            "on": "shop",
+            "on": [
+              12,
+              10
+            ],
             "size": "mid",
-            "az": -60,
+            "az": 10,
             "move": "pull"
           },
           "crowd": {
             "n": 10,
             "place": "shop",
             "box": [
-              -14,
-              -9,
-              -2,
-              -4
+              -18,
+              -7,
+              -8,
+              1
             ],
             "do": "run",
             "look": "shop",
@@ -874,14 +920,14 @@
       "text": "Tối đó, tôi ghé qua *bưu điện*.",
       "shots": [
         {
-          "see": "Đêm, quầy bưu điện còn sáng đèn, bà Sáu ngồi một mình sau quầy",
+          "see": "Chạng vạng, quầy bưu điện còn sáng đèn, bà Sáu ngồi một mình sau quầy",
           "cam": {
             "on": "quay",
             "size": "mid",
             "az": -100,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "sau",
@@ -914,7 +960,7 @@
               "at": "board",
               "off": [
                 -13,
-                0.4
+                1.8
               ],
               "yaw": -90,
               "do": "sit",
@@ -932,11 +978,11 @@
           "see": "Cận bà Sáu nhắm mắt, cầm lá thư sát ngực, đèn ấm",
           "cam": {
             "on": "sau",
-            "size": "xclose",
+            "size": "close",
             "az": -90,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "sau",
@@ -973,7 +1019,7 @@
               ],
               "yaw": -90,
               "do": "hold",
-              "face": "calm"
+              "face": "sleepy"
             }
           ],
           "props": {
@@ -996,7 +1042,7 @@
             "az": -60,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "sau",
@@ -1056,7 +1102,7 @@
             "az": -100,
             "move": "drift"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "sau",
@@ -1116,7 +1162,7 @@
             "az": -80,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "sau",
@@ -1220,7 +1266,7 @@
             "az": -70,
             "move": "push"
           },
-          "light": "night",
+          "light": "dusk",
           "actors": [
             {
               "id": "bac-lam",
@@ -1232,6 +1278,55 @@
               "yaw": -70,
               "do": "shout",
               "face": "calm"
+            }
+          ]
+        },
+        {
+          "see": "Chạng vạng, bà Sáu sau quầy gật gù lắng nghe tiếng loa, mỉm cười",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": -110,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": {
+                "shirt": [
+                  0.55,
+                  0.42,
+                  0.32
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "skin": [
+                  0.92,
+                  0.74,
+                  0.6
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "bun",
+                  "glasses"
+                ]
+              },
+              "at": "board",
+              "off": [
+                -13,
+                1.8
+              ],
+              "yaw": -110,
+              "do": "nod",
+              "face": "happy"
             }
           ]
         }
@@ -1279,17 +1374,22 @@
         {
           "see": "Sáng, nhìn từ trên cao: giữa quảng trường dựng tấm băng rôn trắng chữ xanh to CẢM ƠN BÀ SÁU, mọi người đứng thành vòng quanh vỗ tay",
           "cam": {
-            "on": "thu-to",
-            "size": "wide",
-            "az": -90,
-            "move": "push"
+            "on": [
+              0,
+              -7
+            ],
+            "size": "mid",
+            "az": -80,
+            "move": "push",
+            "h": 20,
+            "aimz": 2
           },
           "crowd": {
             "n": 18,
             "place": "square",
             "r": [
-              9,
-              16
+              7,
+              13
             ],
             "do": "clap",
             "look": "thu-to",
@@ -1309,12 +1409,13 @@
       "text": "Bà Sáu nheo mắt, rồi tự đọc *thành tiếng*.",
       "shots": [
         {
-          "see": "Bà Sáu đứng trước băng rôn, ngẩng đầu nheo mắt đọc, Bi đứng cạnh",
+          "see": "Qua vai bà Sáu: băng rôn trắng khổng lồ chữ xanh CẢM ƠN BÀ SÁU giữa quảng trường, bà ngẩng đầu đọc, Bi đứng cạnh",
           "cam": {
             "on": "sau",
-            "size": "mid",
-            "az": -90,
-            "move": "push"
+            "size": "ots",
+            "az": -100,
+            "move": "push",
+            "aimz": 7
           },
           "actors": [
             {
@@ -1348,9 +1449,9 @@
               "at": "square",
               "off": [
                 -1.4,
-                -6.6
+                -15
               ],
-              "yaw": -90,
+              "yaw": 90,
               "do": "look-up",
               "face": "calm"
             },
@@ -1359,9 +1460,9 @@
               "at": "square",
               "off": [
                 1.6,
-                -6.6
+                -15
               ],
-              "yaw": -90,
+              "yaw": 90,
               "do": "stand",
               "face": "happy"
             }
@@ -1418,7 +1519,7 @@
               "at": "square",
               "off": [
                 -1.4,
-                -6.6
+                -15
               ],
               "yaw": -90,
               "do": "stand",
@@ -1434,10 +1535,15 @@
         {
           "see": "Cả quảng trường vỗ tay quanh bà Sáu, băng rôn CẢM ƠN BÀ SÁU phía sau",
           "cam": {
-            "on": "square",
-            "size": "wide",
+            "on": [
+              -0.5,
+              -12
+            ],
+            "size": "mid",
             "az": -100,
-            "move": "pull"
+            "move": "pull",
+            "h": 16,
+            "aimz": 2
           },
           "actors": [
             {
@@ -1471,7 +1577,7 @@
               "at": "square",
               "off": [
                 -1.4,
-                -6.6
+                -15
               ],
               "yaw": -90,
               "do": "laugh",
@@ -1482,7 +1588,7 @@
               "at": "square",
               "off": [
                 1.6,
-                -6.6
+                -15
               ],
               "yaw": -90,
               "do": "clap",
@@ -1491,10 +1597,13 @@
           ],
           "crowd": {
             "n": 20,
-            "place": "square",
+            "place": [
+              -0.5,
+              -15
+            ],
             "r": [
-              10,
-              17
+              3.5,
+              9
             ],
             "do": "clap",
             "look": "sau",
@@ -1560,12 +1669,17 @@
       "shots": [
         {
           "id": "loop",
-          "see": "Trước bưu điện giống khung đầu, nắng: hàng người xếp hàng trước quầy gỗ, bà Sáu cười sau quầy",
+          "see": "Trước bưu điện giống khung đầu, nắng: bà Sáu vẫy tay cười sau quầy, băng rôn BƯU ĐIỆN, hòm thư vàng, hàng người xếp hàng",
           "cam": {
-            "on": "hom-thu",
+            "on": [
+              -24.6,
+              12.4
+            ],
             "size": "mid",
-            "az": -100,
-            "move": "push"
+            "az": -95,
+            "move": "push",
+            "h": 3.8,
+            "aimz": 3.2
           },
           "actors": [
             {
@@ -1607,13 +1721,13 @@
             }
           ],
           "crowd": {
-            "n": 6,
+            "n": 3,
             "place": "board",
             "box": [
-              -19,
-              -6.4,
-              -6,
-              -4.4
+              -15.5,
+              -9,
+              -14.3,
+              -2
             ],
             "do": "hold",
             "look": "quay",

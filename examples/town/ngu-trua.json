@@ -304,7 +304,7 @@
           "cam": {
             "on": "meo",
             "size": "close",
-            "az": -90,
+            "az": -114,
             "move": "push"
           },
           "props": {

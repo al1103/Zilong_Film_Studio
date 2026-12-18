@@ -233,7 +233,7 @@
           "cam": {
             "on": "ong-pho",
             "size": "mid",
-            "az": -70,
+            "az": -84,
             "move": "drift"
           },
           "actors": [
@@ -262,7 +262,7 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -90,
+            "az": -104,
             "move": "pull"
           },
           "crowd": {
@@ -270,7 +270,7 @@
             "grid": "desks",
             "do": "think",
             "face": "calm",
-            "seed": 2,
+            "seed": 43,
             "kids": true
           }
         }
@@ -376,7 +376,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -60,
+            "az": -74,
             "move": "shake"
           },
           "props": {

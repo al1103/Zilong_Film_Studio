@@ -164,6 +164,90 @@
         "z": 3.0,
         "scale": 1.4,
         "hidden": true
+      },
+      {
+        "id": "ca-chua",
+        "kind": "ball",
+        "at": "shop",
+        "off": [
+          3,
+          -5.5
+        ],
+        "color": [
+          0.9,
+          0.12,
+          0.1
+        ],
+        "scale": 4.5,
+        "hidden": true
+      },
+      {
+        "id": "noi-1",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          3.9,
+          5.6
+        ],
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160
+      },
+      {
+        "id": "noi-2",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          3.9,
+          5.6
+        ],
+        "z": 1.1,
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160
+      },
+      {
+        "id": "noi-3",
+        "kind": "crate",
+        "at": "steps",
+        "off": [
+          2.4,
+          6.1
+        ],
+        "color": [
+          0.98,
+          0.9,
+          0.95
+        ],
+        "text": "NÔI",
+        "textColor": [
+          0.9,
+          0.2,
+          0.4
+        ],
+        "hidden": true,
+        "yaw": 160,
+        "scale": 0.7
       }
     ]
   },
@@ -326,7 +410,7 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -90,
+            "az": -66,
             "move": "pull"
           },
           "crowd": {
@@ -334,7 +418,7 @@
             "grid": "desks",
             "do": "think",
             "face": "happy",
-            "seed": 2,
+            "seed": 80,
             "kids": true
           }
         }
@@ -356,18 +440,24 @@
             "n": 6,
             "place": "shop",
             "box": [
-              -14,
-              -10,
-              -4,
-              -6
+              -11,
+              -5,
+              1,
+              0
             ],
             "do": "freeze",
-            "look": "shop",
+            "look": "ca-chua",
             "face": "shock",
             "seed": 3
           },
           "props": {
-            "spill": true
+            "spill": true,
+            "show": [
+              "ca-chua"
+            ],
+            "anim": {
+              "ca-chua": "roll"
+            }
           }
         }
       ]
@@ -413,7 +503,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -60,
+            "az": -36,
             "move": "shake"
           },
           "props": {
@@ -573,10 +663,10 @@
             "n": 10,
             "place": "gate",
             "box": [
-              -30,
+              -20,
+              2.5,
               -10,
-              -22,
-              10
+              9
             ],
             "do": "freeze",
             "look": "bi",
@@ -697,7 +787,7 @@
           "see": "Cận bác Lâm và cô Tư ôm hộp quà trước ngực, cười toe",
           "cam": {
             "on": "bac-lam",
-            "size": "close",
+            "size": "mid",
             "az": 190,
             "move": "push"
           },
@@ -837,7 +927,10 @@
         {
           "see": "Cô Tư đội nón lá đứng cạnh thùng gỗ ghi BÓNG ĐỎ, tay đặt lên nắp, nháy mắt",
           "cam": {
-            "on": "thung",
+            "on": [
+              24.6,
+              8.6
+            ],
             "size": "close",
             "az": -90,
             "move": "push"
@@ -868,7 +961,8 @@
             "on": "thung",
             "size": "mid",
             "az": -70,
-            "move": "crane-up"
+            "move": "push",
+            "aimz": 4.5
           },
           "actors": [
             {
@@ -910,16 +1004,18 @@
             "on": "shop",
             "size": "mid",
             "az": -70,
-            "move": "push"
+            "move": "push",
+            "h": 10,
+            "aimz": 2
           },
           "crowd": {
             "n": 12,
             "place": "shop",
             "box": [
-              -16,
-              -11,
-              6,
-              -6
+              -10,
+              -6,
+              8,
+              -2.5
             ],
             "do": "carry",
             "look": "shop",
@@ -1179,7 +1275,7 @@
           "cam": {
             "on": "bac-lam",
             "size": "mid",
-            "az": -30,
+            "az": -100,
             "move": "push"
           },
           "light": "night",
@@ -1191,8 +1287,8 @@
                 2.6,
                 -2.0
               ],
-              "yaw": -40,
-              "do": "think",
+              "yaw": -60,
+              "do": "nod",
               "face": "shock"
             },
             {
@@ -1202,7 +1298,7 @@
                 4.4,
                 -3.6
               ],
-              "yaw": -30,
+              "yaw": -120,
               "do": "hold",
               "face": "calm"
             }
@@ -1278,7 +1374,7 @@
               ],
               "yaw": -50,
               "do": "phone",
-              "face": "cry"
+              "face": "happy"
             }
           ],
           "props": {
@@ -1294,12 +1390,14 @@
       "text": "Quả bóng đỏ, là mẹ *báo tin* cho cả phố.",
       "shots": [
         {
-          "see": "Bi giơ cao quả bóng đỏ, cười rạng rỡ, bác Lâm đứng cạnh đặt tay lên vai Bi, mắt rưng rưng, đèn đêm ấm",
+          "see": "Bi giơ cao quả bóng đỏ, cười rạng rỡ, bác Lâm đứng cạnh gật đầu, mắt rưng rưng, đèn đêm ấm",
           "cam": {
             "on": "bi",
             "size": "mid",
-            "az": -40,
-            "move": "push"
+            "az": -100,
+            "move": "push",
+            "h": 4.6,
+            "aimz": 3.8
           },
           "light": "night",
           "actors": [
@@ -1310,7 +1408,7 @@
                 4.4,
                 -3.6
               ],
-              "yaw": -40,
+              "yaw": -100,
               "do": "hold-high",
               "face": "happy"
             },
@@ -1318,11 +1416,11 @@
               "id": "bac-lam",
               "at": "board",
               "off": [
-                3.0,
-                -2.4
+                2.3,
+                -3.3
               ],
-              "yaw": -60,
-              "do": "hand-shoulder",
+              "yaw": -80,
+              "do": "nod",
               "face": "cry"
             }
           ],
@@ -1383,7 +1481,9 @@
             "on": "bong-do",
             "size": "mid",
             "az": 80,
-            "move": "push"
+            "move": "push",
+            "h": 7,
+            "aimz": 2
           },
           "actors": [
             {
@@ -1413,10 +1513,10 @@
             "n": 9,
             "place": "steps",
             "box": [
-              -9,
-              4.0,
-              9,
-              8
+              5,
+              -0.5,
+              10,
+              3
             ],
             "do": "carry",
             "look": "bi",
@@ -1436,7 +1536,7 @@
       "text": "Bác Lâm ôm tới *mười cái nôi*, cô Tư lấy lại một cái.",
       "shots": [
         {
-          "see": "Bác Lâm ôm hộp quà to cười hớn hở, cô Tư đứng cạnh giật một hộp, cả hai cười",
+          "see": "Bác Lâm cười hớn hở cạnh chồng thùng NÔI to, cô Tư đứng cạnh cầm lại một thùng, cả hai cười",
           "cam": {
             "on": "bac-lam",
             "size": "mid",
@@ -1452,7 +1552,7 @@
                 4.4
               ],
               "yaw": 70,
-              "do": "carry",
+              "do": "laugh",
               "face": "happy"
             },
             {
@@ -1463,10 +1563,19 @@
                 4.6
               ],
               "yaw": 110,
-              "do": "laugh",
+              "do": "hold",
               "face": "happy"
             }
-          ]
+          ],
+          "props": {
+            "show": [
+              "noi-1",
+              "noi-2"
+            ],
+            "hold": {
+              "co-tu": "noi-3"
+            }
+          }
         }
       ]
     },

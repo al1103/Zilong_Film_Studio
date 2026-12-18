@@ -224,7 +224,7 @@
           "cam": {
             "on": "school",
             "size": "mid",
-            "az": -90,
+            "az": -114,
             "move": "pull"
           },
           "crowd": {
@@ -232,7 +232,7 @@
             "grid": "desks",
             "do": "think",
             "face": "calm",
-            "seed": 2,
+            "seed": 9,
             "kids": true
           }
         }
@@ -247,7 +247,7 @@
           "cam": {
             "on": "ong-pho",
             "size": "mid",
-            "az": -70,
+            "az": -94,
             "move": "drift"
           },
           "actors": [
@@ -291,7 +291,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -60,
+            "az": -84,
             "move": "shake"
           },
           "props": {
@@ -420,7 +420,7 @@
           "cam": {
             "on": "dong-ho",
             "size": "close",
-            "az": -90,
+            "az": -114,
             "move": "push"
           },
           "props": {
@@ -510,7 +510,7 @@
           "cam": {
             "on": "loa",
             "size": "close",
-            "az": -80,
+            "az": -104,
             "move": "shake"
           },
           "props": {
@@ -625,7 +625,7 @@
           "cam": {
             "on": "bus",
             "size": "mid",
-            "az": 75,
+            "az": 51,
             "move": "drift"
           },
           "props": {
@@ -1125,7 +1125,7 @@
           "cam": {
             "on": "dong-ho",
             "size": "close",
-            "az": -90,
+            "az": -114,
             "move": "push"
           },
           "props": {

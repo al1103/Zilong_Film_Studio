@@ -607,7 +607,7 @@
           "cam": {
             "on": "bus",
             "size": "mid",
-            "az": 75,
+            "az": 61,
             "move": "drift"
           },
           "props": {
