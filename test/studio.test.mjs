@@ -69,7 +69,7 @@ test('báo cáo cổng phải đủ 3 dòng', () => {
   assert.throws(() => recordGate(s, 'A1', 'pass', { done: 'x' }), /3 dòng/);
 });
 
-test('trượt thì trả về đúng agent, mở lại các agent sau nó, quá 3 vòng thì hỏi chủ repo', () => {
+test('trượt thì trả về đúng agent, mở lại các agent sau nó, quá 3 vòng thì đạo diễn tự quyết', () => {
   const s = intake({ genre: 'habit' });
   for (const a of ORDER) recordGate(s, a, 'pass', report);
   recordGate(s, 'A10', 'fail', { ...report, to: 'A5' });
@@ -81,8 +81,17 @@ test('trượt thì trả về đúng agent, mở lại các agent sau nó, quá
   recordGate(s, 'A5', 'fail', report);
   assert.equal(s.needsOwner, null);
   recordGate(s, 'A5', 'fail', report);
+  assert.equal(s.needsOwner, null);
+  assert.match(s.directorDecides, /3 vòng/);
+  assert.match(renderMarkdown(s), /Đạo diễn tự quyết/);
+  assert.doesNotMatch(renderMarkdown(s), /Cần chủ repo quyết/);
+});
+
+test('afterMaxRounds "owner" vẫn dừng hỏi chủ repo khi cấu hình đặt thế', () => {
+  const s = intake({ genre: 'habit' });
+  for (const a of ORDER) recordGate(s, a, 'pass', report);
+  for (let i = 0; i < 3; i += 1) recordGate(s, 'A5', 'fail', report, undefined, { maxFixRounds: 3, afterMaxRounds: 'owner' });
   assert.match(s.needsOwner, /3 vòng/);
-  assert.match(renderMarkdown(s), /Cần chủ repo quyết/);
 });
 
 test('hồ sơ chưa có khuôn dựng thì cần chủ repo quyết ngay từ đầu', () => {

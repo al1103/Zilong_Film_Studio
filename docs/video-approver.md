@@ -25,7 +25,7 @@ Mặc định là TỪ CHỐI: chỉ duyệt khi mọi cổng qua và nó tự t
 ```
 bản xem trước ──► video-reviewer (bảng chấm) ──► video-approver ──► approval.md
                         ▲                               │
-                        └──── sửa theo danh sách ◄── TỪ CHỐI (tối đa 3 vòng, rồi hỏi chủ repo)
+                        └──── sửa theo danh sách ◄── TỪ CHỐI (tối đa 3 vòng, rồi đạo diễn tự quyết)
 DUYỆT ──► chạy lại make-habit.sh: đọc approval.md và dựng bản đầy đủ
 ```
 
@@ -43,7 +43,10 @@ chủ repo tự duyệt.
 
 ## Những gì vẫn là của chủ repo
 
-Agent chỉ duyệt khâu dựng. Vẫn chờ chủ repo: vẽ ảnh khi video cần ảnh mới (đưa prompt trước), tải lên YouTube và
-chọn AI use, Made for kids, mọi việc tốn tiền hay đăng công khai, và quyết định khi 3 vòng vẫn TỪ CHỐI.
+Agent duyệt khâu dựng và không chờ chủ repo (chủ repo 18/12: "tự duyệt chọn phương án tốt nhất trong đống và render
+không cần sự can thiệp của tôi"). DUYỆT thì dựng bản đầy đủ ngay. 3 vòng vẫn TỪ CHỐI thì đạo diễn tự chọn cách sửa tốt
+nhất và đi tiếp (`studio.afterMaxRounds`), không hạ ngưỡng. Video cần nhân vật mới thì dùng tờ có sẵn hoặc vẽ bằng
+code, prompt để sẵn cho chủ repo thay khi muốn. Vẫn chờ chủ repo chỉ: tải lên YouTube (chọn AI use, Made for kids),
+việc tốn tiền hay đăng công khai, tài khoản/bảo mật, xoá không lấy lại được.
 Có agent duyệt không có nghĩa là làm video hàng loạt: luật "không sản xuất hàng loạt" trong
 [youtube-policy.md](youtube-policy.md) vẫn giữ, và cổng 5 chặn video lặp.

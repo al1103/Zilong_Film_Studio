@@ -18,8 +18,12 @@ The narration (narrate-brief's narration.wav) sits about 10 dB over the bed,
 which ducks while it speaks. Loudness is set afterwards with ffmpeg loudnorm.
 With --no-voice the narration is left out but the bed still ducks where it
 would speak, so a voice recorded later to the .srt sits on top.
+With --no-music (the delivered cut, owner 18/12: delivery.music in
+opuscraft.config.json) the score and the sides' instrument stings are left out
+too: the bed is only ambience (a quiet paper-room tone), foley and hard SFX.
+--music-stem=PATH also writes the score alone (ducked the same way) to PATH.
 
-Usage: python3 tools/comic-history/audio.py [--no-voice] TIMELINE.json NARRATION.wav OUT.wav
+Usage: python3 tools/comic-history/audio.py [--no-voice] [--no-music] [--music-stem=PATH] TIMELINE.json NARRATION.wav OUT.wav
 Needs numpy.
 """
 import json
@@ -37,7 +41,7 @@ SCORES = {
 }
 
 
-def main(timeline_path, voice_path, out_path, with_voice=True):
+def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, music_stem=None):
     TL = json.load(open(timeline_path))
     B, END = TL['beats'], TL['end']
     events = TL['events']
@@ -87,6 +91,7 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
 
     music = np.zeros(N)
     fx = np.zeros(N)
+    stings = np.zeros(N)                          # the sides' instruments: music, so not in a no-music cut
     comic_mask = np.ones(N)
     for i in dark:
         a, b = beat_span(i)
@@ -243,7 +248,7 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
             if e.get('big'):
                 fx += stamp(at, 0.6)
             if inst and q == 1.0:
-                fx += gains.get(inst, 0.08) * instrument(inst, at - 0.03, bool(e.get('big')))
+                stings += gains.get(inst, 0.08) * instrument(inst, at - 0.03, bool(e.get('big')))
         elif kind == 'blot':
             fx += 0.5 * q * bandnoise(120, 700) * env(at, 0.003, 0.09)
         elif kind == 'stamp':
@@ -266,7 +271,7 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
         elif kind == 'bubble':                   # a card bubble pops up: a soft pop and a short bright blip
             fx += slap(at, 0.3 * q) + 0.14 * q * tone(1046.5, at + 0.01, 0.05, (1, 0.35), 0.002, 0.12)
             if inst and q == 1.0:
-                fx += 0.6 * gains.get(inst, 0.08) * instrument(inst, at + 0.04)
+                stings += 0.6 * gains.get(inst, 0.08) * instrument(inst, at + 0.04)
         elif kind == 'stack':                    # one slap per layer pasted on the pile, a little heavier each time
             times = e.get('times', [at])
             for k, x in enumerate(times):
@@ -278,7 +283,7 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
             end = e.get('t_end', at + 1.5)
             fx += slide(at, end, 0.05)
             if inst and q == 1.0:
-                fx += gains.get(inst, 0.08) * instrument(inst, at, True)
+                stings += gains.get(inst, 0.08) * instrument(inst, at, True)
         elif kind == 'cut':
             x, end = at + 0.25, e.get('t_end', at + 1.2)
             while x < end:
@@ -324,14 +329,28 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
     duck = np.convolve(speaking, np.ones(SR // 5) / (SR // 5), 'same')
     music *= 1 - 0.5 * duck
     fx *= 1 - 0.3 * duck
+    stings *= 1 - 0.3 * duck
+    # ambience: a quiet paper-room tone under the whole film, slowly breathing, a little lower
+    # under speech, so a cut with no music is never dead air between the foley hits
+    amb = (0.05 * bandnoise(90, 700) + 0.015 * bandnoise(700, 3000)) * (0.8 + 0.2 * np.sin(2 * np.pi * t / 9.0))
+    amb *= 1 - 0.3 * duck
 
     def rms(x, mask=None):
         x = x if mask is None else x[mask > 0]
         return np.sqrt(np.mean(x ** 2)) + 1e-9
 
-    bed = music + fx
-    bed *= rms(voice, speaking) / rms(bed) * 10 ** (-10 / 20)
+    bed = music + fx + stings if with_music else amb + fx
+    gain = rms(voice, speaking) / rms(bed) * 10 ** (-10 / 20)
+    bed *= gain
     mix = voice + bed if with_voice else bed
+    if music_stem:
+        stem = (music + stings) * gain
+        stem /= np.abs(stem).max() * 1.05 + 1e-9
+        with wave.open(music_stem, 'wb') as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((np.repeat(stem[:, None], 2, axis=1) * 32767).astype(np.int16).tobytes())
     mix /= np.abs(mix).max() * 1.05
     pcm = (np.repeat(mix[:, None], 2, axis=1) * 32767).astype(np.int16)
     with wave.open(out_path, 'wb') as w:
@@ -343,8 +362,10 @@ def main(timeline_path, voice_path, out_path, with_voice=True):
 
 
 if __name__ == '__main__':
-    args = [a for a in sys.argv[1:] if a != '--no-voice']
-    if len(args) != 3:
+    flags = [a for a in sys.argv[1:] if a.startswith('--')]
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    stem = next((a.split('=', 1)[1] for a in flags if a.startswith('--music-stem=')), None)
+    if len(args) != 3 or any(a not in ('--no-voice', '--no-music') and not a.startswith('--music-stem=') for a in flags):
         print(__doc__)
         sys.exit(1)
-    main(*args, with_voice='--no-voice' not in sys.argv[1:])
+    main(*args, with_voice='--no-voice' not in flags, with_music='--no-music' not in flags, music_stem=stem)
