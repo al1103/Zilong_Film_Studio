@@ -42,5 +42,12 @@
     "pickEachVideo": true,
     "noRepeat": { "sounds": 3, "formats": 2, "pairs": 6 },
     "note": "owner 18/12: each 100-day video picks its own habit.sound and habit.format (node tools/variety-check.mjs --pick)"
+  },
+  "studio": {
+    "profiles": "shotcraft/studio-profiles.json",
+    "alwaysSplit": true,
+    "maxFixRounds": 3,
+    "projectDir": "/mnt/project-files/out/studio",
+    "note": "owner 18/12: every video project goes through the director and is split across agents A0-A10 (docs/studio-agents.md)"
   }
 }
