@@ -170,7 +170,14 @@ print(b.get("comic",{}).get("characters") or c.get("comic",{}).get("characters",
 if [ "$CHARACTERS" = "flat" ]; then
   # Only rigs cut from a sheet in this run are kept; flat rigs are drawn again every run, so a
   # look changed in the brief is never hidden by a rig left over from an earlier run.
-  if python3 tools/comic-history/flatcast.py "$NARRATED" "$WORK/puppets" --skip "$FROM_SHEETS" --sheet >&2; then
+  # Owner 18/12: research before drawing. flatcast exits 3 when a look has no web sources
+  # (figures.json, outfit-sources.json or puppet.flat.sources); the run stops then.
+  FLAT_RC=0
+  python3 tools/comic-history/flatcast.py "$NARRATED" "$WORK/puppets" --skip "$FROM_SHEETS" --sheet >&2 || FLAT_RC=$?
+  if [ "$FLAT_RC" = 3 ]; then
+    echo "[comic] stop: research the characters on the web first (docs/comic-history.md, Research before drawing)" >&2
+    exit 1
+  elif [ "$FLAT_RC" = 0 ]; then
     [ -n "$(ls "$WORK/puppets" 2>/dev/null)" ] && PUPPET_ARGS=(--puppets "$WORK/puppets")
   else
     echo "[comic] flat characters failed; going on without them" >&2

@@ -21,10 +21,10 @@ Brief: comic.sides.<k>.puppet (or comic.cast.<k>.puppet) = {"flat": {
     "outfit": "napoleonic"               a period preset (OUTFITS below)
     and any key to override either:
     "hat":  none|cap|hood|helmet|turban|fez|tricorne|bicorne|shako|wide-brim|crown|
-            crest-helmet|kepi|top-hat|bowler|nasal-helmet|laurel|flatcap
+            crest-helmet|kepi|top-hat|bowler|nasal-helmet|laurel|flatcap|bork|widow-crown
     "hair": short|wig-long|queue|long|bald|updo|fringe|curly   "hairColour": "#RRGGBB"
     "beard": none|full|goatee|mustache|curled|thin|chin|sideburns (true = full)
-    "coat", "coat2" (lapels, cuffs, collar), "vest", "trim", "skin", "hatColour",
+    "coat", "coat2" (lapels, cuffs, collar), "lapelColour" (lapels only), "vest", "trim", "skin", "hatColour",
     "plume", "capeColour", "legsColour", "stockings", "heel": "#RRGGBB"
     "coatLength": short|long|tunic|robe|dress     "collar": none|plain|cravat|ruff|golilla|high|lace|bow|kerchief
     "lapels": true|"plastron"   "epaulettes": true   "crossbelt": "one"|"x"   "sash": "#RRGGBB"
@@ -38,6 +38,12 @@ history) turns this on; "none" keeps the old rule (no sheet, no puppet).
 Usage: python3 tools/comic-history/flatcast.py BRIEF.json OUT_DIR [--skip KEY,...] [--sheet]
        --skip leaves out keys that already have a rig; --sheet also writes OUT_DIR/flatcast-sheet.png
        python3 tools/comic-history/flatcast.py --gallery OUT_DIR   every outfit and figure on one sheet
+       python3 tools/comic-history/flatcast.py --check BRIEF.json  research check only (exit 1 if a look has no sources)
+
+Research before drawing (owner, Dec 18): every look rests on web pages that were read. A figure
+carries "sources" in figures.json, an outfit in outfit-sources.json, and any key a brief sets itself
+needs puppet.flat.sources: [{"url": "https://...", "says": "what the page says"}]. Without them
+flatcast refuses to draw (exit 3) and make-comic.sh stops.
 """
 import json
 import math
@@ -66,7 +72,7 @@ OUTFITS = {
     'baroque-noble':    {'hair': 'wig-long', 'hat': 'wide-brim', 'feather': True, 'collar': 'cravat',
                          'coatLength': 'long', 'cuffs': 'lace', 'legs': 'breeches', 'belt': False,
                          'buttons': 'row', 'trim': GOLD, 'heel': (190, 48, 44)},
-    'baroque-soldier':  {'hair': 'long', 'hat': 'wide-brim', 'beard': 'curled', 'collar': 'lace',
+    'baroque-soldier':  {'hair': 'long', 'hat': 'wide-brim', 'beard': 'curled', 'collar': 'lace', 'vest': (196, 160, 110),
                          'coatLength': 'long', 'crossbelt': 'one', 'legs': 'boots', 'cuffs': 'wide'},
     'tricorne-soldier': {'hair': 'queue', 'hairColour': (232, 228, 220), 'hat': 'tricorne', 'collar': 'cravat',
                          'coatLength': 'long', 'lapels': True, 'vest': WHITE, 'crossbelt': 'x',
@@ -78,7 +84,7 @@ OUTFITS = {
                          'coatLength': 'long', 'buttons': 'row', 'legs': 'trousers', 'crossbelt': 'one'},
     'ww1':              {'hair': 'short', 'hat': 'helmet', 'collar': 'high', 'crossbelt': 'one',
                          'legs': 'puttees', 'buttons': 'row'},
-    'roman':            {'hair': 'fringe', 'hat': 'crest-helmet', 'armour': 'muscle', 'coatLength': 'tunic',
+    'roman':            {'hair': 'fringe', 'hat': 'crest-helmet', 'armour': 'mail', 'coatLength': 'tunic',
                          'cape': True, 'capeColour': (176, 44, 44), 'arms': 'bare', 'legs': 'bare',
                          'collar': 'none', 'buttons': 'none'},
     'medieval':         {'hair': 'short', 'hat': 'nasal-helmet', 'armour': 'mail', 'coatLength': 'tunic',
@@ -96,9 +102,9 @@ OUTFITS = {
                          'legs': 'trousers'},
     'gentleman-1900s':  {'hair': 'short', 'beard': 'mustache', 'hat': 'bowler', 'collar': 'bow',
                          'vest': (90, 86, 96), 'lapels': True, 'belt': False, 'legs': 'trousers'},
-    'tudor':            {'hair': 'short', 'beard': 'full', 'hat': 'flatcap', 'feather': True, 'collar': 'ruff',
+    'tudor':            {'hair': 'short', 'beard': 'full', 'hat': 'flatcap', 'feather': True, 'collar': 'plain',
                          'coatLength': 'tunic', 'buttons': 'row', 'legs': 'hose', 'trim': GOLD},
-    'ottoman':          {'hair': 'short', 'beard': 'full', 'hat': 'turban', 'coatLength': 'robe',
+    'ottoman':          {'hair': 'short', 'beard': 'mustache', 'hat': 'bork', 'coatLength': 'robe',
                          'sash': (196, 160, 70), 'belt': False, 'collar': 'none', 'buttons': 'none'},
     'sailor':           {'hair': 'short', 'hat': 'cap', 'collar': 'kerchief', 'belt': True,
                          'buttons': 'none', 'legs': 'trousers', 'legsColour': WHITE},
@@ -108,10 +114,12 @@ OUTFITS = {
 HAT_COLOURS = {'turban': (244, 240, 230), 'helmet': (150, 154, 162), 'fez': (178, 52, 48),
                'tricorne': BLACKHAT, 'bicorne': BLACKHAT, 'shako': BLACKHAT, 'wide-brim': (44, 40, 48),
                'crown': GOLD, 'crest-helmet': STEEL, 'top-hat': BLACKHAT, 'bowler': BLACKHAT,
-               'nasal-helmet': STEEL, 'laurel': (104, 146, 74), 'flatcap': BLACKHAT}
+               'nasal-helmet': STEEL, 'laurel': (104, 146, 74), 'flatcap': BLACKHAT, 'bork': (244, 240, 230),
+               'widow-crown': (226, 229, 236)}
 # How far a hat's band sits below the crown pin, so it rests on the brow and not on top of the head.
 HAT_DROP = {'tricorne': 12, 'bicorne': 16, 'shako': 14, 'wide-brim': 16, 'crown': 10, 'crest-helmet': 6,
-            'kepi': 12, 'top-hat': 14, 'bowler': 14, 'nasal-helmet': 8, 'laurel': 16, 'flatcap': 12}
+            'kepi': 12, 'top-hat': 14, 'bowler': 14, 'nasal-helmet': 8, 'laurel': 16, 'flatcap': 12, 'bork': 12,
+            'widow-crown': 18}
 BEARD_NAMES = ('none', 'full', 'goatee', 'mustache', 'curled', 'thin', 'chin', 'sideburns')
 
 
@@ -454,6 +462,23 @@ def hat_part(look):
         d.ellipse(S(cx - 40, hy - 26, cx + 34, hy - 4), fill=lighter(col, 0.08))
         if look['feather']:
             d.ellipse(S(cx + 20, hy - 44, cx + 66, hy - 24), fill=look['plume'], outline=INK, width=2 * K)
+    elif hat == 'bork':                                  # a janissary's tall white felt cap folding down the back
+        poly(d, [(cx - 30, hy + 6), (cx + 30, hy + 6), (cx + 26, hy - 70), (cx - 22, hy - 76)], col)
+        poly(d, [(cx - 22, hy - 76), (cx - 56, hy - 40), (cx - 62, hy + 10), (cx - 40, hy + 8), (cx - 26, hy - 30)],
+             deeper(col, 0.08))
+        d.rectangle(S(cx - 32, hy - 8, cx + 32, hy + 6), fill=trim, outline=INK, width=2 * K)
+        poly(d, [(cx - 6, hy - 6), (cx + 6, hy - 6), (cx + 4, hy - 40), (cx - 4, hy - 40)], trim, 2)   # spoon holder
+    elif hat == 'widow-crown':                           # a white widow's cap with a small diamond crown on top
+        d.chord(S(cx - 50, hy - 46, cx + 50, hy + 30), 180, 360, fill=WHITE, outline=INK, width=outline_w())
+        for sx in (-1, 1):                               # lappets falling behind the ears
+            poly(d, [(cx + sx * 50, hy - 8), (cx + sx * 40, hy - 8), (cx + sx * 44, hy + 52), (cx + sx * 56, hy + 48)],
+                 WHITE, 2)
+        pts = [(cx - 18, hy - 30), (cx - 18, hy - 50), (cx - 9, hy - 40), (cx, hy - 58), (cx + 9, hy - 40),
+               (cx + 18, hy - 50), (cx + 18, hy - 30)]
+        poly(d, pts, col)
+        for x in (cx - 18, cx, cx + 18):
+            d.ellipse(S(x - 4, hy - 62 + (8 if x != cx else 0), x + 4, hy - 54 + (8 if x != cx else 0)),
+                      fill=lighter(col, 0.6), outline=INK, width=K)
     else:
         return None
     return img, {'base': [cx * K, (hy - HAT_DROP.get(hat, 0)) * K]}
@@ -564,7 +589,8 @@ def torso(look):
                 for y in (40, 58, 76, 94):
                     d.ellipse(S(cx + sx * 16 - 3, y - 3, cx + sx * 16 + 3, y + 3), fill=trim, outline=INK, width=K)
             else:
-                poly(d, [(cx + sx * 14, 22), (cx + sx * 30, 28), (cx + sx * 22, 92), (cx + sx * 14, 104)], coat2, 2)
+                poly(d, [(cx + sx * 14, 22), (cx + sx * 30, 28), (cx + sx * 22, 92), (cx + sx * 14, 104)],
+                     look.get('lapel_col') or coat2, 2)
     collar_of(d, look)
     if look['buttons'] == 'row' and not armour and lapels != 'plastron':
         for y in range(68 if look['collar'] == 'cravat' else 44, 128 if length != 'dress' else 118, 16):
@@ -679,7 +705,7 @@ def load_figures():
 
 
 FIGURES = load_figures()
-FIGURE_META = ('outfit', 'name', 'when', 'known')
+FIGURE_META = ('outfit', 'name', 'when', 'known', 'look', 'sources', 'unverified')
 
 
 def merged_flat(flat):
@@ -693,7 +719,59 @@ def merged_flat(flat):
         print(f'flatcast: unknown outfit {outfit!r}', file=sys.stderr)
     out.update(OUTFITS.get(outfit, {}))
     out.update({k: v for k, v in (fig or {}).items() if k not in FIGURE_META})
-    out.update({k: v for k, v in flat.items() if k not in ('figure', 'outfit')})
+    out.update({k: v for k, v in flat.items() if k not in ('figure', 'outfit', 'sources', 'notes')})
+    return out
+
+
+def load_outfit_sources():
+    try:
+        data = json.load(open(os.path.join(HERE, 'outfit-sources.json')))
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in data.items() if not k.startswith('_') and isinstance(v, dict)}
+
+
+OUTFIT_SOURCES = load_outfit_sources()
+
+
+def good_sources(srcs):
+    """At least one web page that was read: {"url": "https://...", "says": "..."} or a bare https url."""
+    ok = []
+    for x in srcs or []:
+        url = x.get('url') if isinstance(x, dict) else x
+        if isinstance(url, str) and url.startswith('https://'):
+            ok.append(url)
+    return ok
+
+
+def research_problems(brief, skip=()):
+    """Owner, Dec 18: "mỗi lần vẽ về lịch sử thì phải tìm hiểu thông tin trên mạng trước khi vẽ".
+    Every flat puppet must rest on sources read on the web: its figure's, its outfit's, or the
+    brief's own puppet.flat.sources for anything the brief sets itself. Returns a list of problems."""
+    out = []
+    for key, spec in wanted(brief):
+        if key in skip:                                  # drawn by the owner on a sheet: nothing to check
+            continue
+        flat = (spec.get('puppet') or {}).get('flat')
+        if flat is None:
+            out.append(f'{key}: puppet has no "flat" look; pick a figure or outfit for its time and place, '
+                       'or give "flat": {..., "sources": [...]}')
+            continue
+        own = good_sources(flat.get('sources'))
+        fig = FIGURES.get(flat.get('figure')) if flat.get('figure') else None
+        outfit = flat.get('outfit') or (fig or {}).get('outfit')
+        if flat.get('figure') and not fig:
+            out.append(f'{key}: unknown figure {flat.get("figure")!r}')
+        if fig and not good_sources(fig.get('sources')):
+            out.append(f'{key}: figure {flat.get("figure")!r} has no sources in figures.json')
+        if outfit and not good_sources(OUTFIT_SOURCES.get(outfit, {}).get('sources')):
+            out.append(f'{key}: outfit {outfit!r} has no sources in outfit-sources.json')
+        custom = [k for k in flat if k not in ('figure', 'outfit', 'sources', 'notes')]
+        if custom and not own:
+            out.append(f'{key}: sets {", ".join(sorted(custom))} itself but gives no puppet.flat.sources '
+                       '(web pages read for this side, time and place)')
+        if not fig and not outfit and not own:
+            out.append(f'{key}: no figure, outfit or sources')
     return out
 
 
@@ -733,6 +811,7 @@ def look_of(key, spec, n):
         'coat_len': flat.get('coatLength', 'short'),
         'collar': flat.get('collar', 'plain'),
         'lapels': flat.get('lapels', False),
+        'lapel_col': hexcol(flat.get('lapelColour'), None) if flat.get('lapelColour') else None,
         'epaulettes': bool(flat.get('epaulettes')),
         'crossbelt': flat.get('crossbelt') if flat.get('crossbelt') in ('one', 'x') else None,
         'sash': hexcol(flat.get('sash'), (60, 96, 176)) if flat.get('sash') else None,
@@ -841,14 +920,27 @@ def main(argv):
         keys = gallery(argv[1])
         print(json.dumps({'gallery': len(keys)}))
         return 0
+    if argv[:1] == ['--check'] and len(argv) > 1:
+        probs = research_problems(json.load(open(argv[1])))
+        for p in probs:
+            print(f'flatcast: research missing: {p}', file=sys.stderr)
+        print(json.dumps({'researched': not probs, 'problems': len(probs)}))
+        return 1 if probs else 0
     if len(argv) < 2:
         print(__doc__)
         return 2
     brief = json.load(open(argv[0]))
-    out = argv[1]
     skip = set()
     if '--skip' in argv:
         skip = {s for s in argv[argv.index('--skip') + 1].split(',') if s}
+    probs = research_problems(brief, skip)
+    if probs:
+        for p in probs:
+            print(f'flatcast: research missing: {p}', file=sys.stderr)
+        print('flatcast: read sources on the web before drawing (docs/comic-history.md, "Research before drawing")',
+              file=sys.stderr)
+        return 3
+    out = argv[1]
     made = []
     for n, (k, spec) in enumerate(wanted(brief)):
         if k in skip:

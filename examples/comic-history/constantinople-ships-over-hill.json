@@ -20,8 +20,18 @@
         "instrument": "drum",
         "puppet": {
           "flat": {
-            "hat": "turban",
-            "beard": true
+            "outfit": "ottoman",
+            "notes": "janissary börk and moustache; an eyewitness-style account also has white caps and red turbans in the Ottoman ranks",
+            "sources": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Janissary",
+                "says": "janissaries wore the börk; moustache only, no beard, at least until the 18th century"
+              },
+              {
+                "url": "https://warhistory.org/article/the-red-apple",
+                "says": "white caps and red turbans advance in clustered masses; chain mail"
+              }
+            ]
           }
         }
       },
@@ -31,7 +41,19 @@
         "puppet": {
           "flat": {
             "hat": "helmet",
-            "cape": true
+            "armour": "cuirass",
+            "cape": true,
+            "notes": "no source read describes Byzantine dress in 1453; drawn as a 15th-century armoured defender (the garrison included about 2,000 foreigners, Italians among them)",
+            "sources": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Palaiologan_army",
+                "says": "garrison of 7,000 men including 2,000 foreigners; shields and spears most common; crossbows; Genoese gunners"
+              },
+              {
+                "url": "https://en.wikipedia.org/wiki/Plate_armour",
+                "says": "complete suits of plate by about 1420; Milanese armour; sallets and barbutes are 15th-century helmets"
+              }
+            ]
           }
         }
       }

@@ -1,46 +1,110 @@
 {
-  "_note": "Famous long-dead people for flatcast.py, known by dress, hair and hat only (owner, Dec 18: characters closer to the real people in the story). No portrait faces, no living or modern political people, no flags, badges or symbols. A brief uses comic.sides.<k>.puppet.flat.figure; any flat key in the brief overrides these.",
+  "_note": "Famous long-dead people for flatcast.py, known by dress, hair and hat only (owner, Dec 18: characters closer to the real people in the story). Owner, Dec 18: 'mỗi lần vẽ về lịch sử thì phải tìm hiểu thông tin trên mạng trước khi vẽ' - every entry carries the web sources its look was checked against ('sources': url + what the page says) and what no source confirmed ('unverified'). Add a person only after reading sources. No portrait faces, no living or modern political people, no flags, badges, orders or symbols (fleur-de-lys, Golden Fleece and cockades are left out on purpose). A brief uses comic.sides.<k>.puppet.flat.figure; any flat key in the brief overrides these.",
   "louis-xiv": {
     "name": "Louis XIV", "when": "1638-1715, France",
-    "outfit": "baroque-noble", "coat": "#2c3f8f", "trim": "#e0b548", "hairColour": "#3b2a20",
-    "beard": "thin", "heel": "#c43a30", "hatColour": "#2a2630", "plume": "#f4efe4",
-    "legsColour": "#2c3f8f", "sash": "#3e6cc2"
+    "look": "Rigaud portrait, 1701: full-bottomed periwig, lace cravat, ermine-lined robe, red heels, hat carried not worn",
+    "outfit": "baroque-noble", "hat": "none", "coat": "#2c3f8f", "trim": "#e0b548", "hairColour": "#3b2a20",
+    "beard": "none", "heel": "#c43a30", "cape": "ermine", "capeColour": "#2c3f8f", "collar": "cravat",
+    "legsColour": "#2c3f8f", "sash": null, "feather": false,
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1701-hyacinthe-rigaud-louis-xiv/", "says": "coronation robe with ermine fur; full-bottomed periwig with a double peak; lace cravat tied at the throat; square-toed shoes with red tongue, red sole and red heel; men carried a hat under the arm but rarely wore it"},
+      {"url": "https://en.wikipedia.org/wiki/Portrait_of_Louis_XIV", "says": "the 1701 Rigaud state portrait"}
+    ],
+    "unverified": "wig colour and robe base colour are not stated in the sources (blue robe follows the portrait's blue-and-gold); facial hair not mentioned"
   },
   "philip-iv": {
     "name": "Philip IV of Spain", "when": "1605-1665, Spain",
-    "outfit": "baroque-noble", "coat": "#29262e", "trim": "#c9c4bc", "collar": "golilla",
-    "hair": "long", "hairColour": "#6e4a2a", "skin": "#e9c4a4", "beard": "curled", "feather": false,
-    "cuffs": "plain", "legsColour": "#29262e", "stockings": "#3a363e", "heel": null, "buttons": "row"
+    "look": "Velázquez, about 1656: habitual black costume, golilla collar, upturned moustache, pale face, gold buttons and gold sleeve embroidery",
+    "outfit": "baroque-noble", "hat": "none", "coat": "#29262e", "trim": "#d9b24a", "collar": "golilla",
+    "hair": "long", "hairColour": "#6e4a2a", "skin": "#efd2b6", "beard": "curled", "feather": false,
+    "cuffs": "plain", "legsColour": "#29262e", "stockings": "#3a363e", "heel": null, "buttons": "row",
+    "sources": [
+      {"url": "https://nationalgallery.org.uk/paintings/NG745", "says": "the sombre black of his clothing, the black costume he habitually wore; the golilla collar; his distinctive upturned moustache; pale face; waves of hair rest on the collar; gold buttons and gold embroidery around the sleeves"},
+      {"url": "https://en.wikipedia.org/wiki/Ruff_(clothing)", "says": "Philip IV banned the ruff in 1621"}
+    ],
+    "unverified": "hair colour is not stated in the sources; the Golden Fleece pendant is left out (an order badge)"
   },
   "napoleon": {
     "name": "Napoleon", "when": "1769-1821, France",
-    "outfit": "napoleonic", "hat": "bicorne", "coat": "#2e3d74", "coat2": "#f2eee4", "trim": "#e0b548",
-    "hairColour": "#3a2a22", "crossbelt": null, "vest": "#f2eee4", "collar": "high", "lapels": true,
-    "legsColour": "#f2eee4", "cuffs": "wide"
+    "look": "his usual dress: green coat of a colonel of the mounted chasseurs of the Guard, red collar and cuffs, green pointed lapels, white waistcoat, riding boots, plain black bicorne worn sideways",
+    "outfit": "napoleonic", "hat": "bicorne", "coat": "#2f5a3e", "coat2": "#2f5a3e", "trim": "#c23b34",
+    "hatColour": "#26232a", "hairColour": "#3a2a22", "crossbelt": null, "vest": "#f2eee4", "collar": "high",
+    "lapels": true, "epaulettes": false, "legsColour": "#f2eee4", "cuffs": "wide",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Uniforms_of_Napoleon", "says": "usual dress was the uniform of a colonel of the mounted chasseurs of his Guard ('green cavalry uniform'), grenadier uniform on some Sundays; calf-length grey greatcoat; a large but plain bicorne; riding boots"},
+      {"url": "https://shannonselin.com/?p=7854", "says": "chasseur coat green with red collar and cuffs and pointed green lapels; white waistcoat; bicorne of black felt without trim or plume, worn sideways with the corners parallel to the shoulders"}
+    ],
+    "unverified": "breeches colour is not stated; the cockade is drawn plain (no tricolour); epaulettes are left off because no source read mentions them"
+  },
+  "napoleon-greatcoat": {
+    "name": "Napoleon (greatcoat)", "when": "1769-1821, France",
+    "look": "the same man in his calf-length grey greatcoat over the uniform",
+    "outfit": "napoleonic", "hat": "bicorne", "coat": "#8a8c8e", "coat2": "#8a8c8e", "trim": "#6f7173",
+    "hatColour": "#26232a", "hairColour": "#3a2a22", "crossbelt": null, "collar": "high", "lapels": false,
+    "epaulettes": false, "coatLength": "long", "buttons": "two", "legsColour": "#f2eee4", "cuffs": "plain",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Uniforms_of_Napoleon", "says": "he wore a calf length gray greatcoat for warmth, sometimes blue or green"},
+      {"url": "https://shannonselin.com/?p=7854", "says": "greatcoat mostly grey; plain black bicorne worn sideways"}
+    ],
+    "unverified": "button layout of the greatcoat"
   },
   "washington": {
     "name": "George Washington", "when": "1732-1799, America",
+    "look": "general's uniform in the blue and buff he chose, plain yellow metal buttons, knee breeches, epaulettes, tricorne",
     "outfit": "tricorne-soldier", "coat": "#2b3c6e", "coat2": "#d8bf8c", "vest": "#d8bf8c",
     "legsColour": "#d8bf8c", "trim": "#e0b548", "epaulettes": true, "crossbelt": null,
-    "hairColour": "#ece8e0"
+    "hairColour": "#ece8e0",
+    "sources": [
+      {"url": "https://www.si.edu/object/george-washingtons-uniform:nmah_434863", "says": "Washington devised the blue and buff colors of the uniform; plain yellow metal buttons; waistcoat and knee breeches"},
+      {"url": "https://library.whitehousehistory.org/fotoweb/archives/5017-Digital-Library/Main%20Index/Presidents/George%20Washington", "says": "George Washington's epaulets (White House Historical Association)"},
+      {"url": "https://en.wikipedia.org/wiki/Tricorne", "says": "the first five U.S. presidents, George Washington to James Monroe, wore the tricorne"}
+    ],
+    "unverified": "powdered pale hair is the usual depiction; not stated in the sources read"
   },
   "lincoln": {
     "name": "Abraham Lincoln", "when": "1809-1865, America",
+    "look": "black frock coat, black waistcoat and trousers, black bow tie, tall stovepipe hat; beard only from November 1860 (clean-shaven before)",
     "outfit": "civilian-1800s", "coat": "#24222a", "vest": "#24222a", "hairColour": "#2a2220",
-    "beard": "chin", "collar": "bow", "legsColour": "#24222a"
+    "beard": "chin", "collar": "bow", "legsColour": "#24222a",
+    "sources": [
+      {"url": "https://civilwarsaga.com/what-did-abraham-lincoln-wear", "says": "tall stovepipe top hat; double-breasted black broadcloth coat; black vest; black trousers; black bow ties with collars turned down, worn for life"},
+      {"url": "https://en.wikipedia.org/wiki/Grace_Bedell", "says": "began growing his beard after Grace Bedell's October 1860 letter; full beard by his February 1861 journey"},
+      {"url": "https://theappendix.net/issues/2014/4/abe-lincolns-whiskers", "says": "a wreath beard joined under the chin by February 1861"}
+    ],
+    "unverified": "for a story before November 1860 set \"beard\": \"none\" in the brief"
   },
   "julius-caesar": {
     "name": "Julius Caesar", "when": "100-44 BC, Rome",
-    "outfit": "roman", "hat": "laurel", "armour": null, "coat": "#efe8da", "trim": "#7a2a4a",
-    "cape": true, "capeColour": "#7a2a4a", "hairColour": "#4a3a2c", "sash": "#7a2a4a"
+    "look": "laurel wreath (granted by the Senate), thinning hair combed forward, commander's crimson cloak over a light tunic",
+    "outfit": "roman", "hat": "laurel", "armour": null, "coat": "#efe8da", "trim": "#8a2a3a",
+    "cape": true, "capeColour": "#8a2a3a", "hairColour": "#4a3a2c", "sash": "#8a2a3a", "hair": "fringe",
+    "sources": [
+      {"url": "https://www.historyskills.com/classroom/year-7/julius-caesar-bald/", "says": "Suetonius: Caesar combed what hair he had forward to hide a bald patch; the Senate gave him the right to wear a laurel wreath at most official events"},
+      {"url": "https://en.wikipedia.org/wiki/Paludamentum", "says": "the commander's cloak, generally crimson, scarlet or purple, fastened at one shoulder"}
+    ],
+    "unverified": "tunic colour"
   },
   "queen-victoria": {
     "name": "Queen Victoria", "when": "1819-1901, Britain",
-    "outfit": "queen", "coat": "#26232b", "hairColour": "#8a8078", "cape": false
+    "look": "after 1861: black-and-white widow's weeds and a white widow's cap; from 1870 the small diamond crown worn over the cap",
+    "outfit": "queen", "hat": "widow-crown", "hatColour": "#e2e5ec", "coat": "#26232b", "trim": "#f2efe8",
+    "collar": "lace", "hairColour": "#8a8078", "cape": false, "cuffs": "lace",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Small_Diamond_Crown_of_Queen_Victoria", "says": "made in 1870 to be worn over her widow's cap; she wore black and white 'widow's weeds' from 1861 until her death in 1901; diamonds were acceptable in mourning"},
+      {"url": "https://www.rct.uk/collection/stories/diamonds-in-the-royal-collection/queen-victorias-small-diamond-crown", "says": "Queen Victoria's small diamond crown (Royal Collection)"}
+    ],
+    "unverified": "grey hair colour in old age; for a young Victoria (before 1861) set outfit queen with a gold crown in the brief"
   },
   "henry-viii": {
     "name": "Henry VIII", "when": "1491-1547, England",
-    "outfit": "tudor", "coat": "#7a2a32", "trim": "#e0b548", "hairColour": "#9a5a34",
-    "legsColour": "#f0ebe0", "sash": null
+    "look": "Holbein type: black bonnet with a white ostrich feather, cloth-of-gold doublet, brown fur-lined gown, padded wide shoulders, jewelled gold collar, no ruff",
+    "outfit": "tudor", "coat": "#c8a048", "trim": "#e8c860", "hairColour": "#9a5a34", "collar": "none",
+    "cape": true, "capeColour": "#6b4a33", "hatColour": "#24212a", "plume": "#f6f2ea",
+    "legsColour": "#f0ebe0", "sash": null,
+    "sources": [
+      {"url": "https://rct.uk/collection/404438/henry-viii-1491-1547", "says": "black bonnet decorated with jewels and a white ostrich feather; cloth of gold doublet and jerkin; brown gown lined with lynx fur; padded shoulders; gold collar set with precious stones"},
+      {"url": "https://en.wikipedia.org/wiki/Ruff_(clothing)", "says": "ruffs were mostly Elizabethan; only modest ones in the 1530s"}
+    ],
+    "unverified": "beard colour"
   }
 }

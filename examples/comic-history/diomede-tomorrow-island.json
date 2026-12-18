@@ -20,7 +20,13 @@
         "instrument": "horn",
         "puppet": {
           "flat": {
-            "hat": "hood"
+            "outfit": "arctic",
+            "sources": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Parka",
+                "says": "a hooded, often fur-lined coat, a staple of Inuit clothing, made from caribou or seal skin"
+              }
+            ]
           }
         }
       },
@@ -29,7 +35,13 @@
         "instrument": "drum",
         "puppet": {
           "flat": {
-            "hat": "hood"
+            "outfit": "arctic",
+            "sources": [
+              {
+                "url": "https://en.wikipedia.org/wiki/Parka",
+                "says": "a hooded, often fur-lined coat, a staple of Inuit clothing, made from caribou or seal skin"
+              }
+            ]
           }
         }
       },
