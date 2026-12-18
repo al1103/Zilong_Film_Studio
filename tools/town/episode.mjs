@@ -37,6 +37,12 @@ export const DEFAULTS = {
 };
 export const UNSAFE = ['chết', 'máu', 'giết', 'hẹn hò', 'bạn gái', 'bạn trai', 'người yêu', 'tự tử', 'súng', 'dao găm', 'ma quỷ', 'xác'];
 const SIZES = ['xclose', 'close', 'mid', 'wide', 'top', 'ots', 'low', 'sign'];
+// what town.py can build and do (read from the Python so the two never drift)
+const readPy = (rel) => { try { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); } catch { return ''; } };
+export const THING_KINDS = [...readPy('tools/town/things.py').matchAll(/@kind\('([\w-]+)'/g)].map((m) => m[1]);
+export const DOS = [...new Set([...readPy('tools/blocky/kit.py').matchAll(/do (?:==|in) \(?'([\w-]+)'(?:, '([\w-]+)')?/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean))];
+export const ANIMS = ['spin', 'bob', 'sway', 'fall', 'rise', 'pop', 'shake', 'roll', 'pulse'];
+export const EXTRAS = ['cook', 'granny', 'young-woman', 'boy', 'girl', 'old-man', 'postman', 'farmer', 'guard'];
 const MOVES = ['push', 'pull', 'still', 'drift', 'orbit-l', 'orbit-r', 'crane-up', 'crane-down', 'shake'];
 
 export function config() {
@@ -128,6 +134,22 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config(), other
   if (tokens(lastLine).length > 12) errors.push('câu cuối phải ≤12 từ');
   if (!tokens(lower(lastLine)).some((w) => firstWords.has(w.replace(/[.,!?:]/g, '')) && w.length > 2)) errors.push('câu cuối phải lặp một từ của câu đầu để loop');
 
+  // the episode's own things (tools/town/things.py)
+  const thingIds = new Set();
+  for (const th of town.things || []) {
+    if (!/^[a-z0-9-]+$/.test(th.id || '')) errors.push(`town.things: id "${th.id}" phải là chữ thường, số, gạch nối`);
+    else if (thingIds.has(th.id)) errors.push(`town.things: trùng id "${th.id}"`);
+    thingIds.add(th.id);
+    if (!THING_KINDS.includes(th.kind)) errors.push(`town.things "${th.id}": kind "${th.kind}" không có (có: ${THING_KINDS.join(', ')})`);
+    if (typeof th.at === 'string' && !bible.town.places[th.at]) errors.push(`town.things "${th.id}": at "${th.at}" không phải địa điểm`);
+  }
+  if (town.stools === false) {
+    for (const s of tl.shots) {
+      if ((s.actors || []).some((a) => a.at === 'gap' || a.slot != null)) errors.push(`shot ${s.id}: tập không có ghế (town.stools false) mà đặt người vào ghế`);
+      if (s.props?.chains === 'falling' || s.props?.blue_stool) errors.push(`shot ${s.id}: tập không có ghế mà dùng xích/ghế xanh`);
+    }
+  }
+
   // shots
   const castIds = new Set(Object.keys(bible.cast));
   tl.shots.forEach((s) => {
@@ -141,9 +163,20 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config(), other
     if (s.cam && !MOVES.includes(s.cam.move || 'still')) errors.push(`shot ${s.id}: cam.move "${s.cam.move}" không có`);
     const staged = new Set((s.actors || []).map((a) => a.id));
     const on = s.cam?.on;
-    if (on && !bible.town.places[on] && !Array.isArray(on) && !staged.has(on)) errors.push(`shot ${s.id}: máy nhắm "${on}" nhưng "${on}" không có trong actors của shot, cũng không phải địa điểm`);
+    if (on && !bible.town.places[on] && !Array.isArray(on) && !staged.has(on) && !thingIds.has(on)) errors.push(`shot ${s.id}: máy nhắm "${on}" nhưng "${on}" không có trong actors của shot, cũng không phải địa điểm hay đồ vật (town.things)`);
     for (const a of s.actors || []) {
       if (!castIds.has(a.id) && !a.extra) errors.push(`shot ${s.id}: "${a.id}" không có trong dàn nhân vật và không có "extra"`);
+      if (typeof a.extra === 'string' && !EXTRAS.includes(a.extra)) errors.push(`shot ${s.id}: extra "${a.extra}" không có (có: ${EXTRAS.join(', ')}, hoặc một object màu áo)`);
+      if (a.do && DOS.length && !DOS.includes(a.do)) errors.push(`shot ${s.id}: "${a.id}" do "${a.do}" không có (có: ${DOS.join(', ')})`);
+      if (typeof a.at === 'string' && !bible.town.places[a.at] && !thingIds.has(a.at)) errors.push(`shot ${s.id}: "${a.id}" at "${a.at}" không phải địa điểm`);
+    }
+    const p = s.props || {};
+    for (const key of ['show', 'hide']) for (const id of p[key] || []) if (!thingIds.has(id)) errors.push(`shot ${s.id}: props.${key} "${id}" không có trong town.things`);
+    for (const key of ['anim', 'move', 'text']) for (const id of Object.keys(p[key] || {})) if (!thingIds.has(id)) errors.push(`shot ${s.id}: props.${key} "${id}" không có trong town.things`);
+    for (const [id, a] of Object.entries(p.anim || {})) if (!ANIMS.includes(a)) errors.push(`shot ${s.id}: anim "${a}" không có (có: ${ANIMS.join(', ')})`);
+    for (const [who, id] of Object.entries(p.hold || {})) {
+      if (!thingIds.has(id)) errors.push(`shot ${s.id}: props.hold "${id}" không có trong town.things`);
+      if (!staged.has(who)) errors.push(`shot ${s.id}: props.hold "${who}" không có trong actors của shot`);
     }
   });
 

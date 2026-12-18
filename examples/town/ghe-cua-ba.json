@@ -94,7 +94,7 @@
           "cam": {
             "on": "loa",
             "size": "sign",
-            "az": -120,
+            "az": -90,
             "move": "push"
           }
         }
@@ -105,7 +105,7 @@
       "text": "Ông bán phở *ngủ đứng*, dựa vào cột đèn.",
       "shots": [
         {
-          "see": "Ông bán phở tạp dề trắng đứng ngủ nghiêng dựa cột đèn cạnh quầy phở",
+          "see": "Ông bán phở tạp dề trắng đứng ngủ gật cạnh quầy phở, mắt nhắm",
           "cam": {
             "on": "pho",
             "size": "mid",
@@ -201,7 +201,7 @@
       "text": "Bà Sáu đứng đan len, đan được cái khăn dài *ba mét*.",
       "shots": [
         {
-          "see": "Bà Sáu tóc bạc đứng cạnh ghế đá bỏ trống đan khăn len đỏ, khăn dài thõng xuống gần đất",
+          "see": "Bà Sáu tóc bạc đứng cạnh ghế đá bỏ trống, cầm cuộn len đỏ",
           "cam": {
             "on": "bench",
             "size": "mid",
@@ -441,11 +441,11 @@
       "text": "Bác Lâm tổ trưởng cầm loa chạy tới: Ở đây *cấm ngồi*!",
       "shots": [
         {
-          "see": "Bác Lâm ria bạc cầm loa chạy tới về phía máy, mặt giận",
+          "see": "Bác Lâm ria bạc cầm loa chạy về phía máy, mặt giận",
           "cam": {
             "on": "bac-lam",
-            "size": "mid",
-            "az": 190,
+            "size": "close",
+            "az": 210,
             "move": "push"
           },
           "actors": [
@@ -454,20 +454,20 @@
               "at": "steps",
               "off": [
                 9,
-                5
+                7.8
               ],
               "to": [
-                3,
-                3
+                4,
+                4
               ],
-              "yaw": 200,
+              "yaw": 210,
               "do": "run",
               "face": "angry"
             }
           ]
         },
         {
-          "see": "Cận mặt bác Lâm hét to, mắt trợn, miệng há",
+          "see": "Cận mặt bác Lâm giận dữ, lông mày nhíu, máy rung",
           "cam": {
             "on": "bac-lam",
             "size": "xclose",
@@ -534,11 +534,11 @@
       "text": "Nhưng ở đây có *ba thứ* lạ.",
       "shots": [
         {
-          "see": "Na áo mưa vàng đứng chỉ về quảng trường, cây đa ở giữa",
+          "see": "Na áo mưa vàng đứng giữa quảng trường, quay về phía cây đa",
           "cam": {
             "on": "na",
-            "size": "ots",
-            "az": 200,
+            "size": "mid",
+            "az": -40,
             "move": "push"
           },
           "actors": [
@@ -546,10 +546,10 @@
               "id": "bi",
               "at": "square",
               "off": [
-                -14.2,
-                -2.2
+                -16.5,
+                0.6
               ],
-              "yaw": 10,
+              "yaw": 0,
               "do": "stand",
               "face": "calm"
             },
@@ -575,7 +575,7 @@
         {
           "see": "Nhìn từ trên xuống: vòng 99 ghế nhựa đỏ bị xích quanh gốc đa, có một chỗ trống",
           "cam": {
-            "on": "stools",
+            "on": "gap",
             "size": "top",
             "az": -90,
             "move": "crane-down"
@@ -637,7 +637,7 @@
       "text": "Chiều thứ Tư, *cô Tư* tạp hoá mỏi chân, ngồi lên thùng hàng.",
       "shots": [
         {
-          "see": "Cô Tư đội nón lá đứng xoa lưng trước tiệm tạp hoá",
+          "see": "Cô Tư đội nón lá đứng ngoài phố, tay chống lưng, mặt mệt",
           "cam": {
             "on": "co-tu",
             "size": "mid",
@@ -709,7 +709,7 @@
           "cam": {
             "on": "square",
             "size": "wide",
-            "az": 120,
+            "az": 100,
             "move": "orbit-l"
           },
           "light": "night",
@@ -1054,9 +1054,9 @@
         {
           "see": "Hồi tưởng: dân thị trấn đứng quanh vòng 99 ghế đỏ dưới gốc đa, chừa một chỗ",
           "cam": {
-            "on": "stools",
+            "on": "gap",
             "size": "wide",
-            "az": 40,
+            "az": 0,
             "move": "crane-up"
           },
           "light": "flash",
@@ -1211,9 +1211,9 @@
           "cam": {
             "on": "gap",
             "size": "close",
-            "az": 20,
+            "az": 35,
             "move": "push",
-            "h": 3.6,
+            "h": 4.2,
             "aimz": 1.0
           },
           "light": "night",
@@ -1232,7 +1232,8 @@
           ],
           "props": {
             "blue_stool": "placed"
-          }
+          },
+          "w": 1.8
         }
       ]
     },
@@ -1265,9 +1266,9 @@
           "cam": {
             "on": "gap",
             "size": "close",
-            "az": 35,
-            "h": 2.2,
-            "aimz": 1.1,
+            "az": -30,
+            "h": 3.6,
+            "aimz": 1.2,
             "move": "push"
           },
           "light": "night",
@@ -1288,7 +1289,8 @@
               "do": "sit-low",
               "face": "happy"
             }
-          ]
+          ],
+          "w": 1.4
         },
         {
           "see": "Toàn cảnh: cả thị trấn ngồi đầy vòng ghế quanh cây đa, đèn dây",
@@ -1323,7 +1325,8 @@
               "do": "sit-low",
               "face": "happy"
             }
-          ]
+          ],
+          "w": 1.0
         }
       ],
       "hold": 0.8
@@ -1375,10 +1378,10 @@
               "id": "na",
               "at": "stools",
               "off": [
-                9,
-                3
+                10.5,
+                2.6
               ],
-              "yaw": 200,
+              "yaw": 32,
               "do": "laugh",
               "face": "happy"
             }
@@ -1431,7 +1434,7 @@
             "do": "sit-stools",
             "face": "happy",
             "seed": 12,
-            "clear": 2
+            "clear": 3
           }
         }
       ]

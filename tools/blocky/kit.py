@@ -437,6 +437,29 @@ def act(do, t, phase=0.0, seat=SEAT):
         return dict(arms=(4, 118), arm_out=(0, -8), head=(-4, 0))
     if do == 'chair':
         return dict(**sitting)
+    if do == 'hold':  # right hand out in front, holding a thing (town things: props.hold)
+        return dict(arms=(4 + breathe, 72), arm_out=(0, -4), head=(breathe - 2, 0))
+    if do == 'hold-high':  # right hand up: a balloon string, a kite line, a sign
+        return dict(arms=(4 + breathe, 160), arm_out=(0, 6), head=(-8, 0))
+    if do == 'walk-hold':
+        sw = 32 * math.sin(ph * 1.7)
+        return dict(arms=(-sw, 72), arm_out=(0, -4), legs=(sw, -sw), lean=4, bob=abs(math.sin(ph * 1.7)) * 0.12)
+    if do == 'tiptoe':
+        sw = 14 * math.sin(ph * 1.2)
+        return dict(arms=(40, 40), arm_out=(12, 12), legs=(sw, -sw), lean=10, bob=0.25 + abs(math.sin(ph * 1.2)) * 0.06,
+                    head=(6, 0))
+    if do == 'walk-back':  # walking backwards, looking over a shoulder
+        sw = 24 * math.sin(ph * 1.5)
+        return dict(arms=(sw, -sw), legs=(-sw, sw), lean=-6, bob=abs(math.sin(ph * 1.5)) * 0.1, head=(0, 35))
+    if do == 'bow':
+        return dict(lean=28, arms=(8, 8), head=(14, 0))
+    if do == 'clap':
+        k = abs(math.sin(ph * 3.2))
+        return dict(arms=(78, 78), arm_out=(-18 * k - 4, -18 * k - 4), head=(-4, 0))
+    if do == 'look-up':
+        return dict(arms=(4, 4), head=(-26, 0), lean=-6)
+    if do == 'think':
+        return dict(arms=(4, 125), arm_out=(0, -26), head=(6, 12))
     return dict(arms=(2, 2))
 
 
@@ -461,7 +484,7 @@ def set_grade(G, mood, tint):
     if tint == 'warm':
         fac, col = 0.12, (1.0, 0.93, 0.85)
     if mood == 'flash':  # old-photo warmth, but the blue stool must still read blue
-        sat, fac, col = 0.85, 0.3, (1.0, 0.86, 0.66)
+        sat, fac, col = 0.5, 0.55, (1.0, 0.8, 0.55)  # a clear sepia: reads as 'long ago' at a glance
     G['hs'].inputs['Saturation'].default_value = sat
     G['mix'].inputs['Fac'].default_value = fac
     G['mix'].inputs[2].default_value = (*col, 1)

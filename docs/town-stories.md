@@ -82,6 +82,32 @@ và trả, câu hỏi bình luận), `lines` (mỗi câu một `beat`, `*từ*` 
 Câu đầu luôn mở bằng "Ở thị trấn này". Mỗi manh mối (`town.seeds`) gieo ở nửa đầu và trả ở cú lật.
 Hài trước, ấm sau; không doạ, không bạo lực, không chê ngoại hình. Mỗi tập một luật mới.
 
+### Dựng cho từng tập: biển, bảng, ghế, đồ vật (18/12)
+
+Thị trấn giữ nguyên qua mọi tập (cùng cây đa, loa, bảng tin, nhà Bi, tiệm cô Tư...). Mỗi tập đổi phần sau trong khối `town`
+(mặc định là tập "Ghế của bà"):
+
+- `sign`: chữ trên biển dưới loa phường, viết hoa, ngắn (vd `"CẤM CHẠY"`). Một shot đổi được bằng `props.sign`.
+- `board`: bảng tin vàng `{ "head": "...", "count": "...", "reveal": "...", "tick": ["...", "..."], "spin": {"from": 0, "to": 365, "suffix": " NGÀY"} }`.
+  Shot dùng `props.board_reveal` (đổi `head` thành `reveal`), `props.calendar_spin`, `props.calendar_tick`, hoặc `props.board` để ghi đè.
+- `stools`: `false` thì quảng trường không có 100 ghế, xích, ghế xanh (mọi tập mới trừ khi luật cần ghế).
+- `things`: đồ vật của tập, dựng bằng khối trong `tools/town/things.py`:
+  `{ "id": "dieu", "kind": "kite", "at": "square", "off": [3, 2], "z": 9, "color": [0.95, 0.3, 0.3], "scale": 1, "yaw": 0, "text": "...", "hidden": true }`.
+  Loại có sẵn (`kind`): kite, umbrella, balloon, lantern, clock, flowerpot, flower, tree, chicken, dog, cat, bicycle, bucket,
+  crate, bell, drum, letterbox, letter, icecream, book, camera, phone, signpost, banner, ladder, cake, basket, ball, paintcan,
+  bottle, door, watertower, table, pile, tv. Đồ có chữ: signpost, banner, crate, watertower.
+  Máy quay nhắm được vào đồ vật: `cam.on: "<id>"`.
+- Mỗi shot dàn đồ vật bằng `props`: `show`/`hide` (danh sách id), `anim` `{id: spin|bob|sway|fall|rise|pop|shake|roll|pulse}`
+  (đồng hồ `spin` quay kim, chuông `sway` đung đưa), `move` `{id: [dx, dy]}` trượt trong shot, `hold` `{actor: id}` cầm tay phải,
+  `text` `{id: "chữ mới"}`.
+- Dáng người (`do`): walk, run, stand, sit, wave, point, shout, laugh, cry, cover, nod, shock, dance, freeze, pull, knit, drink,
+  chin, hang, phone, hold, hold-high, walk-hold, tiptoe, walk-back, bow, clap, look-up, think, sleep-lean, rub-back...
+  (`node -e "import('./tools/town/episode.mjs').then(m=>console.log(m.DOS))"`).
+- Vai phụ: `extra` là cook, granny, young-woman, boy, girl, old-man, postman, farmer, guard, hoặc tự chọn màu
+  `{ "shirt": [r,g,b], "pants": [...], "hair": [...], "wear": ["hair"], "kid": true }`.
+
+`episode.mjs` kiểm hết các tên trên trước khi dựng.
+
 ## Nhịp và chữ
 
 - Dài 60–100 s. Giọng kể ~4,4 âm tiết/giây; tiếng Việt đếm theo âm tiết (từ có gạch nối đếm từng phần,

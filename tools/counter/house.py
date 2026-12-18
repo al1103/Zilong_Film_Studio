@@ -417,8 +417,13 @@ def apply(S, W, I, G, cam, shot, t_abs, H):
         W['phone'].scale = (1.4 * S.people[holder].scale,) * 3
     else:
         W['phone'].location = (0, 0, -50)
+    # the insert set sits far away but can show through a doorway: only render it in meter shots
+    on_meter = shot['cam'].get('on') == 'meter'
+    for o in bpy.data.objects:
+        if o.name.startswith('ins_'):
+            o.hide_render = not on_meter
     # meter insert: count down from the last value to the new one
-    if shot['cam'].get('on') == 'meter':
+    if on_meter:
         h_now = height_at(H, t_abs)
         if e and shot['start'] - e['t'] < 3.0:
             k = smooth(min(1.0, t / 0.55))
