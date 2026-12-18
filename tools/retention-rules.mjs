@@ -2,6 +2,7 @@
 // (docs/retention-rules.md). Values live in shotcraft/retention-rules.json;
 // title-to-brief puts them in its prompt, checkBriefRetention checks a brief,
 // and qa-video scores a finished video against them.
+import { formatRules } from './habit-format.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -555,7 +556,8 @@ export function checkArc(script, rules = rulesFor(genreOf(script))) {
     const inside = new Set(rules.habit?.insideScenes || []);
     const character = new Set(arc.characterScenes || ['street', 'feet', 'split']);
     const skip = new Set(arc.skipScenes || ['calendar']);
-    const most = arc.insideRun ?? 3;
+    const fr = formatRules(script);                 // "inside-out" stays inside longer (habit.format)
+    const most = Math.max(arc.insideRun ?? 3, fr.insideRun ?? 0);
     let run = 0;
     let first = 0;
     let before = null;
@@ -563,7 +565,7 @@ export function checkArc(script, rules = rulesFor(genreOf(script))) {
       if (skip.has(unit.scene)) return;
       if (inside.has(unit.scene)) {
         if (run === 0) first = i;
-        if (run === 0 && !character.has(before) && !(i === 0 && habit[1]?.rewind)) issues.push(`Inside view: shot ${i + 1} ("${unit.text}") follows no walker shot; show the moment it belongs to first.`);
+        if (run === 0 && !character.has(before) && !(i === 0 && (habit[1]?.rewind || fr.insideFirst))) issues.push(`Inside view: shot ${i + 1} ("${unit.text}") follows no walker shot; show the moment it belongs to first.`);
         run += 1;
         if (run === most + 1) issues.push(`Inside view: ${run} body views in a row from shot ${first + 1}; cut back to the walker after ${most}.`);
       } else run = 0;
@@ -616,7 +618,11 @@ export function checkLook(script, rules = rulesFor(genreOf(script))) {
   const revealAt = Math.ceil(shots.length * (look.revealFrom ?? 0.5));
   // One exception: shot 1 may open on the result (the day-100 inside) when shot 2
   // rewinds to day 1 ("rewind": true), so the opening is a question the video answers.
+  // A format that sets day 1 beside day 100 from the start ("versus", shotcraft/habit-formats.json)
+  // shows the late body early on purpose.
+  const fr = formatRules(script);
   shots.slice(0, revealAt).forEach((shot, i) => {
+    if (fr.earlyReveal) return;
     if (i === 0 && shots[1]?.rewind) return;
     if (shot.scene === 'body3d' && (shot.morph || Number(shot.state) >= 0.5)) issues.push(`Shot ${i + 1} shows the changed inside too early: keep body3d at day-1 states before shot ${revealAt + 1}, so the reveal comes after the struggle.`);
   });
@@ -642,15 +648,21 @@ export function checkLook(script, rules = rulesFor(genreOf(script))) {
     const n = shots.filter((shot) => shot.scene === 'body3d').length;
     if (n < (look.minBody3d ?? 3)) issues.push(`A ${days}-day Short shows the inside of the body in 3D: use at least ${look.minBody3d ?? 3} "body3d" shots (found ${n}), or set "habit.look": "2d".`);
     issues.push(...checkCamera(shots, look));
+    // The ending follows the brief's format (habit.format, owner 18/12: each 100-day video built
+    // differently): "rewind" loops back to shot 1 with a question, the others end their own way
+    // (tools/habit-format.mjs checks those).
     const a = shots[0];
     const z = shots[shots.length - 1];
-    if (shots.length > 2 && (a.scene !== z.scene || (a.set || '') !== (z.set || ''))) {
+    if (fr.loop && shots.length > 2 && (a.scene !== z.scene || (a.set || '') !== (z.set || ''))) {
       issues.push(`Loop: end on the same scene as shot 1 (${a.scene}${a.set ? ` ${a.set}` : ''}), so the Short repeats without a seam.`);
     }
-    if (shots.length > 2 && !/\?/.test(String(z.text))) issues.push(`Loop: the last shot asks the viewer something ("WHICH HEART / IS YOURS?"), so they answer in the comments.`);
+    if (fr.endQuestion && shots.length > 2 && !/\?/.test(String(z.text))) issues.push(`Loop: the last shot asks the viewer something ("WHICH HEART / IS YOURS?"), so they answer in the comments.`);
     const tail = shots.slice(-5, -1);
-    if (shots.length > 6 && script?.habit?.upgrades?.split !== false && !tail.some((shot) => shot.scene === 'split')) {
+    if (fr.split === 'tail' && shots.length > 6 && script?.habit?.upgrades?.split !== false && !tail.some((shot) => shot.scene === 'split')) {
       issues.push('Ending: put a "split" shot (day 1 beside day 100, one camera) in the 4 shots before the last, so the change is seen side by side (repo owner 18/12).');
+    }
+    if (fr.split === 'first-last' && shots.length > 2 && (a.scene !== 'split' || z.scene !== 'split')) {
+      issues.push(`Format "${fr.name}": open and close on a "split" shot (day 1 beside day 100).`);
     }
   }
   return issues;
@@ -720,9 +732,10 @@ export function checkHabit(script, habit = {}) {
   });
   let day = 1;
   let back = false;
+  const pairs = formatRules(script).pairs;          // "versus": day 1 and day 100 take turns on purpose
   shots.forEach((shot, i) => {
     if (shot.day !== undefined) {
-      if (Number(shot.day) < day && !(i === 1 && shot.rewind)) back = true;
+      if (Number(shot.day) < day && !(i === 1 && shot.rewind) && !pairs) back = true;
       day = Number(shot.day);
     }
   });

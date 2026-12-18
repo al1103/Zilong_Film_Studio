@@ -18,8 +18,16 @@
 //    close-up has a short "how" caption (what the habit does to that part, 6 words or
 //    fewer), and each one is copied word for word into <brief>.facts.md with its source.
 //
+// 4. Sound and format (owner 18/12, "mỗi 1 video âm thanh khác nhau và format làm khác nhau của
+//    100day"): every brief names a sound profile ("habit.sound") and a format ("habit.format") from
+//    shotcraft/habit-formats.json; the sound must differ from the last `recentSounds` videos, the
+//    format from the last `recentFormats`, the pair from the last `recentPairs`, and the shot list
+//    must follow its format (tools/habit-format.mjs). A video logged without them counts as the old
+//    defaults (drive, rewind).
+//
 //   node tools/variety-check.mjs <brief.json> [--recent a.json,b.json] [--log-file f]
 //   node tools/variety-check.mjs --log <brief.json>     (after a render: remember it)
+//   node tools/variety-check.mjs --pick                 (the sound and format to use next)
 //
 // Exit 1 on a problem, with one line per problem. Runs before Blender, so nothing
 // is rendered for a brief that would repeat an earlier video.
@@ -27,6 +35,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cameraOf } from './retention-rules.mjs';
+import { checkFormat, loadFormats, pickNext, soundName, formatName } from './habit-format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SUBJECTS_PATH = path.join(ROOT, 'shotcraft', 'body-subjects.json');
@@ -64,6 +73,8 @@ export function fingerprint(brief, table = loadSubjects()) {
     sets: [...new Set(inside.map((s) => s.set || 'heart'))].sort(),
     changes: [...new Set(late.filter((s) => (s.set || 'heart') === (inside[0]?.set || 'heart')).flatMap((s) => [].concat(s.change || [])))].sort(),
     seq: shots.map((s) => `${s.scene}:${s.scene === 'body3d' ? s.set || 'heart' : ''}:${cameraOf(s)}`),
+    sound: soundName(brief),
+    format: formatName(brief),
   };
 }
 
@@ -148,16 +159,38 @@ export function remember(brief, file = defaultLog(), table = loadSubjects()) {
   return true;
 }
 
+// Rule 4: a sound and a format the last few videos did not use (others: oldest first).
+export function checkSoundFormat(mine, others, formats = loadFormats()) {
+  const issues = [];
+  const v = formats.variety || {};
+  const sound = (o) => o.sound || formats.defaults.sound;
+  const format = (o) => o.format || formats.defaults.format;
+  const lastN = (n) => others.slice(-n);
+  const hitS = lastN(v.recentSounds ?? 3).filter((o) => sound(o) === mine.sound);
+  if (hitS.length) issues.push(`Same sound "${mine.sound}" as "${hitS[hitS.length - 1].name}" (one of the last ${v.recentSounds ?? 3} 100-day videos): set "habit.sound" to another profile (node tools/variety-check.mjs --pick).`);
+  const hitF = lastN(v.recentFormats ?? 2).filter((o) => format(o) === mine.format);
+  if (hitF.length) issues.push(`Same format "${mine.format}" as "${hitF[hitF.length - 1].name}" (one of the last ${v.recentFormats ?? 2} 100-day videos): set "habit.format" to another one and rebuild the shot list for it.`);
+  const hitP = lastN(v.recentPairs ?? 6).filter((o) => sound(o) === mine.sound && format(o) === mine.format);
+  if (hitP.length && !hitS.length && !hitF.length) issues.push(`Same sound and format (${mine.sound} + ${mine.format}) as "${hitP[hitP.length - 1].name}": change one of them.`);
+  return issues;
+}
+
 export function checkVariety(brief, { recent = [], log = [] } = {}, table = loadSubjects()) {
   if (!applies(brief)) return [];
   const mine = fingerprint(brief, table);
   const others = [...log, ...recent.map((b) => fingerprint(b, table))].filter((o) => o.name !== mine.name);
-  return [...checkSubjects(brief, table), ...others.flatMap((o) => compare(mine, o, table))];
+  return [...checkSubjects(brief, table), ...others.flatMap((o) => compare(mine, o, table)),
+    ...checkSoundFormat(mine, others)];
 }
 
 function main(argv) {
   const flag = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
   const logFile = flag('--log-file') || defaultLog();
+  if (argv[0] === '--pick') {
+    const next = pickNext(readLog(logFile, Math.max(loadFormats().variety?.recentPairs ?? 6, loadSubjects().variety?.recentVideos ?? 6)));
+    console.log(JSON.stringify(next));
+    return 0;
+  }
   if (argv[0] === '--log') {
     const brief = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
     if (remember(brief, logFile)) console.log(`variety: remembered ${brief.name} in ${logFile}`);
@@ -169,7 +202,8 @@ function main(argv) {
   const recent = (flag('--recent') || '').split(',').filter(Boolean).map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
   const factsFile = file.replace(/\.json$/, '.facts.md');
   const facts = fs.existsSync(factsFile) ? fs.readFileSync(factsFile, 'utf8') : null;
-  const issues = [...checkVariety(brief, { recent, log: readLog(logFile) }), ...checkMechanism(brief, facts)];
+  const issues = [...checkVariety(brief, { recent, log: readLog(logFile) }), ...checkMechanism(brief, facts),
+    ...(applies(brief) ? checkFormat(brief) : [])];
   if (!applies(brief)) { console.log('variety: not a 100-day 3D brief, nothing to check'); return 0; }
   if (issues.length) {
     console.error(`variety: FAIL for ${brief.name}`);
@@ -177,7 +211,7 @@ function main(argv) {
     return 1;
   }
   const fp = fingerprint(brief);
-  console.log(`variety: ok (${fp.kind}, opens on ${fp.lead}, ${fp.sets.join('/')}, ${fp.accent})`);
+  console.log(`variety: ok (${fp.kind}, opens on ${fp.lead}, ${fp.sets.join('/')}, ${fp.accent}, sound ${fp.sound}, format ${fp.format})`);
   return 0;
 }
 

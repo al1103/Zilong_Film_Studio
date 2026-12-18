@@ -137,7 +137,9 @@ def lerp(a, b, u):
 # ------------------------------------------------------------------ plan (same timing as habit.py)
 def plan_shots(brief):
     h = brief['habit']
-    beat = 60.0 / float(h.get('bpm', 140))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import habitstyle                       # the tempo of the brief's sound profile (habit.sound)
+    beat = 60.0 / habitstyle.bpm(brief)
     t, out = 0.0, []
     for k, s in enumerate(h['shots']):
         s = dict(s)

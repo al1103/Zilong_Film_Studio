@@ -18,6 +18,7 @@ mkdir -p "$WORK" "$(dirname "$OUT")"
 # Variety check (repo owner 18/12: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu"):
 # the 3D close-ups show what this habit really trains (shotcraft/body-subjects.json) and must
 # not repeat the last few 100-day videos (VARIETY_LOG). Runs before Blender; nothing is rendered on a FAIL.
+# Stops before Blender on repeats: organs/opening (body-subjects), sound (last 3), format (last 2), and a shot list off its format (shotcraft/habit-formats.json).
 node tools/variety-check.mjs "$BRIEF" ${RECENT_BRIEFS:+--recent "$RECENT_BRIEFS"}
 # Look check first (docs/habit.md): one frame per shot, checked against each shot's
 # "see" by tools/review-look.mjs (code checks, then a Claude reviewer). The full
@@ -57,7 +58,7 @@ fi
 [ "${PREVIEW_ONLY:-}" = 1 ] && exit 0
 if grep -q '"body3d"' "$BRIEF"; then          # 3D close-ups: Blender plates first, two halves side by side
   mkdir -p "$PLATES"
-  N=$(python3 -c 'import json,sys; h=json.load(open(sys.argv[1]))["habit"]; print(round(sum(s.get("beats",2) for s in h["shots"])*60/h.get("bpm",140)*30))' "$BRIEF")
+  N=$(python3 -c 'import json,sys; sys.path.insert(0,"tools/comic-history"); import habitstyle as HS; b=json.load(open(sys.argv[1])); h=b["habit"]; print(round(sum(s.get("beats",2) for s in h["shots"])*60/HS.bpm(b)*30))' "$BRIEF")
   for half in "1 2" "2 2"; do
     set -- $half
     blender -b --factory-startup --python tools/comic-history/body3d.py -- "$BRIEF" "$PLATES" \

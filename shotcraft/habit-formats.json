@@ -1,0 +1,154 @@
+{
+  "doc": "docs/habit.md (Âm thanh và khuôn dựng riêng cho mỗi video)",
+  "why": "Repo owner 18/12: \"mỗi 1 video âm thanh khác nhau và format làm khác nhau của 100day\". Every 100-day video picks one sound profile (habit.sound) and one format (habit.format) that the last few 100-day videos did not use; tools/variety-check.mjs blocks a repeat before Blender and --pick suggests the next pair.",
+  "variety": {
+    "recentSounds": 3,
+    "recentFormats": 2,
+    "recentPairs": 6,
+    "seconds": [15, 25]
+  },
+  "defaults": { "sound": "drive", "format": "rewind" },
+  "sounds": {
+    "drive": {
+      "label": "four-on-the-floor drive: kick every beat, clap on 2 and 4, hats, minor sub bass, synth stab",
+      "bpm": 140,
+      "drums": "four",
+      "lead": "stab",
+      "dayHit": "sub",
+      "cut": "whoosh",
+      "riser": "noise",
+      "end": "stop",
+      "heart": "deep",
+      "steps": "asphalt"
+    },
+    "halftime": {
+      "label": "half-time trap: kick on 1 and the and-of-3, snare on 3, rolling hats, a long gliding 808",
+      "bpm": 150,
+      "drums": "half",
+      "lead": "bell",
+      "dayHit": "boom",
+      "cut": "tick",
+      "riser": "snare-roll",
+      "end": "tapestop",
+      "heart": "electronic",
+      "steps": "track"
+    },
+    "strings": {
+      "label": "orchestral pulse: staccato string ostinato, pizzicato bass, timpani on each new day, a string swell into day 100",
+      "bpm": 136,
+      "drums": "timpani",
+      "lead": "strings",
+      "dayHit": "timpani",
+      "cut": "swell",
+      "riser": "crescendo",
+      "end": "chord",
+      "heart": "muffled",
+      "steps": "gravel"
+    },
+    "clock": {
+      "label": "minimal clock: a tick on every beat, soft kick on 1, a piano arpeggio, a bell on each new day",
+      "bpm": 128,
+      "drums": "tick",
+      "lead": "piano",
+      "dayHit": "bell",
+      "cut": "flick",
+      "riser": "ticks",
+      "end": "ding",
+      "heart": "deep",
+      "steps": "wood"
+    },
+    "tribal": {
+      "label": "drum circle: low and high toms, shaker 16ths, claps, a drone, a gong on each new day",
+      "bpm": 144,
+      "drums": "toms",
+      "lead": "drone",
+      "dayHit": "gong",
+      "cut": "shaker",
+      "riser": "toms-roll",
+      "end": "gong",
+      "heart": "muffled",
+      "steps": "gravel"
+    },
+    "synthwave": {
+      "label": "synthwave: 16th-note arpeggio through the chords, kick on 1 and 3, a big gated snare on 2 and 4, a pad",
+      "bpm": 124,
+      "drums": "gated",
+      "lead": "arp",
+      "dayHit": "reverse",
+      "cut": "zap",
+      "riser": "sweep",
+      "end": "reverse",
+      "heart": "electronic",
+      "steps": "asphalt"
+    }
+  },
+  "formats": {
+    "rewind": {
+      "label": "Kết quả trước rồi tua lại: shot 1 là bên trong ngày 100 kèm câu hỏi, shot 2 tua về ngày 1, đếm ngày lên qua các tờ lịch, chia đôi gần cuối, shot cuối quay lại cảnh shot 1 bằng câu hỏi.",
+      "opening": "result-rewind",
+      "order": "up",
+      "calendars": [4, 6],
+      "split": "tail",
+      "ending": "loop-question",
+      "earlyReveal": false,
+      "insideShare": [0.2, 0.45],
+      "insideRun": 3,
+      "layout": { "hud": "boxes", "words": "center", "cut": "flash" }
+    },
+    "versus": {
+      "label": "Đặt cạnh nhau từ đầu: shot 1 chia đôi ngày 1 và ngày 100 hỏi đâu là ngày 100, rồi từng cặp ngày 1 / ngày 100 (đường phố, chân, cơ quan), ít lịch, kết bằng chia đôi trả lời.",
+      "opening": "split-question",
+      "order": "pairs",
+      "calendars": [0, 2],
+      "split": "first-last",
+      "ending": "split-answer",
+      "earlyReveal": true,
+      "insideShare": [0.2, 0.45],
+      "insideRun": 3,
+      "layout": { "hud": "strip", "words": "left", "cut": "whip" }
+    },
+    "checkpoints": {
+      "label": "Trạm dừng: shot 1 là ngày 1 với câu hỏi \"đến ngày 100 thì sao?\", mỗi tờ lịch là một trạm và ngay sau là một cận cảnh 3D ở mốc đó, chia đôi gần cuối, kết bằng câu chốt.",
+      "opening": "day1-question",
+      "order": "up",
+      "calendars": [4, 6],
+      "split": "tail",
+      "ending": "punchline",
+      "calendarThenInside": true,
+      "earlyReveal": false,
+      "insideShare": [0.25, 0.5],
+      "insideRun": 3,
+      "layout": { "hud": "corner", "words": "band", "cut": "glitch" }
+    },
+    "inside-out": {
+      "label": "Ở trong người: mở bằng cú lặn thẳng vào cơ quan ngày 1, phần lớn video ở bên trong (3D), người đi bộ chỉ chen vài nhịp, kết bằng cú bay ra khỏi ngực ra phố ngày 100.",
+      "opening": "inside-dive",
+      "order": "up",
+      "calendars": [2, 4],
+      "split": "tail",
+      "ending": "emerge",
+      "earlyReveal": false,
+      "insideShare": [0.45, 0.7],
+      "insideRun": 5,
+      "layout": { "hud": "strip", "words": "center", "cut": "iris" }
+    },
+    "myth": {
+      "label": "Thử một lời đồn: shot 1 nêu lời đồn thành câu hỏi (\"10 PHÚT / VÔ ÍCH?\"), ngày 1 thử, bằng chứng (biểu đồ) đến giữa video chứ không chỉ cuối, kết bằng phán quyết.",
+      "opening": "claim-question",
+      "order": "up",
+      "calendars": [3, 5],
+      "split": "tail",
+      "ending": "verdict",
+      "barsMiddle": true,
+      "earlyReveal": false,
+      "insideShare": [0.2, 0.45],
+      "insideRun": 3,
+      "layout": { "hud": "corner", "words": "left", "cut": "flash" }
+    }
+  },
+  "layouts": {
+    "hud": ["boxes", "strip", "corner"],
+    "words": ["center", "left", "band"],
+    "cut": ["flash", "whip", "glitch", "iris"]
+  }
+}

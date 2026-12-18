@@ -52,6 +52,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import figure as FIG  # noqa: E402
+import habitstyle as HS  # noqa: E402  (habit.sound / habit.format / habit.layout, owner 18/12)
 
 if os.environ.get('WALKER_SHEETS'):
     import sheetwalker as SHEET  # noqa: E402
@@ -87,7 +88,13 @@ class Plan:
         h = brief['habit']
         self.days = int(h.get('days', 100))
         self.session = float(h.get('session', 60))
-        self.bpm = float(h.get('bpm', 140))
+        # Sound profile, format and layout (shotcraft/habit-formats.json; repo owner 18/12: "mỗi 1 video
+        # âm thanh khác nhau và format làm khác nhau của 100day"). The tempo is the profile's unless
+        # the brief pins "habit.bpm".
+        self.sound = HS.sound(brief)
+        self.format = HS.format_name(brief)
+        self.layout = HS.layout(brief)
+        self.bpm = HS.bpm(brief)
         self.beat = 60.0 / self.bpm
         # The five upgrades the repo owner picked on 18/12 (docs/habit.md), on by default for
         # 100-day videos; "habit": {"upgrades": {"steps": false, ...}} turns one off.
@@ -165,22 +172,32 @@ def fit_size(lines, width, start=210, least=110):
     return size
 
 
-def draw_words(out, s, lt, first, report):
+def draw_words(out, s, lt, first, report, style='center', top=0.165):
+    """The big words. style (habit.layout.words, the format's layout): "center" (white or the tone's
+    colour, centred), "left" (flush left, ragged right) or "band" (dark words on a band in the tone's
+    colour, one band a line)."""
     lines = word_lines(s['text'].upper())
-    size = fit_size(lines, 0.90 * W)
+    size = fit_size(lines, (0.84 if style != 'center' else 0.90) * W)
     col = TONES.get(s.get('tone', 'neutral'), WHITE)
     pop = 1.0 if first and lt < 1e-6 else 1.0 + 0.22 * (1 - ease(lt / 0.12))
-    y = 0.165 * H
-    lh = size * 1.02
+    y = top * H
+    lh = size * (1.12 if style == 'band' else 1.02)
     for k, line in enumerate(lines):
-        img = stroke_text(line, size, col, INK)
+        img = stroke_text(line, size, INK, col) if style == 'band' else stroke_text(line, size, col, INK)
         if pop != 1.0:
             img = img.resize((int(img.width * pop), int(img.height * pop)), Image.BICUBIC)
-        sh = Image.new('RGBA', img.size, (0, 0, 0, 0))
-        sh.putalpha(img.getchannel('A').point(lambda v: int(v * 0.55)))
         cy = y + lh * (k + 0.5)
-        out.alpha_composite(sh, (int(W / 2 - img.width / 2 + 10), int(cy - img.height / 2 + 12)))
-        out.alpha_composite(img, (int(W / 2 - img.width / 2), int(cy - img.height / 2)))
+        x = 0.07 * W if style != 'center' else W / 2 - img.width / 2
+        if style == 'band':                               # the band runs in from the left edge
+            grow = ease(min(1.0, lt / 0.12)) if not (first and lt < 1e-6) else 1.0
+            d = ImageDraw.Draw(out)
+            x1 = (x + img.width + 0.03 * W) * grow
+            d.rectangle((0, cy - img.height * 0.52, x1, cy + img.height * 0.52), fill=col + (240,))
+        else:
+            sh = Image.new('RGBA', img.size, (0, 0, 0, 0))
+            sh.putalpha(img.getchannel('A').point(lambda v: int(v * 0.55)))
+            out.alpha_composite(sh, (int(x + 10), int(cy - img.height / 2 + 12)))
+        out.alpha_composite(img, (int(x), int(cy - img.height / 2)))
     report['textPx'] = min(report.get('textPx', 999), size)
     report['wordsBottom'] = max(report.get('wordsBottom', 0), (y + lh * len(lines)) / H)
 
@@ -215,7 +232,83 @@ def clock_text(sec):
     return f'{sec // 60}:{sec % 60:02d}'
 
 
+def hud_values(plan, s, t):
+    """The clock box: the big text, its small line and colour (a running total, the countdown,
+    hours slept or the session clock)."""
+    lt = t - s['t']
+    hud = s.get('hud') or {}
+    if 'total' in hud:
+        a, b = hud['total']
+        val = lerp(a, b, ease(min(1.0, lt / max(0.2, s['dur'] * 0.8))))
+        return f'{int(round(val)):,}', 'TOTAL ' + str(hud.get('unit', 'MIN')), GOLD
+    a, b = s['clock_span']
+    u = min(1.0, max(0.0, (t - a) / max(0.1, b - a)))
+    if plan.up['countdown']:                       # 11:00 down to 0:00, gold once the session is done
+        left = (1 - u) * plan.session
+        return clock_text(left), 'LEFT', GOLD if left < 0.5 else WHITE
+    if plan.session >= 3600:                       # a night's sleep (18/12, same-bedtime-100-days): hours slept
+        slept = int(u * plan.session) // 60
+        return f'{slept // 60}:{slept % 60:02d}', 'HOURS', GOLD if u > 0.99 else WHITE
+    return clock_text(u * plan.session), f'/ {clock_text(plan.session)}', WHITE
+
+
+def draw_hud_strip(out, plan, s, t, report):
+    """One slim bar across the top: DAY x/N on the left, the clock on the right, the days filling it."""
+    d = ImageDraw.Draw(out)
+    lt = t - s['t']
+    x0, x1, y0, hh = 0.04 * W, 0.96 * W, 0.03 * H, 112
+    prev, cur = s['prev_day'] / plan.days, s['day'] / plan.days
+    u = lerp(prev, cur, ease(lt / 0.4))
+    d.rounded_rectangle((x0, y0, x1, y0 + hh + 18), 22, fill=(10, 10, 18, 230), outline=WHITE, width=4)
+    if u > 0.01:                                       # the days fill a thin bar along the strip's foot
+        d.rounded_rectangle((x0 + 14, y0 + hh - 2, x0 + 14 + (x1 - x0 - 28) * u, y0 + hh + 8), 5,
+                            fill=GOLD if s['day'] >= plan.days else ACCENT)
+    hh -= 6
+    pop = 1.0 + (0.25 * (1 - ease(lt / 0.18)) if s['day'] != s['prev_day'] else 0)
+    done = s['day'] >= plan.days
+    fl, fn = font(BOLD, 40), font(BLACK, int(84 * pop))
+    d.text((x0 + 28, y0 + hh / 2), 'DAY', font=fl, fill=(200, 200, 215), anchor='lm')
+    xx = x0 + 28 + text_w('DAY', fl) + 14
+    d.text((xx, y0 + hh / 2), f"{s['day']}", font=fn, fill=GOLD if done else WHITE, anchor='lm')
+    d.text((xx + text_w(str(s['day']), fn) + 8, y0 + hh / 2 + 10), f'/{plan.days}', font=font(BOLD, 34),
+           fill=(190, 190, 205), anchor='lm')
+    big, small, col = hud_values(plan, s, t)
+    fb, fsm = font(BLACK, 64), font(BOLD, 30)
+    d.text((x1 - 28, y0 + hh / 2), small, font=fsm, fill=(190, 190, 205), anchor='rm')
+    d.text((x1 - 28 - text_w(small, fsm) - 16, y0 + hh / 2), big, font=fb, fill=col, anchor='rm')
+    report['hudBottom'] = max(report.get('hudBottom', 0), (y0 + hh + 24) / H)
+
+
+def draw_hud_corner(out, plan, s, t, report):
+    """A round badge top left: the day inside a ring that fills to day N, the clock under it."""
+    d = ImageDraw.Draw(out)
+    lt = t - s['t']
+    cx, cy, r = 0.15 * W, 0.035 * H + 116, 112
+    prev, cur = s['prev_day'] / plan.days, s['day'] / plan.days
+    u = lerp(prev, cur, ease(lt / 0.4))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(10, 10, 18, 230), outline=(80, 80, 95), width=14)
+    if u > 0.005:
+        d.arc((cx - r, cy - r, cx + r, cy + r), -90, -90 + 360 * u, fill=GOLD if s['day'] >= plan.days else ACCENT, width=14)
+    pop = 1.0 + (0.25 * (1 - ease(lt / 0.18)) if s['day'] != s['prev_day'] else 0)
+    d.text((cx, cy - 40), 'DAY', font=font(BOLD, 34), fill=(200, 200, 215), anchor='mm')
+    d.text((cx, cy + 18), str(s['day']), font=font(BLACK, int(88 * pop)), fill=GOLD if s['day'] >= plan.days else WHITE, anchor='mm')
+    big, small, col = hud_values(plan, s, t)
+    f = font(BLACK, 64)
+    w = text_w(big, f) + text_w(small, font(BOLD, 30)) + 76
+    x1 = 0.95 * W
+    y0 = 0.035 * H
+    d.rounded_rectangle((x1 - w, y0, x1, y0 + 100), 24, fill=(10, 10, 18, 225), outline=col, width=4)
+    d.text((x1 - w + 26, y0 + 50), big, font=f, fill=col, anchor='lm')
+    d.text((x1 - 26, y0 + 58), small, font=font(BOLD, 30), fill=(190, 190, 205), anchor='rm')
+    report['hudBottom'] = max(report.get('hudBottom', 0), (cy + r) / H)
+
+
 def draw_hud(out, plan, s, t, report):
+    style = getattr(plan, 'layout', {}).get('hud', 'boxes')
+    if style == 'strip':
+        return draw_hud_strip(out, plan, s, t, report)
+    if style == 'corner':
+        return draw_hud_corner(out, plan, s, t, report)
     d = ImageDraw.Draw(out)
     lt = t - s['t']
     x0, y0 = 0.05 * W, 0.035 * H
@@ -235,22 +328,7 @@ def draw_hud(out, plan, s, t, report):
     x += wn + 10
     d.text((x, y0 + 72), f'/{plan.days}', font=fs, fill=(170, 170, 185), anchor='lm')
     # clock (or running total) on the right
-    hud = s.get('hud') or {}
-    if 'total' in hud:
-        a, b = hud['total']
-        val = lerp(a, b, ease(min(1.0, lt / max(0.2, s['dur'] * 0.8))))
-        big, small, col = f'{int(round(val)):,}', 'TOTAL ' + str(hud.get('unit', 'MIN')), GOLD
-    else:
-        a, b = s['clock_span']
-        u = min(1.0, max(0.0, (t - a) / max(0.1, b - a)))
-        if plan.up['countdown']:                       # 11:00 down to 0:00, gold once the session is done
-            left = (1 - u) * plan.session
-            big, small, col = clock_text(left), 'LEFT', GOLD if left < 0.5 else WHITE
-        elif plan.session >= 3600:                     # a night's sleep (18/12, same-bedtime-100-days): hours slept
-            slept = int(u * plan.session) // 60
-            big, small, col = f'{slept // 60}:{slept % 60:02d}', 'HOURS', GOLD if u > 0.99 else WHITE
-        else:
-            big, small, col = clock_text(u * plan.session), f'/ {clock_text(plan.session)}', WHITE
+    big, small, col = hud_values(plan, s, t)
     fb, fsm = font(BLACK, 84), font(BOLD, 36)
     bw = max(text_w(big, fb), text_w(small, fsm)) + 64
     x1 = 0.95 * W
@@ -715,6 +793,38 @@ def camera_move(s, lt):
         return z, fx, fy, s.get('at', [0.47, 0.51])
     return 1.0, fx, fy, None
 
+def cut_in(out, style, lt, s):
+    """How a shot arrives (habit.layout.cut): "flash" (a white flash, drawn after the words),
+    "whip" (the picture slides in from the side, blurred), "glitch" (colour channels torn apart
+    for a few frames) or "iris" (the picture opens from a circle in the middle). The HUD and the
+    words are drawn after, so they never move."""
+    if style == 'whip' and lt < 0.10:
+        k = 1 - ease(lt / 0.10)
+        side = 1 if s['index'] % 2 else -1
+        moved = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        moved.alpha_composite(out.filter(ImageFilter.BoxBlur(int(4 + 26 * k))), (int(side * 0.35 * W * k), 0))
+        return moved
+    if style == 'glitch' and lt < 0.10:
+        a = np.asarray(out.convert('RGB')).copy()
+        sh = int(26 * (1 - lt / 0.10)) + 4
+        a[..., 0] = np.roll(a[..., 0], sh, axis=1)
+        a[..., 2] = np.roll(a[..., 2], -sh, axis=1)
+        rnd = random.Random(s['index'])
+        for _ in range(4):                                  # a few torn bands
+            y0 = rnd.randrange(0, H - 80)
+            y1 = y0 + rnd.randrange(20, 80)
+            a[y0:y1] = np.roll(a[y0:y1], rnd.randrange(-90, 90), axis=1)
+        return Image.fromarray(a, 'RGB').convert('RGBA')
+    if style == 'iris' and lt < 0.14:
+        r = (0.06 + 0.94 * ease(lt / 0.14)) * math.hypot(W, H) / 2
+        mask = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(mask).ellipse((W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r), fill=255)
+        black = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        black.paste(out, (0, 0), mask)
+        return black
+    return out
+
+
 def render_frame(args):
     brief, n, frames_dir = args[:3]
     clean = args[3] if len(args) > 3 else None
@@ -734,9 +844,13 @@ def render_frame(args):
     for yy in range(top.height):
         td.line((0, yy, W, yy), fill=(0, 0, 0, int(120 * (1 - yy / top.height) ** 1.6)))
     out.alpha_composite(top)
+    lay = plan.layout
+    if s['index']:
+        out = cut_in(out, lay.get('cut', 'flash'), lt, s)
     draw_hud(out, plan, s, t, report)
-    draw_words(out, s, lt, s['index'] == 0, report)
-    if s['index'] and lt < 0.08:
+    draw_words(out, s, lt, s['index'] == 0, report, lay.get('words', 'center'),
+               0.12 if lay.get('hud') == 'strip' else 0.165)
+    if s['index'] and lt < 0.08 and (lay.get('cut', 'flash') == 'flash' or s.get('flash')):
         a = 190 if s.get('flash') else 70
         out.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(a * (1 - lt / 0.08)))))
     out.convert('RGB').save(os.path.join(frames_dir, f'frame-{n + 1:05d}.png'))
@@ -793,11 +907,15 @@ def music_label(v):
 
 
 def music(plan, path, variant=None):
-    """Our own 140 BPM drive: kick on every beat, a clap on 2 and 4, hats, a minor sub bass
-    and a stab that opens up by day 7, a riser into day 100, a hit on every new day, and a hard
-    stop on the last downbeat (the loop point). The key, chord loop, hat feel and stab come from
-    `variant` (music_variant)."""
+    """Our own track, made in code. The sound profile (habit.sound, shotcraft/habit-formats.json;
+    repo owner 18/12: "mỗi 1 video âm thanh khác nhau") picks the groove (drive, halftime,
+    strings, clock, tribal, synthwave), the sound on each new day, on each cut, the riser into
+    day 100, the ending, the heartbeat's timbre and the ground the footsteps land on. The key,
+    chord loop, hat feel and stab come from `variant` (music_variant). Every profile opens up by
+    day 7, rises into day 100 and stops hard on the last downbeat (the loop point)."""
     v = variant or dict(MUSIC_CLASSIC)
+    prof = getattr(plan, 'sound', None) or {'name': 'drive', 'drums': 'four', 'dayHit': 'sub', 'cut': 'whoosh',
+                                            'riser': 'noise', 'end': 'stop', 'heart': 'deep', 'steps': 'asphalt'}
     shift = 2 ** (MUSIC_KEYS[v['key']] / 12)
     roots, triads = MUSIC_LOOPS[v['loop']]
     N = int(SR * plan.end)
@@ -822,59 +940,210 @@ def music(plan, path, variant=None):
 
     hat_n, clap_n, air = noise_band(7000, 14000), noise_band(900, 5000), noise_band(400, 9000)
     scuff_n, click_n = noise_band(500, 2400), noise_band(2200, 8000)
+    low_n = noise_band(60, 400)
     out = np.zeros(N)
+
+    # --- short sounds, computed only where they ring (cheap enough for 16th-note parts)
+    def add(start, dur, fn):
+        i0, i1 = max(0, int(start * SR)), min(N, int((start + dur) * SR))
+        if i1 > i0:
+            u = np.arange(i1 - i0) / SR + (i0 / SR - start)
+            out[i0:i1] += fn(u, i0, i1)
+
+    def thump(start, f0, f1, dec, g, bend=0.03, att=0.002):
+        """A pitched drum: kick, tom, timpani, 808, heartbeat."""
+        add(start, dec * 7, lambda u, a, b: g * np.sin(2 * np.pi * np.cumsum(f0 + f1 * np.exp(-np.maximum(u, 0) / bend)) / SR)
+            * np.minimum(1, np.maximum(u, 0) / att) * np.exp(-np.maximum(u, 0) / dec))
+
+    def hiss(start, band, dec, g, att=0.001, gate=None):
+        def fn(u, a, b):
+            e = np.minimum(1, np.maximum(u, 0) / att) * np.exp(-np.maximum(u, 0) / dec)
+            if gate:
+                e = e * (u < gate)
+            return g * band[a:b] * e
+        add(start, gate or dec * 7, fn)
+
+    def tone(start, f, dur, g, kind='sine', att=0.004, dec=None):
+        dec = dec or dur
+
+        def fn(u, a, b):
+            uu = np.maximum(u, 0)
+            ph = 2 * np.pi * f * uu
+            if kind == 'saw':
+                w = sum(np.sin(n * ph) / n for n in range(1, 9)) * 0.6
+            elif kind == 'soft':                      # a string: few harmonics, bowed attack
+                w = sum(np.sin(n * ph + n) / (n * n) for n in range(1, 6))
+            elif kind == 'square':
+                w = sum(np.sin(n * ph) / n for n in (1, 3, 5, 7)) * 0.9
+            elif kind == 'bell':                      # inharmonic partials
+                w = np.sin(ph) + 0.5 * np.sin(2.76 * ph) * np.exp(-uu / 0.3) + 0.25 * np.sin(5.4 * ph) * np.exp(-uu / 0.12)
+            elif kind == 'piano':
+                w = np.sin(ph) + 0.45 * np.sin(2 * ph) * np.exp(-uu / 0.4) + 0.2 * np.sin(3 * ph) * np.exp(-uu / 0.2)
+            elif kind == 'pluck':
+                w = (np.sin(ph) + 0.4 * np.sin(2 * ph)) * np.exp(-uu / 0.08) + 0.3 * np.sin(ph)
+            else:
+                w = np.sin(ph)
+            return g * w * np.minimum(1, uu / att) * np.exp(-uu / dec) * (u >= 0)
+        add(start, dur, fn)
+
     bass_notes = [r * shift for r in roots for _ in (0, 1)]          # one root per bar
     chords = [tuple(f * shift for f in ch) for ch in triads]
-    hat_at = {'offbeat': 0.5, 'shuffle': 2 / 3, 'sixteenths': 0.5}[v['hats']]
-    k = 0
-    x = 0.0
-    full_from = None
-    for s in plan.shots:
-        if s['day'] >= 7 and full_from is None:
-            full_from = s['t']
-    full_from = full_from if full_from is not None else 0.0
+    full_from = next((s['t'] for s in plan.shots if s['day'] >= 7), 0.0)
+    drums = prof.get('drums', 'four')
+
+    # ------------------------------------------------ the groove
+    k, x = 0, 0.0
     while x < plan.end - 1e-6:
-        ph = 2 * np.pi * np.cumsum(45 + 120 * np.exp(-np.maximum(0, t - x) / 0.03)) / SR
-        out += 0.55 * np.sin(ph) * env(x, 0.002, 0.18)
-        if k % 2 == 1:
-            out += 0.22 * clap_n * env(x, 0.001, 0.07)
-        out += 0.07 * hat_n * env(x + beat * hat_at, 0.001, 0.035)
-        if x >= full_from or v['hats'] == 'sixteenths':
-            out += 0.04 * hat_n * env(x + beat / 4, 0.001, 0.02) + 0.04 * hat_n * env(x + 3 * beat / 4, 0.001, 0.02)
-        f = bass_notes[(k // 2) % 8]
-        for h in (0, 0.5):
-            w = x + h * beat
-            seg = (t >= w) & (t < w + beat * 0.45)
-            out[seg] += 0.20 * np.tanh(2.5 * np.sin(2 * np.pi * f * (t[seg] - w))) * np.exp(-(t[seg] - w) / 0.25)
-        if k % 4 == 0:                                      # a saw stab, brighter after day 7
-            ch = chords[(k // 8) % 4]
-            g = 0.05 if x < full_from else 0.08
-            for fr in ch:
-                seg = (t >= x) & (t < x + beat * 1.6)
-                tt = t[seg] - x
-                if v['stab'] == 'square':
-                    wave_ = np.sign(np.sin(2 * np.pi * fr * tt)) * 0.8
-                else:
-                    wave_ = 2 * ((fr * tt) % 1) - 1
-                out[seg] += g * wave_ * np.exp(-tt / (0.14 if v['stab'] == 'pluck' else 0.35))
+        full = x >= full_from
+        chord = chords[(k // 8) % 4]
+        root = bass_notes[(k // 2) % 8]
+        if drums == 'four':                                   # the old 140 BPM drive
+            ph = 2 * np.pi * np.cumsum(45 + 120 * np.exp(-np.maximum(0, t - x) / 0.03)) / SR
+            out += 0.55 * np.sin(ph) * env(x, 0.002, 0.18)
+            if k % 2 == 1:
+                out += 0.22 * clap_n * env(x, 0.001, 0.07)
+            hat_at = {'offbeat': 0.5, 'shuffle': 2 / 3, 'sixteenths': 0.5}[v['hats']]
+            out += 0.07 * hat_n * env(x + beat * hat_at, 0.001, 0.035)
+            if full or v['hats'] == 'sixteenths':
+                out += 0.04 * hat_n * env(x + beat / 4, 0.001, 0.02) + 0.04 * hat_n * env(x + 3 * beat / 4, 0.001, 0.02)
+            for h in (0, 0.5):
+                w = x + h * beat
+                seg = (t >= w) & (t < w + beat * 0.45)
+                out[seg] += 0.20 * np.tanh(2.5 * np.sin(2 * np.pi * root * (t[seg] - w))) * np.exp(-(t[seg] - w) / 0.25)
+            if k % 4 == 0:                                    # a stab, brighter after day 7
+                g = 0.05 if not full else 0.08
+                for fr in chord:
+                    seg = (t >= x) & (t < x + beat * 1.6)
+                    tt = t[seg] - x
+                    if v['stab'] == 'square':
+                        wave_ = np.sign(np.sin(2 * np.pi * fr * tt)) * 0.8
+                    else:
+                        wave_ = 2 * ((fr * tt) % 1) - 1
+                    out[seg] += g * wave_ * np.exp(-tt / (0.14 if v['stab'] == 'pluck' else 0.35))
+        elif drums == 'half':                                 # half-time: the snare on 3, a gliding 808
+            if k % 4 == 0:
+                thump(x, 48, 110, 0.2, 0.55)
+            if k % 4 == 2:
+                hiss(x, clap_n, 0.11, 0.30)
+                thump(x, 185, 40, 0.06, 0.18)
+            if k % 4 == 2 and full:
+                thump(x + beat * 0.5, 48, 110, 0.18, 0.45)
+            roll = full and k % 8 == 7                        # a hat roll at the end of each phrase
+            for q in range(6 if roll else 2):
+                hiss(x + q * beat / (6 if roll else 2), hat_n, 0.025, 0.06 if q % 2 == 0 else 0.04)
+            if k % 8 == 0:                                    # the 808: one long note a phrase, sliding in
+                f8 = root * 0.5 * 2 ** (0 if root > 40 else 1)
+                add(x, beat * 7.5, lambda u, a, b, f8=f8: 0.30 * np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f8 * (1 + 0.5 * np.exp(-np.maximum(u, 0) / 0.05))) / SR))
+                    * np.minimum(1, np.maximum(u, 0) / 0.004) * np.exp(-np.maximum(u, 0) / 1.6))
+            if k % 2 == 0 and full:                           # a bell answering on the off-beat
+                tone(x + beat * 0.5, chord[(k // 2) % 3] * 2, beat * 1.4, 0.05, 'bell', dec=0.35)
+        elif drums == 'timpani':                              # orchestral: strings, pizzicato, timpani
+            for q in range(2):                                # staccato string 8ths over the chord
+                tone(x + q * beat / 2, chord[(2 * k + q) % 3] * (1 if q == 0 else 2), beat * 0.4, 0.06, 'saw', att=0.006, dec=0.07)
+            if k % 2 == 0:
+                tone(x, root * 2, beat * 1.2, 0.20, 'pluck', att=0.002, dec=0.22)
+            if k % 8 == 0:
+                thump(x, 70, 30, 0.35, 0.30, bend=0.08)
+            if full and k % 8 == 0:                           # a sustained string pad, bar by bar
+                for fr in chord:
+                    tone(x, fr, beat * 8, 0.035, 'soft', att=beat * 2, dec=beat * 10)
+            if full and k % 4 == 3:
+                hiss(x + beat * 0.5, clap_n, 0.05, 0.06)
+        elif drums == 'tick':                                 # minimal: a clock, a soft kick, a piano
+            hiss(x, click_n if k % 2 == 0 else scuff_n, 0.012, 0.12 if k % 2 == 0 else 0.08)
+            if k % 4 == 0:
+                thump(x, 50, 60, 0.16, 0.38)
+            for q in range(2):
+                note = chord[(2 * k + q) % 3] * (2 if (k // 4) % 2 else 1)
+                tone(x + q * beat / 2, note, beat * 1.5, 0.11, 'piano', att=0.002, dec=0.45)
+            if full and k % 2 == 0:
+                tone(x, root * 2, beat * 2, 0.16, 'sine', att=0.01, dec=0.6)
+        elif drums == 'toms':                                 # a drum circle with a drone
+            thump(x, 82, 50, 0.16, 0.42)
+            if k % 2 == 1:
+                thump(x + beat * 0.5, 150, 60, 0.10, 0.25)
+            if k % 4 == 3:
+                thump(x + beat * 0.75, 120, 60, 0.10, 0.22)
+            for q in range(4):
+                hiss(x + q * beat / 4, hat_n, 0.03, 0.05 if q != 2 else 0.08, att=0.004)
+            if full and k % 2 == 1:
+                hiss(x, clap_n, 0.07, 0.20)
+            if k % 8 == 0:                                    # the drone: root and fifth, slowly beating
+                for fr, g in ((root * 2, 0.07), (root * 3, 0.04)):
+                    add(x, beat * 8.2, lambda u, a, b, fr=fr, g=g: g * np.sin(2 * np.pi * fr * np.maximum(u, 0))
+                        * (0.75 + 0.25 * np.sin(2 * np.pi * 0.7 * np.maximum(u, 0))) * np.minimum(1, np.maximum(u, 0) / 0.4)
+                        * np.minimum(1, np.maximum(beat * 8.2 - u, 0) / 0.2))
+        else:                                                 # 'gated': synthwave
+            if k % 2 == 0:
+                thump(x, 50, 100, 0.18, 0.50)
+            else:
+                hiss(x, clap_n, 0.25, 0.26, gate=0.20)
+                hiss(x, low_n, 0.12, 0.10, gate=0.20)
+            for q in range(4 if full else 2):                 # the arpeggio
+                note = chord[(4 * k + q) % 3] * (2 if q % 2 else 1) * 2
+                tone(x + q * beat / (4 if full else 2), note, beat * 0.3, 0.045, 'saw', att=0.003, dec=0.06)
+            tone(x, root * 2, beat * 0.45, 0.14, 'square', att=0.003, dec=0.15)
+            tone(x + beat * 0.5, root * 2, beat * 0.45, 0.10, 'square', att=0.003, dec=0.15)
+            if k % 8 == 0:
+                for fr in chord:
+                    for det in (0.997, 1.003):
+                        tone(x, fr * det, beat * 8, 0.018, 'saw', att=beat, dec=beat * 12)
         x += beat
         k += 1
-    # a hit and a sub drop on each new day, a whoosh on every cut
+
+    # ------------------------------------------------ a sound on each new day and on each cut
+    day_hit, cut = prof.get('dayHit', 'sub'), prof.get('cut', 'whoosh')
     for s in plan.shots:
         if s['index'] and s['day'] != s['prev_day']:
-            ph = 2 * np.pi * np.cumsum(38 + 90 * np.exp(-np.maximum(0, t - s['t']) / 0.08)) / SR
-            out += 0.45 * np.sin(ph) * env(s['t'], 0.002, 0.45)
-            out += 0.12 * air * env(s['t'], 0.002, 0.25)
+            a = s['t']
+            if day_hit == 'sub':
+                ph = 2 * np.pi * np.cumsum(38 + 90 * np.exp(-np.maximum(0, t - a) / 0.08)) / SR
+                out += 0.45 * np.sin(ph) * env(a, 0.002, 0.45)
+                out += 0.12 * air * env(a, 0.002, 0.25)
+            elif day_hit == 'boom':
+                thump(a, 36, 70, 0.7, 0.5, bend=0.06)
+                add(a - 0.3, 0.3, lambda u, aa, b: 0.10 * air[aa:b] * (np.clip(u, 0, 0.3) / 0.3) ** 2)
+            elif day_hit == 'timpani':
+                thump(a, 66, 40, 0.55, 0.5, bend=0.1)
+                thump(a + 0.09, 66, 40, 0.4, 0.3, bend=0.1)
+            elif day_hit == 'bell':
+                tone(a, 1046.5, 1.4, 0.16, 'bell', att=0.001, dec=0.8)
+                tone(a, 1568.0, 1.0, 0.06, 'bell', att=0.001, dec=0.5)
+            elif day_hit == 'gong':
+                for fr, g, d in ((110, 0.20, 1.4), (163, 0.12, 1.1), (227, 0.09, 0.9), (301, 0.06, 0.7)):
+                    tone(a, fr, 2.0, g, 'sine', att=0.01, dec=d)
+                hiss(a, low_n, 0.3, 0.12)
+            else:                                             # 'reverse': a swell that stops on the cut
+                add(a - 0.35, 0.35, lambda u, aa, b: 0.20 * hat_n[aa:b] * (np.clip(u, 0, 0.35) / 0.35) ** 3
+                    + 0.12 * clap_n[aa:b] * (np.clip(u, 0, 0.35) / 0.35) ** 4)
+                thump(a, 45, 80, 0.3, 0.35)
         elif s['index']:
-            out += 0.05 * air * env(s['t'] - 0.04, 0.03, 0.08)
+            a = s['t']
+            if cut == 'whoosh':
+                out += 0.05 * air * env(a - 0.04, 0.03, 0.08)
+            elif cut == 'tick':
+                hiss(a, click_n, 0.01, 0.10)
+            elif cut == 'swell':
+                hiss(a - 0.1, air, 0.06, 0.04, att=0.08)
+            elif cut == 'flick':
+                hiss(a, scuff_n, 0.015, 0.08)
+            elif cut == 'shaker':
+                hiss(a - 0.05, hat_n, 0.02, 0.06, att=0.01)
+                hiss(a, hat_n, 0.02, 0.05, att=0.005)
+            else:                                             # 'zap': a fast falling blip
+                add(a, 0.07, lambda u, aa, b: 0.06 * np.sin(2 * np.pi * np.cumsum(1400 * np.exp(-np.maximum(u, 0) / 0.02) + 180) / SR)
+                    * np.exp(-np.maximum(u, 0) / 0.03))
         if s.get('sfx') == 'heart':                         # two thumps a beat
             for d0 in np.arange(0, s['dur'], beat / 1.2):
                 for dd, gg in ((0, 1.0), (0.16, 0.6)):
                     w = s['t'] + d0 + dd
                     ph = 2 * np.pi * np.cumsum(50 + 25 * np.exp(-np.maximum(0, t - w) / 0.05)) / SR
                     out += 0.35 * gg * np.sin(ph) * env(w, 0.003, 0.14)
-    # The heartbeat by day (docs/habit.md): on the beat grid, day 1 fast and weak (every beat),
-    # day 100 slow and strong (every other beat), louder on the heart close-ups.
+
+    # ------------------------------------------------ the heartbeat by day (docs/habit.md)
+    # On the beat grid, day 1 fast and weak (every beat), day 100 slow and strong (every other
+    # beat), louder on the heart close-ups. Its timbre follows the profile.
+    heart = prof.get('heart', 'deep')
     if plan.days >= 2:
         for s in plan.shots:
             f = min(1.0, max(0.0, (s['day'] - 1) / (plan.days - 1)))
@@ -886,10 +1155,19 @@ def music(plan, path, variant=None):
                 if kk % every or w >= s['t_end']:
                     continue
                 for dd, gg in ((0.0, 1.0), (0.14 + 0.04 * f, 0.55 + 0.2 * f)):
-                    ph = 2 * np.pi * np.cumsum(46 + 30 * np.exp(-np.maximum(0, t - (w + dd)) / 0.04)) / SR
-                    out += gain * gg * np.sin(ph) * env(w + dd, 0.003, 0.10 + 0.06 * f)
-    # Footsteps by day (docs/habit.md): on every beat while the walker walks; day 1 a dragging
-    # scuff a little behind the beat, day 100 a crisp heel click with a low thud right on it.
+                    if heart == 'electronic':
+                        thump(w + dd, 62, 20, 0.07 + 0.04 * f, gain * gg)
+                        hiss(w + dd, click_n, 0.004, 0.25 * gain * gg)
+                    elif heart == 'muffled':
+                        thump(w + dd, 38, 22, 0.12 + 0.06 * f, gain * gg * 1.1, att=0.012)
+                        hiss(w + dd, low_n, 0.06, 0.35 * gain * gg, att=0.01)
+                    else:
+                        thump(w + dd, 46, 30, 0.10 + 0.06 * f, gain * gg, bend=0.04, att=0.003)
+
+    # ------------------------------------------------ footsteps by day, on the profile's ground
+    # Day 1 a dragging step a little behind the beat, day 100 a crisp one right on it.
+    ground = prof.get('steps', 'asphalt')
+    gravel_n = noise_band(1500, 7000) if ground == 'gravel' else None
     if plan.up['steps']:
         for s in plan.shots:
             if s.get('scene', 'street') not in ('street', 'feet', 'split') or s.get('walk') is False:
@@ -903,14 +1181,24 @@ def music(plan, path, variant=None):
             lead = 0.0 if step == beat else 0.22 * gcyc
             for kk in range(int(np.ceil((s['t'] - lead) / step - 1e-6)), int((s['t_end'] - lead) / step - 1e-6) + 1):
                 w = lead + kk * step + 0.035 * (1 - f)
-                if w < s['t']:
+                if w < s['t'] or w >= s['t_end']:
                     continue
-                if w >= s['t_end']:
-                    continue
-                out += near * 0.11 * (1 - f) * scuff_n * env(w, 0.012, 0.10)
-                out += near * 0.10 * f * click_n * env(w, 0.001, 0.022)
-                ph = 2 * np.pi * np.cumsum(85 + 40 * np.exp(-np.maximum(0, t - w) / 0.02)) / SR
-                out += near * (0.06 + 0.12 * f) * np.sin(ph) * env(w, 0.002, 0.05)
+                if ground == 'gravel':                        # a crunch: a few grains
+                    for gi in range(4):
+                        hiss(w + gi * 0.012, gravel_n, 0.018, near * (0.07 + 0.04 * f) * (1 - gi * 0.18))
+                    thump(w, 90, 30, 0.04, near * (0.05 + 0.08 * f))
+                elif ground == 'wood':                        # a hollow knock
+                    tone(w, 190, 0.12, near * (0.06 + 0.10 * f), 'sine', att=0.001, dec=0.05)
+                    tone(w, 410, 0.08, near * 0.04, 'sine', att=0.001, dec=0.03)
+                    hiss(w, scuff_n, 0.03, near * 0.06 * (1 - f))
+                elif ground == 'track':                       # rubber on a running track: a soft thud
+                    thump(w, 120, 40, 0.035, near * (0.08 + 0.10 * f))
+                    hiss(w, scuff_n, 0.02, near * 0.05)
+                else:                                         # asphalt: scuff on day 1, heel click on day 100
+                    out += near * 0.11 * (1 - f) * scuff_n * env(w, 0.012, 0.10)
+                    out += near * 0.10 * f * click_n * env(w, 0.001, 0.022)
+                    ph = 2 * np.pi * np.cumsum(85 + 40 * np.exp(-np.maximum(0, t - w) / 0.02)) / SR
+                    out += near * (0.06 + 0.12 * f) * np.sin(ph) * env(w, 0.002, 0.05)
     # Breathing by day (upgrade "breath"): day 1 a short, loud pant on every beat, day 100 one slow,
     # soft breath every four beats, while the walker is on screen.
     if plan.up['breath']:
@@ -926,18 +1214,67 @@ def music(plan, path, variant=None):
                     continue
                 ln = beat * (0.35 + 0.9 * f)                    # a pant is short, a calm breath long
                 out += (0.07 - 0.04 * f) * breath_n * env(w, ln * 0.35, ln * 0.45)
+
+    # ------------------------------------------------ the riser into the final day
     low = next((s['index'] for s in plan.shots if s['day'] < plan.days), 0)   # skip an opening on the result
     last = [s for s in plan.shots[low:] if s['day'] >= plan.days]
-    if last:                                                # a riser into the final day
+    riser = prof.get('riser', 'noise')
+    if last:
         a = last[0]['t']
-        seg = (t > a - 2.2) & (t < a)
-        u = (t[seg] - (a - 2.2)) / 2.2
-        out[seg] += 0.10 * air[seg] * u ** 2 + 0.06 * np.sin(2 * np.pi * (300 + 1500 * u ** 2) * t[seg]) * u ** 2
+        if riser == 'noise':
+            seg = (t > a - 2.2) & (t < a)
+            u = (t[seg] - (a - 2.2)) / 2.2
+            out[seg] += 0.10 * air[seg] * u ** 2 + 0.06 * np.sin(2 * np.pi * (300 + 1500 * u ** 2) * t[seg]) * u ** 2
+        elif riser in ('snare-roll', 'ticks', 'toms-roll'):   # hits closing in on the day
+            n_hits, span = 16, 2.0
+            for i in range(n_hits):
+                w = a - span * (1 - (i / n_hits) ** 0.6)
+                g = 0.05 + 0.20 * i / n_hits
+                if riser == 'snare-roll':
+                    hiss(w, clap_n, 0.05, g)
+                elif riser == 'ticks':
+                    hiss(w, click_n, 0.01, g * 0.8)
+                else:
+                    thump(w, 90 + 6 * i, 40, 0.08, g * 1.4)
+        elif riser == 'crescendo':                            # the strings swell
+            for fr in chords[0]:
+                add(a - 2.4, 2.4, lambda u, aa, b, fr=fr: 0.05 * sum(np.sin(2 * np.pi * n * fr * 2 * np.maximum(u, 0)) / n for n in range(1, 6))
+                    * (np.clip(u, 0, 2.4) / 2.4) ** 2.5)
+        else:                                                 # 'sweep': a rising tone through the air
+            seg = (t > a - 2.0) & (t < a)
+            u = (t[seg] - (a - 2.0)) / 2.0
+            out[seg] += 0.08 * air[seg] * u ** 3 + 0.05 * np.sin(2 * np.pi * np.cumsum(200 + 2200 * u ** 2) / SR) * u ** 2
     if plan.up['drop'] and last:                            # one beat of silence before day 100 lands
         a = last[0]['t']
         seg = (t >= a - beat) & (t < a)
         fade = np.clip((t[seg] - (a - beat)) / 0.02, 0, 1)
         out[seg] *= 1 - 0.94 * fade
+
+    # ------------------------------------------------ the ending: every profile stops hard (the loop point)
+    end = prof.get('end', 'stop')
+    tail = max(0.0, plan.end - beat)
+    if end == 'tapestop':                                    # the tape slows to a stop over the last beat
+        i0 = int(tail * SR)
+        seg = out[i0:].copy()
+        n = len(seg)
+        if n > 10:
+            u = np.arange(n) / n
+            pos = np.cumsum(1 - u) / max(1e-9, np.sum(1 - u)) * n * 0.5
+            out[i0:] = np.interp(pos, np.arange(n), seg) * (1 - u ** 3)
+    elif end == 'chord':                                     # the band stops, one big chord rings to the cut
+        out[int(tail * SR):] *= 0.15
+        for fr in chords[0]:
+            tone(tail, fr, beat * 1.2, 0.09, 'saw', att=0.004, dec=0.6)
+        thump(tail, 66, 40, 0.5, 0.4, bend=0.1)
+    elif end == 'ding':
+        out[int(tail * SR):] *= 0.2
+        tone(tail, 1318.5, beat * 1.2, 0.2, 'bell', att=0.001, dec=0.7)
+    elif end == 'gong':
+        out[int(tail * SR):] *= 0.3
+        for fr, g, d in ((98, 0.22, 1.4), (145, 0.13, 1.1), (203, 0.09, 0.9)):
+            tone(tail, fr, beat * 1.2, g, 'sine', att=0.006, dec=d)
+    elif end == 'reverse':
+        add(tail, beat, lambda u, aa, b: 0.22 * hat_n[aa:b] * (np.clip(u, 0, beat) / beat) ** 3)
     out[-int(0.006 * SR):] *= np.linspace(1, 0, int(0.006 * SR))   # the hard stop
     out /= np.abs(out).max() * 1.05
     pcm = (np.repeat(out[:, None], 2, axis=1) * 32767).astype(np.int16)
@@ -993,7 +1330,9 @@ def main(brief_path, work):
     first = plan.shots[0]
     timeline = {
         'look': 'kinetic', 'end': plan.end, 'bpm': plan.bpm,
-        'music': {'source': 'original, made in code (tools/comic-history/habit.py)', 'variant': music_label(variant)},
+        'music': {'source': 'original, made in code (tools/comic-history/habit.py)', 'variant': music_label(variant),
+                  'sound': plan.sound['name']},
+        'format': plan.format, 'layout': plan.layout,
         'beats': [s['t'] for s in plan.shots],
         'shots': [{k: s[k] for k in ('t', 't_end', 'text', 'tone', 'day', 'scene') if k in s} for s in plan.shots],
         'captions': [[s['t'], s['t_end'], s['text'].replace('/', ' ')] for s in plan.shots],
