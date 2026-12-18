@@ -52,6 +52,25 @@ while read -r NUM ID <&3; do
       -an -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -r 30 -video_track_timescale 15360 \
       -movflags +faststart "$OUT/$NUM-$ID.mp4" || ok=0
   fi
+  if [ $ok = 1 ]; then
+    # A blank or flat render (e.g. WebGL failed) fails the style instead of joining a black clip.
+    STATS=$(node tools/style-reel/clip-stats.mjs "$OUT/$NUM-$ID.mp4" || echo "0 0 0 blank")
+    read -r AVG SPAN MOVED VERDICT <<< "$STATS"
+    echo "#$NUM $ID luma avg $AVG, contrast $SPAN, change $MOVED"
+    if [ "$VERDICT" != ok ]; then
+      echo "::warning::style $ID looks blank"
+      rm -f "$OUT/$NUM-$ID.mp4"
+      ok=0
+    fi
+  fi
+  if [ $ok = 1 ] && [ "${REEL_LOG_PREVIEW:-0}" = 1 ]; then
+    # Tiny frame in the log (96x54 RGB, base64) for checking a run without downloading.
+    for T in 1 5; do
+      printf 'PREVIEW %s %s ' "$ID" "$T"
+      ffmpeg -nostdin -loglevel error -ss "$T" -i "$OUT/$NUM-$ID.mp4" -frames:v 1 -vf scale=96:54 -f rawvideo -pix_fmt rgb24 - | base64 -w0
+      echo
+    done
+  fi
   rm -rf "$RAW" "$SEQ" "$WORK/graded.mp4"
   if [ $ok = 1 ]; then
     echo "#$NUM $ID done in $((SECONDS - START)) s"

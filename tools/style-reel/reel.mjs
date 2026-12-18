@@ -80,6 +80,23 @@ function probeSeconds(file) {
   return v;
 }
 
+// One frame per clip (its label is already burned in), tiled 6 across.
+export function contactSheet(clips, outFile, cols = 6) {
+  const dir = fs.mkdtempSync(path.join(path.dirname(outFile), '.thumbs-'));
+  try {
+    clips.forEach((c, i) => {
+      spawnSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-ss', String(Math.min(3, c.seconds / 2)), '-i', c.file,
+        '-frames:v', '1', '-vf', 'scale=320:180', path.join(dir, `${String(i).padStart(3, '0')}.jpg`)]);
+    });
+    const rows = Math.ceil(clips.length / cols);
+    const r = spawnSync('ffmpeg', ['-nostdin', '-y', '-loglevel', 'error', '-framerate', '1', '-i', path.join(dir, '%03d.jpg'),
+      '-vf', `tile=${cols}x${rows}:padding=4:color=black`, '-frames:v', '1', '-q:v', '3', outFile]);
+    return r.status === 0 && fs.existsSync(outFile);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
 
 // Join every NNN-id.mp4 in clipsDir into style-reel[-part-NN].mp4 plus .srt and index.
@@ -113,6 +130,9 @@ export function join(clipsDir, outDir, { maxMb = 95, failed = [] } = {}) {
     }
     index.push('');
   });
+  if (contactSheet(clips, path.join(outDir, 'styles-contact.jpg'))) {
+    index.splice(3, 0, 'Ảnh `styles-contact.jpg` có một khung của mỗi style để xem nhanh.', '');
+  }
   if (failed.length) index.push('## Không dựng được', '', ...failed.map((id) => `- ${id}`), '');
   fs.writeFileSync(path.join(outDir, 'styles.md'), index.join('\n'));
   return { clips: clips.length, parts: parts.length };

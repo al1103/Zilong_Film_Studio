@@ -36,3 +36,9 @@ test('parts stay under the size limit and the srt lists each clip', () => {
   assert.match(srt, /00:00:00,000 --> 00:00:07,000\n#1 s0/);
   assert.match(srt, /00:00:07,000 --> 00:00:14,000\n#2 s1/);
 });
+
+test('a black clip is flagged as blank', async () => {
+  const { looksBlank } = await import('../tools/style-reel/clip-stats.mjs');
+  assert.equal(looksBlank({ avg: 16, contrast: 0, change: 0 }), true);
+  assert.equal(looksBlank({ avg: 60, contrast: 180, change: 8 }), false);
+});
