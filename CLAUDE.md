@@ -7,6 +7,9 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
 
 - **Trả lời bằng tiếng Việt**, ngắn gọn, thực tế.
 - **Làm xong thì tự push và tự merge**, không cần hỏi lại.
+- **Mọi quy tắc, cài đặt và quyết định mới thì tự lưu vào git ngay** (chủ repo 18/12: "lưu hết vào git sau không cần
+  nhắc lại"): ghi vào file này hoặc tài liệu liên quan, config vào `opuscraft.config.json`, rồi push và merge
+  trong cùng lượt làm, không chờ được nhắc. Video vẫn không bao giờ lên git.
 - **Cài đặt nào chủ repo đã chọn thì lưu thành mặc định trong repo** (`opuscraft.config.json`,
   README mục "Cấu hình chất lượng mặc định"), để lần sau không phải dặn lại.
 - **Video đầu ra phải đạt tối thiểu 8/10** theo [docs/output-rubric.md](docs/output-rubric.md);
