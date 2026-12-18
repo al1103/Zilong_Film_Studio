@@ -242,9 +242,14 @@ def make(tl):
     for at, layer, what, gain in events(tl):
         sig = getattr(kit, what[0])(what[1]) if isinstance(what, tuple) else getattr(kit, what)()
         sig = sig / max(1.0, float(np.max(np.abs(sig))))   # hot synth hits (flash, popper) clip into square edges
+        if isinstance(what, tuple) and what[0] == 'heartbeat':   # under the last line: the heartbeat sits low
+            beat = np.zeros(n)
+            put(beat, at, sig, gain)
+            sfx += beat * sm(dip) ** 2
+            continue
         put({'amb': amb, 'foley': foley, 'sfx': sfx}[layer], at, sig, gain)
     end = int(max(0, (tl['card']['start'] if tl.get('card') else dur) - 0.4) * SR)
-    amb[end:] *= np.clip(np.linspace(1, -4, n - end), 0, 1)   # ambience drops out under the hit to black
+    amb[end:] *= np.clip(np.linspace(1, -4, n - end), 0.2, 1)   # ambience dips under the hit, room tone stays
     stems = {'ambience': amb * fade * 0.7, 'foley': foley * 0.9, 'sfx': sfx}
     mix = np.tanh(sum(stems.values()) * 0.9)
     # sample peak at -2 dBFS keeps the AAC true peak under -1 dBTP (review 18/12)

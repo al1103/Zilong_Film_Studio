@@ -128,7 +128,7 @@ def overlay(im, tl, t, colors, caps_state):
     hook = tl['brief'].get('hook')
     hook_end = min(2.5, max(1.2, tl['shots'][0]['end']))
     if hook and t < hook_end:
-        card(d, W, H, hook, 0.2, 120, YELLOW)
+        card(d, W, H, hook, 0.2, 120, YELLOW, max_w=0.72, cx=0.46)   # clear of the age ruler
     caps = tl['captions']
     i = caps_state[0]
     while i < len(caps) - 1 and caps[i]['end'] <= t:
