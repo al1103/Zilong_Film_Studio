@@ -45,10 +45,11 @@
               "hold": "pillow"
             }
           ],
-          "id": "hook"
+          "id": "hook",
+          "setfx": "nightlight"
         },
         {
-          "see": "Wide night bedroom: Toby on the edge of the lower bunk hugging a pillow, Pip beside the bunk with a fat story book, Mom in the doorway; moon in the window, the gold U glints on the toy shelf blocks",
+          "see": "Wide night bedroom: Toby on the edge of the lower bunk hugging a pillow, Pip beside the bunk with a fat story book; moon and stars in the window, the star nightlight glowing",
           "cam": {
             "on": "toby",
             "size": "wide",
@@ -68,15 +69,8 @@
               "do": "stand",
               "face": "happy",
               "hold": "book"
-            },
-            {
-              "id": "mom",
-              "at": "bedroom-door",
-              "do": "stand",
-              "face": "happy"
             }
-          ],
-          "letter": true
+          ]
         }
       ]
     },
@@ -86,11 +80,12 @@
       "text": "Lights out, sweetie!",
       "shots": [
         {
-          "see": "Mom in the doorway, hand by the light switch, smiling",
+          "see": "Mom in the orange doorway, smiling: lights out",
           "cam": {
             "on": "mom",
             "size": "mid",
-            "move": "drift"
+            "move": "drift",
+            "az": 165
           },
           "actors": [
             {
@@ -109,18 +104,19 @@
       "text": "Story first! Once upon a... *yaaawn*!",
       "shots": [
         {
-          "see": "Pip opens the big blue story book, then gives a huge sleepy yawn right at Toby",
+          "see": "Pip beside the bunk opens the big blue story book, Toby on the edge of the bunk listening",
           "cam": {
             "on": "pip",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -80
           },
           "actors": [
             {
               "id": "pip",
               "at": "bedroom-pip",
               "do": "stand",
-              "face": "sleepy",
+              "face": "happy",
               "hold": "book"
             },
             {
@@ -128,6 +124,30 @@
               "at": "bedroom-bed",
               "do": "sit",
               "face": "calm"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.3
+            }
+          ]
+        },
+        {
+          "see": "Close on Pip giving a huge sleepy yawn over the book, eyes squeezed, mouth wide",
+          "cam": {
+            "on": "pip",
+            "size": "close",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "bedroom-pip",
+              "do": "stand",
+              "face": "yawn",
+              "hold": "book"
             }
           ]
         }
@@ -151,7 +171,7 @@
               "id": "toby",
               "at": "bedroom-bed",
               "do": "sit",
-              "face": "sleepy"
+              "face": "yawn"
             }
           ],
           "blink": {
@@ -188,7 +208,8 @@
           "cam": {
             "on": "toby",
             "size": "low",
-            "move": "crane-up"
+            "move": "crane-up",
+            "az": 165
           },
           "actors": [
             {
@@ -225,18 +246,24 @@
           ]
         },
         {
-          "see": "Pip and Mom tiptoe out; Toby alone on the rug in the middle of the dark room, pillow thrown aside",
+          "see": "Toby alone on the rug in the dark room, fists tight, Pip and Mom gone; the toy shelf with the gold U on the blocks behind him",
           "cam": {
             "on": "toby",
-            "size": "wide",
-            "move": "drift"
+            "size": "mid",
+            "move": "push",
+            "az": -125
           },
           "actors": [
             {
               "id": "toby",
               "at": "bedroom-center",
               "do": "stand",
-              "face": "strain"
+              "face": "strain",
+              "yaw": -125,
+              "off": [
+                0.86,
+                1.65
+              ]
             }
           ],
           "letter": true
@@ -289,7 +316,8 @@
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -100
           },
           "actors": [
             {
@@ -302,11 +330,12 @@
           "setfx": "lamp-flicker"
         },
         {
-          "see": "Wide of the sleeping house at night: stars twinkle, the lamp flickers, Toby tiny and alone at the desk",
+          "see": "Wide of the dark bedroom: stars twinkle in the window, the lamp flickers, Toby small and alone at the desk",
           "cam": {
             "on": "toby",
             "size": "wide",
-            "move": "pull"
+            "move": "pull",
+            "az": -100
           },
           "actors": [
             {
@@ -331,7 +360,8 @@
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "drift"
+            "move": "drift",
+            "az": -50
           },
           "actors": [
             {
@@ -347,7 +377,12 @@
           "cam": {
             "on": "toby",
             "size": "close",
-            "move": "push"
+            "move": "push",
+            "az": -60,
+            "shift": [
+              -1.2,
+              0
+            ]
           },
           "actors": [
             {
@@ -360,7 +395,8 @@
           "blink": {
             "to": 16,
             "at": 0.75
-          }
+          },
+          "setfx": "nightlight"
         }
       ]
     },
@@ -398,6 +434,12 @@
               "do": "sit",
               "face": "scared"
             }
+          ],
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.5
+            }
           ]
         },
         {
@@ -430,20 +472,27 @@
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -30
           },
           "actors": [
             {
               "id": "toby",
               "at": "bedroom-mirror",
-              "do": "look-hands",
+              "do": "stand",
               "face": "shock"
             }
           ],
-          "compare": "mirror"
+          "compare": "mirror",
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.4
+            }
+          ]
         },
         {
-          "see": "Close on Toby's face breaking into a slow grin: black hair, no beard, still a kid",
+          "see": "Close on Toby turning from the mirror to us, a slow grin: black hair, no beard, still a kid",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -455,7 +504,8 @@
               "id": "toby",
               "at": "bedroom-mirror",
               "do": "stand",
-              "face": "happy"
+              "face": "happy",
+              "yaw": -60
             }
           ]
         }
@@ -473,7 +523,8 @@
           "cam": {
             "on": "mom",
             "size": "close",
-            "move": "push"
+            "move": "push",
+            "az": 165
           },
           "actors": [
             {
@@ -485,18 +536,28 @@
           ]
         },
         {
-          "see": "Mom beside tall Toby at the mirror, both reflected; he is now as tall as her",
+          "see": "Mom and tall Toby side by side in front of the mirror, turned to us: he is now as tall as her, their backs in the glass",
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "drift"
+            "move": "drift",
+            "az": -30,
+            "shift": [
+              0,
+              -1.6
+            ]
           },
           "actors": [
             {
               "id": "toby",
               "at": "bedroom-mirror",
               "do": "stand",
-              "face": "happy"
+              "face": "happy",
+              "off": [
+                0,
+                1.0
+              ],
+              "yaw": -40
             },
             {
               "id": "mom",
@@ -504,9 +565,10 @@
               "do": "stand",
               "face": "happy",
               "off": [
-                1.0,
-                1.8
-              ]
+                0,
+                -2.2
+              ],
+              "yaw": -40
             }
           ],
           "compare": "mom"
@@ -519,11 +581,12 @@
       "text": "So I can sleep like a normal *kid*?",
       "shots": [
         {
-          "see": "Toby back under the star quilt, feet sticking out past the end of the bunk",
+          "see": "Toby back in the lower bunk under the orange star quilt, too long for it",
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -50
           },
           "actors": [
             {
@@ -539,7 +602,12 @@
           "cam": {
             "on": "toby",
             "size": "close",
-            "move": "still"
+            "move": "still",
+            "az": -70,
+            "shift": [
+              -1.2,
+              0
+            ]
           },
           "actors": [
             {
@@ -558,16 +626,22 @@
       "text": "Like a very *tall* kid.",
       "shots": [
         {
-          "see": "Wide: Mom at the head of the bunk tucks the quilt in and laughs; Pip peeks in at the door with her book; the gold U on the shelf blocks",
+          "see": "Mom at the foot of the bunk laughs, smoothing the quilt; Toby snug on the pillow, smiling",
           "cam": {
-            "on": "mom",
-            "size": "wide",
-            "move": "pull"
+            "on": "toby",
+            "size": "mid",
+            "move": "pull",
+            "az": -50
           },
           "actors": [
             {
               "id": "mom",
-              "at": "bedroom-pip",
+              "at": "bedroom-bed",
+              "off": [
+                2.3,
+                -1.3
+              ],
+              "yaw": -120,
               "do": "talk",
               "face": "happy"
             },
@@ -576,16 +650,28 @@
               "at": "bedroom-bed-lie",
               "do": "sleep-lean",
               "face": "happy"
-            },
+            }
+          ]
+        },
+        {
+          "see": "Pip at the toy shelf hugging her book and giggling; the gold U glints on the blocks behind her",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "push",
+            "az": -155
+          },
+          "actors": [
             {
               "id": "pip",
-              "at": "bedroom-door",
+              "at": "bedroom-shelf",
               "do": "wave",
               "face": "happy",
               "hold": "book"
             }
           ],
-          "letter": true
+          "letter": true,
+          "w": 1.6
         }
       ],
       "tone": "reward"
@@ -600,7 +686,12 @@
           "cam": {
             "on": "toby",
             "size": "close",
-            "move": "push"
+            "move": "push",
+            "az": -65,
+            "shift": [
+              -1.2,
+              0
+            ]
           },
           "actors": [
             {
@@ -612,7 +703,7 @@
           ]
         },
         {
-          "see": "Extreme close on Toby's wide eyes, frame shakes; cut to black, the chapter 4 card",
+          "see": "Toby bolts upright on the edge of the bunk hugging the pillow: extreme close on his wide eyes in the dark, just like the first shot; frame shakes; cut to the chapter 4 card",
           "cam": {
             "on": "toby",
             "size": "xclose",
@@ -621,11 +712,13 @@
           "actors": [
             {
               "id": "toby",
-              "at": "bedroom-bed-lie",
-              "do": "sleep-lean",
-              "face": "scared"
+              "at": "bedroom-bed",
+              "do": "sit",
+              "face": "scared",
+              "hold": "pillow"
             }
-          ]
+          ],
+          "setfx": "nightlight"
         }
       ],
       "hold": 0.6

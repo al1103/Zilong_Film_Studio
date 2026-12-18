@@ -30,21 +30,31 @@
       "text": "Picture day... with a *flash*?",
       "shots": [
         {
-          "see": "Prop close on the photographer's camera on its tripod, lens staring straight at us; the softbox glows beside it",
+          "see": "Prop close on the photographer's camera on its tripod, its flash head on top, lens turned to the stool; the big softbox glows beside it",
           "cam": {
             "on": "school-tripod",
             "size": "prop",
-            "move": "push"
+            "move": "push",
+            "az": -70,
+            "shift": [
+              -1.2,
+              0
+            ],
+            "aimz": 4.8
           },
           "id": "hook"
         },
         {
-          "see": "Wide classroom on picture day: eighteen-year-old Toby squeezed onto the tiny photo stool in front of the blue backdrop, Mr. Snap behind the big camera, Leo and Mia waiting in line by the board; the gold G glints at the end of the alphabet strip",
+          "see": "Picture day in the classroom: eighteen-year-old Toby squeezed onto the tiny photo stool in front of the blue backdrop, Mr. Snap behind the camera on its tripod, the desks and the class behind",
           "cam": {
             "on": "toby",
-            "size": "wide",
+            "size": "mid",
             "move": "pull",
-            "az": -60
+            "az": -80,
+            "shift": [
+              3.5,
+              3.0
+            ]
           },
           "actors": [
             {
@@ -56,9 +66,8 @@
             {
               "id": "snap",
               "at": "school-photographer",
-              "do": "photo",
-              "face": "happy",
-              "hold": "big-camera"
+              "do": "stand",
+              "face": "happy"
             },
             {
               "id": "leo",
@@ -72,18 +81,11 @@
               "do": "stand",
               "face": "calm",
               "off": [
-                1.3,
-                0.9
+                1.1,
+                2.1
               ]
-            },
-            {
-              "id": "teacher",
-              "at": "school-teacher",
-              "do": "stand",
-              "face": "happy"
             }
-          ],
-          "letter": true
+          ]
         }
       ]
     },
@@ -93,20 +95,25 @@
       "text": "Next! *Big* smile!",
       "shots": [
         {
-          "see": "Mr. Snap leans in behind his huge camera, one eye on the viewfinder, grinning",
+          "see": "Mr. Snap leans in behind the camera on its tripod, one eye at the viewfinder, grinning; click of a test shot",
           "cam": {
             "on": "snap",
-            "size": "mid",
+            "size": "close",
             "move": "push",
-            "az": -112
+            "az": -115
           },
           "actors": [
             {
               "id": "snap",
               "at": "school-photographer",
               "do": "photo",
-              "face": "happy",
-              "hold": "big-camera"
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "shutter",
+              "at": 0.3
             }
           ]
         }
@@ -118,15 +125,15 @@
       "text": "Whatever you do... don't *blink*!",
       "shots": [
         {
-          "see": "Leo at the front of the line by the chalkboard, pointing at Toby; Mia beside him bites her lip; the gold G above them",
+          "see": "Leo at the front of the line by the chalkboard, pointing at Toby; Mia beside him bites her lip",
           "cam": {
             "on": "leo",
             "size": "mid",
             "move": "drift",
             "az": -40,
             "shift": [
-              0.6,
-              0.4
+              0.55,
+              1.05
             ]
           },
           "actors": [
@@ -142,12 +149,33 @@
               "do": "stand",
               "face": "scared",
               "off": [
-                1.3,
-                0.9
+                1.1,
+                2.1
               ]
             }
-          ],
-          "letter": true
+          ]
+        },
+        {
+          "see": "Insert: the gold G glints on the dark card at the end of the alphabet strip over the board",
+          "cam": {
+            "on": "school-alphabet",
+            "size": "prop",
+            "move": "push",
+            "az": 0,
+            "shift": [
+              0,
+              2.35
+            ]
+          },
+          "letter": true,
+          "w": 1.4,
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.2,
+              "gain": 0.6
+            }
+          ]
         }
       ]
     },
@@ -157,12 +185,16 @@
       "text": "Ready... and *smile*!",
       "shots": [
         {
-          "see": "Close on Toby on the stool, eyes forced wide and a stiff smile; the softbox and the camera flash pop white, he blinks, BLINK!",
+          "see": "Close on Toby on the stool seen past the tripod camera: eyes forced wide, stiff smile; the softbox and the camera flash pop white, he blinks, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
             "move": "push",
-            "az": -45
+            "az": -30,
+            "shift": [
+              0,
+              1.0
+            ]
           },
           "actors": [
             {
@@ -175,8 +207,7 @@
               "id": "snap",
               "at": "school-photographer",
               "do": "photo",
-              "face": "happy",
-              "hold": "big-camera"
+              "face": "happy"
             }
           ],
           "blink": {
@@ -210,18 +241,24 @@
       "text": "Hey! This stool got *tiny*!",
       "shots": [
         {
-          "see": "Low camera at the floor: nineteen-year-old Toby perched on the little stool, knees up near his chin, towering over Mr. Snap's tripod",
+          "see": "Low camera: nineteen-year-old Toby crammed onto the tiny photo stool, knees jammed up, the stool hidden under him; his head now sits level with the tripod camera",
           "cam": {
             "on": "toby",
             "size": "low",
             "move": "crane-up",
-            "az": -30
+            "az": -75,
+            "shift": [
+              1.0,
+              1.0
+            ],
+            "lift": 1.8,
+            "aimz": 3.8
           },
           "actors": [
             {
               "id": "toby",
               "at": "school-photo-stool",
-              "do": "sit",
+              "do": "sit-struggle",
               "face": "shock"
             }
           ],
@@ -236,22 +273,22 @@
       "text": "Whoa. Your voice is so *deep*!",
       "shots": [
         {
-          "see": "Leo and Mia stare up from the line, mouths open",
+          "see": "Close on Leo and Mia in line, staring up at Toby's deep voice, mouths open",
           "cam": {
             "on": "leo",
-            "size": "mid",
+            "size": "close",
             "move": "push",
-            "az": -40,
+            "az": -70,
             "shift": [
-              0.6,
-              0.4
+              0.55,
+              1.05
             ]
           },
           "actors": [
             {
               "id": "leo",
               "at": "school-front",
-              "do": "point",
+              "do": "stand",
               "face": "shock"
             },
             {
@@ -260,12 +297,11 @@
               "do": "stand",
               "face": "shock",
               "off": [
-                1.3,
-                0.9
+                1.1,
+                2.1
               ]
             }
-          ],
-          "letter": true
+          ]
         }
       ]
     },
@@ -289,8 +325,8 @@
               "do": "stand",
               "face": "calm",
               "off": [
-                1.3,
-                0.9
+                1.1,
+                2.1
               ]
             }
           ]
@@ -320,20 +356,26 @@
       "text": "Oh dear. Your eyes were *closed*.",
       "shots": [
         {
-          "see": "Mr. Snap peers at the camera screen, then winces at us",
+          "see": "Mr. Snap peers at the little screen on the back of the tripod camera, then winces at us",
           "cam": {
             "on": "snap",
             "size": "close",
             "move": "push",
-            "az": -140
+            "az": -150
           },
           "actors": [
             {
               "id": "snap",
               "at": "school-photographer",
               "do": "stand",
-              "face": "sweat",
-              "hold": "big-camera"
+              "face": "sweat"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.2,
+              "gain": 0.6
             }
           ]
         }
@@ -350,15 +392,24 @@
             "on": "snap",
             "size": "mid",
             "move": "still",
-            "az": -112
+            "az": -125,
+            "shift": [
+              0.5,
+              0
+            ]
           },
           "actors": [
             {
               "id": "snap",
               "at": "school-photographer",
               "do": "wave",
-              "face": "happy",
-              "hold": "big-camera"
+              "face": "happy"
+            },
+            {
+              "id": "toby",
+              "at": "school-photo-stool",
+              "do": "sit",
+              "face": "scared"
             }
           ]
         }
@@ -375,7 +426,11 @@
             "on": "toby",
             "size": "close",
             "move": "push",
-            "az": -45
+            "az": -45,
+            "shift": [
+              0,
+              0.4
+            ]
           },
           "actors": [
             {
@@ -383,6 +438,12 @@
               "at": "school-photo-stool",
               "do": "hold-up",
               "face": "scared"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.1
             }
           ]
         }
@@ -395,12 +456,19 @@
       "text": "Fine. Flash is *off*.",
       "shots": [
         {
-          "see": "Prop close on the big camera on its tripod, its flash dark; behind it the big softbox still glows",
+          "see": "Prop close on the tripod camera: its flash head goes dark with a click; beside it the big softbox still glows",
           "cam": {
             "on": "school-tripod",
-            "size": "prop",
-            "move": "push"
-          }
+            "size": "mid",
+            "move": "push",
+            "az": -95,
+            "shift": [
+              -1.2,
+              0.9
+            ],
+            "aimz": 5.0
+          },
+          "setfx": "flash-off"
         }
       ]
     },
@@ -410,7 +478,7 @@
       "text": "Um... what about that big *lamp*?",
       "shots": [
         {
-          "see": "Mia points past the camera at the softbox on its stand, eyes wide",
+          "see": "Mia points past the camera at the softbox on its stand, eyes wide; Leo beside her",
           "cam": {
             "on": "mia",
             "size": "mid",
@@ -428,8 +496,8 @@
               "do": "point",
               "face": "shock",
               "off": [
-                1.3,
-                0.9
+                1.1,
+                2.1
               ]
             },
             {
@@ -438,6 +506,25 @@
               "do": "stand",
               "face": "scared"
             }
+          ]
+        },
+        {
+          "see": "Looking up at the big softbox on its tall stand: its white face still glows, aimed right at the stool",
+          "cam": {
+            "on": "school-photo-stool",
+            "size": "prop",
+            "move": "push",
+            "az": -110,
+            "shift": [
+              0.8,
+              1.6
+            ],
+            "aimz": 5.9,
+            "lift": 2.0
+          },
+          "setfx": "flash-off",
+          "sfx": [
+            "lamp"
           ]
         }
       ],
@@ -449,12 +536,16 @@
       "text": "Big *smile*!",
       "shots": [
         {
-          "see": "Close on Toby turning to look: the softbox beside him pops bright, he blinks, BLINK!",
+          "see": "Close on Toby turning to look: the shutter clicks, then the softbox beside him pops bright, he blinks, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
             "move": "still",
-            "az": -45
+            "az": -45,
+            "shift": [
+              0,
+              0.4
+            ]
           },
           "actors": [
             {
@@ -468,15 +559,23 @@
               "id": "snap",
               "at": "school-photographer",
               "do": "photo",
-              "face": "happy",
-              "hold": "big-camera"
+              "face": "happy"
             }
           ],
           "blink": {
             "to": 20,
             "at": 0.5
           },
-          "setfx": "photo-light"
+          "setfx": [
+            "photo-light",
+            "flash-off"
+          ],
+          "sfx": [
+            {
+              "kind": "shutter",
+              "at": 0.25
+            }
+          ]
         }
       ],
       "tone": "pain"
@@ -502,24 +601,25 @@
       "text": "But look! Eyes *open*!",
       "shots": [
         {
-          "see": "Mr. Snap turns the camera screen round to show Toby: twenty-year-old Toby on the stool, eyes open, big smile",
+          "see": "Mr. Snap turns round holding up the fresh print: a big class photo, eyes open; twenty-year-old Toby beams on the stool",
           "cam": {
-            "on": "snap",
-            "size": "mid",
+            "on": "toby",
+            "size": "close",
             "move": "push",
-            "az": -112,
+            "az": -60,
             "shift": [
-              -1.5,
-              0.2
+              2.2,
+              -0.2
             ]
           },
           "actors": [
             {
               "id": "snap",
               "at": "school-photographer",
-              "do": "hold-up",
+              "do": "phone",
               "face": "happy",
-              "hold": "big-camera"
+              "hold": "photo-print",
+              "yaw": -95
             },
             {
               "id": "toby",
@@ -527,76 +627,118 @@
               "do": "sit",
               "face": "happy"
             }
+          ],
+          "setfx": "flash-off",
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2,
+              "gain": 0.8
+            }
           ]
         }
       ],
       "tone": "reward"
     },
     {
-      "beat": "desk",
+      "beat": "class",
       "who": "toby",
-      "text": "I don't even fit my *desk*...",
+      "text": "I don't even fit the *photo*...",
       "shots": [
         {
-          "see": "Low camera: twenty-year-old Toby back at his kid desk, knees poking over the top, the desk tiny beside him",
+          "see": "Low camera: twenty-year-old Toby stands up in front of the blue backdrop and his head nearly bumps its top edge; the tiny stool beside his knee",
           "cam": {
             "on": "toby",
             "size": "low",
-            "move": "push",
-            "az": -90
+            "move": "crane-up",
+            "az": -75,
+            "shift": [
+              1.0,
+              1.0
+            ],
+            "lift": 1.6,
+            "aimz": 3.9
           },
           "actors": [
             {
               "id": "toby",
-              "at": "school-desk-2",
-              "do": "sit-struggle",
-              "face": "sweat"
+              "at": "school-photo-stool",
+              "do": "stand",
+              "face": "sweat",
+              "off": [
+                1.0,
+                -0.3
+              ]
             }
           ],
-          "compare": "desk"
+          "setfx": "flash-off",
+          "compare": "backdrop"
         }
       ],
       "story": "human"
     },
     {
-      "beat": "desk",
+      "beat": "class",
       "who": "mia",
       "text": "Best class photo *ever*!",
       "shots": [
         {
-          "see": "Wide: Leo and Mia cheer from their desks, Ms. Okafor beams, gold sparkles burst round Toby, tall and twenty, laughing at his little desk",
+          "see": "Class photo from above the camera: tall twenty-year-old Toby on the stool in front of the blue backdrop, Leo and Mia grinning in the front row, Ms. Okafor beside him, gold sparkles burst",
           "cam": {
             "on": "toby",
-            "size": "wide",
-            "move": "drift",
-            "az": -90
+            "size": "close",
+            "move": "still",
+            "az": -60,
+            "shift": [
+              0.8,
+              1.0
+            ],
+            "lift": 3.8,
+            "aimz": 2.9
           },
           "actors": [
             {
               "id": "toby",
-              "at": "school-desk-2",
-              "do": "sit-struggle",
-              "face": "happy"
+              "at": "school-photo-stool",
+              "do": "sit",
+              "face": "happy",
+              "yaw": -45
             },
             {
               "id": "leo",
-              "at": "school-desk-1",
-              "do": "sit",
-              "face": "happy"
+              "at": "school-photo-stool",
+              "do": "stand",
+              "face": "happy",
+              "off": [
+                0.22,
+                -1.41
+              ],
+              "yaw": -60
             },
             {
               "id": "mia",
-              "at": "school-desk-3",
-              "do": "sit",
-              "face": "happy"
+              "at": "school-photo-stool",
+              "do": "stand",
+              "face": "happy",
+              "off": [
+                1.98,
+                -0.51
+              ],
+              "yaw": -60
             },
             {
               "id": "teacher",
-              "at": "school-teacher",
+              "at": "school-photo-stool",
               "do": "stand",
-              "face": "happy"
+              "face": "happy",
+              "off": [
+                1.22,
+                2.28
+              ],
+              "yaw": -60
             }
           ],
+          "setfx": "flash-off",
           "fx": "sparkle"
         }
       ]
@@ -607,20 +749,39 @@
       "text": "Mom says Grandma wants a video call... for *pictures*?!",
       "shots": [
         {
-          "see": "Toby's phone buzzes; he holds it up, reads it and gulps",
+          "see": "Toby's phone buzzes; he holds it out in front of him, the screen glowing, and gulps",
           "cam": {
             "on": "toby",
             "size": "close",
             "move": "push",
-            "az": -70
+            "az": -60,
+            "shift": [
+              -0.3,
+              0.3
+            ],
+            "lift": 2.2,
+            "aimz": 4.4
           },
           "actors": [
             {
               "id": "toby",
-              "at": "school-desk-2",
-              "do": "sit-struggle",
+              "at": "school-photo-stool",
+              "do": "point",
               "face": "sweat",
-              "hold": "phone"
+              "hold": "phone",
+              "off": [
+                1.0,
+                -0.3
+              ],
+              "yaw": -40
+            }
+          ],
+          "setfx": "flash-off",
+          "sfx": [
+            "shake",
+            {
+              "kind": "beep",
+              "at": 0.3
             }
           ]
         },
@@ -630,17 +791,23 @@
             "on": "toby",
             "size": "xclose",
             "move": "shake",
-            "az": -80
+            "az": -50
           },
           "actors": [
             {
               "id": "toby",
-              "at": "school-desk-2",
-              "do": "sit-struggle",
+              "at": "school-photo-stool",
+              "do": "point",
               "face": "scared",
-              "hold": "phone"
+              "hold": "phone",
+              "off": [
+                1.0,
+                -0.3
+              ],
+              "yaw": -40
             }
-          ]
+          ],
+          "setfx": "flash-off"
         }
       ],
       "hold": 0.6
@@ -657,7 +824,7 @@
     },
     {
       "line": 17,
-      "text": "I DON'T FIT MY DESK!"
+      "text": "I DON'T FIT THE PHOTO!"
     }
   ],
   "series": {

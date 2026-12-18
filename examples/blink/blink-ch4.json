@@ -78,8 +78,7 @@
               "do": "stand",
               "face": "calm"
             }
-          ],
-          "letter": true
+          ]
         }
       ]
     },
@@ -89,7 +88,7 @@
       "text": "It's *me*. Just act normal...",
       "shots": [
         {
-          "see": "Close on Toby at the kid desk, a pencil case tiny under his big hands, forcing a smile",
+          "see": "Close on Toby squeezed into the kid desk, elbows out, forcing a smile",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -102,6 +101,26 @@
               "at": "school-desk-2",
               "do": "sit-struggle",
               "face": "sweat"
+            }
+          ]
+        },
+        {
+          "see": "Insert: the gold N glints on its dark card at the end of the alphabet strip above the board",
+          "cam": {
+            "on": "school-alphabet",
+            "size": "prop",
+            "move": "push",
+            "az": 0,
+            "shift": [
+              0,
+              2.35
+            ]
+          },
+          "letter": true,
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.3
             }
           ]
         }
@@ -118,7 +137,8 @@
           "cam": {
             "on": "teacher",
             "size": "mid",
-            "move": "drift"
+            "move": "drift",
+            "az": -30
           },
           "actors": [
             {
@@ -129,15 +149,15 @@
               "hold": "chalk"
             }
           ],
-          "setfx": "chalk-write",
-          "letter": true
+          "setfx": "chalk-write"
         },
         {
           "see": "Close on Toby at the board: the chalk snaps, a white dust cloud puffs into his face, he blinks, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
-            "move": "still"
+            "move": "still",
+            "az": -40
           },
           "actors": [
             {
@@ -183,7 +203,12 @@
           "cam": {
             "on": "toby",
             "size": "low",
-            "move": "crane-up"
+            "move": "crane-up",
+            "az": -50,
+            "shift": [
+              1.3,
+              1.05
+            ]
           },
           "actors": [
             {
@@ -196,18 +221,25 @@
               "id": "teacher",
               "at": "school-front",
               "do": "stand",
-              "face": "shock"
+              "face": "shock",
+              "off": [
+                1.0,
+                1.2
+              ]
             }
           ],
           "compare": "teacher",
-          "letter": true
+          "sfx": [
+            "ding"
+          ]
         },
         {
-          "see": "Leo half out of his seat, pointing up at Toby, cap pushed back",
+          "see": "Leo half out of his seat, pointing at Toby, cap pushed back",
           "cam": {
             "on": "leo",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -70
           },
           "actors": [
             {
@@ -216,6 +248,9 @@
               "do": "point",
               "face": "shock"
             }
+          ],
+          "sfx": [
+            "scrape"
           ]
         }
       ],
@@ -247,14 +282,15 @@
     {
       "beat": "uncle",
       "who": "toby",
-      "text": "Yes! I'm Uncle... Toby. Toby is *busy*.",
+      "text": "Yes! I'm... Uncle *Toby*!",
       "shots": [
         {
           "see": "Toby gives a stiff grown-up wave, sweat on his face, the alphabet strip behind him",
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "still"
+            "move": "still",
+            "az": -30
           },
           "actors": [
             {
@@ -263,8 +299,7 @@
               "do": "wave",
               "face": "sweat"
             }
-          ],
-          "letter": true
+          ]
         }
       ],
       "story": "human"
@@ -279,7 +314,11 @@
           "cam": {
             "on": "leo",
             "size": "wide",
-            "move": "drift"
+            "move": "drift",
+            "shift": [
+              -3.0,
+              0
+            ]
           },
           "actors": [
             {
@@ -345,13 +384,14 @@
           "cam": {
             "on": "toby",
             "size": "low",
-            "move": "shake"
+            "move": "shake",
+            "az": -150
           },
           "actors": [
             {
               "id": "toby",
               "at": "school-door",
-              "do": "shock",
+              "do": "freeze",
               "face": "shock"
             }
           ],
@@ -384,11 +424,16 @@
       "text": "He's as tall as the *door*!",
       "shots": [
         {
-          "see": "Toby, eighteen, ducks under the door frame, his head nearly touching the top; Mia points up from far below him",
+          "see": "Low on Toby, eighteen, in the doorway, his head nearly touching the top of the door frame; little Mia beside him stares way up",
           "cam": {
             "on": "toby",
             "size": "low",
-            "move": "crane-up"
+            "move": "crane-up",
+            "az": -150,
+            "shift": [
+              -0.9,
+              0.85
+            ]
           },
           "actors": [
             {
@@ -400,16 +445,19 @@
             {
               "id": "mia",
               "at": [
-                6.3,
-                -4.6,
+                6.45,
+                -1.04,
                 0
               ],
-              "do": "point",
+              "do": "stand",
               "face": "shock",
-              "yaw": 20
+              "yaw": -135
             }
           ],
-          "compare": "door"
+          "compare": "door",
+          "sfx": [
+            "boing"
+          ]
         }
       ],
       "tone": "pain"
@@ -417,26 +465,31 @@
     {
       "beat": "caught",
       "who": "teacher",
-      "text": "Nice try. Uncles don't wear star *hoodies*.",
+      "text": "Nice try. Uncles don't sit in Toby's *seat*.",
       "shots": [
         {
-          "see": "Ms. Okafor beside the door, arms folded, a small knowing smile",
+          "see": "Ms. Okafor beside the door, hand on her chin, a small knowing smile; tall Toby frozen in the doorway",
           "cam": {
             "on": "teacher",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -140,
+            "shift": [
+              0.95,
+              -0.8
+            ]
           },
           "actors": [
             {
               "id": "teacher",
               "at": [
-                6.3,
-                -2.5,
+                5.85,
+                -1.7,
                 0
               ],
-              "do": "talk",
+              "do": "chin",
               "face": "sly",
-              "yaw": -40
+              "yaw": -110
             },
             {
               "id": "toby",
@@ -447,12 +500,12 @@
           ]
         },
         {
-          "see": "Close on Toby looking down at the yellow star on his green hoodie: caught",
+          "see": "Close on Toby looking down at his big hands: caught",
           "cam": {
             "on": "toby",
             "size": "close",
             "move": "push",
-            "az": -130
+            "az": -150
           },
           "actors": [
             {
@@ -474,21 +527,26 @@
         {
           "see": "Ms. Okafor puts a hand on tall Toby's shoulder; he smiles for the first time",
           "cam": {
-            "on": "teacher",
+            "on": "toby",
             "size": "mid",
-            "move": "still"
+            "move": "push",
+            "az": -130,
+            "shift": [
+              -0.75,
+              0.6
+            ]
           },
           "actors": [
             {
               "id": "teacher",
               "at": [
-                6.5,
-                -2.7,
+                6.25,
+                -2.1,
                 0
               ],
               "do": "hand-shoulder",
               "face": "happy",
-              "yaw": -30
+              "yaw": -70
             },
             {
               "id": "toby",
@@ -496,6 +554,10 @@
               "do": "stand",
               "face": "happy"
             }
+          ],
+          "sfx": [
+            "cloth",
+            "tink"
           ]
         }
       ],
@@ -504,14 +566,19 @@
     {
       "beat": "next",
       "who": "mia",
-      "text": "See you tomorrow! It's *picture day*!",
+      "text": "Tomorrow is *picture day*!",
       "shots": [
         {
           "see": "Mia by the door waves goodbye, bouncing, tall Toby beside her",
           "cam": {
-            "on": "mia",
+            "on": "toby",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -135,
+            "shift": [
+              -0.9,
+              0.7
+            ]
           },
           "actors": [
             {
@@ -523,7 +590,7 @@
               ],
               "do": "wave",
               "face": "happy",
-              "yaw": -60
+              "yaw": -135
             },
             {
               "id": "toby",
@@ -562,7 +629,8 @@
           "cam": {
             "on": "toby",
             "size": "xclose",
-            "move": "shake"
+            "move": "shake",
+            "az": -155
           },
           "actors": [
             {

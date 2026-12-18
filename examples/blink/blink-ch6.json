@@ -55,11 +55,16 @@
       "text": "Grandma can't see me like *this*!",
       "shots": [
         {
-          "see": "Wide living room: the TV glows warm with the call, Mom waves from the sofa, Pip on the rug; the gold Y glints on the clock above the sofa",
+          "see": "Wide living room: Grandma waves on the TV in the corner, Mom smiles from the sofa, Pip waves back from the rug; the gold Y glints on the clock above the sofa",
           "cam": {
-            "on": "mom",
+            "on": "living-sofa",
             "size": "wide",
-            "move": "pull"
+            "move": "pull",
+            "az": -110,
+            "shift": [
+              4.0,
+              -1.0
+            ]
           },
           "actors": [
             {
@@ -78,11 +83,12 @@
           "letter": true
         },
         {
-          "see": "Twenty-year-old Toby flattens himself in the hall doorway, hands over his mouth, peeking at the TV",
+          "see": "Twenty-year-old Toby flattens himself in the hall doorway, hands over his mouth, eyes peeking out into the room",
           "cam": {
             "on": "toby",
             "size": "mid",
-            "move": "push"
+            "move": "push",
+            "az": -20
           },
           "actors": [
             {
@@ -101,13 +107,14 @@
       "text": "Toby! Look at *Grandma*!",
       "shots": [
         {
-          "see": "Pip points at the TV and waves Toby over; Toby shuffles out of the doorway toward the screen",
+          "see": "Wide: Pip points at Grandma on the TV and waves Toby over; Toby shuffles out of the doorway toward the screen",
           "cam": {
             "on": "pip",
-            "size": "mid",
+            "size": "wide",
             "move": "drift",
+            "az": -110,
             "shift": [
-              2.2,
+              1.5,
               0
             ]
           },
@@ -154,18 +161,28 @@
           ]
         },
         {
-          "see": "Close on Toby face to face with the giant Grandma on the TV, he flinches, BLINK!",
+          "see": "Toby face to face with giant Grandma beaming on the TV beside him; he flinches, BLINK!",
           "cam": {
             "on": "toby",
             "size": "close",
-            "move": "still"
+            "move": "still",
+            "az": -135,
+            "shift": [
+              1.0,
+              0.4
+            ]
           },
           "actors": [
             {
               "id": "toby",
               "at": "living-tv",
               "do": "stand",
-              "face": "shock"
+              "face": "shock",
+              "yaw": -85,
+              "off": [
+                -1.5,
+                0.5
+              ]
             }
           ],
           "blink": {
@@ -218,8 +235,8 @@
               "do": "stand",
               "face": "shock",
               "off": [
-                -1.5,
-                -0.6
+                -2.6,
+                0.1
               ]
             }
           ],
@@ -282,12 +299,16 @@
       "text": "Is she stuck? I can't look *away*...",
       "shots": [
         {
-          "see": "Toby leans in to the frozen TV, eyes wide, waiting for Grandma to move",
+          "see": "Toby stands by the frozen TV, eyes wide, waiting for Grandma to move",
           "cam": {
             "on": "toby",
             "size": "mid",
             "move": "push",
-            "az": -70
+            "az": -105,
+            "shift": [
+              0.6,
+              0.6
+            ]
           },
           "actors": [
             {
@@ -340,16 +361,17 @@
     {
       "beat": "frozen",
       "who": "mom",
-      "text": "You're taller than *me*!",
+      "text": "Duck, Toby! She'll *see* you!",
       "shots": [
         {
-          "see": "Mom jumps up from the sofa and measures with a flat hand above her own head: Toby is taller than her",
+          "see": "Mom waves Toby down from beside the TV, but he still towers over the screen",
           "cam": {
             "on": "toby",
             "size": "mid",
             "move": "drift",
+            "az": -115,
             "shift": [
-              -0.9,
+              -1.0,
               0
             ]
           },
@@ -363,18 +385,19 @@
             {
               "id": "mom",
               "at": "living-tv",
-              "do": "measure",
+              "do": "wave",
               "face": "shock",
               "off": [
-                -1.8,
-                -0.5
+                -2.9,
+                -0.2
               ],
               "yaw": -60
             }
           ],
-          "compare": "mom"
+          "compare": "tv"
         }
-      ]
+      ],
+      "tone": "pain"
     },
     {
       "beat": "hello",
@@ -382,7 +405,7 @@
       "text": "No sound! *Louder!*",
       "shots": [
         {
-          "see": "The call is moving again but silent; Pip grabs the remote and jabs the volume button, up, up, up",
+          "see": "The call is moving again but silent; Pip aims the remote at the TV and jabs the volume button, up, up, up",
           "cam": {
             "on": "pip",
             "size": "mid",
@@ -392,9 +415,35 @@
             {
               "id": "pip",
               "at": "living-center",
-              "do": "stand",
+              "do": "point",
               "face": "sly",
               "hold": "remote"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "click",
+              "at": 0.6
+            },
+            {
+              "kind": "beep",
+              "at": 0.75
+            },
+            {
+              "kind": "click",
+              "at": 1.1
+            },
+            {
+              "kind": "beep",
+              "at": 1.25
+            },
+            {
+              "kind": "click",
+              "at": 1.6
+            },
+            {
+              "kind": "beep",
+              "at": 1.75
             }
           ]
         }
@@ -420,6 +469,17 @@
               "do": "shout",
               "face": "shout",
               "wear": "scarf"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.05,
+              "gain": 0.9
+            },
+            {
+              "kind": "shake",
+              "at": 0.1
             }
           ]
         },
@@ -467,12 +527,16 @@
       "text": "Oh, hello, dear! New *hoodie*?",
       "shots": [
         {
-          "see": "Low angle: twenty-three-year-old Toby, now a little taller than Dad beside him, gets a big wave from Grandma on the TV",
+          "see": "Low angle: twenty-three-year-old Toby now stands as tall as Dad beside him, and Grandma waves at them both from the TV",
           "cam": {
             "on": "toby",
             "size": "low",
             "move": "crane-up",
-            "az": -105
+            "az": -90,
+            "shift": [
+              -0.6,
+              0.2
+            ]
           },
           "actors": [
             {
@@ -487,15 +551,15 @@
               "do": "stand",
               "face": "calm",
               "off": [
-                -1.7,
-                -0.4
+                -3.4,
+                0.3
               ]
             }
           ],
           "compare": "dad"
         },
         {
-          "see": "Toby points at himself, confused: she thinks he is Dad",
+          "see": "Toby throws up both hands, mouth open: she thinks he is Dad!",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -506,7 +570,7 @@
             {
               "id": "toby",
               "at": "living-tv",
-              "do": "point",
+              "do": "shock",
               "face": "shock"
             }
           ]
@@ -526,7 +590,7 @@
             "size": "mid",
             "move": "still",
             "shift": [
-              0.8,
+              1.4,
               0
             ]
           },
@@ -537,8 +601,8 @@
               "do": "wave",
               "face": "happy",
               "off": [
-                -1.7,
-                -0.4
+                -2.9,
+                0.2
               ]
             },
             {
@@ -571,6 +635,9 @@
               "face": "shock",
               "wear": "scarf"
             }
+          ],
+          "sfx": [
+            "boing"
           ]
         }
       ]
@@ -581,19 +648,24 @@
       "text": "Grandma, it's me. *Toby*.",
       "shots": [
         {
-          "see": "Toby steps up to the TV and gives Grandma a shy little wave",
+          "see": "Toby steps up to the TV and gives Grandma on the screen a shy little wave",
           "cam": {
             "on": "toby",
             "size": "mid",
             "move": "push",
-            "az": -80
+            "az": -130
           },
           "actors": [
             {
               "id": "toby",
               "at": "living-tv",
               "do": "wave",
-              "face": "happy"
+              "face": "happy",
+              "off": [
+                -1.5,
+                0.5
+              ],
+              "yaw": -95
             }
           ]
         }
@@ -645,14 +717,25 @@
               "face": "happy",
               "wear": "scarf"
             }
+          ],
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.8
+            }
           ]
         },
         {
-          "see": "Wide: the whole family around the TV laughing, Toby in the middle, the gold Y glints on the clock",
+          "see": "Wide: the whole family laughs with Grandma waving on the TV, Toby beside Dad by the screen; the gold Y glints on the clock",
           "cam": {
-            "on": "toby",
+            "on": "living-sofa",
             "size": "wide",
-            "move": "pull"
+            "move": "pull",
+            "az": -110,
+            "shift": [
+              4.6,
+              -1.0
+            ]
           },
           "actors": [
             {
@@ -667,8 +750,8 @@
               "do": "laugh",
               "face": "happy",
               "off": [
-                -1.7,
-                -0.4
+                -2.9,
+                0.2
               ]
             },
             {
@@ -681,7 +764,11 @@
               "id": "pip",
               "at": "living-center",
               "do": "laugh",
-              "face": "happy"
+              "face": "happy",
+              "off": [
+                -0.8,
+                0.3
+              ]
             }
           ],
           "letter": true,
@@ -695,7 +782,7 @@
       "text": "Wait... Grandma, why are you so *blurry*?",
       "shots": [
         {
-          "see": "Toby squints hard at the TV, leaning closer and closer",
+          "see": "Toby strains his eyes wide at the TV, leaning closer and closer",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -707,12 +794,12 @@
               "id": "toby",
               "at": "living-tv",
               "do": "stand",
-              "face": "sweat"
+              "face": "strain"
             }
           ]
         },
         {
-          "see": "On the call Grandma waves and leans close to her screen, small and far away; cut to black, the chapter 7 card",
+          "see": "On the call Grandma waves, but her whole picture has gone soft and blurry; cut to black, the chapter 7 card",
           "cam": {
             "on": "grandma",
             "size": "mid",
@@ -726,7 +813,8 @@
               "face": "happy",
               "wear": "scarf"
             }
-          ]
+          ],
+          "setfx": "call-blur"
         }
       ],
       "hold": 0.6

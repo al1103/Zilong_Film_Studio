@@ -15,3 +15,7 @@ bên đèn bàn nhấp nháy và cửa sổ gió lùa, rồi ngủ thiếp (15 �
 cậu sợ tỉnh dậy thành ông cụ nhưng gương chỉ cho thấy một cậu 16 tuổi, mẹ nói "một cái chớp dài vẫn chỉ là một
 cái chớp". Cảnh so cỡ dùng vạch chiều cao trên khung cửa và gương, không dùng bàn bếp. Gia đình, màu áo và câu chốt
 là của kênh này (danh sách `avoid` trong shotcraft/blink-bible.json).
+
+Sửa vòng 1 (18/12): chữ U đọc được ở shot 10 (Toby đứng lệch, kệ sau lưng) và shot 27 (Pip ở kệ đồ chơi),
+3,9 s theo `letters.json`. Khung cuối là Toby bật dậy ngồi mép giường, cận mắt như khung đầu (khung cuối khớp
+khung đầu). Pip ngáp bằng mặt `yawn` riêng trước khi cái ngáp lây sang Toby.
