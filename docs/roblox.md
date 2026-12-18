@@ -7,6 +7,8 @@ Claude Code để đưa một game Roblox từ ý tưởng tới ra mắt (chủ
 - Nguồn: https://github.com/SyphoDev-yt/roblox-ai-skills
 - Tác giả: SyphoDev, kênh YouTube https://www.youtube.com/@SyphoDev
 
+Làm video Short kiểu Roblox và bộ cutscene cho Studio: [roblox-video.md](roblox-video.md).
+
 ## Lấy về máy
 
 Submodule không tự tải khi clone repo. Chạy một lần:

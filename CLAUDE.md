@@ -193,6 +193,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   Giấy phép riêng: dùng miễn phí, không được bán, chia sẻ phải dẫn link kênh SyphoDev, nên không chép file của họ vào repo.
   Không dùng cookie `ROBLOSECURITY`, chỉ Open Cloud key từ biến môi trường. Chi tiết và việc từng skill làm:
   [docs/roblox.md](docs/roblox.md).
+- **Video Roblox 6 s (18/12, chủ repo "làm 1 video 6s bằng roblox"):** `bash make-roblox.sh examples/roblox/last-jump.json`.
+  Blender dựng bản xem trước kiểu khối R6 (EEVEE 720p ~10 s/khung, phóng lên 1080×1920), nhạc + SFX bằng code, `.srt`,
+  kit, 3 thumbnail; kèm bộ cutscene `.rbxmx` cho Roblox Studio từ cùng spec để quay bản thật. Không logo/tài sản Roblox.
+  Chi tiết: [docs/roblox-video.md](docs/roblox-video.md).
 - **Môi trường cloud của Claude:** Remotion không render được (tải Chrome bị chặn); Blender và
   ffmpeg chạy được. Một lần chạy GitHub Action comic-history mất khoảng 5 phút.
 
