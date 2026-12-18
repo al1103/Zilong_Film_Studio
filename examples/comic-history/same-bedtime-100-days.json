@@ -1,0 +1,374 @@
+{
+  "name": "same-bedtime-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of the Same Bedtime",
+  "publish": {
+    "title": "100 Days of the Same Bedtime",
+    "description": "What going to bed and getting up at the same hours for 100 days is linked to, shown as 3D close-ups of the sleeping brain and heart on day 1 and day 100: brain cells firing out of step in a short, light night, and one slow wave sweeping across them in step in deep sleep, when the heart beats at its slowest. In a study of 60,977 UK Biobank adults who wore wrist trackers for a week and were followed for about 6 years (Windred et al., Sleep, 2023), the people with the most regular sleep had a 30% lower risk of death from any cause than the least regular, and regularity predicted it better than sleep length. This is a link seen in a study, not a promise for one person; the close-ups are illustrations, and this video is not medical advice. Talk to a doctor about ongoing sleep problems.\n\nSources: Windred et al., 'Sleep regularity is a stronger predictor of mortality risk than sleep duration', Sleep 2023; NIH NIBIB, 'Sleep triggers brain fluid refresh' (Fultz et al., Science 2019); Sleep Foundation, 'What Happens When You Sleep?'.",
+    "tags": [
+      "100 days",
+      "sleep",
+      "bedtime",
+      "sleep schedule",
+      "deep sleep",
+      "brain",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "DRAGGING VS AWAKE",
+        "at": 21.0,
+        "clean": true
+      },
+      {
+        "text": "UP TILL 2",
+        "at": 9.5,
+        "clean": true
+      },
+      {
+        "text": "DEEPER SLEEP?",
+        "at": 14.5,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "sleep schedule body change",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "same bedtime every night, 11 PM to 7 AM",
+    "days": 100,
+    "session": 28800,
+    "bpm": 140,
+    "walker": "3d",
+    "upgrades": {
+      "countdown": false
+    },
+    "shots": [
+      {
+        "text": "SAME BEDTIME. / THIS BRAIN?",
+        "scene": "body3d",
+        "set": "brain",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "day": 100,
+        "label": "BRAIN · DAY 100",
+        "how": "ONE SLOW WAVE, IN STEP",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.0,
+        "see": "Opening on the result: the day-100 3D brain cells in deep sleep, one slow violet wave sweeping across them in step, the camera circling slowly."
+      },
+      {
+        "text": "BACK TO / DAY 1...",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "tired",
+        "day": 1,
+        "cam": "pull",
+        "zoom": 1.15,
+        "rewind": true,
+        "see": "Rewind to day 1: the 3D walker on a grey street at dawn, walking backwards fast, scan lines and a rewind sign."
+      },
+      {
+        "text": "6 AM ALARM. / FOGGY.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.46,
+          0.38
+        ],
+        "see": "The 3D walker dragging to work at dawn after a short night, slumped and slow, the clock showing the hours slept, the camera dives fast into the head."
+      },
+      {
+        "text": "BRAIN / OUT OF STEP.",
+        "scene": "body3d",
+        "set": "brain",
+        "zoom": 1.0,
+        "state": 0,
+        "tone": "pain",
+        "through": true,
+        "label": "BRAIN · DAY 1",
+        "how": "CELLS FIRE OUT OF STEP",
+        "path": "through",
+        "push": 0.25,
+        "see": "Day 1 inside the sleeping brain: the camera flies through the cells, each one flickering on its own, out of step, dull light."
+      },
+      {
+        "text": "HEART / NEVER SETTLES.",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 0,
+        "tone": "pain",
+        "label": "HEART · DAY 1",
+        "how": "LIGHT SLEEP, BEAT STAYS HIGH",
+        "path": "slide",
+        "orbit": -15,
+        "push": 0.2,
+        "see": "Day-1 heart during a short, light night, beating fast with a small squeeze, camera spiralling in."
+      },
+      {
+        "text": "DAY 2",
+        "scene": "calendar",
+        "flash": true,
+        "day": 2,
+        "see": "Calendar card with day 2 crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "2 PM. / CRASH.",
+        "beats": 3,
+        "tone": "pain",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "walk": false,
+        "mood": "tired",
+        "cam": "tilt-down",
+        "zoom": 1.22,
+        "see": "The 3D walker standing still on the street in the afternoon, head heavy, eyes half shut, camera pushing in."
+      },
+      {
+        "text": "11 PM. / EVERY NIGHT.",
+        "tone": "mechanism",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pull",
+        "zoom": 1.14,
+        "see": "The 3D walker on a bright morning street, walking at an easy pace, calm face, camera tracking sideways."
+      },
+      {
+        "text": "DEEP SLEEP / KICKS IN.",
+        "scene": "body3d",
+        "set": "brain",
+        "zoom": 1.0,
+        "state": 0.4,
+        "tone": "mechanism",
+        "label": "BRAIN · DAY 9",
+        "how": "WAVES START FALLING IN STEP",
+        "path": "crane",
+        "orbit": 20,
+        "push": 0.1,
+        "see": "Inside the sleeping brain on day 9: some cells start to fire together in a slow wave, camera rising from below."
+      },
+      {
+        "text": "DAY 21",
+        "scene": "calendar",
+        "flash": true,
+        "day": 21,
+        "see": "Calendar card with day 21 crossed off, three weeks of red crosses."
+      },
+      {
+        "text": "SATURDAY: / UP TILL 2.",
+        "beats": 3,
+        "tone": "pain",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "rain": true,
+        "walk": false,
+        "mood": "tired",
+        "cam": "tilt-up",
+        "zoom": 1.15,
+        "see": "The 3D walker standing in the rain on a grey street, tired face after a late night, camera tilting up to the face."
+      },
+      {
+        "text": "MONDAY: / WRECKED.",
+        "beats": 3,
+        "tone": "pain",
+        "scene": "feet",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "tilt-down",
+        "zoom": 1.2,
+        "see": "The 3D walker's orange shoes dragging along the pavement again, heavy short steps, camera tilting down onto the shoes."
+      },
+      {
+        "text": "DAY 23",
+        "scene": "calendar",
+        "flash": true,
+        "day": 23,
+        "see": "Calendar card with day 23 crossed off, white flash."
+      },
+      {
+        "text": "BACK TO / 11 PM.",
+        "tone": "mechanism",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pan-right",
+        "zoom": 1.12,
+        "see": "The 3D walker setting off on a bright morning, light steady steps, calm face, camera tracking sideways."
+      },
+      {
+        "text": "DAY 100",
+        "scene": "calendar",
+        "flash": true,
+        "day": 100,
+        "see": "Calendar card with all 100 days crossed off, gold flash on the cut."
+      },
+      {
+        "text": "SAME HOUR. / DEEPER SLEEP?",
+        "tone": "reward",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "dusk",
+        "mood": "strong",
+        "day": 100,
+        "cam": "dive",
+        "at": [
+          0.46,
+          0.38
+        ],
+        "see": "Day-100 walker under a gold sky, upright and awake, same body; gold sparks rise into the head as the camera dives in."
+      },
+      {
+        "text": "ONE WAVE. / IN STEP.",
+        "scene": "body3d",
+        "set": "brain",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "through": true,
+        "label": "BRAIN · DAY 100",
+        "how": "ONE SLOW WAVE, IN STEP",
+        "path": "top",
+        "orbit": 24,
+        "push": 0.12,
+        "change": [
+          "sleep-depth"
+        ],
+        "see": "Still one move: the day-100 brain from above in deep sleep, one slow wave sweeping across all the cells together, warm violet glow."
+      },
+      {
+        "text": "HEART / SLOWS DOWN.",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "through": true,
+        "label": "HEART · DAY 100",
+        "how": "HEART SLOWS IN DEEP SLEEP",
+        "path": "crane",
+        "orbit": 20,
+        "push": 0.12,
+        "change": [
+          "heart"
+        ],
+        "see": "Still one move: the day-100 heart in deep sleep, slower and steady beats, camera circling."
+      },
+      {
+        "text": "800 HOURS / OF SLEEP.",
+        "tone": "reward",
+        "scene": "feet",
+        "gait": "walk",
+        "sky": "dusk",
+        "mood": "strong",
+        "hud": {
+          "total": [
+            0,
+            800
+          ],
+          "unit": "H"
+        },
+        "cam": "emerge",
+        "zoom": 3.0,
+        "at": [
+          0.45,
+          0.55
+        ],
+        "see": "Coming out of the body onto the walker's orange shoes on a sunset street, light steps, the clock turning into a total of 800 hours."
+      },
+      {
+        "text": "OLD NIGHTS. / NEW NIGHTS.",
+        "scene": "body3d",
+        "set": "brain",
+        "zoom": 1.0,
+        "morph": [
+          0,
+          1
+        ],
+        "tone": "reward",
+        "beats": 3,
+        "label": "BRAIN · DAY 1 TO 100",
+        "how": "FROM SCATTERED TO IN STEP",
+        "path": "orbit",
+        "orbit": 70,
+        "push": -0.15,
+        "change": [
+          "sleep-depth"
+        ],
+        "see": "The 3D brain cells turning while the camera circles, morphing from scattered day-1 flickers to one slow day-100 wave in step."
+      },
+      {
+        "text": "30% LOWER / RISK.",
+        "tone": "reward",
+        "scene": "bars",
+        "drop": 30,
+        "title": "DEATHS, ANY CAUSE",
+        "names": [
+          "LEAST REGULAR",
+          "MOST REGULAR"
+        ],
+        "source": "LINKED · 60,977 ADULTS · ~6 YEARS",
+        "see": "Bar chart titled deaths from any cause, least regular sleepers against most regular, the regular bar drops by 30 percent in gold."
+      },
+      {
+        "text": "DRAGGING. / AWAKE.",
+        "tone": "reward",
+        "scene": "split",
+        "gait": "walk",
+        "change": [
+          "posture",
+          "stride"
+        ],
+        "cam": "pull",
+        "see": "Split screen, one camera angle: day-1 walker grey and slumped at dawn, day-100 walker warm at sunset, upright, easy strides, same body."
+      },
+      {
+        "text": "SAME HOUR. / WORTH IT.",
+        "tone": "reward",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "dusk",
+        "mood": "strong",
+        "cam": "push",
+        "zoom": 1.12,
+        "fade": 0.8,
+        "beats": 2,
+        "see": "The 3D walker upright and smiling on a street under a gold sky, camera slowly pushing in, a faint day-1 ghost one step behind."
+      },
+      {
+        "text": "WHICH BRAIN / IS YOURS?",
+        "scene": "body3d",
+        "set": "brain",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "label": "BRAIN · DAY 100",
+        "how": "ONE SLOW WAVE, IN STEP",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0.0,
+        "see": "Back to the first frame: the day-100 brain cells in one slow wave, circling the other way until it matches the opening, asking which brain is yours."
+      }
+    ]
+  }
+}

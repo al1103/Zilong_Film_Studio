@@ -258,7 +258,7 @@ Each has `do` and `at` (seconds after the beat's voice starts); optional `id`,
 | `tag`, `slip` | `text` (year tag; small paper slip) |
 | `number` | `text`, `sub`, `where`, `compare` |
 | `pin`, `stamp` | `text`, `where`, `size`; a pin also `label` (`left`); a stamp also `light` (cream ink for a night or dark panel) |
-| `title` | `text`, `sub`, `y` |
+| `title` | `text`, `sub`, `y` (a long `text` shrinks to fit the panel, 18/12) |
 | `patch` | `poly`, `side`, `label`, `labelSize` |
 | `band` | `path`, `widthKm`, `side`, `label` |
 | `arrow` | `from`, `to`, `widthKm`, `side`, `advance`, `until` |
@@ -378,7 +378,9 @@ only whether the key is set; GitHub masks the value.
   liền với thực tế trong câu truyện"). Pick it in `puppet.flat`:
   - `outfit`: a period preset: baroque-noble, baroque-soldier, tricorne-soldier,
     napoleonic, kepi-soldier, ww1, roman, medieval, viking, king, queen, lady-1800s,
-    civilian-1800s, gentleman-1900s, tudor, ottoman, sailor, arctic.
+    civilian-1800s, gentleman-1900s, tudor, ottoman, sailor, arctic, hessian-grenadier
+    (1776, mitre cap), townsfolk-1518, townswoman-1518 (veil). Hats `mitre` and `veil`
+    can also be set by hand.
   - `figure`: a famous long-dead person from `tools/comic-history/figures.json`
     (louis-xiv, philip-iv, napoleon, washington, lincoln, julius-caesar,
     queen-victoria, henry-viii), known by dress, hair and hat only.

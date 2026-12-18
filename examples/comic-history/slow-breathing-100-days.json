@@ -1,0 +1,376 @@
+{
+  "name": "slow-breathing-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of 5 Minutes of Slow Breathing",
+  "publish": {
+    "title": "100 Days of 5 Minutes of Slow Breathing",
+    "description": "What 5 minutes a day of slow breathing (cyclic sighing: two breaths in through the nose, one long breath out through the mouth) for 100 days could look like, shown as 3D close-ups of the lungs and heart on day 1 and day 100: quick, shallow breaths under stress, then a slower breath at rest, and a long breath out that slows the heartbeat while you do it. In a Stanford trial of 111 healthy adults who practised 5 minutes a day for one month (Balban et al., Cell Reports Medicine, 2023), cyclic sighing lifted daily positive mood more than mindfulness meditation and lowered the resting breathing rate most; no change in resting heart rate was seen. These are results from one month in one study, not a promise for one person; the close-ups are illustrations, and this video is not medical advice. Talk to a doctor if you have a heart or lung condition, or if anxiety is hard to manage.\n\nSource: Stanford Medicine, 'Cyclic sighing can help breathe away anxiety', February 2023.",
+    "tags": [
+      "100 days",
+      "breathing",
+      "cyclic sighing",
+      "breathwork",
+      "stress",
+      "lungs",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "TENSE VS LOOSE",
+        "at": 20.6,
+        "clean": true
+      },
+      {
+        "text": "DAY 14: FORGOT",
+        "at": 9.3,
+        "clean": true
+      },
+      {
+        "text": "SLOWER BREATH?",
+        "at": 15.0,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "slow breathing body change",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "5 minutes of slow breathing (cyclic sighing)",
+    "kind": "calm",
+    "days": 100,
+    "session": 300,
+    "bpm": 140,
+    "walker": "3d",
+    "accent": "blue",
+    "shots": [
+      {
+        "text": "5 MINUTES. / THIS HEART?",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "day": 100,
+        "label": "HEART · DAY 100",
+        "how": "LONG EXHALE SLOWS THE BEAT",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.0,
+        "see": "Opening on the result: the day-100 3D heart beating slow and steady in cool blue light while a long breath goes out, the camera circling slowly."
+      },
+      {
+        "text": "BACK TO / DAY 1...",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "tired",
+        "day": 1,
+        "cam": "pan-left",
+        "zoom": 1.15,
+        "rewind": true,
+        "see": "Rewind to day 1: the 3D walker on a grey street at dawn, walking backwards fast, scan lines and a rewind sign."
+      },
+      {
+        "text": "DEADLINE. / CHEST TIGHT.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.5
+        ],
+        "see": "The 3D walker hurrying to work at dawn, shoulders up and tense, the 5-minute timer on screen, the camera dives fast into the chest."
+      },
+      {
+        "text": "BREATHS / UP HIGH.",
+        "scene": "body3d",
+        "set": "lung",
+        "zoom": 1.0,
+        "state": 0,
+        "tone": "pain",
+        "through": true,
+        "label": "LUNGS · DAY 1",
+        "how": "QUICK, SHALLOW BREATHS",
+        "path": "through",
+        "push": 0.25,
+        "see": "Day 1 inside the chest: down the windpipe into the airway tree, air sacs puffing in quick shallow breaths, dull light."
+      },
+      {
+        "text": "HEART / RUSHING.",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 0,
+        "tone": "pain",
+        "label": "HEART · DAY 1",
+        "how": "STRESS: FAST BREATH, FAST BEAT",
+        "path": "slide",
+        "orbit": -15,
+        "push": 0.2,
+        "see": "Day-1 heart beating fast with a small quick squeeze, the camera sliding past it."
+      },
+      {
+        "text": "DAY 2",
+        "scene": "calendar",
+        "flash": true,
+        "day": 2,
+        "see": "Calendar card with day 2 crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "5 MINUTES? / NO TIME.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "walk": false,
+        "mood": "tired",
+        "cam": "push",
+        "zoom": 1.2,
+        "see": "The 3D walker stopped on the street, tense, checking the time, camera tilting down."
+      },
+      {
+        "text": "SIP, SIP. / LONG OUT.",
+        "tone": "mechanism",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pan-right",
+        "zoom": 1.14,
+        "see": "The 3D walker on a bright street at an easy pace, shoulders dropping, calm face, camera tracking sideways."
+      },
+      {
+        "text": "LUNGS / FILL UP.",
+        "scene": "body3d",
+        "set": "lung",
+        "zoom": 1.0,
+        "state": 0.4,
+        "tone": "mechanism",
+        "label": "LUNGS · DAY 7",
+        "how": "DOUBLE INHALE, LONG EXHALE",
+        "path": "crane",
+        "orbit": 20,
+        "push": 0.1,
+        "see": "Inside the chest on day 7: two quick sips of air fill the air sacs, then one long slow breath out, camera rising from below."
+      },
+      {
+        "text": "DAY 14",
+        "scene": "calendar",
+        "flash": true,
+        "day": 14,
+        "see": "Calendar card with day 14 crossed off, two weeks of red crosses."
+      },
+      {
+        "text": "DAY 14: / FORGOT.",
+        "tone": "pain",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "rain": true,
+        "walk": false,
+        "mood": "tired",
+        "cam": "pull",
+        "zoom": 1.18,
+        "beats": 3,
+        "see": "The 3D walker standing in the rain on a grey street, tired face, camera pulling back to leave the walker small."
+      },
+      {
+        "text": "DAY 30",
+        "scene": "calendar",
+        "flash": true,
+        "day": 30,
+        "see": "Calendar card with day 30 crossed off, a month of red crosses."
+      },
+      {
+        "text": "BAD WEEK. / BREATH RACING.",
+        "tone": "pain",
+        "scene": "feet",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "pull",
+        "zoom": 1.12,
+        "beats": 3,
+        "see": "Close view of the 3D walker's orange shoes hurrying, short fast steps on wet pavement, camera tilting down."
+      },
+      {
+        "text": "DAY 31",
+        "scene": "calendar",
+        "flash": true,
+        "day": 31,
+        "see": "Calendar card with day 31 crossed off, white flash."
+      },
+      {
+        "text": "5 MINUTES. / ANYWAY.",
+        "tone": "mechanism",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pan-left",
+        "zoom": 1.14,
+        "see": "The 3D walker on a bright street, slowing down, a long breath out, shoulders dropping, camera tracking with the walker."
+      },
+      {
+        "text": "DAY 100",
+        "scene": "calendar",
+        "flash": true,
+        "day": 100,
+        "see": "Calendar card with all 100 days crossed off, gold flash on the cut."
+      },
+      {
+        "text": "SAME BODY. / SLOWER BREATH?",
+        "tone": "reward",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "dusk",
+        "mood": "strong",
+        "day": 100,
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.5
+        ],
+        "see": "Day-100 walker under a gold sunset sky, upright and relaxed, same body; gold sparks rise into the chest as the camera dives in."
+      },
+      {
+        "text": "SLOWER / AT REST.",
+        "scene": "body3d",
+        "set": "lung",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "through": true,
+        "label": "LUNGS · DAY 100",
+        "how": "SLOWER RESTING BREATH",
+        "path": "top",
+        "orbit": 24,
+        "push": 0.12,
+        "change": [
+          "breathing"
+        ],
+        "see": "Still one move: the day-100 lungs from above, slower deeper breaths, every air sac filling, cool blue glow, same size as day 1."
+      },
+      {
+        "text": "LONG OUT. / SLOWER BEAT.",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "through": true,
+        "label": "HEART · DAY 100",
+        "how": "LONG EXHALE SLOWS THE BEAT",
+        "path": "slide",
+        "orbit": 45,
+        "push": 0.12,
+        "see": "Still one move: the day-100 heart beating slower during a long breath out, camera circling."
+      },
+      {
+        "text": "500 MINUTES / TOTAL.",
+        "tone": "reward",
+        "scene": "feet",
+        "gait": "walk",
+        "sky": "dusk",
+        "mood": "strong",
+        "hud": {
+          "total": [
+            0,
+            500
+          ],
+          "unit": "MIN"
+        },
+        "cam": "emerge",
+        "zoom": 3.0,
+        "at": [
+          0.45,
+          0.55
+        ],
+        "see": "Coming out of the body onto the walker's orange shoes on a sunset street, easy steps, the clock turning into a total of 500 minutes."
+      },
+      {
+        "text": "OLD BREATH. / NEW BREATH.",
+        "scene": "body3d",
+        "set": "lung",
+        "zoom": 1.0,
+        "morph": [
+          0,
+          1
+        ],
+        "tone": "reward",
+        "beats": 3,
+        "label": "LUNGS · DAY 1 TO 100",
+        "how": "FROM QUICK TO SLOW",
+        "path": "spiral",
+        "orbit": 60,
+        "push": -0.15,
+        "change": [
+          "breathing"
+        ],
+        "see": "The 3D lungs turning while the camera spirals around them, morphing from quick shallow day-1 breaths to slow deep day-100 breaths, same size."
+      },
+      {
+        "text": "MORE LIFT / THAN MEDITATION.",
+        "tone": "reward",
+        "scene": "bars",
+        "rise": 57,
+        "title": "DAILY MOOD LIFT",
+        "names": [
+          "MEDITATION",
+          "BREATHING"
+        ],
+        "source": "LINKED · 111 ADULTS · 1 MONTH",
+        "see": "Bar chart titled daily mood lift, meditation against the breathing exercise, the breathing bar ends 57 percent taller in gold."
+      },
+      {
+        "text": "TENSE. / LOOSE.",
+        "tone": "reward",
+        "scene": "split",
+        "gait": "walk",
+        "change": [
+          "posture",
+          "breathing"
+        ],
+        "cam": "pull",
+        "see": "Split screen, one camera angle: day-1 walker grey and hunched at dawn, day-100 walker warm at sunset, shoulders down, easy breath, same body."
+      },
+      {
+        "text": "5 MINUTES. / WORTH IT.",
+        "tone": "reward",
+        "scene": "street",
+        "gait": "walk",
+        "sky": "dusk",
+        "mood": "strong",
+        "cam": "pan-right",
+        "zoom": 1.12,
+        "fade": 0.8,
+        "beats": 2,
+        "see": "The 3D walker upright and smiling under a gold sunset sky, camera slowly pushing in, a faint day-1 ghost one step behind."
+      },
+      {
+        "text": "WHICH HEART / IS YOURS?",
+        "scene": "body3d",
+        "set": "heart",
+        "zoom": 1.0,
+        "state": 1.0,
+        "tone": "reward",
+        "label": "HEART · DAY 100",
+        "how": "LONG EXHALE SLOWS THE BEAT",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0.0,
+        "see": "Back to the first frame: the day-100 heart beating slow and steady, circling the other way until it matches the opening, asking which heart is yours."
+      }
+    ]
+  }
+}

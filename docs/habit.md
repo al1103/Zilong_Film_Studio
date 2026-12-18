@@ -48,7 +48,8 @@ Viết tay (title-to-brief không sinh được loại này). Xem ví dụ `exam
     - `brain` (`lift` 0–1: mạng nơ-ron sáng dần từ xanh sang vàng)
     - `calendar` (lịch 100 ô, gạch X từ ngày trước đến ngày của shot)
     - `bars` (`drop` %, `title`, `names`, `source`: hai cột, cột sau thấp xuống; luôn ghi `names` và `source`
-      của đúng nghiên cứu, mặc định chỉ là WITHOUT / WITH THE HABIT và không có dòng nguồn)
+      của đúng nghiên cứu, mặc định chỉ là WITHOUT / WITH THE HABIT và không có dòng nguồn;
+      `rise` % thay cho `drop` khi thói quen làm tăng một con số: cột sau mọc lên, nhãn "+N%")
   - `label`: nhãn nhỏ dưới chữ to cho cảnh bên trong.
   - `flash`: chớp trắng khi cắt vào (dùng cho mỗi ngày mới).
   - `hud`: `{"total": [0, 1100], "unit": "MIN"}`: đồng hồ thành tổng cộng dồn.
@@ -226,7 +227,8 @@ Chủ repo chọn cả 5 gợi ý sau bản 3D đầu tiên. Mặc định bật
 1. **Tiếng bước chân theo ngày** (`steps`, habit.py `music()`): mỗi phách khi nhân vật đi (street, feet, split):
    ngày 1 tiếng lê dép trễ nhịp một chút, ngày 100 tiếng gót giày giòn kèm tiếng dậm trầm đúng phách; cảnh cận giày to hơn.
 2. **Đồng hồ 11:00 đếm ngược** (`countdown`, `draw_hud`): đồng hồ phải đếm từ 11:00 về 0:00 trong mỗi buổi đi,
-   chữ "LEFT", về 0:00 thì chuyển vàng.
+   chữ "LEFT", về 0:00 thì chuyển vàng. Thói quen kéo dài cả đêm (`session` ≥ 3600, vd. ngủ đúng giờ) thì tắt
+   `countdown`: HUD đếm số giờ đã ngủ (0:00 → 8:00, chữ "HOURS", đủ giờ thì vàng).
 3. **Chia đôi màn hình ở đoạn kết** (`split`, quy tắc brief, QA `look`): một shot `"scene": "split"` trong 4 shot
    ngay trước shot cuối: ngày 1 và ngày 100 cạnh nhau, cùng một góc máy, bước cùng nhịp.
 4. **Hạt sáng vàng vào ngực** (`spark`, `sparks()`): ở shot `"cam": "dive"` của ngày 100, hạt vàng bay từ bước chân

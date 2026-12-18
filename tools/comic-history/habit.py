@@ -246,6 +246,9 @@ def draw_hud(out, plan, s, t, report):
         if plan.up['countdown']:                       # 11:00 down to 0:00, gold once the session is done
             left = (1 - u) * plan.session
             big, small, col = clock_text(left), 'LEFT', GOLD if left < 0.5 else WHITE
+        elif plan.session >= 3600:                     # a night's sleep (18/12, same-bedtime-100-days): hours slept
+            slept = int(u * plan.session) // 60
+            big, small, col = f'{slept // 60}:{slept % 60:02d}', 'HOURS', GOLD if u > 0.99 else WHITE
         else:
             big, small, col = clock_text(u * plan.session), f'/ {clock_text(plan.session)}', WHITE
     fb, fsm = font(BLACK, 84), font(BOLD, 36)
@@ -477,11 +480,14 @@ class Inside:
         tag(out, p.get('title', 'RISK OF EARLY DEATH'), 0.385 * H, WHITE, 40)
         base_y, top = 0.70 * H, 0.47 * H
         full = base_y - top
-        drop = float(p.get('drop', 23)) / 100
+        rise = float(p.get('rise', 0)) / 100            # a gain (18/12, slow-breathing-100-days): the habit bar grows
+        drop = 0.0 if rise else float(p.get('drop', 23)) / 100
         u = ease((lt - 0.1) / 0.45)
         cols = [(150, 150, 165), GOLD]
         names = p.get('names', ['WITHOUT', 'WITH THE HABIT'])   # say what the study compared
-        for k, (x, frac) in enumerate(((0.32 * W, 1.0), (0.68 * W, lerp(1.0, 1 - drop, u)))):
+        low = 1 / (1 + rise)
+        right = lerp(low, 1.0, u) if rise else lerp(1.0, 1 - drop, u)
+        for k, (x, frac) in enumerate(((0.32 * W, low if rise else 1.0), (0.68 * W, right))):
             h = full * frac
             d.rounded_rectangle((x - 110 + 10, base_y - h + 10, x + 110 + 10, base_y + 10), 18, fill=(0, 0, 0, 120))
             d.rounded_rectangle((x - 110, base_y - h, x + 110, base_y), 18, fill=cols[k], outline=INK, width=6)
@@ -489,8 +495,9 @@ class Inside:
         if u > 0.6:
             a = int(255 * ease((u - 0.6) / 0.4))
             x = 0.68 * W
-            yy = base_y - full * (1 - drop) - 70
-            img = stroke_text(f'-{int(round(drop * 100))}%', 120, GOLD + (a,), INK + (a,))
+            yy = base_y - full * (1.0 if rise else 1 - drop) - 70
+            label = f'+{int(round(rise * 100))}%' if rise else f'-{int(round(drop * 100))}%'
+            img = stroke_text(label, 120, GOLD + (a,), INK + (a,))
             out.alpha_composite(img, (int(x - img.width / 2), int(yy - img.height / 2)))
         d.text((W / 2, base_y + 100), p.get('source', ''), font=font(BOLD, 34), fill=(170, 175, 200), anchor='mm')
         return None
