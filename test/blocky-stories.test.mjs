@@ -84,4 +84,12 @@ test('GitHub renders only briefs with a committed approval that says DUYỆT', a
   assert.equal(q.status('../x;rm.json').ok, false);
   const wf = fs.readFileSync(new URL('../.github/workflows/blocky-render.yml', import.meta.url), 'utf8');
   assert.match(wf, /queue\.mjs matrix/);
+  // look sheets need no approval, but still a valid brief
+  const fresh = `${dir}/moi.json`;
+  fs.writeFileSync(fresh, JSON.stringify({ format: 'town', name: 'moi' }));
+  assert.equal(q.status(fresh, { approval: false }).ok, true);
+  assert.equal(q.status(`${dir}/khong-co.json`, { approval: false }).ok, false);
+  const pw = fs.readFileSync(new URL('../.github/workflows/blocky-preview.yml', import.meta.url), 'utf8');
+  assert.match(pw, /queue\.mjs preview/);
+  assert.match(pw, /LOOK_APPROVED: '0'/);
 });

@@ -32,7 +32,10 @@ Mặc định ở `opuscraft.config.json` → `blocky` (độ phân giải theo 
 Máy cloud của Claude chỉ có 4 nhân, 30 tập × 1,5 giờ là gần hai ngày liền. Repo công khai nên máy chạy GitHub miễn phí,
 và `.github/workflows/blocky-render.yml` dựng mỗi brief một máy, song song (tối đa 20).
 
-1. Dựng bản xem trước ở máy cloud, `video-reviewer` chấm, `video-approver` duyệt như trên.
+1. Dựng bản xem trước: máy cloud mất ~8 phút một tập, nên tập mới thêm vào `render-queue/blocky-preview.txt` rồi push;
+   `.github/workflows/blocky-preview.yml` dựng song song, mỗi brief một artifact `preview-<name>` (khung từng shot,
+   `sheet.jpg`, `beats.md`, `timeline.json`). Tải về, `video-reviewer` chấm, `video-approver` duyệt như trên.
+   Sửa lại vài shot thì dựng ở máy cloud (`--preview --shots ...`).
 2. Chép `approval.md` của người duyệt thành `<brief bỏ .json>.approval.md` cạnh brief và commit cùng brief.
 3. Thêm đường dẫn brief vào `render-queue/blocky.txt` rồi push: workflow tự chạy. Hoặc chạy tay với danh sách brief.
 4. `node tools/blocky/queue.mjs check` cho biết brief nào sẽ dựng; brief chưa có file duyệt ghi "Kết luận: DUYỆT" bị bỏ qua.
