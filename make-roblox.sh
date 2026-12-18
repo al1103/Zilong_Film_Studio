@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # make-roblox.sh <spec.json> [out dir] — a Roblox-style (blocky R6) Short from a shot spec:
-#   1. Blender preview (tools/roblox/obby_short.py), music + SFX made in code, no voice
+#   1. Blender preview (tools/roblox/obby_short.py), sound made in code: no voice, and by default no
+#      music (ambience, foley, hard SFX only; delivery.audio in opuscraft.config.json)
 #   2. captions burned in, .srt, kit and 3 thumbnails (tools/roblox/compose.py)
 #   3. a Roblox Studio kit with the same shots to record in-engine (tools/roblox/studio-kit.mjs)
 #   4. QA (tools/qa-video.mjs) and the YouTube policy check (tools/policy-check.mjs)
@@ -22,7 +23,12 @@ python3 tools/roblox/faces.py "$WORK/faces"
 blender -b --factory-startup --python tools/roblox/obby_short.py -- --spec "$SPEC" --faces "$WORK/faces" \
   --out "$WORK/frames" --res $RES --samples "$SAMPLES" --engine "$ENGINE" ${ROBLOX_FRAMES:+--frames $ROBLOX_FRAMES} \
   > "$WORK/blender.log" 2>&1
-python3 tools/roblox/audio.py "$SPEC" "$WORK/mix.wav"
+# The delivered sound (owner 18/12, delivery.audio): no voice, no music, only ambience, foley and
+# hard SFX; the music is kept apart in $WORK/music-stem.wav. DELIVER_MUSIC=1 puts it back for one run.
+AUDIO_FLAGS=()
+[ "$(node tools/quality-config.mjs delivery.music)" = true ] || AUDIO_FLAGS+=(--no-music)
+[ "$(node tools/quality-config.mjs delivery.musicStem)" = true ] && AUDIO_FLAGS+=("--music-stem=$WORK/music-stem.wav")
+python3 tools/roblox/audio.py "$SPEC" "$WORK/mix.wav" ${AUDIO_FLAGS[@]+"${AUDIO_FLAGS[@]}"}
 bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav"
 python3 tools/roblox/compose.py "$SPEC" "$WORK/frames" "$WORK/mix14.wav" "$OUT"
 node tools/roblox/studio-kit.mjs "$SPEC" "$OUT/studio-kit" --faces "$WORK/faces"

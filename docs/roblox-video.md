@@ -4,7 +4,7 @@ Chủ repo 18/12: "làm 1 video 6s bằng roblox". Máy cloud không có Roblox 
 cùng một kịch bản:
 
 1. **Bản xem trước**: Blender dựng cảnh khối vuông kiểu R6 (nhân vật và cảnh tự làm, không logo,
-   không tài sản của Roblox, không chép game nào). Nhạc + tiếng động làm bằng code, không giọng, kèm `.srt`.
+   không tài sản của Roblox, không chép game nào). Âm thanh làm bằng code, không giọng, không nhạc (chủ repo 18/12: chỉ ambience gió, foley bước chân/tim, hard SFX; nhạc ở `.work/music-stem.wav`), kèm `.srt`.
 2. **Bộ cutscene cho Roblox Studio**: file `.rbxmx` kéo vào Studio, bấm Play là diễn lại đúng các shot
    (camera, động tác, chữ), rồi quay màn hình để có bản thật trong game.
 

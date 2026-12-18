@@ -117,8 +117,9 @@
     "profiles": "shotcraft/studio-profiles.json",
     "alwaysSplit": true,
     "maxFixRounds": 3,
+    "afterMaxRounds": "director",
     "projectDir": "/mnt/project-files/out/studio",
-    "note": "owner 18/12: every video project goes through the director and is split across agents A0-A10 (docs/studio-agents.md)"
+    "note": "owner 18/12: every video project goes through the director and is split across agents A0-A10 (docs/studio-agents.md); agents pick the best option, approve through video-reviewer + video-approver and render with no owner step; past maxFixRounds the director decides (afterMaxRounds). Still the owner's: YouTube uploads, anything that costs money, account or security changes, deletes that can't be undone."
   },
   "blink": {
     "wordsPerSecond": 2.2,
@@ -146,5 +147,15 @@
       ],
       "note": "owner 18/12: video without voice, only Ambience, Foley, Hard SFX + srt; the owner dubs later"
     }
+  },
+  "delivery": {
+    "voice": false,
+    "audio": [
+      "ambience",
+      "foley",
+      "sfx"
+    ],
+    "musicStem": true,
+    "note": "owner 18/12: one delivered video with no voice and only Ambience, Foley, Hard SFX, plus the .srt; the owner dubs the voice later. Music stays out of the delivered file (a separate stem in the work folder)."
   }
 }

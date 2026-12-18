@@ -33,9 +33,11 @@ are not used. A 45 s film takes about 4 minutes on 4 cores.
    brightness against the paper band (`qa.brightness["comic-history"]` in
    `opuscraft.config.json`), length (43–65 s), the phone layout and the kit.
 11. By default (`narration.noVoiceCut` in `opuscraft.config.json`; `NO_VOICE=0` skips it,
-   `NO_VOICE=1` forces it): `audio.py --no-voice` mixes music and foley only (still dipping
-   where the lines go, so your own voice sits on top), at -20 LUFS, and writes
-   `<out>-no-voice.mp4` beside the narrated cut. Pair it with `<out>.srt` and record
+   `NO_VOICE=1` forces it): `audio.py --no-voice --no-music` mixes ambience, foley and hard
+   SFX only, no music (owner 18/12, `delivery` in `opuscraft.config.json`; `DELIVER_MUSIC=1`
+   puts the music back), still dipping where the lines go so your own voice sits on top,
+   at -20 LUFS, and writes `<out>-no-voice.mp4` beside the narrated cut. The score is kept
+   apart as `$WORK/music-stem.wav`. Pair it with `<out>.srt` and record
    the voice yourself.
 
 ## Made for phones (Shorts lessons)

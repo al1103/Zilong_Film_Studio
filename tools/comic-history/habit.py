@@ -15,7 +15,9 @@ walker.png and walker_xray.png>), or the code-drawn walker when it isn't set.
 Usage: python3 tools/comic-history/habit.py BRIEF.json WORK_DIR
        python3 tools/comic-history/habit.py --preview BRIEF.json OUT_DIR   (one frame per shot)
        python3 tools/comic-history/habit.py --frames BRIEF.json            (their plate numbers)
-Writes WORK_DIR/frames/frame-%05d.png, WORK_DIR/music.wav (not normalised),
+Writes WORK_DIR/frames/frame-%05d.png, WORK_DIR/music.wav (music + effects, not normalised),
+WORK_DIR/sfx.wav (ambience, foley and hard SFX only: the delivered sound, owner 18/12),
+WORK_DIR/music-stem.wav (the music alone, never delivered),
 WORK_DIR/timeline.json (captions, layout report, the shots' times) and
 WORK_DIR/kit-brief.json (a brief kit.py can read). make-habit.sh runs the rest.
 
@@ -941,7 +943,10 @@ def music(plan, path, variant=None):
     hat_n, clap_n, air = noise_band(7000, 14000), noise_band(900, 5000), noise_band(400, 9000)
     scuff_n, click_n = noise_band(500, 2400), noise_band(2200, 8000)
     low_n = noise_band(60, 400)
-    out = np.zeros(N)
+    # Two stems (owner 18/12, delivery.audio in opuscraft.config.json): `score` is the music, `fx`
+    # the foley and hard SFX. `out` points at the one being written; `add` and every `out +=` follow it.
+    score = np.zeros(N)
+    out = score
 
     # --- short sounds, computed only where they ring (cheap enough for 16th-note parts)
     def add(start, dur, fn):
@@ -1092,6 +1097,8 @@ def music(plan, path, variant=None):
         k += 1
 
     # ------------------------------------------------ a sound on each new day and on each cut
+    fx = np.zeros(N)
+    out = fx                                                  # from here on: foley and hard SFX
     day_hit, cut = prof.get('dayHit', 'sub'), prof.get('cut', 'whoosh')
     for s in plan.shots:
         if s['index'] and s['day'] != s['prev_day']:
@@ -1236,10 +1243,12 @@ def music(plan, path, variant=None):
                     hiss(w, click_n, 0.01, g * 0.8)
                 else:
                     thump(w, 90 + 6 * i, 40, 0.08, g * 1.4)
-        elif riser == 'crescendo':                            # the strings swell
+        elif riser == 'crescendo':                            # the strings swell (music)
+            out = score
             for fr in chords[0]:
                 add(a - 2.4, 2.4, lambda u, aa, b, fr=fr: 0.05 * sum(np.sin(2 * np.pi * n * fr * 2 * np.maximum(u, 0)) / n for n in range(1, 6))
                     * (np.clip(u, 0, 2.4) / 2.4) ** 2.5)
+            out = fx
         else:                                                 # 'sweep': a rising tone through the air
             seg = (t > a - 2.0) & (t < a)
             u = (t[seg] - (a - 2.0)) / 2.0
@@ -1248,41 +1257,72 @@ def music(plan, path, variant=None):
         a = last[0]['t']
         seg = (t >= a - beat) & (t < a)
         fade = np.clip((t[seg] - (a - beat)) / 0.02, 0, 1)
-        out[seg] *= 1 - 0.94 * fade
+        for buf in (score, fx):
+            buf[seg] *= 1 - 0.94 * fade
 
     # ------------------------------------------------ the ending: every profile stops hard (the loop point)
     end = prof.get('end', 'stop')
     tail = max(0.0, plan.end - beat)
     if end == 'tapestop':                                    # the tape slows to a stop over the last beat
         i0 = int(tail * SR)
-        seg = out[i0:].copy()
-        n = len(seg)
-        if n > 10:
-            u = np.arange(n) / n
-            pos = np.cumsum(1 - u) / max(1e-9, np.sum(1 - u)) * n * 0.5
-            out[i0:] = np.interp(pos, np.arange(n), seg) * (1 - u ** 3)
-    elif end == 'chord':                                     # the band stops, one big chord rings to the cut
-        out[int(tail * SR):] *= 0.15
-        for fr in chords[0]:
-            tone(tail, fr, beat * 1.2, 0.09, 'saw', att=0.004, dec=0.6)
-        thump(tail, 66, 40, 0.5, 0.4, bend=0.1)
-    elif end == 'ding':
-        out[int(tail * SR):] *= 0.2
-        tone(tail, 1318.5, beat * 1.2, 0.2, 'bell', att=0.001, dec=0.7)
-    elif end == 'gong':
-        out[int(tail * SR):] *= 0.3
-        for fr, g, d in ((98, 0.22, 1.4), (145, 0.13, 1.1), (203, 0.09, 0.9)):
-            tone(tail, fr, beat * 1.2, g, 'sine', att=0.006, dec=d)
+        for buf in (score, fx):
+            seg = buf[i0:].copy()
+            n = len(seg)
+            if n > 10:
+                u = np.arange(n) / n
+                pos = np.cumsum(1 - u) / max(1e-9, np.sum(1 - u)) * n * 0.5
+                buf[i0:] = np.interp(pos, np.arange(n), seg) * (1 - u ** 3)
+    elif end in ('chord', 'ding', 'gong'):
+        for buf in (score, fx):
+            buf[int(tail * SR):] *= {'chord': 0.15, 'ding': 0.2, 'gong': 0.3}[end]
+        if end == 'chord':                                   # the band stops, one big chord rings to the cut
+            out = score
+            for fr in chords[0]:
+                tone(tail, fr, beat * 1.2, 0.09, 'saw', att=0.004, dec=0.6)
+            out = fx
+            thump(tail, 66, 40, 0.5, 0.4, bend=0.1)
+        elif end == 'ding':
+            tone(tail, 1318.5, beat * 1.2, 0.2, 'bell', att=0.001, dec=0.7)
+        else:
+            for fr, g, d in ((98, 0.22, 1.4), (145, 0.13, 1.1), (203, 0.09, 0.9)):
+                tone(tail, fr, beat * 1.2, g, 'sine', att=0.006, dec=d)
     elif end == 'reverse':
         add(tail, beat, lambda u, aa, b: 0.22 * hat_n[aa:b] * (np.clip(u, 0, beat) / beat) ** 3)
-    out[-int(0.006 * SR):] *= np.linspace(1, 0, int(0.006 * SR))   # the hard stop
-    out /= np.abs(out).max() * 1.05
-    pcm = (np.repeat(out[:, None], 2, axis=1) * 32767).astype(np.int16)
-    with wave.open(path, 'wb') as w:
-        w.setnchannels(2)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(pcm.tobytes())
+    stop = np.linspace(1, 0, int(0.006 * SR))
+    for buf in (score, fx):
+        buf[-len(stop):] *= stop                              # the hard stop
+
+    # Ambience under every shot, by place: air outside, a low body rumble inside, a quiet room on the
+    # calendar and charts. Only in the no-music stem (the full mix keeps its old sound).
+    outside, inside, room = noise_band(150, 2500), noise_band(40, 260), noise_band(100, 900)
+    amb = np.zeros(N)
+    for s in plan.shots:
+        scene = s.get('scene', 'street')
+        w = np.clip(np.minimum((t - s['t'] + 0.05) / 0.1, (s['t_end'] + 0.05 - t) / 0.1), 0, 1)
+        if scene in ('street', 'feet', 'split'):
+            amb += 0.05 * outside * w
+        elif scene in ('body3d', 'vessel', 'muscle', 'brain', 'xray'):
+            amb += 0.09 * inside * (0.75 + 0.25 * np.sin(2 * np.pi * t / (beat * 2))) * w
+        else:
+            amb += 0.035 * room * w
+    if plan.up['drop'] and last:
+        a = last[0]['t']
+        seg = (t >= a - beat) & (t < a)
+        amb[seg] *= 0.2
+    amb[-len(stop):] *= stop
+
+    def write(where, x):
+        x = x / (np.abs(x).max() * 1.05 + 1e-9)
+        with wave.open(where, 'wb') as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((np.repeat(x[:, None], 2, axis=1) * 32767).astype(np.int16).tobytes())
+
+    write(path, score + fx)                                  # music + effects, as before
+    folder = os.path.dirname(os.path.abspath(path))
+    write(os.path.join(folder, 'music-stem.wav'), score)     # the music alone, never delivered
+    write(os.path.join(folder, 'sfx.wav'), amb + fx)         # the delivered sound: ambience, foley, hard SFX
 
 
 # ------------------------------------------------------------------ main

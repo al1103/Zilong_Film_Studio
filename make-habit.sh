@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # make-habit.sh BRIEF.json [OUT.mp4] — the 20-second "100 days" Short with words
 # instead of a voice (docs/habit.md): tools/comic-history/habit.py draws the
-# frames and our own 140 BPM track -> loudness.sh (-14 LUFS) -> grade.sh
+# frames and the sound (ambience, foley, hard SFX; music kept apart) -> loudness.sh (-14 LUFS) -> grade.sh
 # STYLE=kinetic -> kit.py (.srt from the shots' words, .kit.md, 3 thumbnails from
 # clean frames) -> tools/qa-video.mjs --genre habit.
 # WALKER_SHEETS=<dir with walker.png and walker_xray.png> draws the owner's walker;
@@ -71,7 +71,11 @@ if grep -q '"body3d"' "$BRIEF"; then          # 3D close-ups: Blender plates fir
   wait
 fi
 python3 tools/comic-history/habit.py "$BRIEF" "$WORK"
-bash tools/comic-history/loudness.sh "$WORK/music.wav" "$WORK/mix.wav" -14
+# The delivered sound (owner 18/12, delivery.audio in opuscraft.config.json): no voice and, by
+# default, no music: only ambience, foley and hard SFX (habit.py's sfx.wav). The music stays apart
+# in $WORK/music-stem.wav; DELIVER_MUSIC=1 puts it back for one run (music.wav, the old mix).
+if [ "$(node tools/quality-config.mjs delivery.music)" = true ]; then SOUND="$WORK/music.wav"; else SOUND="$WORK/sfx.wav"; fi
+bash tools/comic-history/loudness.sh "$SOUND" "$WORK/mix.wav" -14
 AUDIO="$WORK/mix.wav" STYLE=kinetic bash grade.sh "$WORK/frames/frame-%05d.png" "$OUT"
 python3 tools/comic-history/kit.py "$WORK/kit-brief.json" "$WORK/timeline.json" "$OUT"
 node tools/qa-video.mjs --script "$BRIEF" --genre habit --style habit --layout "$WORK/timeline.json" --kit auto "$OUT"

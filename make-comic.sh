@@ -13,10 +13,12 @@
 # meredith.png, ...>; each sheet is
 # keyed, cut into parts and rigged (extract.py, puppet.py). With neither, the
 # film renders without puppets, as before.
-# It also writes <out>-no-voice.mp4: the same picture with only the music and
-# sound effects (ducked where the lines go, -20 LUFS), for a voice you record
-# yourself to the .srt. On by default (narration.noVoiceCut in
-# opuscraft.config.json); NO_VOICE=0 skips it for one run.
+# It also writes <out>-no-voice.mp4, the file to deliver: the same picture with no
+# voice and, by default, only ambience, foley and hard SFX (no music; delivery.audio
+# in opuscraft.config.json, owner 18/12), ducked where the lines go, -20 LUFS, for a
+# voice you record yourself to the .srt. The score is kept apart as
+# $WORK/music-stem.wav (delivery.musicStem). On by default (narration.noVoiceCut);
+# NO_VOICE=0 skips it for one run, DELIVER_MUSIC=1 puts the music back in it.
 # Needs python3 with numpy, scipy and Pillow, and ffmpeg.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -197,7 +199,10 @@ node tools/qa-video.mjs --script "$NARRATED" --style "$GRADE_STYLE" --layout "$W
 FACTS="${BRIEF_IN%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=""
 node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "${OUT%.mp4}.policy.md" "$OUT"
 if [ "$(node tools/quality-config.mjs narration.noVoiceCut)" = true ]; then
-  python3 tools/comic-history/audio.py --no-voice "$WORK/timeline.json" "$TRACK" "$WORK/bed-raw.wav"
+  DELIVER_FLAGS=(--no-voice)
+  [ "$(node tools/quality-config.mjs delivery.music)" = true ] || DELIVER_FLAGS+=(--no-music)
+  [ "$(node tools/quality-config.mjs delivery.musicStem)" = true ] && DELIVER_FLAGS+=("--music-stem=$WORK/music-stem.wav")
+  python3 tools/comic-history/audio.py "${DELIVER_FLAGS[@]}" "$WORK/timeline.json" "$TRACK" "$WORK/bed-raw.wav"
   bash tools/comic-history/loudness.sh "$WORK/bed-raw.wav" "$WORK/bed.wav" -20
   ffmpeg -v error -y -i "$OUT" -i "$WORK/bed.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "${OUT%.mp4}-no-voice.mp4"
   echo "[comic] no-voice cut: ${OUT%.mp4}-no-voice.mp4"

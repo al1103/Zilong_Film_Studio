@@ -67,7 +67,13 @@ Checklist chung của mỗi cổng ở `gates` trong `shotcraft/studio-profiles.
 - **Không ai sửa bài của người khác.** Đạo diễn, `video-reviewer`, `video-approver` và A10 chỉ viết báo cáo; agent
   chịu lỗi sửa file của chính nó. Vòng sửa 3 lần của `video-approver` cũng theo luật này: người duyệt ghi lỗi,
   agent sở hữu sửa, rồi chấm lại.
-- **Quá 3 vòng ở một agent** (`studio.maxFixRounds`) thì sổ ghi "Cần chủ repo quyết" kèm một câu hỏi.
+- **Quá 3 vòng ở một agent** (`studio.maxFixRounds`) thì đạo diễn tự quyết (chủ repo 18/12: "tự suy nghĩ cái nào
+  hơn thay vì hỏi tôi"; `studio.afterMaxRounds: "director"`): sổ ghi "Đạo diễn tự quyết", đạo diễn chọn cách sửa tốt
+  nhất (đổi hướng, đổi phương án, bỏ chi tiết gây lỗi), ghi bằng `node tools/studio.mjs decide <thư mục> "..."` rồi
+  chạy lại agent đó. Không hạ ngưỡng chấm để qua. Đặt `afterMaxRounds: "owner"` thì quay về hỏi chủ repo.
+- **Tự dựng không chờ** (chủ repo 18/12: "tự duyệt chọn phương án tốt nhất trong đống và render không cần sự can
+  thiệp của tôi"): khi `video-approver` DUYỆT, A8 dựng bản đầy đủ ngay (kể cả 3D lâu), A10 kiểm, rồi đạo diễn push và
+  merge khi CI qua.
 
 ## Ai sở hữu trường nào trong brief
 
@@ -110,8 +116,8 @@ soát, rồi mới nhận dự án. Không mượn hồ sơ khác.
 ## Hai dòng: 2D và 3D
 
 Chọn ở lúc nhận dự án, ghi vào sổ, giữ nguyên cả phim. Không trộn hai chiều trong một cảnh (chữ, HUD và phụ đề
-ghép trên cảnh 3D không tính là trộn). Đổi chiều giữa chừng là việc của chủ repo vì phải làm lại thư viện nhân vật
-và bối cảnh.
+ghép trên cảnh 3D không tính là trộn). Đổi chiều giữa chừng tốn công làm lại thư viện nhân vật
+và bối cảnh, nên đạo diễn chỉ đổi khi chiều cũ không thể đạt cổng, và ghi lý do bằng `decide`.
 
 - **2D:** flat vector viền dày (`flatcast.py`), rối giấy, kinetic. Mạnh ở biểu cảm, chữ trong khung, HUD, sửa
   nhanh, dựng rẻ. Cổng riêng: nhân vật nhận ra ở cỡ nhỏ, không nền trống, phụ đề không che mặt.
@@ -124,10 +130,11 @@ và bối cảnh.
 | Bản prompt | Repo làm | Vì sao |
 |---|---|---|
 | A6 thu giọng / TTS từng vai | giao bản không lời + `.srt`, giọng máy chỉ căn nhịp | chủ repo tự thu giọng (`narration.noVoiceCut`) |
+| A7 trộn nhạc + tiếng động vào bản giao | file giao chỉ có ambience, foley, hard SFX; nhạc là stem riêng `music-stem.wav` | chủ repo 18/12, `delivery` trong `opuscraft.config.json` |
 | giọng nam tài liệu tiếng Anh cho Short bản đồ | `.srt` tiếng Anh, chủ repo thu | như trên |
 | thumbnail clickbait | thumbnail đúng phim, chữ không lặp tiêu đề | `docs/youtube-policy.md` |
 | nhạc có giấy phép cho trailer game | nhạc và tiếng động tự làm bằng code | `CLAUDE.md` mục chính sách YouTube |
-| A3 vẽ nhân vật | lịch sử tự vẽ bằng code (flat); nhân vật mới khác đưa prompt cho chủ repo trước | luật "cần hình ảnh thì đưa prompt trước" |
+| A3 vẽ nhân vật | tờ có sẵn hoặc vẽ bằng code (flat, walker, khối R6) cho bản giao; prompt để sẵn trong thư mục dự án | chủ repo 18/12: dựng không chờ chủ repo |
 | A8 giấu 5 chữ vàng, A9 trò chơi chữ | chỉ cho hồ sơ truyện trẻ em khi brief muốn | không phải luật chung của kênh |
 | A1 tải video mẫu | hồ sơ đã đo thì dùng số đã lưu; video mới chỉ từ file chủ repo đưa | không tải lại, tôn trọng quyền |
 | ~3 s mỗi đổi hình | theo hồ sơ: habit ~0,85 s, challenge 1–2 s, lịch sử 2–4 s | đo từ video mẫu của từng thể loại |
@@ -137,9 +144,9 @@ Luật nội dung chung vẫn ở `docs/retention-rules.md`, chính sách ở `d
 
 ## Việc vẫn là của chủ repo
 
-Vẽ ảnh mới khi video cần (agent đưa prompt trước), tải lên YouTube, chọn AI use và Made for kids, mọi việc tốn
-tiền (kể cả chạy GitHub Actions khi chủ repo chưa bảo), đổi chiều hình giữa chừng, và câu hỏi "Cần chủ repo quyết"
-sau 3 vòng sửa.
+Chỉ những việc này (chủ repo 18/12): tải lên YouTube (kể cả chọn AI use và Made for kids), mọi việc tốn tiền (kể cả
+chạy GitHub Actions khi chủ repo chưa bảo), đổi tài khoản hay bảo mật, và xoá không lấy lại được. Mọi lựa chọn sáng
+tạo và kỹ thuật khác, kể cả sau 3 vòng sửa, đạo diễn tự quyết.
 
 ## Chi phí
 
