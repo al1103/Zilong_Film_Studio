@@ -93,6 +93,7 @@ class Plan:
         on = self.days >= 100
         self.up = {k: on for k in UPGRADES}
         self.up.update(h.get('upgrades', {}))
+        self.accent = set_accent(brief)   # the habit's own colour (shotcraft/body-subjects.json, 18/12)
         self.shots = []
         t, day = 0.0, 1
         for k, s in enumerate(h['shots']):
@@ -556,6 +557,38 @@ def draw_set(out, s, t, lt, plan):
 CAMS = ('push', 'pull', 'pan-left', 'pan-right', 'tilt-up', 'tilt-down', 'dive', 'emerge', 'still')
 
 
+# The day-100 colour follows the habit (repo owner 18/12: the 100-day videos looked the same):
+# gold for walking, teal for jogging, coral for stairs, violet for sleep ... as body3d.py uses.
+ACCENT_RGB = {'gold': (255, 190, 60), 'teal': (20, 242, 200), 'coral': (255, 92, 66), 'violet': (158, 92, 255),
+              'lime': (140, 255, 46), 'aqua': (46, 178, 255), 'magenta': (255, 72, 184), 'blue': (82, 128, 255)}
+ACCENT = ACCENT_RGB['gold']
+
+
+def accent_name(brief):
+    h = brief.get('habit', {})
+    if h.get('accent') in ACCENT_RGB:
+        return h['accent']
+    try:
+        table = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shotcraft',
+                                            'body-subjects.json')))
+    except OSError:
+        return 'gold'
+    kinds = table.get('habits', {})
+    kind = h.get('kind') if h.get('kind') in kinds else None
+    text = f"{h.get('daily', '')} {brief.get('name', '')}".lower()
+    for k, row in kinds.items():
+        if kind is None and any(w in text for w in row.get('match', [])):
+            kind = k
+    a = kinds.get(kind, {}).get('accent', 'gold')
+    return a if a in ACCENT_RGB else 'gold'
+
+
+def set_accent(brief):
+    global ACCENT
+    ACCENT = ACCENT_RGB[accent_name(brief)]
+    return ACCENT
+
+
 def grade(layer, s, plan):
     """Colour that tells the story (docs/habit.md): day 1 cold and grey, warming shot by shot
     to a gold day 100. Only the picture is graded; the HUD and the words stay as they are."""
@@ -567,7 +600,12 @@ def grade(layer, s, plan):
     lum = rgb @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
     sat = 0.72 + 0.43 * f
     rgb = lum[..., None] + (rgb - lum[..., None]) * sat
-    tint = np.array([0.93, 0.98, 1.08], dtype=np.float32) * (1 - f) + np.array([1.07, 1.0, 0.88], dtype=np.float32) * f
+    warm = np.array([1.07, 1.0, 0.88], dtype=np.float32)
+    acc = getattr(plan, 'accent', ACCENT_RGB['gold'])
+    if acc != ACCENT_RGB['gold']:                 # lean the day-100 light toward the habit's colour
+        c = np.array(acc, dtype=np.float32) / 255.0
+        warm = 0.55 * warm + 0.45 * (0.86 + 0.24 * c / max(1e-3, float(c.max())))
+    tint = np.array([0.93, 0.98, 1.08], dtype=np.float32) * (1 - f) + warm * f
     expo = 0.95 + 0.25 * f            # day 1 a little dim, day 100 in warm, bright light (the opening frame too)
     rgb = np.clip(rgb * tint * expo, 0, 255)
     a[..., :3] = rgb
@@ -593,11 +631,12 @@ def sparks(layer, lt, s):
         a = math.sin(math.pi * u) * min(1.0, lt / 0.15)
         r = 7 + 9 * (1 - u)
         pts.append((x, y, r, a))
-        d.ellipse((x - 3 * r, y - 3 * r, x + 3 * r, y + 3 * r), fill=(255, 190, 60, int(150 * a)))
+        d.ellipse((x - 3 * r, y - 3 * r, x + 3 * r, y + 3 * r), fill=ACCENT + (int(150 * a),))
     glow = glow.filter(ImageFilter.GaussianBlur(14))
     d = ImageDraw.Draw(glow)
+    core = (255, 236, 150) if ACCENT == ACCENT_RGB['gold'] else tuple(min(255, int(v * 0.4 + 153)) for v in ACCENT)
     for x, y, r, a in pts:
-        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 236, 150, int(255 * a)))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=core + (int(255 * a),))
     layer.alpha_composite(glow)
 
 

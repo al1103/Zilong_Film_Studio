@@ -33,6 +33,10 @@ Chi tiết và checklist: [docs/youtube-policy.md](docs/youtube-policy.md). `nod
 chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, dừng khi FAIL). Những điều phải giữ:
 - **Không sản xuất hàng loạt:** mỗi video một ý, góc kể, cảnh mở, twist riêng; không lặp mạch "suýt bỏ ngày 40"
   ở mọi video 100 ngày; nhạc khác nhau giữa các video (`habit.music` tự chọn theo tên brief, xen kẽ `comic.music`).
+- **Hình 100 ngày không lặp (chủ repo 18/12: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu"):** cảnh 3D
+  bên trong cơ thể theo đúng thói quen (`shotcraft/body-subjects.json`: chạy bộ = phổi, cầu thang = đầu gối, ngủ = não...),
+  màu ngày 100 riêng cho mỗi loại, đường quay `path` đổi nhau; `tools/variety-check.mjs` chặn trước Blender brief giống
+  6 video gần nhất. Chi tiết docs/habit.md.
 - **Công bố AI:** kit ghi câu trả lời cho mục AI use (hoạt hình vẽ bằng code: No). Có ảnh/video AI trông thật về
   người, nơi, sự kiện thật thì đặt `publish.realistic: true` để kit ghi Yes.
 - **Sức khoẻ:** mọi số có trong `.facts.md` (kể cả số tự tính), không hứa chữa/bảo đảm, không xưng bác sĩ,

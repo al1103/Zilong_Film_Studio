@@ -1,18 +1,29 @@
-"""body3d.py — the habit Short's 3D close-ups inside the body (docs/habit.md):
-a beating heart, the inside of a blood vessel with red cells flowing past, and a
-leg muscle's fibres firing. Each set has a day-1 state (0) and a day-100 state
-(1): the heart races at day 1 and beats slower and stronger at day 100, the
-vessel is narrow with a slow trickle at day 1 and wider with a fast stream at day
-100, the muscle is dull at day 1 and fires gold pulses at day 100. Blender draws
-the plates (EEVEE); habit.py puts the HUD and the words on top.
+"""body3d.py — the habit Short's 3D close-ups inside the body (docs/habit.md).
+Seven sets, each with a day-1 state (0) and a day-100 state (1):
+  heart   races at day 1, beats slower and stronger at day 100;
+  vessel  narrow with a slow trickle at day 1, wider with a fast stream at day 100;
+  muscle  a leg muscle's fibres, dull at day 1, firing pulses at day 100;
+  lung    the airway tree and its air sacs: fast shallow breaths at day 1, slow deep ones at day 100;
+  knee    femur, tibia and kneecap stepping up: the kneecap wobbles at day 1, glides at day 100
+          while the thigh muscle above it fires;
+  bone    a cut-away bone's inner lattice: each step sends a load signal up the struts, faint at
+          day 1, bright at day 100 (the struts never thicken: bone changes slowly);
+  brain   a sheet of neurons: scattered flicker at day 1, slow waves sweeping across at day 100.
+Which sets a habit may use, and its accent colour, come from shotcraft/body-subjects.json (the
+habit's own organs: jogging opens on the lungs, stairs on the knee, sleep on the brain), so 100-day
+videos of different habits look different (repo owner 18/12: "100 day nó giống đang bị lặp lại về
+hình ảnh cơ và máu"). Blender draws the plates (EEVEE); habit.py puts the HUD and the words on top.
 
     blender -b --factory-startup --python tools/comic-history/body3d.py -- \
         BRIEF.json OUT_DIR [--only 1,40,90] [--every N] [--scale 0.5] [--samples 16] [--skip-existing]
 
 Shots of the brief with "scene": "body3d" get plates; the rest are skipped.
-A body3d shot: "set" heart|vessel|muscle, "state" 0..1 (or "morph": [a, b] to go
-from a to b during the shot), "orbit" degrees the camera turns (default 10),
-"push" how far it moves in (default 0.12, negative pulls out).
+A body3d shot: "set" (one of the seven), "state" 0..1 (or "morph": [a, b] to go from a to b during
+the shot), "path" the camera's route — orbit (default), crane (rises from below), top (comes down
+from above), spiral (circles in hard), slide (tracks sideways past it), through (lung and vessel:
+flies down the airway or the vessel) — "orbit" degrees the camera turns (default 10), "push" how far
+it moves in (default 0.12, negative pulls out). The day-100 glow takes "habit.accent" (gold, teal,
+coral, violet, lime, aqua, magenta, blue), by default the habit's own from body-subjects.json.
 Writes OUT_DIR/plate-%05d.jpg with the same frame numbers as habit.py's frames.
 """
 import json
@@ -28,7 +39,17 @@ from mathutils.bvhtree import BVHTree
 
 ARGV = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 W, H, FPS = 1080, 1920, 30
-SETS = {'heart': Vector((0, 0, 0)), 'vessel': Vector((100, 0, 0)), 'muscle': Vector((200, 0, 0))}
+SETS = {'heart': Vector((0, 0, 0)), 'vessel': Vector((100, 0, 0)), 'muscle': Vector((200, 0, 0)),
+        'lung': Vector((300, 0, 0)), 'knee': Vector((400, 0, 0)), 'bone': Vector((500, 0, 0)),
+        'brain': Vector((600, 0, 0))}
+# Day-100 accents (shotcraft/body-subjects.json names them); colours below are written for gold
+# and acc() turns them into the brief's accent at the same brightness.
+ACCENTS = {'gold': (1.0, 0.68, 0.12), 'teal': (0.08, 0.95, 0.78), 'coral': (1.0, 0.36, 0.26),
+           'violet': (0.62, 0.36, 1.0), 'lime': (0.55, 1.0, 0.18), 'aqua': (0.18, 0.7, 1.0),
+           'magenta': (1.0, 0.28, 0.72), 'blue': (0.32, 0.5, 1.0)}
+ACCENT = 'gold'
+HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.getcwd()
+SUBJECTS = os.path.join(HERE, '..', '..', 'shotcraft', 'body-subjects.json')
 
 
 def flag(name, default=None):
@@ -38,6 +59,70 @@ def flag(name, default=None):
             return ARGV[k + 1]
         return True
     return default
+
+
+def acc(c, k=1.0):
+    """A colour written for the gold day-100 look, in the brief's accent at the same brightness."""
+    c = tuple(c)
+    if ACCENT == 'gold':
+        return c
+    a = ACCENTS[ACCENT]
+    lum = lambda x: 0.3 * x[0] + 0.59 * x[1] + 0.11 * x[2]
+    f = k * lum(c[:3]) / max(1e-4, lum(a))
+    return tuple(min(1.0, v * f) for v in a) + c[3:]
+
+
+def habit_kind(brief, table=None):
+    """The habit's kind (walk, jog, stairs, ...): habit.kind, else the first kind whose words are in
+    habit.daily or the brief's name. Same rule as tools/variety-check.mjs habitKind()."""
+    table = table if table is not None else load_subjects()
+    h = brief.get('habit', {})
+    if h.get('kind') in table.get('habits', {}):
+        return h['kind']
+    text = f"{h.get('daily', '')} {brief.get('name', '')}".lower()
+    for kind, row in table.get('habits', {}).items():
+        if any(w in text for w in row.get('match', [])):
+            return kind
+    return 'other'
+
+
+def load_subjects():
+    try:
+        return json.load(open(SUBJECTS))
+    except OSError:
+        return {'habits': {}}
+
+
+def accent_of(brief):
+    a = brief.get('habit', {}).get('accent')
+    if a in ACCENTS:
+        return a
+    table = load_subjects()
+    a = table.get('habits', {}).get(habit_kind(brief, table), {}).get('accent', 'gold')
+    return a if a in ACCENTS else 'gold'
+
+
+def path_eye(target, s, u, ang0, dist0, h0):
+    """Where the camera is at u (0..1) through a body3d shot, by the shot's "path"."""
+    path = s.get('path', 'orbit')
+    orbit = math.radians(float(s.get('orbit', 10)))
+    push = float(s.get('push', 0.12))
+    e = ease(u)
+    ang, dist, h, side = ang0 + orbit * (u - 0.5), dist0 * (1 - push * e), h0, 0.0
+    if path == 'crane':                                  # rises from under the subject to eye level
+        h = lerp(-0.5 * dist0, 0.3 * dist0, e)
+    elif path == 'top':                                  # comes down from above, looking down on it
+        h = lerp(0.95 * dist0, 0.2 * dist0, e)
+        dist = dist * lerp(0.5, 1.0, e)
+    elif path == 'spiral':                               # half a turn while closing in
+        ang = ang0 + max(abs(orbit), math.radians(120)) * (u - 0.5) * (1 if orbit >= 0 else -1)
+        dist = dist0 * (1 - max(push, 0.32) * e)
+        h = lerp(h0 + 0.35 * dist0, h0 - 0.1 * dist0, e)
+    elif path == 'slide':                                # tracks sideways past it, no turn
+        ang = ang0
+        side = lerp(-0.42, 0.42, e) * dist0
+    eye = target + Vector((dist * math.sin(ang), -dist * math.cos(ang), h))
+    return eye + side * Vector((math.cos(ang), math.sin(ang), 0))
 
 
 def ease(x):
@@ -280,14 +365,14 @@ def motes(name, center, spread, n, coll, color, seed):
     return objs, m
 
 
-def glow_disc(name, loc, size, coll):
+def glow_disc(name, loc, size, coll, day1=(0.30, 0.03, 0.05, 1), day100=(0.42, 0.22, 0.04, 1)):
     m, nt, out = nodes_mat(name)
     tc = nt.nodes.new('ShaderNodeTexCoord')
     grad = nt.nodes.new('ShaderNodeTexGradient')
     grad.gradient_type = 'SPHERICAL'
     nt.links.new(tc.outputs['Object'], grad.inputs['Vector'])
     warm = value(nt, 'warm', 0.0)
-    col = mix_rgb(nt, warm.outputs[0], (0.30, 0.03, 0.05, 1), (0.42, 0.22, 0.04, 1))
+    col = mix_rgb(nt, warm.outputs[0], day1, acc(day100))
     em = nt.nodes.new('ShaderNodeEmission')
     nt.links.new(col, em.inputs['Color'])
     nt.links.new(math_node(nt, 'MULTIPLY', math_node(nt, 'POWER', grad.outputs['Fac'], 2.2), 1.2), em.inputs['Strength'])
@@ -408,7 +493,7 @@ class Heart:
         nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
         nt.links.new(mp.outputs[0], grad.inputs['Vector'])
         warm = value(nt, 'warm', 0.0)
-        col = mix_rgb(nt, warm.outputs[0], (0.30, 0.03, 0.05, 1), (0.42, 0.22, 0.04, 1))
+        col = mix_rgb(nt, warm.outputs[0], (0.30, 0.03, 0.05, 1), acc((0.42, 0.22, 0.04, 1)))
         em = nt.nodes.new('ShaderNodeEmission')
         nt.links.new(col, em.inputs['Color'])
         st = math_node(nt, 'POWER', grad.outputs['Fac'], 2.2)
@@ -454,7 +539,7 @@ class Heart:
         lw.inputs['Blend'].default_value = 0.35
         rim = math_node(nt, 'POWER', lw.outputs['Facing'], 3.0)
         glow = value(nt, 'glow', 0.0)
-        rimc = mix_rgb(nt, warm.outputs[0], (1.0, 0.15, 0.1, 1), (1.0, 0.68, 0.12, 1))
+        rimc = mix_rgb(nt, warm.outputs[0], (1.0, 0.15, 0.1, 1), acc((1.0, 0.68, 0.12, 1)))
         link_input(nt, rimc, p, ['Emission Color', 'Emission'])
         link_input(nt, math_node(nt, 'MULTIPLY', rim, glow.outputs[0]), p, ['Emission Strength'])
         return m
@@ -473,8 +558,8 @@ class Heart:
         p = principled(nt, out)
         warm = value(nt, 'warm', 0.0)
         set_input(p, ['Roughness'], 0.3)
-        link_input(nt, mix_rgb(nt, warm.outputs[0], (0.35, 0.02, 0.03, 1), (0.9, 0.45, 0.05, 1)), p, ['Base Color'])
-        link_input(nt, mix_rgb(nt, warm.outputs[0], (0.9, 0.1, 0.05, 1), (1.0, 0.75, 0.2, 1)), p,
+        link_input(nt, mix_rgb(nt, warm.outputs[0], (0.35, 0.02, 0.03, 1), acc((0.9, 0.45, 0.05, 1))), p, ['Base Color'])
+        link_input(nt, mix_rgb(nt, warm.outputs[0], (0.9, 0.1, 0.05, 1), acc((1.0, 0.75, 0.2, 1))), p,
                    ['Emission Color', 'Emission'])
         glow = value(nt, 'glow', 0.0)
         link_input(nt, glow.outputs[0], p, ['Emission Strength'])
@@ -494,13 +579,10 @@ class Heart:
             mat.node_tree.nodes['warm'].outputs[0].default_value = state
             mat.node_tree.nodes['glow'].outputs[0].default_value = glow
         self.back.node_tree.nodes['warm'].outputs[0].default_value = state
-        self.rim.data.color = (lerp(0.45, 1.0, state), lerp(0.8, 0.72, state), lerp(1.0, 0.3, state))
+        self.rim.data.color = rim_color(state)
         self.rim.data.energy = lerp(650, 900, state) * (1 + 0.25 * squeeze)
-        orbit = math.radians(float(s.get('orbit', 10)))
         u = lt / max(0.3, s['dur'])
-        ang = math.radians(-24) + orbit * (u - 0.5)
-        dist = 8.4 * (1 - float(s.get('push', 0.12)) * ease(u))
-        eye = self.target + Vector((dist * math.sin(ang), -dist * math.cos(ang), 0.9))
+        eye = path_eye(self.target, s, u, math.radians(-24), 8.4, 0.9)
         look(self.cam, eye, self.target)
         self.cam.data.dof.focus_distance = (eye - self.c).length - 0.8
         drift(self.motes, t, 0.12)
@@ -606,7 +688,7 @@ class Vessel:
         nt.links.new(noise.outputs['Fac'], bump.inputs['Height'])
         link_input(nt, bump.outputs[0], p, ['Normal'])
         glow = value(nt, 'glow', 0.0)
-        link_input(nt, mix_rgb(nt, warm.outputs[0], (1.0, 0.18, 0.12, 1), (1.0, 0.62, 0.15, 1)), p,
+        link_input(nt, mix_rgb(nt, warm.outputs[0], (1.0, 0.18, 0.12, 1), acc((1.0, 0.62, 0.15, 1))), p,
                    ['Emission Color', 'Emission'])
         mask = nt.nodes.new('ShaderNodeMapRange')
         mask.inputs['From Min'].default_value = 0.45
@@ -765,7 +847,7 @@ class Muscle:
                                                 math_node(nt, 'ABSOLUTE', math_node(nt, 'SUBTRACT', fr, 0.5))), 18.0)
         glow = value(nt, 'glow', 0.0)
         base_glow = value(nt, 'base_glow', 0.0)
-        link_input(nt, mix_rgb(nt, warm.outputs[0], (1.0, 0.2, 0.12, 1), (1.0, 0.7, 0.15, 1)), p,
+        link_input(nt, mix_rgb(nt, warm.outputs[0], (1.0, 0.2, 0.12, 1), acc((1.0, 0.7, 0.15, 1))), p,
                    ['Emission Color', 'Emission'])
         link_input(nt, math_node(nt, 'ADD', math_node(nt, 'MULTIPLY', band, glow.outputs[0]), base_glow.outputs[0]),
                    p, ['Emission Strength'])
@@ -782,16 +864,580 @@ class Muscle:
         nt.nodes['base_glow'].outputs[0].default_value = lerp(0.0, 0.25, state)
         self.back.node_tree.nodes['warm'].outputs[0].default_value = state
         nt.nodes['phase'].outputs[0].default_value = -t * lerp(0.25, 1.1, state)
-        self.rim.data.color = (lerp(0.45, 1.0, state), lerp(0.8, 0.72, state), lerp(1.0, 0.3, state))
+        self.rim.data.color = rim_color(state)
         u = lt / max(0.3, s['dur'])
-        orbit = math.radians(float(s.get('orbit', 10)))
-        ang = math.radians(-12) + orbit * (u - 0.5)
-        dist = 7.6 * (1 - float(s.get('push', 0.12)) * ease(u))
         tgt = self.c + Vector((0, 0, 0.1))
-        eye = tgt + Vector((dist * math.sin(ang), -dist * math.cos(ang), 1.0))
+        eye = path_eye(tgt, s, u, math.radians(-12), 7.6, 1.0)
         look(self.cam, eye, tgt)
         self.cam.data.dof.focus_distance = (eye - tgt).length
         drift(self.motes, t, 0.15)
+
+
+# ------------------------------------------------------------------ shared bits for the newer sets
+def unit_rod(name):
+    """A cylinder of radius 1 from z=0 to z=1, to be placed between two points with place_rod."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=1.0, radius2=1.0, depth=1.0)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=Vector((0, 0, 0.5)))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    return me
+
+
+def place_rod(o, a, b, r):
+    d = b - a
+    o.location = a
+    o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    o.scale = (r, r, max(1e-3, d.length))
+
+
+def ball_mesh(name, subdivisions=2):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=subdivisions, radius=1.0)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    return me
+
+
+def lathe(name, profile, sx=1.0, sy=1.0, seg=40):
+    """A surface of revolution round z from (z, r) pairs, top to bottom; r 0 closes an end.
+    sx, sy squash it into an oval (bones are wider side to side)."""
+    bm = bmesh.new()
+    rings = []
+    for z, r in profile:
+        if r <= 0:
+            rings.append([bm.verts.new((0, 0, z))])
+            continue
+        rings.append([bm.verts.new((sx * r * math.cos(2 * math.pi * j / seg), sy * r * math.sin(2 * math.pi * j / seg), z))
+                      for j in range(seg)])
+    for a, b in zip(rings, rings[1:]):
+        if len(a) == 1:
+            for j in range(seg):
+                bm.faces.new((a[0], b[(j + 1) % seg], b[j]))
+        elif len(b) == 1:
+            for j in range(seg):
+                bm.faces.new((a[j], a[(j + 1) % seg], b[0]))
+        else:
+            for j in range(seg):
+                bm.faces.new((a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    return me
+
+
+def meta_mesh(name, elements, coll, res=0.05):
+    """A smooth organic mesh from metaball elements (kind, co, size, radius, stiffness)."""
+    mb = bpy.data.metaballs.new(name + '-mb')
+    mb.resolution = mb.render_resolution = res
+    mo = bpy.data.objects.new(name + '-mbo', mb)
+    coll.objects.link(mo)
+    for kind, co, size, r, stiff in elements:
+        e = mb.elements.new()
+        e.type = kind
+        e.co = co
+        e.radius = r
+        e.stiffness = stiff
+        if size:
+            e.size_x, e.size_y, e.size_z = size
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(mo.evaluated_get(dg))
+    bpy.data.objects.remove(mo)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    return me
+
+
+def tissue_material(name, day1, day100, rough=0.35, sss=0.3, noise_scale=6.0, emit_day100=None):
+    """Organ surface: day-1 colour to day-100 colour ("warm"), a facing rim that glows ("glow")
+    in the day-100 emission colour, and the object's colour (red channel) as a per-object pulse."""
+    m, nt, out = nodes_mat(name)
+    p = principled(nt, out)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    noise = nt.nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value = noise_scale
+    noise.inputs['Detail'].default_value = 6.0
+    nt.links.new(tc.outputs['Object'], noise.inputs['Vector'])
+    warm = value(nt, 'warm', 0.0)
+    base = mix_rgb(nt, warm.outputs[0], day1, day100)
+    dark = mix_rgb(nt, noise.outputs['Fac'], (0.55, 0.55, 0.55, 1), (1, 1, 1, 1))
+    mul = nt.nodes.new('ShaderNodeMix')
+    mul.data_type = 'RGBA'
+    mul.blend_type = 'MULTIPLY'
+    mul.inputs['Factor'].default_value = 1.0
+    nt.links.new(base, mul.inputs['A'])
+    nt.links.new(dark, mul.inputs['B'])
+    link_input(nt, mul.outputs['Result'], p, ['Base Color'])
+    set_input(p, ['Roughness'], rough)
+    set_input(p, ['Subsurface Weight', 'Subsurface'], sss)
+    set_input(p, ['Coat Weight', 'Clearcoat'], 0.45)
+    set_input(p, ['Coat Roughness', 'Clearcoat Roughness'], 0.2)
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.2
+    nt.links.new(noise.outputs['Fac'], bump.inputs['Height'])
+    link_input(nt, bump.outputs[0], p, ['Normal'])
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.4
+    rim = math_node(nt, 'POWER', lw.outputs['Facing'], 2.5)
+    info = nt.nodes.new('ShaderNodeObjectInfo')
+    sep = nt.nodes.new('ShaderNodeSeparateColor')
+    nt.links.new(info.outputs['Color'], sep.inputs[0])
+    glow = value(nt, 'glow', 0.0)
+    link_input(nt, mix_rgb(nt, warm.outputs[0], (1.0, 0.22, 0.14, 1), emit_day100 or acc((1.0, 0.68, 0.12, 1))), p,
+               ['Emission Color', 'Emission'])
+    strength = math_node(nt, 'MULTIPLY', math_node(nt, 'ADD', rim, math_node(nt, 'MULTIPLY', sep.outputs[0], 0.8)),
+                         glow.outputs[0])
+    link_input(nt, strength, p, ['Emission Strength'])
+    return m
+
+
+def set_mat(m, **vals):
+    for k, v in vals.items():
+        m.node_tree.nodes[k].outputs[0].default_value = v
+
+
+def lights_for(obj, name, c, coll, target, key=480, rim=700):
+    obj.key = light(f'{name}-key', 'AREA', c + Vector((-2.6, -3.2, 3.0)), key, (1.0, 0.88, 0.8), coll, 3.0, target=target)
+    obj.rim = light(f'{name}-rim', 'AREA', c + Vector((2.6, 3.0, 1.6)), rim, (0.45, 0.8, 1.0), coll, 3.0, target=target)
+
+
+# ------------------------------------------------------------------ the lungs (jogging, swimming, breathing)
+class Lung:
+    def __init__(self, coll):
+        c = SETS['lung']
+        self.c = c
+        self.root = bpy.data.objects.new('lung-root', None)
+        coll.objects.link(self.root)
+        self.root.location = c
+        self.mat = tissue_material('airway', (0.55, 0.32, 0.34, 1), (0.85, 0.48, 0.5, 1), rough=0.3, sss=0.35,
+                                   noise_scale=9.0)
+        self.sac_mat = tissue_material('air-sac', (0.5, 0.22, 0.26, 1), (0.95, 0.45, 0.48, 1), rough=0.28, sss=0.5,
+                                       noise_scale=4.0)
+        rnd = random.Random(31)
+        self.tips = []
+        count = [0]
+
+        def grow(p, d, length, r, depth, first=False):
+            end = p + d * length
+            bend = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 0.06 * length
+            pts = bezier_pts([p, p + d * length * 0.5 + bend, end], 8)
+            o = tube_along(f'airway{count[0]}', pts, r, self.mat, coll, seg=14,
+                           radii=[r * (1 - 0.22 * i / (len(pts) - 1)) for i in range(len(pts))])
+            o.parent = self.root
+            count[0] += 1
+            if depth == 0:
+                self.tips.append((end, d))
+                return
+            axis = Vector((0, 1, 0)) if first else Matrix.Rotation(rnd.uniform(0, 6.283), 3, d) @ d.orthogonal().normalized()
+            for sgn in (-1, 1):
+                nd = (Matrix.Rotation(math.radians(rnd.uniform(30, 44) if not first else 52) * sgn, 3, axis) @ d)
+                grow(end, nd.normalized(), length * (0.74 if not first else 0.62), r * 0.72, depth - 1)
+
+        grow(Vector((0, 0, 2.6)), Vector((0, 0, -1)), 1.5, 0.26, 5, first=True)
+        sac = ball_mesh('air-sac', 3)
+        sac.materials.append(self.sac_mat)
+        self.clusters = []
+        for k, (end, d) in enumerate(self.tips):
+            e = bpy.data.objects.new(f'sacs{k}', None)
+            coll.objects.link(e)
+            e.parent = self.root
+            e.location = end + d * 0.1
+            e['ph'] = rnd.uniform(0, 0.25)
+            for j in range(11):
+                o = bpy.data.objects.new(f'sac{k}-{j}', sac)
+                coll.objects.link(o)
+                o.parent = e
+                v = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized()
+                o.location = v * rnd.uniform(0.08, 0.2) + d * 0.08
+                o.scale = [rnd.uniform(0.085, 0.13)] * 3
+                o.color = (0, 0, 0, 1)
+            self.clusters.append(e)
+        self.cam = camera('lung-cam', coll, lens=44)
+        self.cam.data.dof.use_dof = True
+        self.cam.data.dof.aperture_fstop = 3.2
+        self.cam.data.shift_y = 0.1
+        self.target = c + Vector((0, 0, 0.55))
+        lights_for(self, 'lung', c, coll, self.target)
+        self.back = glow_disc('lung-back', c + Vector((1.2, 8.0, 0.4)), 15, coll, day1=(0.12, 0.05, 0.08, 1),
+                              day100=(0.42, 0.22, 0.04, 1))
+        self.motes, self.mote_mat = motes('lung-mote', c + Vector((0, 0, 0.5)), Vector((3.2, 2.5, 3.0)), 90, coll,
+                                          acc((1.0, 0.75, 0.4, 1)), 41)
+
+    def pose(self, t, lt, s, state):
+        rate = lerp(0.95, 0.42, state)                    # breaths a second: fast and shallow -> slow and deep
+        depth = lerp(0.1, 0.3, state)
+        jitter = (1 - state) * 0.03
+        for e in self.clusters:
+            b = 0.5 - 0.5 * math.cos(2 * math.pi * (t * rate + e['ph'] * (1 - state)))
+            k = 1 + depth * b + jitter * math.sin(t * 37 + e['ph'] * 40)
+            e.scale = (k, k, k)
+            for o in e.children:
+                o.color = (b * state, 0, 0, 1)
+        whole = 0.5 - 0.5 * math.cos(2 * math.pi * t * rate)
+        self.root.scale = (1 + 0.05 * depth * whole, 1 + 0.03 * depth * whole, 1 + 0.02 * depth * whole)
+        set_mat(self.mat, warm=state, glow=lerp(0.15, 0.45, state))
+        set_mat(self.sac_mat, warm=state, glow=lerp(0.35, 1.4, state))
+        self.back.node_tree.nodes['warm'].outputs[0].default_value = state
+        self.rim.data.color = rim_color(state)
+        self.rim.data.energy = lerp(600, 950, state)
+        self.mote_mat.node_tree.nodes['Emission'].inputs['Strength'].default_value = lerp(0.6, 4.0, state)
+        u = lt / max(0.3, s['dur'])
+        if s.get('path') == 'through':                   # down the windpipe to the first fork
+            e = ease(u)                                   # from above the windpipe down into the branching tree
+            eye = self.c + Vector((0.25, lerp(-1.4, -0.9, e), lerp(5.6, 2.3, e)))
+            tgt = self.c + Vector((0.0, 0.0, lerp(1.0, -0.2, e)))
+            self.cam.data.lens = 26
+        else:
+            eye = path_eye(self.target, s, u, math.radians(-14), 8.2, 0.7)
+            tgt = self.target
+            self.cam.data.lens = 44
+        look(self.cam, eye, tgt)
+        self.cam.data.dof.focus_distance = (eye - tgt).length
+        drift(self.motes, t, 0.12 + 0.1 * state)
+
+
+# ------------------------------------------------------------------ the knee (stairs, cycling, squats)
+class Knee:
+    def __init__(self, coll):
+        c = SETS['knee']
+        self.c = c
+        self.root = bpy.data.objects.new('knee-root', None)
+        coll.objects.link(self.root)
+        self.root.location = c
+        self.bone = tissue_material('knee-bone', (0.62, 0.58, 0.52, 1), (0.9, 0.84, 0.72, 1), rough=0.42, sss=0.15,
+                                    noise_scale=5.0)
+        self.cart = tissue_material('cartilage', (0.55, 0.62, 0.72, 1), (0.78, 0.88, 0.95, 1), rough=0.12, sss=0.4,
+                                    noise_scale=12.0)
+        self.tendon = tissue_material('knee-tendon', (0.75, 0.7, 0.62, 1), (0.95, 0.9, 0.8, 1), rough=0.25, sss=0.2,
+                                      noise_scale=14.0, emit_day100=acc((1.0, 0.75, 0.3, 1)))
+        bone_me = lambda me: (me.materials.append(self.bone), me)[1]
+        # femur: a lathed shaft that flares into the knee, with two rounded condyles below
+        femur = bone_me(lathe('femur', [(4.2, 0.0), (4.15, 0.26), (3.0, 0.3), (1.6, 0.31), (1.0, 0.4),
+                                         (0.6, 0.56), (0.32, 0.6), (0.18, 0.5), (0.12, 0.0)], 1.3, 1.0))
+        self.femur = bpy.data.objects.new('femur', femur)
+        coll.objects.link(self.femur)
+        self.femur.parent = self.root
+        cond = bone_me(ball_mesh('condyle', 3))
+        for sgn in (-1, 1):
+            o = bpy.data.objects.new(f'condyle{sgn}', cond)
+            coll.objects.link(o)
+            o.parent = self.root
+            o.location = (sgn * 0.33, 0.04, 0.3)
+            o.scale = (0.34, 0.5, 0.3)
+        self.pivot = bpy.data.objects.new('knee-pivot', None)
+        coll.objects.link(self.pivot)
+        self.pivot.parent = self.root
+        self.pivot.location = (0, 0, 0.0)
+        # tibia: a wide flat plateau that narrows into the shin, with the bump the tendon holds
+        tibia = bone_me(lathe('tibia', [(-0.1, 0.0), (-0.12, 0.62), (-0.3, 0.66), (-0.6, 0.5), (-1.1, 0.34),
+                                         (-2.6, 0.29), (-4.2, 0.27), (-4.25, 0.0)], 1.25, 0.95))
+        self.tibia = bpy.data.objects.new('tibia', tibia)
+        coll.objects.link(self.tibia)
+        self.tibia.parent = self.pivot
+        bump = bpy.data.objects.new('tuberosity', cond)
+        coll.objects.link(bump)
+        bump.parent = self.pivot
+        bump.location = (0, -0.34, -0.86)
+        bump.scale = (0.17, 0.12, 0.2)
+        for sgn in (-1, 1):                               # menisci: two C-shaped cushions on the plateau
+            pts = [Vector((sgn * (0.34 - 0.25 * math.cos(a)), 0.02 + 0.25 * math.sin(a), -0.07))
+                   for a in [math.radians(x) for x in range(35, 326, 15)]]
+            o = tube_along(f'meniscus{sgn}', pts, 0.065, self.cart, coll, seg=12)
+            o.parent = self.pivot
+        pm = meta_mesh('patella', [('ELLIPSOID', (0, 0, 0), (0.3, 0.13, 0.36), 1.0, 2.0)], coll)
+        pm.materials.append(self.cart)
+        self.patella = bpy.data.objects.new('patella', pm)
+        coll.objects.link(self.patella)
+        self.patella.parent = self.root
+        rod = unit_rod('knee-rod')
+        rod.materials.append(self.tendon)
+        self.quad_t = bpy.data.objects.new('quad-tendon', rod)
+        self.pat_t = bpy.data.objects.new('patellar-tendon', rod)
+        for o in (self.quad_t, self.pat_t):
+            coll.objects.link(o)
+            o.parent = self.root
+        # the thigh muscle above the kneecap: fibres that fire on the step
+        self.fmat = Muscle.fibre_material(self)
+        rnd = random.Random(17)
+        self.fibres = []
+        for k in range(14):
+            x0 = rnd.uniform(-0.46, 0.46)
+            y0 = rnd.uniform(-0.46, -0.36)
+            pts, radii = [], []
+            for i in range(24):
+                u = i / 23
+                z = lerp(3.7, 1.15, u)
+                sp = math.sin(math.pi * lerp(0.05, 0.95, u)) ** 0.7
+                pts.append(Vector((x0 * (0.45 + 0.55 * sp), y0 - 0.22 * sp, z)))
+                radii.append(0.14 * (0.35 + 0.65 * sp) * rnd.uniform(0.9, 1.1))
+            o = tube_along(f'quad{k}', pts, 0.1, self.fmat, coll, seg=12, radii=radii)
+            o.parent = self.root
+            self.fibres.append(o)
+        self.cam = camera('knee-cam', coll, lens=46)
+        self.cam.data.dof.use_dof = True
+        self.cam.data.dof.aperture_fstop = 3.5
+        self.cam.data.shift_y = 0.12
+        self.target = c + Vector((0, 0, 0.45))
+        lights_for(self, 'knee', c, coll, self.target)
+        self.back = glow_disc('knee-back', c + Vector((1.5, 8.5, 0.4)), 16, coll, day1=(0.1, 0.06, 0.1, 1))
+        self.motes, _ = motes('knee-mote', c + Vector((0, 0, 0.5)), Vector((3.5, 2.5, 3.5)), 70, coll,
+                              acc((1.0, 0.7, 0.35, 1)), 23)
+
+    def pose(self, t, lt, s, state):
+        rate = lerp(0.7, 1.05, state)                     # steps a second
+        ph = (t * rate) % 1.0
+        bend = math.radians(lerp(14, 62, 0.5 - 0.5 * math.cos(2 * math.pi * ph)))
+        self.pivot.rotation_euler = (bend, 0, 0)
+        wob = (1 - state) * 0.09 * math.sin(t * 13.0) + (1 - state) * 0.05 * math.sin(t * 29.0)
+        rot = Matrix.Rotation(bend * 0.5, 3, 'X')
+        pat = rot @ Vector((0, -0.6, 0.36)) + Vector((wob, 0, 0))
+        self.patella.location = pat
+        self.patella.rotation_euler = (bend * 0.5, 0, wob * 2.5)
+        quad = Vector((0, -0.5, 1.25))
+        place_rod(self.quad_t, quad, pat + Vector((0, 0.02, 0.3)), 0.11)
+        tub = Matrix.Rotation(bend, 3, 'X') @ Vector((0, -0.42, -0.86))
+        place_rod(self.pat_t, pat + rot @ Vector((0, 0.02, -0.3)), tub, 0.095)
+        strain = (1 - state) * (0.5 + 0.5 * math.sin(2 * math.pi * ph))
+        self.quad_t.color = self.pat_t.color = (strain, 0, 0, 1)
+        set_mat(self.bone, warm=state, glow=lerp(0.05, 0.15, state))
+        set_mat(self.cart, warm=state, glow=lerp(0.15, 0.7, state))
+        set_mat(self.tendon, warm=state, glow=lerp(1.6, 1.2, state))
+        nt = self.fmat.node_tree
+        nt.nodes['warm'].outputs[0].default_value = state
+        nt.nodes['glow'].outputs[0].default_value = lerp(0.4, 5.0, state)
+        nt.nodes['base_glow'].outputs[0].default_value = lerp(0.0, 0.2, state)
+        nt.nodes['phase'].outputs[0].default_value = -t * lerp(0.25, 1.2, state)
+        self.back.node_tree.nodes['warm'].outputs[0].default_value = state
+        self.rim.data.color = rim_color(state)
+        u = lt / max(0.3, s['dur'])
+        eye = path_eye(self.target, s, u, math.radians(-62), 8.0, 0.8)
+        look(self.cam, eye, self.target)
+        self.cam.data.dof.focus_distance = (eye - self.target).length
+        drift(self.motes, t, 0.12)
+
+
+# ------------------------------------------------------------------ inside a bone (jogging, stairs, strength)
+class Bone:
+    R, L = 1.15, 5.2
+
+    def __init__(self, coll):
+        c = SETS['bone']
+        self.c = c
+        self.root = bpy.data.objects.new('bone-root', None)
+        coll.objects.link(self.root)
+        self.root.location = c
+        self.root.rotation_euler = (0, math.radians(-8), math.radians(14))
+        self.shell = tissue_material('cortex', (0.55, 0.52, 0.48, 1), (0.88, 0.82, 0.7, 1), rough=0.55, sss=0.1,
+                                     noise_scale=3.0)
+        self.strut = self.strut_material()
+        bm = bmesh.new()                                  # the hard outer wall, cut open at the front
+        rings, seg = [], 40
+        for i in range(30):
+            z = -self.L / 2 + self.L * i / 29
+            ring = []
+            for j in range(seg + 1):
+                a = math.radians(-20) + math.radians(220) * j / seg
+                ring.append(bm.verts.new((self.R * 1.08 * math.cos(a), self.R * 1.08 * math.sin(a), z)))
+            rings.append(ring)
+        for a, b in zip(rings, rings[1:]):
+            for j in range(seg):
+                bm.faces.new((a[j], a[j + 1], b[j + 1], b[j]))
+        sh = obj_from_bm('cortex', bm, self.shell, coll)
+        sh.parent = self.root
+        sol = sh.modifiers.new('thick', 'SOLIDIFY')
+        sol.thickness = 0.22
+        rnd = random.Random(7)
+        pts = []
+        while len(pts) < 150:
+            p = Vector((rnd.uniform(-1, 1) * self.R, rnd.uniform(-1, 1) * self.R, rnd.uniform(-0.5, 0.5) * self.L))
+            if math.hypot(p.x, p.y) < self.R * 0.95 and all((p - q).length > 0.32 for q in pts):
+                pts.append(p)
+        rod = unit_rod('strut')
+        rod.materials.append(self.strut)
+        node = ball_mesh('strut-node', 2)
+        node.materials.append(self.strut)
+        seen = set()
+        self.struts = []
+        for i, p in enumerate(pts):
+            near = sorted(range(len(pts)), key=lambda j: (pts[j] - p).length)[1:4]
+            for j in near:
+                key = (min(i, j), max(i, j))
+                if key in seen:
+                    continue
+                seen.add(key)
+                o = bpy.data.objects.new(f'strut{len(self.struts)}', rod)
+                coll.objects.link(o)
+                o.parent = self.root
+                place_rod(o, p, pts[j], rnd.uniform(0.045, 0.07))
+                o['z'] = (p.z + pts[j].z) / 2
+                self.struts.append(o)
+            o = bpy.data.objects.new(f'node{i}', node)
+            coll.objects.link(o)
+            o.parent = self.root
+            o.location = p
+            o.scale = [0.085] * 3
+            o['z'] = p.z
+            self.struts.append(o)
+        self.cam = camera('bone-cam', coll, lens=36)
+        self.cam.data.dof.use_dof = True
+        self.cam.data.dof.aperture_fstop = 2.8
+        self.cam.data.shift_y = 0.08
+        self.target = c
+        lights_for(self, 'bone', c, coll, self.target, key=420, rim=650)
+        self.inner = light('bone-inner', 'POINT', c + Vector((0, 0.3, 0)), 60, (1.0, 0.85, 0.7), coll, 0.8)
+        self.back = glow_disc('bone-back', c + Vector((1.0, 9.0, 0.3)), 16, coll, day1=(0.08, 0.07, 0.1, 1))
+        self.motes, _ = motes('bone-mote', c, Vector((3.0, 2.5, 3.5)), 60, coll, acc((1.0, 0.8, 0.45, 1)), 29)
+
+    def strut_material(self):
+        m, nt, out = nodes_mat('strut')
+        p = principled(nt, out)
+        warm = value(nt, 'warm', 0.0)
+        link_input(nt, mix_rgb(nt, warm.outputs[0], (0.5, 0.48, 0.45, 1), (0.9, 0.85, 0.74, 1)), p, ['Base Color'])
+        set_input(p, ['Roughness'], 0.4)
+        set_input(p, ['Subsurface Weight', 'Subsurface'], 0.2)
+        info = nt.nodes.new('ShaderNodeObjectInfo')
+        sep = nt.nodes.new('ShaderNodeSeparateColor')
+        nt.links.new(info.outputs['Color'], sep.inputs[0])
+        glow = value(nt, 'glow', 0.0)
+        link_input(nt, mix_rgb(nt, warm.outputs[0], (0.6, 0.75, 1.0, 1), acc((1.0, 0.72, 0.2, 1))), p,
+                   ['Emission Color', 'Emission'])
+        link_input(nt, math_node(nt, 'MULTIPLY', sep.outputs[0], glow.outputs[0]), p, ['Emission Strength'])
+        return m
+
+    def pose(self, t, lt, s, state):
+        rate = lerp(0.8, 1.15, state)                     # one load signal per step, running up the bone
+        ph = (t * rate) % 1.0
+        front = lerp(-0.6, 0.6, ph) * self.L
+        width = lerp(0.35, 0.8, state)
+        for o in self.struts:
+            d = (o['z'] - front) / width
+            o.color = (math.exp(-d * d), 0, 0, 1)
+        set_mat(self.strut, warm=state, glow=lerp(0.5, 7.0, state))
+        set_mat(self.shell, warm=state, glow=lerp(0.05, 0.6, state))
+        self.inner.data.energy = lerp(40, 160, state)
+        self.inner.data.color = rim_color(state)
+        self.back.node_tree.nodes['warm'].outputs[0].default_value = state
+        self.rim.data.color = rim_color(state)
+        u = lt / max(0.3, s['dur'])
+        eye = path_eye(self.target, s, u, math.radians(-18), 7.4, 0.6)
+        look(self.cam, eye, self.target)
+        self.cam.data.dof.focus_distance = (eye - self.target).length - 0.4
+        drift(self.motes, t, 0.1)
+
+
+# ------------------------------------------------------------------ the brain (sleep, calm, learning)
+class Brain:
+    def __init__(self, coll):
+        c = SETS['brain']
+        self.c = c
+        self.root = bpy.data.objects.new('brain-root', None)
+        coll.objects.link(self.root)
+        self.root.location = c
+        self.cell = tissue_material('neuron', (0.32, 0.3, 0.5, 1), (0.6, 0.52, 0.85, 1), rough=0.3, sss=0.4,
+                                    noise_scale=8.0)
+        self.wire = tissue_material('dendrite', (0.25, 0.24, 0.38, 1), (0.45, 0.4, 0.65, 1), rough=0.35, sss=0.3,
+                                    noise_scale=20.0)
+        rnd = random.Random(13)
+        self.cells = []
+        while len(self.cells) < 34:
+            x, z = rnd.uniform(-2.3, 2.3), rnd.uniform(-3.2, 3.2)
+            p = Vector((x, 0.35 * math.sin(x * 1.3) + 0.25 * math.cos(z * 0.9) + rnd.uniform(-0.3, 0.3), z))
+            if all((p - q).length > 0.75 for q in self.cells):
+                self.cells.append(p)
+        body = ball_mesh('soma', 3)
+        body.materials.append(self.cell)
+        self.somas = []
+        for p in self.cells:
+            o = bpy.data.objects.new('soma', body)
+            coll.objects.link(o)
+            o.parent = self.root
+            o.location = p
+            o.scale = (rnd.uniform(0.13, 0.19), rnd.uniform(0.11, 0.15), rnd.uniform(0.15, 0.22))
+            self.somas.append(o)
+        self.links = []
+        seen = set()
+        for i, p in enumerate(self.cells):
+            for j in sorted(range(len(self.cells)), key=lambda j: (self.cells[j] - p).length)[1:4]:
+                key = (min(i, j), max(i, j))
+                if key in seen:
+                    continue
+                seen.add(key)
+                q = self.cells[j]
+                mid = (p + q) / 2 + Vector((rnd.uniform(-0.2, 0.2), rnd.uniform(-0.35, 0.35), rnd.uniform(-0.2, 0.2)))
+                pts = bezier_pts([p, mid, q], 10)
+                o = tube_along(f'dendrite{len(self.links)}', pts, 0.03, self.wire, coll, seg=8,
+                               radii=[0.045 - 0.025 * math.sin(math.pi * k / (len(pts) - 1)) for k in range(len(pts))])
+                o.parent = self.root
+                self.links.append((i, j, pts, o))
+        bead = ball_mesh('signal', 2)
+        bm_, bnt, bout = nodes_mat('signal')
+        em = bnt.nodes.new('ShaderNodeEmission')
+        em.inputs['Color'].default_value = acc((1.0, 0.8, 0.4, 1))
+        em.inputs['Strength'].default_value = 6.0
+        bnt.links.new(em.outputs[0], bout.inputs[0])
+        bead.materials.append(bm_)
+        self.bead_mat = bm_
+        self.beads = []
+        for k in range(70):
+            o = bpy.data.objects.new(f'signal{k}', bead)
+            coll.objects.link(o)
+            o.parent = self.root
+            o['link'] = rnd.randrange(len(self.links))
+            o['off'] = rnd.uniform(0, 1)
+            o['spd'] = rnd.uniform(0.6, 1.6)
+            self.beads.append(o)
+        self.cam = camera('brain-cam', coll, lens=40)
+        self.cam.data.dof.use_dof = True
+        self.cam.data.dof.aperture_fstop = 2.4
+        self.cam.data.shift_y = 0.06
+        self.target = c + Vector((0, 0, 0.2))
+        lights_for(self, 'brain', c, coll, self.target, key=360, rim=620)
+        self.back = glow_disc('brain-back', c + Vector((0.8, 8.0, 0.2)), 16, coll, day1=(0.06, 0.05, 0.12, 1),
+                              day100=(0.3, 0.2, 0.42, 1))
+        self.motes, _ = motes('brain-mote', c, Vector((3.5, 2.5, 4.0)), 70, coll, acc((0.9, 0.8, 1.0, 1)), 37)
+
+    def pose(self, t, lt, s, state):
+        # day 1: each cell flickers on its own; day 100: one slow wave sweeps the sheet
+        wave_x = ((t * 0.35) % 1.0) * 6.4 - 3.2
+        for k, (o, p) in enumerate(zip(self.somas, self.cells)):
+            flick = max(0.0, math.sin(t * (7 + k % 5) + k * 2.1)) ** 6
+            wave = math.exp(-((p.x - wave_x) / 0.8) ** 2)
+            o.color = (lerp(flick, wave, state), 0, 0, 1)
+        for o in self.beads:
+            i, j, pts, _ = self.links[o['link']]
+            if state > 0.5:                               # beads travel with the wave
+                u = min(0.999, max(0.0, (wave_x - self.cells[i].x + 1.0) / 2.0 + o['off'] * 0.2))
+            else:
+                u = (t * o['spd'] * 0.9 + o['off']) % 1.0
+            p = pts[int(u * (len(pts) - 1))]
+            o.location = p
+            o.scale = [lerp(0.03, 0.055, state)] * 3
+        self.bead_mat.node_tree.nodes['Emission'].inputs['Strength'].default_value = lerp(2.5, 8.0, state)
+        set_mat(self.cell, warm=state, glow=lerp(1.2, 4.0, state))
+        set_mat(self.wire, warm=state, glow=lerp(0.1, 0.8, state))
+        self.back.node_tree.nodes['warm'].outputs[0].default_value = state
+        self.rim.data.color = rim_color(state)
+        u = lt / max(0.3, s['dur'])
+        eye = path_eye(self.target, s, u, math.radians(-10), 8.6, 0.5)
+        look(self.cam, eye, self.target)
+        self.cam.data.dof.focus_distance = (eye - self.target).length
+        drift(self.motes, t, 0.15)
+
+
+def rim_color(state):
+    """The rim light: cool blue on day 1, the accent (gold by default) on day 100."""
+    hot = acc((1.0, 0.72, 0.3))
+    return tuple(lerp(a, b, state) for a, b in zip((0.45, 0.8, 1.0), hot))
 
 
 def drift(objs, t, amp):
@@ -808,12 +1454,20 @@ def main():
     brief = json.load(open(brief_path))
     shots, end = plan_shots(brief)
     sc = reset()
-    colls = {}
-    for name in SETS:
+    global ACCENT
+    ACCENT = accent_of(brief)
+    kinds = {'heart': Heart, 'vessel': Vessel, 'muscle': Muscle, 'lung': Lung, 'knee': Knee, 'bone': Bone,
+             'brain': Brain}
+    used = {x.get('set', 'heart') for x in shots if x.get('scene') == 'body3d'}
+    bad = used - set(kinds)
+    if bad:
+        raise SystemExit(f'unknown body3d set(s) {sorted(bad)}: use {", ".join(kinds)}')
+    colls, sets = {}, {}
+    for name in sorted(used):                     # only the sets this brief shows are built
         cl = bpy.data.collections.new(name)
         sc.collection.children.link(cl)
         colls[name] = cl
-    sets = {'heart': Heart(colls['heart']), 'vessel': Vessel(colls['vessel']), 'muscle': Muscle(colls['muscle'])}
+        sets[name] = kinds[name](cl)
     count = int(round(end * FPS))
     want = None
     if flag('--only'):

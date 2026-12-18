@@ -82,15 +82,51 @@ QA mục `look` chấm 1–6 trên brief. Mẫu: `examples/comic-history/body-ch
 ## Cận cảnh 3D trong cơ thể (`"scene": "body3d"`)
 
 Chủ repo 17/12: "làm thử 3d tôi xem và mục đích video là sự thay đổi của cơ thể sau 100 ngày".
-`tools/comic-history/body3d.py` (Blender EEVEE) vẽ 3 cảnh, mỗi cảnh có trạng thái ngày 1 (0) và ngày 100 (1):
+`tools/comic-history/body3d.py` (Blender EEVEE) vẽ 7 cảnh, mỗi cảnh có trạng thái ngày 1 (0) và ngày 100 (1):
 
-- `heart`: tim đập nhanh, run ở ngày 1; đập chậm, mạnh, mạch vành sáng vàng ở ngày 100.
+- `heart`: tim đập nhanh, run ở ngày 1; đập chậm, mạnh, mạch vành sáng ở ngày 100.
 - `vessel`: camera trong lòng mạch, hồng cầu trôi qua; ngày 1 hẹp và chậm, ngày 100 rộng và nhanh.
-- `muscle`: bó sợi cơ chân; ngày 1 xỉn, ngày 100 có xung vàng chạy dọc sợi.
+- `muscle`: bó sợi cơ chân; ngày 1 xỉn, ngày 100 có xung sáng chạy dọc sợi (không bao giờ to ra).
+- `lung`: cây phế quản và túi khí; ngày 1 thở nhanh, nông; ngày 100 thở chậm, sâu (change `breathing`).
+- `knee`: xương đùi, xương chày, sụn chêm, bánh chè, gân và cơ đùi trước; ngày 1 bánh chè lắc, gân đỏ căng;
+  ngày 100 gập êm, cơ đùi phát xung mỗi bước (change `leg-strength`).
+- `bone`: lát cắt xương với mạng bè xương; mỗi bước một xung tải chạy dọc xương, ngày 100 sáng hơn, bè xương
+  không dày lên trên hình (change `bone-loading`).
+- `brain`: mạng tế bào thần kinh; ngày 1 nhấp nháy lệch nhau, ngày 100 một sóng chậm quét đều (change `sleep-depth`).
 
-Một shot: `"scene": "body3d", "set": "heart"|"vessel"|"muscle", "state": 0|1` hoặc
-`"morph": [0, 1]` (đổi trong lúc shot chạy), `"orbit"` (độ quay camera, mặc định 10), `"push"`
-(tiến vào, âm là lùi ra), `"label"` (nhãn nhỏ), nên đặt `"zoom": 1.0`. `make-habit.sh` tự render plate
+### Bên trong cơ thể theo đúng thói quen (chủ repo 18/12)
+
+Chủ repo: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu". Từ nay mỗi loại thói quen cho thấy đúng bộ
+phận nó luyện, với màu riêng, theo `shotcraft/body-subjects.json`:
+
+| Thói quen | Cảnh 3D (cảnh mở đầu in đậm) | Màu ngày 100 |
+| --- | --- | --- |
+| đi bộ, bước chân | **heart**, vessel, muscle | vàng |
+| chạy bộ | **lung**, heart, bone | xanh ngọc |
+| leo cầu thang | **knee**, muscle, bone | san hô |
+| đạp xe | **knee**, lung, heart | xanh chanh |
+| bơi | **lung**, heart, muscle | xanh nước |
+| squat, chống đẩy, tạ | **muscle**, bone, knee | hồng tím |
+| ngủ | **brain**, heart | tím |
+| hít thở, thiền | **brain**, lung, heart | xanh dương |
+
+- Thói quen tự nhận theo `habit.daily` và tên brief; `habit.kind` ghi đè, `habit.accent` đổi màu
+  (gold, teal, coral, violet, lime, aqua, magenta, blue). Màu đi vào ánh viền, nền, xung sáng của cảnh 3D,
+  màu grade ngày 100 và hạt sáng trong habit.py.
+- Đường máy quay cho shot body3d: `"path"`: `orbit` (mặc định, dùng `orbit`/`push` như cũ), `spiral` (nửa vòng
+  vừa quay vừa tiến, tính là vòng quanh bộ phận), `crane` (từ dưới lên), `top` (từ trên xuống), `slide` (lướt
+  ngang), `through` (bay xuyên vào: mạch máu, khí quản). Các shot body3d dùng ít nhất 3 kiểu đường.
+- Thay đổi ngày 100 của mỗi cảnh phải có nguồn thật trong `.facts.md` của brief ("linked"); không có nguồn cho
+  thói quen đó thì bỏ cảnh đó, không bịa trích dẫn.
+- `node tools/variety-check.mjs <brief>` (make-habit.sh tự chạy trước Blender, dừng khi FAIL): cảnh 3D phải nằm
+  trong danh sách của thói quen; so với 6 video 100 ngày gần nhất (`variety-log.jsonl` cạnh thư mục daily, ghi sau
+  mỗi lần render; `VARIETY_LOG` đổi chỗ) và các brief `RECENT_BRIEFS=a.json,b.json`, báo FAIL khi cùng cảnh mở
+  đầu và cùng bộ cảnh, danh sách shot (cảnh, bộ phận, đường quay) giống từ 60%, cùng thay đổi ngày 100 trên cùng
+  bộ phận, hoặc cùng loại thói quen mà cùng màu.
+
+Một shot: `"scene": "body3d", "set": "heart"|"vessel"|"muscle"|"lung"|"knee"|"bone"|"brain", "state": 0|1` hoặc
+`"morph": [0, 1]` (đổi trong lúc shot chạy), `"path"` (đường quay, xem trên), `"orbit"` (độ quay camera, mặc định 10), `"push"`
+(tiến vào, âm là lùi ra), `"label"` (nhãn nhỏ, có tên bộ phận), nên đặt `"zoom": 1.0`. `make-habit.sh` tự render plate
 trước (2 tiến trình, ~8 giây/khung ở 1080×1920, 12 sample) vào `PLATES` (mặc định `WORK/plates`).
 Từ 17/12 video 100 ngày dùng cả nhân vật 3D (mục cuối file); cảnh x-ray vẫn dùng tờ vẽ của chủ repo.
 Lời trên màn hình vẫn trung thực: "linked"/"có liên quan", không hứa thay đổi cơ thể chắc chắn.

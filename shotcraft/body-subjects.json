@@ -1,0 +1,30 @@
+{
+  "why": "Repo owner, 18 Dec 2026: \"100 day nó giống đang bị lặp lại về hình ảnh cơ và máu\". Each habit shows the inside-body parts it really trains, in its own colour, so two 100-day videos never look like the same heart, vessel and muscle again. tools/variety-check.mjs and body3d.py read this file. Kinds are tried in this order; the first kind with a match word in habit.daily or the brief name wins (habit.kind overrides).",
+  "habits": {
+    "stairs":   { "match": ["stair", "step-up", "step up", "climb"], "sets": ["knee", "muscle", "bone"], "lead": "knee", "accent": "coral" },
+    "jog":      { "match": ["jog", "run", "sprint"], "sets": ["lung", "heart", "bone"], "lead": "lung", "accent": "teal" },
+    "cycle":    { "match": ["bike", "cycl"], "sets": ["knee", "lung", "heart"], "lead": "knee", "accent": "lime" },
+    "swim":     { "match": ["swim"], "sets": ["lung", "heart", "muscle"], "lead": "lung", "accent": "aqua" },
+    "strength": { "match": ["squat", "push-up", "pushup", "plank", "lift", "weights", "strength"], "sets": ["muscle", "bone", "knee"], "lead": "muscle", "accent": "magenta" },
+    "sleep":    { "match": ["sleep", "bed"], "sets": ["brain", "heart"], "lead": "brain", "accent": "violet" },
+    "calm":     { "match": ["breath", "meditat", "mindful"], "sets": ["lung", "brain", "heart"], "lead": "brain", "accent": "blue" },
+    "walk":     { "match": ["walk", "steps", "stroll"], "sets": ["heart", "vessel", "muscle"], "lead": "heart", "accent": "gold" }
+  },
+  "other": { "sets": ["heart", "vessel", "muscle", "lung", "knee", "bone", "brain"], "lead": null, "accent": "gold" },
+  "sets": {
+    "heart":  { "change": "heart",            "day1": "fast, small, uneven beats",                      "day100": "slower, fuller, steady beats" },
+    "vessel": { "change": "vessel",           "day1": "narrow, cells jostling",                          "day100": "wider, cells flowing evenly" },
+    "muscle": { "change": "muscle-endurance", "day1": "fibres flicker and tire",                         "day100": "signals run the whole fibre; same size, never bigger" },
+    "lung":   { "change": "breathing",        "day1": "fast, shallow breaths in the air sacs",           "day100": "slower, deeper breaths" },
+    "knee":   { "change": "leg-strength",     "day1": "kneecap wobbles, tendon strains red",             "day100": "smooth bend, thigh muscle fires on each step" },
+    "bone":   { "change": "bone-loading",     "day1": "dim lattice, faint load signal",                  "day100": "a bright load signal climbs the bone on each step; struts never thicken on screen" },
+    "brain":  { "change": "sleep-depth",      "day1": "cells flicker out of step",                       "day100": "one slow wave sweeps across in step" }
+  },
+  "facts": "Every day-100 change shown must be backed in the brief's .facts.md by a real source found that day (say \"linked\", never \"proves\"). If no source backs a set's change for this habit, leave that set out. Never invent a citation.",
+  "variety": {
+    "recentVideos": 6,
+    "maxShotSimilarity": 0.6,
+    "minPaths": 3,
+    "note": "Compared with the last recentVideos 100-day videos (variety-log.jsonl beside the daily folder, written by make-habit.sh after each render) and any --recent briefs: fail when the lead set and the set list are the same, the shot list (scene, set, camera move) is 60% or more the same, the same lead shows the same day-100 changes, or the same habit kind reuses the same accent."
+  }
+}
