@@ -62,5 +62,12 @@
     "firstTrigger": 15,
     "firstMinuteTriggers": 3,
     "note": "mechanic + counter story: 16:9 chapters, HUD + device + scale shot after every trigger (docs/counter-stories.md)"
+  },
+  "studio": {
+    "profiles": "shotcraft/studio-profiles.json",
+    "alwaysSplit": true,
+    "maxFixRounds": 3,
+    "projectDir": "/mnt/project-files/out/studio",
+    "note": "owner 18/12: every video project goes through the director and is split across agents A0-A10 (docs/studio-agents.md)"
   }
 }

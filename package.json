@@ -29,6 +29,7 @@
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
     "@remotion/cli": "^4.0.549",
+    "@remotion/motion-blur": "^4.0.549",
     "@remotion/three": "^4.0.549",
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",
