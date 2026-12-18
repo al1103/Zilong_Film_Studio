@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { allLemo, kindOf, leftOut, parseScores, summary, similarityNotes, registry } from '../tools/lemo-reel/reel.mjs';
 import { keepDemoFile, windowFor, EXCLUDED } from '../tools/lemo-reel/import-original.mjs';
-import { prepPrefix } from '../tools/lemo-reel/prep.mjs';
+import { prepPrefix, outsideQuotes } from '../tools/lemo-reel/prep.mjs';
 import { selectStyles, shardStyles } from '../tools/style-reel/reel.mjs';
 
 const DIR = 'shotcraft/lemo-opuscar/original';
@@ -99,6 +99,20 @@ test('prepPrefix keeps the picture prep, drops voice and sound, ends at the rend
   assert.doesNotMatch(p, /tts\.py|voice\.wav|audio\.py/);
   assert.doesNotMatch(p, /node "\$LIB\/core\/render\/video\.mjs" demo|after\.py/);
   assert.match(prepPrefix('node render.mjs events\nnode render.mjs video 6\n'), /render\.mjs events/);
+  // a python -c string over several lines has its own `for`; a guard hides its module in quotes;
+  // a continued line can be nothing but a quoted URL
+  const q = prepPrefix([
+    'for m in a b; do', "  python3 -c 'import sys", 'for x in sys.argv:', "    print(x)' \"$m\"", 'done',
+    "\"$PY\" -c 'import numba' 2>/dev/null || { echo no; exit 1; }",
+    '[ -f f.flac ] || curl -o f.flac \\', '  "https://example.org/f.flac"',
+    'node fetch_fonts.mjs', 'node core/render/video.mjs x',
+  ].join('\n'));
+  assert.match(q, /for m in a b/);
+  assert.match(q, /example\.org/);
+  assert.match(q, /fetch_fonts/);
+  assert.doesNotMatch(q, /numba|video\.mjs/);
+  assert.equal(outsideQuotes("echo 'a # b' # c").code.trim(), 'echo');
+  assert.equal(outsideQuotes("x='open").quote, "'");
   for (const s of reg.styles) {
     const b = `${DIR}/styles/${s.id}/demo/build.sh`;
     if (!fs.existsSync(b)) continue;
