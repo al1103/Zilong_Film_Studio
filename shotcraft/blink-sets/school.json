@@ -3,6 +3,12 @@
   "look": "Bright primary-school classroom corner: warm yellow walls with a teal band, green chalkboard and alphabet strip on the left wall, two big sunny windows, a cubby shelf with backpacks and a wall clock on the back wall, blue lockers, the door and the school bell on the right wall, three tiny kid desks in a row, the teacher's desk with an apple, and a picture-day corner at the front left (stool, blue backdrop, softbox on a stand, camera on a tripod) that only shows on picture day.",
   "lowZ": 2.35,
   "letterPlace": "school-front",
+  "letterPlaces": {
+    "alphabet": {"default": true, "place": "school-front", "aliases": ["school-front"], "about": "the navy card that ends the alphabet strip (the N of chapter 4)"},
+    "board": {"at": [-8.08, 1.8, 5.45], "rot": [90, 0, 90], "size": 0.7, "place": "school-letter-board", "about": "drawn big in gold in the top front corner of the chalkboard, above the writing rows (hidden while the projector screen is down)"},
+    "lockers": {"at": [7.03, 4.85, 2.4], "rot": [90, 0, -90], "size": 0.65, "place": "school-letter-lockers", "about": "a gold sticker low on the last blue locker, below its handle (kid eye height)"},
+    "cubbies": {"at": [4.5, 5.2, 2.99], "rot": [90, 0, 0], "size": 0.7, "place": "school-letter-cubbies", "about": "standing on top of the cubby shelf between the plant and the globe"}
+  },
   "world": {"bg": [1.0, 0.97, 0.9], "strength": 0.6, "sun": 2.4, "sunColor": [1.0, 0.95, 0.84], "fill": 1900},
   "setfx": ["bell", "projector", "photo-light", "photo-light-twice", "chalk-write", "clock-spin", "door-open", "door-closed", "picture-day", "flash-off"],
   "setfxAbout": {
@@ -18,6 +24,9 @@
     "picture-day": "show the picture-day kit (blue backdrop, stool, softbox, tripod camera). It also shows by itself in shots with photo-light* or anyone at school-photo-stool / school-photographer; put it in every shot of the picture-day chapter so it does not pop in and out between cuts"
   },
   "placeZ": {
+    "school-letter-board": 5.45,
+    "school-letter-lockers": 2.4,
+    "school-letter-cubbies": 2.99,
     "school-desk-1": 2.2,
     "school-desk-2": 2.2,
     "school-desk-3": 2.2,
@@ -55,6 +64,9 @@
     "school-window": {"at": [-0.6, 6.2, 4.8], "about": "the big left window onto the playground"},
     "school-alphabet": {"at": [-8.2, 3.5, 6.9], "about": "alphabet strip over the chalkboard"},
     "school-tripod": {"at": [-3.8, -4.9, 4.2], "about": "the photographer's camera on its tripod"},
-    "school-apple": {"at": [-3.4, 4.1, 3.1], "about": "the red apple on the teacher's desk"}
+    "school-apple": {"at": [-3.4, 4.1, 3.1], "about": "the red apple on the teacher's desk"},
+    "school-letter-board": {"at": [-8.08, 1.8], "camAz": 0, "about": "camera target only (no one stands here): the gold letter at letter place \"board\"; aim cam az about 0"},
+    "school-letter-lockers": {"at": [7.03, 4.85], "camAz": 180, "about": "camera target only (no one stands here): the gold letter at letter place \"lockers\"; aim cam az about 180"},
+    "school-letter-cubbies": {"at": [4.5, 5.2], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"cubbies\"; aim cam az about -90"}
   }
 }

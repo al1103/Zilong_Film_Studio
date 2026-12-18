@@ -26,6 +26,8 @@ và srt"), so the mix has no music and no voice, only three layers:
 Most triggers come straight from the timeline (shot setfx + the chapter's blink.setfx + the time
 variant's setfx, shot fx, held props, walking actors); a brief can add more with a shot's "sfx" list:
 ["chop", {"kind": "latch", "at": 1.2, "gain": 0.8}] (at = seconds into the shot, kinds in SHOT_SFX).
+fx "feathers" brings a few pigeon wing flaps; fx "papers" (flying sheets) a paper rustle and no birds; fx "burst"
+(a balloon popping, props.py POP_U) a balloon pop. setfx "timer-noflash" is the self-timer without the white pop.
 
 Synth helpers are the blocky channel's (tools/blocky/audio.py); every sound is generated, deterministic
 per chapter name. --stems writes ambience.wav, foley.wav and sfx.wav beside the mix; --events prints the
@@ -412,6 +414,67 @@ class Foley(blocky.Kit):
             add(s, 0.15 * d, w, 1.2)
         return edge(s * 0.5, 0.08, 0.15)
 
+    def crinkle(self):
+        """One sheet of paper flexing: a dry crackle of a few tiny grains, 1.5-7 kHz."""
+        L = self.rng.uniform(0.05, 0.12)
+        out = np.zeros(int(L * SR) + 1)
+        for _ in range(int(self.rng.integers(4, 9))):
+            g = band(self.noise(0.008), lo=1500, hi=7000) * env(int(0.008 * SR), 0.0003, 0.003)
+            add(out, self.rng.uniform(0, L - 0.008), g, self.rng.uniform(0.4, 1.0))
+        return edge(out, 0.001, 0.01)
+
+    def paper_rustle(self, d):
+        """Papers flying out (fx "papers", props.py burst 20-75 % of the shot): a swish as the sheets spill,
+        crackling sheets, then a few soft slaps as they land. No wing flaps (that is "feathers")."""
+        out = np.zeros(int((d + 0.4) * SR))
+        t = t_axis(0.5)
+        add(out, 0.18 * d, band(self.noise(0.5), lo=600, hi=4000) * np.sin(np.pi * t / 0.5) ** 2 * 0.45)   # the spill
+        for _ in range(int(10 + 6 * d)):
+            add(out, d * (0.2 + 0.55 * self.rng.beta(1.6, 2.0)), self.crinkle(), self.rng.uniform(0.25, 0.7))
+        for _ in range(3):   # sheets landing flat
+            L = 0.06
+            sl = band(self.noise(L), lo=300, hi=2500) * env(int(L * SR), 0.001, 0.02)
+            add(out, d * self.rng.uniform(0.6, 0.92), edge(sl, 0.0005, 0.01), self.rng.uniform(0.2, 0.4))
+        return out
+
+    def paper(self):
+        """A short paper crinkle by name (SHOT_SFX "paper"): a page turned, a sheet picked up."""
+        out = np.zeros(int(0.7 * SR))
+        t = t_axis(0.35)
+        add(out, 0.0, band(self.noise(0.35), lo=900, hi=5000) * np.sin(np.pi * t / 0.35) ** 2 * 0.35)
+        for _ in range(7):
+            add(out, self.rng.uniform(0.02, 0.5), self.crinkle(), self.rng.uniform(0.4, 0.9))
+        return edge(out)
+
+    def sniff(self):
+        """Two quick sniffs through the nose (onions, smelling something): airy rising hiss, 0.12 s each."""
+        out = np.zeros(int(0.5 * SR))
+        for k in range(2):
+            L = 0.12 if k == 0 else 0.16
+            t = t_axis(L)
+            sh = np.sin(np.pi * (t / L) ** 0.7) ** 2
+            s = band(self.noise(L), lo=700 + 300 * k, hi=5200) * sh * 0.5 + band(self.noise(L), lo=250, hi=700) * sh * 0.15
+            add(out, k * 0.2, edge(s, 0.004, 0.02))
+        return out
+
+    def tap(self):
+        """A fingertip tap on wood or glass: a tiny click with a short knock under it."""
+        t = t_axis(0.06)
+        click = band(self.noise(0.06), lo=1800, hi=7000) * env(len(t), 0.0002, 0.003)
+        knock = np.sin(2 * np.pi * (320 + 140 * np.exp(-t * 60)) * t) * env(len(t), 0.0005, 0.018)
+        return edge(click * 0.7 + knock * 0.8, 0.0002, 0.01)
+
+    def balloon_pop(self):
+        """A balloon bursting (fx "burst"): a sharp crack, a low thump and a short flutter of rubber bits."""
+        out = np.zeros(int(0.45 * SR))
+        t = t_axis(0.12)
+        crack = band(self.noise(0.12), lo=700, hi=8000) * env(len(t), 0.0002, 0.025) * 1.3
+        thump = np.sin(2 * np.pi * np.cumsum(90 + 140 * np.exp(-t * 50)) / SR) * env(len(t), 0.0005, 0.05) * 0.8
+        add(out, 0.0, edge(crack + thump, 0.0002, 0.02))
+        for _ in range(5):
+            add(out, self.rng.uniform(0.05, 0.3), self.crinkle(), self.rng.uniform(0.08, 0.2))
+        return out
+
     def flap(self):
         t = t_axis(0.07)
         return edge(band(self.noise(0.07), lo=250, hi=2500) * env(len(t), 0.004, 0.025) +
@@ -695,6 +758,8 @@ SHOT_SFX = {
     'tink': ('tink', 'sfx', 0.4), 'sneeze': ('sneeze', 'sfx', 0.8), 'tv-on': ('tv_on', 'sfx', 0.5), 'ring': ('call_ring', 'sfx', 0.5),
     'chime': ('call_chime', 'sfx', 0.5), 'glitch': ('glitch', 'sfx', 0.6), 'beep': ('beep', 'sfx', 0.6), 'shake': ('shake', 'foley', 0.4),
     'snap': ('chalk_snap', 'foley', 0.7), 'scrape': ('scrape', 'foley', 0.6), 'cloth': ('cloth', 'foley', 0.4), 'popper': ('popper', 'sfx', 1.0),
+    'sniff': ('sniff', 'foley', 0.5), 'tap': ('tap', 'foley', 0.6), 'paper': ('paper', 'foley', 0.5),
+    'balloon-pop': ('balloon_pop', 'sfx', 0.9),
 }
 
 
@@ -776,7 +841,7 @@ def events(tl):
                     ev.append((a + 0.3 + k * 0.7, 'foley', 'clink', 0.25))
         # the camera: the softbox's pops where the set draws them, else a flash that lands on the blink
         pops = photo_pops(s, fx)
-        if pops and 'timer' not in fx:
+        if pops and not fx & TIMERS:
             for k, p in enumerate(pops):
                 tp = a + d * p
                 if k == 0 or tp - (a + d * pops[k - 1]) >= 0.6:
@@ -784,7 +849,7 @@ def events(tl):
                 else:
                     ev.append((tp, 'sfx', 'flash_pop', 0.9))
                 ev.append((tp, 'foley', 'shutter', 0.7))
-        elif is_photo(s) and blink and 'timer' not in fx:
+        elif is_photo(s) and blink and not fx & TIMERS:
             ev.append((blink['t'] - 0.45, 'sfx', 'flash', 0.9))
             ev.append((blink['t'], 'foley', 'shutter', 0.7))
         if s.get('fx') == 'confetti':
@@ -825,6 +890,7 @@ def events(tl):
 
 
 WALK = {'walk': 0.42, 'run': 0.28}
+TIMERS = {'timer', 'timer-noflash'}   # living.py self-timer; timer-noflash ends on the shutter alone
 
 
 def story_events(tl):
@@ -899,8 +965,12 @@ def story_events(tl):
             ev.append((a, 'foley', ('rustle', d), 0.8))
             if 'wind' not in fx:
                 ev.append((a, 'amb', ('gusts', d, True), 0.4))
-        if kind == 'feathers':
+        if kind == 'feathers':   # real feathers: a few wing flaps go with them
             ev.append((a + 0.18 * d, 'sfx', ('pigeons', 0.4 * d, 'fly', 3), 0.5))
+        if kind == 'papers':     # sheets of paper: a paper rustle, no birds
+            ev.append((a, 'foley', ('paper_rustle', d), 0.6))
+        if kind == 'burst':      # a balloon pops at props.py POP_U of the shot
+            ev.append((a + 0.2 * d - 0.01, 'sfx', 'balloon_pop', 0.9))
         if kind == 'smoke':   # the magic puff
             ev.append((a + 0.2 * d, 'sfx', 'poof', 0.7))
             ev.append((a + 0.22 * d, 'sfx', 'sparkle', 0.35))
@@ -933,9 +1003,10 @@ def story_events(tl):
             ev.append((a + 0.05, 'sfx', 'glitch', 0.6))
         if i and 'call-frozen' in prev and 'call-frozen' not in fx:
             ev.append((a + 0.02, 'sfx', 'reconnect', 0.35))
-        if 'timer' in fx:
+        if fx & TIMERS:
             ev.append((a, 'sfx', ('timer', d), 0.5))
-            ev.append((a + 0.97 * d, 'sfx', 'flash_pop', 0.9))   # the white pop at the end of the shot
+            if 'timer' in fx:   # the white pop at the end of the shot (timer-noflash: shutter only)
+                ev.append((a + 0.97 * d, 'sfx', 'flash_pop', 0.9))
             ev.append((a + 0.97 * d, 'foley', 'shutter', 0.7))
         # --- lamps: a click where one turns on (or a lamp-off is asked for) at a cut; ticks while it flickers
         lamp = {'lamp-on', 'lamp-flicker'}

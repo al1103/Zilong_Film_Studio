@@ -18,7 +18,7 @@
     "start": 23,
     "letter": {
       "char": "O",
-      "place": "living-sofa"
+      "place": "photos"
     },
     "next": "First job at breakfast"
   },
@@ -41,7 +41,7 @@
               "id": "toby",
               "at": "living-sofa",
               "do": "point",
-              "face": "droop",
+              "face": "squint",
               "yaw": -35,
               "hold": "remote"
             }
@@ -66,35 +66,35 @@
       "text": "The *red* one! Hurry!",
       "shots": [
         {
-          "see": "Pip stands at the sofa with a big striped popcorn bucket, bossing him; Toby squints at the remote in his lap beside her",
+          "see": "Pip stands by the sofa with a big striped popcorn bucket, bossing him; Toby squints at the remote in his hand",
           "cam": {
             "on": "toby",
             "size": "mid",
             "move": "drift",
-            "az": -80,
+            "az": -105,
             "shift": [
-              -1.3,
-              -0.8
+              1.3,
+              -0.9
             ]
           },
           "actors": [
             {
               "id": "pip",
               "at": [
-                -6.2,
-                2.7,
+                -0.9,
+                2.5,
                 0
               ],
               "do": "stand",
               "face": "happy",
-              "yaw": -60,
+              "yaw": -120,
               "hold": "popcorn"
             },
             {
               "id": "toby",
               "at": "living-sofa",
               "do": "sit",
-              "face": "droop",
+              "face": "squint",
               "hold": "remote"
             }
           ],
@@ -110,10 +110,10 @@
     {
       "beat": "open",
       "who": "mom",
-      "text": "Lights off. Movie *time*!",
+      "text": "Lamp *off*. Movie *time*!",
       "shots": [
         {
-          "see": "Wide living room: Mom reaches for the floor lamp by the sofa, Dad settles in his green armchair; the gold O glints on the clock",
+          "see": "Wide living room: Mom reaches for the floor lamp by the sofa, Dad settles in his green armchair, Pip hugs the popcorn",
           "cam": {
             "on": "living-sofa",
             "size": "wide",
@@ -146,39 +146,30 @@
               "id": "toby",
               "at": "living-sofa",
               "do": "sit",
-              "face": "droop",
+              "face": "squint",
               "hold": "remote"
             },
             {
               "id": "pip",
               "at": [
-                -6.2,
-                2.7,
+                -1.6,
+                2.4,
                 0
               ],
               "do": "stand",
               "face": "happy",
-              "yaw": -60,
+              "yaw": -120,
               "hold": "popcorn"
-            }
-          ],
-          "letter": true,
-          "sfx": [
-            {
-              "kind": "lamp",
-              "at": 1.2
             }
           ]
         },
         {
-          "see": "Insert: the big red wall clock over the sofa in the dim room, its face a gold O; the hands tick on",
+          "see": "Insert: the family photo wall, a little navy picture frame among the photos holds a gold O",
           "cam": {
-            "on": "living-sofa",
+            "on": "living-letter-photos",
             "size": "prop",
             "move": "push",
-            "az": -90,
-            "aimz": 6.4,
-            "lift": 3.3
+            "az": -90
           },
           "setfx": "lamp-off",
           "letter": true,
@@ -188,7 +179,7 @@
               "at": 0.3
             },
             {
-              "kind": "chime",
+              "kind": "ding",
               "at": 0.8
             }
           ]
@@ -201,7 +192,7 @@
       "text": "So tiny... this *one*?",
       "shots": [
         {
-          "see": "Close in the dim room: Toby, eyes bulging, aims the remote at the TV and jabs a button he can't read",
+          "see": "Close with the lamp off: Toby, eyes bulging, aims the remote at the TV and jabs a button he can't read",
           "cam": {
             "on": "toby",
             "size": "close",
@@ -236,15 +227,15 @@
       "text": "*AAAH!* Too loud!",
       "shots": [
         {
-          "see": "The TV blasts on, blue light floods the room; Pip jumps, her popcorn bucket flies up and a shower of popcorn hits Toby in the face, BLINK!",
+          "see": "The TV blasts on; Pip jumps, her popcorn bucket flies up and a shower of popcorn hits Toby in the face, BLINK!",
           "cam": {
             "on": "toby",
             "size": "mid",
             "move": "shake",
-            "az": -95,
+            "az": -105,
             "shift": [
-              -1.2,
-              -0.6
+              1.3,
+              -0.9
             ]
           },
           "actors": [
@@ -257,13 +248,13 @@
             {
               "id": "pip",
               "at": [
-                -6.2,
-                2.7,
+                -0.9,
+                2.5,
                 0
               ],
               "do": "shock",
               "face": "shock",
-              "yaw": -60,
+              "yaw": -120,
               "hold": "popcorn"
             }
           ],
@@ -309,7 +300,11 @@
             "size": "prop",
             "move": "still",
             "variant": 0
-          }
+          },
+          "setfx": [
+            "lamp-off",
+            "tv-on"
+          ]
         }
       ]
     },
@@ -319,7 +314,7 @@
       "text": "As tall as the *lamp*!",
       "shots": [
         {
-          "see": "Low angle: Toby stands up in front of the sofa; his head is level with the lampshade of the floor lamp beside him, the TV glow blue on his face",
+          "see": "Low angle: Toby stands up in front of the sofa; his head is up by the lampshade of the floor lamp beside him, the TV glowing",
           "cam": {
             "on": "toby",
             "size": "low",
@@ -359,7 +354,7 @@
       "text": "Now the TV is *blurry*...",
       "shots": [
         {
-          "see": "Toby sinks back onto the sofa and leans toward the far TV, squinting at the cartoon menu, blue light flickering on him",
+          "see": "Toby sinks back onto the sofa and leans toward the far TV, squinting at the cartoon menu in the TV glow",
           "cam": {
             "on": "toby",
             "size": "mid",
@@ -371,7 +366,7 @@
               "id": "toby",
               "at": "living-sofa",
               "do": "sit",
-              "face": "droop",
+              "face": "squint",
               "yaw": -35
             }
           ],
@@ -392,28 +387,27 @@
     {
       "beat": "squint",
       "who": "pip",
-      "text": "Squint *harder*!",
+      "text": "Rub your *eyes*! Like *this*!",
       "shots": [
         {
-          "see": "Pip beside the sofa scrunches up her own face to show him how, popcorn bucket at her side",
+          "see": "Pip beside the sofa rubs her own eye with her fist to show him how",
           "cam": {
             "on": "pip",
-            "size": "close",
+            "size": "mid",
             "move": "push",
-            "az": -70
+            "az": -60
           },
           "actors": [
             {
               "id": "pip",
               "at": [
-                -6.2,
-                2.7,
+                -1.6,
+                2.4,
                 0
               ],
-              "do": "stand",
-              "face": "sly",
-              "yaw": -40,
-              "hold": "popcorn"
+              "do": "wipe",
+              "face": "squint",
+              "yaw": -90
             }
           ],
           "setfx": [
@@ -429,23 +423,23 @@
     {
       "beat": "squint",
       "who": "toby",
-      "text": "Squint... *squint*...",
+      "text": "Rub... rub... *rub*...",
       "shots": [
         {
-          "see": "Extreme close on Toby's eyes in the TV glow, squeezing narrower and narrower until they shut, BLINK!",
+          "see": "Close from the side: Toby on the sofa rubs his eye with his fist, then opens his eyes wide, BLINK!",
           "cam": {
             "on": "toby",
-            "size": "xclose",
+            "size": "close",
             "move": "push",
-            "az": -45
+            "az": -62
           },
           "actors": [
             {
               "id": "toby",
               "at": "living-sofa",
-              "do": "sit",
-              "face": "droop",
-              "yaw": -35
+              "do": "wipe",
+              "face": "squint",
+              "yaw": -90
             }
           ],
           "setfx": [
@@ -458,9 +452,12 @@
           },
           "sfx": [
             {
-              "kind": "scrape",
-              "at": 0.4,
-              "gain": 0.6
+              "kind": "cloth",
+              "at": 0.3
+            },
+            {
+              "kind": "cloth",
+              "at": 0.55
             }
           ]
         }
@@ -478,7 +475,11 @@
             "size": "prop",
             "move": "still",
             "variant": 1
-          }
+          },
+          "setfx": [
+            "lamp-off",
+            "tv-on"
+          ]
         }
       ]
     },
@@ -615,7 +616,7 @@
       "text": "Lamp on! Let me *see*!",
       "shots": [
         {
-          "see": "Mom clicks the floor lamp back on beside the sofa, warm light floods in, she beams",
+          "see": "Mom clicks the floor lamp back on, warm light floods in, she beams; Dad smiles in his armchair",
           "cam": {
             "on": "mom",
             "size": "mid",
@@ -633,6 +634,12 @@
               "do": "point",
               "face": "happy",
               "yaw": -150
+            },
+            {
+              "id": "dad",
+              "at": "living-armchair",
+              "do": "sit",
+              "face": "happy"
             }
           ],
           "setfx": "tv-on",
@@ -704,7 +711,8 @@
             "size": "prop",
             "move": "still",
             "variant": 2
-          }
+          },
+          "setfx": "tv-on"
         }
       ]
     },
@@ -714,7 +722,7 @@
       "text": "You're up with the *photos*!",
       "shots": [
         {
-          "see": "Low angle: Toby steps over to the photo wall; his head is up among the highest family frames, Pip points up from the sofa end",
+          "see": "Low angle: Toby steps over to the photo wall; his head is up among the highest family frames, Pip points up",
           "cam": {
             "on": "toby",
             "size": "low",
@@ -724,11 +732,7 @@
           "actors": [
             {
               "id": "toby",
-              "at": [
-                3.4,
-                4.6,
-                0
-              ],
+              "at": "living-photo-wall",
               "do": "stand",
               "face": "sweat",
               "from": "living-center"
@@ -736,8 +740,8 @@
             {
               "id": "pip",
               "at": [
-                -0.2,
-                2.8,
+                -0.6,
+                2.9,
                 0
               ],
               "do": "point",
@@ -766,27 +770,19 @@
       "text": "I can see you all so *clearly*.",
       "shots": [
         {
-          "see": "Wide: the whole family in the warm lamp light, Toby in his new glasses by the photo wall, Dad in the armchair, Mom and Pip smiling up at him; the gold O on the clock",
+          "see": "Toby by the photo wall in his new glasses smiles at his family in the warm lamp light, Mom and Dad smiling up at him",
           "cam": {
-            "on": "living-sofa",
-            "size": "wide",
+            "on": "toby",
+            "size": "mid",
             "move": "push",
-            "az": -110,
-            "shift": [
-              4.6,
-              -1.0
-            ]
+            "az": -75
           },
           "actors": [
             {
               "id": "toby",
-              "at": [
-                3.4,
-                4.6,
-                0
-              ],
+              "at": "living-photo-wall",
               "do": "stand",
-              "face": "happy",
+              "face": "happy-open",
               "yaw": -100
             },
             {
@@ -813,16 +809,7 @@
               "face": "happy"
             }
           ],
-          "setfx": "tv-on",
-          "letter": true,
-          "fx": "sparkle",
-          "sfx": [
-            {
-              "kind": "sparkle",
-              "at": 0.6,
-              "gain": 0.6
-            }
-          ]
+          "setfx": "tv-on"
         }
       ],
       "story": "human",
@@ -834,7 +821,7 @@
       "text": "Good eyes! First *job* tomorrow... after *breakfast*!",
       "shots": [
         {
-          "see": "Dad leans forward in his armchair, grinning, giving a big thumbs-up toward Toby",
+          "see": "Dad leans forward in his armchair, grinning toward Toby; behind him the gold O in its little navy frame on the photo wall",
           "cam": {
             "on": "dad",
             "size": "mid",
@@ -855,7 +842,8 @@
               "kind": "ding",
               "at": 0.9
             }
-          ]
+          ],
+          "letter": true
         }
       ]
     },
@@ -875,11 +863,7 @@
           "actors": [
             {
               "id": "toby",
-              "at": [
-                3.4,
-                4.6,
-                0
-              ],
+              "at": "living-photo-wall",
               "do": "stand",
               "face": "sweat",
               "yaw": -100

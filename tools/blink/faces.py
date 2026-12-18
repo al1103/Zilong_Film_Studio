@@ -3,6 +3,8 @@
 
 `yawn` (eyes squeezed, mouth a tall open oval) is for the contagious yawns of the night chapters.
 `squint` (narrow slits, brows down, mouth pressed flat) is for peering at something far, small or blurry.
+`happy-open` (big smile, eyes wide open with their shine) is `happy` for lines about open eyes: `happy` draws its
+eyes as closed arcs, which reads as a blink here.
 `blink` is the mechanic's own face: both eyes shut as two downward arcs and a small round mouth,
 used for the few frames around every blink (docs/blink.md). Everything else comes from
 tools/blocky/faces.py so both channels draw faces the same way.
@@ -85,10 +87,20 @@ def squint(d):
     d.line([(228, 340), (288, 334)], fill=blocky.INK, width=11)                         # mouth pressed flat, a bit askew
 
 
+def happy_open(d):
+    """A big smile with the eyes wide open (shining pupils), brows up, blushing cheeks. `happy` draws its eyes
+    as closed arcs, which reads as a blink in a channel about blinking: use this when the eyes must read open."""
+    blocky.eyes(d, 30, 42, y=228)                                                       # open, with the shine
+    blocky.brows(d, -6, y=148)
+    d.chord([186, 290, 326, 410], 0, 180, fill=blocky.INK)                             # open smile
+    d.chord([216, 350, 296, 408], 0, 180, fill=(220, 90, 90, 255))                     # tongue
+    blocky.blush(d)
+
+
 def main(out):
     blocky.main(out)
     for name, fn in (('blink', blink), ('strain', strain), ('droop', droop), ('shout', shout), ('yawn', yawn),
-                     ('squint', squint)):
+                     ('squint', squint), ('happy-open', happy_open)):
         im = Image.new('RGBA', (blocky.S, blocky.S), (0, 0, 0, 0))
         fn(ImageDraw.Draw(im))
         im.save(os.path.join(out, name + '.png'))

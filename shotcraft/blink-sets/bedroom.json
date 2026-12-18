@@ -127,9 +127,15 @@
         5.8
       ],
       "about": "the arched desk lamp's shade (setfx lamp-on, lamp-flicker, moth)"
-    }
+    },
+    "bedroom-letter-poster": {"at": [5.85, 6.07], "camAz": -100, "about": "camera target only (no one stands here): the gold letter at letter place \"poster\"; aim cam az about -100 (from the right the toy shelf is in the way)"},
+    "bedroom-letter-sill": {"at": [2.6, 5.9], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"sill\"; aim cam az about -90"},
+    "bedroom-letter-door": {"at": [8.32, -4.7], "camAz": 180, "about": "camera target only (no one stands here): the gold letter at letter place \"door\"; aim cam az about 180"}
   },
   "placeZ": {
+    "bedroom-letter-poster": 5.0,
+    "bedroom-letter-sill": 3.88,
+    "bedroom-letter-door": 4.9,
     "bedroom-center": 2.6,
     "bedroom-bed": 2.8,
     "bedroom-bed-lie": 2.6,
@@ -145,6 +151,12 @@
   },
   "lowZ": 1.7,
   "letterPlace": "bedroom-shelf",
+  "letterPlaces": {
+    "shelf": {"default": true, "place": "bedroom-shelf", "aliases": ["bedroom-shelf"], "about": "among the building blocks on the toy shelf (the U of chapter 3)"},
+    "poster": {"at": [5.85, 6.07, 5.0], "rot": [90, 0, 0], "size": 0.55, "place": "bedroom-letter-poster", "about": "a gold letter low in the middle of the planets poster over the desk, under the planets"},
+    "sill": {"at": [2.6, 5.9, 3.88], "rot": [90, 0, 0], "size": 0.7, "place": "bedroom-letter-sill", "about": "standing on the window sill, right of the middle bar (the cactus is on the left)"},
+    "door": {"at": [8.32, -4.7, 4.9], "rot": [90, 0, -90], "size": 0.75, "card": {"size": [0.9, 0.95], "color": [0.2, 0.25, 0.55]}, "place": "bedroom-letter-door", "about": "a navy name sign on the upper panel of Toby's orange door (camera from the room, az about 180)"}
+  },
   "world": {
     "bg": [
       1.0,

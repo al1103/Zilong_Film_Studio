@@ -11,7 +11,8 @@
 //   - every blink is followed, within 3 shots, by the wrist counter insert + its "Age: <words>." line
 //     and by a scale shot (cam.size "low" or a shot with `compare`);
 //   - all four shot sizes (face, mid, wide, prop), ~3 s per image, no shot over 5.5 s;
-//   - one hidden gold letter of YOUNG on screen >= 1.5 s; a cliffhanger into the next chapter;
+//   - one hidden gold letter of YOUNG on screen >= 1.5 s, at one of the set's letter places (blink.letter.place,
+//     shotcraft/blink-sets/<set>.json letterPlaces; the default place when left out); a cliffhanger into the next chapter;
 //   - English lines with a known speaker (caption colour), kid-safe words, nothing from the avoid list;
 //   - the repo's story rules on the beats (checkBriefRetention + checkArc): consecutive lines with the same
 //     `beat` form one beat; its first line may tag `role` (hook/twist/payoff), `story` (proof/human) and
@@ -71,6 +72,7 @@ export function loadBible() {
       const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
       bible.setPlaces[d.set] = [...new Set([...(bible.setPlaces[d.set] || []), ...Object.keys(d.places || {})])];   // kitchen.json adds setfx only
       bible.setFx = { ...(bible.setFx || {}), [d.set]: d.setfx || [] };
+      bible.letterPlaces = { ...(bible.letterPlaces || {}), [d.set]: d.letterPlaces || {} };   // blink.letter.place
       for (const [k, v] of Object.entries(d.places || {})) bible.places[k] = { ...v, set: d.set };
     }
   }
@@ -79,6 +81,15 @@ export function loadBible() {
   const sf = path.join(ROOT, 'shotcraft/blink-season.json');
   bible.season = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).chapters : [];
   return bible;
+}
+
+/** blink.letter.place -> the set's letterPlaces key: a key, a place's camera place, or the default's aliases
+ * (chapters written before letter places named the default by its place, e.g. "counter-top", "living-sofa"). */
+export function letterPlaceKey(room, name, bible = loadBible()) {
+  const spots = bible.letterPlaces?.[room] || {};
+  if (name == null) return null;
+  if (spots[name]) return name;
+  return Object.keys(spots).find((k) => spots[k].place === name || (spots[k].aliases || []).includes(name)) ?? null;
 }
 
 /** The names a shot's "sfx" may use: the keys of SHOT_SFX in tools/blink/audio.py (read from the file, one list). */
@@ -109,7 +120,7 @@ export function checkShotSfx(s, names = shotSfxNames()) {
   return errors;
 }
 
-export const FX_KINDS = ['flash', 'confetti', 'dust', 'pepper', 'bubbles', 'chalk', 'smoke', 'popcorn', 'feathers', 'steam', 'leaves', 'snow', 'sparkle'];
+export const FX_KINDS = ['flash', 'confetti', 'dust', 'pepper', 'bubbles', 'chalk', 'smoke', 'popcorn', 'feathers', 'papers', 'burst', 'steam', 'leaves', 'snow', 'sparkle'];
 
 const lowerEn = (s) => s.toLowerCase();
 const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -185,6 +196,9 @@ export function planTimeline(brief, cfg = config(), bible = loadBible()) {
   if (brief.blink?.time) tl.time = brief.blink.time;
   if (brief.blink?.setfx) tl.setfx = [brief.blink.setfx].flat();   // set dressing for every shot of the chapter
   if (brief.blink?.letter?.char) tl.letter = brief.blink.letter.char;
+  if (brief.blink?.letter?.place) {   // one of the set's letterPlaces (kitchen.py place_letter)
+    tl.letterPlace = letterPlaceKey(tl.set, brief.blink.letter.place, bible) ?? brief.blink.letter.place;
+  }
   tl.lang = 'en';
   tl.ruler = bible.series.counter.ruler;
   return tl;
@@ -321,6 +335,10 @@ export function checkEpisode(brief, { bible = loadBible(), cfg = config() } = {}
   if (!L) errors.push('each chapter hides one gold letter (blink.letter)');
   else {
     if (!bible.series.letters.includes(L.char)) errors.push(`letter "${L.char}" is not in "${bible.series.letters}"`);
+    if (L.place != null && !letterPlaceKey(room, L.place, bible)) {
+      const spots = Object.keys(bible.letterPlaces?.[room] || {});
+      errors.push(`blink.letter.place "${L.place}" is not a letter place of the ${room} set (${spots.join(', ') || 'none'}; shotcraft/blink-sets/${room}.json letterPlaces)`);
+    }
     const on = tl.shots.filter((s) => s.letter).reduce((a, s) => a + s.end - s.start, 0);
     if (on < cfg.letterMin) errors.push(`gold letter on screen ${on.toFixed(1)} s, needs >= ${cfg.letterMin} s`);
   }

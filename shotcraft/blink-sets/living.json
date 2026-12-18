@@ -122,9 +122,15 @@
       "camAz": -90,
       "do": "stand",
       "about": "Grandma June's own room seen through a video call: dark screen border around the view (mid/close shots), picture, plant, warm lamp"
-    }
+    },
+    "living-letter-photos": {"at": [2.68, 5.97], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"photos\"; aim cam az about -90"},
+    "living-letter-shelf": {"at": [6.25, 5.2], "camAz": -100, "about": "camera target only (no one stands here): the gold letter at letter place \"shelf\"; aim cam az about -100"},
+    "living-letter-sill": {"at": [-7.95, 2.0], "camAz": 0, "about": "camera target only (no one stands here): the gold letter at letter place \"sill\"; aim cam az about 0"}
   },
   "placeZ": {
+    "living-letter-photos": 5.0,
+    "living-letter-shelf": 6.85,
+    "living-letter-sill": 3.26,
     "living-sofa": 2.8,
     "living-sofa-l": 2.8,
     "living-sofa-r": 2.8,
@@ -141,6 +147,12 @@
   },
   "lowZ": 1.4,
   "letterPlace": "living-sofa",
+  "letterPlaces": {
+    "clock": {"default": true, "place": "living-sofa", "aliases": ["living-sofa"], "about": "the face of the big wall clock over the sofa (the O of chapter 6)"},
+    "photos": {"at": [2.68, 5.97, 5.0], "rot": [90, 0, 0], "size": 0.75, "card": {"size": [1.0, 1.0], "color": [0.08, 0.12, 0.32]}, "place": "living-letter-photos", "about": "its own navy picture card in the gap of the photo wall, between the lower pictures"},
+    "shelf": {"at": [6.25, 5.2, 6.85], "rot": [90, 0, -15], "size": 0.75, "place": "living-letter-shelf", "about": "standing on top of the bookshelf in the back-right corner, beside the plant"},
+    "sill": {"at": [-7.95, 2.0, 3.26], "rot": [90, 0, 90], "size": 0.75, "place": "living-letter-sill", "about": "standing on the window sill of the left wall, between the middle bar and the right curtain (seen from the room, camera az about 0)"}
+  },
   "world": {
     "bg": [
       1.0,
@@ -183,6 +195,7 @@
     "tv-call",
     "call-blur",
     "timer",
+    "timer-noflash",
     "tripod",
     "lamp-off",
     "popcorn",
@@ -194,6 +207,7 @@
     "tv-call": "TV shows Grandma June on the video call (her head and shoulders waving in her peach room, rendered once per chapter to <work>/tv-call.png), soft warm glow (emission 1.3), warm light on the room",
     "call-blur": "the call picture goes soft: the TV shows a blurred Grandma, and a shot with the camera on the call stage is out of focus behind a sharp screen border (the \"why are you so blurry\" ending)",
     "timer": "tripod shown; its red self-timer light blinks faster and faster through the shot, white pop at the very end",
+    "timer-noflash": "like timer, but no white pop at the end: the red light stays on and only the shutter clicks (chapters that ban flashes)",
     "tripod": "tripod shown with its light off",
     "lamp-off": "floor lamp off (also automatic when the night variant darkens the world)",
     "popcorn": "big striped popcorn bowl on the coffee table",

@@ -20,6 +20,8 @@ from kit import box, cone, cyl, lerp, mat, smooth, text  # noqa: F401  (sys.path
 SEAT_TOP = 1.55
 CALL = Vector((-300.0, 0.0, 0.0))
 OFF = (0, 0, -50)
+TV_ON_LIGHT = 650    # setfx tv-on: the TV's area light (W) and the screen's emission, before the flicker
+TV_ON_SCREEN = 3.0
 LENS = {'close': 45, 'xclose': 50, 'mid': 35, 'low': 24, 'wide': 28, 'prop': 40}
 
 
@@ -521,8 +523,9 @@ def animate(W, shot, u, t, actors):
     W['screen'].active_material = W['screen_home']
     if 'tv-on' in fx:
         fl = 1.0 + 0.18 * math.sin(t * 23) + 0.12 * math.sin(t * 7.3 + 1) + (0.35 if (int(t * 6) % 7) == 3 else 0)
-        _emit(W['screen_mat'], 6.0 * fl, (0.7, 0.85, 1.0))
-        W['tv_light'].data.energy = 1800 * fl
+        # review ch7 (18/12): 1800 + screen 6 blew out faces (8-21 % clipped); 650 + 3 keeps the blue glow
+        _emit(W['screen_mat'], TV_ON_SCREEN * fl, (0.7, 0.85, 1.0))
+        W['tv_light'].data.energy = TV_ON_LIGHT * fl
         W['tv_light'].data.color = (0.6, 0.75, 1.0)
     elif fx & {'tv-call', 'call-blur'}:
         pic = W['call_mats'].get('call-blur' if 'call-blur' in fx else 'tv-call')
@@ -548,15 +551,17 @@ def animate(W, shot, u, t, actors):
     _emit(W['lamp_mat'], 2.5 if lamp_on else 0.0, (1.0, 0.82, 0.5))
     W['lamp_light'].data.energy = W['lamp_energy'] if lamp_on else 0
     # tripod: shown for the photo chapter, or whenever someone stands at it
-    show_t = bool(fx & {'tripod', 'timer'}) or any(a.get('at') == 'living-tripod' for a in shot.get('actors', []))
+    timer = fx & {'timer', 'timer-noflash'}
+    show_t = bool(fx & {'tripod'} or timer) or any(a.get('at') == 'living-tripod' for a in shot.get('actors', []))
     _place(W['tripod'], show_t)
     blink = 0.0
-    if 'timer' in fx:
+    if timer:
         # blinks faster and faster: phase = 2pi (1.2 u + 5 u^3) cycles over the shot, solid + white pop at the end
+        # (timer-noflash: the light stays red to the end, no white pop; audio.py plays only the shutter)
         ph = 1.6 * u + 7.0 * u ** 3
         on = (ph % 1.0) < 0.5 or u > 0.93
         blink = 1.0 if on else 0.0
-        if u > 0.97:
+        if u > 0.97 and 'timer' in fx:
             _emit(W['timer_mat'], 60.0, (1.0, 1.0, 1.0))
         else:
             _emit(W['timer_mat'], 25.0 * blink, (1.0, 0.08, 0.05))

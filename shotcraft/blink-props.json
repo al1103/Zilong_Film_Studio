@@ -1,5 +1,5 @@
 {
-  "note": "Held (\"hold\", right hand) and worn (\"wear\", head) props for Blink chapters, built by tools/blink/props.py. Hand frame: palm near (0.6, 0, -2.0), arm along -z. Head frame: face at +x 0.6, eyes about (0.62, +-0.154, 0.55-0.75), brows z ~0.85. Sizes in person units (a grown-up is ~5.2 tall at scale 1). Add a prop here, then name it in a shot.",
+  "note": "Held (\"hold\", right hand) and worn (\"wear\", head) props for Blink chapters, built by tools/blink/props.py. Hand frame: palm near (0.6, 0, -2.0), arm along -z. Head frame: face at +x 0.6, eyes about (0.62, +-0.154, 0.55-0.75), brows z ~0.85. Sizes in person units (a grown-up is ~5.2 tall at scale 1). Optional per prop: \"frame\": \"hips\" (worn on the chest, torso front at x 0.5, collar z 2.0, e.g. tie), \"upright\": [x, y, z] (hangs from that hand point but stays upright, e.g. balloon), \"pop\": [x, y, z] (where fx burst pops it). Add a prop here, then name it in a shot.",
   "props": {
     "tape-roll":   {"about": "a fat roll of clear tape", "parts": [
       {"shape": "cyl", "r": 0.42, "depth": 0.3, "at": [0.7, 0, -2.0], "rot": [90, 0, 0], "color": [0.85, 0.82, 0.7], "rough": 0.2, "verts": 20},
@@ -92,6 +92,31 @@
       {"shape": "box", "size": [0.012, 0.16, 0.16], "at": [0.394, -0.3, -2.7], "rot": [0, 118, 0], "color": [0.62, 0.45, 0.32], "bevel": 0.0},
       {"shape": "box", "size": [0.012, 0.22, 0.18], "at": [0.235, -0.3, -2.615], "rot": [0, 118, 0], "color": [1.0, 0.8, 0.25], "bevel": 0.0}]},
     "crown":       {"about": "a gold paper birthday crown", "parts": [
-      {"shape": "box", "size": [1.3, 1.35, 0.35], "at": [0, 0, 1.4], "color": [1.0, 0.8, 0.2], "rough": 0.3, "emit": 0.2, "bevel": 0.02}]}
+      {"shape": "box", "size": [1.3, 1.35, 0.35], "at": [0, 0, 1.4], "color": [1.0, 0.8, 0.2], "rough": 0.3, "emit": 0.2, "bevel": 0.02}]},
+    "onion-brown": {"about": "a golden-brown onion: darker stripes from pole to pole, a green sprout on top, white roots below (\"onion\" stays the purple one)", "parts": [
+      {"shape": "ball", "r": 0.42, "at": [0.75, 0, -2.0], "color": [0.8, 0.52, 0.2], "rough": 0.35, "scale": [1, 1, 1.08]},
+      {"shape": "cyl", "r": 0.437, "depth": 0.022, "at": [0.75, 0, -2.0], "rot": [90, 0, 0], "color": [0.52, 0.3, 0.1], "rough": 0.5, "verts": 24, "scale": [1, 1.08, 1]},
+      {"shape": "cyl", "r": 0.437, "depth": 0.022, "at": [0.75, 0, -2.0], "rot": [90, 0, 60], "color": [0.52, 0.3, 0.1], "rough": 0.5, "verts": 24, "scale": [1, 1.08, 1]},
+      {"shape": "cyl", "r": 0.437, "depth": 0.022, "at": [0.75, 0, -2.0], "rot": [90, 0, 120], "color": [0.52, 0.3, 0.1], "rough": 0.5, "verts": 24, "scale": [1, 1.08, 1]},
+      {"shape": "cone", "r1": 0.1, "r2": 0.02, "depth": 0.42, "at": [0.75, 0, -1.4], "color": [0.4, 0.72, 0.28], "rough": 0.6},
+      {"shape": "cone", "r1": 0.05, "r2": 0.0, "depth": 0.3, "at": [0.8, 0.07, -1.32], "rot": [-20, 18, 0], "color": [0.45, 0.78, 0.3], "rough": 0.6},
+      {"shape": "box", "size": [0.035, 0.035, 0.2], "at": [0.75, 0, -2.53], "color": [0.97, 0.95, 0.88], "rough": 0.8, "bevel": 0.01},
+      {"shape": "box", "size": [0.035, 0.035, 0.18], "at": [0.81, 0.07, -2.51], "rot": [-22, 15, 0], "color": [0.97, 0.95, 0.88], "rough": 0.8, "bevel": 0.01},
+      {"shape": "box", "size": [0.035, 0.035, 0.18], "at": [0.69, -0.07, -2.51], "rot": [22, -15, 0], "color": [0.97, 0.95, 0.88], "rough": 0.8, "bevel": 0.01},
+      {"shape": "box", "size": [0.035, 0.035, 0.16], "at": [0.7, 0.08, -2.5], "rot": [-25, -18, 0], "color": [0.97, 0.95, 0.88], "rough": 0.8, "bevel": 0.01}]},
+    "balloon":     {"about": "a red party balloon held on its string: hangs from the right hand and floats upright above it, whatever the arm does (fx \"burst\" pops it at the pop point). With the arm down (stand, talk, walk) it floats beside the head; a raised arm (point, wave) lifts it out of a mid shot", "upright": [0.62, 0, -2.0], "pop": [0, 0, 3.15], "parts": [
+      {"shape": "box", "size": [0.03, 0.03, 2.5], "at": [0, 0, 1.25], "color": [0.97, 0.97, 0.95], "rough": 0.6, "bevel": 0.0},
+      {"shape": "cone", "r1": 0.07, "r2": 0.0, "depth": 0.14, "at": [0, 0, 2.52], "rot": [180, 0, 0], "color": [0.85, 0.1, 0.12], "rough": 0.3},
+      {"shape": "ball", "r": 0.6, "at": [0, 0, 3.15], "color": [0.92, 0.12, 0.15], "rough": 0.22, "emit": 0.05, "scale": [1, 1, 1.18]},
+      {"shape": "ball", "r": 0.11, "at": [-0.32, -0.34, 3.42], "color": [1.0, 0.75, 0.75], "rough": 0.1, "emit": 0.6, "scale": [1, 1, 1.5]}]},
+    "tie":         {"about": "a red necktie with gold stripes and a white collar, on the chest (wear; hips frame, so it moves with the body, not the head)", "frame": "hips", "parts": [
+      {"shape": "box", "size": [0.05, 0.26, 0.11], "at": [0.53, 0.15, 1.93], "rot": [-35, 0, 0], "color": [0.98, 0.98, 0.96], "rough": 0.6, "bevel": 0.01},
+      {"shape": "box", "size": [0.05, 0.26, 0.11], "at": [0.53, -0.15, 1.93], "rot": [35, 0, 0], "color": [0.98, 0.98, 0.96], "rough": 0.6, "bevel": 0.01},
+      {"shape": "box", "size": [0.07, 0.22, 0.2], "at": [0.55, 0, 1.84], "color": [0.78, 0.1, 0.14], "rough": 0.45, "bevel": 0.03},
+      {"shape": "box", "size": [0.04, 0.3, 0.95], "at": [0.54, 0, 1.24], "color": [0.82, 0.12, 0.16], "rough": 0.45, "bevel": 0.01},
+      {"shape": "box", "size": [0.04, 0.212, 0.212], "at": [0.54, 0, 0.77], "rot": [45, 0, 0], "color": [0.82, 0.12, 0.16], "rough": 0.45, "bevel": 0.01},
+      {"shape": "box", "size": [0.01, 0.36, 0.05], "at": [0.565, 0, 1.5], "rot": [35, 0, 0], "color": [0.98, 0.8, 0.3], "rough": 0.4, "bevel": 0.0},
+      {"shape": "box", "size": [0.01, 0.36, 0.05], "at": [0.565, 0, 1.15], "rot": [35, 0, 0], "color": [0.98, 0.8, 0.3], "rough": 0.4, "bevel": 0.0},
+      {"shape": "box", "size": [0.01, 0.36, 0.05], "at": [0.565, 0, 0.88], "rot": [35, 0, 0], "color": [0.98, 0.8, 0.3], "rough": 0.4, "bevel": 0.0}]}
   }
 }

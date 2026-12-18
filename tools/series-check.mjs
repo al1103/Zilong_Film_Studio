@@ -16,7 +16,9 @@ const norm = (value) => String(value ?? '').trim().toLowerCase();
 // Everything the voice says in a brief, as one lower-case word list.
 export function spoken(brief) {
   // a habit brief (docs/habit.md) has no narration: its shots' words are what it says
-  const beats = brief.beats || brief.scenes || (brief.habit?.shots || []).map((shot) => ({ narration: String(shot.text || '').replace(/\//g, ' ') }));
+  // a story-channel chapter (docs/blink.md, docs/counter-stories.md) says its "lines" (*word* marks emphasis)
+  const beats = brief.beats || brief.scenes || (brief.lines && brief.lines.map((line) => ({ narration: String(line.text || '').replace(/\*/g, '') })))
+    || (brief.habit?.shots || []).map((shot) => ({ narration: String(shot.text || '').replace(/\//g, ' ') }));
   return beats.map((beat) => `${beat.narration || ''} ${beat.ask || ''}`).join(' ')
     .toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
 }
@@ -27,6 +29,11 @@ export function wordRuns(words, n) {
   for (let i = 0; i + n <= words.length; i += 1) runs.add(words.slice(i, i + n).join(' '));
   return runs;
 }
+
+// The Blink story channel (docs/blink.md: format "blink" or a "blink" block) is one serial story, so every chapter
+// is series.kind "curiosity": the history channel's battle/border/curiosity alternation does not apply to it.
+// Its chapters still need a kind and still go through the shared-words and language checks.
+export const alternates = (brief) => !(brief && (brief.format === 'blink' || brief.blink));
 
 // Problems with the order of a series, as plain sentences; [] means it mixes well.
 export function checkSeries(briefs, rules = loadRetentionRules()) {
@@ -47,7 +54,8 @@ export function checkSeries(briefs, rules = loadRetentionRules()) {
   }
   let run = 1;
   for (let i = 1; i < items.length; i += 1) {
-    run = items[i].kind && norm(items[i].kind) === norm(items[i - 1].kind) ? run + 1 : 1;
+    const both = alternates(briefs[i]) && alternates(briefs[i - 1]);   // a Blink chapter is not part of a run
+    run = both && items[i].kind && norm(items[i].kind) === norm(items[i - 1].kind) ? run + 1 : 1;
     if (run === cfg.maxSameKindInRow + 1) {
       issues.push(`${items[i].name} makes ${run} ${items[i].kind}s in a row: alternate battles, borders and curiosities.`);
     }

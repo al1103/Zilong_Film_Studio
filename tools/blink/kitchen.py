@@ -472,7 +472,7 @@ def actor_pos(a, u):
     return p, yaw
 
 
-OWN_FACES = ('blink', 'strain', 'droop', 'shout', 'yawn', 'squint')
+OWN_FACES = ('blink', 'strain', 'droop', 'shout', 'yawn', 'squint', 'happy-open')
 
 
 def stage_person(P, a, t, u, phase, stoop=0.0):
@@ -633,11 +633,15 @@ def apply(S, W, I, G, cam, shot, t_abs, A):
         v[2] = Vector((n.x, n.y, n.z + 0.6 * S.people[cid].scale))
     # held and worn props (shotcraft/blink-props.json), and the particle effects of the shot
     S.props.reset()
+    held = {}
     for a in shot.get('actors', []):
         for where in ('hold', 'wear'):
             if a.get(where):
-                S.props.attach(a[where], S.people[a['id']], where)
-    S.fx.run(shot.get('fx'), u, t, actors, HERO)
+                root = S.props.attach(a[where], S.people[a['id']], where)
+                if where == 'hold':
+                    held[a['id']] = (a[where], root)
+    # fx "burst" pops the balloon its holder carries (props.py pop_point), then the pieces ring out from it
+    S.fx.run(shot.get('fx'), u, t, actors, HERO, S.props.pop_point(shot.get('fx'), held, HERO, u))
     dress = W.get('_dress') or []   # chapter-level setfx (brief blink.setfx + the time variant's setfx)
     if dress:
         own = shot.get('setfx') or []
@@ -1039,6 +1043,7 @@ def main():
     build_common(W)
     if tl.get('letter') and W.get('letter') is not None:
         W['letter'].data.body = tl['letter']
+    place_letter(W, set_name, tl.get('letterPlace'))
     I = build_insert()
     world = build_world(sc)
     W['_world'] = world
@@ -1127,6 +1132,33 @@ def main():
     os.makedirs(os.path.join(work, 'probe'), exist_ok=True)
     json.dump({'fps': fps, 'step': args.step, 'minPx': LETTER_PX, 'frames': rows},
               open(os.path.join(work, 'probe', f'render-{lo:05d}-{hi:05d}.json'), 'w'))
+
+
+def place_letter(W, set_name, name):
+    """Move the gold letter to one of the set's letter places (blink.letter.place; shotcraft/blink-sets/<set>.json
+    letterPlaces). The default place is the one the set builds, so a chapter without a place is unchanged.
+    A place gives at (x, y, z), rot (degrees, the text's own Euler: (90, 0, 0) faces -y), size, and optionally a
+    card (size [w, h], color) standing just behind the letter, so the gold reads on a pale wall or a white fridge."""
+    if not name or W.get('letter') is None:
+        return
+    spots = SETS.get(set_name, {}).get('letterPlaces', {})
+    spec = spots.get(name) or next((v for v in spots.values() if v.get('place') == name or name in v.get('aliases', [])), None)
+    if spec is None:
+        raise KeyError(f'letter place "{name}" is not in shotcraft/blink-sets/{set_name}.json letterPlaces')
+    if spec.get('default'):
+        return
+    o = W['letter']
+    o.location = tuple(spec['at'])
+    o.rotation_euler = tuple(math.radians(a) for a in spec.get('rot', (90, 0, 0)))
+    o.data.size = spec.get('size', 0.75)
+    card = spec.get('card')
+    if card:   # in the letter's own frame: the text lies in local xy, its front toward local +z
+        w, h = card['size']
+        c = box('letter_card', (w, h, 0.04), (0, 0, -(o.data.extrude + 0.03)), mat('letter_card', tuple(card['color']), 0.5),
+                bevel=0.03)
+        c.parent = o
+        c.matrix_parent_inverse.identity()
+        c.rotation_euler = (0, 0, 0)
 
 
 def setcheck(S, W, I, G, cam, sc, out, name):

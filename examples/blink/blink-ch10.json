@@ -9,7 +9,7 @@
     1920,
     1080
   ],
-  "hook": "ONE BUBBLE = ONE YEAR?!",
+  "hook": "CAN BUBBLES BEAT GLASSES?!",
   "premise": "Every blink makes Toby one year older; Pip's bubbles keep popping on his face.",
   "blink": {
     "chapter": 10,
@@ -31,12 +31,17 @@
       "shots": [
         {
           "id": "hook",
-          "see": "Close on six-year-old Pip on the grass, pink bubble wand at her lips, a stream of bubbles floating off toward the bench",
+          "see": "Close on six-year-old Pip on the grass, pink bubble wand up by her face, a stream of bubbles floating off toward Toby on the bench (frame right)",
           "cam": {
             "on": "pip",
             "size": "close",
             "move": "push",
-            "az": -20
+            "az": -85,
+            "shift": [
+              -0.5,
+              0
+            ],
+            "aimz": 3.6
           },
           "actors": [
             {
@@ -49,7 +54,7 @@
                 -3.4,
                 -1.5
               ],
-              "yaw": -50
+              "yaw": -70
             },
             {
               "id": "toby",
@@ -93,7 +98,7 @@
               "id": "toby",
               "at": "yard-bench",
               "do": "sit",
-              "face": "happy"
+              "face": "happy-open"
             },
             {
               "id": "pip",
@@ -116,7 +121,7 @@
           ]
         },
         {
-          "see": "Mid on Toby on the bench, grinning, pointing proudly at his own glasses",
+          "see": "Mid on Toby on the bench, grinning, thumb up beside his glasses",
           "cam": {
             "on": "toby",
             "size": "mid",
@@ -127,8 +132,8 @@
             {
               "id": "toby",
               "at": "yard-bench",
-              "do": "point",
-              "face": "sly"
+              "do": "sit-low-thumb",
+              "face": "happy-open"
             }
           ],
           "sfx": [
@@ -182,7 +187,13 @@
           "blink": {
             "to": 33,
             "at": 0.72
-          }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.66
+            }
+          ]
         }
       ]
     },
@@ -361,7 +372,7 @@
           },
           "sfx": [
             {
-              "kind": "snap",
+              "kind": "pop",
               "at": 0.62
             }
           ]
@@ -391,12 +402,12 @@
       "tone": "pain",
       "shots": [
         {
-          "see": "Low angle: Toby stumbles back beside the kids' slide rubbing his eyes, the slide's top deck only reaches his waist",
+          "see": "Low angle: Toby stumbles back beside the kids' slide, arms flung up, squinting the soap away; the slide's top deck only reaches his waist",
           "cam": {
             "on": "toby",
             "size": "low",
             "move": "crane-up",
-            "az": -90,
+            "az": -60,
             "shift": [
               -1.4,
               0
@@ -409,8 +420,8 @@
                 -9.8,
                 4.2
               ],
-              "do": "wipe",
-              "face": "sweat"
+              "do": "shock",
+              "face": "squint"
             }
           ],
           "compare": "slide",
@@ -485,7 +496,7 @@
                 0.6
               ],
               "do": "point",
-              "face": "happy",
+              "face": "happy-open",
               "hold": "bubble-wand",
               "yaw": -70
             },
@@ -527,7 +538,7 @@
                 0.6
               ],
               "do": "drink",
-              "face": "happy",
+              "face": "happy-open",
               "hold": "bubble-wand",
               "yaw": -90
             }
@@ -566,12 +577,16 @@
       "hold": 1.0,
       "shots": [
         {
-          "see": "Low angle: tiny pink wand in Toby's big hand, he looks down at it, Pip giggling far below his elbow",
+          "see": "Low angle: tiny pink wand in Toby's big hand, he gapes at it in shock, Pip giggling far below his elbow",
           "cam": {
             "on": "toby",
             "size": "low",
             "move": "crane-up",
-            "az": -100
+            "az": -100,
+            "shift": [
+              1.4,
+              0
+            ]
           },
           "actors": [
             {
@@ -580,7 +595,7 @@
                 -9.2,
                 0.6
               ],
-              "do": "point",
+              "do": "look-hands",
               "face": "shock",
               "hold": "bubble-wand",
               "yaw": -90
@@ -605,7 +620,7 @@
           ]
         },
         {
-          "see": "Insert: one last bubble floats up the big tree to the bird house, the gold G glints on its roof, pop",
+          "see": "Insert: push up the big tree to the bird house, the gold G glints above its roof",
           "cam": {
             "on": "yard-birdhouse",
             "size": "prop",
@@ -615,8 +630,8 @@
           "letter": true,
           "sfx": [
             {
-              "kind": "pop",
-              "at": 1.2
+              "kind": "tink",
+              "at": 0.5
             },
             {
               "kind": "sparkle",
@@ -653,7 +668,7 @@
                 0.6
               ],
               "do": "laugh",
-              "face": "happy"
+              "face": "happy-open"
             },
             {
               "id": "pip",
@@ -669,7 +684,7 @@
           ],
           "sfx": [
             {
-              "kind": "chime",
+              "kind": "tink",
               "at": 0.3
             }
           ]
@@ -753,7 +768,7 @@
     {
       "beat": "next",
       "who": "toby",
-      "text": "A family photo? Keep your eyes open, *Toby*...",
+      "text": "Family photo... and Pip still has *bubbles*...",
       "hold": 0.6,
       "shots": [
         {
@@ -783,12 +798,16 @@
           ]
         },
         {
-          "see": "Extreme close on Toby's eyes, holding them wide open, frame shakes; cut to black, the chapter 11 card",
+          "see": "Mid two-shot: Toby stands stiff with his eyes held wide while Pip sneaks one more stream of bubbles at him from the lawn; cut to black, the chapter 11 card",
           "cam": {
             "on": "toby",
-            "size": "xclose",
-            "move": "shake",
-            "az": -88
+            "size": "mid",
+            "move": "push",
+            "az": -95,
+            "shift": [
+              1.8,
+              0
+            ]
           },
           "actors": [
             {
@@ -799,14 +818,29 @@
               ],
               "do": "stand",
               "face": "strain"
+            },
+            {
+              "id": "pip",
+              "at": [
+                -5.6,
+                0.2
+              ],
+              "do": "drink",
+              "face": "sly",
+              "hold": "bubble-wand",
+              "yaw": -110
             }
           ],
           "sfx": [
             {
-              "kind": "shake",
-              "at": 0.2
+              "kind": "whoosh",
+              "at": 0.3
             }
-          ]
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "pip"
+          }
         }
       ]
     }
@@ -814,7 +848,7 @@
   "thumbnails": [
     {
       "line": 2,
-      "text": "BUBBLE = +1 YEAR?!"
+      "text": "BUBBLE ON MY NOSE?!"
     },
     {
       "line": 8,

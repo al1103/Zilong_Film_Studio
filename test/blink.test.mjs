@@ -84,3 +84,38 @@ test('kit.notes: short description lines, checked like the script', () => {
   assert.ok(bad(['see https://example.com']).some((e) => /no links/.test(e)));
   assert.ok(bad(['Do not be stupid.']).some((e) => /not kid-safe/.test(e)));
 });
+
+test('letter places: a brief picks one of its set\'s places, the default (and its old place names) changes nothing', () => {
+  const places = blink.loadBible().letterPlaces;
+  for (const set of ['kitchen', 'living', 'bedroom', 'school', 'yard']) {
+    const keys = Object.keys(places[set]);
+    assert.ok(keys.length >= 3 && keys.length <= 4, `${set}: ${keys}`);
+    assert.equal(keys.filter((k) => places[set][k].default).length, 1, set);
+  }
+  const at = (place) => ({ ...structuredClone(brief), blink: { ...brief.blink, letter: { ...brief.blink.letter, place } } });
+  assert.deepEqual(blink.checkEpisode(at('fridge')), []);
+  assert.equal(blink.planTimeline(at('fridge')).letterPlace, 'fridge');
+  assert.equal(blink.planTimeline(at('cookie-jar')).letterPlace, 'jar');   // chapter 1 wrote the default this way
+  assert.equal(blink.planTimeline(at('counter-top')).letterPlace, 'jar');
+  assert.ok(blink.checkEpisode(at('clock')).some((e) => /not a letter place of the kitchen set/.test(e)));
+  assert.equal(blink.planTimeline(brief).letterPlace, 'jar');
+});
+
+test('new sounds and effects: sniff, tap, paper, balloon-pop by name; fx papers and burst', () => {
+  const names = blink.shotSfxNames();
+  for (const n of ['sniff', 'tap', 'paper', 'balloon-pop']) assert.ok(names.includes(n), n);
+  for (const k of ['papers', 'burst', 'feathers']) assert.ok(blink.FX_KINDS.includes(k), k);
+  const props = blink.loadBible().handProps;
+  for (const p of ['onion', 'onion-brown', 'balloon', 'tie']) assert.ok(props.includes(p), p);
+});
+
+test('series-check: Blink chapters are one serial story (no kind alternation), shared words still caught', async () => {
+  const { checkSeries } = await import('../tools/series-check.mjs');
+  const ch = (n) => JSON.parse(fs.readFileSync(`examples/blink/blink-ch${n}.json`, 'utf8'));
+  assert.deepEqual(checkSeries([ch(1), ch(2), ch(3), ch(4)]), []);
+  const copy = ch(2);
+  copy.lines[3].text = ch(1).lines.map((l) => l.text.replace(/\*/g, '')).join(' ').split(' ').slice(0, 12).join(' ');
+  assert.ok(checkSeries([ch(1), copy]).some((e) => /repeats 8\+ words/.test(e)));
+  const h = (name) => ({ name, series: { kind: 'curiosity' }, beats: [{ narration: name }] });
+  assert.ok(checkSeries([h('a'), h('b'), h('c')]).some((e) => /3 curiositys in a row/.test(e)));
+});

@@ -11,7 +11,7 @@ Usage:
 Per frame it prints: size, average brightness (luma 0-255), contrast (luma spread),
 blown highlights and crushed blacks (% of pixels), sharpness (variance of the
 Laplacian in the middle band, where the subject is), noise (Immerkaer sigma), JPEG
-or codec blockiness (8x8 seam ratio), and how much it differs from the frame before.
+or codec blockiness (8x8 seam ratio, robust to 2x/4x upscaled frames), and how much it differs from the frame before.
 Each frame gets a list of flags. A flag is a reason for the reviewer to look at that
 frame at full size, not a verdict: a calendar card is meant to be flat, a white
 flash is meant to be bright. The reviewer decides from the picture.
@@ -59,12 +59,28 @@ def noise_sigma(gray):
 
 
 def blockiness(gray):
+    """Edge energy on the 8 px codec grid against off the grid (1.0 = no grid).
+
+    Two references, and the frame scores the smaller ratio: every off-grid column (the original measure), and only
+    the off-grid columns in the same phase of a 2x and 4x pixel grid (column % 8 == 3). A frame scaled up 4x or 2x
+    (the Blink previews render at 480x270 or 960x540 and are drawn up to 1920x1080) puts more edge energy on
+    columns 3 and 7 of every 8 (4x) or on every odd column (2x). Column 7 is one of them, so against all off-grid
+    columns clean low-poly previews read as codec blocks (1.6-2.1, review 18/12). Column 3 shares that phase, so
+    the upscale cancels there, while real 8x8 codec blocks still stand out against it (mid-block columns are
+    smooth). So this only drops flags that a 2x or 4x upscale explains; other frames score as before or higher.
+    """
     g = gray.astype(np.float32)
     dx = np.abs(np.diff(g, axis=1))
     cols = np.arange(dx.shape[1])
     seam = dx[:, cols % 8 == 7].mean()
     off = dx[:, cols % 8 != 7].mean()
-    return float(seam / off) if off > 0.5 else 1.0
+    if off <= 0.5:
+        return 1.0
+    ratio = float(seam / off)
+    same = dx[:, cols % 8 == 3].mean()   # same phase as the seam on a 2x / 4x pixel grid
+    if same > 0.5:
+        ratio = min(ratio, float(seam / same))
+    return ratio
 
 
 def measure(path, size=None):
