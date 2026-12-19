@@ -1,0 +1,89 @@
+# Render blocky stories ("Ở thị trấn này..." and counter chapters) in Blender on GitHub's runners,
+# one job per brief, all in parallel. The repo is public, so standard runners cost nothing.
+# Only briefs whose look was approved render: the brief needs a committed approval file next to it,
+# <brief without .json>.approval.md, with the line "Kết luận: DUYỆT" (written by the video-approver agent).
+# The queue is render-queue/blocky.txt (one brief path per line, # for comments); pushing a change to it
+# starts a run, or run it by hand with a list of briefs. Each job uploads <name>-no-voice.mp4 + .srt + kit,
+# thumbnails, QA and policy reports as an artifact. No video ever goes into git.
+# See docs/town-stories.md ("Dựng trên GitHub").
+name: blocky render
+
+on:
+  workflow_dispatch:
+    inputs:
+      briefs:
+        description: Brief paths separated by spaces (empty = everything in render-queue/blocky.txt)
+        default: ''
+        required: false
+  push:
+    paths:
+      - render-queue/blocky.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blocky-render-${{ github.ref }}-${{ github.sha }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        env:
+          BRIEFS: ${{ inputs.briefs }}
+        run: |
+          MATRIX=$(node tools/blocky/queue.mjs matrix $BRIEFS)
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "count=$(node -e 'console.log(JSON.parse(process.argv[1]).include.length)' "$MATRIX")" >> "$GITHUB_OUTPUT"
+          echo "$MATRIX"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Blender and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends blender ffmpeg xvfb libegl1 libgl1-mesa-dri \
+            python3-numpy python3-pil > /dev/null
+          blender --version | head -1
+      - name: Render ${{ matrix.name }}
+        env:
+          LOOK_APPROVED: '1'
+          BLOCKY_JOBS: '4'
+        run: xvfb-run -a bash make-blocky.sh "${{ matrix.brief }}" "out/blocky/${{ matrix.name }}"
+      - name: Pack
+        if: always()
+        run: |
+          mkdir -p deliver
+          D=out/blocky/${{ matrix.name }}
+          if [ -d "$D" ]; then
+            find "$D" -maxdepth 1 -type f -exec cp {} deliver/ \;
+            [ -d "$D/thumbs" ] && cp -r "$D/thumbs" deliver/ || true
+            cp "$D"/.work/*.log deliver/ 2>/dev/null || true
+          fi
+          ls -la deliver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blocky-${{ matrix.name }}
+          path: deliver
+          retention-days: 30

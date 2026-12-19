@@ -9,6 +9,12 @@ Claude Code để đưa một game Roblox từ ý tưởng tới ra mắt (chủ
 
 Làm video Short kiểu Roblox và bộ cutscene cho Studio: [roblox-video.md](roblox-video.md).
 
+Truyện kiểu Roblox dựng bằng Blender (chủ repo 18/12 "setup cho roblox", "học roblox", "dùng blender để render chứ"),
+một bộ dựng chung `bash make-blocky.sh <brief>`:
+
+- [town-stories.md](town-stories.md): "Ở thị trấn này...", Short 9:16 60–100 s, một luật lạ, 7 nhịp, thị trấn Gạch Hồng.
+- [counter-stories.md](counter-stories.md): truyện có bộ đếm, 16:9 chia chương, một cơ chế + HUD + thiết bị + tỉ lệ, nhà Bin.
+
 ## Lấy về máy
 
 Submodule không tự tải khi clone repo. Chạy một lần:

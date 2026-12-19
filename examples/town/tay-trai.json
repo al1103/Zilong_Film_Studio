@@ -1,0 +1,1699 @@
+{
+  "name": "tay-trai",
+  "title": "Cả thị trấn NHẶT BẰNG TAY TRÁI, chỉ vì một cô bé",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "tay trái",
+    "lang": "vi"
+  },
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "TAY TRÁI THÔI",
+  "premise": "Ở Gạch Hồng làm rơi đồ ăn phải nhặt bằng tay trái, vì cả thị trấn giữ bí mật cho Na.",
+  "town": {
+    "rule": "Làm rơi đồ ăn thì phải nhặt bằng tay trái.",
+    "frame": "Quảng trường: một cậu bé làm rơi cây kem, cả quảng trường quay lại nhìn tay cậu; băng rôn CẢ PHỐ TAY TRÁI căng trước cây đa.",
+    "gags": [
+      "ông bán phở đeo găng đỏ ở tay trái cho khỏi quên",
+      "trường có tiết tập nhặt bánh bằng tay trái",
+      "thùng rác cả thị trấn đặt bên tay trái lối đi",
+      "bà Sáu ăn chè, tay trái luôn giơ sẵn chờ",
+      "băng rôn CẢ PHỐ TAY TRÁI căng giữa quảng trường",
+      "Na nhặt bằng tay trái khéo nhất phố"
+    ],
+    "exception": "Bi mới tới, theo thói quen nhặt bằng tay phải.",
+    "cost": "Ai nhặt bằng tay phải, cả thị trấn phải ăn bằng tay trái nguyên tuần.",
+    "reveal": "Sinh nhật năm tuổi, Na làm rơi bánh, nhặt bằng tay trái và bị bạn cười; hôm sau cả thị trấn chuyển sang tay trái để Na không thấy mình khác ai.",
+    "resolve": "Na tự làm rơi cây kem rồi nhặt bằng tay phải, điều bị cấm, và nói tay nào cũng được; cả thị trấn giơ hai tay lên reo.",
+    "seeds": [
+      {
+        "id": "na-kheo",
+        "plant": 6,
+        "pay": 27,
+        "what": "Na nhặt bằng tay trái khéo nhất phố"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 16,
+        "pay": 29,
+        "what": "bảng tin ghi NGÀY TAY TRÁI 12 THÁNG 5"
+      },
+      {
+        "id": "liec-na",
+        "plant": 17,
+        "pay": 30,
+        "what": "ai làm rơi gì mọi người lại liếc nhìn Na"
+      },
+      {
+        "id": "banh",
+        "plant": 16,
+        "pay": 26,
+        "what": "ngày 12 tháng 5 là sinh nhật Na, bánh hồng"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Bạn thuận tay nào? Nếu ở Gạch Hồng, bạn sẽ nhặt kem bằng tay gì?",
+    "sign": "TAY TRÁI",
+    "board": {
+      "head": "NGÀY TAY TRÁI",
+      "count": "12 THÁNG 5",
+      "reveal": "SINH NHẬT NA 5 TUỔI",
+      "tick": [
+        "12 THÁNG 5",
+        "12 THÁNG 5"
+      ],
+      "spin": {
+        "from": 1,
+        "to": 5,
+        "suffix": " TUỔI"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "kem",
+        "kind": "icecream",
+        "at": "shop",
+        "off": [
+          -1.0,
+          -6.1
+        ],
+        "z": 2.4,
+        "color": [
+          0.98,
+          0.55,
+          0.65
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "kem-2",
+        "kind": "icecream",
+        "at": "square",
+        "off": [
+          2.4,
+          -7.4
+        ],
+        "z": 2.4,
+        "color": [
+          0.55,
+          0.85,
+          0.65
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "thung-rac",
+        "kind": "bucket",
+        "at": "shop",
+        "off": [
+          -5.2,
+          -3.4
+        ],
+        "z": 1.1,
+        "color": [
+          0.25,
+          0.65,
+          0.35
+        ],
+        "scale": 1.6
+      },
+      {
+        "id": "banh-sn",
+        "kind": "cake",
+        "at": "square",
+        "off": [
+          -6.8,
+          -6.6
+        ],
+        "color": [
+          0.98,
+          0.72,
+          0.82
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "bang-ron",
+        "kind": "banner",
+        "at": "square",
+        "off": [
+          0,
+          -3.2
+        ],
+        "color": [
+          0.95,
+          0.35,
+          0.3
+        ],
+        "text": "CẢ PHỐ TAY TRÁI"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, làm rơi đồ ăn thì phải nhặt bằng *tay trái*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Quảng trường nắng: cậu bé áo trắng đứng trước băng rôn CẢ PHỐ TAY TRÁI, cây kem xanh rơi khỏi tay, đám đông phía sau quay lại nhìn",
+          "cam": {
+            "on": "be-kem",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "be-kem",
+              "extra": "boy",
+              "at": "square",
+              "off": [
+                2.2,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "square",
+            "box": [
+              -13,
+              -5.3,
+              13,
+              -4.0
+            ],
+            "do": "stand",
+            "look": "be-kem",
+            "face": "shock",
+            "seed": 1
+          },
+          "props": {
+            "show": [
+              "kem-2"
+            ],
+            "anim": {
+              "kem-2": "fall"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển dưới loa phường ghi TAY TRÁI, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở đeo *găng đỏ* ở tay trái, cho khỏi quên.",
+      "shots": [
+        {
+          "see": "Ông bán phở tạp dề trắng đứng cạnh xe phở, giơ tay vẫy chào, mặt tươi",
+          "cam": {
+            "on": "ong-pho",
+            "size": "mid",
+            "az": -84,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "ong-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -70,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Trường có hẳn một tiết *tập nhặt bánh* bằng tay trái.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao, nghiêng đầu suy nghĩ",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -104,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "think",
+            "face": "calm",
+            "seed": 43,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Thùng rác cả thị trấn đều đặt *bên tay trái*.",
+      "shots": [
+        {
+          "see": "Thùng rác xanh lá đặt bên trái lối đi trước tiệm tạp hoá, một bác nông dân đứng cạnh chỉ vào",
+          "cam": {
+            "on": "thung-rac",
+            "size": "close",
+            "az": -100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-nong",
+              "extra": "farmer",
+              "at": "shop",
+              "off": [
+                -3.4,
+                -4.6
+              ],
+              "yaw": -100,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bà Sáu ăn chè mà tay trái lúc nào cũng *giơ sẵn*.",
+      "shots": [
+        {
+          "see": "Bà Sáu tóc bạc ngồi ghế đá, một tay cầm cốc chè, tay kia giơ cao chờ",
+          "cam": {
+            "on": "sau",
+            "size": "mid",
+            "az": 80,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Còn Na nhà bên, nhặt bằng tay trái *khéo nhất* phố.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng giữa phố giơ cây kem hồng lên khoe, cười tươi",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "shop",
+              "off": [
+                -8,
+                -5
+              ],
+              "yaw": -80,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "na": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai lỡ nhặt bằng tay phải, cả phố phải ăn bằng *tay trái* nguyên tuần.",
+      "shots": [
+        {
+          "see": "Cận hai phễu loa phường rung, vòng sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -88,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Quán cà phê: khách đứng cầm ly uống, ly nghiêng, mặt khổ sở",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 70,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 5,
+            "place": "cafe",
+            "r": [
+              2.5,
+              5
+            ],
+            "do": "drink",
+            "look": "cam",
+            "face": "sweat",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Hôm đầu tiên tới, cô Tư cho tôi một *cây kem* dâu.",
+      "shots": [
+        {
+          "see": "Trước tiệm tạp hoá: cô Tư đội nón lá đưa cây kem hồng cho Bi đeo balo cam, cả hai cười",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -1.8,
+                -6.2
+              ],
+              "yaw": -60,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                0.6,
+                -5.4
+              ],
+              "yaw": -110,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi vừa cắn một miếng, kem *rơi bộp* xuống đất.",
+      "shots": [
+        {
+          "see": "Cận Bi trước tiệm, cây kem hồng rơi khỏi tay xuống đất, Bi há hốc",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -80,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -5.2
+              ],
+              "yaw": -80,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "kem"
+            ],
+            "anim": {
+              "kem": "fall"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi nhặt lên, bỏ vào thùng rác, *bằng tay phải*.",
+      "shots": [
+        {
+          "see": "Bi cầm cây kem bẩn bằng tay phải, đi về phía máy tới thùng rác xanh",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -1.0,
+                -7.0
+              ],
+              "to": [
+                -4.2,
+                -4.6
+              ],
+              "yaw": 143,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả phố *đứng khựng*. Loa phường bíp một tiếng.",
+      "shots": [
+        {
+          "see": "Người qua lại trước tiệm đứng khựng, quay sang nhìn Bi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -110,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -4.2,
+                -4.6
+              ],
+              "yaw": -110,
+              "do": "stand",
+              "face": "scared"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "shop",
+            "box": [
+              -16,
+              -2,
+              6,
+              3
+            ],
+            "do": "freeze",
+            "look": "bi",
+            "face": "shock",
+            "seed": 4
+          },
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm cầm loa chạy tới: tuần này, *tay trái*!",
+      "shots": [
+        {
+          "see": "Bác Lâm cầm loa chạy về phía máy, mặt nghiêm",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -8,
+                -1
+              ],
+              "to": [
+                -6.5,
+                -5
+              ],
+              "yaw": -68,
+              "do": "run",
+              "face": "angry"
+            }
+          ]
+        },
+        {
+          "see": "Cận bác Lâm hô vào loa cầm tay, máy rung",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": -70,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "shop",
+              "off": [
+                -6.5,
+                -5
+              ],
+              "yaw": -70,
+              "do": "shout",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả thị trấn *thở dài*.",
+      "shots": [
+        {
+          "see": "Toàn cảnh quảng trường: mọi người cúi đầu buồn thiu",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -120,
+            "move": "orbit-l"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              11,
+              17
+            ],
+            "do": "stand",
+            "look": "cam",
+            "face": "sad",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Tuần đó, tôi để ý thấy *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Bi đứng cạnh băng rôn CẢ PHỐ TAY TRÁI, gãi cằm suy nghĩ",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                3.8,
+                -6.4
+              ],
+              "yaw": -80,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Na ăn bằng tay trái mà *không rơi* một hạt.",
+      "shots": [
+        {
+          "see": "Quán cà phê: Na đứng uống nước rất gọn, mặt vui, khách xung quanh làm đổ",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "cafe",
+              "off": [
+                1.6,
+                3.4
+              ],
+              "yaw": 60,
+              "do": "drink",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 3,
+            "place": "cafe",
+            "r": [
+              4.5,
+              7
+            ],
+            "do": "shock",
+            "look": "na",
+            "face": "sweat",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin ghi: ngày tay trái, *mười hai tháng năm*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: tờ giấy ghi NGÀY TAY TRÁI, 12 THÁNG 5 (chưa nói là ngày gì)",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và hễ ai làm rơi gì, mọi người lại *liếc nhìn Na*.",
+      "shots": [
+        {
+          "see": "Na đứng giữa phố, mấy người xung quanh lén liếc nhìn Na, Na không để ý",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -4,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 7,
+            "place": "square",
+            "box": [
+              -13,
+              -5.3,
+              13,
+              -4.0
+            ],
+            "do": "stand",
+            "look": "na",
+            "face": "sly",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Ông bán phở chan nước bằng tay trái, *văng* khắp quầy.",
+      "shots": [
+        {
+          "see": "Ông bán phở đứng cạnh nồi phở, giật mình vì nước văng, mặt hoảng",
+          "cam": {
+            "on": "ong-pho",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "ong-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                -0.6,
+                -1.4
+              ],
+              "yaw": -60,
+              "do": "shock",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cô Tư bê giỏ cam tay trái, đổ *lăn khắp phố*.",
+      "shots": [
+        {
+          "see": "Cam, bắp cải, hộp mì lăn tung toé trên đường lát gạch, cô Tư đội nón lá đuổi theo",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -78,
+            "move": "orbit-r"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -2,
+                -6
+              ],
+              "yaw": -20,
+              "do": "run",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "spill": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bác Lâm ăn một bát cơm mất *hai tiếng*.",
+      "shots": [
+        {
+          "see": "Chiều cam: bác Lâm đứng ở quán cà phê, cầm bát, ngủ gật vì chờ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 50,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "cafe",
+              "off": [
+                2.6,
+                3.0
+              ],
+              "yaw": 50,
+              "do": "sleep-lean",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố nhìn tôi. Một cây kem, *cả tuần* khổ.",
+      "shots": [
+        {
+          "see": "Chiều tối, Bi đứng giữa phố trước tiệm, mọi người quay lại nhìn chằm chằm",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "shop",
+              "off": [
+                -6,
+                -8
+              ],
+              "yaw": -70,
+              "do": "stand",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 12,
+            "place": "shop",
+            "box": [
+              -18,
+              -2,
+              6,
+              3
+            ],
+            "do": "stand",
+            "look": "bi",
+            "face": "angry",
+            "seed": 8
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Chiều thứ Bảy, Na kéo tôi ra *gốc đa*.",
+      "shots": [
+        {
+          "see": "Chiều cam: Na kéo tay Bi đi qua quảng trường về phía cây đa, về phía máy",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                6,
+                -13
+              ],
+              "to": [
+                4.6,
+                -7.4
+              ],
+              "yaw": 104,
+              "do": "pull",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                7.4,
+                -14.4
+              ],
+              "to": [
+                6.0,
+                -8.8
+              ],
+              "yaw": 104,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na hỏi: cậu có biết *vì sao* có luật này?",
+      "shots": [
+        {
+          "see": "Cận Na dưới gốc đa, quay về phía máy, mặt tò mò",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                4.6,
+                -6.4
+              ],
+              "yaw": -60,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tôi lắc đầu. Hoá ra Na cũng *không biết*.",
+      "shots": [
+        {
+          "see": "Bi lắc đầu, Na nhún vai cười, hai đứa đứng dưới cây đa",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6.4,
+                -7.0
+              ],
+              "yaw": -80,
+              "do": "nod",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                4.6,
+                -6.4
+              ],
+              "yaw": -60,
+              "do": "laugh",
+              "face": "blush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác Lâm đứng sau lưng, nói nhỏ: *vì cháu* đấy, Na.",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng sau lưng Na, tay đặt lên vai Na, Na sững sờ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -50,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                3.6,
+                -5.0
+              ],
+              "yaw": -50,
+              "do": "hand-shoulder",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                4.6,
+                -6.4
+              ],
+              "yaw": -40,
+              "do": "stand",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Sinh nhật năm tuổi, Na làm *rơi miếng bánh*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng ánh vàng: cô bé áo hồng đứng cạnh bàn bánh sinh nhật hồng dưới gốc đa, mặt hoảng, các bạn đứng quanh",
+          "cam": {
+            "on": "be-na",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-na",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
+              "at": "square",
+              "off": [
+                -3.8,
+                -6.6
+              ],
+              "yaw": -80,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "square",
+            "box": [
+              -13,
+              -5.2,
+              2,
+              -4.0
+            ],
+            "do": "stand",
+            "look": "be-na",
+            "face": "calm",
+            "seed": 9,
+            "kids": true
+          },
+          "props": {
+            "show": [
+              "banh-sn"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na nhặt bằng tay trái. Mấy bạn *chỉ trỏ*, cười.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: mấy đứa trẻ chỉ tay vào cô bé áo hồng và cười",
+          "cam": {
+            "on": "be-na",
+            "size": "mid",
+            "az": -110,
+            "move": "orbit-r"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-na",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
+              "at": "square",
+              "off": [
+                -3.8,
+                -6.6
+              ],
+              "yaw": -110,
+              "do": "cover",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "square",
+            "box": [
+              -13,
+              -5.2,
+              2,
+              -4.0
+            ],
+            "do": "point",
+            "look": "be-na",
+            "face": "happy",
+            "seed": 9,
+            "kids": true
+          },
+          "props": {
+            "show": [
+              "banh-sn"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Na khóc *cả buổi* hôm đó.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: cận cô bé áo hồng khóc, tay dụi mắt",
+          "cam": {
+            "on": "be-na",
+            "size": "xclose",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-na",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
+              "at": "square",
+              "off": [
+                -3.8,
+                -6.6
+              ],
+              "yaw": -90,
+              "do": "cry",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Sáng hôm sau, *cả thị trấn* đổi sang tay trái.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: dòng đầu đổi thành SINH NHẬT NA 5 TUỔI, dưới là 12 THÁNG 5",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Hồi tưởng: cả quảng trường người lớn giơ cao tay trái, cô bé áo hồng đứng giữa ngẩng nhìn",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -90,
+            "move": "crane-up"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "be-na",
+              "extra": {
+                "shirt": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "pants": [
+                  0.2,
+                  0.55,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.07,
+                  0.05
+                ],
+                "item": [
+                  1.0,
+                  0.82,
+                  0.12
+                ],
+                "wear": [
+                  "hair",
+                  "raincoat"
+                ],
+                "kid": true
+              },
+              "at": "square",
+              "off": [
+                0,
+                -7.0
+              ],
+              "yaw": -90,
+              "do": "look-up",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              11.5,
+              17
+            ],
+            "do": "hold-high",
+            "look": "be-na",
+            "face": "happy",
+            "seed": 10
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Để Na không bao giờ thấy mình *khác ai*.",
+      "shots": [
+        {
+          "see": "Cận Na bây giờ, mắt rưng rưng, môi run",
+          "cam": {
+            "on": "na",
+            "size": "xclose",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                4.6,
+                -6.4
+              ],
+              "yaw": -60,
+              "do": "stand",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Na lau mắt, cầm cây kem, rồi *thả rơi*.",
+      "shots": [
+        {
+          "see": "Giữa quảng trường, Na giơ cây kem hồng, cả phố đứng quanh nhìn",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -1.6,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "hold-high",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 14,
+            "place": "square",
+            "box": [
+              -13,
+              -5.3,
+              13,
+              -4.0
+            ],
+            "do": "stand",
+            "look": "na",
+            "face": "shock",
+            "seed": 11
+          },
+          "props": {
+            "hold": {
+              "na": "kem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Rồi nhặt lên, *bằng tay phải*.",
+      "shots": [
+        {
+          "see": "Cận Na cầm cây kem bằng tay phải, giơ lên trước mặt mọi người, mặt cứng cỏi",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -1.6,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "na": "kem"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Na nói to: tay nào *cũng được*!",
+      "shots": [
+        {
+          "see": "Na hét to, tay giơ cao, băng rôn phía sau đổi chữ thành TAY NÀO CŨNG ĐƯỢC",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -1.6,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "text": {
+              "bang-ron": "TAY NÀO CŨNG ĐƯỢC"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Cả thị trấn giơ *hai tay* lên reo.",
+      "shots": [
+        {
+          "see": "Cả quảng trường giơ hai tay reo quanh Na, bác Lâm cười rưng rưng, băng rôn TAY NÀO CŨNG ĐƯỢC",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -100,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -1.6,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                2.6,
+                -6.6
+              ],
+              "yaw": -100,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12,
+              17
+            ],
+            "do": "hold-high",
+            "look": "na",
+            "face": "happy",
+            "seed": 12
+          },
+          "props": {
+            "text": {
+              "bang-ron": "TAY NÀO CŨNG ĐƯỢC"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, bấm tay nào *cũng được*.",
+      "shots": [
+        {
+          "see": "Na và Bi đứng trước băng rôn TAY NÀO CŨNG ĐƯỢC, mỗi đứa vẫy một tay khác nhau",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -1.6,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                1.4,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "text": {
+              "bang-ron": "TAY NÀO CŨNG ĐƯỢC"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, giờ nhặt bằng tay nào *cũng được*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Quảng trường nắng giống khung đầu: cậu bé áo trắng làm rơi cây kem xanh trước băng rôn TAY NÀO CŨNG ĐƯỢC, đám đông phía sau cười",
+          "cam": {
+            "on": "be-kem",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "be-kem",
+              "extra": "boy",
+              "at": "square",
+              "off": [
+                2.2,
+                -6.4
+              ],
+              "yaw": -90,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "square",
+            "box": [
+              -13,
+              -5.3,
+              13,
+              -4.0
+            ],
+            "do": "laugh",
+            "look": "be-kem",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "show": [
+              "kem-2"
+            ],
+            "anim": {
+              "kem-2": "fall"
+            },
+            "text": {
+              "bang-ron": "TAY NÀO CŨNG ĐƯỢC"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "TAY TRÁI THÔI"
+    },
+    {
+      "line": 10,
+      "text": "LỠ TAY PHẢI"
+    },
+    {
+      "line": 33,
+      "text": "TAY NÀO CŨNG ĐƯỢC"
+    }
+  ],
+  "different": "Người biết hết luật lại không biết luật này sinh ra vì mình; cú lật không phải lời hứa chờ ai mà là cả thị trấn đổi thói quen để một đứa trẻ khỏi thấy mình khác, và chính đứa trẻ ấy tự xoá luật."
+}

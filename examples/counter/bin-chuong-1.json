@@ -1,0 +1,738 @@
+{
+  "name": "bin-chuong-1",
+  "title": "Bin chỉ còn 14 cm vì hai chữ NHANH LÊN (chương 1)",
+  "genre": "story",
+  "format": "counter",
+  "look": "house3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "CÒN 14 CM?!",
+  "premise": "Mỗi lần bị giục nhanh lên, Bin bé đi một nửa, kể cả khi Bin tự giục mình; cả nhà thử nói \"từ từ thôi\".",
+  "counter": {
+    "open": 14,
+    "chapter": 1,
+    "chapterTitle": "Ai giục cũng tính",
+    "letter": {
+      "char": "B",
+      "place": "fridge"
+    },
+    "comment": "Sáng nay bạn bị giục nhanh lên mấy lần?"
+  },
+  "thumbnails": [
+    {
+      "line": 12,
+      "text": "TỰ GIỤC MÌNH?!"
+    },
+    {
+      "line": 1,
+      "text": "CÒN 14 CM?!"
+    },
+    {
+      "line": 17,
+      "text": "TỪ TỪ THÔI!"
+    }
+  ],
+  "lines": [
+    {
+      "beat": "mo",
+      "who": "bin",
+      "text": "Bảy giờ sáng. Cặp sách của tôi giờ to hơn *cả tôi*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Góc thấp trên mặt bàn: Bin tí hon áo hoodie xanh đứng cạnh cái cặp sách đỏ của chính mình, cặp cao gấp ba lần Bin",
+          "cam": {
+            "on": "bin",
+            "size": "low",
+            "az": -150,
+            "move": "drift",
+            "aimz": 2.95
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "top",
+              "yaw": -120,
+              "do": "stand",
+              "face": "sweat",
+              "off": [
+                0.35,
+                -0.95
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "mo",
+      "who": "meter",
+      "text": "Bíp! 14 xăng-ti-mét.",
+      "shots": [
+        {
+          "see": "Cận đồng hồ ở cổ tay trái Bin: màn hình hiện 14 CM, số đỏ nháy",
+          "cam": {
+            "on": "meter",
+            "size": "prop"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "mo",
+      "who": "bin",
+      "text": "Nhà tôi, ai giục *nhanh lên* là tôi bé đi một nửa.",
+      "shots": [
+        {
+          "see": "Cận mặt Bin tí hon đứng cạnh quai cặp sách, thở dài",
+          "cam": {
+            "on": "bin",
+            "size": "close",
+            "az": -110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "top",
+              "yaw": -110,
+              "do": "stand",
+              "face": "sad",
+              "off": [
+                0.35,
+                -0.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "tua",
+      "who": "bin",
+      "text": "Tua lại mười phút nhé.",
+      "shots": [
+        {
+          "see": "Toàn cảnh bếp buổi sáng, khung chớp vàng rồi tua lại: Bin cao bình thường ngồi ghế ăn sáng, mẹ ở bếp, cặp sách đỏ trên bàn, cửa sổ ra sân",
+          "cam": {
+            "on": "table",
+            "size": "wide",
+            "az": -95,
+            "move": "pull"
+          },
+          "set": 112,
+          "props": {
+            "rewind": true
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "chair",
+              "do": "sit",
+              "face": "happy"
+            },
+            {
+              "id": "me",
+              "at": "stove",
+              "off": [
+                0.8,
+                -1.2
+              ],
+              "yaw": 100,
+              "do": "stand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lan-1",
+      "who": "xeom",
+      "text": "Tin tin! Bin ơi, *nhanh lên*, xe đợi ngoài cổng!",
+      "shots": [
+        {
+          "see": "Bin đang ăn thì ngoài cửa sổ có tiếng còi xe máy, PỤP một đám mây trắng, Bin trên ghế còn một nửa",
+          "cam": {
+            "on": "bin",
+            "size": "mid",
+            "az": -25,
+            "move": "still"
+          },
+          "shrink": {
+            "to": 56,
+            "at": 0.5
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.05
+            }
+          ],
+          "actors": [
+            {
+              "id": "bin",
+              "at": "chair",
+              "do": "sit",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lan-1",
+      "who": "meter",
+      "text": "Bíp! 56 xăng-ti-mét.",
+      "shots": [
+        {
+          "see": "Cận đồng hồ: số chạy từ 112 xuống 56 CM",
+          "cam": {
+            "on": "meter",
+            "size": "prop"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lan-1",
+      "who": "bin",
+      "text": "Ơ... chân tôi không *chạm đất* nữa.",
+      "shots": [
+        {
+          "see": "Góc thấp ngang chân ghế: hai chân Bin đung đưa giữa không trung, sàn gạch bông xa tít",
+          "cam": {
+            "on": "bin",
+            "size": "low",
+            "az": -30,
+            "move": "crane-up"
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "chair",
+              "do": "sit",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lan-2",
+      "who": "me",
+      "text": "Bin, xỏ giày đi con, *nhanh lên*!",
+      "shots": [
+        {
+          "see": "Mẹ áo vàng ở bếp quay lại, tay chỉ ra cửa, chưa thấy Bin đã nhỏ",
+          "cam": {
+            "on": "me",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "me",
+              "at": "stove",
+              "off": [
+                0.8,
+                -1.2
+              ],
+              "yaw": -40,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Bin trên ghế, PỤP, còn bé hơn nữa, lọt thỏm giữa mặt ghế",
+          "cam": {
+            "on": "bin",
+            "size": "mid",
+            "az": -20,
+            "move": "still"
+          },
+          "shrink": {
+            "to": 28,
+            "at": 0.35
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "chair",
+              "do": "sit",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lan-2",
+      "who": "meter",
+      "text": "Bíp! 28 xăng-ti-mét.",
+      "shots": [
+        {
+          "see": "Cận đồng hồ: 28 CM",
+          "cam": {
+            "on": "meter",
+            "size": "prop"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lan-2",
+      "who": "bin",
+      "text": "Ghế nhà mình to như cái *sân bóng*!",
+      "shots": [
+        {
+          "see": "Góc thấp ngang mặt ghế: Bin 28 cm ngồi lọt thỏm giữa mặt ghế gỗ rộng mênh mông, lưng ghế như bức tường sau lưng",
+          "cam": {
+            "on": "bin",
+            "size": "low",
+            "az": -30,
+            "move": "crane-up"
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "chair",
+              "do": "sit",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lan-3",
+      "who": "bin",
+      "text": "Thôi, không đợi ai giục nữa. Tự đi!",
+      "shots": [
+        {
+          "see": "Bin đã trèo lên mặt bàn, đứng cạnh cặp sách, nắm tay quyết tâm",
+          "cam": {
+            "on": "bin",
+            "size": "mid",
+            "az": -110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "top",
+              "yaw": -110,
+              "do": "shout",
+              "face": "angry",
+              "off": [
+                -0.6,
+                -0.6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lan-3",
+      "who": "bin",
+      "text": "Bảy giờ mười rồi... *nhanh lên*, Bin!",
+      "shots": [
+        {
+          "see": "Bin nhìn đồng hồ cổ tay rồi tự nhủ, PỤP, Bin còn bé hơn cả quai cặp",
+          "cam": {
+            "on": "bin",
+            "size": "low",
+            "az": -150,
+            "move": "shake",
+            "aimz": 2.95
+          },
+          "shrink": {
+            "to": 14,
+            "at": 0.6
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "top",
+              "yaw": -120,
+              "do": "stand",
+              "face": "sweat",
+              "off": [
+                0.35,
+                -0.95
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lan-3",
+      "who": "meter",
+      "text": "Bíp! 14 xăng-ti-mét.",
+      "shots": [
+        {
+          "see": "Cận đồng hồ: 14 CM, số đỏ nháy",
+          "cam": {
+            "on": "meter",
+            "size": "prop"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lan-3",
+      "who": "bin",
+      "text": "Tự giục mình... *cũng tính* à?!",
+      "shots": [
+        {
+          "see": "Góc thấp trên bàn: Bin 14 cm đứng dưới cặp sách khổng lồ, quay ra máy quay, mặt hoảng",
+          "cam": {
+            "on": "bin",
+            "size": "low",
+            "az": -100,
+            "move": "crane-up",
+            "aimz": 2.95
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "top",
+              "yaw": -150,
+              "do": "stand",
+              "face": "shock",
+              "off": [
+                0.35,
+                -0.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "tim",
+      "who": "mit",
+      "text": "Mẹ ơi, anh Bin *tự giục* mình kìa!",
+      "shots": [
+        {
+          "see": "Mít váy cam chỏm tóc nơ xanh đứng cạnh bàn chỉ vào Bin tí hon, mặt ngây thơ",
+          "cam": {
+            "on": "mit",
+            "size": "mid",
+            "az": -80,
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "mit",
+              "at": "entry",
+              "off": [
+                -0.6,
+                0.2
+              ],
+              "yaw": -95,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "tim",
+      "who": "bo",
+      "text": "Mười bốn xăng-ti-mét... để bố *đo lại*.",
+      "shots": [
+        {
+          "see": "Bố áo sọc kính gọng vuông cúi sát mặt bàn, mắt tròn xoe nhìn Bin tí hon cạnh cặp sách",
+          "cam": {
+            "on": "bo",
+            "size": "close",
+            "az": -95,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bo",
+              "at": "table",
+              "off": [
+                -1.4,
+                3.1
+              ],
+              "yaw": -80,
+              "do": "chin",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "who": "mit",
+      "text": "Nhà mình đổi luật: chỉ được nói *từ từ thôi*!",
+      "shots": [
+        {
+          "see": "Mít viết TỪ TỪ THÔI! bằng bút xanh lên bảng tủ lạnh; trên cửa tủ có một nam châm chữ B màu vàng",
+          "cam": {
+            "on": "fridge",
+            "size": "mid",
+            "az": -105,
+            "move": "push"
+          },
+          "letter": true,
+          "props": {
+            "board": "write",
+            "boardText": "TỪ TỪ THÔI!",
+            "boardColor": [
+              0.1,
+              0.6,
+              0.25
+            ]
+          },
+          "actors": [
+            {
+              "id": "mit",
+              "at": "fridge",
+              "off": [
+                1.9,
+                -1.0
+              ],
+              "yaw": 150,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "who": "me",
+      "text": "Ai lỡ miệng thì *rửa bát* một tuần.",
+      "shots": [
+        {
+          "see": "Mẹ khoanh tay gật gù, chỉ vào chồng bát trên bàn",
+          "cam": {
+            "on": "me",
+            "size": "mid",
+            "az": -90,
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "me",
+              "at": "entry",
+              "off": [
+                -0.4,
+                0.6
+              ],
+              "yaw": -100,
+              "do": "point",
+              "face": "sly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "who": "bo",
+      "text": "Bố đồng ý. *Từ từ thôi*.",
+      "shots": [
+        {
+          "see": "Bố gật đầu, đeo lại kính",
+          "cam": {
+            "on": "bo",
+            "size": "mid",
+            "az": -100,
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "bo",
+              "at": "entry",
+              "yaw": -150,
+              "do": "nod",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "moc",
+      "who": "bin",
+      "text": "Còn bác xe ôm *ngoài cổng* thì sao?",
+      "shots": [
+        {
+          "see": "Cận Bin tí hon ngồi bệt cạnh cặp sách, nhìn ra cửa sổ",
+          "cam": {
+            "on": "bin",
+            "size": "close",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "top",
+              "yaw": -60,
+              "do": "sit",
+              "face": "sad",
+              "off": [
+                0.35,
+                -0.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "moc",
+      "who": "xeom",
+      "text": "Tin tin! Bin ơi, nhanh...",
+      "shots": [
+        {
+          "see": "Toàn cảnh: còi xe ngoài sân, Mít chạy ào ra cửa sổ, Bố Mẹ quay phắt lại",
+          "cam": {
+            "on": "table",
+            "size": "wide",
+            "az": -80,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.05
+            }
+          ],
+          "actors": [
+            {
+              "id": "mit",
+              "at": [
+                -1.0,
+                5.9
+              ],
+              "off": [
+                0,
+                -1.6
+              ],
+              "yaw": 90,
+              "do": "run",
+              "face": "shock"
+            },
+            {
+              "id": "me",
+              "at": "entry",
+              "off": [
+                -0.4,
+                0.6
+              ],
+              "yaw": 80,
+              "do": "shock",
+              "face": "shock"
+            },
+            {
+              "id": "bo",
+              "at": "stove",
+              "off": [
+                1.4,
+                -1.6
+              ],
+              "yaw": 60,
+              "do": "shock",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "moc",
+      "who": "mit",
+      "text": "Bác ơi, *từ từ thôi*!",
+      "shots": [
+        {
+          "see": "Mít đứng sát cửa sổ quay nghiêng, vẫy tay gọi ra sân",
+          "cam": {
+            "on": "mit",
+            "size": "mid",
+            "az": -110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "mit",
+              "at": [
+                -1.0,
+                5.9
+              ],
+              "off": [
+                0,
+                -1.2
+              ],
+              "yaw": -60,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "moc",
+      "who": "meter",
+      "text": "Bíp! 15 xăng-ti-mét?",
+      "shots": [
+        {
+          "see": "Cận đồng hồ: số 14 nhảy lên 15, màn hình xanh lại",
+          "cam": {
+            "on": "meter",
+            "size": "prop"
+          },
+          "set": 15
+        }
+      ]
+    },
+    {
+      "beat": "moc",
+      "who": "bin",
+      "text": "Khoan... từ từ làm tôi *cao lên*?",
+      "shots": [
+        {
+          "see": "Cận Bin tí hon nhìn đồng hồ rồi nhìn thẳng vào ống kính, nhướng mày",
+          "cam": {
+            "on": "bin",
+            "size": "close",
+            "az": -110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bin",
+              "at": "top",
+              "yaw": -110,
+              "do": "stand",
+              "face": "sly",
+              "off": [
+                0.35,
+                -0.75
+              ]
+            }
+          ]
+        }
+      ],
+      "hold": 0.5
+    }
+  ],
+  "different": "Cơ chế là lời giục 'nhanh lên' của buổi sáng đi học Việt Nam; lần giục đầu tiên từ người ngoài (còi xe ôm ngoài cổng), lần thứ ba là Bin tự giục mình; luật mới do em gái viết 'TỪ TỪ THÔI' bằng chữ xanh, không gạch chéo; kết bằng gợi ý từ từ làm Bin cao lại 1 cm. Nhà, bếp gạch bông, cặp sách làm thước tỉ lệ, dàn nhân vật đều tự viết."
+}

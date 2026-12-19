@@ -1,0 +1,1623 @@
+{
+ "name": "cuoi-ben-xe",
+ "title": "Ở đây CẤM CƯỜI TO ở bến xe buýt, cười là xe KHÔNG CHẠY",
+ "genre": "story",
+ "format": "town",
+ "look": "town3d",
+ "lang": "vi",
+ "series": {
+  "kind": "am-thanh",
+  "subject": "tiếng cười",
+  "lang": "vi"
+ },
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "hook": "CẤM CƯỜI TO",
+ "premise": "Ở thị trấn Gạch Hồng không ai được cười to ở bến xe buýt, vì bác tài bị cười lây: nghe ai cười là cười theo không dừng được, phải đỗ xe chờ cho an toàn.",
+ "town": {
+  "rule": "Cấm cười to ở bến xe buýt.",
+  "frame": "Cả bến xe buýt đứng xếp hàng, tay che miệng, mặt đỏ au vì nhịn cười, chiếc xe buýt xanh đỗ phía sau.",
+  "gags": [
+   "ai cũng mím môi, mặt đỏ như quả cà chua",
+   "xe chạy khuất cả bến mới phá lên cười",
+   "Na phồng má như con cá nóc",
+   "bác Lâm cầm loa mà chỉ dám nói suỵt",
+   "bà Sáu đi xin lỗi cái xe buýt",
+   "con gà đứng trên nóc xe ưỡn ngực như ông tướng"
+  ],
+  "exception": "Xe chạy khuất rồi thì cả bến được cười thoải mái.",
+  "cost": "Ai cười to ở bến, xe buýt sẽ giận, không chịu chạy.",
+  "reveal": "Bác tài bị cười lây, nghe ai cười là cười theo không dừng được, cười như thế không lái xe an toàn được nên phải đỗ chờ; cả thị trấn nhịn cười để bác lái đúng giờ, bác gạch mỗi tiếng cười bị nhịn vào sổ và ra khỏi cổng mới đỗ lại cười bù.",
+  "resolve": "Ngày cuối năm học không ai phải đi đâu, Bi cười to ở bến, điều bị cấm; cả bến cười theo, bác tài cười bù cả năm.",
+  "seeds": [
+   {
+    "id": "cuon-so",
+    "plant": 12,
+    "pay": 27,
+    "what": "bác tài luôn cầm cuốn sổ gạch gạch"
+   },
+   {
+    "id": "tieng-vong",
+    "plant": 13,
+    "pay": 28,
+    "what": "xe khuất rồi, từ xa vọng lại một tràng cười"
+   },
+   {
+    "id": "bang-tin",
+    "plant": 14,
+    "pay": 29,
+    "what": "bảng tin ghi tiếng cười để dành 1.247"
+   },
+   {
+    "id": "vai-rung",
+    "plant": 17,
+    "pay": 22,
+    "what": "bác tài gục mặt, vai rung rung"
+   }
+  ],
+  "tint": "warm",
+  "comment": "Điều gì làm bạn cười mãi không dừng được?",
+  "stools": false,
+  "sign": "CẤM CƯỜI TO",
+  "board": {
+   "head": "TIẾNG CƯỜI ĐỂ DÀNH",
+   "count": "1.247 TIẾNG",
+   "reveal": "DÀNH CHO BÁC TÀI",
+   "tick": [
+    "1.246 TIẾNG",
+    "1.247 TIẾNG"
+   ]
+  },
+  "things": [
+   {
+    "id": "so",
+    "kind": "book",
+    "at": "bus",
+    "off": [
+     -3.6,
+     2.2
+    ],
+    "scale": 1.2,
+    "hidden": true,
+    "color": [
+     0.9,
+     0.25,
+     0.2
+    ]
+   },
+   {
+    "id": "dien-thoai",
+    "kind": "phone",
+    "at": "bus",
+    "off": [
+     2,
+     2.4
+    ],
+    "hidden": true
+   },
+   {
+    "id": "ga",
+    "kind": "chicken",
+    "at": "bus",
+    "off": [
+     2,
+     -1.2
+    ],
+    "z": 6.8,
+    "scale": 1.4,
+    "hidden": true,
+    "yaw": 180
+   },
+   {
+    "id": "dong-ho",
+    "kind": "clock",
+    "at": "bus",
+    "off": [
+     -15,
+     2.5
+    ],
+    "scale": 1.6,
+    "yaw": -105
+   }
+  ]
+ },
+ "lines": [
+  {
+   "beat": "luat",
+   "text": "Ở thị trấn này, ở bến xe buýt, *cấm cười to*.",
+   "shots": [
+    {
+     "id": "hook",
+     "see": "Hàng người đứng chờ trước chiếc xe buýt xanh, ai cũng lấy tay che miệng, mặt đỏ au vì nhịn cười, quay về máy",
+     "cam": {
+      "on": [
+       46.5,
+       -14
+      ],
+      "size": "mid",
+      "az": 90,
+      "move": "push",
+      "h": 4.0,
+      "aimz": 3.5
+     },
+     "crowd": {
+      "n": 5,
+      "place": "bus",
+      "box": [
+       -3,
+       1.2,
+       3.5,
+       5
+      ],
+      "do": "cover",
+      "face": "blush",
+      "seed": 1
+     },
+     "sfx": [
+      {
+       "kind": "honk",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "id": "tun",
+     "see": "Cận Tun áo đỏ ở bến xe, quay về máy, hai tay bịt miệng, má đỏ bừng, mắt cười híp, sắp bật cười",
+     "cam": {
+      "on": "be-tun",
+      "size": "xclose",
+      "az": 90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "be-tun",
+       "extra": {
+        "shirt": [
+         0.9,
+         0.32,
+         0.3
+        ],
+        "pants": [
+         0.22,
+         0.25,
+         0.4
+        ],
+        "hair": [
+         0.08,
+         0.06,
+         0.05
+        ],
+        "wear": [
+         "hair"
+        ],
+        "kid": true
+       },
+       "at": "bus",
+       "off": [
+        1.5,
+        4.2
+       ],
+       "yaw": 90,
+       "do": "cover",
+       "face": "blush"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Ai cũng mím môi, mặt đỏ như *quả cà chua*.",
+   "shots": [
+    {
+     "see": "Cận cô Tư đội nón lá đứng ở bến xe, tay che miệng, má đỏ bừng, mắt cười híp lại",
+     "cam": {
+      "on": "co-tu",
+      "size": "close",
+      "az": 90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "bus",
+       "off": [
+        -2,
+        3.4
+       ],
+       "yaw": 90,
+       "do": "cover",
+       "face": "blush"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Chỉ khi xe chạy khuất, cả bến mới được *phá lên cười*.",
+   "shots": [
+    {
+     "see": "Bên lề đường gần bến, cô Tư và mấy người chờ xe ôm bụng cười ngặt nghẽo, quay về máy, phía sau là phố và quán cà phê",
+     "cam": {
+      "on": "co-tu",
+      "size": "mid",
+      "az": -8,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "bus",
+       "off": [
+        -8.5,
+        5
+       ],
+       "yaw": 0,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ],
+     "crowd": {
+      "n": 3,
+      "place": "bus",
+      "box": [
+       -14,
+       4,
+       -10,
+       7
+      ],
+      "do": "laugh",
+      "face": "happy",
+      "seed": 2
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Na nhịn giỏi nhất, phồng má như *con cá nóc*.",
+   "shots": [
+    {
+     "see": "Cận Na áo mưa vàng đứng ở bến xe, quay về máy, hai má phồng, tay che miệng, mặt đỏ",
+     "cam": {
+      "on": "na",
+      "size": "close",
+      "az": 90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "na",
+       "at": "bus",
+       "off": [
+        0.5,
+        3.6
+       ],
+       "yaw": 90,
+       "do": "cover",
+       "face": "blush"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Bác Lâm cầm loa, mà chỉ dám nói: *suỵt*.",
+   "shots": [
+    {
+     "see": "Bác Lâm tóc bạc đứng ở bến xe, quay về máy, giơ loa lên ngang mặt, mặt nghiêm",
+     "cam": {
+      "on": "bac-lam",
+      "size": "close",
+      "az": 120,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bac-lam",
+       "at": "bus",
+       "off": [
+        3.5,
+        3.8
+       ],
+       "yaw": 100,
+       "do": "shout",
+       "face": "sly"
+      }
+     ],
+     "sfx": [
+      {
+       "kind": "shaker",
+       "at": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "canh-bao",
+   "text": "Người lớn dặn bọn trẻ: ai cười to ở bến, xe buýt sẽ *giận*, không chịu chạy.",
+   "shots": [
+    {
+     "see": "Bà Sáu tóc bạc đứng trước ghế đá, quay về máy, giơ ngón tay kể chuyện; ba đứa trẻ đứng sát bên tròn mắt nghe",
+     "cam": {
+      "on": "sau",
+      "size": "mid",
+      "az": 100,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "bench",
+       "off": [
+        0,
+        1.8
+       ],
+       "yaw": 100,
+       "do": "point",
+       "face": "sly"
+      }
+     ],
+     "crowd": {
+      "n": 3,
+      "place": "bench",
+      "box": [
+       1.2,
+       0.4,
+       4.2,
+       3.0
+      ],
+      "do": "stand",
+      "look": "sau",
+      "face": "shock",
+      "seed": 3,
+      "kids": true
+     }
+    },
+    {
+     "see": "Cận ba đứa trẻ đứng cạnh ghế đá, quay về máy, tròn mắt, miệng há hốc vì sợ",
+     "cam": {
+      "on": [
+       -41.3,
+       -11.3
+      ],
+      "size": "close",
+      "az": 110,
+      "move": "push"
+     },
+     "crowd": {
+      "n": 3,
+      "place": "bench",
+      "box": [
+       1.2,
+       0.4,
+       4.2,
+       3.0
+      ],
+      "do": "stand",
+      "face": "shock",
+      "seed": 3,
+      "kids": true
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Ngày đầu đi học, tôi đứng chờ xe giữa *cả bến*.",
+   "shots": [
+    {
+     "see": "Bi đeo balo cam đứng hàng đầu giữa những người chờ xe, quay về máy, cười tươi; xe buýt xanh đỗ ngay sau",
+     "cam": {
+      "on": [
+       42.5,
+       -13.5
+      ],
+      "size": "mid",
+      "az": 90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -3.5,
+        3.4
+       ],
+       "yaw": 90,
+       "do": "stand",
+       "face": "happy"
+      }
+     ],
+     "crowd": {
+      "n": 5,
+      "place": "bus",
+      "box": [
+       -8,
+       1.6,
+       1,
+       3.2
+      ],
+      "do": "cover",
+      "face": "calm",
+      "seed": 4
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Một con gà nhảy lên nóc xe, ưỡn ngực như *ông tướng*.",
+   "shots": [
+    {
+     "see": "Một con gà trắng mào đỏ đứng trên nóc xe buýt xanh, quay mặt về máy, ưỡn ngực, trời xanh phía sau",
+     "cam": {
+      "on": "ga",
+      "size": "close",
+      "az": 90,
+      "move": "push",
+      "h": 6.5,
+      "aimz": 7.2
+     },
+     "props": {
+      "show": [
+       "ga"
+      ],
+      "anim": {
+       "ga": "bob"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "squeak",
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Tôi phì cười. Rồi cười *rất to*.",
+   "shots": [
+    {
+     "see": "Cận Bi ở bến xe, quay về máy, ôm bụng cười to, mắt nhắm tít",
+     "cam": {
+      "on": "bi",
+      "size": "close",
+      "az": 90,
+      "move": "shake"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -3.5,
+        3.6
+       ],
+       "yaw": 90,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Cả bến quay lại nhìn. Xe buýt *đứng im*.",
+   "shots": [
+    {
+     "see": "Bi đứng trước hàng người chờ xe, quay về máy, đỏ mặt; mấy người phía sau khựng lại, quay đầu nhìn Bi; xe buýt xanh đứng im",
+     "cam": {
+      "on": [
+       42.5,
+       -12.5
+      ],
+      "size": "mid",
+      "az": 100,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -3.5,
+        4.6
+       ],
+       "yaw": 100,
+       "do": "freeze",
+       "face": "blush"
+      }
+     ],
+     "crowd": {
+      "n": 4,
+      "place": "bus",
+      "box": [
+       -7,
+       1.6,
+       0,
+       3.2
+      ],
+      "do": "freeze",
+      "look": "bi",
+      "face": "shock",
+      "seed": 5
+     },
+     "props": {
+      "show": [
+       "ga"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Hôm đó, cả xe tới trường *muộn nửa tiếng*.",
+   "shots": [
+    {
+     "see": "Bi đứng trước cổng trường, quay về máy, gãi đầu ngượng; phía sau là lớp học mở cửa",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": -90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "school",
+       "off": [
+        0,
+        -1
+       ],
+       "yaw": -90,
+       "do": "think",
+       "face": "blush"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Rồi tôi để ý: bác tài luôn cầm cuốn sổ, *gạch gạch* gì đó.",
+   "shots": [
+    {
+     "see": "Bác tài đội mũ lưỡi trai, áo xanh, đứng cạnh đầu xe buýt, quay về máy, tay phải cầm cuốn sổ đỏ nhỏ, mặt tủm tỉm",
+     "cam": {
+      "on": "bac-tai",
+      "size": "close",
+      "az": 90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.2,
+        2.3
+       ],
+       "yaw": 90,
+       "do": "hold",
+       "face": "sly"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bac-tai": "so"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Xe khuất rồi, từ xa vọng lại một tràng *cười rất to*.",
+   "shots": [
+    {
+     "see": "Con đường đất vắng ngoài cổng thị trấn chạy về phía đồi xanh, gió thổi qua, không một bóng người",
+     "cam": {
+      "on": [
+       86,
+       0
+      ],
+      "size": "mid",
+      "az": 180,
+      "move": "push"
+     },
+     "sfx": [
+      {
+       "kind": "whoosh",
+       "at": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Bảng tin ghi: tiếng cười *để dành*, một nghìn hai trăm bốn mươi bảy.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng: dòng đầu ghi TIẾNG CƯỜI ĐỂ DÀNH, số đỏ 1.246 TIẾNG đổi thành 1.247 TIẾNG",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push",
+      "h": 5.2,
+      "aimz": 3.3
+     },
+     "props": {
+      "calendar_tick": true
+     },
+     "sfx": [
+      {
+       "kind": "tick",
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Thứ Sáu, bà Sáu đọc tin cháu gửi, cười *khanh khách*.",
+   "shots": [
+    {
+     "see": "Bà Sáu tóc bạc đứng ở bến xe, quay về máy, cầm điện thoại, ngửa cổ cười to",
+     "cam": {
+      "on": "sau",
+      "size": "close",
+      "az": 90,
+      "move": "shake"
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "bus",
+       "off": [
+        1.8,
+        3.2
+       ],
+       "yaw": 90,
+       "do": "phone",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "sau": "dien-thoai"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Xe buýt đứng im re, suốt *cả tiếng đồng hồ*.",
+   "shots": [
+    {
+     "see": "Cận chiếc đồng hồ trên cột ở bến xe, mặt đồng hồ quay về máy, kim quay vùn vụt, xe buýt xanh đứng im mờ phía sau",
+     "cam": {
+      "on": "dong-ho",
+      "size": "close",
+      "az": 165,
+      "move": "push",
+      "h": 10.5,
+      "aimz": 10
+     },
+     "props": {
+      "anim": {
+       "dong-ho": "spin"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "tick",
+       "at": 0.2
+      },
+      {
+       "kind": "tick",
+       "at": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Bác tài cúi gập người, tay che mặt, *vai rung rung*.",
+   "shots": [
+    {
+     "see": "Bác tài đứng cạnh đầu xe buýt, cúi người, hai tay che mặt, vai run run",
+     "cam": {
+      "on": "bac-tai",
+      "size": "close",
+      "az": 90,
+      "move": "shake"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.2,
+        2.3
+       ],
+       "yaw": 90,
+       "do": "cover",
+       "face": "sweat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Bọn trẻ tưởng cái xe *giận thật* rồi.",
+   "shots": [
+    {
+     "see": "Mấy đứa trẻ đứng trước đầu xe buýt, nhìn chiếc xe, mặt lo lắng, nghiêng ba phần tư về máy",
+     "cam": {
+      "on": [
+       36,
+       -10.5
+      ],
+      "size": "close",
+      "az": 30,
+      "move": "drift"
+     },
+     "crowd": {
+      "n": 4,
+      "place": "bus",
+      "box": [
+       -12,
+       -1.5,
+       -8,
+       1.5
+      ],
+      "do": "stand",
+      "look": "bus",
+      "face": "sweat",
+      "seed": 7,
+      "kids": true
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Bà Sáu ra tận đầu xe, *cúi đầu* xin lỗi rối rít.",
+   "shots": [
+    {
+     "see": "Bà Sáu đứng ở góc đầu xe buýt xanh, cúi gập người xin lỗi cái xe, mặt áy náy, nghiêng ba phần tư về máy",
+     "cam": {
+      "on": "sau",
+      "size": "close",
+      "az": 10,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "bus",
+       "off": [
+        -8,
+        1.7
+       ],
+       "yaw": -30,
+       "do": "bow",
+       "face": "sad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Hôm sau, tôi ra bến sớm, đứng *ngay cạnh* bác tài.",
+   "shots": [
+    {
+     "see": "Bi và bác tài đứng cạnh đầu xe buýt, cùng quay về máy; bác tài cầm cuốn sổ đỏ",
+     "cam": {
+      "on": [
+       39.6,
+       -12.5
+      ],
+      "size": "mid",
+      "az": 90,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -7.4,
+        3.0
+       ],
+       "yaw": 95,
+       "do": "stand",
+       "face": "calm"
+      },
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 85,
+       "do": "hold",
+       "face": "calm"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bac-tai": "so"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Tôi hỏi về cuốn sổ. Bác chưa kịp đáp, đã *phì cười*.",
+   "shots": [
+    {
+     "see": "Cận bác tài đội mũ, nghiêng ba phần tư về máy, bật cười, cuốn sổ đỏ trên tay",
+     "cam": {
+      "on": "bac-tai",
+      "size": "close",
+      "az": 40,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 55,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bac-tai": "so"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Rồi bác cười mãi, *không dừng được*, vai rung rung.",
+   "shots": [
+    {
+     "see": "Bác tài ôm bụng cười, nước mắt chảy, Bi đứng cạnh tròn mắt nhìn, cả hai quay về máy",
+     "cam": {
+      "on": [
+       41.5,
+       -12.5
+      ],
+      "size": "mid",
+      "az": 60,
+      "move": "orbit-l"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 75,
+       "do": "laugh",
+       "face": "cry"
+      },
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -1.6,
+        3.4
+       ],
+       "yaw": 75,
+       "do": "shock",
+       "face": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Bác bị *cười lây*: nghe ai cười, bác cười theo mãi.",
+   "shots": [
+    {
+     "see": "Cận bác tài lau nước mắt, quay về máy, cười ngượng",
+     "cam": {
+      "on": "bac-tai",
+      "size": "close",
+      "az": 80,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 80,
+       "do": "wipe",
+       "face": "blush"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Cười như thế, thì không lái xe *an toàn* được.",
+   "shots": [
+    {
+     "see": "Nhìn từ dưới lên, bác tài đứng nghiêm cạnh xe buýt, nghiêng về máy, giơ ngón tay lên, mặt nghiêm túc",
+     "cam": {
+      "on": "bac-tai",
+      "size": "low",
+      "az": 60,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 70,
+       "do": "point",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Nên ai cười, bác phải *đỗ xe*, chờ cười xong mới chạy.",
+   "shots": [
+    {
+     "see": "Chiếc xe buýt xanh đỗ im ở bến, bác tài đứng trước đầu xe, nghiêng về máy, cười ngặt nghẽo một mình",
+     "cam": {
+      "on": "bac-tai",
+      "size": "mid",
+      "az": 30,
+      "move": "drift"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 40,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Người lớn biết, nên bảo trẻ là xe giận, để bác *lái đúng giờ*.",
+   "shots": [
+    {
+     "see": "Mấy người chờ xe tay che miệng, mặt đỏ vì nhịn cười, quay về máy; bác tài đứng ở đầu xe giơ tay vẫy",
+     "cam": {
+      "on": [
+       43.5,
+       -13
+      ],
+      "size": "mid",
+      "az": 85,
+      "move": "orbit-r"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5,
+        1.8
+       ],
+       "yaw": 85,
+       "do": "wave",
+       "face": "happy"
+      }
+     ],
+     "crowd": {
+      "n": 3,
+      "place": "bus",
+      "box": [
+       -1.5,
+       2.4,
+       1.5,
+       4.2
+      ],
+      "do": "cover",
+      "face": "blush",
+      "seed": 8
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Mỗi tiếng cười bị nhịn, bác *gạch một vạch* vào sổ.",
+   "shots": [
+    {
+     "see": "Cận cuốn sổ đỏ trên tay bác tài, phía trên là mặt bác quay về máy, mỉm cười hiền",
+     "cam": {
+      "on": [
+       41.6,
+       -8.1
+      ],
+      "size": "xclose",
+      "az": 32,
+      "move": "push",
+      "h": 4.3,
+      "aimz": 4.1
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 70,
+       "do": "hold",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bac-tai": "so"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Ra khỏi cổng, bác đỗ lại, cười *bù* hết một lượt.",
+   "shots": [
+    {
+     "see": "Ngoài cổng thị trấn, bác tài đứng bên con đường đất, quay về máy, ôm bụng cười thật to",
+     "cam": {
+      "on": "bac-tai",
+      "size": "mid",
+      "az": 180,
+      "move": "shake"
+     },
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "outside",
+       "off": [
+        0,
+        2
+       ],
+       "yaw": 180,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Số trên bảng tin, là tiếng cười cả thị trấn *để dành cho bác*.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng: dòng đầu đổi thành DÀNH CHO BÁC TÀI, số đỏ 1.247 TIẾNG",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push",
+      "h": 5.2,
+      "aimz": 3.3
+     },
+     "props": {
+      "board_reveal": true
+     },
+     "sfx": [
+      {
+       "kind": "whoosh",
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Ngày cuối năm học, không ai còn *phải đi đâu*.",
+   "shots": [
+    {
+     "see": "Bến xe buổi chiều nắng vàng, xe buýt xanh đỗ im, mọi người đứng chờ thong thả, quay về máy",
+     "cam": {
+      "on": "bus",
+      "size": "mid",
+      "az": 90,
+      "move": "pull"
+     },
+     "light": "dusk",
+     "crowd": {
+      "n": 6,
+      "place": "bus",
+      "box": [
+       -8.5,
+       2.8,
+       3.5,
+       6.5
+      ],
+      "do": "stand",
+      "face": "happy",
+      "seed": 9
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Tôi đứng giữa bến, và *cười thật to*.",
+   "shots": [
+    {
+     "see": "Nắng chiều, cận Bi đứng giữa bến xe, quay về máy, ngửa cổ cười thật to",
+     "cam": {
+      "on": "bi",
+      "size": "close",
+      "az": 90,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -2,
+        3.8
+       ],
+       "yaw": 90,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Điều bị cấm đấy. Nhưng Na cười theo, rồi *cả bến* cười theo.",
+   "shots": [
+    {
+     "see": "Nắng chiều, Na và Bi ôm bụng cười, mọi người quanh bến cũng ngửa cổ cười theo, máy vòng quanh",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 90,
+      "move": "orbit-l"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -2,
+        3.8
+       ],
+       "yaw": 90,
+       "do": "laugh",
+       "face": "happy"
+      },
+      {
+       "id": "na",
+       "at": "bus",
+       "off": [
+        -0.4,
+        4
+       ],
+       "yaw": 95,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ],
+     "crowd": {
+      "n": 6,
+      "place": "bus",
+      "box": [
+       1.5,
+       3,
+       5,
+       6.5
+      ],
+      "do": "laugh",
+      "face": "happy",
+      "seed": 10
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Bác tài cười bù cả năm, *cười tới chiều tối*.",
+   "shots": [
+    {
+     "see": "Nắng chiều, bác tài đứng ở đầu xe buýt, ôm bụng cười, nước mắt chảy, cạnh là Bi và Na cùng cười, quay về máy",
+     "cam": {
+      "on": "bac-tai",
+      "size": "mid",
+      "az": 90,
+      "move": "shake"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bac-tai",
+       "extra": {
+        "shirt": [
+         0.2,
+         0.45,
+         0.82
+        ],
+        "pants": [
+         0.15,
+         0.18,
+         0.3
+        ],
+        "hair": [
+         0.1,
+         0.08,
+         0.06
+        ],
+        "wear": [
+         "cap"
+        ]
+       },
+       "at": "bus",
+       "off": [
+        -5.4,
+        2.3
+       ],
+       "yaw": 90,
+       "do": "laugh",
+       "face": "cry"
+      },
+      {
+       "id": "bi",
+       "at": "bus",
+       "off": [
+        -3.6,
+        2.8
+       ],
+       "yaw": 95,
+       "do": "laugh",
+       "face": "happy"
+      },
+      {
+       "id": "na",
+       "at": "bus",
+       "off": [
+        -2,
+        3
+       ],
+       "yaw": 95,
+       "do": "laugh",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Ở thị trấn này, có một ngày bến xe *cười to nhất*.",
+   "shots": [
+    {
+     "id": "loop",
+     "see": "Giống khung đầu: hàng người đứng trước chiếc xe buýt xanh, nhưng không ai che miệng, ai cũng ngửa cổ cười to, nắng chiều vàng",
+     "cam": {
+      "on": "bus",
+      "size": "mid",
+      "az": 90,
+      "move": "push"
+     },
+     "light": "dusk",
+     "crowd": {
+      "n": 6,
+      "place": "bus",
+      "box": [
+       -8.5,
+       2.8,
+       3.5,
+       6.5
+      ],
+      "do": "laugh",
+      "face": "happy",
+      "seed": 1
+     }
+    }
+   ]
+  }
+ ],
+ "thumbnails": [
+  {
+   "line": 1,
+   "text": "CẤM CƯỜI TO"
+  },
+  {
+   "line": 10,
+   "text": "XE ĐỨNG IM?"
+  },
+  {
+   "line": 31,
+   "text": "CƯỜI THẬT TO"
+  }
+ ],
+ "different": "Cả thị trấn nhịn cười không phải vì sợ xe giận mà vì thương một bác tài bị cười lây; cái kết là một ngày được cười bù."
+}

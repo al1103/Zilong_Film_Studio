@@ -1,0 +1,1643 @@
+{
+ "name": "cau-giat-lui",
+ "title": "Qua cầu phải ĐI GIẬT LÙI, ai đi thẳng là chuông reo",
+ "genre": "story",
+ "format": "town",
+ "look": "town3d",
+ "lang": "vi",
+ "series": {
+  "kind": "di-lai",
+  "subject": "cầu gỗ",
+  "lang": "vi"
+ },
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "hook": "ĐI GIẬT LÙI",
+ "premise": "Ở thị trấn Gạch Hồng ai qua cầu gỗ cũng phải đi giật lùi, vì trên xà cổng cầu có bốn tổ én: én mẹ thấy mặt người đi tới là giật mình bỏ tổ, còn đi lùi thì én chỉ thấy lưng.",
+ "town": {
+  "rule": "Qua cầu phải đi giật lùi.",
+  "frame": "Ba người nối đuôi nhau đi giật lùi qua cổng CẦU GỖ, mặt quay về phía thị trấn, biển ĐI GIẬT LÙI ở đầu cầu.",
+  "gags": [
+   "chú đưa thư đi lùi vừa đi vừa đọc địa chỉ",
+   "con chó Mực cũng đi lùi theo bà Sáu",
+   "hai người gặp giữa cầu thì chạm lưng cúi chào",
+   "ông bán phở lỡ đi thẳng xong về nhà cũng đi lùi",
+   "bác Lâm đứng đầu cầu hô lùi lùi lùi qua loa",
+   "học sinh xếp hàng đi lùi tới trường"
+  ],
+  "exception": "Chỉ ban đêm, khi én đã ngủ, cô Tư mới đi thẳng qua cầu để ngắm tổ.",
+  "cost": "Ai đi thẳng qua cầu, chuông đầu cầu sẽ reo và cả thị trấn kéo ra đứng yên nhìn lên cổng cầu.",
+  "reveal": "Trên xà cổng cầu có bốn tổ én với mười hai quả trứng. Én mẹ thấy mặt người đi tới là giật mình bay khỏi tổ, nên cả thị trấn đi lùi cho én chỉ thấy lưng. Cô Tư trông tổ, đếm trứng mỗi sáng; chuông reo là để cả thị trấn ra đứng yên chờ én mẹ về.",
+  "resolve": "Sáng én con đủ lông, Bi cùng cô Tư và Na đi thẳng qua cầu, điều bị cấm; chuông reo, cả thị trấn ra nhìn đàn én con bay theo mẹ, và bảng tin nhảy lên mười hai con én bay.",
+  "seeds": [
+   {
+    "id": "nham-mat",
+    "plant": 13,
+    "pay": 27,
+    "what": "cô Tư đi lùi chậm nhất, mắt nhắm, tai nghiêng lên"
+   },
+   {
+    "id": "bang-tin",
+    "plant": 14,
+    "pay": 25,
+    "what": "bảng tin ghi một con số: 12 quả, không nói quả gì"
+   },
+   {
+    "id": "nguoc-len",
+    "plant": 15,
+    "pay": 26,
+    "what": "hễ chuông reo, cả thị trấn đứng im ngước nhìn cổng cầu"
+   }
+  ],
+  "tint": "warm",
+  "comment": "Ở chỗ bạn có con vật nào mọi người cùng nhau giữ cho nó yên?",
+  "stools": false,
+  "sign": "QUA CẦU ĐI LÙI",
+  "board": {
+   "head": "TỔ TRÊN CỔNG CẦU",
+   "count": "12 QUẢ",
+   "reveal": "TRỨNG ÉN",
+   "tick": [
+    "12 QUẢ",
+    "12 QUẢ"
+   ],
+   "spin": {
+    "from": 0,
+    "to": 12,
+    "suffix": " ÉN BAY"
+   }
+  },
+  "things": [
+   {
+    "id": "cau-a",
+    "kind": "banner",
+    "at": "outside",
+    "off": [
+     6,
+     0
+    ],
+    "yaw": -90,
+    "scale": 2.2,
+    "text": "CẦU GỖ",
+    "color": [
+     0.62,
+     0.42,
+     0.25
+    ],
+    "textColor": [
+     0.99,
+     0.95,
+     0.8
+    ]
+   },
+   {
+    "id": "cau-b",
+    "kind": "banner",
+    "at": "outside",
+    "off": [
+     14,
+     0
+    ],
+    "yaw": -90,
+    "scale": 2.2,
+    "text": "CẦU GỖ",
+    "color": [
+     0.62,
+     0.42,
+     0.25
+    ],
+    "textColor": [
+     0.99,
+     0.95,
+     0.8
+    ]
+   },
+   {
+    "id": "bien",
+    "kind": "signpost",
+    "at": "outside",
+    "off": [
+     4,
+     -5
+    ],
+    "yaw": -90,
+    "text": "ĐI GIẬT LÙI"
+   },
+   {
+    "id": "chuong",
+    "kind": "bell",
+    "at": "outside",
+    "off": [
+     4.5,
+     4.6
+    ],
+    "yaw": -90,
+    "scale": 0.7,
+    "color": [
+     0.9,
+     0.7,
+     0.22
+    ]
+   },
+   {
+    "id": "cho",
+    "kind": "dog",
+    "at": "outside",
+    "off": [
+     5.5,
+     2.8
+    ],
+    "yaw": -90,
+    "hidden": true,
+    "color": [
+     0.15,
+     0.13,
+     0.12
+    ],
+    "scale": 1.4
+   },
+   {
+    "id": "to-1",
+    "kind": "pile",
+    "at": "outside",
+    "off": [
+     5.6,
+     -1.6
+    ],
+    "z": 6.2,
+    "scale": 0.5,
+    "color": [
+     0.45,
+     0.33,
+     0.2
+    ]
+   },
+   {
+    "id": "to-2",
+    "kind": "pile",
+    "at": "outside",
+    "off": [
+     5.6,
+     1.6
+    ],
+    "z": 6.2,
+    "scale": 0.5,
+    "color": [
+     0.45,
+     0.33,
+     0.2
+    ]
+   },
+   {
+    "id": "en-me",
+    "kind": "chicken",
+    "at": "outside",
+    "off": [
+     5.55,
+     0
+    ],
+    "z": 6.35,
+    "scale": 0.42,
+    "yaw": 90,
+    "color": [
+     0.12,
+     0.14,
+     0.32
+    ],
+    "color2": [
+     0.1,
+     0.12,
+     0.28
+    ]
+   },
+   {
+    "id": "en-con-1",
+    "kind": "chicken",
+    "at": "outside",
+    "off": [
+     5.55,
+     -1.6
+    ],
+    "z": 6.45,
+    "scale": 0.3,
+    "yaw": 90,
+    "hidden": true,
+    "color": [
+     0.16,
+     0.18,
+     0.38
+    ],
+    "color2": [
+     0.1,
+     0.12,
+     0.28
+    ]
+   },
+   {
+    "id": "en-con-2",
+    "kind": "chicken",
+    "at": "outside",
+    "off": [
+     5.55,
+     1.6
+    ],
+    "z": 6.45,
+    "scale": 0.3,
+    "yaw": 90,
+    "hidden": true,
+    "color": [
+     0.16,
+     0.18,
+     0.38
+    ],
+    "color2": [
+     0.1,
+     0.12,
+     0.28
+    ]
+   }
+  ]
+ },
+ "lines": [
+  {
+   "beat": "luat",
+   "text": "Ở thị trấn này, qua cầu phải đi *giật lùi*.",
+   "shots": [
+    {
+     "id": "hook",
+     "see": "Ba người lớn nối đuôi nhau đi giật lùi qua cổng băng rôn CẦU GỖ trên đường đất, mặt quay về máy, nghiêm trang",
+     "cam": {
+      "on": [
+       88,
+       0
+      ],
+      "size": "mid",
+      "az": 180,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "outside",
+       "off": [
+        4,
+        2.2
+       ],
+       "to": [
+        8,
+        2.2
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "calm"
+      },
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "outside",
+       "off": [
+        6.5,
+        -2
+       ],
+       "to": [
+        10.5,
+        -2
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "calm"
+      },
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "outside",
+       "off": [
+        9,
+        0.3
+       ],
+       "to": [
+        13,
+        0.3
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "calm"
+      }
+     ],
+     "sfx": [
+      {
+       "kind": "thud",
+       "at": 0
+      }
+     ],
+     "props": {
+      "hide": [
+       "bien",
+       "chuong"
+      ]
+     }
+    },
+    {
+     "id": "sign",
+     "see": "Cận tấm biển gỗ ĐI GIẬT LÙI ở đầu cầu, trời xanh",
+     "cam": {
+      "on": "bien",
+      "size": "close",
+      "az": 180,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Cầu thấp, có tay vịn, trẻ con luôn có người lớn *dắt tay*.",
+   "shots": [
+    {
+     "see": "Nhìn chéo: hai cổng băng rôn nâu CẦU GỖ ở hai đầu một đoạn đường đất ngắn, cái chuông đồng ở đầu gần",
+     "cam": {
+      "on": [
+       89,
+       0
+      ],
+      "size": "mid",
+      "az": 150,
+      "move": "drift"
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Chú đưa thư đi lùi, vừa đi vừa *đọc địa chỉ*.",
+   "shots": [
+    {
+     "see": "Chú đưa thư áo xanh lá đi giật lùi qua cổng cầu, mặt quay về máy, chăm chú",
+     "cam": {
+      "on": "chu-thu",
+      "size": "mid",
+      "az": 170,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "outside",
+       "off": [
+        5,
+        -1
+       ],
+       "to": [
+        10,
+        -1
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Bà Sáu đi lùi, con chó Mực cũng *lùi* theo.",
+   "shots": [
+    {
+     "see": "Bà Sáu tóc bạc đi giật lùi trên cầu, con chó đen đi giật lùi bên cạnh, cả hai quay về máy",
+     "cam": {
+      "on": "sau",
+      "size": "mid",
+      "az": 195,
+      "move": "drift"
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "outside",
+       "off": [
+        6,
+        1.2
+       ],
+       "to": [
+        10,
+        1.2
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "show": [
+       "cho"
+      ],
+      "move": {
+       "cho": [
+        4,
+        0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Hai người gặp nhau giữa cầu thì *chạm lưng*, gật đầu chào.",
+   "shots": [
+    {
+     "see": "Giữa cầu, ông bán phở và một cô gái đứng lưng chạm lưng, cùng gật đầu chào, nhìn ngang",
+     "cam": {
+      "on": [
+       90,
+       0
+      ],
+      "size": "mid",
+      "az": 100,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "outside",
+       "off": [
+        9.4,
+        0
+       ],
+       "yaw": 180,
+       "do": "nod",
+       "face": "happy"
+      },
+      {
+       "id": "co-gai",
+       "extra": "young-woman",
+       "at": "outside",
+       "off": [
+        10.6,
+        0
+       ],
+       "yaw": 0,
+       "do": "nod",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "canh-bao",
+   "text": "Người ta đồn: ai đi thẳng, chuông sẽ reo, và cả thị trấn *kéo ra nhìn*.",
+   "shots": [
+    {
+     "see": "Cận cái chuông đồng ở đầu cầu đung đưa mạnh, máy rung",
+     "cam": {
+      "on": "chuong",
+      "size": "close",
+      "az": 180,
+      "move": "shake"
+     },
+     "props": {
+      "anim": {
+       "chuong": "sway"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "ring",
+       "at": 0.1
+      }
+     ]
+    },
+    {
+     "see": "Đám đông đứng chật đầu cầu, mắt tròn xoe nhìn thẳng về phía máy",
+     "cam": {
+      "on": [
+       75,
+       0
+      ],
+      "size": "mid",
+      "az": 10,
+      "move": "push"
+     },
+     "crowd": {
+      "n": 9,
+      "place": "outside",
+      "box": [
+       -9,
+       -6,
+       -2,
+       6
+      ],
+      "do": "stand",
+      "look": "chuong",
+      "face": "shock",
+      "seed": 2
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Tôi tới Gạch Hồng bằng *con đường đất* bên kia cầu.",
+   "shots": [
+    {
+     "see": "Bi đeo balo cam đi trên con đường đất giữa đồng cỏ, về phía máy, mặt hớn hở",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 160,
+      "move": "pull"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        26,
+        0
+       ],
+       "to": [
+        20,
+        0
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Tôi đi *thẳng* qua cầu, như mọi người bình thường.",
+   "shots": [
+    {
+     "see": "Bi đi thẳng qua cổng băng rôn CẦU GỖ, mặt quay về máy, vẫn tươi rói",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 180,
+      "move": "pull"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        15,
+        0
+       ],
+       "to": [
+        7,
+        0
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Chuông reo *inh ỏi*.",
+   "shots": [
+    {
+     "see": "Cận cái chuông đồng lắc mạnh, máy rung",
+     "cam": {
+      "on": "chuong",
+      "size": "close",
+      "az": 160,
+      "move": "shake"
+     },
+     "props": {
+      "anim": {
+       "chuong": "sway"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "ring",
+       "at": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Cả thị trấn ùa ra *đứng nhìn*.",
+   "shots": [
+    {
+     "see": "Bi đứng đầu cầu, mặt đỏ bừng; cả đám đông đứng chật phía sau nhìn chằm chằm vào Bi",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 20,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        1,
+        0
+       ],
+       "yaw": 20,
+       "do": "stand",
+       "face": "blush"
+      }
+     ],
+     "crowd": {
+      "n": 9,
+      "place": "outside",
+      "box": [
+       -8,
+       -3,
+       -2,
+       3
+      ],
+      "do": "stand",
+      "look": "bi",
+      "face": "shock",
+      "seed": 3
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Na chạy tới, xoay tôi lại: *Đi lùi*! Phải đi lùi!",
+   "shots": [
+    {
+     "see": "Na áo mưa vàng kéo tay Bi xoay lại, Na quay về máy hốt hoảng",
+     "cam": {
+      "on": "na",
+      "size": "mid",
+      "az": 110,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "na",
+       "at": "outside",
+       "off": [
+        2.4,
+        1.6
+       ],
+       "yaw": 120,
+       "do": "pull",
+       "face": "scared"
+      },
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        1,
+        0
+       ],
+       "yaw": 60,
+       "do": "stand",
+       "face": "shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Rồi tôi bắt đầu để ý vài điều *kỳ kỳ*.",
+   "shots": [
+    {
+     "see": "Chiều cam, Bi đứng cạnh tấm biển đầu cầu, quay về máy, tay gãi cằm",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 170,
+      "move": "drift"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        2.5,
+        -3.2
+       ],
+       "yaw": 170,
+       "do": "think",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Cô Tư đi lùi chậm nhất cầu, mắt nhắm, tai *nghiêng lên*.",
+   "shots": [
+    {
+     "see": "Cận cô Tư đội nón lá đi giật lùi thật chậm trên cầu, mắt nhắm, đầu hơi ngửa lên như đang nghe gì đó, mặt quay về máy",
+     "cam": {
+      "on": "co-tu",
+      "size": "close",
+      "az": 180,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        6,
+        0
+       ],
+       "to": [
+        8,
+        0
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "sleepy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Bảng tin ghi đúng một con số: *mười hai quả*. Quả gì?",
+   "shots": [
+    {
+     "see": "Bảng tin vàng: dòng đầu ghi TỔ TRÊN CỔNG CẦU, số đỏ 12 QUẢ (chưa nói quả gì)",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "sfx": [
+      {
+       "kind": "tick",
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Và hễ chuông reo, cả thị trấn đứng im, *ngước nhìn* cổng cầu.",
+   "shots": [
+    {
+     "see": "Giữa đám đông đứng im, cô Tư đội nón lá quay về máy, mắt ngước lên phía trên cổng cầu",
+     "cam": {
+      "on": "co-tu",
+      "size": "mid",
+      "az": 30,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        -5,
+        -2
+       ],
+       "yaw": 30,
+       "do": "look-up",
+       "face": "calm"
+      }
+     ],
+     "crowd": {
+      "n": 7,
+      "place": "outside",
+      "box": [
+       -12,
+       -6,
+       -7,
+       2
+      ],
+      "do": "stand",
+      "look": "chuong",
+      "face": "shock",
+      "seed": 4
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Thứ Sáu, ông bán phở *quên mất*, đi thẳng qua cầu.",
+   "shots": [
+    {
+     "see": "Ông bán phở tạp dề trắng đi thẳng qua cổng cầu, mặt quay về máy, vô tư huýt sáo",
+     "cam": {
+      "on": "pho-ong",
+      "size": "mid",
+      "az": 175,
+      "move": "pull"
+     },
+     "actors": [
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "outside",
+       "off": [
+        14,
+        0.5
+       ],
+       "to": [
+        7,
+        0.5
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Chuông reo. Cả thị trấn *ùa ra*.",
+   "shots": [
+    {
+     "see": "Ông bán phở giật bắn người quay lại, mặt đỏ; sau lưng ông cái chuông đồng đầu cầu lắc mạnh",
+     "cam": {
+      "on": "pho-ong",
+      "size": "mid",
+      "az": 20,
+      "move": "shake"
+     },
+     "props": {
+      "anim": {
+       "chuong": "sway"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "ring",
+       "at": 0.05
+      }
+     ],
+     "actors": [
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "outside",
+       "off": [
+        6.5,
+        2.0
+       ],
+       "yaw": 20,
+       "do": "shock",
+       "face": "blush"
+      }
+     ]
+    },
+    {
+     "see": "Đám đông đứng chật đầu cầu nhìn chằm chằm về phía ông bán phở và máy",
+     "cam": {
+      "on": [
+       76,
+       0
+      ],
+      "size": "mid",
+      "az": -50,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "outside",
+       "off": [
+        0,
+        0.5
+       ],
+       "yaw": -20,
+       "do": "shock",
+       "face": "blush"
+      }
+     ],
+     "crowd": {
+      "n": 10,
+      "place": "outside",
+      "box": [
+       -10,
+       -6,
+       -2,
+       6
+      ],
+      "do": "stand",
+      "look": "pho-ong",
+      "face": "shock",
+      "seed": 5
+     },
+     "props": {
+      "hide": [
+       "bien"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Ông đỏ mặt, từ hôm đó đi về nhà cũng *đi lùi*.",
+   "shots": [
+    {
+     "see": "Ông bán phở mặt đỏ đi giật lùi dọc phố, trước xe phở, quay về máy",
+     "cam": {
+      "on": "pho-ong",
+      "size": "mid",
+      "az": -10,
+      "move": "drift"
+     },
+     "actors": [
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "pho",
+       "off": [
+        2,
+        -3
+       ],
+       "to": [
+        -3,
+        -3
+       ],
+       "yaw": -10,
+       "do": "walk-back",
+       "face": "blush"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Mọi người nhìn tôi: từ khi tôi tới, chuông reo *hai lần* rồi.",
+   "shots": [
+    {
+     "see": "Bi đứng dưới cổng thị trấn, quay về máy, mặt buồn; sau lưng mọi người đứng nhìn chằm chằm",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 20,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "gate",
+       "off": [
+        -6,
+        0
+       ],
+       "yaw": 20,
+       "do": "stand",
+       "face": "sad"
+      }
+     ],
+     "crowd": {
+      "n": 8,
+      "place": "gate",
+      "box": [
+       -16,
+       -6,
+       -10,
+       6
+      ],
+      "do": "stand",
+      "look": "bi",
+      "face": "angry",
+      "seed": 6
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Đêm đó, có người đứng dưới cổng cầu, *ngước lên* rất lâu.",
+   "shots": [
+    {
+     "see": "Đêm, một người đội nón lá đứng dưới cổng CẦU GỖ, ngửa mặt nhìn lên xà cổng, quay lưng một nửa về máy",
+     "cam": {
+      "on": "co-tu",
+      "size": "mid",
+      "az": 180,
+      "move": "pull"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        7.5,
+        0
+       ],
+       "yaw": 200,
+       "do": "look-up",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Là *cô Tư*. Cô bụm tay lên má, cười như giữ bí mật.",
+   "shots": [
+    {
+     "see": "Đêm, cận cô Tư quay về máy, hai tay áp lên má, mắt cười híp",
+     "cam": {
+      "on": "co-tu",
+      "size": "close",
+      "az": 170,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        7,
+        0
+       ],
+       "yaw": 170,
+       "do": "cover",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Trên xà cổng có bốn tổ én, *mười hai* quả trứng.",
+   "shots": [
+    {
+     "see": "Đêm, nhìn ngước lên xà cổng CẦU GỖ: hai tổ én bằng rơm nâu hai bên, con én mẹ xanh thẫm nằm giữa, im lìm",
+     "cam": {
+      "on": "en-me",
+      "size": "close",
+      "az": 200,
+      "move": "crane-up"
+     },
+     "light": "night"
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Én mẹ thấy mặt người đi tới là *giật mình* bay khỏi tổ.",
+   "shots": [
+    {
+     "see": "Ban ngày: Bi đi thẳng tới cổng cầu, con én mẹ trên xà giật mình vụt bay lên khỏi tổ",
+     "cam": {
+      "on": "cau-a",
+      "size": "mid",
+      "az": 170,
+      "move": "push",
+      "aimz": 4.0
+     },
+     "actors": [
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        13,
+        0
+       ],
+       "to": [
+        8.5,
+        0
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "anim": {
+       "en-me": "rise"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "whoosh",
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Đi lùi thì én chỉ thấy *lưng*, cứ yên tâm ấp trứng.",
+   "shots": [
+    {
+     "see": "Bà Sáu và ông bán phở đi giật lùi qua cổng cầu, con én mẹ trên xà nằm yên trong tổ, nghiêng đầu nhìn theo",
+     "cam": {
+      "on": "cau-a",
+      "size": "mid",
+      "az": 150,
+      "move": "drift",
+      "aimz": 3.6
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "outside",
+       "off": [
+        4,
+        2.8
+       ],
+       "to": [
+        8,
+        2.8
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "calm"
+      },
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "outside",
+       "off": [
+        2,
+        -2.4
+       ],
+       "to": [
+        6,
+        -2.4
+       ],
+       "yaw": 180,
+       "do": "walk-back",
+       "face": "calm"
+      }
+     ],
+     "props": {
+      "anim": {
+       "en-me": "bob"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Mười hai quả trên bảng tin là *trứng én*. Cô Tư đếm mỗi sáng.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng: dòng đầu đổi thành TRỨNG ÉN, số đỏ 12 QUẢ",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "props": {
+      "board_reveal": true
+     },
+     "sfx": [
+      {
+       "kind": "whoosh",
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Chuông reo là để mọi người ra *đứng yên*, chờ én mẹ về.",
+   "shots": [
+    {
+     "see": "Đám đông đầu cầu đứng im phăng phắc, ai cũng ngước nhìn lên xà cổng cầu, tay đặt lên môi",
+     "cam": {
+      "on": [
+       75,
+       0
+      ],
+      "size": "mid",
+      "az": -10,
+      "move": "push"
+     },
+     "crowd": {
+      "n": 10,
+      "place": "outside",
+      "box": [
+       -10,
+       -6,
+       -3,
+       6
+      ],
+      "do": "look-up",
+      "look": "en-me",
+      "face": "calm",
+      "seed": 17
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Cô nhắm mắt khi đi, là để *nghe* én con kêu.",
+   "shots": [
+    {
+     "see": "Đêm, cận cô Tư nhắm mắt, nghiêng tai lên phía cổng cầu, mỉm cười",
+     "cam": {
+      "on": "co-tu",
+      "size": "close",
+      "az": 170,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        7,
+        0
+       ],
+       "yaw": 170,
+       "do": "look-up",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Ba mươi năm, mùa xuân nào én cũng về *làm tổ* ở đây.",
+   "shots": [
+    {
+     "see": "Đêm, Bi và cô Tư đứng dưới cổng cầu, cùng ngước nhìn lên tổ én, mỉm cười",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 175,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        6.5,
+        -1.3
+       ],
+       "yaw": 175,
+       "do": "look-up",
+       "face": "happy"
+      },
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        7,
+        0.6
+       ],
+       "yaw": 185,
+       "do": "look-up",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Sáng nay, én con đã *đủ lông*. Tôi nắm tay cô Tư và Na.",
+   "shots": [
+    {
+     "see": "Giữa cầu: cô Tư, Bi và Na đứng hàng ngang sát nhau, quay về máy, sẵn sàng bước; trên xà cổng có mấy con én nhỏ ló đầu",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 180,
+      "move": "push"
+     },
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        11.5,
+        -2.3
+       ],
+       "yaw": 180,
+       "do": "stand",
+       "face": "calm"
+      },
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        11.5,
+        0
+       ],
+       "yaw": 180,
+       "do": "stand",
+       "face": "happy"
+      },
+      {
+       "id": "na",
+       "at": "outside",
+       "off": [
+        11.5,
+        2.3
+       ],
+       "yaw": 180,
+       "do": "stand",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "show": [
+       "en-con-1",
+       "en-con-2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Ba người đi *thẳng* qua cầu, thật chậm.",
+   "shots": [
+    {
+     "see": "Ba người nắm tay đi thẳng qua cổng CẦU GỖ về phía máy, bước chậm",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 180,
+      "move": "pull"
+     },
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "outside",
+       "off": [
+        11.5,
+        -2.3
+       ],
+       "to": [
+        7,
+        -2.3
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      },
+      {
+       "id": "bi",
+       "at": "outside",
+       "off": [
+        11.5,
+        0
+       ],
+       "to": [
+        7,
+        0
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      },
+      {
+       "id": "na",
+       "at": "outside",
+       "off": [
+        11.5,
+        2.3
+       ],
+       "to": [
+        7,
+        2.3
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "show": [
+       "en-con-1",
+       "en-con-2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Chuông reo. Én mẹ vụt bay, và đàn én con *bay theo*.",
+   "shots": [
+    {
+     "see": "Đám đông đầu cầu ngước nhìn lên trời, mặt rạng rỡ, mấy con én xanh thẫm bay vút lên khỏi cổng cầu",
+     "cam": {
+      "on": [
+       75,
+       0
+      ],
+      "size": "mid",
+      "az": 0,
+      "move": "push"
+     },
+     "crowd": {
+      "n": 12,
+      "place": "outside",
+      "box": [
+       -10,
+       -7,
+       -2,
+       7
+      ],
+      "do": "look-up",
+      "look": "en-me",
+      "face": "happy",
+      "seed": 8
+     },
+     "props": {
+      "show": [
+       "en-con-1",
+       "en-con-2"
+      ],
+      "anim": {
+       "chuong": "sway",
+       "en-me": "rise",
+       "en-con-1": "rise",
+       "en-con-2": "rise"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "ring",
+       "at": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Bảng tin nhảy số: *mười hai* con én bay.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng TRỨNG ÉN: số đỏ nhảy ào ào từ 0 lên 12 ÉN BAY",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "props": {
+      "calendar_spin": true
+     },
+     "sfx": [
+      {
+       "kind": "whoosh",
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Ở thị trấn này, mùa én bay thì qua cầu đi *thẳng*.",
+   "shots": [
+    {
+     "id": "loop",
+     "see": "Giống khung đầu nhưng ngược chiều: bà Sáu, chú đưa thư và Tí đi thẳng qua cổng CẦU GỖ về phía máy, sát vai nhau, ngước nhìn trời, cười",
+     "cam": {
+      "on": [
+       88,
+       0
+      ],
+      "size": "mid",
+      "az": 180,
+      "move": "pull"
+     },
+     "actors": [
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "outside",
+       "off": [
+        12,
+        2.3
+       ],
+       "to": [
+        8,
+        2.3
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      },
+      {
+       "id": "chu-thu",
+       "extra": "postman",
+       "at": "outside",
+       "off": [
+        12,
+        -2.3
+       ],
+       "to": [
+        8,
+        -2.3
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      },
+      {
+       "id": "ti",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.65,
+         0.92
+        ],
+        "pants": [
+         0.25,
+         0.25,
+         0.3
+        ],
+        "hair": [
+         0.08,
+         0.06,
+         0.05
+        ],
+        "wear": [
+         "tuft"
+        ],
+        "kid": true
+       },
+       "at": "outside",
+       "off": [
+        12,
+        0
+       ],
+       "to": [
+        8,
+        0
+       ],
+       "yaw": 180,
+       "do": "walk",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hide": [
+       "bien",
+       "chuong"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "thumbnails": [
+  {
+   "line": 1,
+   "text": "ĐI GIẬT LÙI"
+  },
+  {
+   "line": 21,
+   "text": "AI ĐI THẲNG?"
+  },
+  {
+   "line": 30,
+   "text": "ÉN BAY RỒI"
+  }
+ ],
+ "different": "Luật đi lùi tưởng để phạt người lạ hoá ra để giữ tổ én trên cổng cầu; tiếng chuông bị tưởng là phạt hoá ra là để cả thị trấn đứng yên chờ én mẹ về."
+}

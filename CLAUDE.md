@@ -73,6 +73,14 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   `tools/studio.mjs gate`. Cổng A8 và A10 dùng `video-reviewer` + `video-approver`. Không agent nào sửa bài của
   agent khác; trượt thì trả về đúng agent, quá 3 vòng thì đạo diễn tự chọn cách sửa tốt nhất và đi tiếp. Hồ sơ thể loại và chiều 2D/3D:
   `shotcraft/studio-profiles.json`. Chi tiết: [docs/studio-agents.md](docs/studio-agents.md).
+- **Tự quyết, tự duyệt, tự dựng (chủ repo 18/12: "tự suy nghĩ cái nào hơn thay vì hỏi tôi", "tự duyệt chọn phương án
+  tốt nhất trong đống và render không cần sự can thiệp của tôi"):** tự chọn phương án tốt hơn (mạch truyện, nhân vật,
+  cách dựng, dựng đủ), báo chủ repo một dòng đã chọn gì và vì sao; ảnh duyệt do `video-reviewer` chấm và `video-approver`
+  duyệt, không chờ chủ repo; gộp vào main khi test xanh và hai agent đạt. Vẫn hỏi chủ repo trước khi tải lên YouTube, việc
+  tốn tiền, đổi tài khoản/bảo mật và xoá không lấy lại được.
+- **Bản giao truyện khối (Roblox) (chủ repo 18/12):** mỗi video một bản `<tên>-no-voice.mp4` **không lời và không nhạc**,
+  âm thanh chỉ gồm tiếng nền (ambience), tiếng động tay chân (foley) và hiệu ứng (hard SFX), kèm `.srt`; chủ repo tự lồng
+  tiếng sau. Mặc định `blocky.music: false` trong `opuscraft.config.json` (`--music` để bật lại cho một lần).
 - **Không bao giờ để API key trong chat, trong repo hay trong log.** Key chỉ đọc từ biến môi
   trường hoặc secret của repo. Không xin key qua chat.
 
@@ -251,6 +259,18 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   Blender dựng bản xem trước kiểu khối R6 (EEVEE 720p ~10 s/khung, phóng lên 1080×1920), nhạc + SFX bằng code, `.srt`,
   kit, 3 thumbnail; kèm bộ cutscene `.rbxmx` cho Roblox Studio từ cùng spec để quay bản thật. Không logo/tài sản Roblox.
   Chi tiết: [docs/roblox-video.md](docs/roblox-video.md).
+- **Truyện kiểu Roblox dựng bằng Blender (18/12, chủ repo "setup cho roblox", "học roblox", "dùng blender để render chứ"):**
+  `bash make-blocky.sh <brief>`, dừng ở ảnh duyệt (`preview/` + `sheet.jpg`) tới khi `video-approver` ghi `approval.md` DUYỆT
+  (hoặc `LOOK_APPROVED=1`). Hai khuôn dùng chung `tools/blocky` (người khối, mặt, nhịp chữ tiếng Việt theo âm tiết, tiếng nền +
+  tiếng động + hiệu ứng, không nhạc, phụ đề từng chữ, kit):
+  `format: "town"` "Ở thị trấn này..." Short 9:16 ([docs/town-stories.md](docs/town-stories.md), thị trấn Gạch Hồng, 3 câu hỏi
+  luật, 7 nhịp) và `format: "counter"` truyện có bộ đếm 16:9 chia chương ([docs/counter-stories.md](docs/counter-stories.md),
+  nhà Bin, HUD + đồng hồ + góc thấp sau mỗi lần cơ chế xảy ra, phụ đề màu theo người nói, chữ vàng giấu). Không chép nhân vật,
+  lời, tiêu đề của Gelo hay Skylox (`avoid` trong bible); không logo hay chữ Roblox trong hình, tiêu đề, thumbnail.
+  Kit để chủ kênh tự chọn "Made for kids" (COPPA). Mặc định ở `opuscraft.config.json` → `blocky`, `town`, `counter`.
+- **Truyện khối dựng trên GitHub (18/12, tự quyết vì 30 tập mỗi dạng):** `.github/workflows/blocky-render.yml` dựng song song
+  mỗi brief một máy (repo công khai, miễn phí). Chỉ brief có `<brief>.approval.md` ghi "Kết luận: DUYỆT" mới dựng
+  (`tools/blocky/queue.mjs`); thêm brief vào `render-queue/blocky.txt` rồi push. Chi tiết docs/town-stories.md.
 - **Style reel trên GitHub (18/12, chủ repo "dựng hết sau đó tôi chỉ cầm về trên máy cá nhân"):**
   `.github/workflows/style-reel.yml` (chạy tay) dựng mỗi style Lemo một đoạn 7 s trên máy GitHub, ghép thành
   `style-reel*.mp4` dưới 100 MB + `.srt` chương + `styles.md`, kèm từng đoạn riêng và 8 card shotcraft có code.

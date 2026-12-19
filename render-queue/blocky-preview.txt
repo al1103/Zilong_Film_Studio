@@ -1,0 +1,8 @@
+# Bản xem trước truyện khối dựng trên GitHub (blocky-preview.yml), mỗi dòng một brief. Lô 2: các tập lỗi máy quay nhắm toạ độ, đã sửa.
+examples/town/cau-giat-lui.json
+examples/town/chao-cay-da.json
+examples/town/cua-khac-mau.json
+examples/town/tam-biet.json
+examples/town/kem-con-vang.json
+examples/town/qua-nguoi-moi.json
+examples/town/trong-sau-nam-gio.json

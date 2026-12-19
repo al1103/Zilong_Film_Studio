@@ -6,7 +6,7 @@ set -euo pipefail
 IN=$1; OUT=$2; TARGET=${3:--14}
 measure() { ffmpeg -hide_banner -nostats -i "$1" -af ebur128=framelog=quiet -f null - 2>&1 | awk '/Integrated loudness/{f=1} f&&/I:/{print $2; exit}'; }
 GAIN=0
-for pass in 1 2 3; do
+for pass in 1 2 3 4 5 6; do
   ffmpeg -y -loglevel error -i "$IN" -af "volume=${GAIN}dB,alimiter=limit=0.84:attack=3:release=80:level=false" -ar 48000 -c:a pcm_s16le "$OUT"
   I=$(measure "$OUT")
   GAIN=$(awk -v g="$GAIN" -v i="$I" -v t="$TARGET" 'BEGIN{printf "%.2f", g + (t - i)}')
