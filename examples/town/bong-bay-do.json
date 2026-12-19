@@ -814,7 +814,7 @@
           "see": "Bi đeo balo cam đi qua cổng thị trấn, tay cầm quả bóng bay đỏ, mặt vui",
           "cam": {
             "on": "bi",
-            "size": "wide",
+            "size": "mid",
             "az": 150,
             "move": "drift"
           },
@@ -1037,7 +1037,7 @@
               -5.7
             ],
             "size": "mid",
-            "az": 190,
+            "az": 175,
             "move": "push"
           },
           "actors": [
@@ -1058,7 +1058,7 @@
               "at": "cafe",
               "off": [
                 14.45,
-                6.0
+                5.4
               ],
               "yaw": 190,
               "do": "carry",
@@ -1114,8 +1114,8 @@
           "see": "Na áo mưa vàng đứng ở bậc thềm, chỉ vào quả bóng đỏ trên tay Bi, mặt nghiêm",
           "cam": {
             "on": "na",
-            "size": "mid",
-            "az": 75,
+            "size": "close",
+            "az": 25,
             "move": "push"
           },
           "actors": [
@@ -1123,8 +1123,8 @@
               "id": "na",
               "at": "steps",
               "off": [
-                2.6,
-                1.8
+                1.6,
+                3.0
               ],
               "yaw": 110,
               "do": "point",
@@ -1254,9 +1254,9 @@
           "cam": {
             "on": "shop",
             "size": "wide",
-            "az": -70,
+            "az": -45,
             "move": "push",
-            "h": 10,
+            "h": 7,
             "aimz": 2
           },
           "crowd": {
@@ -1521,7 +1521,8 @@
           "props": {
             "hold": {
               "bi": "bong-do"
-            }
+            },
+            "board_reveal": true
           }
         }
       ]
@@ -1569,7 +1570,8 @@
           "props": {
             "hold": {
               "bi": "bong-do"
-            }
+            },
+            "board_reveal": true
           }
         }
       ]
@@ -1603,7 +1605,8 @@
           "props": {
             "hold": {
               "bi": "dien-thoai"
-            }
+            },
+            "board_reveal": true
           },
           "sfx": [
             {
@@ -1622,7 +1625,7 @@
           "see": "Cận mặt Bi bật cười, nước mắt ứa ra, điện thoại trên tai",
           "cam": {
             "on": "bi",
-            "size": "xclose",
+            "size": "close",
             "az": -50,
             "move": "push"
           },
@@ -1643,7 +1646,8 @@
           "props": {
             "hold": {
               "bi": "dien-thoai"
-            }
+            },
+            "board_reveal": true
           }
         }
       ]
@@ -1690,7 +1694,8 @@
           "props": {
             "hold": {
               "bi": "bong-do"
-            }
+            },
+            "board_reveal": true
           }
         }
       ]
