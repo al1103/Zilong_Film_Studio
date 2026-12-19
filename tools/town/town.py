@@ -611,8 +611,18 @@ def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
             P.show(True)
             continue
         x, y = v
-        if look and look != 'cam':
-            tx, ty = actors_pos.get(look) or resolve_place(look)
+        target = None
+        if isinstance(look, (list, tuple)):  # a point [x, y]
+            target = tuple(look[:2])
+        elif look and look != 'cam':
+            target = actors_pos.get(look)
+            if target is None:
+                try:
+                    target = resolve_place(look)
+                except KeyError:  # looks at someone not in this shot: face the camera instead
+                    print(f'town: crowd look {look!r} is not in this shot, facing the camera')
+        if target is not None:
+            tx, ty = target[0], target[1]
             yaw = math.degrees(math.atan2(ty - y, tx - x)) + rng.uniform(-12, 12)
         else:  # default: turned toward the camera so faces read
             yaw = math.degrees(math.atan2(cam_pos[1] - y, cam_pos[0] - x)) + rng.uniform(-35, 35)

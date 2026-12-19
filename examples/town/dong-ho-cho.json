@@ -137,6 +137,39 @@
         ],
         "z": 1.4,
         "hidden": true
+      },
+      {
+        "id": "bang-gio",
+        "kind": "banner",
+        "at": "school",
+        "off": [
+          0,
+          12
+        ],
+        "z": 2.0,
+        "text": "GIỜ CHỢ - GIỜ THẬT",
+        "color": [
+          0.15,
+          0.3,
+          0.22
+        ],
+        "textColor": [
+          0.99,
+          0.97,
+          0.9
+        ],
+        "hidden": true
+      },
+      {
+        "id": "giay-bao",
+        "kind": "letter",
+        "at": "bus",
+        "off": [
+          -11,
+          1.6
+        ],
+        "z": 1.4,
+        "hidden": true
       }
     ]
   },
@@ -197,7 +230,7 @@
       "text": "Bác Lâm đeo *hai đồng hồ*, mỗi tay một cái.",
       "shots": [
         {
-          "see": "Bác Lâm tóc bạc giơ cả hai tay lên xem giờ, mặt nghiêm",
+          "see": "Bác Lâm tóc bạc đứng dưới cột đồng hồ xanh, giơ tay lên xem giờ, mặt nghiêm",
           "cam": {
             "on": "bac-lam",
             "size": "close",
@@ -225,12 +258,12 @@
       "text": "Học sinh học hai loại giờ: *giờ chợ* và giờ thật.",
       "shots": [
         {
-          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao, nghiêng đầu nhìn bảng",
+          "see": "Lớp học mở mặt trước: học sinh đứng ở bàn cao, phía sau là băng rôn GIỜ CHỢ - GIỜ THẬT trên bảng đen",
           "cam": {
-            "on": "school",
+            "on": "bang-gio",
             "size": "mid",
-            "az": -125,
-            "move": "orbit-l"
+            "az": -90,
+            "move": "push"
           },
           "crowd": {
             "n": 6,
@@ -239,6 +272,11 @@
             "face": "calm",
             "seed": 9,
             "kids": true
+          },
+          "props": {
+            "show": [
+              "bang-gio"
+            ]
           }
         }
       ]
@@ -304,7 +342,7 @@
           }
         },
         {
-          "see": "Người đi chợ đứng bịt tai, mặt nhăn nhó",
+          "see": "Người đi chợ đứng che miệng, mặt nhăn nhó",
           "cam": {
             "on": "shop",
             "size": "mid",
@@ -361,7 +399,7 @@
       "text": "Tôi chuyển tới hôm thứ Ba. Tôi *rất thích* đúng giờ.",
       "shots": [
         {
-          "see": "Bi đeo balo cam đi qua cổng thị trấn, nhìn đồng hồ đeo tay, mặt nghiêm túc",
+          "see": "Bi đeo balo cam đi qua cổng thị trấn, mặt nghiêm túc",
           "cam": {
             "on": "bi",
             "size": "low",
@@ -393,11 +431,11 @@
       "text": "Thấy đồng hồ chợ chậm, tôi vặn *cái núm* dưới chân cột.",
       "shots": [
         {
-          "see": "Bi đứng ở chân cột đồng hồ xanh, hai tay vặn núm, mặt chăm chú",
+          "see": "Bi đứng ở chân cột đồng hồ xanh, hai tay vặn núm, mặt chăm chú, mặt đồng hồ phía trên",
           "cam": {
             "on": "bi",
             "size": "mid",
-            "az": 150,
+            "az": -140,
             "move": "push"
           },
           "actors": [
@@ -511,15 +549,23 @@
       "text": "Một phút sau, loa vang: *bốn giờ năm mốt*!",
       "shots": [
         {
-          "see": "Loa phường rung, sóng âm toả ra",
+          "see": "Đồng hồ chợ đã đúng giờ, phía sau loa phường rung, sóng âm toả ra",
           "cam": {
-            "on": "loa",
-            "size": "close",
-            "az": -104,
+            "on": [
+              16,
+              10
+            ],
+            "size": "mid",
+            "az": -105,
+            "h": 8,
+            "aimz": 7.5,
             "move": "shake"
           },
           "props": {
-            "loa_wave": true
+            "loa_wave": true,
+            "anim": {
+              "dong-ho": "spin"
+            }
           },
           "sfx": [
             {
@@ -692,7 +738,7 @@
                   0.85
                 ],
                 "wear": [
-                  "greyhair",
+                  "greyhair-f",
                   "bun"
                 ]
               },
@@ -720,14 +766,14 @@
     },
     {
       "beat": "cai-gia",
-      "text": "Chiều thứ Sáu, bà Hai xách giỏ ra bến *như mọi khi*.",
+      "text": "Chiều thứ Sáu, bà Hai ra bến *chuyến cuối tuần*.",
       "shots": [
         {
-          "see": "Chiều cam: bà Hai xách giỏ chậm rãi đi về phía bến xe, biển XE CUỐI 5 GIỜ ở phía trước",
+          "see": "Chiều cam: bà Hai xách giỏ chậm rãi đi về phía bến xe, biển XE CUỐI 5 GIỜ đọc rõ bên cạnh",
           "cam": {
             "on": "ba-hai",
             "size": "mid",
-            "az": 20,
+            "az": 55,
             "move": "push"
           },
           "light": "dusk",
@@ -751,7 +797,7 @@
                   0.85
                 ],
                 "wear": [
-                  "greyhair",
+                  "greyhair-f",
                   "bun"
                 ]
               },
@@ -786,7 +832,7 @@
           "cam": {
             "on": "ba-hai",
             "size": "mid",
-            "az": 95,
+            "az": 100,
             "move": "push"
           },
           "light": "dusk",
@@ -810,16 +856,16 @@
                   0.85
                 ],
                 "wear": [
-                  "greyhair",
+                  "greyhair-f",
                   "bun"
                 ]
               },
               "at": "bus",
               "off": [
-                -11.6,
-                3.2
+                -15.5,
+                4.2
               ],
-              "yaw": 95,
+              "yaw": 100,
               "do": "stand",
               "face": "shock"
             }
@@ -837,11 +883,11 @@
       "text": "Tuần này, bà không đi thăm được *cháu nội*.",
       "shots": [
         {
-          "see": "Cận bà Hai cúi đầu, giỏ hạ xuống, mắt buồn",
+          "see": "Cận bà Hai đứng ở bến cầm giỏ, mắt buồn",
           "cam": {
             "on": "ba-hai",
             "size": "close",
-            "az": 95,
+            "az": 60,
             "move": "push"
           },
           "light": "dusk",
@@ -865,20 +911,25 @@
                   0.85
                 ],
                 "wear": [
-                  "greyhair",
+                  "greyhair-f",
                   "bun"
                 ]
               },
               "at": "bus",
               "off": [
-                -11.6,
-                3.2
+                -16,
+                3.4
               ],
-              "yaw": 95,
-              "do": "stand",
+              "yaw": 60,
+              "do": "hold",
               "face": "sad"
             }
-          ]
+          ],
+          "props": {
+            "hold": {
+              "ba-hai": "gio"
+            }
+          }
         }
       ]
     },
@@ -955,7 +1006,7 @@
       "text": "Tối đó, bác tài xe buýt *kể* cho tôi nghe.",
       "shots": [
         {
-          "see": "Đêm, bác tài đội mũ lưỡi trai ngồi ở bậc xe buýt, Bi đứng cạnh nghe",
+          "see": "Đêm, bác tài đội mũ lưỡi trai đứng cạnh xe buýt kể chuyện, Bi đứng cạnh nghe",
           "cam": {
             "on": "bac-tai",
             "size": "mid",
@@ -992,7 +1043,7 @@
                 2.0
               ],
               "yaw": 80,
-              "do": "sit",
+              "do": "stand",
               "face": "calm"
             },
             {
@@ -1019,7 +1070,7 @@
           "cam": {
             "on": "co-gai",
             "size": "mid",
-            "az": 15,
+            "az": 75,
             "move": "pull"
           },
           "light": "flash",
@@ -1068,11 +1119,11 @@
       "text": "Xe chạy mất. Cô lỡ *ngày nhập học* ở thành phố.",
       "shots": [
         {
-          "see": "Hồi tưởng: cô gái đứng một mình ở bến cạnh biển XE CUỐI, ôm mặt khóc",
+          "see": "Hồi tưởng: cô gái đứng một mình ở bến, cầm giấy báo nhập học, khóc",
           "cam": {
             "on": "co-gai",
             "size": "close",
-            "az": 95,
+            "az": 40,
             "move": "push"
           },
           "light": "flash",
@@ -1101,14 +1152,19 @@
               },
               "at": "bus",
               "off": [
-                -11.6,
-                3.2
+                -16,
+                3.4
               ],
-              "yaw": 95,
-              "do": "cry",
+              "yaw": 40,
+              "do": "hold",
               "face": "cry"
             }
-          ]
+          ],
+          "props": {
+            "hold": {
+              "co-gai": "giay-bao"
+            }
+          }
         }
       ]
     },
@@ -1126,13 +1182,13 @@
           },
           "light": "flash",
           "crowd": {
-            "n": 9,
+            "n": 6,
             "place": "shop",
             "box": [
               -16,
-              -10,
-              0,
-              -6.6
+              -4,
+              -4,
+              -1.5
             ],
             "do": "look-up",
             "look": "dong-ho",
@@ -1177,11 +1233,11 @@
       "text": "Cô gái ấy, bây giờ là *bà Hai*.",
       "shots": [
         {
-          "see": "Đêm, cận mặt bà Hai đứng ở bến, mỉm cười buồn dưới đèn đường",
+          "see": "Đêm, cận mặt bà Hai tóc bạc búi đứng ở bến, mỉm cười buồn",
           "cam": {
             "on": "ba-hai",
             "size": "xclose",
-            "az": 95,
+            "az": 100,
             "move": "push"
           },
           "light": "night",
@@ -1205,16 +1261,16 @@
                   0.85
                 ],
                 "wear": [
-                  "greyhair",
+                  "greyhair-f",
                   "bun"
                 ]
               },
               "at": "bus",
               "off": [
-                -11.6,
-                3.2
+                -16,
+                3.4
               ],
-              "yaw": 95,
+              "yaw": 100,
               "do": "stand",
               "face": "sad"
             }
@@ -1259,11 +1315,11 @@
       "text": "Tôi vặn núm, *lùi lại* đúng năm phút.",
       "shots": [
         {
-          "see": "Cận mặt đồng hồ xanh: hai kim quay ngược",
+          "see": "Cận mặt đồng hồ xanh: hai kim quay",
           "cam": {
             "on": "dong-ho",
             "size": "close",
-            "az": -114,
+            "az": -70,
             "move": "push"
           },
           "props": {
@@ -1279,11 +1335,11 @@
           ]
         },
         {
-          "see": "Bi đứng ở chân cột vặn núm, bác Lâm đứng sau nhìn",
+          "see": "Bi đứng ở chân cột vặn núm dưới mặt đồng hồ, bác Lâm đứng bên cạnh nhìn",
           "cam": {
             "on": "bi",
             "size": "mid",
-            "az": 150,
+            "az": -115,
             "move": "push"
           },
           "actors": [
@@ -1302,10 +1358,10 @@
               "id": "bac-lam",
               "at": "shop",
               "off": [
-                -11.4,
-                -4.0
+                -5.5,
+                -8.6
               ],
-              "yaw": 140,
+              "yaw": 134,
               "do": "stand",
               "face": "shock"
             }
@@ -1315,10 +1371,10 @@
     },
     {
       "beat": "chot",
-      "text": "Bác Lâm nhìn, lần này bác *gật đầu*.",
+      "text": "Bác Lâm gật đầu, rồi *hạ loa* xuống.",
       "shots": [
         {
-          "see": "Cận bác Lâm gật đầu, mỉm cười, loa cầm tay hạ xuống",
+          "see": "Cận bác Lâm gật đầu, mỉm cười, loa cầm tay buông xuống bên người",
           "cam": {
             "on": "bac-lam",
             "size": "close",
@@ -1330,8 +1386,8 @@
               "id": "bac-lam",
               "at": "shop",
               "off": [
-                -11.4,
-                -4.0
+                -5.5,
+                -8.6
               ],
               "yaw": 150,
               "do": "nod",
@@ -1350,7 +1406,7 @@
           "cam": {
             "on": "bi",
             "size": "mid",
-            "az": 15,
+            "az": 65,
             "move": "push"
           },
           "light": "dusk",
@@ -1359,12 +1415,12 @@
               "id": "bi",
               "at": "bus",
               "off": [
-                -15,
-                4.0
+                -17,
+                3.8
               ],
               "to": [
-                -11.4,
-                3.0
+                -14,
+                3.6
               ],
               "yaw": -15,
               "do": "walk-hold",
@@ -1389,18 +1445,18 @@
                   0.85
                 ],
                 "wear": [
-                  "greyhair",
+                  "greyhair-f",
                   "bun"
                 ]
               },
               "at": "bus",
               "off": [
-                -16.6,
-                5.2
+                -18.4,
+                2.4
               ],
               "to": [
-                -13,
-                4.2
+                -15.4,
+                2.4
               ],
               "yaw": -15,
               "do": "walk",
@@ -1484,8 +1540,45 @@
           "props": {
             "anim": {
               "dong-ho": "spin"
+            },
+            "hold": {
+              "ba-hai": "gio"
             }
-          }
+          },
+          "actors": [
+            {
+              "id": "ba-hai",
+              "extra": {
+                "shirt": [
+                  0.45,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.85,
+                  0.85,
+                  0.85
+                ],
+                "wear": [
+                  "greyhair-f",
+                  "bun"
+                ]
+              },
+              "at": "shop",
+              "off": [
+                -6,
+                -10.4
+              ],
+              "yaw": -90,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ]
         }
       ]
     }
