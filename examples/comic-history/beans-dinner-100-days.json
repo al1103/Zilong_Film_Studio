@@ -1,0 +1,316 @@
+{
+  "name": "beans-dinner-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of a Bowl of Beans at Dinner",
+  "publish": {
+    "title": "100 Days of a Bowl of Beans at Dinner",
+    "description": "What one bowl of beans with dinner every day for 100 days (100 bowls in all) could look like, shown as 3D close-ups of the gut and blood vessels on day 1 and day 100: at the kitchen table the character eats a plain beige dinner on day 1 and a warm bowl of beans by day 100; inside, the fibre in beans moves through the gut, feeds gut bacteria and slows how fast sugar enters the blood. Reviews of dietary fibre research describe how fermentable fibres resist digestion, are broken down by gut bacteria into short-chain fatty acids that support the gut lining and shift the gut flora, and how soluble fibres thicken in the gut and slow nutrient absorption (Metabolism 2012; Nutrients 2010). Beans are a source of dietary fibre and plant protein; the exact fibre in one bowl depends on the beans and the portion, these are illustrations, there is no promise of a health result or a body change, and this video is not medical advice. Ask a doctor if you have a digestive condition or a special diet.\n\nSources: The health benefits of dietary fiber (Metabolism, 2012); Effects of Dietary Fiber and Its Components on Metabolic Health (Nutrients, 2010).",
+    "tags": [
+      "100 days",
+      "eating",
+      "beans",
+      "dinner",
+      "fibre",
+      "gut health",
+      "habit",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "BACTERIA BLOOM",
+        "at": 13.67,
+        "clean": true
+      },
+      {
+        "text": "GUT WAKES UP",
+        "at": 11.1,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 17.1,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "beans dinner gut fibre blood sugar",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "one bowl of beans with dinner every day",
+    "days": 100,
+    "session": 60,
+    "sound": "drive",
+    "format": "rewind",
+    "walker": "3d",
+    "kind": "eat",
+    "accent": "violet",
+    "shots": [
+      {
+        "text": "100 DAYS. / THIS FLOW?",
+        "tone": "reward",
+        "day": 100,
+        "beats": 3,
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 1,
+        "change": [
+          "blood-sugar"
+        ],
+        "label": "BLOOD VESSEL · DAY 100",
+        "how": "SUGAR ENTERS SLOWER",
+        "path": "top",
+        "orbit": 30,
+        "push": 0.12,
+        "see": "Opening on the result: day-100 blood vessel wide and smooth in violet light, sugar and cells flowing evenly, camera circling the vessel.",
+        "bright": 1.15,
+        "lift": 25
+      },
+      {
+        "text": "BEANS AT / DINNER.",
+        "tone": "neutral",
+        "day": 1,
+        "rewind": true,
+        "scene": "eat",
+        "mood": "tired",
+        "cam": "still",
+        "see": "Rewind to day 1: the character at the kitchen table with a plain bowl, eating fast, the warm colours draining grey."
+      },
+      {
+        "text": "MUSHY / PLATE.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "eat",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.5
+        ],
+        "see": "Day-1 character slumped over a plain plate at the kitchen table, camera diving fast toward the belly as the frame turns red."
+      },
+      {
+        "text": "SUGAR / RUSH.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 0,
+        "label": "BLOOD VESSEL · DAY 1",
+        "how": "SUGAR ENTERS FAST",
+        "path": "crane",
+        "push": 0.12,
+        "see": "Day-1 blood vessel narrow, blood cells jostling fast, sugar rushing into the blood, camera sliding past the vessel."
+      },
+      {
+        "text": "GUT / IDLE.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0,
+        "label": "GUT · DAY 1",
+        "how": "LOW FIBRE, FAST SUGAR",
+        "path": "through",
+        "orbit": 35,
+        "push": 0.2,
+        "see": "Day-1 gut dim and slow, food bits sparse and sluggish, a few bacteria, camera spiralling around the gut."
+      },
+      {
+        "text": "DAY 3",
+        "tone": "neutral",
+        "day": 3,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 3 marked by a gold box and the first days crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "ONE BOWL / ANYWAY.",
+        "tone": "neutral",
+        "day": 3,
+        "scene": "eat",
+        "mood": "steady",
+        "cam": "tilt-up",
+        "see": "Day-3 character at the kitchen table with a small bowl of beans, eating slowly, camera panning left."
+      },
+      {
+        "text": "FIBRE / ARRIVES.",
+        "tone": "mechanism",
+        "day": 3,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.2,
+        "label": "GUT · DAY 3",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "through",
+        "push": 0.2,
+        "see": "Day-3 gut in violet light, fibre bits moving slowly through the coils, a few bacteria starting to glow, camera sliding past."
+      },
+      {
+        "text": "DAY 7",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 7 marked by a gold box and the first week crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "CHEW / SLOWER.",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "eat",
+        "mood": "steady",
+        "cam": "still",
+        "see": "Day-7 character chewing slowly at the kitchen table, a warm bowl of beans, camera panning right."
+      },
+      {
+        "text": "BACTERIA / STIR.",
+        "tone": "mechanism",
+        "day": 7,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.3,
+        "label": "GUT · DAY 7",
+        "how": "FOOD MOVES SLOWER",
+        "path": "through",
+        "push": 0.2,
+        "see": "Day-7 gut in violet light, food moving steadily and slowly through the coils, camera rising from below."
+      },
+      {
+        "text": "DAY 30",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, white flash on the cut."
+      },
+      {
+        "text": "GUT / WAKES UP.",
+        "tone": "mechanism",
+        "day": 30,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.35,
+        "label": "GUT · DAY 30",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "orbit",
+        "push": 0.12,
+        "see": "Day-30 gut in violet light, more bacteria glowing along the lower coils, camera looking down.",
+        "orbit": 30
+      },
+      {
+        "text": "SAME BEANS. / AGAIN.",
+        "tone": "pain",
+        "day": 30,
+        "scene": "eat",
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-30 character staring tiredly at the same bowl of beans, pushing it away, camera pushing in."
+      },
+      {
+        "text": "DAY 60",
+        "tone": "neutral",
+        "day": 60,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 60 marked by a gold box, the page half full of red crosses, white flash on the cut."
+      },
+      {
+        "text": "BACTERIA / BLOOM.",
+        "tone": "mechanism",
+        "day": 60,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.6,
+        "label": "GUT · DAY 60",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "through",
+        "orbit": -30,
+        "push": 0.2,
+        "see": "Day-60 gut glowing violet, bacteria sparkling across the coils, food moving smoothly, camera circling the gut."
+      },
+      {
+        "text": "SECONDS / PLEASE.",
+        "tone": "reward",
+        "day": 60,
+        "scene": "eat",
+        "mood": "steady",
+        "cam": "emerge",
+        "see": "Day-60 character eating the bowl of beans with a smile, empty bowl beside, camera pulling back from the warm table."
+      },
+      {
+        "text": "DAY 100",
+        "tone": "neutral",
+        "day": 100,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with all one hundred days crossed off in red, gold glow on the final box, white flash on the cut."
+      },
+      {
+        "text": "GUT / IN BALANCE.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 1,
+        "change": [
+          "gut-health"
+        ],
+        "label": "GUT · DAY 100",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "through",
+        "orbit": 30,
+        "push": 0.2,
+        "see": "Day-100 gut glowing violet, bacteria sparkling across the coils, food moving smoothly, camera circling the gut."
+      },
+      {
+        "text": "SAME BODY. / FED BETTER.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "split",
+        "action": "eat",
+        "change": [
+          "gut-health",
+          "blood-sugar"
+        ],
+        "cam": "push",
+        "zoom": 1.2,
+        "hud": {
+          "total": [
+            0,
+            100
+          ],
+          "unit": "BOWLS"
+        },
+        "see": "Split screen one camera angle: day-1 character grey eating a plain plate on the left, day-100 character warm eating a bowl of beans on the right."
+      },
+      {
+        "text": "BEANS. / WORTH IT?",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 1,
+        "change": [
+          "blood-sugar"
+        ],
+        "label": "BLOOD VESSEL · DAY 100",
+        "how": "SUGAR ENTERS SLOWER",
+        "path": "top",
+        "orbit": -30,
+        "push": 0,
+        "see": "Back inside the day-100 blood vessel glowing violet, sugar and cells flowing evenly, camera circling to close the loop question."
+      }
+    ],
+    "seconds": 18.428571428571427
+  }
+}

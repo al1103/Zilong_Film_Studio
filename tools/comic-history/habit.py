@@ -49,7 +49,7 @@ import wave
 from multiprocessing import Pool
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -212,6 +212,39 @@ def tag(out, text, cy, col=CYAN, size=38):
     d.rounded_rectangle((x0, cy - 34, x1, cy + 34), 16, fill=(8, 10, 20, 235), outline=col, width=4)
     d.text((W / 2, cy), text, font=f, fill=(235, 245, 255), anchor='mm')
     return cy + 34
+
+
+def state_pill(out, text, cy, col):
+    """A small BEFORE / AFTER badge above a 3D close-up's label so the change reads at a glance."""
+    f = font(BOLD, 30)
+    tw = text_w(text, f)
+    d = ImageDraw.Draw(out)
+    x0, x1 = W / 2 - tw / 2 - 20, W / 2 + tw / 2 + 20
+    d.rounded_rectangle((x0, cy - 22, x1, cy + 22), 11, fill=(8, 10, 20, 235), outline=col, width=3)
+    d.text((W / 2, cy), text, font=f, fill=col, anchor='mm')
+
+
+def organ_look(layer, state):
+    """Before/after contrast for a 3D close-up: dim, cool and greyed on the low state, vivid and
+    warmly glowing on the high state (same geometry and size; only light and colour change)."""
+    st = float(state or 0.0)
+    if st <= 0.45:
+        k = max(0.0, min(1.0, (0.45 - st) / 0.45))
+        img = ImageEnhance.Color(layer).enhance(1.0 - 0.70 * k)
+        img = ImageEnhance.Brightness(img).enhance(1.0 - 0.22 * k)
+        img = ImageEnhance.Contrast(img).enhance(1.0 + 0.10 * k)
+        img.alpha_composite(Image.new('RGBA', img.size, (26, 52, 108, int(78 * k))))
+        return img
+    if st >= 0.80:
+        k = max(0.75, min(1.0, (st - 0.80) / 0.20) if st > 0.80 else 1.0)
+        img = ImageEnhance.Color(layer).enhance(1.0 + 0.32 * k)
+        img = ImageEnhance.Brightness(img).enhance(1.0 - 0.26 * k)
+        img = ImageEnhance.Contrast(img).enhance(1.0 + 0.28 * k)
+        glow = img.filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * 0.10))
+        img = ImageChops.screen(img.convert('RGB'), glow.convert('RGB')).convert('RGBA')
+        img.alpha_composite(Image.new('RGBA', img.size, ACCENT + (10,)))
+        return img
+    return layer
 
 
 def how_line(out, text, top, u, col):
@@ -602,6 +635,7 @@ def draw_set(out, s, t, lt, plan):
         if not os.path.exists(path):
             raise SystemExit(f'missing 3D plate {path}: run body3d.py first (docs/habit.md)')
         layer.alpha_composite(Image.open(path).convert('RGBA').resize((W, H), Image.LANCZOS))
+        layer = organ_look(layer, s.get('state', 0.0))
         fn = None
     elif fn:
         if scene == 'calendar':
@@ -613,7 +647,7 @@ def draw_set(out, s, t, lt, plan):
     else:
         if scene == 'xray':
             p.setdefault('labels', [])
-        if plan.up['sky'] and scene in ('street', 'feet', 'split'):
+        if plan.up['sky'] and scene in ('street', 'feet', 'split', 'bike', 'swim', 'squat', 'eat'):
             p['sky_f'] = min(1.0, max(0.0, (s['day'] - 1) / max(1, plan.days - 1)))
         if plan.up['ghost'] and scene == 'street' and s['day'] >= plan.days and s.get('cam') != 'dive':
             p['ghost'] = True
@@ -655,7 +689,15 @@ def draw_set(out, s, t, lt, plan):
     grade(layer, s, plan)
     out.alpha_composite(layer)
     if scene == 'body3d' and s.get('label'):
-        bottom = tag(out, s['label'], TAG_Y * H, GOLD if s.get('tone') == 'reward' else CYAN)
+        st = float(s.get('state', 0.0) or 0.0)
+        lbl = s['label']
+        col = GOLD if s.get('tone') == 'reward' else CYAN
+        if st <= 0.30:
+            lbl = 'BEFORE · ' + lbl
+            col = (150, 205, 255)
+        elif st >= 0.80:
+            lbl = 'AFTER · ' + lbl
+        bottom = tag(out, lbl, TAG_Y * H, col)
         if s.get('how'):                                  # what the habit does to this part (owner 18/12)
             how_line(out, s['how'], bottom + 22, lt / max(0.3, s['dur']), how_colour())
 
@@ -667,7 +709,8 @@ CAMS = ('push', 'pull', 'pan-left', 'pan-right', 'tilt-up', 'tilt-down', 'dive',
 # The day-100 colour follows the habit (repo owner 18/12: the 100-day videos looked the same):
 # gold for walking, teal for jogging, coral for stairs, violet for sleep ... as body3d.py uses.
 ACCENT_RGB = {'gold': (255, 190, 60), 'teal': (20, 242, 200), 'coral': (255, 92, 66), 'violet': (158, 92, 255),
-              'lime': (140, 255, 46), 'aqua': (46, 178, 255), 'magenta': (255, 72, 184), 'blue': (82, 128, 255)}
+              'lime': (140, 255, 46), 'aqua': (46, 178, 255), 'magenta': (255, 72, 184), 'blue': (82, 128, 255),
+              'peach': (255, 150, 110)}
 ACCENT = ACCENT_RGB['gold']
 
 
@@ -718,8 +761,8 @@ def grade(layer, s, plan):
         c = np.array(acc, dtype=np.float32) / 255.0
         warm = 0.55 * warm + 0.45 * (0.86 + 0.24 * c / max(1e-3, float(c.max())))
     tint = np.array([0.93, 0.98, 1.08], dtype=np.float32) * (1 - f) + warm * f
-    expo = 0.95 + 0.25 * f            # day 1 a little dim, day 100 in warm, bright light (the opening frame too)
-    rgb = np.clip(rgb * tint * expo, 0, 255)
+    expo = (0.95 + 0.25 * f) * float(s.get('bright', 1.0))   # a shot may open the film brighter ("bright", "lift")
+    rgb = np.clip(rgb * tint * expo + float(s.get('lift', 0.0)), 0, 255)
     a[..., :3] = rgb
     layer.paste(Image.fromarray(a.astype(np.uint8), 'RGBA'))
 
@@ -1299,7 +1342,7 @@ def music(plan, path, variant=None):
     for s in plan.shots:
         scene = s.get('scene', 'street')
         w = np.clip(np.minimum((t - s['t'] + 0.05) / 0.1, (s['t_end'] + 0.05 - t) / 0.1), 0, 1)
-        if scene in ('street', 'feet', 'split'):
+        if scene in ('street', 'feet', 'split', 'bike', 'swim', 'squat'):
             amb += 0.05 * outside * w
         elif scene in ('body3d', 'vessel', 'muscle', 'brain', 'xray'):
             amb += 0.09 * inside * (0.75 + 0.25 * np.sin(2 * np.pi * t / (beat * 2))) * w

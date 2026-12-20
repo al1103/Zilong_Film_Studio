@@ -249,12 +249,12 @@ def main(argv):
     title = pub.get('title') or brief.get('title') or brief.get('name', '')
     problems = []
 
-    with open(base + '.srt', 'w') as fh:
+    with open(base + '.srt', 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(srt(timeline['captions']))
 
     tag_list = pub.get('tags') or tags(brief)
     desc = pub.get('description') or describe(brief)
-    with open(base + '.kit.md', 'w') as fh:
+    with open(base + '.kit.md', 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(f'# {title}\n\n## Title\n{title}\n\n## Description\n{desc}\n\n## Tags\n{", ".join(tag_list)}\n\n'
                  f'## Thumbnails\n')
         plans = plan_thumbnails(brief, timeline, count)

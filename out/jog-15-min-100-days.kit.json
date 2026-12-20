@@ -1,0 +1,34 @@
+{
+ "srt": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/jog-15-min-100-days.srt",
+ "kit": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/jog-15-min-100-days.kit.md",
+ "thumbnails": [
+  {
+   "path": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/jog-15-min-100-days-thumb-1.png",
+   "textPx": 130,
+   "lines": 1,
+   "at": 2.6,
+   "text": "FIRST BLOCK"
+  },
+  {
+   "path": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/jog-15-min-100-days-thumb-2.png",
+   "textPx": 106,
+   "lines": 1,
+   "at": 14.96,
+   "text": "BREATHS EASE"
+  },
+  {
+   "path": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/jog-15-min-100-days-thumb-3.png",
+   "textPx": 112,
+   "lines": 1,
+   "at": 16.72,
+   "text": "BEFORE AFTER"
+  }
+ ],
+ "problems": [],
+ "music": {
+  "source": "original, made in code (tools/comic-history/habit.py)",
+  "variant": "A minor \u00b7 Am G F G \u00b7 shuffle hats \u00b7 saw stab",
+  "sound": "strings"
+ },
+ "aiDisclosure": "No"
+}

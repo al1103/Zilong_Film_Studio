@@ -1,0 +1,34 @@
+{
+ "srt": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/walk-30-min-100-days.srt",
+ "kit": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/walk-30-min-100-days.kit.md",
+ "thumbnails": [
+  {
+   "path": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/walk-30-min-100-days-thumb-1.png",
+   "textPx": 118,
+   "lines": 1,
+   "at": 0.42,
+   "text": "WHICH HALF?"
+  },
+  {
+   "path": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/walk-30-min-100-days-thumb-2.png",
+   "textPx": 118,
+   "lines": 1,
+   "at": 11.67,
+   "text": "HEART EASES"
+  },
+  {
+   "path": "C:/Users/phamt/Documents/Zilong_Film_Studio/out/walk-30-min-100-days-thumb-3.png",
+   "textPx": 112,
+   "lines": 1,
+   "at": 18.23,
+   "text": "BEFORE AFTER"
+  }
+ ],
+ "problems": [],
+ "music": {
+  "source": "original, made in code (tools/comic-history/habit.py)",
+  "variant": "E minor \u00b7 F G Am Am \u00b7 sixteenths hats \u00b7 pluck stab",
+  "sound": "clock"
+ },
+ "aiDisclosure": "No"
+}

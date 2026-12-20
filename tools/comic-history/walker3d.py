@@ -65,9 +65,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = 'BLENDER_EEVEE'
 sc.eevee.taa_render_samples = SAMPLES
-sc.eevee.use_soft_shadows = True
-sc.eevee.shadow_cube_size = '1024'
-sc.eevee.shadow_cascade_size = '2048'
+for attr, val in (('use_soft_shadows', True), ('shadow_cube_size', '1024'), ('shadow_cascade_size', '2048')):
+    if hasattr(sc.eevee, attr):
+        setattr(sc.eevee, attr, val)
 sc.render.film_transparent = True
 sc.render.image_settings.file_format = 'PNG'
 sc.render.image_settings.color_mode = 'RGBA'
@@ -143,7 +143,7 @@ SOCK, SHOE, SOLE = (250, 250, 248), (240, 108, 46), (250, 248, 244)
 
 def finish(ob, rgb, outline=True, smooth=True, sub=1, shade=0.64):
     m = toon(ob.name + '-m', rgb, shade)
-    if rgb in (HAIR, BAND) or ob.parent is not None and ob.parent.name == 'head':
+    if (rgb in (HAIR, BAND) or ob.parent is not None and ob.parent.name == 'head') and hasattr(m, 'shadow_method'):
         m.shadow_method = 'NONE'
     ob.data.materials.append(m)
     if smooth:

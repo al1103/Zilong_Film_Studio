@@ -28,3 +28,6 @@ out/*-comic/
 *.mkv
 out/style-reel/
 out/studio/
+# Generated Blender sprite frames and per-video work dirs
+out/work/
+out/action3d/

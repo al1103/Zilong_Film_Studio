@@ -41,12 +41,12 @@ ARGV = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 W, H, FPS = 1080, 1920, 30
 SETS = {'heart': Vector((0, 0, 0)), 'vessel': Vector((100, 0, 0)), 'muscle': Vector((200, 0, 0)),
         'lung': Vector((300, 0, 0)), 'knee': Vector((400, 0, 0)), 'bone': Vector((500, 0, 0)),
-        'brain': Vector((600, 0, 0))}
+        'brain': Vector((600, 0, 0)), 'gut': Vector((700, 0, 0))}
 # Day-100 accents (shotcraft/body-subjects.json names them); colours below are written for gold
 # and acc() turns them into the brief's accent at the same brightness.
 ACCENTS = {'gold': (1.0, 0.68, 0.12), 'teal': (0.08, 0.95, 0.78), 'coral': (1.0, 0.36, 0.26),
            'violet': (0.62, 0.36, 1.0), 'lime': (0.55, 1.0, 0.18), 'aqua': (0.18, 0.7, 1.0),
-           'magenta': (1.0, 0.28, 0.72), 'blue': (0.32, 0.5, 1.0)}
+           'magenta': (1.0, 0.28, 0.72), 'blue': (0.32, 0.5, 1.0), 'peach': (1.0, 0.58, 0.42)}
 ACCENT = 'gold'
 HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.getcwd()
 SUBJECTS = os.path.join(HERE, '..', '..', 'shotcraft', 'body-subjects.json')
@@ -1512,6 +1512,142 @@ class Brain:
         drift(self.motes, t, 0.15)
 
 
+class Gut:
+    """Stomach and coiled intestines, with food moving through and gut bacteria that
+    light up on day 100 (a high-fibre meal feeds them); day 1 is slow and dim."""
+    def __init__(self, coll):
+        c = SETS['gut']
+        self.c = c
+        self.root = bpy.data.objects.new('gut-root', None)
+        coll.objects.link(self.root)
+        self.root.location = c
+        self.stomach_mat = tissue_material('stomach-wall', (0.42, 0.14, 0.14, 1), (0.82, 0.4, 0.26, 1),
+                                           rough=0.32, sss=0.45, noise_scale=5.0)
+        self.gut_mat = tissue_material('gut-wall', (0.38, 0.12, 0.14, 1), (0.85, 0.44, 0.28, 1),
+                                       rough=0.34, sss=0.4, noise_scale=7.0)
+        # stomach pouch
+        s_ctrl = [Vector((x, y, z)) for x, y, z in (
+            (-0.35, 0.20, 2.10), (0.02, 0.26, 1.98), (0.30, 0.30, 1.60), (0.55, 0.30, 1.05),
+            (0.46, 0.28, 0.55), (0.06, 0.24, 0.28), (-0.38, 0.22, 0.42), (-0.56, 0.22, 0.80))]
+        self.stomach_pts = bezier_pts(s_ctrl, 34)
+        radii = [0.10 + 0.30 * math.sin(math.pi * k / (len(self.stomach_pts) - 1)) ** 0.8
+                 for k in range(len(self.stomach_pts))]
+        o = tube_along('stomach', self.stomach_pts, 0.3, self.stomach_mat, coll, seg=20, radii=radii)
+        o.parent = self.root
+        # esophagus feeding in
+        eso = [Vector((-0.32, 0.20, 2.75)), Vector((-0.35, 0.20, 2.35)), self.stomach_pts[0]]
+        o = tube_along('esophagus', bezier_pts(eso, 12), 0.11, self.stomach_mat, coll, seg=14)
+        o.parent = self.root
+        # coiled intestines
+        pts = []
+        z0, pitch, half, rows = -0.22, 0.42, 1.42, 4
+        for r in range(rows):
+            z = z0 - r * pitch
+            xs = [(-half + 2 * half * k / 26) for k in range(27)]
+            if r % 2:
+                xs = xs[::-1]
+            for x in xs:
+                pts.append(Vector((x, 0.14 * math.sin(1.3 * x + r * 1.2), z)))
+            if r < rows - 1:
+                edge = half if r % 2 == 0 else -half
+                sgn = 1 if r % 2 == 0 else -1
+                for k in range(1, 7):
+                    a = math.pi * k / 6
+                    pts.append(Vector((edge + sgn * 0.34 * math.sin(a), 0.1, z - pitch * (k / 6))))
+        self.gut_pts = pts
+        o = tube_along('intestines', pts, 0.19, self.gut_mat, coll, seg=14)
+        o.parent = self.root
+        # inner coil for depth
+        inner = []
+        for r in range(2):
+            z = -0.55 - r * 0.36
+            xs = [(-0.82 + 1.64 * k / 16) for k in range(17)]
+            if r:
+                xs = xs[::-1]
+            for x in xs:
+                inner.append(Vector((x, 0.42, z)))
+            if r == 0:
+                for k in range(1, 5):
+                    inner.append(Vector((0.82 + 0.2 * math.sin(math.pi * k / 4), 0.42, z - 0.36 * k / 4)))
+        self.inner_pts = inner
+        o = tube_along('inner-gut', inner, 0.12, self.gut_mat, coll, seg=12)
+        o.parent = self.root
+        # food particles along stomach + intestines
+        self.path = self.stomach_pts[::2] + self.gut_pts[::3]
+        bead = ball_mesh('food-bit', 2)
+        bm_, bnt, bout = nodes_mat('food-bit-mat')
+        em = bnt.nodes.new('ShaderNodeEmission')
+        em.inputs['Color'].default_value = acc((1.0, 0.72, 0.3, 1))
+        em.inputs['Strength'].default_value = 2.0
+        bnt.links.new(em.outputs[0], bout.inputs[0])
+        bead.materials.append(bm_)
+        self.food_mat = bm_
+        rnd = random.Random(41)
+        self.beads = []
+        for k in range(30):
+            o = bpy.data.objects.new(f'food{k}', bead)
+            coll.objects.link(o)
+            o.parent = self.root
+            o['off'] = rnd.random()
+            o['spd'] = rnd.uniform(0.7, 1.4)
+            self.beads.append(o)
+        # gut bacteria in the lower coils: small, dim on day 1, abundant and bright on day 100
+        bac = ball_mesh('bacterium', 1)
+        bam, bant, baout = nodes_mat('bacteria-mat')
+        em2 = bant.nodes.new('ShaderNodeEmission')
+        em2.inputs['Color'].default_value = acc((0.55, 1.0, 0.55, 1))
+        em2.inputs['Strength'].default_value = 4.0
+        bant.links.new(em2.outputs[0], baout.inputs[0])
+        bac.materials.append(bam)
+        self.bac_mat = bam
+        self.bacs = []
+        for k in range(46):
+            o = bpy.data.objects.new(f'bac{k}', bac)
+            coll.objects.link(o)
+            o.parent = self.root
+            p = self.gut_pts[rnd.randrange(len(self.gut_pts) // 3, len(self.gut_pts))]
+            o.location = p + Vector((rnd.uniform(-0.15, 0.15), -0.2 + rnd.uniform(-0.08, 0.08), rnd.uniform(-0.12, 0.12)))
+            o['ph'] = rnd.uniform(0, 6.28)
+            self.bacs.append(o)
+        self.cam = camera('gut-cam', coll, lens=38)
+        self.cam.data.dof.use_dof = True
+        self.cam.data.dof.aperture_fstop = 2.6
+        self.cam.data.shift_y = 0.05
+        self.target = c + Vector((0, 0, 0.15))
+        lights_for(self, 'gut', c, coll, self.target, key=380, rim=640)
+        self.back = glow_disc('gut-back', c + Vector((0.7, 8.0, 0.1)), 16, coll, day1=(0.07, 0.03, 0.04, 1),
+                              day100=(0.35, 0.16, 0.08, 1))
+        self.motes, _ = motes('gut-mote', c, Vector((3.5, 2.5, 4.0)), 60, coll, acc((1.0, 0.8, 0.5, 1)), 43)
+
+    def pose(self, t, lt, s, state):
+        n = len(self.path)
+        shown = int(round(lerp(10, 30, state)))
+        for k, o in enumerate(self.beads):
+            if k >= shown:
+                o.hide_render = True
+                continue
+            o.hide_render = False
+            u = (t * o['spd'] * lerp(0.06, 0.18, state) + o['off']) % 1.0
+            p = self.path[int(u * (n - 1))]
+            o.location = p + Vector((0, -0.08, 0))
+            o.scale = [lerp(0.045, 0.065, state)] * 3
+        self.food_mat.node_tree.nodes['Emission'].inputs['Strength'].default_value = lerp(1.5, 6.0, state)
+        self.bac_mat.node_tree.nodes['Emission'].inputs['Strength'].default_value = lerp(0.4, 5.5, state)
+        for o in self.bacs:
+            pulse = 0.75 + 0.25 * math.sin(t * 3.0 + o['ph'])
+            sc = lerp(0.012, 0.055, state) * pulse
+            o.scale = (sc, sc * 0.6, sc)
+        set_mat(self.stomach_mat, warm=state, glow=lerp(0.8, 3.0, state))
+        set_mat(self.gut_mat, warm=state, glow=lerp(0.7, 2.8, state))
+        self.back.node_tree.nodes['warm'].outputs[0].default_value = state
+        self.rim.data.color = rim_color(state)
+        u = lt / max(0.3, s['dur'])
+        eye = path_eye(self.target, s, u, math.radians(-12), 9.4, 0.55)
+        look(self.cam, eye, self.target)
+        self.cam.data.dof.focus_distance = (eye - self.target).length
+        drift(self.motes, t, 0.15)
+
+
 def rim_color(state):
     """The rim light: cool blue on day 1, the accent (gold by default) on day 100."""
     hot = acc((1.0, 0.72, 0.3))
@@ -1535,7 +1671,7 @@ def main():
     global ACCENT
     ACCENT = accent_of(brief)
     kinds = {'heart': Heart, 'vessel': Vessel, 'muscle': Muscle, 'lung': Lung, 'knee': Knee, 'bone': Bone,
-             'brain': Brain}
+             'brain': Brain, 'gut': Gut}
     used = {x.get('set', 'heart') for x in shots if x.get('scene') == 'body3d'}
     bad = used - set(kinds)
     if bad:
