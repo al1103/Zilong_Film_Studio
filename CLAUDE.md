@@ -66,8 +66,7 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   âm thanh trùng 3 video gần nhất, khuôn trùng 2 video gần nhất hoặc shot list không theo khuôn. Không ghi `habit.bpm`
   (tempo theo bộ âm thanh). Video cũ không dựng lại (chủ repo 18/12: "config vào repo chứ không dựng lại video").
   Chi tiết docs/habit.md.
-- **Luôn chia việc cho agent (chủ repo 18/12: "đọc và setting vào repo luôn luôn chia việc cho agent"):** mọi dự án
-  video đi qua đạo diễn điều phối và được chia cho agent A0–A10, một agent một việc, cổng đạt/trượt giữa các khâu,
+- **Luôn chia việc cho agent (chủ repo 18/12: "đọc và setting vào repo luôn luôn chia việc cho agent"; 21/12: "bất kì dùng model nào cũng phải qua bộ studio đó"):** bất kể model nào (Claude, WorkBuddy, Codex, model khác), mọi dự án video đi qua đạo diễn điều phối và được chia cho agent A0–A10, một agent một việc, cổng đạt/trượt giữa các khâu,
   báo 3 dòng sau mỗi cổng. Phiên chính là đạo diễn: mở sổ `node tools/studio.mjs intake <thư mục> --genre|--brief`,
   gọi agent `studio-a0-facts` … `studio-a10-qc` bằng công cụ Agent (A0 và A1 song song), ghi cổng bằng
   `tools/studio.mjs gate`. Cổng A8 và A10 dùng `video-reviewer` + `video-approver`. Không agent nào sửa bài của
