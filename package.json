@@ -4,7 +4,7 @@
   "description": "Bake Rapier -> play back in three.js -> cut on a Remotion timeline -> grade in ffmpeg. One deterministic code-rendered video pipeline.",
   "scripts": {
     "bake": "node bake.mjs",
-    "test": "node --test",
+    "test": "node --test \"test/**/*.test.mjs\" \"tools/**/*.test.mjs\"",
     "render": "bash tools/render-composition.sh Opuscraft out/frames 94 ${STYLE:-lowpoly-island}",
     "grade": "bash grade.sh",
     "all": "bash make.sh",

@@ -1,0 +1,1294 @@
+{
+ "source": "https://github.com/lemomo-ai/lemo-opuscar",
+ "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+ "films": "https://github.com/lemomo-ai/lemo-opuscar/releases/download/films/<id>.mp4",
+ "styles": [
+  {
+   "id": "caption-news",
+   "n": 1,
+   "name": "Caption News",
+   "dur": 59.5,
+   "frame": 22.3,
+   "window": [
+    18.3,
+    26.3
+   ],
+   "demo": "styles/caption-news/demo",
+   "needs": []
+  },
+  {
+   "id": "newsreel",
+   "n": 2,
+   "name": "1920s Newsreel",
+   "dur": 54.6,
+   "frame": 8.19,
+   "window": [
+    4.19,
+    12.19
+   ],
+   "demo": "styles/newsreel/demo",
+   "needs": []
+  },
+  {
+   "id": "countdown",
+   "n": 3,
+   "name": "Live Countdown Split-screen",
+   "dur": 59.5,
+   "frame": 8.93,
+   "window": [
+    4.93,
+    12.93
+   ],
+   "demo": "styles/countdown/demo",
+   "needs": []
+  },
+  {
+   "id": "city-symphony",
+   "n": 4,
+   "name": "City Symphony",
+   "dur": 52,
+   "frame": 11.2,
+   "window": [
+    7.2,
+    15.2
+   ],
+   "demo": "styles/city-symphony/demo",
+   "needs": []
+  },
+  {
+   "id": "visual-investigation",
+   "n": 5,
+   "name": "Visual Investigation",
+   "dur": 60,
+   "frame": 3.8,
+   "window": [
+    0,
+    8
+   ],
+   "demo": "styles/visual-investigation/demo",
+   "needs": []
+  },
+  {
+   "id": "kino-montage",
+   "n": 6,
+   "name": "Constructivist Montage",
+   "dur": 60,
+   "frame": 2.5,
+   "window": [
+    0,
+    8
+   ],
+   "demo": "styles/kino-montage/demo",
+   "needs": []
+  },
+  {
+   "id": "telestrator",
+   "n": 7,
+   "name": "Sports Telestrator",
+   "dur": 54.4,
+   "frame": 13.6,
+   "window": [
+    9.6,
+    17.6
+   ],
+   "demo": "styles/telestrator/demo",
+   "needs": []
+  },
+  {
+   "id": "news-package",
+   "n": 8,
+   "name": "Broadcast News Package",
+   "dur": 53.5,
+   "frame": 4.4,
+   "window": [
+    0.4,
+    8.4
+   ],
+   "demo": "styles/news-package/demo",
+   "needs": []
+  },
+  {
+   "id": "crayon-book",
+   "n": 9,
+   "name": "Crayon Picture Book",
+   "dur": 52,
+   "frame": 43.68,
+   "window": [
+    39.68,
+    47.68
+   ],
+   "demo": "styles/crayon-book/demo",
+   "needs": []
+  },
+  {
+   "id": "watercolor",
+   "n": 10,
+   "name": "Watercolor Brush",
+   "dur": 113.6,
+   "frame": 68,
+   "window": [
+    64,
+    72
+   ],
+   "demo": "styles/watercolor/demo",
+   "needs": []
+  },
+  {
+   "id": "impasto",
+   "n": 11,
+   "name": "Impasto Oil Painting",
+   "dur": 39.7,
+   "frame": 28.58,
+   "window": [
+    24.58,
+    32.58
+   ],
+   "demo": "styles/impasto/demo",
+   "needs": []
+  },
+  {
+   "id": "urban-sketch",
+   "n": 12,
+   "name": "Urban Sketch · Pen & Wash",
+   "dur": 33.4,
+   "frame": 16.2,
+   "window": [
+    12.2,
+    20.2
+   ],
+   "demo": "styles/urban-sketch/demo",
+   "needs": []
+  },
+  {
+   "id": "colored-pencil",
+   "n": 13,
+   "name": "Colored-Pencil Science Illustration",
+   "dur": 50.8,
+   "frame": 50.1,
+   "window": [
+    42.8,
+    50.8
+   ],
+   "demo": "styles/colored-pencil/demo",
+   "needs": []
+  },
+  {
+   "id": "one-line",
+   "n": 14,
+   "name": "One-line Drawing",
+   "dur": 47.5,
+   "frame": 47.2,
+   "window": [
+    39.5,
+    47.5
+   ],
+   "demo": "styles/one-line/demo",
+   "needs": []
+  },
+  {
+   "id": "whiteboard",
+   "n": 15,
+   "name": "Whiteboard Explainer",
+   "dur": 111,
+   "frame": 55.5,
+   "window": [
+    51.5,
+    59.5
+   ],
+   "demo": "styles/whiteboard/demo",
+   "needs": []
+  },
+  {
+   "id": "chalkboard",
+   "n": 16,
+   "name": "Chalkboard",
+   "dur": 49.3,
+   "frame": 44.2,
+   "window": [
+    40.2,
+    48.2
+   ],
+   "demo": "styles/chalkboard/demo",
+   "needs": []
+  },
+  {
+   "id": "sketchnote",
+   "n": 17,
+   "name": "Sketchnote",
+   "dur": 51,
+   "frame": 48.7,
+   "window": [
+    43,
+    51
+   ],
+   "demo": "styles/sketchnote/demo",
+   "needs": []
+  },
+  {
+   "id": "stick-explainer",
+   "n": 18,
+   "name": "Stick-figure Explainer",
+   "dur": 52,
+   "frame": 9.5,
+   "window": [
+    5.5,
+    13.5
+   ],
+   "demo": "styles/stick-explainer/demo",
+   "needs": []
+  },
+  {
+   "id": "ipad-sketch",
+   "n": 19,
+   "name": "Tablet Sketch Explainer",
+   "dur": 51,
+   "frame": 46.45,
+   "window": [
+    42.45,
+    50.45
+   ],
+   "demo": "styles/ipad-sketch/demo",
+   "needs": []
+  },
+  {
+   "id": "marker-paper",
+   "n": 20,
+   "name": "Marker on Paper",
+   "dur": 52,
+   "frame": 6.9,
+   "window": [
+    2.9,
+    10.9
+   ],
+   "demo": "styles/marker-paper/demo",
+   "needs": []
+  },
+  {
+   "id": "ink-wash",
+   "n": 21,
+   "name": "Chinese Ink Wash",
+   "dur": 48,
+   "frame": 34.56,
+   "window": [
+    30.56,
+    38.56
+   ],
+   "demo": "styles/ink-wash/demo",
+   "needs": []
+  },
+  {
+   "id": "shadow-puppet",
+   "n": 22,
+   "name": "Shadow Puppetry",
+   "dur": 54.4,
+   "frame": 21.76,
+   "window": [
+    17.76,
+    25.76
+   ],
+   "demo": "styles/shadow-puppet/demo",
+   "needs": []
+  },
+  {
+   "id": "ukiyoe",
+   "n": 23,
+   "name": "Ukiyo-e",
+   "dur": 44,
+   "frame": 26.4,
+   "window": [
+    22.4,
+    30.4
+   ],
+   "demo": "styles/ukiyoe/demo",
+   "needs": []
+  },
+  {
+   "id": "papercut-red",
+   "n": 24,
+   "name": "Red Paper-cut",
+   "dur": 49,
+   "frame": 35.28,
+   "window": [
+    31.28,
+    39.28
+   ],
+   "demo": "styles/papercut-red/demo",
+   "needs": []
+  },
+  {
+   "id": "paper-lantern",
+   "n": 25,
+   "name": "Paper-cut Lightbox",
+   "dur": 51,
+   "frame": 9.6,
+   "window": [
+    5.6,
+    13.6
+   ],
+   "demo": "styles/paper-lantern/demo",
+   "needs": []
+  },
+  {
+   "id": "stained-glass",
+   "n": 26,
+   "name": "Stained Glass",
+   "dur": 56.5,
+   "frame": 40.68,
+   "window": [
+    36.68,
+    44.68
+   ],
+   "demo": "styles/stained-glass/demo",
+   "needs": []
+  },
+  {
+   "id": "gilded-illumination",
+   "n": 27,
+   "name": "Gilded Illumination",
+   "dur": 46.8,
+   "frame": 41.1,
+   "window": [
+    37.1,
+    45.1
+   ],
+   "demo": "styles/gilded-illumination/demo",
+   "needs": []
+  },
+  {
+   "id": "risograph",
+   "n": 28,
+   "name": "Risograph Print",
+   "dur": 40,
+   "frame": 28.8,
+   "window": [
+    24.8,
+    32.8
+   ],
+   "demo": "styles/risograph/demo",
+   "needs": []
+  },
+  {
+   "id": "halftone-dossier",
+   "n": 29,
+   "name": "Halftone Dossier",
+   "dur": 30,
+   "frame": 9,
+   "window": [
+    5,
+    13
+   ],
+   "demo": "styles/halftone-dossier/demo",
+   "needs": []
+  },
+  {
+   "id": "woodcut",
+   "n": 30,
+   "name": "Woodcut Print",
+   "dur": 58.5,
+   "frame": 49.14,
+   "window": [
+    45.14,
+    53.14
+   ],
+   "demo": "styles/woodcut/demo",
+   "needs": []
+  },
+  {
+   "id": "engraving",
+   "n": 31,
+   "name": "Copperplate Engraving",
+   "dur": 40,
+   "frame": 34,
+   "window": [
+    30,
+    38
+   ],
+   "demo": "styles/engraving/demo",
+   "needs": []
+  },
+  {
+   "id": "silkscreen-poster",
+   "n": 32,
+   "name": "Silkscreen Travel Poster",
+   "dur": 50,
+   "frame": 44.5,
+   "window": [
+    40.5,
+    48.5
+   ],
+   "demo": "styles/silkscreen-poster/demo",
+   "needs": []
+  },
+  {
+   "id": "printed-long-take",
+   "n": 33,
+   "name": "Scratchboard Long Take",
+   "dur": 60,
+   "frame": 16.1,
+   "window": [
+    12.1,
+    20.1
+   ],
+   "demo": "styles/printed-long-take/demo",
+   "needs": []
+  },
+  {
+   "id": "pop-art",
+   "n": 34,
+   "name": "Pop Art",
+   "dur": 52,
+   "frame": 42.4,
+   "window": [
+    38.4,
+    46.4
+   ],
+   "demo": "styles/pop-art/demo",
+   "needs": []
+  },
+  {
+   "id": "vintage-collage",
+   "n": 35,
+   "name": "Vintage Engraving Collage",
+   "dur": 52,
+   "frame": 9.6,
+   "window": [
+    5.6,
+    13.6
+   ],
+   "demo": "styles/vintage-collage/demo",
+   "needs": []
+  },
+  {
+   "id": "swiss-motion",
+   "n": 36,
+   "name": "Swiss Motion Graphics",
+   "dur": 44,
+   "frame": 31.68,
+   "window": [
+    27.68,
+    35.68
+   ],
+   "demo": "styles/swiss-motion/demo",
+   "needs": []
+  },
+  {
+   "id": "spy-titles",
+   "n": 37,
+   "name": "60s Spy Title Sequence",
+   "dur": 44.1,
+   "frame": 26.46,
+   "window": [
+    22.46,
+    30.46
+   ],
+   "demo": "styles/spy-titles/demo",
+   "needs": []
+  },
+  {
+   "id": "art-deco",
+   "n": 38,
+   "name": "Art Deco",
+   "dur": 58.4,
+   "frame": 17.52,
+   "window": [
+    13.52,
+    21.52
+   ],
+   "demo": "styles/art-deco/demo",
+   "needs": []
+  },
+  {
+   "id": "pictogram-motion",
+   "n": 39,
+   "name": "Pictogram Motion",
+   "dur": 50,
+   "frame": 9.2,
+   "window": [
+    5.2,
+    13.2
+   ],
+   "demo": "styles/pictogram-motion/demo",
+   "needs": []
+  },
+  {
+   "id": "bauhaus-shapes",
+   "n": 40,
+   "name": "Bauhaus Shapes",
+   "dur": 52,
+   "frame": 9.4,
+   "window": [
+    5.4,
+    13.4
+   ],
+   "demo": "styles/bauhaus-shapes/demo",
+   "needs": []
+  },
+  {
+   "id": "flat-space-explainer",
+   "n": 41,
+   "name": "Scale Zoom Explainer",
+   "dur": 52,
+   "frame": 8.9,
+   "window": [
+    4.9,
+    12.9
+   ],
+   "demo": "styles/flat-space-explainer/demo",
+   "needs": []
+  },
+  {
+   "id": "text-flash-cuts",
+   "n": 42,
+   "name": "Text Flash Cuts",
+   "dur": 46.2,
+   "frame": 38.3,
+   "window": [
+    34.3,
+    42.3
+   ],
+   "demo": "styles/text-flash-cuts/demo",
+   "needs": [
+    "image-generation"
+   ]
+  },
+  {
+   "id": "silhouette-rhythm",
+   "n": 43,
+   "name": "Silhouette Rhythm",
+   "dur": 49,
+   "frame": 37,
+   "window": [
+    33,
+    41
+   ],
+   "demo": "styles/silhouette-rhythm/demo",
+   "needs": []
+  },
+  {
+   "id": "blueprint",
+   "n": 44,
+   "name": "Blueprint",
+   "dur": 46.7,
+   "frame": 33.3,
+   "window": [
+    29.3,
+    37.3
+   ],
+   "demo": "styles/blueprint/demo",
+   "needs": []
+  },
+  {
+   "id": "iso-infographic",
+   "n": 45,
+   "name": "Isometric Infographic",
+   "dur": 58.8,
+   "frame": 35.28,
+   "window": [
+    31.28,
+    39.28
+   ],
+   "demo": "styles/iso-infographic/demo",
+   "needs": []
+  },
+  {
+   "id": "teardown",
+   "n": 46,
+   "name": "Exploded Teardown",
+   "dur": 38.8,
+   "frame": 9.75,
+   "window": [
+    5.75,
+    13.75
+   ],
+   "demo": "styles/teardown/demo",
+   "needs": []
+  },
+  {
+   "id": "hardcore-info",
+   "n": 47,
+   "name": "Line-Art Cutaway",
+   "dur": 52,
+   "frame": 14.5,
+   "window": [
+    10.5,
+    18.5
+   ],
+   "demo": "styles/hardcore-info/demo",
+   "needs": []
+  },
+  {
+   "id": "precise-mechanism",
+   "n": 48,
+   "name": "Color-Coded Mechanism",
+   "dur": 52,
+   "frame": 21,
+   "window": [
+    17,
+    25
+   ],
+   "demo": "styles/precise-mechanism/demo",
+   "needs": []
+  },
+  {
+   "id": "instruction-manual",
+   "n": 49,
+   "name": "Instruction Manual Art",
+   "dur": 50.6,
+   "frame": 6.1,
+   "window": [
+    2.1,
+    10.1
+   ],
+   "demo": "styles/instruction-manual/demo",
+   "needs": []
+  },
+  {
+   "id": "pen-plotter",
+   "n": 50,
+   "name": "Pen Plotter",
+   "dur": 49.9,
+   "frame": 18.4,
+   "window": [
+    14.4,
+    22.4
+   ],
+   "demo": "styles/pen-plotter/demo",
+   "needs": []
+  },
+  {
+   "id": "assembly-line-diagram",
+   "n": 51,
+   "name": "Assembly-Line Diagram",
+   "dur": 54.9,
+   "frame": 8.24,
+   "window": [
+    4.24,
+    12.24
+   ],
+   "demo": "styles/assembly-line-diagram/demo",
+   "needs": []
+  },
+  {
+   "id": "rubber-hose",
+   "n": 52,
+   "name": "1930s Rubber Hose Cartoon",
+   "dur": 50,
+   "frame": 30,
+   "window": [
+    26,
+    34
+   ],
+   "demo": "styles/rubber-hose/demo",
+   "needs": []
+  },
+  {
+   "id": "cel-anime-80s",
+   "n": 53,
+   "name": "80s Cel Anime",
+   "dur": 59,
+   "frame": 13.2,
+   "window": [
+    9.2,
+    17.2
+   ],
+   "demo": "styles/cel-anime-80s/demo",
+   "needs": []
+  },
+  {
+   "id": "scifi-toon",
+   "n": 54,
+   "name": "Sci-Fi Sitcom Toon",
+   "dur": 57.5,
+   "frame": 11.5,
+   "window": [
+    7.5,
+    15.5
+   ],
+   "demo": "styles/scifi-toon/demo",
+   "needs": []
+  },
+  {
+   "id": "midcentury-toon",
+   "n": 55,
+   "name": "Mid-century Cartoon",
+   "dur": 40,
+   "frame": 3.2,
+   "window": [
+    0,
+    8
+   ],
+   "demo": "styles/midcentury-toon/demo",
+   "needs": []
+  },
+  {
+   "id": "comic-history",
+   "n": 56,
+   "name": "Comic History Cartoon",
+   "dur": 51,
+   "frame": 9.9,
+   "window": [
+    5.9,
+    13.9
+   ],
+   "demo": "styles/comic-history/demo",
+   "needs": [
+    "image-generation"
+   ]
+  },
+  {
+   "id": "manga-panels",
+   "n": 57,
+   "name": "Manga Panels",
+   "dur": 48,
+   "frame": 40.2,
+   "window": [
+    36.2,
+    44.2
+   ],
+   "demo": "styles/manga-panels/demo",
+   "needs": [
+    "image-generation"
+   ]
+  },
+  {
+   "id": "pixel-rpg",
+   "n": 58,
+   "name": "16-bit Pixel RPG",
+   "dur": 54.5,
+   "frame": 27.25,
+   "window": [
+    23.25,
+    31.25
+   ],
+   "demo": "styles/pixel-rpg/demo",
+   "needs": []
+  },
+  {
+   "id": "hd-2d",
+   "n": 59,
+   "name": "2.5D Pixel Art",
+   "dur": 76.5,
+   "frame": 55.08,
+   "window": [
+    51.08,
+    59.08
+   ],
+   "demo": "styles/hd-2d/demo",
+   "needs": []
+  },
+  {
+   "id": "microgame",
+   "n": 60,
+   "name": "Microgame Frenzy",
+   "dur": 59.8,
+   "frame": 23.92,
+   "window": [
+    19.92,
+    27.92
+   ],
+   "demo": "styles/microgame/demo",
+   "needs": []
+  },
+  {
+   "id": "game-show",
+   "n": 61,
+   "name": "Rhythm Game Show",
+   "dur": 148.8,
+   "frame": 74.4,
+   "window": [
+    70.4,
+    78.4
+   ],
+   "demo": "styles/game-show/demo",
+   "needs": []
+  },
+  {
+   "id": "ascii-crt",
+   "n": 62,
+   "name": "CRT ASCII Terminal",
+   "dur": 59.8,
+   "frame": 50.23,
+   "window": [
+    46.23,
+    54.23
+   ],
+   "demo": "styles/ascii-crt/demo",
+   "needs": []
+  },
+  {
+   "id": "silent-film",
+   "n": 63,
+   "name": "1920s Silent Film",
+   "dur": 54.2,
+   "frame": 39.02,
+   "window": [
+    35.02,
+    43.02
+   ],
+   "demo": "styles/silent-film/demo",
+   "needs": []
+  },
+  {
+   "id": "backrooms",
+   "n": 64,
+   "name": "Liminal Found Footage",
+   "dur": 59.7,
+   "frame": 8.96,
+   "window": [
+    4.96,
+    12.96
+   ],
+   "demo": "styles/backrooms/demo",
+   "needs": []
+  },
+  {
+   "id": "scratch-film",
+   "n": 65,
+   "name": "Scratch Film",
+   "dur": 52,
+   "frame": 39.2,
+   "window": [
+    35.2,
+    43.2
+   ],
+   "demo": "styles/scratch-film/demo",
+   "needs": []
+  },
+  {
+   "id": "double-exposure",
+   "n": 66,
+   "name": "Double Exposure",
+   "dur": 50.5,
+   "frame": 38.5,
+   "window": [
+    34.5,
+    42.5
+   ],
+   "demo": "styles/double-exposure/demo",
+   "needs": []
+  },
+  {
+   "id": "dark-keynote",
+   "n": 67,
+   "name": "Dark Tech Keynote",
+   "dur": 42,
+   "frame": 8.4,
+   "window": [
+    4.4,
+    12.4
+   ],
+   "demo": "styles/dark-keynote/demo",
+   "needs": []
+  },
+  {
+   "id": "hologram-hud",
+   "n": 69,
+   "name": "Sci-fi Hologram HUD",
+   "dur": 39,
+   "frame": 25.5,
+   "window": [
+    21.5,
+    29.5
+   ],
+   "demo": "styles/hologram-hud/demo",
+   "needs": []
+  },
+  {
+   "id": "desktop-flythrough",
+   "n": 70,
+   "name": "Tabletop App Flythrough",
+   "dur": 60,
+   "frame": 56.85,
+   "window": [
+    52,
+    60
+   ],
+   "demo": "styles/desktop-flythrough/demo",
+   "needs": []
+  },
+  {
+   "id": "spreadsheet",
+   "n": 71,
+   "name": "Spreadsheet Film",
+   "dur": 52,
+   "frame": 47.3,
+   "window": [
+    43.3,
+    51.3
+   ],
+   "demo": "styles/spreadsheet/demo",
+   "needs": []
+  },
+  {
+   "id": "one-bit-dither",
+   "n": 72,
+   "name": "1-bit Dither",
+   "dur": 50,
+   "frame": 25.5,
+   "window": [
+    21.5,
+    29.5
+   ],
+   "demo": "styles/one-bit-dither/demo",
+   "needs": []
+  },
+  {
+   "id": "circuit-board",
+   "n": 73,
+   "name": "Circuit Board",
+   "dur": 60,
+   "frame": 58,
+   "window": [
+    52,
+    60
+   ],
+   "demo": "styles/circuit-board/demo",
+   "needs": []
+  },
+  {
+   "id": "firefly-pointillism",
+   "n": 74,
+   "name": "Firefly Pointillism",
+   "dur": 50.6,
+   "frame": 49.8,
+   "window": [
+    42.6,
+    50.6
+   ],
+   "demo": null,
+   "needs": []
+  },
+  {
+   "id": "flow-field",
+   "n": 75,
+   "name": "Flow-field Wind Lines",
+   "dur": 52,
+   "frame": 24.9,
+   "window": [
+    20.9,
+    28.9
+   ],
+   "demo": "styles/flow-field/demo",
+   "needs": []
+  },
+  {
+   "id": "oscilloscope-math",
+   "n": 76,
+   "name": "Oscilloscope Math",
+   "dur": 51.1,
+   "frame": 28.6,
+   "window": [
+    24.6,
+    32.6
+   ],
+   "demo": null,
+   "needs": []
+  },
+  {
+   "id": "neon-tubes",
+   "n": 77,
+   "name": "Neon Tubes",
+   "dur": 48,
+   "frame": 16.75,
+   "window": [
+    12.75,
+    20.75
+   ],
+   "demo": "styles/neon-tubes/demo",
+   "needs": []
+  },
+  {
+   "id": "brick-toy",
+   "n": 78,
+   "name": "Brick Toy",
+   "dur": 54,
+   "frame": 38.88,
+   "window": [
+    34.88,
+    42.88
+   ],
+   "demo": "styles/brick-toy/demo",
+   "needs": []
+  },
+  {
+   "id": "paper-popup",
+   "n": 79,
+   "name": "Paper Pop-up Book",
+   "dur": 133,
+   "frame": 16,
+   "window": [
+    12,
+    20
+   ],
+   "demo": "styles/paper-popup/demo",
+   "needs": []
+  },
+  {
+   "id": "tilt-shift",
+   "n": 80,
+   "name": "Tilt-Shift Miniature",
+   "dur": 38,
+   "frame": 22.8,
+   "window": [
+    18.8,
+    26.8
+   ],
+   "demo": "styles/tilt-shift/demo",
+   "needs": []
+  },
+  {
+   "id": "lowpoly-island",
+   "n": 81,
+   "name": "Low-poly Isometric Island",
+   "dur": 53,
+   "frame": 21.2,
+   "window": [
+    17.2,
+    25.2
+   ],
+   "demo": "styles/lowpoly-island/demo",
+   "needs": []
+  },
+  {
+   "id": "glass-product",
+   "n": 82,
+   "name": "Glass Product Render",
+   "dur": 32,
+   "frame": 19.2,
+   "window": [
+    15.2,
+    23.2
+   ],
+   "demo": "styles/glass-product/demo",
+   "needs": []
+  },
+  {
+   "id": "memphis-diorama",
+   "n": 83,
+   "name": "Memphis Diorama",
+   "dur": 45,
+   "frame": 25,
+   "window": [
+    21,
+    29
+   ],
+   "demo": "styles/memphis-diorama/demo",
+   "needs": []
+  },
+  {
+   "id": "isometric-picture-book",
+   "n": 84,
+   "name": "Isometric People Scene",
+   "dur": 59.8,
+   "frame": 37.5,
+   "window": [
+    33.5,
+    41.5
+   ],
+   "demo": "styles/isometric-picture-book/demo",
+   "needs": []
+  },
+  {
+   "id": "crayon-world",
+   "n": 85,
+   "name": "Crayon World 3D",
+   "dur": 64.5,
+   "frame": 32.5,
+   "window": [
+    28.5,
+    36.5
+   ],
+   "demo": "styles/crayon-world/demo",
+   "needs": []
+  },
+  {
+   "id": "satellite-briefing",
+   "n": 86,
+   "name": "Satellite Briefing",
+   "dur": 37.8,
+   "frame": 37.4,
+   "window": [
+    29.8,
+    37.8
+   ],
+   "demo": "styles/satellite-briefing/demo",
+   "needs": []
+  },
+  {
+   "id": "briefing-board",
+   "n": 87,
+   "name": "Engineering Briefing Board",
+   "dur": 40,
+   "frame": 39.9,
+   "window": [
+    32,
+    40
+   ],
+   "demo": "styles/briefing-board/demo",
+   "needs": []
+  },
+  {
+   "id": "lidar-survey",
+   "n": 88,
+   "name": "LiDAR Survey",
+   "dur": 40,
+   "frame": 10.9,
+   "window": [
+    6.9,
+    14.9
+   ],
+   "demo": "styles/lidar-survey/demo",
+   "needs": []
+  },
+  {
+   "id": "microscope",
+   "n": 89,
+   "name": "Under the Microscope",
+   "dur": 39.5,
+   "frame": 6.5,
+   "window": [
+    2.5,
+    10.5
+   ],
+   "demo": "styles/microscope/demo",
+   "needs": []
+  },
+  {
+   "id": "archive-lighttable",
+   "n": 90,
+   "name": "Archive Light Table",
+   "dur": 40,
+   "frame": 22.3,
+   "window": [
+    18.3,
+    26.3
+   ],
+   "demo": "styles/archive-lighttable/demo",
+   "needs": []
+  },
+  {
+   "id": "security-xray",
+   "n": 91,
+   "name": "Security X-ray",
+   "dur": 51.9,
+   "frame": 16.6,
+   "window": [
+    12.6,
+    20.6
+   ],
+   "demo": "styles/security-xray/demo",
+   "needs": []
+  },
+  {
+   "id": "dark-documentary",
+   "n": 92,
+   "name": "Radar Sweep Documentary",
+   "dur": 52,
+   "frame": 16,
+   "window": [
+    12,
+    20
+   ],
+   "demo": "styles/dark-documentary/demo",
+   "needs": []
+  },
+  {
+   "id": "thermal-camera",
+   "n": 93,
+   "name": "Thermal Camera",
+   "dur": 49,
+   "frame": 1.3,
+   "window": [
+    0,
+    8
+   ],
+   "demo": "styles/thermal-camera/demo",
+   "needs": []
+  },
+  {
+   "id": "dataviz",
+   "n": 94,
+   "name": "Data Storytelling",
+   "dur": 50,
+   "frame": 42,
+   "window": [
+    38,
+    46
+   ],
+   "demo": "styles/dataviz/demo",
+   "needs": []
+  },
+  {
+   "id": "white-model",
+   "n": 95,
+   "name": "Projection-Mapped Model",
+   "dur": 40,
+   "frame": 30.4,
+   "window": [
+    26.4,
+    34.4
+   ],
+   "demo": "styles/white-model/demo",
+   "needs": []
+  },
+  {
+   "id": "data-physical",
+   "n": 96,
+   "name": "Data Physicalization",
+   "dur": 39.4,
+   "frame": 37.8,
+   "window": [
+    31.4,
+    39.4
+   ],
+   "demo": "styles/data-physical/demo",
+   "needs": []
+  },
+  {
+   "id": "transit-map",
+   "n": 97,
+   "name": "Transit Map",
+   "dur": 47,
+   "frame": 36.2,
+   "window": [
+    32.2,
+    40.2
+   ],
+   "demo": "styles/transit-map/demo",
+   "needs": []
+  },
+  {
+   "id": "map-explainer",
+   "n": 98,
+   "name": "3D Map Explainer",
+   "dur": 52,
+   "frame": 13.8,
+   "window": [
+    9.8,
+    17.8
+   ],
+   "demo": "styles/map-explainer/demo",
+   "needs": []
+  },
+  {
+   "id": "pip-simulation",
+   "n": 99,
+   "name": "Blob Simulation",
+   "dur": 52,
+   "frame": 44.7,
+   "window": [
+    40.7,
+    48.7
+   ],
+   "demo": "styles/pip-simulation/demo",
+   "needs": []
+  }
+ ],
+ "excluded": [
+  {
+   "id": "living-screencast",
+   "n": 68,
+   "why": "Clawd và giao diện app Claude trong phim không có giấy phép (LICENSE upstream: LicenseRef-Clawd, ThirdPartyMarks)"
+  }
+ ]
+}
