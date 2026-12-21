@@ -41,17 +41,25 @@ test('the counter sample: early mechanic, device + low shot after every shrink, 
   assert.deepEqual(counter.checkEpisode(counterBrief), []);
   const tl = counter.planTimeline(counterBrief);
   const shrinks = tl.heights.events.filter((e) => !e.instant).map((e) => e.to);
-  assert.deepEqual(shrinks, [64, 32, 16]);
-  assert.equal(tl.heights.open, 16);
+  assert.deepEqual(shrinks, [56, 28, 14]);
+  assert.equal(tl.heights.open, 14);
   assert.ok(tl.lines.every((l) => l.who), 'every line names its speaker for the caption colour');
 });
 
 test('the counter checker wants the meter and a low shot after a shrink', () => {
   const bad = structuredClone(counterBrief);
-  const i = bad.lines.findIndex((l) => l.shots.some((s) => s.shrink?.to === 64));
+  const i = bad.lines.findIndex((l) => l.shots.some((s) => s.shrink?.to === 56));
   bad.lines.splice(i + 1, 2);   // drop the beep line and the low shot after it
   const errors = counter.checkEpisode(bad).join('\n');
   assert.match(errors, /đồng hồ|góc thấp/);
+});
+
+test('blocky sound is ambience + foley + hard SFX, no music, by default (owner 18/12)', () => {
+  const cfg = read('opuscraft.config.json').blocky;
+  assert.equal(cfg.music, false);
+  const audio = fs.readFileSync(new URL('../tools/blocky/audio.py', import.meta.url), 'utf8');
+  assert.match(audio, /def honk\(self\)/);
+  assert.ok(!/dễ thương/.test(JSON.stringify(read('shotcraft/counter-bible.json').series)), 'the praise mechanic is retired');
 });
 
 test('the bibles keep nothing that identifies another channel', () => {
@@ -61,4 +69,27 @@ test('the bibles keep nothing that identifies another channel', () => {
     for (const look of bible.avoid.looks) assert.ok(!cast.includes(look.toLocaleLowerCase('vi')), `${file}: ${look}`);
     assert.ok(!/roblox/i.test(JSON.stringify(bible.cast)));
   }
+});
+
+test('GitHub renders only briefs with a committed approval that says DUYỆT', async () => {
+  const q = await import('../tools/blocky/queue.mjs');
+  const dir = fs.mkdtempSync('/tmp/q-');
+  const brief = `${dir}/thu.json`;
+  fs.writeFileSync(brief, JSON.stringify({ format: 'town', name: 'thu' }));
+  assert.match(q.status(brief).why, /chưa duyệt/);
+  fs.writeFileSync(q.approvalPath(brief), '# Duyệt\nKết luận: TỪ CHỐI\n');
+  assert.equal(q.status(brief).ok, false);
+  fs.writeFileSync(q.approvalPath(brief), '# Duyệt\n**Kết luận: DUYỆT**\n');
+  assert.equal(q.status(brief).ok, true);
+  assert.equal(q.status('../x;rm.json').ok, false);
+  const wf = fs.readFileSync(new URL('../.github/workflows/blocky-render.yml', import.meta.url), 'utf8');
+  assert.match(wf, /queue\.mjs matrix/);
+  // look sheets need no approval, but still a valid brief
+  const fresh = `${dir}/moi.json`;
+  fs.writeFileSync(fresh, JSON.stringify({ format: 'town', name: 'moi' }));
+  assert.equal(q.status(fresh, { approval: false }).ok, true);
+  assert.equal(q.status(`${dir}/khong-co.json`, { approval: false }).ok, false);
+  const pw = fs.readFileSync(new URL('../.github/workflows/blocky-preview.yml', import.meta.url), 'utf8');
+  assert.match(pw, /queue\.mjs preview/);
+  assert.match(pw, /LOOK_APPROVED: '0'/);
 });

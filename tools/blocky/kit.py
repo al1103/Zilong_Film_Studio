@@ -31,6 +31,12 @@ def lerp(a, b, t):
 _mats = {}
 
 
+def lin(c):
+    """Palettes are written as screen (sRGB) colours; Blender wants linear ones. Without this the skin
+    tones render pale and turn grey in the shade (reviewer 18/12: 'mặt xám')."""
+    return tuple((x / 12.92) if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c[:3])
+
+
 def mat(name, color, rough=0.55, emit=0.0, emit_color=None):
     key = (name, tuple(round(c, 3) for c in color), rough, emit)
     if key in _mats:
@@ -38,12 +44,12 @@ def mat(name, color, rough=0.55, emit=0.0, emit_color=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (*color, 1)
+    b.inputs['Base Color'].default_value = (*lin(color), 1)
     b.inputs['Roughness'].default_value = rough
     if 'Specular IOR Level' in b.inputs:
         b.inputs['Specular IOR Level'].default_value = 0.25
     if emit:
-        b.inputs['Emission Color'].default_value = (*(emit_color or color), 1)
+        b.inputs['Emission Color'].default_value = (*lin(emit_color or color), 1)
         b.inputs['Emission Strength'].default_value = emit
     _mats[key] = m
     return m
@@ -57,9 +63,9 @@ def brick_mat(name, c1, c2, mortar, scale=0.6):
     b.inputs['Roughness'].default_value = 0.8
     tc = nt.nodes.new('ShaderNodeTexCoord')
     br = nt.nodes.new('ShaderNodeTexBrick')
-    br.inputs['Color1'].default_value = (*c1, 1)
-    br.inputs['Color2'].default_value = (*c2, 1)
-    br.inputs['Mortar'].default_value = (*mortar, 1)
+    br.inputs['Color1'].default_value = (*lin(c1), 1)
+    br.inputs['Color2'].default_value = (*lin(c2), 1)
+    br.inputs['Mortar'].default_value = (*lin(mortar), 1)
     br.inputs['Scale'].default_value = scale
     br.inputs['Mortar Size'].default_value = 0.025
     nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
@@ -77,10 +83,12 @@ def stripe_mat(name, c1, c2, scale=6.0):
     w.inputs['Scale'].default_value = scale
     w.inputs['Distortion'].default_value = 0
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.interpolation = 'CONSTANT'
-    ramp.color_ramp.elements[0].color = (*c1, 1)
-    ramp.color_ramp.elements[1].position = 0.5
-    ramp.color_ramp.elements[1].color = (*c2, 1)
+    # soft band edges: hard CONSTANT bands shimmer into moiré on far or tilted faces (awnings, umbrellas)
+    ramp.color_ramp.interpolation = 'EASE'
+    ramp.color_ramp.elements[0].position = 0.35
+    ramp.color_ramp.elements[0].color = (*lin(c1), 1)
+    ramp.color_ramp.elements[1].position = 0.65
+    ramp.color_ramp.elements[1].color = (*lin(c2), 1)
     nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
     nt.links.new(w.outputs['Fac'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
@@ -193,8 +201,10 @@ def face_mat(faces_dir, expr):
     if expr not in _face_mats:
         m = bpy.data.materials.new('face_' + expr)
         m.use_nodes = True
-        m.blend_method = 'CLIP'
-        m.shadow_method = 'NONE'
+        if hasattr(m, 'blend_method'):
+            m.blend_method = 'CLIP'
+        if hasattr(m, 'shadow_method'):   # EEVEE Next (Blender 4.2+) dropped shadow_method; see face_plane below
+            m.shadow_method = 'NONE'
         nt = m.node_tree
         b = nt.nodes['Principled BSDF']
         tex = nt.nodes.new('ShaderNodeTexImage')
@@ -237,11 +247,19 @@ class Person:
         bpy.context.collection.objects.link(self.face_plane)
         self.face_plane.parent = self.neck
         self.face_plane.location = (0.617, 0, 0.6)
+        if hasattr(self.face_plane, 'visible_shadow'):
+            self.face_plane.visible_shadow = False  # the face card never casts a shadow (EEVEE Next replaced shadow_method)
         self.faces_dir = faces_dir
         self.arm, self.leg = {}, {}
+        # a wrapped gift held in front of the chest, shown with pose(gift=True) (arms in the 'carry' pose)
+        self.gift = box(f'{name}_gift', (1.1, 1.9, 1.0), (1.5, 0, 0.95), mat('gift', (0.85, 0.18, 0.2), 0.5), self.hips, 0.06)
+        ribbon = mat('ribbon', (1.0, 0.85, 0.2), 0.4)
+        box(f'{name}_giftrib1', (1.14, 0.22, 1.04), (0, 0, 0), ribbon, self.gift, 0.02)
+        box(f'{name}_giftrib2', (0.22, 1.94, 1.04), (0, 0, 0), ribbon, self.gift, 0.02)
+        self.gift_on = False
         for side, y in (('l', 1.5), ('r', -1.5)):
             sh = empty(f'{name}_sh_{side}', (0, y, 1.75), self.hips)
-            box(f'{name}_arm_{side}', (1.0, 1.0, 2.0), (0, 0, -0.75), skin, sh, 0.12)
+            box(f'{name}_arm_{side}', (1.0, 1.0, 1.96), (0, 0, -0.77), skin, sh, 0.12)  # top sits under the sleeve top: coplanar tops z-fought into a skin grid
             box(f'{name}_sleeve_{side}', (1.04, 1.04, 0.9), (0, 0, -0.2), shirt, sh, 0.1)
             self.arm[side] = sh
             hp = empty(f'{name}_hip_{side}', (0, y / 3, 0), self.hips)
@@ -263,10 +281,11 @@ class Person:
         elif item == 'bun':
             box(f'{n}_hair', (1.28, 1.33, 0.36), (-0.04, 0, 1.18), hair, hd, 0.16)
             box(f'{n}_bun', (0.6, 0.6, 0.55), (-0.45, 0, 1.4), hair, hd, 0.25)
-        elif item == 'greyhair':
+        elif item in ('greyhair', 'greyhair-f'):  # -f: same short grey hair, no moustache (old women)
             box(f'{n}_hair', (1.26, 1.33, 0.3), (-0.06, 0, 1.15), hair, hd, 0.12)
             box(f'{n}_hairside', (0.9, 1.34, 0.45), (-0.2, 0, 0.88), hair, hd, 0.1)
-            box(f'{n}_mustache', (0.08, 0.62, 0.16), (0.64, 0, 0.36), hair, hd, 0.04)
+            if item == 'greyhair':
+                box(f'{n}_mustache', (0.08, 0.62, 0.16), (0.64, 0, 0.36), hair, hd, 0.04)
         elif item == 'backpack':
             bag = mat('backpack', col, 0.65)
             box(f'{n}_bag', (0.95, 1.75, 2.15), (-0.98, 0, 0.25), bag, t, 0.22)
@@ -336,11 +355,15 @@ class Person:
 
     def show(self, on):
         set_hidden(self.root, not on)
+        if on:
+            set_hidden(self.gift, not self.gift_on)
 
     def pose(self, loc, yaw=0.0, lean=0.0, roll=0.0, drop=0.0, arms=(0.0, 0.0), arm_out=(0.0, 0.0),
-             legs=(0.0, 0.0), head=(0.0, 0.0), squash=1.0):
+             legs=(0.0, 0.0), head=(0.0, 0.0), squash=1.0, gift=False):
         """Angles in degrees; arms/legs swing forward (+); drop lowers the hips (sitting)."""
         s = self.scale
+        self.gift_on = gift
+        set_hidden(self.gift, not gift)
         self.root.location = (loc[0], loc[1], loc[2] - drop * s)
         self.root.rotation_euler = Euler((0, 0, math.radians(yaw)))
         self.root.scale = (s, s, s * squash)
@@ -415,7 +438,7 @@ def act(do, t, phase=0.0, seat=SEAT):
     if do == 'rub-back':
         return dict(arms=(-35, -35), arm_out=(10, 10), lean=-12, head=(-10, 0))
     if do == 'hold-up':
-        return dict(arms=(150, 150), arm_out=(-6, -6), head=(-14, 0), lean=-5)
+        return dict(arms=(80, 80), arm_out=(-12, -12), head=(-6, 0), lean=-4)  # a stool held out in front, proud
     if do == 'cry':
         return dict(arms=(4, 130), arm_out=(0, -22), head=(16, 0), lean=6)
     if do == 'hand-shoulder':
@@ -431,22 +454,61 @@ def act(do, t, phase=0.0, seat=SEAT):
         return dict(arms=(4, 118), arm_out=(0, -8), head=(-4, 0))
     if do == 'chair':
         return dict(**sitting)
+    if do == 'hold':  # right hand out in front, holding a thing (town things: props.hold)
+        return dict(arms=(4 + breathe, 72), arm_out=(0, -4), head=(breathe - 2, 0))
+    if do == 'hold-high':  # right hand up: a balloon string, a kite line, a sign
+        return dict(arms=(4 + breathe, 160), arm_out=(0, 6), head=(-8, 0))
+    if do == 'walk-hold':
+        sw = 32 * math.sin(ph * 1.7)
+        return dict(arms=(-sw, 72), arm_out=(0, -4), legs=(sw, -sw), lean=4, bob=abs(math.sin(ph * 1.7)) * 0.12)
+    if do == 'tiptoe':
+        sw = 14 * math.sin(ph * 1.2)
+        return dict(arms=(40, 40), arm_out=(12, 12), legs=(sw, -sw), lean=10, bob=0.25 + abs(math.sin(ph * 1.2)) * 0.06,
+                    head=(6, 0))
+    if do == 'walk-back':  # walking backwards, looking over a shoulder
+        sw = 24 * math.sin(ph * 1.5)
+        return dict(arms=(sw, -sw), legs=(-sw, sw), lean=-6, bob=abs(math.sin(ph * 1.5)) * 0.1, head=(0, 35))
+    if do == 'bow':
+        return dict(lean=28, arms=(8, 8), head=(14, 0))
+    if do == 'clap':
+        k = abs(math.sin(ph * 3.2))
+        return dict(arms=(78, 78), arm_out=(-18 * k - 4, -18 * k - 4), head=(-4, 0))
+    if do == 'look-up':
+        return dict(arms=(4, 4), head=(-26, 0), lean=-6)
+    if do == 'think':
+        return dict(arms=(4, 125), arm_out=(0, -26), head=(6, 12))
     return dict(arms=(2, 2))
 
 
 def build_grade(sc):
-    sc.use_nodes = True
-    ct = sc.node_tree
-    ct.nodes.clear()
+    # Blender <= 4.x keeps the compositor on scene.node_tree; Blender 5.x moved it to a node group
+    # (scene.compositing_node_group) with a Group Output and ShaderNodeMix instead of MixRGB.
+    if getattr(sc, 'node_tree', None) is not None:
+        sc.use_nodes = True
+        ct = sc.node_tree
+        ct.nodes.clear()
+        rl = ct.nodes.new('CompositorNodeRLayers')
+        hs = ct.nodes.new('CompositorNodeHueSat')
+        mix = ct.nodes.new('CompositorNodeMixRGB')
+        mix.blend_type = 'MULTIPLY'
+        comp = ct.nodes.new('CompositorNodeComposite')
+        ct.links.new(rl.outputs['Image'], hs.inputs['Image'])
+        ct.links.new(hs.outputs['Image'], mix.inputs[1])
+        ct.links.new(mix.outputs['Image'], comp.inputs['Image'])
+        return dict(hs=hs, mix=mix, fac=mix.inputs[0], color=mix.inputs[2])
+    ct = bpy.data.node_groups.new('BlockyGrade', 'CompositorNodeTree')
+    sc.compositing_node_group = ct
+    ct.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
     rl = ct.nodes.new('CompositorNodeRLayers')
     hs = ct.nodes.new('CompositorNodeHueSat')
-    mix = ct.nodes.new('CompositorNodeMixRGB')
+    mix = ct.nodes.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
     mix.blend_type = 'MULTIPLY'
-    comp = ct.nodes.new('CompositorNodeComposite')
+    comp = ct.nodes.new('NodeGroupOutput')
     ct.links.new(rl.outputs['Image'], hs.inputs['Image'])
-    ct.links.new(hs.outputs['Image'], mix.inputs[1])
-    ct.links.new(mix.outputs['Image'], comp.inputs['Image'])
-    return dict(hs=hs, mix=mix)
+    ct.links.new(hs.outputs['Image'], mix.inputs[6])   # A (colour)
+    ct.links.new(mix.outputs[2], comp.inputs[0])      # Result (colour)
+    return dict(hs=hs, mix=mix, fac=mix.inputs[0], color=mix.inputs[7])  # B (colour)
 
 
 def set_grade(G, mood, tint):
@@ -454,11 +516,11 @@ def set_grade(G, mood, tint):
     fac, col = 0.0, (1, 1, 1)
     if tint == 'warm':
         fac, col = 0.12, (1.0, 0.93, 0.85)
-    if mood == 'flash':
-        sat, fac, col = 0.25, 0.75, (1.0, 0.82, 0.58)
+    if mood == 'flash':  # old-photo warmth, but the blue stool must still read blue
+        sat, fac, col = 0.5, 0.55, (1.0, 0.8, 0.55)  # a clear sepia: reads as 'long ago' at a glance
     G['hs'].inputs['Saturation'].default_value = sat
-    G['mix'].inputs['Fac'].default_value = fac
-    G['mix'].inputs[2].default_value = (*col, 1)
+    G['fac'].default_value = fac
+    G['color'].default_value = (*col, 1)
 
 
 def look_at(cam, pos, aim, lens):

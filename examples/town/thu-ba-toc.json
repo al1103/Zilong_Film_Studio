@@ -1,0 +1,1644 @@
+{
+  "name": "thu-ba-toc",
+  "title": "Thị trấn THỨ BA CẤM CẮT TÓC, ai cắt là bị khen tới tối",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "series": {
+    "kind": "gio-giac",
+    "subject": "cắt tóc thứ Ba",
+    "lang": "vi"
+  },
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "THỨ BA CẤM CẮT TÓC",
+  "premise": "Ở thị trấn Gạch Hồng không ai được cắt tóc vào thứ Ba, vì đó là ngày chú thợ cắt tóc bắt chuyến xe duy nhất sang làng chài bên sông, nơi không có thợ cắt tóc và ngư dân chỉ lên bờ vào thứ Ba.",
+  "town": {
+    "rule": "Thứ Ba, không ai được cắt tóc.",
+    "frame": "Tiệm tóc đóng cửa, biển TIỆM TÓC KÉO đổi thành THỨ BA NGHỈ, người qua đường ai cũng tóc dài buộc túm, biển CẤM CẮT TÓC dưới loa.",
+    "gags": [
+      "thứ Hai cả phố xếp hàng dài trước tiệm tóc",
+      "ai lỡ hẹn thì tóc mái dài buộc túm như cây dừa",
+      "con chó lông xù đi qua như cái chổi lau nhà",
+      "thứ Ba kéo trong thị trấn bị cất hết vào tủ",
+      "học sinh phải vén tóc mái mới thấy bảng đen"
+    ],
+    "exception": "Bi mới chuyển tới, tóc mái dài tới mũi, năn nỉ chú Kéo cắt đúng sáng thứ Ba.",
+    "cost": "Ai cắt tóc thứ Ba, cả phố kéo tới xếp hàng khen kiểu tóc mới, khen tới tối.",
+    "reveal": "Làng chài bên sông không có thợ cắt tóc, ngư dân chỉ lên bờ vào thứ Ba. Chú Kéo bắt chuyến xe buýt duy nhất sang cắt tóc cho cả làng, mang theo giỏ cam cho trẻ con; ai nhờ chú cũng không nỡ từ chối, nên cả thị trấn cấm cắt tóc ngày đó.",
+    "resolve": "Thứ Ba sau, xe buýt chở cả làng chài sang Gạch Hồng; giữa quảng trường, chú Kéo cắt tóc cho từng người đúng thứ Ba, điều bị cấm, và cả phố xếp hàng khen.",
+    "seeds": [
+      {
+        "id": "gio-cam",
+        "plant": 11,
+        "pay": 22,
+        "what": "giỏ cam để sẵn ở cửa tiệm = quà cho trẻ làng chài"
+      },
+      {
+        "id": "ben-xe",
+        "plant": 12,
+        "pay": 18,
+        "what": "chú Kéo cứ nhìn ra bến xe buýt = chuyến xe sang làng chài"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 13,
+        "pay": 21,
+        "what": "bảng tin khoanh đỏ THỨ BA = NGÀY LÀNG CHÀI"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Ở chỗ bạn có ai chịu đi thật xa chỉ để giúp người khác không?",
+    "sign": "CẤM CẮT TÓC",
+    "board": {
+      "head": "LỊCH TUẦN",
+      "count": "THỨ BA",
+      "reveal": "NGÀY LÀNG CHÀI",
+      "tick": [
+        "THỨ HAI",
+        "THỨ BA"
+      ],
+      "spin": {
+        "from": 1,
+        "to": 52,
+        "suffix": " TUẦN"
+      }
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "tiem-toc",
+        "kind": "signpost",
+        "at": "cafe",
+        "off": [
+          10,
+          -2.6
+        ],
+        "yaw": 180,
+        "color": [
+          0.98,
+          0.95,
+          0.9
+        ],
+        "text": "TIỆM TÓC KÉO",
+        "textColor": [
+          0.8,
+          0.15,
+          0.15
+        ]
+      },
+      {
+        "id": "gio-cam",
+        "kind": "basket",
+        "at": "cafe",
+        "off": [
+          10.8,
+          -1.6
+        ],
+        "z": 1.25,
+        "scale": 1.4
+      },
+      {
+        "id": "cho",
+        "kind": "dog",
+        "at": "square",
+        "off": [
+          -4,
+          -12
+        ],
+        "yaw": -90,
+        "scale": 1.4,
+        "color": [
+          0.88,
+          0.86,
+          0.8
+        ],
+        "color2": [
+          0.75,
+          0.72,
+          0.66
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, thứ Ba không ai được *cắt tóc*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Trước tiệm tóc đóng cửa: tấm biển gỗ ghi THỨ BA NGHỈ, vài người đi ngang tóc buộc túm, nắng sáng",
+          "cam": {
+            "on": "tiem-toc",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 5,
+            "place": "cafe",
+            "box": [
+              12,
+              -3,
+              16,
+              1
+            ],
+            "look": "cam",
+            "do": "walk",
+            "face": "calm",
+            "seed": 1
+          },
+          "props": {
+            "text": {
+              "tiem-toc": "THỨ BA NGHỈ"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển CẤM CẮT TÓC treo dưới hai phễu loa, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Thứ Hai, cả phố *xếp hàng* dài trước tiệm tóc.",
+      "shots": [
+        {
+          "see": "Một hàng người dài đứng nối đuôi trước biển TIỆM TÓC KÉO, ai cũng nhìn về phía tiệm",
+          "cam": {
+            "on": "tiem-toc",
+            "size": "mid",
+            "az": 60,
+            "move": "drift"
+          },
+          "crowd": {
+            "n": 9,
+            "place": "cafe",
+            "box": [
+              2,
+              -1,
+              9,
+              1.4
+            ],
+            "look": "tiem-toc",
+            "do": "stand",
+            "face": "calm",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ai lỡ hẹn, tóc dài thì *buộc túm*, như cây dừa.",
+      "shots": [
+        {
+          "see": "Cận bé gái áo xanh lá tóc buộc túm trên đỉnh đầu, cười tít mắt",
+          "cam": {
+            "on": "be-toc",
+            "size": "close",
+            "az": 30,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "be-toc",
+              "extra": {
+                "shirt": [
+                  0.5,
+                  0.82,
+                  0.5
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.55
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "bun"
+                ],
+                "kid": true
+              },
+              "at": "square",
+              "off": [
+                6,
+                -14
+              ],
+              "yaw": 30,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Con chó lông xù đi qua, như cái *chổi lau nhà*.",
+      "shots": [
+        {
+          "see": "Con chó lông trắng xù đi lững thững qua quảng trường về phía máy",
+          "cam": {
+            "on": "cho",
+            "size": "mid",
+            "az": 120,
+            "move": "pull"
+          },
+          "props": {
+            "show": [
+              "cho"
+            ],
+            "move": {
+              "cho": [
+                -5,
+                0
+              ]
+            },
+            "anim": {
+              "cho": "bob"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai cắt tóc thứ Ba, cả phố sẽ kéo tới xếp hàng *khen* kiểu tóc mới, khen tới tối.",
+      "shots": [
+        {
+          "see": "Một ông tóc bạc đứng giữa phố, quanh ông một đám đông vỗ tay rào rào",
+          "cam": {
+            "on": "ong-toc-bac",
+            "size": "mid",
+            "az": -120,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "ong-toc-bac",
+              "extra": {
+                "shirt": [
+                  0.82,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
+              "at": "square",
+              "off": [
+                12,
+                8
+              ],
+              "yaw": -120,
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "square",
+            "box": [
+              13,
+              10,
+              19,
+              15
+            ],
+            "look": "ong-toc-bac",
+            "do": "clap",
+            "face": "happy",
+            "seed": 3
+          }
+        },
+        {
+          "see": "Cận ông tóc bạc đỏ mặt, gãi đầu ngượng ngùng",
+          "cam": {
+            "on": "ong-toc-bac",
+            "size": "close",
+            "az": -120,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "ong-toc-bac",
+              "extra": {
+                "shirt": [
+                  0.82,
+                  0.62,
+                  0.5
+                ],
+                "pants": [
+                  0.28,
+                  0.26,
+                  0.24
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
+              "at": "square",
+              "off": [
+                12,
+                8
+              ],
+              "yaw": -120,
+              "do": "think",
+              "face": "blush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Thứ Ba đầu tiên ở đây, tóc mái tôi dài *tới mũi*.",
+      "shots": [
+        {
+          "see": "Cận Bi đeo balo cam đứng trên phố, đưa tay vén tóc mái, mặt nhăn nhó",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                4,
+                4
+              ],
+              "yaw": 60,
+              "do": "wipe",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi tới tiệm tóc. Chú Kéo đang khoá cửa, tay xách *giỏ cam*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam đi về phía tiệm tóc, bước nhanh",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 120,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                4,
+                1.4
+              ],
+              "to": [
+                6.6,
+                0.4
+              ],
+              "yaw": -20,
+              "do": "walk",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Chú Kéo áo đỏ đeo tạp dề đứng trước tiệm tóc, tay xách giỏ cam đầy, quay về phía máy",
+          "cam": {
+            "on": "chu-keo",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                7.6,
+                -1.2
+              ],
+              "yaw": 90,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-keo": "gio-cam"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi năn nỉ. Chú nhìn ra bến xe, rồi *gật đầu*.",
+      "shots": [
+        {
+          "see": "Chú Kéo quay nhìn về phía bến xe buýt, rồi gật đầu, mỉm cười hiền",
+          "cam": {
+            "on": "chu-keo",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                7.6,
+                -1.2
+              ],
+              "yaw": 40,
+              "do": "nod",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Mười phút sau, tôi có mái tóc *mới tinh*.",
+      "shots": [
+        {
+          "see": "Bi cười toe trước tiệm tóc, chú Kéo đứng sau đặt tay lên vai Bi, cũng cười",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                8,
+                1.2
+              ],
+              "yaw": 90,
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                7.4,
+                -0.4
+              ],
+              "yaw": 100,
+              "do": "hand-shoulder",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng lúc ngồi cắt, tôi thấy *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Cận Bi nghiêng đầu, nhìn quanh trước tiệm tóc, mặt tò mò",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                8,
+                1.2
+              ],
+              "yaw": 60,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Giỏ cam đầy, để sẵn *ở cửa*.",
+      "shots": [
+        {
+          "see": "Cận giỏ mây đầy cam đặt dưới chân biển TIỆM TÓC KÉO",
+          "cam": {
+            "on": "gio-cam",
+            "size": "xclose",
+            "az": 90,
+            "move": "push",
+            "h": 2.0,
+            "aimz": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Chú Kéo cứ nhìn ra *bến xe buýt*.",
+      "shots": [
+        {
+          "see": "Chú Kéo đứng trước tiệm, mặt buồn, nhìn về phía bến xe buýt xanh lá ở xa",
+          "cam": {
+            "on": "chu-keo",
+            "size": "close",
+            "az": 60,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                7.6,
+                -1.2
+              ],
+              "yaw": 18,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và trên bảng tin, ngày *thứ Ba* được khoanh đỏ.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: tờ LỊCH TUẦN, chữ đỏ to THỨ BA",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Tôi vừa bước ra, cả phố kéo tới *xếp hàng*.",
+      "shots": [
+        {
+          "see": "Bi đứng trước tiệm tóc, bên cạnh một hàng người kéo tới vỗ tay, nhìn chằm chằm vào tóc Bi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 60,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                8,
+                1.6
+              ],
+              "yaw": 60,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "cafe",
+            "box": [
+              -1,
+              1,
+              5,
+              4
+            ],
+            "look": "bi",
+            "do": "clap",
+            "face": "happy",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Ai cũng khen: tóc đẹp quá, đẹp quá, *đẹp quá*.",
+      "shots": [
+        {
+          "see": "Cận bác Lâm vừa vỗ tay vừa khen, mặt rạng rỡ",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 30,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "cafe",
+              "off": [
+                3,
+                2
+              ],
+              "yaw": 30,
+              "do": "clap",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Cận cô Tư đội nón lá vỗ tay khen, cười tít mắt",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": 40,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "cafe",
+              "off": [
+                2,
+                4.4
+              ],
+              "yaw": 40,
+              "do": "clap",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Khen tới tối. Tôi đỏ mặt tới tận *mang tai*.",
+      "shots": [
+        {
+          "see": "Chiều tà, cận Bi đỏ mặt, mắt nhìn xuống, xung quanh mọi người vẫn vỗ tay",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "cafe",
+              "off": [
+                8,
+                1.6
+              ],
+              "yaw": 60,
+              "do": "stand",
+              "face": "blush"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "cafe",
+            "box": [
+              -1,
+              1,
+              5,
+              4
+            ],
+            "look": "bi",
+            "do": "clap",
+            "face": "happy",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Còn chú Kéo, đã *lỡ chuyến* xe buýt duy nhất.",
+      "shots": [
+        {
+          "see": "Chiều tà, chú Kéo đứng một mình ở bến xe, tay xách giỏ cam, cúi đầu",
+          "cam": {
+            "on": "chu-keo",
+            "size": "close",
+            "az": 0,
+            "move": "drift"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                10,
+                6
+              ],
+              "yaw": 0,
+              "do": "hold",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-keo": "gio-cam"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, Na kể: thứ Ba chú Kéo bắt xe sang *làng chài*.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận Na áo mưa vàng quay về phía máy kể chuyện, mặt dịu dàng",
+          "cam": {
+            "on": "na",
+            "size": "close",
+            "az": -40,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -15,
+                -8
+              ],
+              "yaw": -40,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Làng chài không có thợ cắt tóc, ngư dân chỉ *lên bờ* thứ Ba.",
+      "shots": [
+        {
+          "see": "Trên con đường đất ngoài cổng thị trấn, một chú ngư dân áo xanh đội mũ lưỡi trai, tóc dài lòa xòa, đứng vẫy tay, nắng chiều",
+          "cam": {
+            "on": "chu-chai",
+            "size": "mid",
+            "az": 180,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "outside",
+              "off": [
+                0,
+                3
+              ],
+              "yaw": 180,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Ai nhờ cắt tóc, chú cũng *không nỡ* từ chối.",
+      "shots": [
+        {
+          "see": "Cận chú Kéo mỉm cười hiền, gật đầu",
+          "cam": {
+            "on": "chu-keo",
+            "size": "close",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                7.6,
+                -1.2
+              ],
+              "yaw": 90,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cả thị trấn đặt luật: thứ Ba, *cấm cắt tóc*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng, dòng đầu giờ mới đổi thành NGÀY LÀNG CHÀI, bên dưới vẫn THỨ BA",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Giỏ cam là quà chú mang cho *trẻ con* làng chài.",
+      "shots": [
+        {
+          "see": "Trên con đường đất, chú Kéo trao giỏ cam cho chú ngư dân, đặt tay lên vai nhau, cả hai cười",
+          "cam": {
+            "on": "chu-chai",
+            "size": "mid",
+            "az": 140,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "outside",
+              "off": [
+                0,
+                3
+              ],
+              "yaw": 140,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "outside",
+              "off": [
+                1.2,
+                1.6
+              ],
+              "yaw": 150,
+              "do": "hand-shoulder",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "chu-chai": "gio-cam"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn tôi, vì cái tóc mái, cả làng chài lỡ *một tuần*.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận Bi đứng trước bậc thềm nhà, cúi đầu, mặt buồn",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 100,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                2.4
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Thứ Ba sau, xe buýt chở cả *làng chài* sang đây.",
+      "shots": [
+        {
+          "see": "Ở bến xe buýt xanh lá, mấy chú ngư dân đội mũ lưỡi trai vừa xuống xe vẫy tay, mọi người đứng quanh vỗ tay",
+          "cam": {
+            "on": "chu-chai",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -9,
+                3.5
+              ],
+              "yaw": 100,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "ngu-dan",
+              "extra": {
+                "shirt": [
+                  0.85,
+                  0.78,
+                  0.55
+                ],
+                "pants": [
+                  0.25,
+                  0.3,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -7.6,
+                4.6
+              ],
+              "yaw": 110,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 9,
+            "place": "bus",
+            "box": [
+              -17,
+              3,
+              -11,
+              9
+            ],
+            "look": "chu-chai",
+            "do": "clap",
+            "face": "happy",
+            "seed": 6
+          },
+          "sfx": [
+            {
+              "kind": "honk",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Giữa quảng trường, chú Kéo *cắt tóc* cho từng người.",
+      "shots": [
+        {
+          "see": "Giữa quảng trường nắng, chú ngư dân ngồi ghế cười, chú Kéo đứng sau lưng, tay đặt trên vai, chuẩn bị cắt",
+          "cam": {
+            "on": "chu-chai",
+            "size": "mid",
+            "az": -150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -12,
+                -4
+              ],
+              "yaw": -150,
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -10.9,
+                -3.3
+              ],
+              "yaw": -150,
+              "do": "hand-shoulder",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Thứ Ba, cắt tóc. Cả phố xếp hàng *khen*.",
+      "shots": [
+        {
+          "see": "Đám đông đứng quanh chú ngư dân và chú Kéo vỗ tay rào rào, Bi và Na đứng hàng đầu",
+          "cam": {
+            "on": "chu-chai",
+            "size": "mid",
+            "az": -150,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -12,
+                -4
+              ],
+              "yaw": -150,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -10.9,
+                -3.3
+              ],
+              "yaw": -150,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -16,
+                -9
+              ],
+              "yaw": 30,
+              "do": "clap",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -14.6,
+                -10
+              ],
+              "yaw": 40,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "square",
+            "box": [
+              -19,
+              0,
+              -14,
+              4
+            ],
+            "look": "chu-chai",
+            "do": "clap",
+            "face": "happy",
+            "seed": 7
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chú chài cười: tóc đẹp nhất *bờ sông*!",
+      "shots": [
+        {
+          "see": "Cận chú ngư dân cười rạng rỡ, tay vuốt mái tóc mới cắt gọn",
+          "cam": {
+            "on": "chu-chai",
+            "size": "close",
+            "az": -150,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -12,
+                -4
+              ],
+              "yaw": -150,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, thứ Ba cắt tóc *cho làng chài*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Trước tiệm tóc giống khung đầu, nhưng tấm biển gỗ giờ ghi THỨ BA: LÀNG CHÀI, chú Kéo và chú ngư dân đứng trước tiệm cười, người qua đường vỗ tay",
+          "cam": {
+            "on": "tiem-toc",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "chu-keo",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.42,
+                  0.35
+                ],
+                "pants": [
+                  0.15,
+                  0.15,
+                  0.18
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair",
+                  "apron"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                7.2,
+                -1
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "chu-chai",
+              "extra": {
+                "shirt": [
+                  0.25,
+                  0.5,
+                  0.62
+                ],
+                "pants": [
+                  0.22,
+                  0.22,
+                  0.26
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "cafe",
+              "off": [
+                12.8,
+                -1
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "cafe",
+            "box": [
+              2,
+              -1,
+              5,
+              2
+            ],
+            "look": "cam",
+            "do": "clap",
+            "face": "happy",
+            "seed": 1
+          },
+          "props": {
+            "text": {
+              "tiem-toc": "THỨ BA: LÀNG CHÀI"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "THỨ BA CẤM CẮT TÓC"
+    },
+    {
+      "line": 16,
+      "text": "BỊ KHEN TỚI TỐI"
+    },
+    {
+      "line": 25,
+      "text": "CẮT TÓC GIỮA PHỐ"
+    }
+  ],
+  "different": "Không phải luật mê tín ngày xấu: cái giá là bị khen tới tối, bí mật là chuyến xe duy nhất sang một làng chài không có thợ cắt tóc, và lời giải là đưa cả làng sang đây cắt tóc đúng thứ Ba."
+}

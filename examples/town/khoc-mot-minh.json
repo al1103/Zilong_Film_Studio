@@ -1,0 +1,1179 @@
+{
+  "name": "khoc-mot-minh",
+  "title": "Thị trấn CẤM KHÓC MỘT MÌNH, ai khóc là cả phố nghe thấy",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "series": {
+    "kind": "giao-tiep",
+    "subject": "khóc một mình",
+    "lang": "vi"
+  },
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM KHÓC MỘT MÌNH",
+  "premise": "Ở thị trấn Gạch Hồng, không ai được khóc một mình: ai khóc cũng phải có người ngồi cạnh.",
+  "town": {
+    "rule": "Không ai được khóc một mình.",
+    "frame": "Quảng trường Gạch Hồng: cả phố đứng quây quần cùng khóc, cô Tư và Na khóc to nhất; biển dưới loa phường ghi KHÓC PHẢI CÓ BẠN.",
+    "gags": [
+      "khóc phải rủ bạn khóc cùng",
+      "muốn khóc thì bấm chuông gọi hàng xóm",
+      "khóc vào loa phường cho cả phố nghe",
+      "cô Tư bán gói khăn đôi: một khăn cho người khóc, một khăn cho người ngồi cạnh",
+      "bác Lâm khóc thay người bận",
+      "đám giỗ, đám cưới đều có một hàng ghế khóc"
+    ],
+    "exception": "Bi mới chuyển tới, vấp ngã giữa quảng trường, rồi ngồi một mình trên bậc thềm nhà mà khóc.",
+    "cost": "Khóc một mình là tiếng nấc vang khắp thị trấn, cả phố đều nghe thấy.",
+    "reveal": "Hồi nhỏ bác Lâm khóc một mình suốt một đêm, chẳng ai nghe thấy. Từ đó bác xin cả thị trấn đặt luật: ai khóc cũng phải có người ngồi cạnh.",
+    "resolve": "Bi ngồi khóc một mình thật to trên bậc thềm, điều bị cấm; cả phố nghe thấy, chạy tới ngồi cạnh, và lần đầu bác Lâm khóc cùng mọi người.",
+    "seeds": [
+      {
+        "id": "bang-tin",
+        "plant": 5,
+        "pay": 10,
+        "what": "bảng tin luôn ghi 0 NGƯỜI KHÓC MỘT MÌNH = chưa ai dám khóc một mình"
+      },
+      {
+        "id": "khan-doi",
+        "plant": 6,
+        "pay": 10,
+        "what": "trước quầy cô Tư treo biển KHĂN ĐÔI = khăn đôi, khóc phải có bạn"
+      },
+      {
+        "id": "bac-lam-chua-khoc",
+        "plant": 8,
+        "pay": 9,
+        "what": "bác Lâm bảo chú chưa từng khóc = bác sợ khóc một mình"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu buồn, bạn muốn ai ngồi cạnh mình nhất?",
+    "sign": "KHÓC PHẢI CÓ BẠN",
+    "board": {
+      "head": "HÔM NAY",
+      "count": "0 NGƯỜI KHÓC MỘT MÌNH",
+      "reveal": "BÁC LÂM ĐÃ KHÓC",
+      "tick": [
+        "0 NGƯỜI KHÓC MỘT MÌNH",
+        "0 NGƯỜI KHÓC MỘT MÌNH"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 0,
+        "suffix": " NGƯỜI"
+      }
+    },
+    "stools": false,
+    "duration": [
+      25,
+      40
+    ],
+    "things": [
+      {
+        "id": "chuong",
+        "kind": "bell",
+        "at": "square",
+        "off": [
+          9.5,
+          -4.5
+        ],
+        "yaw": 0,
+        "color": [
+          0.88,
+          0.68,
+          0.2
+        ]
+      },
+      {
+        "id": "bien-khan",
+        "kind": "banner",
+        "at": "shop",
+        "off": [
+          3.0,
+          -5.4
+        ],
+        "yaw": 0,
+        "color": [
+          0.2,
+          0.6,
+          0.62
+        ],
+        "text": "KHĂN ĐÔI"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, không ai được *khóc một mình*.",
+      "shots": [
+        {
+          "id": "hook",
+          "w": 1.55,
+          "see": "Toàn cảnh quảng trường Gạch Hồng: cả phố đứng quây quần quanh gốc đa, ai cũng lấy tay dụi mắt khóc, cô Tư và Na khóc to nhất; cạnh đó là chiếc chuông đồng, xa xa cột loa có biển KHÓC PHẢI CÓ BẠN",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -90,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                1.6,
+                -3.4
+              ],
+              "yaw": -90,
+              "do": "cry",
+              "face": "cry"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -2.0,
+                -2.8
+              ],
+              "yaw": -85,
+              "do": "cry",
+              "face": "cry"
+            }
+          ],
+          "crowd": {
+            "n": 16,
+            "place": "square",
+            "box": [
+              -8,
+              -7,
+              7,
+              7
+            ],
+            "look": "cam",
+            "do": "cry",
+            "face": "cry",
+            "kids": true,
+            "seed": 5
+          },
+          "props": {
+            "anim": {
+              "chuong": "shake"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0.25
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển KHÓC PHẢI CÓ BẠN treo dưới hai phễu loa phường, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "drift"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Khóc một mình, tiếng nấc *vang khắp* thị trấn.",
+      "shots": [
+        {
+          "see": "Một cậu bé áo xanh ngồi một mình trên bậc thềm nhà, ôm mặt khóc, quanh cậu vắng tanh",
+          "cam": {
+            "on": "be-trai",
+            "size": "mid",
+            "az": 95,
+            "move": "crane-down"
+          },
+          "actors": [
+            {
+              "id": "be-trai",
+              "extra": {
+                "shirt": [
+                  0.35,
+                  0.6,
+                  0.9
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.4
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "kid": true
+              },
+              "at": "steps",
+              "off": [
+                0.6,
+                2.0
+              ],
+              "yaw": 95,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
+        },
+        {
+          "see": "Cột loa phường giữa nắng: hai phễu loa rung lên, sóng âm tỏa ra, mấy người dưới chân cột ngước nhìn",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -105,
+            "move": "orbit-r"
+          },
+          "props": {
+            "loa_wave": true
+          },
+          "crowd": {
+            "n": 5,
+            "place": "loa",
+            "box": [
+              -7,
+              -9,
+              -1,
+              -4
+            ],
+            "look": "loa",
+            "do": "look-up",
+            "face": "shock",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi mới tới, vấp ngã, ngồi *khóc một mình*.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam vấp ngã ngay trước bậc thềm nhà, hai tay chới với, mặt hốt hoảng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 100,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.0,
+                4.4
+              ],
+              "yaw": 100,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Bi ngồi một mình trên bậc thềm nhà, ôm mặt khóc, balo cam vẫn đeo sau lưng",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 90,
+            "move": "crane-down"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Loa phường *rung lên*, cả phố nghe thấy.",
+      "shots": [
+        {
+          "see": "Cận cột loa phường: hai phễu loa rung bần bật, sóng âm tỏa khắp quảng trường",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -90,
+            "move": "orbit-l"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Bà con ngước nhìn cột loa, ai cũng giật mình chỉ lên trời nghe tiếng nấc vang ra",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -105,
+            "move": "push"
+          },
+          "props": {
+            "loa_wave": true
+          },
+          "crowd": {
+            "n": 6,
+            "place": "loa",
+            "box": [
+              -7,
+              -9,
+              -1,
+              -4
+            ],
+            "look": "loa",
+            "do": "point",
+            "face": "shock",
+            "seed": 4
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin ghi: *0 người* khóc một mình.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng cạnh quảng trường: dòng trên HÔM NAY, dòng dưới số đỏ 0 NGƯỜI KHÓC MỘT MÌNH",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        },
+        {
+          "see": "Bảng vàng nghiêng nhẹ, dòng chữ 0 NGƯỜI KHÓC MỘT MÌNH vẫn đứng yên dưới nắng",
+          "cam": {
+            "on": "board",
+            "size": "close",
+            "az": -85,
+            "move": "drift"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Trước quầy cô Tư luôn treo biển *KHĂN ĐÔI*.",
+      "shots": [
+        {
+          "see": "Trước cửa tiệm, băng rôn xanh KHĂN ĐÔI đung đưa; cô Tư đội nón lá chỉ rồi vỗ tay",
+          "cam": {
+            "on": [
+              28.0,
+              8.0
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -4.4
+              ],
+              "yaw": -80,
+              "do": "point",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "anim": {
+              "bien-khan": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.1
+            }
+          ]
+        },
+        {
+          "see": "Cận băng rôn KHĂN ĐÔI đung đưa, cô Tư vỗ tay giới thiệu gói khăn đôi",
+          "cam": {
+            "on": "bien-khan",
+            "size": "sign",
+            "az": -90,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -4.4
+              ],
+              "yaw": -80,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "anim": {
+              "bien-khan": "sway"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bác Lâm chạy tới, ngồi xuống cạnh tôi.",
+      "shots": [
+        {
+          "w": 1,
+          "see": "Bác Lâm tóc bạc cầm loa cầm tay chạy vội tới trước bậc thềm nhà Bi, mặt toát mồ hôi",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -7.5,
+                2.6
+              ],
+              "to": [
+                0.9,
+                2.4
+              ],
+              "yaw": 80,
+              "do": "run",
+              "face": "sweat"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.05
+            }
+          ]
+        },
+        {
+          "w": 1.1,
+          "see": "Bác Lâm ngồi xuống bậc thềm cạnh Bi, tay vẫn cầm loa, nghiêng đầu nhìn cậu bé đang khóc",
+          "cam": {
+            "on": [
+              -25.15,
+              -13.95
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "shock"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.7,
+                1.9
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bác bảo: 'Chú chưa từng khóc.'",
+      "shots": [
+        {
+          "see": "Cận bác Lâm ngồi trên bậc thềm, mắt buồn, nói nhỏ với Bi bên cạnh",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 90,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.7,
+                1.9
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sad"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "see": "Bi ngồi im, ngạc nhiên ngước nhìn bác Lâm vừa nói chưa từng khóc",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 90,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "shock"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.7,
+                1.9
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hồi nhỏ bác khóc một mình, *chẳng ai hay*.",
+      "shots": [
+        {
+          "see": "Trời tối, bác Lâm ngồi một mình trên bậc thềm nhà, bóng đổ dài, không có ai bên cạnh",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 70,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
+        },
+        {
+          "see": "Bóng bác Lâm run run trên bậc thềm tối, một mình không ai nghe thấy",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 75,
+            "move": "crane-down"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 70,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Từ đó bác xin cả phố: *khóc phải có bạn*.",
+      "shots": [
+        {
+          "w": 1.3,
+          "see": "Bảng tin vàng: dòng trên đổi thành BÁC LÂM ĐÃ KHÓC, dòng dưới vẫn 0 NGƯỜI KHÓC MỘT MÌNH",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "drift"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "w": 1,
+          "see": "Đêm, bác Lâm và Bi ngồi cạnh nhau trên bậc thềm, bác kể chuyện, Bi nghe chăm chú",
+          "cam": {
+            "on": [
+              -25.25,
+              -13.95
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 80,
+              "do": "sit",
+              "face": "sad"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.5,
+                1.9
+              ],
+              "yaw": 80,
+              "do": "sit",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi khóc một mình thật to, *cố ý*.",
+      "shots": [
+        {
+          "see": "Bi ngửa mặt khóc thật to giữa quảng trường vắng, loa phường rung lên",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 90,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "cry",
+              "face": "cry"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Bi ngồi một mình trên bậc thềm, ngửa mặt khóc thật to; mấy người hàng xóm hớt hải chạy tới",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "cry",
+              "face": "cry"
+            },
+            {
+              "id": "hang-xom-1",
+              "extra": {
+                "shirt": [
+                  0.9,
+                  0.45,
+                  0.35
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.4
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ]
+              },
+              "at": "steps",
+              "off": [
+                -7.5,
+                4.6
+              ],
+              "to": [
+                -3.6,
+                3.0
+              ],
+              "yaw": 95,
+              "do": "run",
+              "face": "shock"
+            },
+            {
+              "id": "hang-xom-2",
+              "extra": {
+                "shirt": [
+                  0.5,
+                  0.8,
+                  0.55
+                ],
+                "pants": [
+                  0.45,
+                  0.4,
+                  0.35
+                ],
+                "hair": [
+                  0.15,
+                  0.1,
+                  0.06
+                ]
+              },
+              "at": "steps",
+              "off": [
+                7.0,
+                5.0
+              ],
+              "to": [
+                3.4,
+                3.2
+              ],
+              "yaw": 85,
+              "do": "run",
+              "face": "shock"
+            },
+            {
+              "id": "hang-xom-3",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.8,
+                  0.3
+                ],
+                "pants": [
+                  0.25,
+                  0.4,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "kid": true
+              },
+              "at": "steps",
+              "off": [
+                -4.2,
+                7.2
+              ],
+              "to": [
+                -2.6,
+                5.4
+              ],
+              "yaw": 100,
+              "do": "run",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "loa_wave": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác Lâm ngồi xuống, lần đầu *khóc cùng* tôi.",
+      "shots": [
+        {
+          "see": "Bác Lâm ngồi sát bên Bi, hai người cùng khóc trên bậc thềm nhà",
+          "cam": {
+            "on": [
+              -25.15,
+              -13.95
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "cry",
+              "face": "cry"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.7,
+                1.9
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
+        },
+        {
+          "see": "Trên bậc thềm nhà Bi, bác Lâm ngồi sát bên Bi, hai người cùng khóc; hàng xóm đứng quanh cũng lấy tay dụi mắt",
+          "cam": {
+            "on": [
+              -25.15,
+              -13.95
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "crane-up"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "cry",
+              "face": "cry"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.7,
+                1.9
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "cry"
+            },
+            {
+              "id": "hang-xom-1",
+              "extra": {
+                "shirt": [
+                  0.9,
+                  0.45,
+                  0.35
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.4
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ]
+              },
+              "at": "steps",
+              "off": [
+                -3.5,
+                1.4
+              ],
+              "yaw": 95,
+              "do": "cry",
+              "face": "cry"
+            },
+            {
+              "id": "hang-xom-2",
+              "extra": {
+                "shirt": [
+                  0.5,
+                  0.8,
+                  0.55
+                ],
+                "pants": [
+                  0.45,
+                  0.4,
+                  0.35
+                ],
+                "hair": [
+                  0.15,
+                  0.1,
+                  0.06
+                ]
+              },
+              "at": "steps",
+              "off": [
+                3.6,
+                1.4
+              ],
+              "yaw": 85,
+              "do": "cry",
+              "face": "cry"
+            },
+            {
+              "id": "hang-xom-3",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.8,
+                  0.3
+                ],
+                "pants": [
+                  0.25,
+                  0.4,
+                  0.3
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "kid": true
+              },
+              "at": "steps",
+              "off": [
+                4.8,
+                0.6
+              ],
+              "yaw": 100,
+              "do": "cry",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, muốn *khóc* thì gọi tôi nhé.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Quảng trường lúc chiều: Bi đứng giữa vẫy tay, bác Lâm cười, cả phố vẫy tay lại",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -90,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -1.2,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                1.0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 12,
+            "place": "square",
+            "box": [
+              -7,
+              -1.5,
+              7,
+              5
+            ],
+            "look": "bi",
+            "do": "wave",
+            "face": "happy",
+            "kids": true,
+            "seed": 11
+          },
+          "w": 1.3
+        },
+        {
+          "id": "loop",
+          "see": "Cả phố vỗ tay rạng rỡ, Bi cười tít mắt, vòng tay quay về đầu phim",
+          "cam": {
+            "on": [
+              0,
+              -2.2
+            ],
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -1.2,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                1.0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "square",
+            "box": [
+              -7,
+              -1.5,
+              7,
+              5
+            ],
+            "look": "bi",
+            "do": "clap",
+            "face": "happy",
+            "kids": true,
+            "seed": 12
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.35
+            }
+          ],
+          "w": 1.0
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM KHÓC MỘT MÌNH"
+    },
+    {
+      "line": 3,
+      "text": "KHÓC MỘT MÌNH"
+    },
+    {
+      "line": 12,
+      "text": "KHÓC CÙNG BÁC LÂM"
+    }
+  ],
+  "different": "Không phải luật cấm cho vui: cả thị trấn đặt luật để bác Lâm khỏi phải khóc một mình, và cái kết là chính bác Lâm ngồi xuống khóc cùng Bi."
+}

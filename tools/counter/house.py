@@ -28,6 +28,7 @@ BIBLE = json.load(open(os.path.join(ROOT, 'shotcraft', 'counter-bible.json')))
 PLACES = BIBLE['house']['places']
 COUNTER = BIBLE['series']['counter']
 HERO = COUNTER['who']
+LETTER = (BIBLE['series'].get('letters') or 'T').replace(' ', '')[0]  # set per episode from the brief
 TABLE_Z = 2.6
 SEAT_Z = 1.55
 INSERT = Vector((300, 0, 0))   # the wrist-meter insert set, far from the kitchen
@@ -47,8 +48,8 @@ def tile_mat():
     b.inputs['Roughness'].default_value = 0.35
     tc = nt.nodes.new('ShaderNodeTexCoord')
     ck = nt.nodes.new('ShaderNodeTexChecker')
-    ck.inputs['Color1'].default_value = (0.86, 0.38, 0.3, 1)
-    ck.inputs['Color2'].default_value = (0.95, 0.88, 0.74, 1)
+    ck.inputs['Color1'].default_value = (*lin((0.86, 0.38, 0.3)), 1)
+    ck.inputs['Color2'].default_value = (*lin((0.95, 0.88, 0.74)), 1)
     ck.inputs['Scale'].default_value = 0.6
     nt.links.new(tc.outputs['Object'], ck.inputs['Vector'])
     nt.links.new(ck.outputs['Color'], b.inputs['Base Color'])
@@ -74,10 +75,10 @@ def build_house():
     box('lintel', (0.4, 3.6, 2.6), (8.2, -1.2, 7.7), cream, bevel=0)
     box('skirting', (16.8, 0.5, 0.5), (0, 5.95, 0.25), trim, bevel=0)
     # beyond the walls, so wide shots never see the void
-    box('outside', (90, 0.2, 40), (0, 26, 10), mat('yard', (0.62, 0.85, 0.95), 0.9, emit=0.6), bevel=0)
+    box('outside', (90, 0.2, 40), (0, 26, 10), mat('yard', (0.62, 0.85, 0.95), 0.9, emit=0.3), bevel=0)
     # window onto the yard with a banana tree
     wx = PLACES['window']['at'][0]
-    box('win_hole', (4.2, 0.5, 3.0), (wx, 6.2, 4.6), mat('glass', (0.7, 0.92, 1.0), 0.1, emit=1.2), bevel=0)
+    box('win_hole', (4.2, 0.5, 3.0), (wx, 6.2, 4.6), mat('glass', (0.7, 0.92, 1.0), 0.1, emit=0.5), bevel=0)
     for dz in (-1.55, 1.55):
         box(f'win_h{dz}', (4.5, 0.6, 0.22), (wx, 6.0, 4.6 + dz), trim, bevel=0.04)
     for dx in (-2.15, 0, 2.15):
@@ -101,18 +102,19 @@ def build_house():
     box('fridge', (2.5, 2.0, 6.0), (fx, fy + 1.0, 3.0), white, bevel=0.2)
     box('fridge_line', (2.52, 2.02, 0.06), (fx, fy + 1.0, 4.3), mat('gray', (0.7, 0.72, 0.75), 0.4), bevel=0)
     box('fridge_handle', (0.12, 0.15, 1.4), (fx - 0.95, fy - 0.05, 3.4), mat('gray', (0.7, 0.72, 0.75), 0.4), bevel=0.04)
-    box('board', (1.7, 0.05, 1.3), (fx + 0.2, fy - 0.02, 3.2), mat('boardw', (1, 1, 1), 0.2), bevel=0.02)
-    W['board_text'] = text('board_text', 'DỄ THƯƠNG', (fx + 0.2, fy - 0.07, 3.25), 0.3, (0.12, 0.25, 0.75), extrude=0.005)
-    W['board_text'].data.size = 0.28
+    box('board', (2.3, 0.05, 1.5), (fx + 0.2, fy - 0.02, 3.2), mat('boardw', (1, 1, 1), 0.2), bevel=0.02)
+    word = BIBLE['series'].get('trigger', '').upper() + '!'
+    W['board_text'] = text('board_text', word, (fx + 0.2, fy - 0.07, 3.25), 0.3, (0.12, 0.25, 0.75), extrude=0.005)
+    W['board_text'].data.size = min(0.42, 2.0 / max(1, len(word)) * 1.6)
     W['board_cross'] = []
     for k, r in enumerate((24, -24)):
-        o = box(f'cross{k}', (1.6, 0.03, 0.1), (fx + 0.2, fy - 0.09, 3.25), mat('crossred', (0.9, 0.1, 0.1), 0.4), bevel=0.01,
+        o = box(f'cross{k}', (2.2, 0.03, 0.16), (fx + 0.2, fy - 0.09, 3.25), mat('crossred', (0.9, 0.1, 0.1), 0.4), bevel=0.01,
                 rot=(0, math.radians(r), 0))
         W['board_cross'].append(o)
     for k, (dx, dz, c) in enumerate([(-0.6, 4.9, (0.3, 0.7, 1.0)), (0.6, 5.2, (0.4, 0.85, 0.4)), (0.0, 1.7, (1.0, 0.5, 0.6))]):
         box(f'magnet{k}', (0.3, 0.1, 0.3), (fx + dx, fy - 0.03, dz), mat(f'mag{k}', c, 0.4), bevel=0.05)
     lc = tuple(BIBLE['series']['letterColor'])
-    W['letter'] = text('letter', 'T', (fx + 0.75, fy - 0.12, 2.15), 0.62, lc, extrude=0.08, emit=0.6)
+    W['letter'] = text('letter', LETTER, (fx + 0.75, fy - 0.12, 2.15), 0.62, lc, extrude=0.08, emit=0.6)
     # table, chairs
     box('table_top', (4.2, 2.8, 0.2), (0, 0, TABLE_Z - 0.1), wood, bevel=0.05)
     for dx in (-1.85, 1.85):
@@ -141,6 +143,16 @@ def build_house():
         box(f'chop{k}', (0.9, 0.05, 0.05), (0.15, dy, tz + 0.03), mat('chop', (0.8, 0.55, 0.25), 0.5), bevel=0.01, rot=(0, 0, math.radians(8)))
     cyl('bowl', 0.42, 0.3, (-1.3, 0.55, tz + 0.15), mat('bowl', (0.95, 0.95, 0.98), 0.3), 18)
     cyl('rice', 0.38, 0.1, (-1.3, 0.55, tz + 0.3), white, 18)
+    # Bin's red school bag on the table: the size ruler of every tiny-Bin shot (not food)
+    bx, by, k = 1.15, -0.15, 1.8   # a real bag is ~40 cm: about a third of Bin at full height
+    bag = mat('bag', (0.88, 0.16, 0.14), 0.55)
+    flap = mat('bagflap', (0.95, 0.42, 0.18), 0.55)
+    box('bag', (0.62 * k, 0.95 * k, 0.85 * k), (bx, by, tz + 0.43 * k), bag, bevel=0.12 * k)
+    box('bag_flap', (0.66 * k, 0.99 * k, 0.42 * k), (bx - 0.03 * k, by, tz + 0.72 * k), flap, bevel=0.1 * k)
+    box('bag_pocket', (0.12 * k, 0.6 * k, 0.32 * k), (bx - 0.35 * k, by, tz + 0.3 * k), flap, bevel=0.05 * k)
+    box('bag_clip', (0.05 * k, 0.18 * k, 0.12 * k), (bx - 0.36 * k, by, tz + 0.55 * k), mat('bagclip', (0.98, 0.85, 0.2), 0.3), bevel=0.02)
+    for j, dy in enumerate((-0.25, 0.25)):
+        box(f'bag_strap{j}', (0.1 * k, 0.12 * k, 0.9 * k), (bx + 0.33 * k, by + dy * k, tz + 0.5 * k), mat('bagstrap', (0.2, 0.2, 0.25), 0.6), bevel=0.03)
     # poof: blocky white puffs around the hero at each shrink
     puffm = mat('puff', (1, 1, 1), 0.9, emit=1.5)
     W['puffs'] = [box(f'puff{k}', (1, 1, 1), (0, 0, -50), puffm, bevel=0.3) for k in range(9)]
@@ -163,7 +175,7 @@ def build_insert():
     I['screen'] = mat('ins_screen', (0.05, 0.25, 0.1), 0.3, emit=0.8, emit_color=(0.1, 0.9, 0.35))
     box('ins_face', (1.6, 1.4, 0.3), o + Vector((0.6, 0, 0.9)), mat('band', (0.12, 0.12, 0.14), 0.4), bevel=0.12)
     box('ins_screen', (1.35, 1.15, 0.06), o + Vector((0.6, 0, 1.07)), I['screen'], bevel=0.04)
-    I['num'] = text('ins_num', '128', o + Vector((0.6, 0.05, 1.12)), 0.6, (0.6, 1.0, 0.7), rot=(0, 0, 0), extrude=0.01, emit=4.0)
+    I['num'] = text('ins_num', str(COUNTER['start']), o + Vector((0.6, 0.05, 1.12)), 0.6, (0.6, 1.0, 0.7), rot=(0, 0, 0), extrude=0.01, emit=4.0)
     I['unit'] = text('ins_unit', 'CM', o + Vector((0.6, -0.4, 1.12)), 0.26, (0.6, 1.0, 0.7), rot=(0, 0, 0), extrude=0.01, emit=3.0)
     return I
 
@@ -266,9 +278,22 @@ def camera_for(cam_spec, u, t, actors, H):
     size = cam_spec.get('size', 'mid')
     move = cam_spec.get('move', 'still')
     if size == 'prop' and on == 'meter':
+        # each insert in an episode gets its own angle, so four beeps never look like one shot reused
         k = smooth(u)
-        pos = INSERT + Vector((0.6 + lerp(-0.25, 0.25, k), -3.2 * lerp(1.1, 0.92, k), 3.4 * lerp(1.1, 0.92, k)))
-        return pos, INSERT + Vector((0.6, 0, 1.05)), 40
+        n = cam_spec.get('_n', 0) % 4
+        aim = INSERT + Vector((0.6, 0, 1.05))
+        if n == 0:    # front, high, gentle push
+            pos = INSERT + Vector((0.6 + lerp(-0.25, 0.25, k), -3.2 * lerp(1.1, 0.92, k), 3.4 * lerp(1.1, 0.92, k)))
+            return pos, aim, 40
+        if n == 1:    # low from the left, sliding right
+            pos = INSERT + Vector((lerp(-2.2, -1.5, k), -2.2, 3.2))
+            return pos, aim, 45
+        if n == 2:    # straight down, slow turn: the screen fills the frame
+            a = math.radians(lerp(-12, 12, k))
+            pos = aim + Vector((0.4 * math.sin(a), -0.4 * math.cos(a), lerp(3.6, 3.0, k)))
+            return pos, aim, 38
+        pos = INSERT + Vector((lerp(2.4, 1.7, k), -2.4, 3.2))   # from the right, closer, a slight tilt
+        return pos, aim, 50
     dist, h, aimz, lens = SIZES.get(size, SIZES['mid'])
     az = cam_spec.get('az', -90)
     if on in actors:
@@ -368,6 +393,13 @@ def apply(S, W, I, G, cam, shot, t_abs, H):
             c.hide_render = True
     else:
         W['board_text'].hide_render = False
+        body = props.get('boardText') or BIBLE['series'].get('trigger', '').upper() + '!'
+        if W['board_text'].data.body != body:
+            W['board_text'].data.body = body
+            W['board_text'].data.size = min(0.42, 2.0 / max(1, len(body)) * 1.6)
+        bc = lin(tuple(props.get('boardColor', (0.12, 0.25, 0.75))))
+        tb = W['board_text'].data.materials[0].node_tree.nodes['Principled BSDF']
+        tb.inputs['Base Color'].default_value = (*bc, 1)
         w = 1.0 if board == 'done' else smooth(min(1.0, u / 0.45))
         W['board_text'].scale = (max(1e-3, w), 1, 1)
         cross = board in ('cross', 'done')
@@ -385,20 +417,29 @@ def apply(S, W, I, G, cam, shot, t_abs, H):
         W['phone'].scale = (1.4 * S.people[holder].scale,) * 3
     else:
         W['phone'].location = (0, 0, -50)
+    # the insert set sits far away but can show through a doorway: only render it in meter shots
+    on_meter = shot['cam'].get('on') == 'meter'
+    for o in bpy.data.objects:
+        if o.name.startswith('ins_'):
+            o.hide_render = not on_meter
     # meter insert: count down from the last value to the new one
-    if shot['cam'].get('on') == 'meter':
+    if on_meter:
         h_now = height_at(H, t_abs)
         if e and shot['start'] - e['t'] < 3.0:
             k = smooth(min(1.0, t / 0.55))
             h_now = e['from'] * (e['to'] / e['from']) ** k
         I['num'].data.body = str(int(round(h_now)))
-        low = h_now <= 16.5
+        low = h_now <= COUNTER.get('danger', 16) + 0.5
         flash = 0.5 + 0.5 * math.sin(t * 14) if (low and t > 0.55) else 1.0
-        col = (1.0, 0.35, 0.3) if low and t > 0.55 else (0.6, 1.0, 0.7)
+        red = low and (t > 0.55 or not (e and shot['start'] - e['t'] < 3.0))
+        col = (1.0, 0.97, 0.9) if red else (0.6, 1.0, 0.7)  # white digits on a red screen when low
         bsdf = I['num'].data.materials[0].node_tree.nodes['Principled BSDF']
         bsdf.inputs['Base Color'].default_value = (*col, 1)
         bsdf.inputs['Emission Color'].default_value = (*col, 1)
-        bsdf.inputs['Emission Strength'].default_value = 4.0 * flash
+        bsdf.inputs['Emission Strength'].default_value = (2.0 if red else 4.0) * flash  # strong emission washes red to white
+        sc_bsdf = I['screen'].node_tree.nodes['Principled BSDF']
+        sc_bsdf.inputs['Emission Color'].default_value = (*((0.9, 0.08, 0.05) if red else (0.1, 0.9, 0.35)), 1)
+        sc_bsdf.inputs['Base Color'].default_value = (*((0.25, 0.02, 0.02) if red else (0.05, 0.25, 0.1)), 1)
     spec = dict(shot['cam'])
     if spec.get('on') == HERO:
         spec['_s0'] = hero.base * height_at(H, shot['start'] + 1e-3) / COUNTER['start']
@@ -420,6 +461,13 @@ def main():
     ap.add_argument('--shots', default='')
     args = ap.parse_args(argv)
     tl = json.load(open(args.timeline))
+    global LETTER
+    LETTER = ((tl.get('brief') or {}).get('counter') or {}).get('letter', {}).get('char') or LETTER
+    n_meter = 0
+    for s in tl['shots']:
+        if s['cam'].get('on') == 'meter':
+            s['cam']['_n'] = n_meter
+            n_meter += 1
     H = tl['heights']
     fps = tl.get('fps', 30)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -430,13 +478,13 @@ def main():
     sc.view_settings.view_transform = 'Standard'
     sc.render.engine = 'BLENDER_EEVEE'
     sc.eevee.taa_render_samples = args.samples
-    sc.eevee.use_soft_shadows = True
-    sc.eevee.use_gtao = True
-    sc.eevee.gtao_distance = 1.0
-    sc.eevee.shadow_cascade_size = '2048'
-    sc.eevee.shadow_cube_size = '512'
-    sc.eevee.use_bloom = True
-    sc.eevee.bloom_intensity = 0.03
+    # EEVEE Next (Blender 4.2+/5.x) dropped these legacy look knobs: set only the ones this build has
+    for attr, val in (('use_soft_shadows', False),  # soft shadows at 8 samples leave stepped, doubled edges
+                      ('use_gtao', True), ('gtao_distance', 1.0),
+                      ('shadow_cascade_size', '2048'), ('shadow_cube_size', '512'),
+                      ('use_bloom', True), ('bloom_intensity', 0.03)):
+        if hasattr(sc.eevee, attr):
+            setattr(sc.eevee, attr, val)
     W = build_house()
     I = build_insert()
     build_world(sc)

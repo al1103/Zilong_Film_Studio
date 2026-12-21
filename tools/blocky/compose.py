@@ -81,13 +81,15 @@ def layout(d, words, size, max_w):
     return [(list(range(k)), a), (list(range(k, len(words))), b)]
 
 
-def caption(d, W, H, cap, t, fmt, colors):
+def caption(d, W, H, cap, t, fmt, colors, top=False):
     vertical = H > W
     base = 92 if vertical else 64
     size = int(base * (W / 1080 if vertical else H / 1080))
     max_w = W * (0.74 if vertical else 0.72)
     cx = W * (0.46 if vertical else 0.5)          # town: keep clear of the right-hand buttons
     cy = H * (0.66 if vertical else 0.865)         # town: above the bottom 20%
+    if top and vertical:                           # a sign fills the middle: go to the sky above it
+        cy = H * 0.24
     who = cap.get('who')
     color = WHITE if fmt == 'town' or not who else colors.get(who, WHITE)
     hi_color = YELLOW if fmt == 'town' else WHITE
@@ -154,7 +156,7 @@ def hud(d, W, H, t, tl, colors, series):
     y = ypos(h)
     who = series.get('counter', {}).get('who', 'bin')
     c = colors.get(who, YELLOW)
-    small = h <= 16
+    small = h <= series.get('counter', {}).get('danger', 16) + 0.5
     if small and int(t * 4) % 2:
         c = (255, 70, 60)
     tri = [(x + W * 0.012, y), (x + W * 0.03, y - H * 0.018), (x + W * 0.03, y + H * 0.018)]
@@ -227,12 +229,15 @@ Hoạt hình khối 3D dựng bằng code trong Blender. Thị trấn, nhân v�
 
 ## Thumbnails
 """ + ''.join(f'{i}. "{t["text"]}" (khung ở {t["at"]:.1f} s): {name}-thumb-{i}.png\n' for i, t in enumerate(thumbs, 1)) + f"""
+## Khác ở đâu
+{b.get('different') or 'Chưa ghi: thêm trường "different" vào brief (luật kẹt view, docs/view-jail.md).'}
+
 ## Captions
-{name}.srt (mỗi câu một dòng{', tên người nói ở đầu' if fmt == 'counter' else ''}). Bản mp4 không lời: chỉ nhạc và tiếng động.
+{name}.srt (mỗi câu một dòng{', tên người nói ở đầu' if fmt == 'counter' else ''}). Bản mp4 không lời và không nhạc: chỉ tiếng nền, tiếng động tay chân và hiệu ứng; chủ kênh tự lồng giọng theo .srt.
 
 ## YouTube upload
 - AI use / altered or synthetic content: No (hoạt hình dựng bằng code, nhìn rõ không phải thật; không giả người, nơi, sự kiện có thật)
-- Music and sound: original, made in code (tools/blocky/audio.py); no licence or credit needed
+- Music and sound: original sound effects (ambience, foley, hard SFX) made in code (tools/blocky/audio.py); no music, no licence or credit needed; no voice (owner dubs it from the .srt)
 - Made for kids: chủ kênh tự chọn. Truyện này viết cho trẻ em nên YouTube (luật COPPA) có thể coi là nội dung dành cho trẻ em; chọn Yes thì tắt bình luận và quảng cáo cá nhân hoá.
 - Paid promotion: No
 - Không dùng logo Roblox hay chữ Roblox trong tiêu đề và thumbnail (nhãn hiệu); "hoạt hình khối" là được
@@ -256,6 +261,7 @@ def main():
     bible = json.load(open(bible_path)) if os.path.exists(bible_path) else {}
     names = {k: v.get('name', k) for k, v in bible.get('cast', {}).items()}
     names.setdefault('meter', 'Đồng hồ')
+    names.update(bible.get('names', {}))
     colors = {k: tuple(int(c * 255) for c in v) for k, v in bible.get('speakers', {}).items()}
     fps = tl.get('fps', 30)
     W, H = tl.get('size', [1080, 1920])
@@ -275,10 +281,11 @@ def main():
                            '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', a.audio,
                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
-                           '-movflags', '+faststart', base + '.mp4'], stdin=subprocess.PIPE)
+                           '-movflags', '+faststart', base + '-no-voice.mp4'], stdin=subprocess.PIPE)
     cache = (None, None)
     hi_idx = 0
     caps = tl['captions']
+    si, shots = 0, tl['shots']
     for i in range(total):
         t = (i + 0.5) / fps
         k = max(f for f in have if f <= i) if have[0] <= i else have[0]
@@ -295,9 +302,13 @@ def main():
             card(d, W, H, hook, 0.24 if H > W else 0.2, 150 if H > W else 120, YELLOW)
         while hi_idx < len(caps) - 1 and caps[hi_idx]['end'] <= t:
             hi_idx += 1
+        while si < len(shots) - 1 and shots[si]['end'] <= t:
+            si += 1
+        cam = shots[si].get('cam', {})
+        over_sign = (cam.get('on') in ('loa', 'board') and cam.get('size') in ('sign', 'close', 'xclose')) or cam.get('size') == 'xclose'  # a face filling the frame keeps its chin clear
         cap = caps[hi_idx]
         if cap['start'] <= t < cap['end']:
-            caption(d, W, H, cap, t, fmt, colors)
+            caption(d, W, H, cap, t, fmt, colors, top=over_sign and not (hook and t < hook_end))
         ff.stdin.write(im.tobytes())
     ff.stdin.close()
     if ff.wait():
@@ -312,7 +323,7 @@ def main():
         im.save(f'{base}-thumb-{i}.png')
         thumbs.append({'text': th['text'], 'at': at})
     write_kit(tl, base, thumbs, bible)
-    print(f'[compose] {base}.mp4')
+    print(f'[compose] {base}-no-voice.mp4')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,1568 @@
+{
+  "name": "cua-khac-mau",
+  "title": "Thị trấn mà mỗi cửa nhà phải một màu",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "màu cửa",
+    "lang": "vi"
+  },
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "MỖI CỬA MỘT MÀU",
+  "premise": "Ở thị trấn Gạch Hồng không cửa nhà nào được trùng màu, vì bà Sáu chỉ nhớ màu để tìm đường về nhà.",
+  "town": {
+    "rule": "Mỗi cửa nhà phải sơn một màu khác nhau.",
+    "frame": "Dãy nhà phía nam: cửa tím, cửa xanh lá, một cửa gỗ, cửa vàng đứng cạnh nhau, bác Lâm cầm loa đi dọc kiểm từng cửa.",
+    "gags": [
+      "mỗi màu cửa có tên riêng: xanh hơi buồn, vàng sắp mưa",
+      "nhà mới xây phải chờ chú thợ sơn pha ra một màu chưa ai có",
+      "bác Lâm cầm loa đi kiểm cửa mỗi sáng, đọc tên màu như điểm danh",
+      "trẻ con chơi trốn tìm chỉ cần hô tên màu cửa",
+      "đặt hàng không ghi số nhà, chỉ ghi màu cửa"
+    ],
+    "exception": "Nhà Bi mới chuyển tới, cửa còn màu gỗ; mẹ Bi mua đại một lon sơn tím, trùng màu cửa bà Sáu.",
+    "cost": "Hai cửa trùng màu thì hai nhà phải đổi nhà cho nhau ở một tuần.",
+    "reveal": "Bà Sáu đã già, hay quên tên, quên số nhà, quên đường, nhưng không bao giờ quên màu; cả thị trấn sơn mỗi cửa một màu để bà luôn tìm được đường về.",
+    "resolve": "Nhà Bi giữ cửa tím; tối nào bà Sáu cũng sang ăn cơm, rồi Bi dắt bà về cửa tím thứ hai; bác Lâm cho phép hai cửa cùng màu.",
+    "seeds": [
+      {
+        "id": "thu-mau",
+        "plant": 14,
+        "pay": 22,
+        "what": "chú đưa thư không đọc số nhà, chỉ đọc màu cửa = bà Sáu không nhớ số nhà"
+      },
+      {
+        "id": "goi-mau",
+        "plant": 15,
+        "pay": 23,
+        "what": "bà Sáu gọi ai cũng bằng màu cửa = bà quên tên nhưng nhớ màu"
+      },
+      {
+        "id": "ban-do",
+        "plant": 16,
+        "pay": 24,
+        "what": "bảng tin không có tên đường, chỉ có số màu = sơn cửa để bà Sáu về nhà"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Nếu được chọn màu cửa nhà mình, bạn đặt tên màu đó là gì?",
+    "sign": "MỖI CỬA MỘT MÀU",
+    "board": {
+      "head": "BẢN ĐỒ",
+      "count": "40 MÀU",
+      "reveal": "ĐỂ BÀ SÁU VỀ NHÀ",
+      "tick": [
+        "41 CỬA",
+        "40 MÀU"
+      ]
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "cua-sau",
+        "kind": "door",
+        "at": "steps",
+        "off": [
+          -12,
+          -1.9
+        ],
+        "yaw": 180,
+        "color": [
+          0.58,
+          0.3,
+          0.75
+        ]
+      },
+      {
+        "id": "cua-la",
+        "kind": "door",
+        "at": "steps",
+        "off": [
+          -4,
+          -1.9
+        ],
+        "yaw": 180,
+        "color": [
+          0.3,
+          0.72,
+          0.35
+        ]
+      },
+      {
+        "id": "cua-go",
+        "kind": "door",
+        "at": "steps",
+        "off": [
+          0,
+          -1.9
+        ],
+        "yaw": 180,
+        "color": [
+          0.5,
+          0.32,
+          0.2
+        ]
+      },
+      {
+        "id": "cua-bi",
+        "kind": "door",
+        "at": "steps",
+        "off": [
+          0,
+          -1.9
+        ],
+        "yaw": 180,
+        "color": [
+          0.58,
+          0.3,
+          0.75
+        ],
+        "hidden": true
+      },
+      {
+        "id": "cua-vang",
+        "kind": "door",
+        "at": "steps",
+        "off": [
+          4,
+          -1.9
+        ],
+        "yaw": 180,
+        "color": [
+          0.98,
+          0.8,
+          0.15
+        ]
+      },
+      {
+        "id": "son",
+        "kind": "paintcan",
+        "at": "steps",
+        "off": [
+          0,
+          3
+        ],
+        "color": [
+          0.58,
+          0.3,
+          0.75
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "gio-1",
+        "kind": "basket",
+        "at": "steps",
+        "off": [
+          -12,
+          1.4
+        ],
+        "color": [
+          0.8,
+          0.62,
+          0.35
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "gio-2",
+        "kind": "basket",
+        "at": "steps",
+        "off": [
+          -6,
+          2.8
+        ],
+        "color": [
+          0.55,
+          0.75,
+          0.9
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "gio-bi",
+        "kind": "basket",
+        "at": "steps",
+        "off": [
+          -9.8,
+          1.2
+        ],
+        "color": [
+          0.95,
+          0.55,
+          0.2
+        ],
+        "scale": 1.3,
+        "hidden": true
+      },
+      {
+        "id": "son-mo",
+        "kind": "paintcan",
+        "at": "steps",
+        "off": [
+          1.4,
+          3.4
+        ],
+        "z": 1.1,
+        "color": [
+          0.58,
+          0.3,
+          0.75
+        ],
+        "scale": 1.6,
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, mỗi cửa nhà phải sơn *một màu* khác nhau.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Dãy nhà phía nam nhìn chéo: cửa tím gần máy bên phải, xa dần là cửa xanh lá, cửa gỗ trước bậc thềm, cửa vàng; bác Lâm cầm loa đi về phía máy, cửa gỗ khẽ nhấp nháy",
+          "cam": {
+            "on": [
+              -35,
+              -16.8
+            ],
+            "size": "mid",
+            "az": 140,
+            "move": "drift",
+            "aimz": 3.6
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -12.0,
+                1.2
+              ],
+              "to": [
+                -12.8,
+                1.6
+              ],
+              "yaw": 145,
+              "do": "walk",
+              "face": "calm"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ],
+          "props": {
+            "anim": {
+              "cua-go": "pulse"
+            }
+          }
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển MỖI CỬA MỘT MÀU treo dưới hai phễu loa, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Màu nào cũng có tên: *xanh hơi buồn*, vàng sắp mưa.",
+      "shots": [
+        {
+          "see": "Cận cánh cửa vàng tươi, nắng chiếu ngang",
+          "cam": {
+            "on": "cua-vang",
+            "size": "close",
+            "az": 70,
+            "move": "push"
+          }
+        },
+        {
+          "see": "Cận cánh cửa xanh lá bên cạnh",
+          "cam": {
+            "on": "cua-la",
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Nhà mới xây phải chờ chú thợ sơn pha ra *một màu chưa ai có*.",
+      "shots": [
+        {
+          "see": "Một chú thợ sơn mặc đồ trắng đội mũ, giơ cao lon sơn tím, nheo mắt ngắm nghía, lon sơn trọn trong khung",
+          "cam": {
+            "on": "tho-son",
+            "size": "close",
+            "az": 55,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "tho-son",
+              "extra": {
+                "shirt": [
+                  0.97,
+                  0.97,
+                  0.95
+                ],
+                "pants": [
+                  0.85,
+                  0.85,
+                  0.82
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "steps",
+              "off": [
+                0,
+                3
+              ],
+              "yaw": 80,
+              "do": "hold-high",
+              "face": "sly"
+            }
+          ],
+          "props": {
+            "hold": {
+              "tho-son": "son"
+            }
+          }
+        },
+        {
+          "see": "Cận lon sơn tím mới pha đặt trên mặt đường, mặt sơn tím bóng, khẽ nảy",
+          "cam": {
+            "on": "son-mo",
+            "size": "xclose",
+            "az": 75,
+            "move": "push",
+            "h": 2.9,
+            "aimz": 1.0
+          },
+          "props": {
+            "show": [
+              "son-mo"
+            ],
+            "anim": {
+              "son-mo": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Sáng nào bác Lâm cũng *điểm danh* cửa bằng loa.",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng cạnh cửa xanh lá, giơ loa, mặt nghiêm",
+          "cam": {
+            "on": [
+              -27.5,
+              -14.9
+            ],
+            "size": "mid",
+            "az": 130,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -2.4,
+                1.4
+              ],
+              "yaw": 130,
+              "do": "shout",
+              "face": "angry"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Cửa xanh lá, đạt! *Cửa vàng*, đạt!",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng cạnh cửa vàng, gật đầu cười",
+          "cam": {
+            "on": [
+              -24,
+              -14.4
+            ],
+            "size": "mid",
+            "az": 40,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                2.0,
+                1.4
+              ],
+              "yaw": 40,
+              "do": "nod",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Hai cửa mà *trùng màu*, hai nhà phải đổi nhà cho nhau, ở một tuần.",
+      "shots": [
+        {
+          "see": "Hai người hàng xóm xách giỏ đồ đi ngược chiều nhau trước dãy cửa, liếc nhau ngượng ngùng",
+          "cam": {
+            "on": [
+              -41,
+              -14.5
+            ],
+            "size": "mid",
+            "az": 70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "hang-xom-1",
+              "extra": "farmer",
+              "at": "steps",
+              "off": [
+                -19,
+                1.4
+              ],
+              "to": [
+                -13,
+                1.4
+              ],
+              "yaw": 20,
+              "do": "walk-hold",
+              "face": "sweat"
+            },
+            {
+              "id": "hang-xom-2",
+              "extra": {
+                "shirt": [
+                  0.9,
+                  0.75,
+                  0.4
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "steps",
+              "off": [
+                -12.5,
+                3.4
+              ],
+              "to": [
+                -16.5,
+                3.4
+              ],
+              "yaw": 160,
+              "do": "walk-hold",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "hold": {
+              "hang-xom-1": "gio-1",
+              "hang-xom-2": "gio-2"
+            }
+          }
+        },
+        {
+          "see": "Cận người hàng xóm áo vàng xách giỏ đồ, mồ hôi, ngoái nhìn lại; cửa tím ở góc khung",
+          "cam": {
+            "on": [
+              -36.5,
+              -10.8
+            ],
+            "size": "close",
+            "az": 55,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "hang-xom-2",
+              "extra": {
+                "shirt": [
+                  0.9,
+                  0.75,
+                  0.4
+                ],
+                "pants": [
+                  0.3,
+                  0.3,
+                  0.35
+                ],
+                "hair": [
+                  0.1,
+                  0.08,
+                  0.06
+                ],
+                "wear": [
+                  "hair"
+                ]
+              },
+              "at": "steps",
+              "off": [
+                -14.5,
+                3.0
+              ],
+              "yaw": 55,
+              "do": "hold",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "hold": {
+              "hang-xom-2": "gio-2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Nhà tôi mới chuyển tới, cửa còn *màu gỗ*.",
+      "shots": [
+        {
+          "see": "Bi đứng bên trái bậc thềm nhà mình, cạnh cánh cửa gỗ nâu duy nhất giữa dãy cửa sặc sỡ",
+          "cam": {
+            "on": [
+              -28.7,
+              -15.4
+            ],
+            "size": "mid",
+            "az": 45,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -2.2,
+                2.4
+              ],
+              "yaw": 45,
+              "do": "stand",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Mẹ tôi mua đại *một lon sơn tím*.",
+      "shots": [
+        {
+          "see": "Cận Bi giơ lon sơn tím, cười hớn hở",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.8,
+                2.6
+              ],
+              "yaw": 60,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "son"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi sơn *suốt buổi chiều*.",
+      "shots": [
+        {
+          "see": "Chiều tà, Bi đứng sát cạnh bậc thềm, đưa tay quệt lên cánh cửa đã tím",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                2.6,
+                -1.0
+              ],
+              "yaw": -160,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Sáng hôm sau, một bà cụ mở cửa, đi thẳng vào *bếp nhà tôi*.",
+      "shots": [
+        {
+          "see": "Một bà cụ tóc bạc búi, áo nâu, đi tới cạnh bậc thềm nhà Bi, thản nhiên nhìn cánh cửa tím",
+          "cam": {
+            "on": [
+              -25.2,
+              -12.8
+            ],
+            "size": "mid",
+            "az": 140,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                3.4,
+                3.6
+              ],
+              "to": [
+                -1.8,
+                2.4
+              ],
+              "yaw": 200,
+              "do": "walk",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "creak",
+              "at": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bà nấu luôn *một nồi canh*.",
+      "shots": [
+        {
+          "see": "Cận Bi đứng cạnh bậc thềm, tròn mắt há miệng ngạc nhiên, cửa tím bên cạnh",
+          "cam": {
+            "on": [
+              -28,
+              -11.3
+            ],
+            "size": "close",
+            "az": 130,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                2.0,
+                3.0
+              ],
+              "yaw": 125,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm chạy tới, giơ loa: *Hai cửa tím*!",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng trước nhà Bi giơ loa hô to; sau lưng thấy cả cửa tím nhà Bi lẫn cửa tím nhà bà Sáu xa xa, cả hai cùng nhấp nháy",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 30,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                2.6,
+                2.8
+              ],
+              "yaw": 30,
+              "do": "shout",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ],
+            "anim": {
+              "cua-bi": "pulse",
+              "cua-sau": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng tôi để ý *ba điều* lạ.",
+      "shots": [
+        {
+          "see": "Bi đứng ở mép quảng trường, tay chống cằm nghĩ ngợi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -12,
+                -8
+              ],
+              "yaw": -60,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Chú đưa thư không đọc số nhà, chỉ đọc *màu cửa*.",
+      "shots": [
+        {
+          "see": "Chú đưa thư áo xanh đứng cạnh cánh cửa tím của bà Sáu, chỉ tay vào cửa, mặt tươi",
+          "cam": {
+            "on": [
+              -37,
+              -15.8
+            ],
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "buu-ta",
+              "extra": "postman",
+              "at": "steps",
+              "off": [
+                -9.8,
+                1.2
+              ],
+              "yaw": 200,
+              "do": "point",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bà Sáu không gọi tên ai, chỉ gọi: Chào cháu *Cửa Vàng*!",
+      "shots": [
+        {
+          "see": "Cậu bé áo trắng đứng cạnh cửa vàng vẫy tay; bà Sáu áo nâu đứng bên phải vẫy tay chào lại, cười hiền; cửa vàng ở giữa hai người",
+          "cam": {
+            "on": [
+              -22.4,
+              -15.6
+            ],
+            "size": "mid",
+            "az": 95,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                1.4,
+                3.0
+              ],
+              "yaw": 40,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "be-trai",
+              "extra": "boy",
+              "at": "steps",
+              "off": [
+                5.8,
+                1.4
+              ],
+              "yaw": 140,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và bảng tin có bản đồ, *không có tên đường*, chỉ có màu.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: chữ BẢN ĐỒ, bên dưới số đỏ 41 CỬA đổi thành 40 MÀU",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_tick": true
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thế là cả tuần, nhà tôi sang ở *nhà bà Sáu*.",
+      "shots": [
+        {
+          "see": "Bi xách giỏ đồ đứng cạnh cánh cửa tím của bà Sáu, ngập ngừng",
+          "cam": {
+            "on": [
+              -37,
+              -15.6
+            ],
+            "size": "close",
+            "az": 110,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -9.8,
+                1.2
+              ],
+              "yaw": 110,
+              "do": "hold",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "gio-bi"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Còn bà Sáu sang ở *nhà tôi*.",
+      "shots": [
+        {
+          "see": "Cận bà Sáu đứng bên trái bậc thềm nhà Bi, cánh cửa tím ngay cạnh, bà cười tươi vẫy tay",
+          "cam": {
+            "on": [
+              -24.2,
+              -11.4
+            ],
+            "size": "close",
+            "az": 50,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                -2.2,
+                2.4
+              ],
+              "yaw": 50,
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Mà tối nào bà cũng gõ nhầm sang *cửa tím kia*.",
+      "shots": [
+        {
+          "see": "Ban đêm, bà Sáu đứng nghiêng trước cánh cửa tím nhà mình, giơ tay gõ cửa, mặt bối rối",
+          "cam": {
+            "on": [
+              -34.5,
+              -15
+            ],
+            "size": "close",
+            "az": 10,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                -12,
+                0.8
+              ],
+              "yaw": -60,
+              "do": "point",
+              "face": "sweat"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "clack",
+              "at": 0.3
+            },
+            {
+              "kind": "clack",
+              "at": 0.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Tôi phải dắt bà về, *ba lần* một tối.",
+      "shots": [
+        {
+          "see": "Ban đêm, Bi đi cạnh dắt bà Sáu chậm rãi dọc dãy cửa về phía máy, đèn đường vàng",
+          "cam": {
+            "on": [
+              -32,
+              -15.4
+            ],
+            "size": "mid",
+            "az": 30,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                -10,
+                1.4
+              ],
+              "to": [
+                -6,
+                1.4
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -9.4,
+                2.8
+              ],
+              "to": [
+                -5.4,
+                2.8
+              ],
+              "yaw": 10,
+              "do": "walk",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối thứ ba, bác Lâm ngồi kể cho tôi nghe.",
+      "shots": [
+        {
+          "see": "Ban đêm, bác Lâm và Bi ngồi hai bên bậc thềm nhà Bi, cánh cửa tím ở giữa, bác nói nhỏ, Bi lắng nghe",
+          "cam": {
+            "on": [
+              -26,
+              -15.7
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -1.6,
+                0.6
+              ],
+              "yaw": 80,
+              "do": "sit",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                1.6,
+                0.6
+              ],
+              "yaw": 100,
+              "do": "sit",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bà Sáu già rồi, hay quên tên, *quên số nhà*, quên cả đường.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu vàng: bà Sáu đứng giữa quảng trường, nhìn quanh, tay nắm chặt, mặt lạc lõng",
+          "cam": {
+            "on": "sau",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "square",
+              "off": [
+                -10,
+                -6
+              ],
+              "yaw": -60,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nhưng màu thì bà *không bao giờ quên*.",
+      "shots": [
+        {
+          "see": "Bà Sáu đứng cạnh cánh cửa tím rực của nhà mình, quay ra mỉm cười gật đầu",
+          "cam": {
+            "on": [
+              -37.3,
+              -13.1
+            ],
+            "size": "close",
+            "az": 55,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                -13.8,
+                1.2
+              ],
+              "yaw": 55,
+              "do": "nod",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "anim": {
+              "cua-sau": "pulse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Nên cả thị trấn sơn mỗi cửa một màu, để bà luôn *tìm được đường về*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng, dòng chữ đổi thành ĐỂ BÀ SÁU VỀ NHÀ",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Cận cánh cửa tím nhà bà Sáu giữa hai cửa khác màu, khẽ nhấp nháy",
+          "cam": {
+            "on": "cua-sau",
+            "size": "close",
+            "az": 100,
+            "move": "push"
+          },
+          "props": {
+            "anim": {
+              "cua-sau": "pulse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cửa nhà tôi tím, nên bà tưởng *đã về tới nhà*.",
+      "shots": [
+        {
+          "see": "Ban đêm, cận Bi ngồi bên bậc thềm, mắt rưng rưng, cánh cửa tím ngay cạnh",
+          "cam": {
+            "on": [
+              -26.9,
+              -13.7
+            ],
+            "size": "close",
+            "az": 130,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                1.6,
+                0.6
+              ],
+              "yaw": 175,
+              "do": "sit",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Mẹ tôi định sơn lại, nhưng tôi *giữ màu tím*.",
+      "shots": [
+        {
+          "see": "Góc thấp: Bi đứng cạnh cửa tím nhà mình, ôm lon sơn tím, lắc đầu cười",
+          "cam": {
+            "on": [
+              -26.7,
+              -14.4
+            ],
+            "size": "low",
+            "az": 40,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -2.2,
+                2.4
+              ],
+              "yaw": 40,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ],
+            "hold": {
+              "bi": "son"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tối nào bà Sáu cũng sang *ăn cơm* nhà tôi.",
+      "shots": [
+        {
+          "see": "Chiều tà, bà Sáu và Bi đứng hai bên cánh cửa tím nhà Bi, cùng cười",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                -2.2,
+                2.6
+              ],
+              "yaw": 80,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                2.2,
+                2.6
+              ],
+              "yaw": 100,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ăn xong, tôi dắt bà về *cửa tím thứ hai*.",
+      "shots": [
+        {
+          "see": "Ban đêm, Bi và bà Sáu đứng hai bên cánh cửa tím nhà bà, bà vẫy tay chào Bi, cả hai cười",
+          "cam": {
+            "on": [
+              -38,
+              -15.6
+            ],
+            "size": "mid",
+            "az": 92,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "steps",
+              "off": [
+                -13.9,
+                1.2
+              ],
+              "yaw": 80,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -10.1,
+                1.2
+              ],
+              "yaw": 100,
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Bác Lâm gật đầu: lần đầu tiên, *được trùng màu*.",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng trước dãy cửa, hạ loa xuống, gật đầu cười",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -6,
+                0.6
+              ],
+              "yaw": 70,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, chỉ có *hai cửa* cùng màu.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Đúng khung đầu: dãy cửa nhìn chéo, bác Lâm cầm loa đi về phía máy, mỉm cười; nhưng cửa gỗ xa xa đã tím: cửa tím bà Sáu gần máy và cửa tím nhà Bi cuối dãy cùng nhấp nháy",
+          "cam": {
+            "on": [
+              -35,
+              -16.8
+            ],
+            "size": "mid",
+            "az": 140,
+            "move": "drift",
+            "aimz": 3.6
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                -12.0,
+                1.2
+              ],
+              "to": [
+                -12.8,
+                1.6
+              ],
+              "yaw": 145,
+              "do": "walk",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "show": [
+              "cua-bi"
+            ],
+            "hide": [
+              "cua-go"
+            ],
+            "anim": {
+              "cua-sau": "pulse",
+              "cua-bi": "pulse"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "MỖI CỬA MỘT MÀU"
+    },
+    {
+      "line": 12,
+      "text": "HAI CỬA TÍM!"
+    },
+    {
+      "line": 28,
+      "text": "CỬA TÍM THỨ HAI"
+    }
+  ],
+  "different": "Luật trông như chuyện thẩm mỹ, hoá ra là tấm bản đồ cả thị trấn vẽ cho một bà cụ hay quên; lời giải không phải sửa lỗi mà giữ lỗi làm nhà thứ hai."
+}

@@ -1,0 +1,3 @@
+# Truyện khối được dựng trên GitHub (blocky-render.yml). Mỗi dòng một brief đã có .approval.md "Kết luận: DUYỆT".
+examples/town/ghe-cua-ba.json
+examples/counter/bin-chuong-1.json

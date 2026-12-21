@@ -72,21 +72,13 @@
     "note": "owner 18/12: each 100-day video picks its own habit.sound and habit.format (node tools/variety-check.mjs --pick)"
   },
   "blocky": {
-    "town": {
-      "res": [
-        540,
-        960
-      ]
-    },
-    "counter": {
-      "res": [
-        960,
-        540
-      ]
-    },
+    "town": { "res": [540, 960] },
+    "counter": { "res": [1280, 720] },
     "samples": 8,
     "step": 2,
     "jobs": 2,
+    "music": false,
+    "deliver": "no-voice mp4 (ambience + foley + hard SFX, no music) + .srt; owner dubs the voice later",
     "note": "owner 18/12 'dùng blender để render chứ': blocky stories render in Blender on twos, upscaled by tools/blocky/compose.py; make-blocky.sh stops after the look sheet until LOOK_APPROVED=1",
     "blink": {
       "res": [

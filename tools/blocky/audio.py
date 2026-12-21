@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""audio.py TIMELINE.json OUT.wav — music and sound effects for the blocky story formats, made in code.
+"""audio.py TIMELINE.json OUT.wav [style] [--music|--no-music] — the sound of a blocky story, made in code.
+
+Default (owner 18/12, opuscraft.config.json blocky.music = false): NO music. The delivered video carries
+only three layers, and the owner dubs the voice later from the .srt:
+- Ambience: a bed that never stops (town: wind, street murmur, birds by day / crickets at night,
+  a far motorbike now and then; kitchen: room tone, fridge hum, wall clock, birds outside);
+- Foley: what bodies and hands do on screen (footsteps for walking/running/dancing actors and crowds,
+  a cloth rustle on gestures, a chair creak when someone sits, the marker on the fridge board,
+  the phone ringing);
+- Hard SFX: story sounds (poof, beep, whoosh, thud, chains, crumble, the ward loudspeaker singing,
+  the crowd), unchanged from below.
+With --music (or blocky.music = true) the old music bed comes back instead of ambience + foley:
 
 Shared by "Ở thị trấn này" (tools/town) and the counter story (tools/counter). No voice: the owner
 records one narrator voice from the .srt. What it makes:
@@ -164,6 +175,93 @@ class Kit:
         out[:len(n)] += band(n, hi=1600) * env(len(n), 0.0005, 0.02)
         return out
 
+    # --- foley
+    def cloth(self):
+        n = self.noise(0.22)
+        return band(n, lo=900, hi=5000) * env(len(n), 0.03, 0.08) * 0.35
+
+    def creak(self):
+        t = t_axis(0.25)
+        f = 180 + 60 * np.sin(2 * np.pi * 7 * t)
+        sig = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5
+        return band(sig, lo=150, hi=1800) * env(len(t), 0.02, 0.1) * 0.25
+
+    def squeak(self, d=0.8):
+        out = np.zeros(int(d * SR))
+        k = 0.0
+        while k < d - 0.12:
+            n = self.noise(0.1)
+            sig = band(n, lo=2500, hi=5200) * env(len(n), 0.01, 0.04) * 0.5
+            i = int(k * SR)
+            out[i:i + len(sig)] += sig[:len(out) - i]
+            k += self.rng.uniform(0.12, 0.22)
+        return out
+
+    def ring(self, d=1.6):
+        t = t_axis(d)
+        trill = (np.sin(2 * np.pi * 1320 * t) + np.sin(2 * np.pi * 1660 * t)) * (np.sin(2 * np.pi * 18 * t) > 0)
+        gate = (np.mod(t, 0.8) < 0.5).astype(float)
+        return band(trill * gate * 0.18, hi=4000)
+
+    def steps(self, d, rate=2.2, heavy=1.0):
+        out = np.zeros(int(d * SR))
+        k = self.rng.uniform(0, 0.1)
+        while k < d:
+            sig = self.step() * heavy * self.rng.uniform(0.8, 1.1)
+            i = int(k * SR)
+            out[i:i + len(sig)] += sig[:max(0, len(out) - i)]
+            k += 1 / rate * self.rng.uniform(0.9, 1.1)
+        return out
+
+    # --- ambience beds (whole length)
+    def wind(self, n):
+        x = band(self.rng.standard_normal(n), lo=60, hi=380)
+        t = np.arange(n) / SR
+        return x * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t + 1.3)) * 0.35
+
+    def murmur(self, n):
+        x = band(self.rng.standard_normal(n), lo=220, hi=1100)
+        t = np.arange(n) / SR
+        return x * (0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * t) ** 2) * 0.12
+
+    def room(self, n):
+        x = band(self.rng.standard_normal(n), lo=40, hi=260) * 0.18
+        t = np.arange(n) / SR
+        hum = (np.sin(2 * np.pi * 50 * t) + 0.4 * np.sin(2 * np.pi * 100 * t) + 0.15 * np.sin(2 * np.pi * 150 * t)) * 0.02
+        return x + hum
+
+    def bird(self):
+        d = self.rng.uniform(0.08, 0.18)
+        t = t_axis(d)
+        f0 = self.rng.uniform(2600, 4200)
+        f = f0 * (1 + 0.25 * np.sin(2 * np.pi * self.rng.uniform(18, 30) * t)) * (1 + 0.3 * t / d)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), 0.01, d / 2) * 0.12
+
+    def cricket(self):
+        t = t_axis(0.35)
+        sig = np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 30 * t) > 0.2)
+        return sig * env(len(t), 0.01, 0.15) * 0.06
+
+    def tick(self):
+        n = self.noise(0.012)
+        return band(n, lo=2000) * env(len(n), 0.0003, 0.004) * 0.12
+
+    def moto(self, d=4.0):
+        t = t_axis(d)
+        f = 85 * (1 + 0.08 * np.tanh((t - d / 2) * 2))
+        saw = 2 * np.mod(np.cumsum(f) / SR, 1) - 1
+        vol = np.exp(-((t - d / 2) / (d / 4)) ** 2)
+        return band(saw, lo=60, hi=700) * vol * 0.12
+
+    def honk(self):
+        """A motorbike horn at the gate: two short nasal beeps."""
+        out = []
+        for d in (0.16, 0.32):
+            t = t_axis(d)
+            sig = np.sign(np.sin(2 * np.pi * 415 * t)) + 0.6 * np.sign(np.sin(2 * np.pi * 523 * t))
+            out += [band(sig, lo=300, hi=3200) * env(len(t), 0.005, 0.4) * 0.55, np.zeros(int(0.07 * SR))]
+        return np.concatenate(out)
+
     def horn(self, melody, d, rate=0.25):
         """The town loudspeaker: a tinny, slightly broken square-wave tune."""
         out = np.zeros(int(d * SR))
@@ -238,12 +336,12 @@ def compose_music(tl, kit, style, n):
     return music
 
 
-def duck_curve(tl, n):
-    """1.0 between lines, 0.5 under a spoken line, 80 ms ramps."""
+def duck_curve(tl, n, depth=0.5):
+    """1.0 between lines, `depth` under a spoken line, 80 ms ramps."""
     g = np.ones(n)
     for ln in tl.get('lines', []):
         a, b = int(max(0, ln['start'] - 0.08) * SR), int(min(n / SR, ln['end'] + 0.12) * SR)
-        g[a:b] = np.minimum(g[a:b], 0.5)
+        g[a:b] = np.minimum(g[a:b], depth)
     k = int(0.08 * SR)
     c = np.concatenate([[0.0], np.cumsum(g)])
     sm = (c[k:] - c[:-k]) / k
@@ -286,7 +384,81 @@ def sfx_events(tl, kit):
     return ev
 
 
-def make(tl, style=None):
+def light_at(tl, t):
+    for sh in tl['shots']:
+        if sh['start'] <= t < sh['end']:
+            return sh.get('light') or 'day'
+    return 'day'
+
+
+def ambience(tl, kit, n):
+    """A bed that never stops: outdoor town (wind, street murmur, birds or crickets, a motorbike far
+    away now and then) or the kitchen (room tone, fridge hum, wall clock, birds outside the window)."""
+    dur = n / SR
+    indoor = (tl.get('format') or tl.get('brief', {}).get('format')) == 'counter'
+    bed = kit.room(n) if indoor else kit.wind(n) + kit.murmur(n)
+    k = kit.rng.uniform(0.2, 1.0)
+    while k < dur - 0.4:
+        night = light_at(tl, k) in ('night', 'dusk')
+        sig = (kit.cricket() if night else kit.bird()) * (0.35 if indoor else 1.0)
+        i = int(k * SR)
+        bed[i:i + len(sig)] += sig[:n - i]
+        k += kit.rng.uniform(0.25, 0.6) if night else kit.rng.uniform(1.2, 4.0)
+    if indoor:
+        for k in np.arange(0.5, dur, 1.0):
+            sig = kit.tick()
+            i = int(k * SR)
+            bed[i:i + len(sig)] += sig[:n - i]
+    else:
+        k = kit.rng.uniform(6, 12)
+        while k < dur - 4:
+            sig = kit.moto()
+            i = int(k * SR)
+            bed[i:i + len(sig)] += sig[:n - i]
+            k += kit.rng.uniform(14, 24)
+    return bed
+
+
+GESTURES = {'point', 'wave', 'cover', 'nod', 'phone', 'chin', 'wipe', 'shout', 'laugh', 'shock', 'hold-up', 'pull',
+            'carry', 'hand-shoulder', 'rub-back', 'knit'}
+
+
+def foley_events(tl, kit):
+    """(time, signal, gain) for what bodies and hands do on screen."""
+    ev = []
+    seated = set()  # who was already sitting in the shot before: a chair creaks only when someone sits down
+    for s in tl['shots']:
+        d = s['end'] - s['start']
+        props = s.get('props', {})
+        rustled = False
+        now_seated = {a['id'] for a in s.get('actors', []) if a.get('do', '').startswith('sit')}
+        for a in s.get('actors', []):
+            do = a.get('do', '')
+            if a.get('from') or do in ('walk', 'run'):
+                walk = min(d, 0.7 * d if a.get('from') else d)
+                ev.append((s['start'], kit.steps(walk, 3.4 if do == 'run' else 2.2), 0.9))
+            elif do == 'dance':
+                ev.append((s['start'], kit.steps(d, 3.0, 1.4), 0.8))
+            if do.startswith('sit') and a['id'] not in seated and not rustled:
+                ev.append((s['start'] + 0.08, kit.creak(), 0.7))
+            if do in GESTURES and not rustled:
+                ev.append((s['start'] + 0.1, kit.cloth(), 1.0))
+                rustled = True
+        crowd = s.get('crowd') or {}
+        if crowd.get('do') == 'dance':
+            ev.append((s['start'], kit.steps(d, 4.5, 1.6), 0.7))
+        elif crowd.get('do', '').startswith('sit'):
+            ev.append((s['start'] + 0.05, kit.creak(), 0.8))
+        if props.get('board') in ('write', 'cross'):
+            ev.append((s['start'] + 0.3, kit.squeak(min(1.2, d - 0.3)), 0.9))
+        if props.get('phone'):
+            ev.append((s['start'] + 0.15, kit.ring(min(2.0, d)), 1.0))
+        if (s.get('cam') or {}).get('on') != 'meter':  # the wrist insert cuts away; nobody stood up
+            seated = now_seated
+    return ev
+
+
+def make(tl, style=None, music_on=None):
     name = tl.get('name', 'episode')
     seed = int(hashlib.sha1(name.encode()).hexdigest()[:8], 16)
     kit = Kit(seed)
@@ -294,22 +466,45 @@ def make(tl, style=None):
     style = (style or brief.get('town', {}).get('music') or brief.get('counter', {}).get('music')
              or tl.get('music') or 'xom')
     n = int(tl['duration'] * SR)
-    music = compose_music(tl, kit, style, n) * duck_curve(tl, n)
+    if music_on is None:
+        music_on = blocky_config().get('music', False)
+    if music_on:
+        music = compose_music(tl, kit, style, n) * duck_curve(tl, n)
+    else:   # owner 18/12: no music, only ambience, foley and hard SFX
+        music = np.zeros(n)
     fx = np.zeros(n)
+    song = np.zeros(n)   # the loudspeaker's song: on screen, but it leaves room for the dubbed voice
+    amb = np.zeros(n) if music_on else ambience(tl, kit, n)
+    if not music_on:
+        for at, sig, gain in foley_events(tl, kit):
+            i = int(max(0, at) * SR)
+            j = min(n, i + len(sig))
+            fx[i:j] += sig[:j - i] * gain
     for at, kind, gain in sfx_events(tl, kit):
         if isinstance(kind, tuple):
             what, arg, d = kind
             sig = kit.horn(arg, d) if what == 'horn' else kit.crowd(d)
-            if what == 'horn':  # the town's song replaces the score while it plays
+            if what == 'horn':  # the town's song (on screen, from the loudspeaker) replaces the score
                 a, b = int(at * SR), int(min(n / SR, at + d) * SR)
                 music[a:b] *= 0.25
+                amb[a:b] *= 0.6
         else:
             sig = getattr(kit, kind)()
         i = int(max(0, at) * SR)
         j = min(n, i + len(sig))
-        fx[i:j] += sig[:j - i] * gain
-    mix = np.tanh((music * 0.8 + fx) * 0.9)
+        (song if isinstance(kind, tuple) and kind[0] == 'horn' else fx)[i:j] += sig[:j - i] * gain
+    song *= 0.45 * duck_curve(tl, n, depth=0.3)
+    mix = np.tanh((music * 0.8 + amb + fx + song) * 0.9)
     return mix / (np.max(np.abs(mix)) + 1e-9) * 0.9
+
+
+def blocky_config():
+    import os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'opuscraft.config.json')
+    try:
+        return json.load(open(p)).get('blocky', {})
+    except (OSError, ValueError):
+        return {}
 
 
 def write(path, x):
@@ -322,6 +517,8 @@ def write(path, x):
 
 
 if __name__ == '__main__':
-    tl = json.load(open(sys.argv[1]))
-    write(sys.argv[2], make(tl, sys.argv[3] if len(sys.argv) > 3 else None))
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    on = True if '--music' in sys.argv else (False if '--no-music' in sys.argv else None)
+    tl = json.load(open(args[0]))
+    write(args[1], make(tl, args[2] if len(args) > 2 else None, on))
     print(f'[audio] {sys.argv[2]}')

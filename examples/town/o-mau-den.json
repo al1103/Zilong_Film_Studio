@@ -1,0 +1,1895 @@
+{
+  "name": "o-mau-den",
+  "title": "Thị trấn CẤM Ô ĐEN, và người đứng đếm ô mỗi chiều mưa",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "series": {
+    "kind": "do-vat",
+    "subject": "ô đen",
+    "lang": "vi"
+  },
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM Ô ĐEN",
+  "premise": "Gạch Hồng cấm ô màu đen, vì chiều mưa nào bác bảo vệ trường cũng dắt học sinh qua đường và đếm các em bằng màu ô; ô đen lẫn vào mặt đường tối, xe không thấy, bác cũng không thấy.",
+  "town": {
+    "rule": "Không ai được mang ô màu đen.",
+    "frame": "Dưới cột loa có biển CẤM Ô ĐEN, ba bạn nhỏ che ô vàng, xanh dương, hồng.",
+    "gags": [
+      "ông bán phở cắm ô đỏ che nồi phở",
+      "học sinh che ô nối đuôi như đàn vịt con",
+      "cô Tư bán ô bảy màu, không có màu đen",
+      "chú đưa thư áo xanh che ô hồng rực",
+      "bảng tin ghi mỗi bạn nhỏ một màu ô",
+      "trời nắng hay mưa cả phố cũng cầm ô"
+    ],
+    "exception": "Bi mới tới, mang cái ô đen của ông ngoại.",
+    "cost": "Ai mang ô đen thì bác bảo vệ đứng ngoài đường tới tối.",
+    "reveal": "Chiều mưa trời tối sớm, người đi xe qua cổng trường chỉ kịp thấy màu ô. Bác bảo vệ dắt từng ô qua đường, đếm đủ mười hai màu mới yên tâm về; ô đen lẫn vào mặt đường, nhìn như không có ai.",
+    "resolve": "Bi không bỏ ô đen của ông ngoại mà che nó lên đầu bác bảo vệ, người chiều nào cũng đứng dầm mưa; Bi chui sang ô vàng của Na, bác đếm đủ mười hai, và từ đó ô đen, điều bị cấm, thành ô che cho bác.",
+    "seeds": [
+      {
+        "id": "nhin",
+        "plant": 11,
+        "pay": 22,
+        "what": "bác bảo vệ nhìn theo cái ô đen rất lâu"
+      },
+      {
+        "id": "dem",
+        "plant": 13,
+        "pay": 24,
+        "what": "chiều nào bác bảo vệ cũng đếm từng cái ô ở cổng trường"
+      },
+      {
+        "id": "bang",
+        "plant": 14,
+        "pay": 26,
+        "what": "bảng tin ghi mỗi bạn nhỏ một màu ô"
+      },
+      {
+        "id": "bong",
+        "plant": 15,
+        "pay": 25,
+        "what": "bác bảo vệ gọi ô đen là cái bóng"
+      }
+    ],
+    "tint": "warm",
+    "comment": "Ở trường bạn, ai là người đứng ngoài mưa đợi các bạn về?",
+    "stools": false,
+    "sign": "CẤM Ô ĐEN",
+    "board": {
+      "head": "MÀU Ô",
+      "count": "12 BẠN, 12 MÀU",
+      "reveal": "BÁC BẢO VỆ ĐẾM Ô",
+      "tick": [
+        "11 BẠN",
+        "12 BẠN"
+      ],
+      "spin": {
+        "from": 0,
+        "to": 12,
+        "suffix": " BẠN"
+      }
+    },
+    "things": [
+      {
+        "id": "o-den",
+        "kind": "umbrella",
+        "at": "gate",
+        "off": [
+          -4,
+          2
+        ],
+        "color": [
+          0.07,
+          0.07,
+          0.08
+        ],
+        "hidden": true
+      },
+      {
+        "id": "o-vang",
+        "kind": "umbrella",
+        "at": "school",
+        "off": [
+          10,
+          -3
+        ],
+        "color": [
+          0.98,
+          0.82,
+          0.12
+        ],
+        "hidden": true
+      },
+      {
+        "id": "o-xanh",
+        "kind": "umbrella",
+        "at": "school",
+        "off": [
+          12,
+          -3
+        ],
+        "color": [
+          0.2,
+          0.55,
+          0.95
+        ],
+        "hidden": true
+      },
+      {
+        "id": "o-hong",
+        "kind": "umbrella",
+        "at": "school",
+        "off": [
+          14,
+          -3
+        ],
+        "color": [
+          0.98,
+          0.45,
+          0.7
+        ],
+        "hidden": true
+      },
+      {
+        "id": "o-do",
+        "kind": "umbrella",
+        "at": "pho",
+        "off": [
+          -1.0,
+          1.6
+        ],
+        "z": 2.6,
+        "color": [
+          0.92,
+          0.15,
+          0.12
+        ]
+      },
+      {
+        "id": "o-vang-2",
+        "kind": "umbrella",
+        "at": "school",
+        "off": [
+          16,
+          -3
+        ],
+        "color": [
+          0.98,
+          0.82,
+          0.12
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, không ai được mang *ô màu đen*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Nhìn từ dưới lên cột loa: biển CẤM Ô ĐEN, bên dưới ba bạn nhỏ che ô vàng, xanh dương, hồng, mặt nhìn về phía máy",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -90,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 5.6
+          },
+          "actors": [
+            {
+              "id": "k1",
+              "extra": "girl",
+              "at": "loa",
+              "off": [
+                -2.8,
+                -4.0
+              ],
+              "yaw": -80,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "k2",
+              "extra": "boy",
+              "at": "loa",
+              "off": [
+                0.0,
+                -4.6
+              ],
+              "yaw": -90,
+              "do": "hold",
+              "face": "calm"
+            },
+            {
+              "id": "k3",
+              "extra": {
+                "shirt": [
+                  0.35,
+                  0.78,
+                  0.42
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.45
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ],
+                "kid": true
+              },
+              "at": "loa",
+              "off": [
+                2.8,
+                -4.0
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "k1": "o-vang",
+              "k2": "o-xanh",
+              "k3": "o-hong"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển trắng dưới hai phễu loa phường: chữ đỏ CẤM Ô ĐEN",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở che *ô đỏ* cho nồi phở.",
+      "shots": [
+        {
+          "see": "Xe phở trắng có cái ô đỏ cắm trên nóc che nồi phở, ông bán phở tạp dề đứng cạnh cười",
+          "cam": {
+            "on": "pho",
+            "size": "mid",
+            "az": -75,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1.5
+              ],
+              "yaw": -75,
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh đi học, ô *nối đuôi* như đàn vịt con.",
+      "shots": [
+        {
+          "see": "Ba bạn nhỏ đi nối đuôi dọc phố, mỗi bạn che một ô vàng, xanh dương, hồng, nhìn ngang từ thấp",
+          "cam": {
+            "on": [
+              -21,
+              7.5
+            ],
+            "size": "mid",
+            "az": 25,
+            "move": "drift",
+            "h": 3.4,
+            "aimz": 3.0
+          },
+          "actors": [
+            {
+              "id": "k1",
+              "extra": "girl",
+              "at": "board",
+              "off": [
+                -6.0,
+                -6.5
+              ],
+              "to": [
+                -2.5,
+                -6.5
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k2",
+              "extra": "boy",
+              "at": "board",
+              "off": [
+                -8.8,
+                -6.0
+              ],
+              "to": [
+                -5.3,
+                -6.0
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k3",
+              "extra": {
+                "shirt": [
+                  0.35,
+                  0.78,
+                  0.42
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.45
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ],
+                "kid": true
+              },
+              "at": "board",
+              "off": [
+                -11.6,
+                -6.5
+              ],
+              "to": [
+                -8.1,
+                -6.5
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "k1": "o-vang",
+              "k2": "o-xanh",
+              "k3": "o-hong"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Cô Tư bán ô bảy màu, không có cái nào *màu đen*.",
+      "shots": [
+        {
+          "see": "Cô Tư nón lá đứng trước tiệm tạp hoá, giơ cái ô đỏ ra mời, cười",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -70,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 3.2
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -3.0
+              ],
+              "yaw": -70,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "o-do"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Chú đưa thư áo xanh, ô thì *hồng rực*.",
+      "shots": [
+        {
+          "see": "Chú đưa thư áo xanh lá đi dọc phố về phía máy, che cái ô hồng",
+          "cam": {
+            "on": "dua-thu",
+            "size": "mid",
+            "az": -100,
+            "move": "pull",
+            "h": 4.0,
+            "aimz": 3.4
+          },
+          "actors": [
+            {
+              "id": "dua-thu",
+              "extra": "postman",
+              "at": "shop",
+              "off": [
+                -10,
+                -5
+              ],
+              "to": [
+                -10,
+                -8
+              ],
+              "yaw": -100,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "dua-thu": "o-hong"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Người ta đồn: ai mang ô đen, bác bảo vệ sẽ đứng *ngoài đường* tới tối.",
+      "shots": [
+        {
+          "see": "Chiều tối trước cổng trường vàng: bác bảo vệ áo vàng đứng một mình, nhìn ra đường",
+          "cam": {
+            "on": "bao-ve",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -80,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "see": "Cận bác bảo vệ áo vàng đeo kính, mặt buồn, trời chiều tím",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -80,
+              "do": "look-up",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Chẳng ai biết vì sao, nên chẳng ai *dám thử*.",
+      "shots": [
+        {
+          "see": "Quảng trường gạch hồng: đám đông đứng quanh cây đa, ai cũng đưa tay lên cằm suy nghĩ",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -26,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "think",
+            "face": "calm",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới vào một chiều mưa, cầm cái *ô đen* của ông ngoại.",
+      "shots": [
+        {
+          "see": "Chiều tím, Bi đeo balo cam đi qua cổng thị trấn về phía máy, tay cầm cái ô đen",
+          "cam": {
+            "on": "bi",
+            "size": "wide",
+            "az": 240,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                4,
+                -2
+              ],
+              "to": [
+                -4,
+                -1
+              ],
+              "yaw": 185,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        },
+        {
+          "see": "Cận Bi che cái ô đen to, balo cam sau lưng, mặt ngơ ngác",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 190,
+            "move": "push",
+            "h": 3.4,
+            "aimz": 3.0
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -4,
+                0
+              ],
+              "yaw": 190,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả phố *đứng hình*.",
+      "shots": [
+        {
+          "see": "Nhìn từ sau lưng Bi cầm ô đen: đám đông trong phố đứng sững, mặt hoảng, nhìn về phía Bi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 0,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -5,
+                0
+              ],
+              "yaw": 180,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "gate",
+            "box": [
+              -20,
+              -7,
+              -11,
+              7
+            ],
+            "do": "freeze",
+            "look": "bi",
+            "face": "shock",
+            "seed": 3
+          },
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Na chạy tới, hét: *Cụp ô* xuống, nhanh lên!",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng bên phải hét, tay chỉ cái ô; Bi bên trái cầm ô đen, mặt hoảng",
+          "cam": {
+            "on": "gate",
+            "size": "mid",
+            "az": 200,
+            "move": "push",
+            "h": 4.2,
+            "aimz": 3.0
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "na",
+              "at": "gate",
+              "off": [
+                -6.45,
+                -1.5
+              ],
+              "yaw": 165,
+              "do": "shout",
+              "face": "angry"
+            },
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -7.55,
+                1.5
+              ],
+              "yaw": 230,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Ở cổng trường, bác bảo vệ *nhìn theo* tôi rất lâu.",
+      "shots": [
+        {
+          "see": "Cận bác bảo vệ trước cổng trường, tay đưa lên cằm, nhìn về phía máy rất lâu",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -80,
+              "do": "think",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Rồi tôi để ý thấy *ba điều* lạ.",
+      "shots": [
+        {
+          "see": "Bi và Na đứng trước bảng tin vàng, Na chỉ tay lên bảng, Bi suy nghĩ",
+          "cam": {
+            "on": "board",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "board",
+              "off": [
+                -1.8,
+                -4.2
+              ],
+              "yaw": -70,
+              "do": "think",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "board",
+              "off": [
+                1.8,
+                -4.2
+              ],
+              "yaw": -130,
+              "do": "point",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một: chiều nào bác bảo vệ cũng đứng ở cổng trường, *đếm* từng cái ô.",
+      "shots": [
+        {
+          "see": "Trước cổng trường: bác bảo vệ giơ tay chỉ, ba bạn nhỏ che ô ba màu đi ngang qua phía trước",
+          "cam": {
+            "on": "bao-ve",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -40,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "k1",
+              "extra": "girl",
+              "at": "school",
+              "off": [
+                18.0,
+                -5.0
+              ],
+              "to": [
+                21.0,
+                -5.0
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k2",
+              "extra": "boy",
+              "at": "school",
+              "off": [
+                15.4,
+                -4.5
+              ],
+              "to": [
+                18.4,
+                -4.5
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k3",
+              "extra": {
+                "shirt": [
+                  0.35,
+                  0.78,
+                  0.42
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.45
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ],
+                "kid": true
+              },
+              "at": "school",
+              "off": [
+                12.8,
+                -5.0
+              ],
+              "to": [
+                15.8,
+                -5.0
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "k1": "o-vang",
+              "k2": "o-xanh",
+              "k3": "o-hong"
+            }
+          }
+        },
+        {
+          "see": "Cận bác bảo vệ mấp máy đếm, tay chỉ từng ô",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -50,
+              "do": "point",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Hai: bảng tin ghi tên mỗi bạn nhỏ *một màu* ô.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng MÀU Ô và số đỏ 12 BẠN, 12 MÀU",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Ba: bác bảo vệ gọi ô của tôi là *cái bóng*.",
+      "shots": [
+        {
+          "see": "Bác bảo vệ bên phải chỉ vào cái ô đen Bi đang cầm, Bi bên trái nhìn cái ô, ngơ ngác",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -75,
+            "move": "push",
+            "h": 4.0,
+            "aimz": 3.0
+          },
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                7.74,
+                -3.53
+              ],
+              "yaw": -120,
+              "do": "point",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "school",
+              "off": [
+                4.26,
+                -4.47
+              ],
+              "yaw": -45,
+              "do": "hold",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chiều thứ Sáu, tôi đi học về, *che ô đen*.",
+      "shots": [
+        {
+          "see": "Chiều tím, Bi che ô đen đi dọc phố về phía máy, nhà ống phía sau",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -160,
+            "move": "pull",
+            "h": 4.0,
+            "aimz": 3.0
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "school",
+              "off": [
+                12,
+                -6
+              ],
+              "to": [
+                10.1,
+                -6.7
+              ],
+              "yaw": -160,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Bác bảo vệ đứng ở cổng trường, *đếm đi đếm lại*.",
+      "shots": [
+        {
+          "see": "Chiều tím, bác bảo vệ đứng trước cổng trường giơ tay chỉ, mấp máy đếm",
+          "cam": {
+            "on": "bao-ve",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -60,
+              "do": "point",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Mười một ô. *Thiếu một*.",
+      "shots": [
+        {
+          "see": "Cận bác bảo vệ giơ hai tay, mặt hoảng hốt, trời tối dần",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -80,
+            "move": "shake"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -80,
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Ông đứng ngoài đường *tới tối*, không chịu về.",
+      "shots": [
+        {
+          "see": "Đêm, đèn đường vàng: bác bảo vệ đứng một mình trước cổng trường, phố vắng",
+          "cam": {
+            "on": "bao-ve",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -60,
+              "do": "stand",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố phải đi tìm, mà tôi thì *ở nhà* rồi.",
+      "shots": [
+        {
+          "see": "Đêm ở quảng trường: bác Lâm cầm loa hét gọi, đám người đi tìm khắp quảng trường",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -60,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -14,
+                3
+              ],
+              "yaw": -60,
+              "do": "shout",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "square",
+            "r": [
+              12,
+              17
+            ],
+            "do": "walk",
+            "face": "scared",
+            "seed": 4
+          }
+        },
+        {
+          "see": "Đêm, Bi đứng trên bậc thềm nhà ống xanh ngọc, hai tay che miệng, mắt tròn",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 104,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "cover",
+              "face": "shock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Sáng hôm sau, tôi sang *xin lỗi* bác bảo vệ.",
+      "shots": [
+        {
+          "see": "Buổi sáng trước cổng trường: Bi cúi đầu chào, bác bảo vệ đứng đối diện",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -75,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                7.74,
+                -3.53
+              ],
+              "yaw": -120,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "school",
+              "off": [
+                4.26,
+                -4.47
+              ],
+              "yaw": -35,
+              "do": "bow",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác cười: chiều mưa, trời tối *sớm lắm* cháu ạ.",
+      "shots": [
+        {
+          "see": "Cận bác bảo vệ áo vàng cười hiền, gật đầu",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                7.7,
+                -3.5
+              ],
+              "yaw": -70,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Người đi xe qua cổng trường chỉ kịp thấy *màu ô*.",
+      "shots": [
+        {
+          "see": "Qua vai bác bảo vệ lúc chiều tím: ba bạn nhỏ che ô vàng, xanh dương, hồng đi ngang trên phố",
+          "cam": {
+            "on": "bao-ve",
+            "size": "ots",
+            "az": 60,
+            "move": "drift"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -100,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "k1",
+              "extra": "girl",
+              "at": "school",
+              "off": [
+                1.0,
+                -12.0
+              ],
+              "to": [
+                4.0,
+                -12.0
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k2",
+              "extra": "boy",
+              "at": "school",
+              "off": [
+                -1.8,
+                -11.5
+              ],
+              "to": [
+                1.2,
+                -11.5
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k3",
+              "extra": {
+                "shirt": [
+                  0.35,
+                  0.78,
+                  0.42
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.45
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ],
+                "kid": true
+              },
+              "at": "school",
+              "off": [
+                -4.6,
+                -12.0
+              ],
+              "to": [
+                -1.6,
+                -12.0
+              ],
+              "yaw": 0,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "k1": "o-vang",
+              "k2": "o-xanh",
+              "k3": "o-hong"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác dắt từng ô qua đường, đếm đủ mới *yên tâm* về.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: tên mỗi bạn một màu ô, số đỏ 12 BẠN, 12 MÀU",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          }
+        },
+        {
+          "see": "Chiều tím, bác bảo vệ gật đầu cười trước cổng trường",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -80,
+              "do": "nod",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Ô đen lẫn vào mặt đường, nhìn như *không có ai*.",
+      "shots": [
+        {
+          "see": "Qua vai bác bảo vệ lúc chiều tối: Bi che ô đen đi trên phố, ô đen chìm vào màu đường nhựa",
+          "cam": {
+            "on": "bao-ve",
+            "size": "ots",
+            "az": 60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -100,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "school",
+              "off": [
+                4,
+                -13
+              ],
+              "to": [
+                1,
+                -13
+              ],
+              "yaw": 180,
+              "do": "walk-hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Thị trấn cấm ô đen, để bác *không bao giờ* đếm thiếu.",
+      "shots": [
+        {
+          "see": "Cận bảng tin vàng: dòng chữ đổi thành BÁC BẢO VỆ ĐẾM Ô",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Quảng trường nắng: đám đông đứng quanh cây đa nhìn về phía máy, cười hiền",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -120,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "face": "happy",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Nhưng tôi không nỡ bỏ cái ô *của ông ngoại*.",
+      "shots": [
+        {
+          "see": "Bi ngồi trên bậc thềm nhà, ôm cái ô đen, mặt buồn",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 76,
+            "move": "pull",
+            "h": 3.4,
+            "aimz": 2.6
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Chiều đó, tôi che ô đen lên đầu *bác bảo vệ*.",
+      "shots": [
+        {
+          "see": "Chiều tím mưa, Bi kiễng chân giơ cái ô đen che cho bác bảo vệ áo vàng đang đứng giữa cổng trường, bác ngạc nhiên",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -80,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 2.8
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                12.98,
+                -5.83
+              ],
+              "yaw": -95,
+              "do": "shock",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "school",
+              "off": [
+                11.6,
+                -6.6
+              ],
+              "yaw": -55,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Mười năm dầm mưa, lần đầu có người *che cho bác*.",
+      "shots": [
+        {
+          "see": "Chiều tối nhìn rộng: dưới ô đen, bác bảo vệ áo vàng cười tươi, Bi đứng cạnh giữ ô, mấy người lớn đứng xa nhìn, mỉm cười",
+          "cam": {
+            "on": "bao-ve",
+            "size": "mid",
+            "az": -60,
+            "move": "pull"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                12.98,
+                -5.83
+              ],
+              "yaw": -95,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "school",
+              "off": [
+                11.6,
+                -6.6
+              ],
+              "yaw": -55,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 5,
+            "place": "school",
+            "box": [
+              18,
+              -10,
+              26,
+              -3
+            ],
+            "do": "stand",
+            "look": "bao-ve",
+            "face": "happy",
+            "seed": 6
+          },
+          "props": {
+            "hold": {
+              "bi": "o-den"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi chui sang ô vàng của Na. Bác đếm: mười hai, *đủ rồi*!",
+      "shots": [
+        {
+          "see": "Cận bác bảo vệ trước cổng trường vỗ tay cười rạng rỡ, trời chiều tím",
+          "cam": {
+            "on": "bao-ve",
+            "size": "close",
+            "az": -75,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -1.5
+              ],
+              "yaw": -75,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Giờ chiều nào, ô đen cũng đứng cổng trường, *che cho bác*.",
+      "shots": [
+        {
+          "see": "Chiều tím: bác bảo vệ cầm ô đen đứng giữa cổng trường, Na và Bi chung ô vàng đi đầu, ba bạn nhỏ che ô xanh dương, hồng, vàng đi theo sau về phía máy",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": -150,
+            "move": "pull",
+            "h": 4.4,
+            "aimz": 3.0
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "bao-ve",
+              "extra": "guard",
+              "at": "school",
+              "off": [
+                8,
+                -4
+              ],
+              "yaw": -150,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "school",
+              "off": [
+                12,
+                -6
+              ],
+              "to": [
+                9,
+                -7
+              ],
+              "yaw": -165,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "school",
+              "off": [
+                12.6,
+                -8
+              ],
+              "to": [
+                9.6,
+                -9
+              ],
+              "yaw": -165,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k1",
+              "extra": "girl",
+              "at": "school",
+              "off": [
+                16.0,
+                -5.5
+              ],
+              "to": [
+                13.1,
+                -6.28
+              ],
+              "yaw": -165,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k2",
+              "extra": "boy",
+              "at": "school",
+              "off": [
+                18.83,
+                -5.26
+              ],
+              "to": [
+                15.94,
+                -6.03
+              ],
+              "yaw": -165,
+              "do": "walk-hold",
+              "face": "happy"
+            },
+            {
+              "id": "k3",
+              "extra": {
+                "shirt": [
+                  0.35,
+                  0.78,
+                  0.42
+                ],
+                "pants": [
+                  0.2,
+                  0.25,
+                  0.45
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "hair"
+                ],
+                "kid": true
+              },
+              "at": "school",
+              "off": [
+                21.41,
+                -4.05
+              ],
+              "to": [
+                18.51,
+                -4.83
+              ],
+              "yaw": -165,
+              "do": "walk-hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "bao-ve": "o-den",
+              "na": "o-vang-2",
+              "k1": "o-vang",
+              "k2": "o-xanh",
+              "k3": "o-hong"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, ô đen là để *che bác bảo vệ*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Như khung mở đầu, lúc chiều tím: dưới cột loa, biển đổi thành Ô ĐEN: CHE BÁC BẢO VỆ, Na và Bi chung ô vàng, hai bạn che ô màu",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -90,
+            "move": "push",
+            "h": 3.6,
+            "aimz": 5.6
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "k1",
+              "extra": "girl",
+              "at": "loa",
+              "off": [
+                -3.4,
+                -4.0
+              ],
+              "yaw": -80,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "loa",
+              "off": [
+                0.4,
+                -4.6
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "loa",
+              "off": [
+                -1.3,
+                -5.6
+              ],
+              "yaw": -75,
+              "do": "hold",
+              "face": "happy"
+            },
+            {
+              "id": "k2",
+              "extra": "boy",
+              "at": "loa",
+              "off": [
+                3.4,
+                -4.0
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "k1": "o-vang",
+              "na": "o-vang-2",
+              "k2": "o-xanh"
+            },
+            "sign": "Ô ĐEN: CHE BÁC BẢO VỆ"
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM Ô ĐEN"
+    },
+    {
+      "line": 18,
+      "text": "THIẾU MỘT?"
+    },
+    {
+      "line": 29,
+      "text": "Ô ĐEN CHE AI?"
+    }
+  ],
+  "different": "Luật cấm một màu hoá ra là cách cả phố giúp bác bảo vệ dắt học sinh qua đường chiều mưa; cách giải không bỏ ô đen mà đem nó che cho chính người đứng dầm mưa."
+}

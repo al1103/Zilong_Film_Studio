@@ -1,0 +1,1544 @@
+{
+  "name": "nhin-troi",
+  "title": "Tối thứ bảy, cả thị trấn nhìn trời 1 phút: ai cúi xuống bị phạt",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "series": {
+    "kind": "gio-giac",
+    "subject": "nhìn trời",
+    "lang": "vi"
+  },
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "NHÌN LÊN TRỜI",
+  "premise": "Mỗi tối thứ bảy lúc tám giờ, cả Gạch Hồng ngửa cổ nhìn trời đúng một phút, ai cúi xuống phải đứng thêm một tiếng.",
+  "town": {
+    "rule": "Tối thứ bảy, cả thị trấn nhìn trời một phút.",
+    "frame": "Quảng trường ban đêm, dây đèn trên cây đa sáng, cả phố đứng ngửa cổ nhìn lên trời, đồng hồ chỉ 8 giờ.",
+    "gags": [
+      "ông bán phở đang chan nước cũng ngửa cổ",
+      "xe buýt đỗ lại, bác tài ngước nhìn qua kính",
+      "con mèo trên bậc thềm cũng ngẩng đầu",
+      "bác Lâm đếm từng giây trên loa",
+      "chú đưa thư hắt hơi cúi đầu, phải đứng tới chín giờ",
+      "Bi cổ cứng cả tuần như con ngỗng"
+    ],
+    "exception": "Bi cúi xuống buộc dây giày đúng giữa phút nhìn trời.",
+    "cost": "Ai cúi xuống trong phút ấy phải đứng ngửa cổ nhìn trời thêm một tiếng.",
+    "reveal": "Ngôi sao nháy ba lần lúc tám giờ là máy bay đêm của con trai cô Tư: ba lần nháy là 'con chào mẹ'. Hồi đầu cô nhìn trời một mình, nên cả phố nhìn cùng; ai cúi xuống thì ở lại với cô, chờ chuyến bay về lúc chín giờ.",
+    "resolve": "Con trai cô Tư về phép đúng tối thứ bảy; lần đầu cả thị trấn cùng cúi xuống nhìn xe buýt, nên cả phố ở lại thêm một tiếng ăn mừng. Tuần sau, anh nháy bốn lần: con chào cả phố.",
+    "seeds": [
+      {
+        "id": "chin-gio",
+        "plant": 7,
+        "pay": 27,
+        "what": "người bị phạt đứng tới chín giờ"
+      },
+      {
+        "id": "den-pin",
+        "plant": 15,
+        "pay": 24,
+        "what": "cô Tư lúc nào cũng nắm cái đèn pin"
+      },
+      {
+        "id": "bang-tin",
+        "plant": 16,
+        "pay": 24,
+        "what": "bảng tin đếm 520 tuần thứ bảy"
+      },
+      {
+        "id": "sao-nhay",
+        "plant": 17,
+        "pay": 22,
+        "what": "ngôi sao nháy ba lần lúc tám giờ"
+      }
+    ],
+    "tint": "night",
+    "comment": "Nếu được nháy đèn chào một người ở xa, bạn sẽ nháy mấy lần?",
+    "sign": "8 GIỜ NHÌN TRỜI",
+    "board": {
+      "head": "THỨ BẢY 8 GIỜ",
+      "count": "520 TUẦN",
+      "reveal": "CON CHÀO MẸ"
+    },
+    "stools": false,
+    "things": [
+      {
+        "id": "den-bay",
+        "kind": "lantern",
+        "at": "square",
+        "off": [
+          -7,
+          -2
+        ],
+        "z": 19,
+        "scale": 0.8,
+        "color": [
+          1.0,
+          0.95,
+          0.75
+        ],
+        "camz": 18
+      },
+      {
+        "id": "den-pin",
+        "kind": "lantern",
+        "at": "square",
+        "off": [
+          -4.4,
+          -7.4
+        ],
+        "z": 1.2,
+        "scale": 0.5,
+        "color": [
+          1.0,
+          0.9,
+          0.5
+        ]
+      },
+      {
+        "id": "dong-ho",
+        "kind": "clock",
+        "at": "square",
+        "off": [
+          8,
+          -7
+        ],
+        "yaw": 0,
+        "camz": 7
+      },
+      {
+        "id": "meo",
+        "kind": "cat",
+        "at": "steps",
+        "off": [
+          1.2,
+          1.0
+        ],
+        "yaw": 170
+      },
+      {
+        "id": "bang-don",
+        "kind": "banner",
+        "at": "bus",
+        "off": [
+          0,
+          3.2
+        ],
+        "yaw": 180,
+        "text": "CHÀO ANH VỀ",
+        "hidden": true
+      }
+    ]
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, tối thứ bảy, cả phố nhìn trời *đúng một phút*.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Quảng trường ban đêm, dây đèn trên cây đa sáng vàng, cả phố đứng quanh gốc đa ngửa cổ nhìn trời, đồng hồ xanh chỉ 8 giờ",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              6.5,
+              14
+            ],
+            "do": "look-up",
+            "look": "square",
+            "face": "calm",
+            "seed": 1
+          },
+          "props": {
+            "lights": true
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển dưới loa phường ghi 8 GIỜ NHÌN TRỜI, trời đêm xanh thẫm",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night"
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở đang chan nước, cũng *ngửa cổ* lên.",
+      "shots": [
+        {
+          "see": "Hàng phở ban đêm: ông bán phở tạp dề trắng đứng ngửa cổ nhìn trời, khách cũng ngửa cổ",
+          "cam": {
+            "on": "pho",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ban-pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                0,
+                -4.4
+              ],
+              "yaw": -70,
+              "do": "look-up",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 4,
+            "place": "pho",
+            "box": [
+              -6,
+              -8,
+              4,
+              -6
+            ],
+            "do": "look-up",
+            "look": "pho",
+            "face": "calm",
+            "seed": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Xe buýt đỗ lại, bác tài *ngước nhìn* qua kính.",
+      "shots": [
+        {
+          "see": "Bến xe buýt ban đêm, xe đỗ, khách trên xe ngửa cổ nhìn lên",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 120,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "bus_riders": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Đến con mèo trên bậc thềm cũng *ngẩng đầu*.",
+      "shots": [
+        {
+          "see": "Cận con mèo ngồi trên bậc thềm nhà ống, ngẩng đầu lên trời đêm",
+          "cam": {
+            "on": "meo",
+            "size": "close",
+            "az": 80,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "anim": {
+              "meo": "bob"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bác Lâm đếm trên loa: *năm mươi chín, sáu mươi*!",
+      "shots": [
+        {
+          "see": "Bác Lâm đứng dưới cột loa, ngửa cổ, tay cầm loa đếm",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                -2.4,
+                -3.4
+              ],
+              "yaw": -60,
+              "do": "shout",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Cận đồng hồ xanh, kim chỉ 8 giờ 1 phút",
+          "cam": {
+            "on": "dong-ho",
+            "size": "close",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai cúi xuống trong phút ấy, phải ngửa cổ *thêm một tiếng*.",
+      "shots": [
+        {
+          "see": "Quảng trường vắng, một ông cụ đứng một mình dưới gốc đa, ngửa cổ nhìn trời",
+          "cam": {
+            "on": "ong-cu",
+            "size": "mid",
+            "az": -60,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "ong-cu",
+              "extra": {
+                "shirt": [
+                  0.6,
+                  0.72,
+                  0.88
+                ],
+                "pants": [
+                  0.3,
+                  0.28,
+                  0.25
+                ],
+                "hair": [
+                  0.82,
+                  0.82,
+                  0.82
+                ],
+                "wear": [
+                  "greyhair"
+                ]
+              },
+              "at": "square",
+              "off": [
+                -4,
+                -6
+              ],
+              "yaw": -60,
+              "do": "look-up",
+              "face": "sweat"
+            }
+          ],
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Năm ngoái chú đưa thư *hắt hơi*, phải đứng tới chín giờ.",
+      "shots": [
+        {
+          "see": "Chú đưa thư đứng giữa quảng trường ngửa cổ, mặt nhăn nhó, đồng hồ phía sau",
+          "cam": {
+            "on": "dua-thu",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "dua-thu",
+              "extra": "postman",
+              "at": "square",
+              "off": [
+                5,
+                -6.4
+              ],
+              "yaw": -70,
+              "do": "look-up",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "see": "Cận mặt chú đưa thư hắt hơi, cổ vẫn ngửa",
+          "cam": {
+            "on": "dua-thu",
+            "size": "xclose",
+            "az": -70,
+            "move": "shake"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "dua-thu",
+              "extra": "postman",
+              "at": "square",
+              "off": [
+                5,
+                -6.4
+              ],
+              "yaw": -70,
+              "do": "look-up",
+              "face": "sweat"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "poof",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tuần đầu tôi chuyển tới, đúng tám giờ, *dây giày* tuột.",
+      "shots": [
+        {
+          "see": "Bi đứng giữa đám đông ngửa cổ ở quảng trường, cúi mắt nhìn xuống chân, mặt lo",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -2.4,
+                -7
+              ],
+              "yaw": -80,
+              "do": "look-up",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 14,
+            "place": "square",
+            "r": [
+              8,
+              13
+            ],
+            "do": "look-up",
+            "look": "square",
+            "face": "calm",
+            "seed": 3
+          },
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi cúi xuống buộc. Trên loa, bác Lâm *hắng giọng*.",
+      "shots": [
+        {
+          "see": "Bi ngồi thụp xuống buộc dây giày, xung quanh ai cũng ngửa cổ",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -2.4,
+                -7
+              ],
+              "yaw": -80,
+              "do": "sit-low",
+              "face": "sweat"
+            }
+          ],
+          "crowd": {
+            "n": 14,
+            "place": "square",
+            "r": [
+              8,
+              13
+            ],
+            "do": "look-up",
+            "look": "square",
+            "face": "calm",
+            "seed": 3
+          }
+        },
+        {
+          "see": "Cận hai phễu loa phường, vòng sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -42,
+            "move": "shake"
+          },
+          "light": "night",
+          "props": {
+            "loa_wave": true
+          },
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác không mắng. Bác chỉ lên trời, rồi chỉ *đồng hồ*.",
+      "shots": [
+        {
+          "see": "Bác Lâm dưới cột loa chỉ tay lên trời, mặt hiền mà nghiêm",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "loa",
+              "off": [
+                -2.4,
+                -3.4
+              ],
+              "yaw": -60,
+              "do": "point",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Nghĩa là, tôi đứng nhìn trời *thêm một tiếng*.",
+      "shots": [
+        {
+          "see": "Cả phố tản về nhà, Bi đứng một mình giữa quảng trường ngửa cổ",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -70,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -2.4,
+                -7
+              ],
+              "yaw": -70,
+              "do": "look-up",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 10,
+            "place": "square",
+            "r": [
+              9,
+              15
+            ],
+            "do": "walk",
+            "look": "cafe",
+            "face": "happy",
+            "seed": 4
+          },
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cổ tôi ngửa lên như *con ngỗng*.",
+      "shots": [
+        {
+          "see": "Cận Bi ngửa cổ, mặt nhăn, mắt chớp chớp",
+          "cam": {
+            "on": "bi",
+            "size": "xclose",
+            "az": -70,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -2.4,
+                -7
+              ],
+              "yaw": -70,
+              "do": "look-up",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Nhưng tôi không đứng một mình. Còn *cô Tư* tạp hoá.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá đứng cạnh Bi dưới gốc đa, cả hai ngửa cổ, dây đèn trên cây sáng",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -80,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -80,
+              "do": "look-up",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -2.4,
+                -7
+              ],
+              "yaw": -100,
+              "do": "look-up",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Cô chẳng cúi đầu. Tuần nào cô cũng ở lại, *không ai phạt*.",
+      "shots": [
+        {
+          "see": "Cận cô Tư nón lá, mắt nhìn lên trời, mặt bình yên",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -70,
+              "do": "look-up",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Tay cô nắm chặt một cái *đèn pin*.",
+      "shots": [
+        {
+          "see": "Cận tay cô Tư cầm chiếc đèn nhỏ sáng vàng ấm",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -100,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -100,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "den-pin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Bảng tin ghi: thứ bảy tám giờ, *năm trăm hai mươi tuần*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng sáng đèn ghi THỨ BẢY 8 GIỜ, 520 TUẦN (chưa nói vì sao)",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Lúc tám giờ, có một ngôi sao *nháy ba lần*.",
+      "shots": [
+        {
+          "see": "Nhìn từ dưới lên: ngọn cây đa có dây đèn, trên nền trời đêm một đốm sáng trắng nháy",
+          "cam": {
+            "on": "square",
+            "size": "mid",
+            "az": 60,
+            "move": "push",
+            "h": 2.2,
+            "aimz": 13
+          },
+          "light": "night",
+          "props": {
+            "lights": true,
+            "anim": {
+              "den-bay": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chín giờ kém năm, cổ tôi *cứng đơ*.",
+      "shots": [
+        {
+          "see": "Bi đứng ngửa cổ, hai tay xoa gáy, mặt nhăn nhó",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -80,
+            "move": "shake"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -2.4,
+                -7
+              ],
+              "yaw": -80,
+              "do": "rub-back",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ hai đi học, tôi vẫn ngửa cổ, chào cả *cột điện*.",
+      "shots": [
+        {
+          "see": "Ban ngày, Bi đeo balo cam đi trên phố, cổ ngửa, giơ tay chào cột loa phường",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "loa",
+              "off": [
+                -3.6,
+                2.4
+              ],
+              "yaw": 200,
+              "do": "wave",
+              "face": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Na cười tới mức *đánh rơi cặp*.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng đứng ở bậc thềm cười ôm bụng, Bi đứng cạnh cổ vẫn ngửa",
+          "cam": {
+            "on": "na",
+            "size": "mid",
+            "az": 61,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                2.6,
+                1.8
+              ],
+              "yaw": 100,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -1.0,
+                2.4
+              ],
+              "yaw": 60,
+              "do": "look-up",
+              "face": "blush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Thứ bảy sau, tôi chờ cô Tư, hỏi cho *ra nhẽ*.",
+      "shots": [
+        {
+          "see": "Đêm, Bi đứng cạnh cô Tư dưới gốc đa, quay sang hỏi, cô Tư cầm đèn pin",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -2.4,
+                -7
+              ],
+              "yaw": -100,
+              "do": "think",
+              "face": "calm"
+            },
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -60,
+              "do": "hold",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "den-pin"
+            },
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cô bảo: đó không phải sao. Đó là *máy bay đêm*.",
+      "shots": [
+        {
+          "see": "Nhìn từ dưới lên: đốm sáng trắng trên trời đêm trượt chậm qua ngọn cây đa",
+          "cam": {
+            "on": "square",
+            "size": "mid",
+            "az": 70,
+            "move": "push",
+            "h": 2.2,
+            "aimz": 13
+          },
+          "light": "night",
+          "props": {
+            "lights": true,
+            "move": {
+              "den-bay": [
+                9,
+                0
+              ]
+            },
+            "anim": {
+              "den-bay": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Con trai cô lái nó, mười năm nay, *bay qua* đây mỗi thứ bảy.",
+      "shots": [
+        {
+          "see": "Cận cô Tư ngước nhìn trời, cười hiền, mắt long lanh",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -60,
+              "do": "look-up",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Ba lần nháy nghĩa là: *con chào mẹ*.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: dòng đầu đổi thành CON CHÀO MẸ, dưới là 520 TUẦN",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "board_reveal": true
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "see": "Cô Tư giơ cao đèn pin, đèn nháy đáp lại",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -70,
+              "do": "hold-high",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "hold": {
+              "co-tu": "den-pin"
+            },
+            "anim": {
+              "den-pin": "pulse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hồi đầu, cô đứng nhìn trời *một mình*. Ai cũng bảo cô lẩm cẩm.",
+      "shots": [
+        {
+          "see": "Hồi tưởng ánh vàng: cô Tư đứng một mình giữa quảng trường ngửa cổ, người qua đường đi ngang không nhìn",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -80,
+            "move": "pull"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -80,
+              "do": "look-up",
+              "face": "calm"
+            }
+          ],
+          "crowd": {
+            "n": 6,
+            "place": "square",
+            "r": [
+              9,
+              14
+            ],
+            "do": "walk",
+            "look": "cafe",
+            "face": "calm",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác Lâm bảo: không ai phải nhìn trời một mình. *Cả phố* nhìn cùng.",
+      "shots": [
+        {
+          "see": "Hồi tưởng ánh vàng: bác Lâm đứng cạnh cô Tư ngửa cổ, người trong phố kéo tới đứng quanh, cùng ngửa cổ",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -2.6,
+                -7.2
+              ],
+              "yaw": -80,
+              "do": "look-up",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                -5,
+                -6.6
+              ],
+              "yaw": -80,
+              "do": "look-up",
+              "face": "cry"
+            }
+          ],
+          "crowd": {
+            "n": 18,
+            "place": "square",
+            "r": [
+              8,
+              14
+            ],
+            "do": "look-up",
+            "look": "square",
+            "face": "calm",
+            "seed": 6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Còn ai lỡ cúi xuống, thì ở lại với cô, chờ *chuyến về* lúc chín giờ.",
+      "shots": [
+        {
+          "see": "Đêm, đồng hồ xanh chỉ 9 giờ, cô Tư và Bi đứng cạnh nhau ngửa cổ dưới dây đèn",
+          "cam": {
+            "on": "dong-ho",
+            "size": "mid",
+            "az": -110,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                4.6,
+                -6
+              ],
+              "yaw": -110,
+              "do": "look-up",
+              "face": "happy"
+            },
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6.4,
+                -4.6
+              ],
+              "yaw": -110,
+              "do": "look-up",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Hoá ra, tôi không bị phạt. Tôi được *đứng cùng cô*.",
+      "shots": [
+        {
+          "see": "Cận Bi quay sang cô Tư cười, cô Tư đặt tay lên vai Bi",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": -110,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                6.4,
+                -4.6
+              ],
+              "yaw": -110,
+              "do": "laugh",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "square",
+              "off": [
+                4.6,
+                -6
+              ],
+              "yaw": -80,
+              "do": "hand-shoulder",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tuần sau, con trai cô Tư *được về phép*.",
+      "shots": [
+        {
+          "see": "Ban ngày, cô Tư đứng trước tiệm tạp hoá, giơ hai tay reo, mặt rạng rỡ",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -94,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -0.6,
+                -6.0
+              ],
+              "yaw": -80,
+              "do": "hold-up",
+              "face": "happy"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tám giờ tối thứ bảy, xe buýt *đỗ ở bến*.",
+      "shots": [
+        {
+          "see": "Đêm, bến xe buýt có băng rôn CHÀO ANH VỀ, xe đỗ, cả phố đứng đón",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 10,
+            "place": "bus",
+            "box": [
+              -10,
+              6,
+              8,
+              10
+            ],
+            "do": "wave",
+            "look": "bus",
+            "face": "happy",
+            "seed": 7
+          },
+          "props": {
+            "bus_riders": true,
+            "show": [
+              "bang-don"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Lần đầu tiên, *cả thị trấn* cùng cúi xuống, nhìn anh.",
+      "shots": [
+        {
+          "see": "Anh phi công áo trắng đội mũ đứng ôm cô Tư trước xe buýt, cả phố quanh vỗ tay",
+          "cam": {
+            "on": "anh-tu",
+            "size": "mid",
+            "az": 90,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "anh-tu",
+              "extra": {
+                "shirt": [
+                  0.95,
+                  0.96,
+                  0.98
+                ],
+                "pants": [
+                  0.12,
+                  0.16,
+                  0.32
+                ],
+                "skin": [
+                  0.86,
+                  0.66,
+                  0.5
+                ],
+                "hair": [
+                  0.08,
+                  0.06,
+                  0.05
+                ],
+                "wear": [
+                  "cap"
+                ]
+              },
+              "at": "bus",
+              "off": [
+                -1.4,
+                5.4
+              ],
+              "yaw": 80,
+              "do": "hand-shoulder",
+              "face": "happy"
+            },
+            {
+              "id": "co-tu",
+              "at": "bus",
+              "off": [
+                0.4,
+                5.8
+              ],
+              "yaw": 110,
+              "do": "cry",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 8,
+            "place": "bus",
+            "box": [
+              -10,
+              7.4,
+              8,
+              11
+            ],
+            "do": "clap",
+            "look": "bus",
+            "face": "happy",
+            "seed": 8
+          },
+          "props": {
+            "show": [
+              "bang-don"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Thế là cả phố phải ở lại *thêm một tiếng*. Ăn mừng.",
+      "shots": [
+        {
+          "see": "Quảng trường đêm, dây đèn sáng, cả phố nhảy múa quanh gốc đa, bác Lâm vỗ tay",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "orbit-r"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                -2.6,
+                -7.2
+              ],
+              "yaw": -70,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 20,
+            "place": "square",
+            "r": [
+              7,
+              14
+            ],
+            "do": "dance",
+            "look": "square",
+            "face": "happy",
+            "seed": 9
+          },
+          "props": {
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tuần sau anh lại bay qua, nháy *bốn lần*: con chào cả phố.",
+      "shots": [
+        {
+          "see": "Nhìn từ dưới lên: đốm sáng trắng trên trời đêm nháy, ngọn cây đa có dây đèn",
+          "cam": {
+            "on": "square",
+            "size": "mid",
+            "az": 60,
+            "move": "push",
+            "h": 2.2,
+            "aimz": 13
+          },
+          "light": "night",
+          "props": {
+            "lights": true,
+            "anim": {
+              "den-bay": "pulse"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, thứ bảy này nhớ *nhìn lên*.",
+      "shots": [
+        {
+          "see": "Bi đứng trên bậc thềm cạnh con mèo, giơ tay vẫy, cười",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 99,
+            "move": "pull"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                -0.6,
+                0.4
+              ],
+              "yaw": 90,
+              "do": "wave",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, tối thứ bảy, trời cũng *chào lại*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Quảng trường ban đêm như khung đầu: dây đèn trên cây đa sáng, cả phố ngửa cổ nhìn trời, đồng hồ chỉ 8 giờ, trên cao một đốm sáng nháy",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -70,
+            "move": "push"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              6.5,
+              14
+            ],
+            "do": "look-up",
+            "look": "square",
+            "face": "calm",
+            "seed": 1
+          },
+          "props": {
+            "lights": true,
+            "anim": {
+              "den-bay": "pulse"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "NHÌN LÊN!"
+    },
+    {
+      "line": 11,
+      "text": "THÊM 1 TIẾNG"
+    },
+    {
+      "line": 24,
+      "text": "CON CHÀO MẸ"
+    }
+  ],
+  "different": "Cái giá hoá ra là món quà: hình phạt đứng thêm một tiếng là để không ai bỏ cô Tư chờ một mình; cách giải là lần đầu cả phố cúi xuống, và kết bằng bầu trời chào lại."
+}

@@ -10,7 +10,7 @@ const KEEP = new Set(['thị trấn', 'tạp hoá', 'cà phê', 'xe buýt', 'tay
   'bậc thềm', 'cây đa', 'học sinh', 'cột đèn', 'đan len', 'thứ hai', 'thứ tư', 'tổ trưởng', 'đứng dậy', 'ngồi xuống',
   'nghỉ chân', 'thùng hàng', 'đầu tiên', 'bao giờ', 'đi lại', 'chỗ trống', 'đăng ký', 'mỗi ngày', 'một trăm', 'chín mươi',
   'bốn mươi', 'mười bốn', 'nghìn ngày', 'đi qua', 'thế là', 'bên trong', 'mọi chuyện', 'bắt đầu', 'nhìn thấy', 'nhà bên',
-  'dễ thương', 'bánh quy', 'đồng hồ', 'bà ngoại', 'chiều cao', 'ăn sáng', 'mẹ ơi', 'nhà mình', 'từ giờ', 'cái bàn', 'cái bánh',
+  'dễ thương', 'nhanh lên', 'muộn học', 'đi học', 'xe ôm', 'sân bóng', 'chở đi', 'bánh quy', 'đồng hồ', 'bà ngoại', 'chiều cao', 'ăn sáng', 'mẹ ơi', 'nhà mình', 'từ giờ', 'cái bàn', 'cái bánh',
   'anh bin', 'nhất nhà', 'một lần', 'nồi cơm', 'không ai']);
 export const plain = (text) => text.replace(/\*/g, '');
 export const tokens = (text) => plain(text).split(/\s+/).filter(Boolean);

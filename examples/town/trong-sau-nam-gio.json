@@ -1,0 +1,1357 @@
+{
+ "name": "trong-sau-nam-gio",
+ "title": "Sau 5 GIỜ CHIỀU cấm đánh trống trường, vì sao?",
+ "genre": "story",
+ "format": "town",
+ "look": "town3d",
+ "lang": "vi",
+ "series": {
+  "kind": "am-thanh",
+  "subject": "trống trường",
+  "lang": "vi"
+ },
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "hook": "SAU 5 GIỜ CẤM TRỐNG",
+ "premise": "Thị trấn Gạch Hồng cấm đánh trống trường sau năm giờ chiều, vì sau năm giờ tiếng trống chỉ dành cho người muốn làm lành: ai đánh trống là sắp xin lỗi trước cả phố.",
+ "town": {
+  "rule": "Sau năm giờ chiều cấm đánh trống trường.",
+  "frame": "Chiều cam, cái trống trường đỏ đứng im trước lớp học, đồng hồ bên cạnh chỉ năm giờ, biển SAU 5 GIỜ CẤM TRỐNG trên cột loa.",
+  "gags": [
+   "năm giờ một phút bác bảo vệ đứng canh trống",
+   "ông bán phở thôi gõ muôi vào nồi, chỉ vẫy tay rao",
+   "cả phố vỗ tay thì vỗ khẽ như vỗ muỗi",
+   "trẻ con đá bóng thì nhón chân đá thật nhẹ",
+   "gà gáy to quá cũng bị nhắc nhỏ tiếng",
+   "bác Lâm nói qua loa mà vặn nhỏ hết cỡ"
+  ],
+  "exception": "Sau năm giờ, trống trường chỉ được đánh khi có người muốn làm lành với ai đó.",
+  "cost": "Trống mà kêu sau năm giờ, cả thị trấn sẽ bỏ hết việc, chạy ra đường.",
+  "reveal": "Sau năm giờ, ai muốn làm lành thì gọi bác bảo vệ mở cổng, đánh ba tiếng trống rồi xin lỗi trước cả phố; cả phố ra nghe để không ai phải xin lỗi một mình, và bánh kem ở tiệm cô Tư là bánh làm lành để ăn chung.",
+  "resolve": "Bi gọi bác bảo vệ mở cổng rồi tự đánh trống sau năm giờ, điều bị cấm, để xin lỗi cả phố vì hai lần trống sai; bác Lâm cũng xin lỗi lại, cả phố ăn chung bánh làm lành.",
+  "seeds": [
+   {
+    "id": "banh-kem",
+    "plant": 13,
+    "pay": 24,
+    "what": "tủ tiệm cô Tư lúc nào cũng có bánh kem mà chẳng ai mua"
+   },
+   {
+    "id": "so-lan",
+    "plant": 14,
+    "pay": 25,
+    "what": "bảng tin ghi 2.411 lần, không nói lần gì"
+   },
+   {
+    "id": "dien-thoai",
+    "plant": 15,
+    "pay": 23,
+    "what": "bác bảo vệ đêm nào cũng ôm điện thoại, chờ ai đó gọi"
+   }
+  ],
+  "tint": "warm",
+  "comment": "Lần gần nhất bạn làm lành với ai là khi nào?",
+  "stools": false,
+  "sign": "SAU 5 GIỜ CẤM TRỐNG",
+  "board": {
+   "head": "TRỐNG SAU 5 GIỜ",
+   "count": "2.411 LẦN",
+   "reveal": "LẦN LÀM LÀNH",
+   "tick": [
+    "2.410 LẦN",
+    "2.411 LẦN"
+   ],
+   "spin": {
+    "from": 2411,
+    "to": 2412,
+    "suffix": " LẦN"
+   }
+  },
+  "things": [
+   {
+    "id": "trong",
+    "kind": "drum",
+    "at": "school",
+    "off": [
+     4,
+     1
+    ],
+    "scale": 1.3,
+    "color": [
+     0.82,
+     0.15,
+     0.12
+    ]
+   },
+   {
+    "id": "dong-ho",
+    "kind": "clock",
+    "at": "school",
+    "off": [
+     -4,
+     1.5
+    ],
+    "color": [
+     0.2,
+     0.42,
+     0.75
+    ]
+   },
+   {
+    "id": "banh",
+    "kind": "cake",
+    "at": "shop",
+    "off": [
+     -3,
+     -3
+    ],
+    "scale": 0.9
+   },
+   {
+    "id": "dien-thoai",
+    "kind": "phone",
+    "at": "school",
+    "off": [
+     6,
+     0
+    ],
+    "hidden": true
+   },
+   {
+    "id": "meo",
+    "kind": "cat",
+    "at": "school",
+    "off": [
+     4,
+     1
+    ],
+    "z": 1.98,
+    "hidden": true,
+    "color": [
+     0.95,
+     0.6,
+     0.25
+    ]
+   },
+   {
+    "id": "bong",
+    "kind": "ball",
+    "at": "square",
+    "off": [
+     8,
+     -10
+    ],
+    "hidden": true
+   }
+  ]
+ },
+ "lines": [
+  {
+   "beat": "luat",
+   "text": "Ở thị trấn này, sau năm giờ chiều, cấm đánh *trống trường*.",
+   "shots": [
+    {
+     "id": "hook",
+     "see": "Chiều cam: cái trống trường đỏ đứng im trước lớp học, bên trái là cột đồng hồ xanh, sân trường vắng",
+     "cam": {
+      "on": [
+       -44,
+       14.2
+      ],
+      "size": "mid",
+      "az": -90,
+      "move": "push"
+     },
+     "light": "dusk",
+     "props": {
+      "anim": {
+       "dong-ho": "spin"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "tick",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "id": "sign",
+     "see": "Cận biển SAU 5 GIỜ CẤM TRỐNG treo dưới hai phễu loa, trời chiều",
+     "cam": {
+      "on": "loa",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "light": "dusk"
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Năm giờ một phút, bác bảo vệ đứng *canh* cái trống.",
+   "shots": [
+    {
+     "see": "Bác bảo vệ áo vàng đeo kính đứng khoanh tay cạnh trống trường, quay về máy, mặt nghiêm",
+     "cam": {
+      "on": "bao-ve",
+      "size": "mid",
+      "az": -80,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bao-ve",
+       "extra": "guard",
+       "at": "school",
+       "off": [
+        5.8,
+        -0.4
+       ],
+       "yaw": -80,
+       "do": "stand",
+       "face": "angry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Ông bán phở thôi *gõ muôi*, chỉ đứng vẫy tay rao.",
+   "shots": [
+    {
+     "see": "Ông bán phở tạp dề trắng đứng trước xe phở, quay về máy, vẫy tay, miệng mím chặt",
+     "cam": {
+      "on": "pho-ong",
+      "size": "mid",
+      "az": -56,
+      "move": "orbit-l"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "pho-ong",
+       "extra": "cook",
+       "at": "pho",
+       "off": [
+        0,
+        -2.5
+       ],
+       "yaw": -70,
+       "do": "wave",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Cả phố vỗ tay cũng *vỗ khẽ*, như vỗ muỗi.",
+   "shots": [
+    {
+     "see": "Một nhóm người trên quảng trường lúc chiều vỗ tay rón rén, mặt nín thở, quay về máy",
+     "cam": {
+      "on": [
+       6,
+       -9
+      ],
+      "size": "mid",
+      "az": -60,
+      "move": "orbit-l"
+     },
+     "light": "dusk",
+     "crowd": {
+      "n": 7,
+      "place": "square",
+      "box": [
+       2,
+       -13,
+       10,
+       -5
+      ],
+      "do": "clap",
+      "face": "sweat",
+      "seed": 1
+     }
+    }
+   ]
+  },
+  {
+   "beat": "luat",
+   "text": "Trẻ con đá bóng thì *nhón chân*, đá thật nhẹ.",
+   "shots": [
+    {
+     "see": "Cậu bé áo trắng nhón chân đẩy quả bóng lăn chầm chậm trên nền gạch, mặt căng thẳng",
+     "cam": {
+      "on": "ti",
+      "size": "mid",
+      "az": -40,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "ti",
+       "extra": {
+        "shirt": [
+         0.45,
+         0.65,
+         0.92
+        ],
+        "pants": [
+         0.25,
+         0.25,
+         0.3
+        ],
+        "hair": [
+         0.08,
+         0.06,
+         0.05
+        ],
+        "wear": [
+         "tuft"
+        ],
+        "kid": true
+       },
+       "at": "square",
+       "off": [
+        6,
+        -12
+       ],
+       "yaw": -40,
+       "do": "tiptoe",
+       "face": "sweat"
+      }
+     ],
+     "props": {
+      "show": [
+       "bong"
+      ],
+      "move": {
+       "bong": [
+        1.2,
+        -0.8
+       ]
+      },
+      "anim": {
+       "bong": "roll"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "canh-bao",
+   "text": "Người ta đồn: trống mà kêu sau năm giờ, cả thị trấn sẽ *bỏ hết việc*.",
+   "shots": [
+    {
+     "see": "Cô Tư đội nón lá và bà Sáu đứng sát nhau trước ghế đá, quay về máy, che miệng thì thầm",
+     "cam": {
+      "on": "co-tu",
+      "size": "mid",
+      "az": 90,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "bench",
+       "off": [
+        -1,
+        2.4
+       ],
+       "yaw": 80,
+       "do": "cover",
+       "face": "sly"
+      },
+      {
+       "id": "sau",
+       "extra": "granny",
+       "at": "bench",
+       "off": [
+        0.8,
+        2.6
+       ],
+       "yaw": 100,
+       "do": "shock",
+       "face": "shock"
+      }
+     ]
+    },
+    {
+     "see": "Cả quảng trường chạy toán loạn lúc chiều, ai cũng chạy ra đường, mặt hốt hoảng",
+     "cam": {
+      "on": "square",
+      "size": "wide",
+      "az": -120,
+      "move": "orbit-r"
+     },
+     "light": "dusk",
+     "crowd": {
+      "n": 16,
+      "place": "square",
+      "r": [
+       6,
+       15
+      ],
+      "do": "run",
+      "face": "shock",
+      "seed": 2
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Tôi tới lúc năm giờ rưỡi chiều, ôm con mèo *Mướp*.",
+   "shots": [
+    {
+     "see": "Chiều cam, Bi đeo balo cam đi trên phố, tay phải ôm con mèo vàng, quay về máy",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": -80,
+      "move": "pull"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "school",
+       "off": [
+        14,
+        -5
+       ],
+       "to": [
+        12,
+        -10
+       ],
+       "yaw": -112,
+       "do": "walk-hold",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bi": "meo"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Cái trống trường to quá, tôi *gõ thử* một cái.",
+   "shots": [
+    {
+     "see": "Bi đứng bên phải trống trường đỏ, đưa tay phải gõ lên mặt trống, mặt tò mò, máy nhìn chéo thấy mặt",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": -125,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "school",
+       "off": [
+        6.2,
+        1
+       ],
+       "yaw": 180,
+       "do": "point",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "see": "Cận mặt trống rung lên, máy giật",
+     "cam": {
+      "on": "trong",
+      "size": "close",
+      "az": -90,
+      "move": "shake"
+     },
+     "light": "dusk",
+     "props": {
+      "anim": {
+       "trong": "shake"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "kick",
+       "at": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "*Tùng*! Cửa nhà nào cũng bật mở.",
+   "shots": [
+    {
+     "see": "Người dân ùa ra phố trước trường lúc chiều, ai cũng quay về phía trường, mặt ngơ ngác",
+     "cam": {
+      "on": [
+       -36,
+       4
+      ],
+      "size": "mid",
+      "az": 120,
+      "move": "push"
+     },
+     "light": "dusk",
+     "crowd": {
+      "n": 10,
+      "place": "school",
+      "box": [
+       2,
+       -16,
+       14,
+       -5
+      ],
+      "do": "shock",
+      "look": "trong",
+      "face": "shock",
+      "seed": 3
+     }
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Bác bảo vệ chạy tới, giơ tay: *Sau năm giờ*, cấm!",
+   "shots": [
+    {
+     "see": "Bác bảo vệ đeo kính chạy chéo về phía máy, mặt giận",
+     "cam": {
+      "on": "bao-ve",
+      "size": "mid",
+      "az": -110,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bao-ve",
+       "extra": "guard",
+       "at": "school",
+       "off": [
+        12,
+        -2
+       ],
+       "to": [
+        8,
+        -4
+       ],
+       "yaw": -150,
+       "do": "run",
+       "face": "angry"
+      }
+     ]
+    },
+    {
+     "see": "Góc thấp ngước lên bác bảo vệ giơ tay hét, máy rung",
+     "cam": {
+      "on": "bao-ve",
+      "size": "low",
+      "az": -120,
+      "move": "shake"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "bao-ve",
+       "extra": "guard",
+       "at": "school",
+       "off": [
+        8,
+        -4
+       ],
+       "yaw": -120,
+       "do": "shout",
+       "face": "angry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "den",
+   "text": "Na kéo tôi đi, thì thầm: *Không phải lúc*.",
+   "shots": [
+    {
+     "see": "Na áo mưa vàng kéo tay Bi đi khỏi sân trường, Na quay về máy suỵt khẽ",
+     "cam": {
+      "on": "na",
+      "size": "mid",
+      "az": -60,
+      "move": "push"
+     },
+     "light": "dusk",
+     "actors": [
+      {
+       "id": "na",
+       "at": "school",
+       "off": [
+        7.5,
+        -6
+       ],
+       "yaw": -60,
+       "do": "pull",
+       "face": "scared"
+      },
+      {
+       "id": "bi",
+       "at": "school",
+       "off": [
+        6,
+        -4.6
+       ],
+       "yaw": -40,
+       "do": "stand",
+       "face": "sad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Có mấy điều tôi chưa *hiểu nổi*.",
+   "shots": [
+    {
+     "see": "Tối, Bi đứng trên bậc thềm nhà, quay về máy, tay gãi cằm",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 90,
+      "move": "drift"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "steps",
+       "off": [
+        0,
+        2
+       ],
+       "yaw": 90,
+       "do": "think",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Tiệm cô Tư lúc nào cũng có một cái *bánh kem*, chẳng ai mua.",
+   "shots": [
+    {
+     "see": "Cận cái bánh kem hồng hai tầng có một cây nến trên bàn gỗ trước tiệm tạp hoá",
+     "cam": {
+      "on": "banh",
+      "size": "close",
+      "az": -90,
+      "move": "push"
+     }
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Bảng tin ghi một con số: *hai nghìn bốn trăm mười một* lần.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng: dòng đầu ghi TRỐNG SAU 5 GIỜ, số đỏ 2.410 LẦN đổi thành 2.411 LẦN (chưa nói lần gì)",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "props": {
+      "calendar_tick": true
+     },
+     "sfx": [
+      {
+       "kind": "tick",
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "manh-moi",
+   "text": "Và đêm nào, bác bảo vệ cũng ôm khư khư *điện thoại*, chờ.",
+   "shots": [
+    {
+     "see": "Đêm, bác bảo vệ đứng cạnh trống trường, tay phải áp điện thoại lên tai, mắt mở to chờ đợi",
+     "cam": {
+      "on": "bao-ve",
+      "size": "mid",
+      "az": -80,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bao-ve",
+       "extra": "guard",
+       "at": "school",
+       "off": [
+        5.8,
+        -0.4
+       ],
+       "yaw": -80,
+       "do": "phone",
+       "face": "calm"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bao-ve": "dien-thoai"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Tối thứ Bảy, con Mướp nhảy lên mặt trống. *Tùng*!",
+   "shots": [
+    {
+     "see": "Đêm, con mèo vàng bật lên đứng trên mặt trống trường, đèn đường vàng",
+     "cam": {
+      "on": "trong",
+      "size": "close",
+      "az": -70,
+      "move": "push"
+     },
+     "light": "night",
+     "props": {
+      "show": [
+       "meo"
+      ],
+      "anim": {
+       "meo": "pop",
+       "trong": "shake"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "kick",
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Cả thị trấn ùa ra, cô Tư *thắp nến* bánh kem.",
+   "shots": [
+    {
+     "see": "Đêm, cả phố chạy ùa ra đường trước trường, mặt hồi hộp",
+     "cam": {
+      "on": [
+       -36,
+       4
+      ],
+      "size": "mid",
+      "az": 110,
+      "move": "push"
+     },
+     "light": "night",
+     "crowd": {
+      "n": 12,
+      "place": "school",
+      "box": [
+       2,
+       -16,
+       14,
+       -5
+      ],
+      "do": "run",
+      "face": "shock",
+      "seed": 4
+     }
+    },
+    {
+     "see": "Đêm, cô Tư đội nón lá đứng cạnh cái bánh kem trước tiệm, tay chỉ vào cây nến, mặt rạng rỡ",
+     "cam": {
+      "on": "co-tu",
+      "size": "mid",
+      "az": -60,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "co-tu",
+       "at": "shop",
+       "off": [
+        -5,
+        -4
+       ],
+       "yaw": -60,
+       "do": "point",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Ai cũng ngó quanh, rồi *xịu mặt* đi về.",
+   "shots": [
+    {
+     "see": "Đêm, mọi người đứng trước trường nhìn quanh, vai xuôi, mặt buồn",
+     "cam": {
+      "on": [
+       -36,
+       4
+      ],
+      "size": "mid",
+      "az": 140,
+      "move": "drift"
+     },
+     "light": "night",
+     "crowd": {
+      "n": 10,
+      "place": "school",
+      "box": [
+       2,
+       -16,
+       14,
+       -5
+      ],
+      "do": "stand",
+      "face": "sad",
+      "seed": 5
+     }
+    }
+   ]
+  },
+  {
+   "beat": "cai-gia",
+   "text": "Bác Lâm nhìn tôi, rồi nhìn con mèo: *Lại là cháu*.",
+   "shots": [
+    {
+     "see": "Đêm, bác Lâm cầm loa đứng chống nạnh nhìn Bi; Bi ôm con mèo vàng, cúi mặt",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": -50,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "school",
+       "off": [
+        9,
+        -7
+       ],
+       "yaw": -60,
+       "do": "hold",
+       "face": "sad"
+      },
+      {
+       "id": "bac-lam",
+       "at": "school",
+       "off": [
+        11,
+        -5.4
+       ],
+       "yaw": -140,
+       "do": "point",
+       "face": "angry"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bi": "meo"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Đêm đó, bác bảo vệ kể cho tôi *bí mật* của cái trống.",
+   "shots": [
+    {
+     "see": "Đêm, bác bảo vệ và Bi đứng cạnh trống trường dưới đèn, ông cúi xuống nói nhỏ",
+     "cam": {
+      "on": "bao-ve",
+      "size": "mid",
+      "az": -70,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bao-ve",
+       "extra": "guard",
+       "at": "school",
+       "off": [
+        5.8,
+        -0.4
+       ],
+       "yaw": -40,
+       "do": "nod",
+       "face": "calm"
+      },
+      {
+       "id": "bi",
+       "at": "school",
+       "off": [
+        7.4,
+        -1.8
+       ],
+       "yaw": -150,
+       "do": "stand",
+       "face": "calm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Sau năm giờ, trống chỉ đánh cho *một chuyện*.",
+   "shots": [
+    {
+     "see": "Đêm, cận mặt bác bảo vệ đeo kính, ánh đèn vàng, mỉm cười",
+     "cam": {
+      "on": "bao-ve",
+      "size": "close",
+      "az": -80,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bao-ve",
+       "extra": "guard",
+       "at": "school",
+       "off": [
+        5.8,
+        -0.4
+       ],
+       "yaw": -80,
+       "do": "stand",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Khi có ai đó muốn *làm lành* với ai.",
+   "shots": [
+    {
+     "see": "Hồi tưởng ánh vàng: trước trường, hai người đứng giữa đám đông bắt tay nhau, cả phố vỗ tay rộn ràng",
+     "cam": {
+      "on": [
+       -36,
+       4
+      ],
+      "size": "mid",
+      "az": 120,
+      "move": "orbit-l"
+     },
+     "light": "flash",
+     "crowd": {
+      "n": 12,
+      "place": "school",
+      "box": [
+       2,
+       -16,
+       14,
+       -5
+      ],
+      "do": "clap",
+      "look": "trong",
+      "face": "happy",
+      "seed": 6
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Họ gọi bác mở cổng, đánh ba tiếng, rồi *xin lỗi* trước cả phố.",
+   "shots": [
+    {
+     "see": "Hồi tưởng: bác bảo vệ áp điện thoại lên tai, gật đầu cười, bên cạnh trống trường",
+     "cam": {
+      "on": "bao-ve",
+      "size": "close",
+      "az": -70,
+      "move": "push"
+     },
+     "light": "flash",
+     "actors": [
+      {
+       "id": "bao-ve",
+       "extra": "guard",
+       "at": "school",
+       "off": [
+        5.8,
+        -0.4
+       ],
+       "yaw": -70,
+       "do": "phone",
+       "face": "happy"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bao-ve": "dien-thoai"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Bánh kem để sẵn, là *bánh làm lành*, cả phố ăn chung.",
+   "shots": [
+    {
+     "see": "Cận cái bánh kem hồng có nến, đèn ấm buổi tối",
+     "cam": {
+      "on": "banh",
+      "size": "close",
+      "az": -60,
+      "move": "push"
+     },
+     "light": "night"
+    }
+   ]
+  },
+  {
+   "beat": "lat",
+   "text": "Bảng tin không đếm người. Bảng tin đếm *những lần làm lành*.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng: dòng đầu đổi thành LẦN LÀM LÀNH, số đỏ 2.410 thành 2.411 LẦN",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "props": {
+      "board_reveal": true,
+      "calendar_tick": true
+     },
+     "sfx": [
+      {
+       "kind": "whoosh",
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Đêm thứ Hai, tôi nghĩ mãi về *hai lần* trống kêu sai.",
+   "shots": [
+    {
+     "see": "Đêm, Bi ngồi một mình trên bậc thềm nhà, tay chống cằm, mặt suy nghĩ",
+     "cam": {
+      "on": "bi",
+      "size": "close",
+      "az": 110,
+      "move": "drift"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "steps",
+       "off": [
+        0.4,
+        0.6
+       ],
+       "yaw": 100,
+       "do": "chin",
+       "face": "sad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Tôi gọi bác bảo vệ: cháu xin *mở cổng* trường.",
+   "shots": [
+    {
+     "see": "Đêm, Bi đứng trên bậc thềm áp điện thoại lên tai, mặt quyết tâm, quay về máy",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": 80,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "steps",
+       "off": [
+        0,
+        0.6
+       ],
+       "yaw": 90,
+       "do": "phone",
+       "face": "calm"
+      }
+     ],
+     "props": {
+      "hold": {
+       "bi": "dien-thoai"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Tôi đánh trống sau năm giờ: *điều bị cấm*.",
+   "shots": [
+    {
+     "see": "Đêm, Bi đứng bên phải trống trường, giơ cao tay phải sắp đánh xuống mặt trống, mặt quyết tâm, máy nhìn chéo thấy mặt",
+     "cam": {
+      "on": "bi",
+      "size": "mid",
+      "az": -125,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bi",
+       "at": "school",
+       "off": [
+        6.2,
+        1
+       ],
+       "yaw": 180,
+       "do": "hold-high",
+       "face": "calm"
+      }
+     ],
+     "sfx": [
+      {
+       "kind": "kick",
+       "at": 0.4
+      }
+     ]
+    },
+    {
+     "see": "Cận mặt trống rung bần bật, máy giật",
+     "cam": {
+      "on": "trong",
+      "size": "close",
+      "az": -100,
+      "move": "shake"
+     },
+     "light": "night",
+     "props": {
+      "anim": {
+       "trong": "shake"
+      }
+     },
+     "sfx": [
+      {
+       "kind": "kick",
+       "at": 0.05
+      },
+      {
+       "kind": "kick",
+       "at": 0.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Tùng, tùng, tùng! Tôi xin lỗi cả phố. Bác Lâm *cười xoà*.",
+   "shots": [
+    {
+     "see": "Đêm, cả phố ùa ra trước trường, đứng quanh trống lắng nghe, rồi vỗ tay rộn ràng",
+     "cam": {
+      "on": [
+       -36,
+       4
+      ],
+      "size": "mid",
+      "az": 120,
+      "move": "push"
+     },
+     "light": "night",
+     "crowd": {
+      "n": 14,
+      "place": "school",
+      "box": [
+       2,
+       -16,
+       14,
+       -5
+      ],
+      "do": "clap",
+      "look": "trong",
+      "face": "happy",
+      "seed": 7
+     }
+    },
+    {
+     "see": "Đêm, bác Lâm cầm loa cúi đầu xin lỗi lại Bi trước bánh kem đã thắp nến, cô Tư cắt bánh, cả ba cười",
+     "cam": {
+      "on": "bac-lam",
+      "size": "mid",
+      "az": -60,
+      "move": "push"
+     },
+     "light": "night",
+     "actors": [
+      {
+       "id": "bac-lam",
+       "at": "shop",
+       "off": [
+        -5,
+        -4.4
+       ],
+       "yaw": -60,
+       "do": "bow",
+       "face": "happy"
+      },
+      {
+       "id": "bi",
+       "at": "shop",
+       "off": [
+        -3.4,
+        -5.4
+       ],
+       "yaw": -80,
+       "do": "laugh",
+       "face": "happy"
+      },
+      {
+       "id": "co-tu",
+       "at": "shop",
+       "off": [
+        -1.6,
+        -3.6
+       ],
+       "yaw": -90,
+       "do": "clap",
+       "face": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Bảng tin nhảy số: *hai nghìn bốn trăm mười hai*.",
+   "shots": [
+    {
+     "see": "Bảng tin vàng LẦN LÀM LÀNH: số đỏ nhảy từ 2.411 lên 2.412 LẦN",
+     "cam": {
+      "on": "board",
+      "size": "sign",
+      "az": -90,
+      "move": "push"
+     },
+     "props": {
+      "calendar_spin": true,
+      "board_reveal": true
+     },
+     "sfx": [
+      {
+       "kind": "ding",
+       "at": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "chot",
+   "text": "Ở thị trấn này, trống sau năm giờ là để *làm lành*.",
+   "shots": [
+    {
+     "id": "loop",
+     "see": "Giống khung đầu nhưng là đêm: trống trường đỏ trước lớp học, đồng hồ bên trái, sau trống ba người đứng vỗ tay cười",
+     "cam": {
+      "on": [
+       -44,
+       14.2
+      ],
+      "size": "mid",
+      "az": -90,
+      "move": "pull"
+     },
+     "light": "night",
+     "crowd": {
+      "n": 3,
+      "place": "school",
+      "box": [
+       -2,
+       3.5,
+       6,
+       5
+      ],
+      "do": "clap",
+      "face": "happy",
+      "seed": 8
+     },
+     "props": {
+      "anim": {
+       "dong-ho": "spin"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "thumbnails": [
+  {
+   "line": 1,
+   "text": "SAU 5 GIỜ CẤM TRỐNG"
+  },
+  {
+   "line": 16,
+   "text": "MÈO ĐÁNH TRỐNG?"
+  },
+  {
+   "line": 29,
+   "text": "TÙNG! TÙNG! TÙNG!"
+  }
+ ],
+ "different": "Luật cấm âm thanh hoá ra là để dành âm thanh: tiếng trống sau năm giờ là lời xin lỗi trước cả phố, và cú giải là chính đứa trẻ hai lần làm trống kêu sai được đánh trống đúng lúc để làm lành."
+}

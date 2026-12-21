@@ -28,12 +28,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'blocky'))
 from kit import *  # noqa: E402,F401,F403  shared people, meshes, poses, grade
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'town'))
+import things as TH  # noqa: E402  props an episode brings (town.things)
 BIBLE = json.load(open(os.path.join(ROOT, 'shotcraft', 'town-bible.json')))
 PLACES = {k: tuple(v['at']) for k, v in BIBLE['town']['places'].items()}
 
 # stool rings around the banyan: (radius, count); slot 0 (inner ring, angle 0) is the gap
 RINGS = [(5.5, 25), (7.5, 33), (9.5, 42)]
+CHAIN_Z = SEAT + 0.28  # the chain lies across the seats
 STEP_TOP = 1.0         # Bi's front step
+
+# what an episode changes in the fixed town (brief.town; defaults are the first episode, "Ghế của bà")
+SETUP = {}
+THINGS = {}   # id -> brief entry, with 'home' (x, y, z) and 'obj' (root empty)
+
+
+def setup(key, default):
+    v = SETUP.get(key)
+    return default if v is None else v
+
+
+def board_setup():
+    b = dict(head='ĐẾM NGÀY', reveal='CHỜ BÀ VỀ', count='14.610 NGÀY', spin=dict(to=14610, suffix=' NGÀY'),
+             tick=['14.609 NGÀY', '14.610 NGÀY'])
+    b.update(SETUP.get('board') or {})
+    return b
+
+
+def sign_size(body, width=4.2, size=0.95):
+    return min(size, width / max(1, 0.62 * len(body)))
 
 
 def stool_slots():
@@ -46,6 +69,7 @@ def stool_slots():
 
 
 SLOTS = stool_slots()
+RING_START = [sum(n for _, n in RINGS[:i]) for i in range(len(RINGS))]
 
 
 # ---------------------------------------------------------------- the town
@@ -93,7 +117,7 @@ def build_town(rng):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.0))
     st = bpy.context.active_object
     st.scale = (150, 36, 1)
-    st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.95, 0.88, 0.85), 0.35))
+    st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.76, 0.52, 0.5), 0.35))
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=17.5, depth=0.12, location=(0, 0, 0.0))
     pl = bpy.context.active_object
     pl.data.materials.append(brick_mat('plaza', (0.96, 0.7, 0.68), (0.9, 0.62, 0.62), (0.98, 0.93, 0.9), 0.45))
@@ -106,7 +130,8 @@ def build_town(rng):
     for k in range(6):
         a = k * math.pi / 3 + 0.3
         box(f'root{k}', (0.5, 0.5, 6.5), (2.6 * math.cos(a), 2.6 * math.sin(a), 3.25), bark, bevel=0.15)
-        box(f'branch{k}', (5.5, 1.0, 1.0), (3.0 * math.cos(a), 3.0 * math.sin(a), 9.0), bark, bevel=0.2, rot=(0, math.radians(-18), a))
+        W.setdefault('branches', []).append(
+            box(f'branch{k}', (5.5, 1.0, 1.0), (3.0 * math.cos(a), 3.0 * math.sin(a), 9.0), bark, bevel=0.2, rot=(0, math.radians(-18), a)))
     W['canopy'] = []
     for k in range(16):
         a = rng.uniform(0, 2 * math.pi)
@@ -123,9 +148,17 @@ def build_town(rng):
                          mat(f'bulb{k % 4}', [(1, 0.85, 0.3), (1, 0.4, 0.35), (0.5, 0.85, 1), (0.6, 1, 0.5)][k % 4], 0.3, emit=6), bevel=0.08))
     W['bulbs'] = bulbs
 
-    # stools: 99 red + the blue one (slot 0)
+    # stools: 99 red + the blue one (slot 0); an episode without the stool rule leaves the square open
     red = mat('stoolred', (0.9, 0.12, 0.12), 0.35)
-    blue = mat('stoolblue', (0.15, 0.45, 0.95), 0.35)
+    W['stools'], W['chains'], W['chain_links'], W['blue'] = [], [], [], None
+    if setup('stools', True):
+        build_stools(W, red)
+    build_rest(W, rng, red)
+    return W
+
+
+def build_stools(W, red):
+    blue = mat('stoolblue', (0.18, 0.78, 0.32), 0.35)  # 'ghế xanh': green, so it never melts into Bi's blue shirt
     W['stools'] = []
     for k, (x, y, a) in enumerate(SLOTS):
         s = make_stool(f'stool{k}', blue if k == 0 else red)
@@ -133,9 +166,35 @@ def build_town(rng):
         s.rotation_euler = (0, 0, math.radians(a))
         W['stools'].append(s)
     W['blue'] = W['stools'][0]
-    chain = mat('chain', (0.3, 0.3, 0.33), 0.4)
-    W['chains'] = [ring(f'chain{r}', r, 0.07, SEAT + 0.05, chain) for r, _ in RINGS]
+    chain = mat('chain', (0.78, 0.8, 0.86), 0.25)
+    chain.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.8
+    # chains are real links (one shared mesh), parented to one empty per ring so they can fall together
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.055, major_segments=12, minor_segments=5)
+    link = bpy.context.active_object
+    link.scale = (1.7, 1.0, 1.0)
+    bpy.ops.object.transform_apply(scale=True)
+    link.data.materials.append(chain)
+    link_mesh = link.data
+    bpy.data.objects.remove(link)
+    W['chains'] = []
+    for r, _ in RINGS:
+        root = empty(f'chain{r}', (0, 0, CHAIN_Z))
+        n = int(2 * math.pi * r / 0.5)
+        kids = []
+        for i in range(n):
+            a = i / n * 2 * math.pi
+            o = bpy.data.objects.new(f'link{r}_{i}', link_mesh)
+            bpy.context.collection.objects.link(o)
+            o.parent = root
+            o.location = (r * math.cos(a), r * math.sin(a), 0)
+            o.rotation_euler = Euler((math.pi / 2 if i % 2 else 0, 0, a + math.pi / 2), 'XYZ')  # every other link turned
+            kids.append(o)
+        root['kids'] = len(kids)
+        W['chain_links'].append(kids)
+        W['chains'].append(root)
 
+
+def build_rest(W, rng, red):
     # loudspeaker pole with its sign
     lx, ly = PLACES['loa']
     pole = mat('pole', (0.55, 0.57, 0.6), 0.5)
@@ -150,23 +209,26 @@ def build_town(rng):
     W['waves'] = []
     for k in range(4):  # rings leave each horn's mouth
         a = (-2.4, -0.9)[k % 2]
-        w = ring(f'wave{k}', 1.0, 0.07, 10.6, mat('wave', (1, 1, 0.9), 0.3, emit=2.5))
-        w.location = (lx + 2.3 * math.cos(a), ly + 2.3 * math.sin(a), 10.6)
+        w = ring(f'wave{k}', 1.0, 0.035, 10.9, mat('wave', (1, 1, 0.9), 0.3, emit=1.2))
+        w.location = (lx + 3.0 * math.cos(a), ly + 3.0 * math.sin(a), 10.9)   # at the horn's mouth, above the sign
         w.rotation_euler = Euler((math.pi / 2, 0, a + math.pi / 2))
         W['waves'].append(w)
     box('loa_sign', (4.6, 0.25, 1.7), (lx, ly - 0.55, 8.3), mat('signwhite', (0.98, 0.97, 0.94), 0.6), bevel=0.06)
-    text('sign_txt', 'CẤM NGỒI', (lx, ly - 0.72, 8.3), 0.95, (0.85, 0.08, 0.08))
+    sign = setup('sign', 'CẤM NGỒI')
+    W['sign'] = text('sign_txt', sign, (lx, ly - 0.72, 8.3), sign_size(sign), tuple(setup('signColor', (0.85, 0.08, 0.08))))
+    W['sign_default'] = sign
 
     # notice board with the day counter
     bx, by = PLACES['board']
     box('board', (6.5, 0.6, 4.6), (bx, by + 1.2, 3.2), mat('boardwall', (0.98, 0.82, 0.3), 0.8), bevel=0.15)
     box('board_paper', (5.4, 0.2, 2.6), (bx, by + 0.85, 3.4), mat('paper', (0.99, 0.98, 0.93), 0.6), bevel=0.04)
-    text('board_head', 'CHỜ BÀ VỀ', (bx, by + 0.7, 4.35), 0.55, (0.2, 0.2, 0.25))
-    W['counter'] = text('board_count', '14.610 NGÀY', (bx, by + 0.7, 3.25), 0.9, (0.8, 0.1, 0.1))
+    bd = board_setup()
+    W['board_head'] = text('board_head', bd['head'], (bx, by + 0.7, 4.35), sign_size(bd['head'], 5.0, 0.55), (0.2, 0.2, 0.25))
+    W['counter'] = text('board_count', bd['count'], (bx, by + 0.7, 3.25), sign_size(bd['count'], 5.0, 0.9), (0.8, 0.1, 0.1))
 
     # houses: north row (front y=18) and south row (front y=-18)
     xs = list(range(-66, -18, 8)) + list(range(20, 70, 8))
-    awn = [stripe_mat('awn1', (0.95, 0.3, 0.3), (0.98, 0.95, 0.9)), stripe_mat('awn2', (0.2, 0.6, 0.85), (0.98, 0.95, 0.9))]
+    awn = [stripe_mat('awn1', (0.95, 0.3, 0.3), (0.98, 0.95, 0.9), 1.6), stripe_mat('awn2', (0.2, 0.6, 0.85), (0.98, 0.95, 0.9), 1.6)]  # wide bands: fine ones turned to moiré
     for k, x in enumerate(xs):
         for side, yf in ((1, 18.0), (-1, -18.0)):
             if side == 1 and -50 <= x <= -38:
@@ -289,7 +351,16 @@ def build_town(rng):
         a = rng.uniform(0, 2 * math.pi)
         r = rng.uniform(60, 160)
         box(f'cloud{k}', (rng.uniform(10, 22), rng.uniform(6, 10), rng.uniform(3, 5)), (r * math.cos(a), r * math.sin(a), rng.uniform(45, 70)), cloud, bevel=1.2)
-    return W
+
+    # the episode's own things
+    for th in SETUP.get('things') or []:
+        px, py = resolve_place(th.get('at', 'square'))
+        ox, oy = th.get('off', (0, 0))
+        home = (px + ox, py + oy, th.get('z', 0.0))
+        o = TH.build(th)
+        o.location = home
+        o.rotation_euler = (0, 0, math.radians(th.get('yaw', 0)))
+        THINGS[th['id']] = dict(th, home=home, obj=o)
 
 
 _stool_parts = {}
@@ -383,23 +454,39 @@ def set_light(L, mood, W):
 
 # ---------------------------------------------------------------- staging
 LOOKS = {
-    'cook': dict(colors=dict(shirt=(0.97, 0.97, 0.95), pants=(0.25, 0.28, 0.35), skin=(0.88, 0.66, 0.5), hair=(0.1, 0.08, 0.06)), wear=['apron']),
+    'cook': dict(colors=dict(shirt=(0.2, 0.55, 0.85), pants=(0.25, 0.28, 0.35), skin=(0.88, 0.66, 0.5), hair=(0.1, 0.08, 0.06)), wear=['apron']),
     'granny': dict(colors=dict(shirt=(0.55, 0.42, 0.32), pants=(0.15, 0.15, 0.18), skin=(0.92, 0.74, 0.6), hair=(0.85, 0.85, 0.85)), wear=['bun']),
     'young-woman': dict(colors=dict(shirt=(0.6, 0.8, 0.95), pants=(0.12, 0.12, 0.14), skin=(0.95, 0.77, 0.62), hair=(0.08, 0.06, 0.05)), wear=['longhair']),
     'boy': dict(kid=True, colors=dict(shirt=(0.97, 0.97, 0.95), pants=(0.2, 0.3, 0.6), skin=(0.92, 0.72, 0.55), hair=(0.08, 0.06, 0.05)), wear=['hair']),
+    'girl': dict(kid=True, colors=dict(shirt=(0.98, 0.6, 0.72), pants=(0.3, 0.3, 0.55), skin=(0.95, 0.78, 0.62), hair=(0.08, 0.06, 0.05)), wear=['longhair']),
+    'old-man': dict(colors=dict(shirt=(0.9, 0.88, 0.8), pants=(0.35, 0.3, 0.25), skin=(0.88, 0.68, 0.52), hair=(0.85, 0.85, 0.85)), wear=['greyhair']),
+    'postman': dict(colors=dict(shirt=(0.25, 0.5, 0.3), pants=(0.2, 0.25, 0.2), skin=(0.9, 0.7, 0.52), hair=(0.1, 0.08, 0.06)), wear=['hair']),
+    'farmer': dict(colors=dict(shirt=(0.45, 0.6, 0.85), pants=(0.25, 0.22, 0.2), skin=(0.82, 0.6, 0.44), hair=(0.1, 0.08, 0.06)), wear=['nonla']),
+    'guard': dict(colors=dict(shirt=(0.85, 0.7, 0.3), pants=(0.3, 0.3, 0.32), skin=(0.9, 0.7, 0.55), hair=(0.1, 0.08, 0.06)), wear=['hair', 'glasses']),
 }
+
+
+def extra_look(kind):
+    """An extra is a LOOKS name, or its own dict: {"shirt": [r,g,b], "pants": ..., "skin": ..., "hair": ..., "wear": [...], "kid": true}."""
+    if isinstance(kind, str):
+        return LOOKS[kind]
+    base = dict(LOOKS['young-woman']['colors'])
+    base.update({k: tuple(v) for k, v in kind.items() if k in ('shirt', 'pants', 'skin', 'hair', 'item')})
+    return dict(colors=base, wear=kind.get('wear', ['hair']), kid=kind.get('kid', False))
 CAST_WEAR = {'bi': ['hair', 'backpack'], 'na': ['hair', 'raincoat'], 'bac-lam': ['greyhair', 'megaphone'], 'co-tu': ['hair', 'nonla']}
 NPC_SHIRTS = [(0.95, 0.45, 0.35), (0.35, 0.6, 0.9), (0.95, 0.8, 0.3), (0.5, 0.8, 0.55), (0.85, 0.55, 0.85), (0.98, 0.98, 0.96),
               (0.4, 0.75, 0.8), (0.9, 0.6, 0.3), (0.6, 0.5, 0.9), (0.95, 0.65, 0.7)]
 NPC_PANTS = [(0.2, 0.25, 0.4), (0.15, 0.15, 0.18), (0.45, 0.4, 0.35), (0.25, 0.4, 0.3), (0.55, 0.55, 0.6)]
 NPC_SKIN = [(0.96, 0.78, 0.62), (0.9, 0.7, 0.52), (0.82, 0.6, 0.44), (0.98, 0.84, 0.7)]
-NPC_HAIR = [['hair'], ['bun'], ['cap'], ['hair'], ['longhair'], ['nonla']]
+NPC_HAIR = [['hair'], ['bun'], ['cap'], ['hair'], ['longhair'], ['hair']]  # nón lá is cô Tư's own sign
 POOL = 112
 
 
 def resolve_place(name):
     if isinstance(name, (list, tuple)):
         return tuple(name[:2])
+    if name in THINGS:
+        return tuple(THINGS[name]['home'][:2])
     return PLACES[name]
 
 
@@ -412,7 +499,7 @@ class Stage:
             self.people[cid] = Person(cid, look, faces_dir)
         extras = {a['id']: a['extra'] for s in tl['shots'] for a in s.get('actors', []) if a.get('extra')}
         for aid, kind in extras.items():
-            self.people[aid] = Person(aid, LOOKS[kind], faces_dir)
+            self.people[aid] = Person(aid, extra_look(kind), faces_dir)
         self.pool = []
         prng = random.Random(42)
         for k in range(POOL):
@@ -459,7 +546,7 @@ def place_person(P, a, t, u, phase=0.0):
     yaw = a.get('yaw', 0)
     if yaw == 'out':
         yaw = slot_ang or 0
-    P.pose((pos[0], pos[1], pos[2] + bob), yaw=yaw, **p)
+    P.pose((pos[0], pos[1], pos[2] + bob), yaw=yaw, gift=bool(a.get('gift')), **p)
     P.face(a.get('face', 'calm'))
     P.show(True)
     return pos
@@ -468,8 +555,18 @@ def place_person(P, a, t, u, phase=0.0):
 def crowd_spots(c, used_slots, rng):
     n = c.get('n', 10)
     do = c.get('do', 'stand')
-    if do in ('sit-stools', 'sit-struggle') or c.get('place') == 'stools' and do.startswith('sit'):
-        slots = [k for k in range(len(SLOTS)) if k not in used_slots]
+    if setup('stools', True) and (do in ('sit-stools', 'sit-struggle') or c.get('place') == 'stools' and do.startswith('sit')):
+        # keep an aisle free in front of the named actors (every ring, `clear` inner-ring steps either side),
+        # so no neighbour's arm crosses a face and the outer rings don't hide the hero
+        clear = c.get('clear', 0)
+        step = 360.0 / RINGS[0][1]
+        near = set()
+        for u0 in used_slots:
+            a0 = SLOTS[u0][2]
+            for k, (_, _, ak) in enumerate(SLOTS):
+                if abs((ak - a0 + 180) % 360 - 180) <= clear * step + 1e-6:
+                    near.add(k)
+        slots = [k for k in range(len(SLOTS)) if k not in used_slots and k not in near]
         rng.shuffle(slots)
         return [('slot', k) for k in sorted(slots[:n])]
     if c.get('grid') == 'desks':
@@ -514,8 +611,18 @@ def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
             P.show(True)
             continue
         x, y = v
-        if look and look != 'cam':
-            tx, ty = actors_pos.get(look) or resolve_place(look)
+        target = None
+        if isinstance(look, (list, tuple)):  # a point [x, y]
+            target = tuple(look[:2])
+        elif look and look != 'cam':
+            target = actors_pos.get(look)
+            if target is None:
+                try:
+                    target = resolve_place(look)
+                except KeyError:  # looks at someone not in this shot: face the camera instead
+                    print(f'town: crowd look {look!r} is not in this shot, facing the camera')
+        if target is not None:
+            tx, ty = target[0], target[1]
             yaw = math.degrees(math.atan2(ty - y, tx - x)) + rng.uniform(-12, 12)
         else:  # default: turned toward the camera so faces read
             yaw = math.degrees(math.atan2(cam_pos[1] - y, cam_pos[0] - x)) + rng.uniform(-35, 35)
@@ -524,7 +631,7 @@ def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
             yaw = -90
         p = act(do, t + rng.uniform(0, 0.3), phase)
         bob = p.pop('bob', 0.0)
-        P.pose((x, y, bob), yaw=yaw, **p)
+        P.pose((x, y, bob), yaw=yaw, gift=c.get('gift', do == 'carry'), **p)
         if c.get('kids'):
             P.root.scale = (0.85, 0.85, 0.85)
         P.face(c.get('face', 'calm'))
@@ -545,6 +652,8 @@ PLACE_Z = {'loa': 10.6, 'board': 3.4, 'stools': 1.4, 'banyan': 5.0, 'steps': 1.6
 
 def camera_for(cam_spec, u, t, actors_pos, actors_scale):
     on = cam_spec.get('on', 'square')
+    if isinstance(on, list):  # a point on the ground [x, y]
+        on = tuple(on)
     size = cam_spec.get('size', 'mid')
     move = cam_spec.get('move', 'still')
     dist, h, aimz, lens = SIZES[size]
@@ -557,8 +666,12 @@ def camera_for(cam_spec, u, t, actors_pos, actors_scale):
             h, aimz = h * s, aimz * s
     else:
         tx, ty = resolve_place(on)
-    if on not in actors_pos and on in PLACE_Z and size in ('xclose', 'close', 'mid', 'low'):
-        h, aimz = PLACE_Z[on] + (h - aimz) * (0.4 if size == 'low' else 1.0), PLACE_Z[on]
+    pz = PLACE_Z.get(on)
+    if isinstance(on, str) and on in THINGS:
+        th = THINGS[on]
+        pz = th.get('camz', th['home'][2] + TH.HEIGHT.get(th['kind'], 1.5) * th.get('scale', 1.0) * 0.6)
+    if on not in actors_pos and pz is not None and size in ('xclose', 'close', 'mid', 'low'):
+        h, aimz = pz + (h - aimz) * (0.4 if size == 'low' else 1.0), pz
     if on == 'loa' and size in ('close', 'xclose'):
         dist *= 1.8
     if size == 'sign':
@@ -569,6 +682,7 @@ def camera_for(cam_spec, u, t, actors_pos, actors_scale):
         h, aimz = 4.6 * s + 0.1, 4.55 * s
     if size == 'wide' and on == 'square':
         aimz = 3.0
+    h, aimz = cam_spec.get('h', h), cam_spec.get('aimz', aimz)  # per-shot override, e.g. to see a stool under a sitter
     k = smooth(u)
     if move == 'push':
         dist *= lerp(1.14, 0.9, k)
@@ -643,56 +757,82 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
         st.location = (x, y, 0)
         st.rotation_euler = (0, 0, math.radians(ang))
     b = W['blue']
-    set_hidden(b, False)
-    if blue == 'placed':
+    if b is None:
         pass
-    elif blue == 'hand' or blue in S.people:
+    elif (set_hidden(b, False) or True) and blue == 'placed':
+        b.scale = (1.9, 1.9, 1.0)  # wider than the sitter: the green rim and legs show around Bi
+        b = None
+    elif (setattr(b, 'scale', (1, 1, 1)) or True) and (blue == 'hand' or blue in S.people):
         holder = S.people['bi' if blue == 'hand' else blue]
         hx, hy, hz = holder.root.location
         yaw = holder.root.rotation_euler.z
         do = next((a.get('do') for a in shot.get('actors', []) if a['id'] == ('bi' if blue == 'hand' else blue)), 'carry')
-        fwd, up = (0.9, 5.7) if do == 'hold-up' else (1.35, 2.2)
         s = holder.scale
-        b.location = (hx + fwd * s * math.cos(yaw), hy + fwd * s * math.sin(yaw), hz + up * s - SEAT * 0.4)
-        b.rotation_euler = (0, 0, yaw)
+        if do == 'hold-up':  # the seat sits between both hands, legs hanging: reads as a stool, face stays clear
+            bpy.context.view_layer.update()
+            hands = [holder.arm[sd].matrix_world @ Vector((0, 0, -1.85)) for sd in ('l', 'r')]
+            m = (hands[0] + hands[1]) / 2
+            b.location = (m.x, m.y, m.z - (SEAT - 0.15) * 0.8)
+            b.rotation_euler = Euler((0, math.radians(38), yaw), 'XYZ')  # seat tipped toward the lens: reads as a stool
+            b = None
+        else:
+            fwd, up = 1.35, 2.2
+            b.location = (hx + fwd * s * math.cos(yaw), hy + fwd * s * math.sin(yaw), hz + up * s - SEAT * 0.4)
+        if b is not None:
+            b.rotation_euler = (0, 0, yaw)
     else:
         set_hidden(b, True)
+    stage_things(S, props, t, u)
     chains = props.get('chains', True)
     for k, ch in enumerate(W['chains']):
+        for o in W['chain_links'][k]:
+            o.hide_render = chains is False
         if chains is False:
             ch.hide_render = True
         elif chains == 'falling':
             ch.hide_render = False
-            f = smooth(u / 0.5)
-            ch.location = (0, 0, lerp(0, -SEAT + 0.08, f))
-            ch.rotation_euler = (math.radians(4 * f * (k - 1)), math.radians(3 * f), 0)
+            # the ring first loosens past the seat edges, then drops to the ground (never through a seat)
+            f1 = smooth(min(1.0, max(0.0, (u - 0.08) / 0.32)))
+            f2 = smooth(min(1.0, max(0.0, (u - 0.38) / 0.45)))
+            grow = 1.0 + 0.85 / RINGS[k][0] * f1
+            ch.scale = (grow, grow, 1.0)
+            ch.location = (0, 0, lerp(CHAIN_Z, 0.12, f2))
+            ch.rotation_euler = (math.radians(3 * f2 * (k - 1)), math.radians(2 * f2), 0)
         else:
             ch.hide_render = False
-            ch.location = (0, 0, 0)
+            ch.location = (0, 0, CHAIN_Z)   # was (0, 0, 0): the chain sat under the stools and never showed
             ch.rotation_euler = (0, 0, 0)
+            ch.scale = (1, 1, 1)
     for bl in W['bulbs']:
         set_hidden(bl, not props.get('lights') or shot['cam'].get('size') == 'top')
-    for c in W['canopy']:
-        c.hide_render = shot['cam'].get('size') == 'top'
+    for c in W['canopy'] + W.get('branches', []):
+        c.hide_render = shot['cam'].get('size') == 'top'  # from above the tree would hide the ring
     # loudspeaker waves
     for k, w in enumerate(W['waves']):
         if props.get('loa_wave'):
             f = ((t * 1.6) + (k // 2) / 2) % 1.0
             w.hide_render = False
-            w.scale = (0.4 + f * 1.4,) * 3
-            w.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3 * (1 - f)
+            w.scale = (0.3 + f * 1.1,) * 3
+            w.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.2 * (1 - f)
         else:
             w.hide_render = True
     for h in W['horns']:
         h.scale = (1 + 0.06 * math.sin(t * 80) * bool(props.get('loa_wave')),) * 3
     # day counter
+    bd = board_setup()
+    bd.update(props.get('board') or {})  # a shot can rewrite the board
+    head = bd['reveal'] if props.get('board_reveal') else bd['head']  # the why stays hidden till the twist
     if props.get('calendar_spin'):
-        n = int(lerp(0, 14610, smooth(u * 1.15)))
-        W['counter'].data.body = f'{n:,}'.replace(',', '.') + ' NGÀY'
+        sp = dict(board_setup()['spin'], **(bd.get('spin') or {}))
+        n = int(lerp(sp.get('from', 0), sp['to'], smooth(u * 1.15)))
+        count = f'{n:,}'.replace(',', '.') + sp.get('suffix', '')
     elif props.get('calendar_tick'):
-        W['counter'].data.body = ('14.609' if u < 0.45 else '14.610') + ' NGÀY'
+        count = bd['tick'][0] if u < 0.45 else bd['tick'][1]
     else:
-        W['counter'].data.body = '14.610 NGÀY'
+        count = bd['count']
+    set_body(W['board_head'], head, 5.0, 0.55)
+    set_body(W['counter'], count, 5.0, 0.9)
+    set_body(W['sign'], props.get('sign') or W['sign_default'], 4.2, 0.95)
     # spilled goods roll down the street
     for k, g in enumerate(W['goods']):
         hx, hy, hz = W['goods_home'][k]
@@ -706,6 +846,82 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
             g.location = (hx, hy, hz)
             g.rotation_euler = (0, 0, 0)
     W['scarf'].hide_render = not props.get('scarf')
+
+
+def set_body(o, body, width, size):
+    if o.data.body != body:
+        o.data.body = body
+        o.data.size = sign_size(body, width, size)
+
+
+def stage_things(S, props, t, u):
+    """Place each of the episode's things for this frame (see tools/town/things.py for the props)."""
+    show, hide = set(props.get('show', [])), set(props.get('hide', []))
+    anim, move, texts = props.get('anim', {}), props.get('move', {}), props.get('text', {})
+    held = {tid: aid for aid, tid in (props.get('hold') or {}).items()}
+    if held:
+        bpy.context.view_layer.update()
+    for tid, th in THINGS.items():
+        o = th['obj']
+        visible = (not th.get('hidden') or tid in show or tid in held) and tid not in hide
+        set_hidden(o, not visible)
+        if not visible:
+            continue
+        x, y, z = th['home']
+        yaw = math.radians(th.get('yaw', 0))
+        s = th.get('scale', 1.0)
+        rot = [0.0, 0.0, yaw]
+        if tid in held:
+            P = S.people[held[tid]]
+            hand = P.arm['r'].matrix_world @ Vector((0, 0, -1.85))
+            x, y, z = hand.x, hand.y, hand.z
+            rot[2] = P.root.rotation_euler.z + math.pi / 2  # the thing's front (-y) faces where the actor faces
+            s *= P.scale
+        if tid in move:
+            dx, dy = move[tid][:2]
+            k = smooth(min(1.0, u * 1.1))
+            x, y = x + dx * k, y + dy * k
+        a = anim.get(tid)
+        sc = 1.0
+        if a == 'spin':
+            hands = [c for c in o.children if c.name.endswith(('_hand_h', '_hand_m'))]
+            if hands:  # a clock spins its hands, not itself
+                for c in hands:
+                    c.rotation_euler = (0, t * (0.8 if c.name.endswith('_h') else 9.0), 0)
+            else:
+                rot[2] += t * 3.0
+        elif a == 'bob':
+            z += 0.3 * math.sin(t * 4.0)
+        elif a == 'sway':
+            rot[1] += 0.18 * math.sin(t * 3.0)
+            swing = next((c for c in o.children if c.name.endswith('_swing')), None)
+            if swing:
+                swing.rotation_euler = (0, 0.5 * math.sin(t * 6.0), 0)
+        elif a == 'fall':
+            f = smooth(min(1.0, u * 1.4))
+            z = lerp(z, 0.0, f)
+            rot[0] += f * math.radians(80)
+        elif a == 'rise':
+            f = smooth(u)
+            z += 9.0 * f
+            x += 2.0 * f
+        elif a == 'pop':
+            sc = 1.0 + 0.25 * math.sin(min(1.0, u * 3.0) * math.pi) if u < 0.34 else 1.0
+            sc *= smooth(min(1.0, u * 4.0))
+        elif a == 'shake':
+            x += 0.08 * math.sin(t * 61)
+            y += 0.08 * math.sin(t * 47)
+        elif a == 'roll':
+            rot[0] += t * 6.0
+        elif a == 'pulse':
+            sc = 1.0 + 0.08 * math.sin(t * 8.0)
+        o.location = (x, y, z)
+        o.rotation_euler = Euler(rot, 'XYZ')
+        o.scale = (s * sc,) * 3
+        if tid in texts:
+            TH.set_text(o, texts[tid])
+        elif th.get('text'):
+            TH.set_text(o, th['text'])
 
 
 def main():
@@ -724,6 +940,7 @@ def main():
     args = ap.parse_args(argv)
     tl = json.load(open(args.timeline))
     tint = tl.get('brief', {}).get('town', {}).get('tint', '')
+    SETUP.update(tl.get('brief', {}).get('town', {}))
     fps = tl.get('fps', 30)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -733,17 +950,17 @@ def main():
     sc.render.image_settings.file_format = 'PNG'
     sc.view_settings.view_transform = 'Standard'
     sc.view_settings.look = 'None'
-    sc.view_settings.exposure = 0.0
+    sc.view_settings.exposure = 0.75  # palettes are now linearised (kit.lin), which darkens them
     if args.engine == 'EEVEE':
         sc.render.engine = 'BLENDER_EEVEE'
         sc.eevee.taa_render_samples = args.samples
-        sc.eevee.use_soft_shadows = True
-        sc.eevee.use_gtao = True
-        sc.eevee.gtao_distance = 1.5
-        sc.eevee.shadow_cascade_size = '2048'
-        sc.eevee.shadow_cube_size = '512'
-        sc.eevee.use_bloom = True
-        sc.eevee.bloom_intensity = 0.04
+        # EEVEE Next (Blender 4.2+/5.x) dropped these legacy look knobs: set only the ones this build has
+        for attr, val in (('use_soft_shadows', False),  # soft shadows at 8 samples leave stepped, doubled edges
+                          ('use_gtao', True), ('gtao_distance', 1.5),
+                          ('shadow_cascade_size', '2048'), ('shadow_cube_size', '512'),
+                          ('use_bloom', True), ('bloom_intensity', 0.04)):
+            if hasattr(sc.eevee, attr):
+                setattr(sc.eevee, attr, val)
     else:
         sc.render.engine = 'CYCLES'
         sc.cycles.samples = args.samples
