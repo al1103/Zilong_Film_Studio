@@ -121,7 +121,7 @@
             "on": "square",
             "size": "wide",
             "az": -90,
-            "move": "push"
+            "move": "orbit-l"
           },
           "actors": [
             {
@@ -161,7 +161,18 @@
             "face": "cry",
             "kids": true,
             "seed": 5
-          }
+          },
+          "props": {
+            "anim": {
+              "chuong": "shake"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ring",
+              "at": 0.25
+            }
+          ]
         },
         {
           "id": "sign",
@@ -170,7 +181,7 @@
             "on": "loa",
             "size": "sign",
             "az": -90,
-            "move": "push"
+            "move": "drift"
           }
         }
       ]
@@ -185,7 +196,7 @@
             "on": "be-trai",
             "size": "mid",
             "az": 95,
-            "move": "push"
+            "move": "crane-down"
           },
           "actors": [
             {
@@ -225,7 +236,7 @@
             "on": "loa",
             "size": "mid",
             "az": -105,
-            "move": "drift"
+            "move": "orbit-r"
           },
           "props": {
             "loa_wave": true
@@ -285,7 +296,7 @@
             "on": "bi",
             "size": "mid",
             "az": 90,
-            "move": "push"
+            "move": "crane-down"
           },
           "actors": [
             {
@@ -313,11 +324,43 @@
             "on": "loa",
             "size": "close",
             "az": -90,
-            "move": "push"
+            "move": "orbit-l"
           },
           "props": {
             "loa_wave": true
           }
+        },
+        {
+          "see": "Bà con ngước nhìn cột loa, ai cũng giật mình chỉ lên trời nghe tiếng nấc vang ra",
+          "cam": {
+            "on": "loa",
+            "size": "mid",
+            "az": -105,
+            "move": "push"
+          },
+          "props": {
+            "loa_wave": true
+          },
+          "crowd": {
+            "n": 6,
+            "place": "loa",
+            "box": [
+              -7,
+              -9,
+              -1,
+              -4
+            ],
+            "look": "loa",
+            "do": "point",
+            "face": "shock",
+            "seed": 4
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.15
+            }
+          ]
         }
       ]
     },
@@ -333,6 +376,21 @@
             "az": -90,
             "move": "push"
           }
+        },
+        {
+          "see": "Bảng vàng nghiêng nhẹ, dòng chữ 0 NGƯỜI KHÓC MỘT MÌNH vẫn đứng yên dưới nắng",
+          "cam": {
+            "on": "board",
+            "size": "close",
+            "az": -85,
+            "move": "drift"
+          },
+          "sfx": [
+            {
+              "kind": "tick",
+              "at": 0.2
+            }
+          ]
         }
       ]
     },
@@ -341,7 +399,7 @@
       "text": "Trước quầy cô Tư luôn treo biển *KHĂN ĐÔI*.",
       "shots": [
         {
-          "see": "Trước cửa tiệm tạp hoá cô Tư, băng rôn xanh ghi KHĂN ĐÔI; cô Tư đội nón lá đứng bên trái, tay chỉ lên chữ",
+          "see": "Trước cửa tiệm, băng rôn xanh KHĂN ĐÔI đung đưa; cô Tư đội nón lá chỉ rồi vỗ tay",
           "cam": {
             "on": [
               28.0,
@@ -349,7 +407,7 @@
             ],
             "size": "mid",
             "az": -90,
-            "move": "push"
+            "move": "orbit-l"
           },
           "actors": [
             {
@@ -363,7 +421,45 @@
               "do": "point",
               "face": "happy"
             }
+          ],
+          "props": {
+            "anim": {
+              "bien-khan": "sway"
+            }
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.1
+            }
           ]
+        },
+        {
+          "see": "Cận băng rôn KHĂN ĐÔI đung đưa, cô Tư vỗ tay giới thiệu gói khăn đôi",
+          "cam": {
+            "on": "bien-khan",
+            "size": "sign",
+            "az": -90,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -1.2,
+                -4.4
+              ],
+              "yaw": -80,
+              "do": "clap",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "anim": {
+              "bien-khan": "sway"
+            }
+          }
         }
       ]
     },
@@ -396,6 +492,12 @@
               "do": "run",
               "face": "sweat"
             }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.05
+            }
           ]
         },
         {
@@ -408,7 +510,7 @@
             ],
             "size": "mid",
             "az": 90,
-            "move": "push"
+            "move": "drift"
           },
           "actors": [
             {
@@ -420,7 +522,7 @@
               ],
               "yaw": 90,
               "do": "sit",
-              "face": "cry"
+              "face": "shock"
             },
             {
               "id": "bac-lam",
@@ -447,7 +549,7 @@
             "on": "bac-lam",
             "size": "close",
             "az": 90,
-            "move": "push"
+            "move": "orbit-l"
           },
           "actors": [
             {
@@ -467,6 +569,39 @@
               "off": [
                 0,
                 1.8
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "see": "Bi ngồi im, ngạc nhiên ngước nhìn bác Lâm vừa nói chưa từng khóc",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 90,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "shock"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.7,
+                1.9
               ],
               "yaw": 90,
               "do": "sit",
@@ -502,6 +637,29 @@
               "face": "cry"
             }
           ]
+        },
+        {
+          "see": "Bóng bác Lâm run run trên bậc thềm tối, một mình không ai nghe thấy",
+          "cam": {
+            "on": "bac-lam",
+            "size": "close",
+            "az": 75,
+            "move": "crane-down"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 70,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
         }
       ]
     },
@@ -516,7 +674,7 @@
             "on": "board",
             "size": "sign",
             "az": -90,
-            "move": "push"
+            "move": "drift"
           },
           "props": {
             "board_reveal": true
@@ -538,7 +696,7 @@
             ],
             "size": "mid",
             "az": 90,
-            "move": "push"
+            "move": "pull"
           },
           "light": "night",
           "actors": [
@@ -572,6 +730,34 @@
       "beat": "chot",
       "text": "Tôi khóc một mình thật to, *cố ý*.",
       "shots": [
+        {
+          "see": "Bi ngửa mặt khóc thật to giữa quảng trường vắng, loa phường rung lên",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 90,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "cry",
+              "face": "cry"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.2
+            }
+          ]
+        },
         {
           "see": "Bi ngồi một mình trên bậc thềm, ngửa mặt khóc thật to; mấy người hàng xóm hớt hải chạy tới",
           "cam": {
@@ -701,7 +887,7 @@
       "text": "Bác Lâm ngồi xuống, lần đầu *khóc cùng* tôi.",
       "shots": [
         {
-          "see": "Trên bậc thềm nhà Bi, bác Lâm ngồi sát bên Bi, hai người cùng khóc; hàng xóm đứng quanh cũng lấy tay dụi mắt",
+          "see": "Bác Lâm ngồi sát bên Bi, hai người cùng khóc trên bậc thềm nhà",
           "cam": {
             "on": [
               -25.15,
@@ -710,6 +896,42 @@
             "size": "mid",
             "az": 90,
             "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "cry",
+              "face": "cry"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                1.7,
+                1.9
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "cry"
+            }
+          ]
+        },
+        {
+          "see": "Trên bậc thềm nhà Bi, bác Lâm ngồi sát bên Bi, hai người cùng khóc; hàng xóm đứng quanh cũng lấy tay dụi mắt",
+          "cam": {
+            "on": [
+              -25.15,
+              -13.95
+            ],
+            "size": "mid",
+            "az": 90,
+            "move": "crane-up"
           },
           "actors": [
             {
@@ -829,7 +1051,57 @@
       "shots": [
         {
           "id": "loop",
-          "see": "Quảng trường lúc chiều: Bi đứng giữa vẫy tay, bác Lâm đứng bên cười, cả phố đứng quây quần vừa khóc vừa cười, ai cũng vui",
+          "see": "Quảng trường lúc chiều: Bi đứng giữa vẫy tay, bác Lâm cười, cả phố vẫy tay lại",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -90,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -1.2,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "wave",
+              "face": "happy"
+            },
+            {
+              "id": "bac-lam",
+              "at": "square",
+              "off": [
+                1.0,
+                -2.8
+              ],
+              "yaw": -90,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ],
+          "crowd": {
+            "n": 12,
+            "place": "square",
+            "box": [
+              -7,
+              -1.5,
+              7,
+              5
+            ],
+            "look": "bi",
+            "do": "wave",
+            "face": "happy",
+            "kids": true,
+            "seed": 11
+          },
+          "w": 1.3
+        },
+        {
+          "id": "loop",
+          "see": "Cả phố vỗ tay rạng rỡ, Bi cười tít mắt, vòng tay quay về đầu phim",
           "cam": {
             "on": [
               0,
@@ -864,7 +1136,7 @@
             }
           ],
           "crowd": {
-            "n": 12,
+            "n": 10,
             "place": "square",
             "box": [
               -7,
@@ -873,11 +1145,18 @@
               5
             ],
             "look": "bi",
-            "do": "cry",
+            "do": "clap",
             "face": "happy",
             "kids": true,
-            "seed": 11
-          }
+            "seed": 12
+          },
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.35
+            }
+          ],
+          "w": 1.0
         }
       ]
     }
