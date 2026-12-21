@@ -285,6 +285,10 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Shotcraft reel (18/12, chủ repo "tôi muốn dựng hết", chọn "Dùng code gốc"):** `.github/workflows/shotcraft-reel.yml`
   dựng đủ 150 style shotcraft bằng code Remotion gốc của video-shotcraft (Apache 2.0, chép vào `shotcraft/remotion/`,
   1920×1080), chấm % giống video mẫu gốc bằng SSIM. Chi tiết: [docs/shotcraft-reel.md](docs/shotcraft-reel.md).
+- **Lemo reel (18/12, chủ repo "vậy còn lemomo thì sao"):** `.github/workflows/lemo-reel.yml` dựng 95 style Lemo-Opuscar
+  bằng code demo gốc (MIT, chép vào `shotcraft/lemo-opuscar/original/`, ghi công `NOTICE.md`), chấm % giống phim demo gốc
+  và chấm luôn bản preset của style reel. Không nhập `living-screencast`; 3 style cần ảnh Codex trả phí không dựng code gốc.
+  Chi tiết: [docs/lemo-reel.md](docs/lemo-reel.md).
 - **Môi trường cloud của Claude:** Remotion không render được (tải Chrome bị chặn); Blender và
   ffmpeg chạy được. Một lần chạy GitHub Action comic-history mất khoảng 5 phút.
 
