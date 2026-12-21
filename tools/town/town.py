@@ -954,13 +954,13 @@ def main():
     if args.engine == 'EEVEE':
         sc.render.engine = 'BLENDER_EEVEE'
         sc.eevee.taa_render_samples = args.samples
-        sc.eevee.use_soft_shadows = False  # soft shadows at 8 samples leave stepped, doubled edges
-        sc.eevee.use_gtao = True
-        sc.eevee.gtao_distance = 1.5
-        sc.eevee.shadow_cascade_size = '2048'
-        sc.eevee.shadow_cube_size = '512'
-        sc.eevee.use_bloom = True
-        sc.eevee.bloom_intensity = 0.04
+        # EEVEE Next (Blender 4.2+/5.x) dropped these legacy look knobs: set only the ones this build has
+        for attr, val in (('use_soft_shadows', False),  # soft shadows at 8 samples leave stepped, doubled edges
+                          ('use_gtao', True), ('gtao_distance', 1.5),
+                          ('shadow_cascade_size', '2048'), ('shadow_cube_size', '512'),
+                          ('use_bloom', True), ('bloom_intensity', 0.04)):
+            if hasattr(sc.eevee, attr):
+                setattr(sc.eevee, attr, val)
     else:
         sc.render.engine = 'CYCLES'
         sc.cycles.samples = args.samples

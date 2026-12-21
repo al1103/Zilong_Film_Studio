@@ -45,10 +45,11 @@ export const ANIMS = ['spin', 'bob', 'sway', 'fall', 'rise', 'pop', 'shake', 'ro
 export const EXTRAS = ['cook', 'granny', 'young-woman', 'boy', 'girl', 'old-man', 'postman', 'farmer', 'guard'];
 const MOVES = ['push', 'pull', 'still', 'drift', 'orbit-l', 'orbit-r', 'crane-up', 'crane-down', 'shake'];
 
-export function config() {
+export function config(brief) {
   try {
     const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'opuscraft.config.json'), 'utf8')).town || {};
-    return { ...DEFAULTS, ...c };
+    // a brief may declare its own length window (e.g. a 30 s short: town.duration [25, 40]); default 60-100 s
+    return { ...DEFAULTS, ...c, ...(brief?.town?.duration ? { duration: brief.town.duration } : {}) };
   } catch {
     return { ...DEFAULTS };
   }
@@ -60,7 +61,7 @@ export function loadBible() {
 
 export { tokens, syllables, chunkLine };
 /** Start and end of every line, shot and caption chunk (shared timing, town defaults). */
-export function planTimeline(brief, cfg = config()) {
+export function planTimeline(brief, cfg = config(brief)) {
   return planShared(brief, { ...cfg, syllablesPerSecond: brief.town?.syllablesPerSecond || cfg.syllablesPerSecond });
 }
 
@@ -70,7 +71,7 @@ function protagonist(bible) {
 }
 
 /** Every problem with the episode, as readable lines (empty = clean). */
-export function checkEpisode(brief, { bible = loadBible(), cfg = config(), others = [] } = {}) {
+export function checkEpisode(brief, { bible = loadBible(), cfg = config(brief), others = [] } = {}) {
   const errors = [];
   const town = brief.town || {};
   if (brief.format !== 'town') errors.push('format phải là "town"');

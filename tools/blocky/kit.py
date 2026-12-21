@@ -201,8 +201,10 @@ def face_mat(faces_dir, expr):
     if expr not in _face_mats:
         m = bpy.data.materials.new('face_' + expr)
         m.use_nodes = True
-        m.blend_method = 'CLIP'
-        m.shadow_method = 'NONE'
+        if hasattr(m, 'blend_method'):
+            m.blend_method = 'CLIP'
+        if hasattr(m, 'shadow_method'):   # EEVEE Next (Blender 4.2+) dropped shadow_method; see face_plane below
+            m.shadow_method = 'NONE'
         nt = m.node_tree
         b = nt.nodes['Principled BSDF']
         tex = nt.nodes.new('ShaderNodeTexImage')
@@ -245,6 +247,8 @@ class Person:
         bpy.context.collection.objects.link(self.face_plane)
         self.face_plane.parent = self.neck
         self.face_plane.location = (0.617, 0, 0.6)
+        if hasattr(self.face_plane, 'visible_shadow'):
+            self.face_plane.visible_shadow = False  # the face card never casts a shadow (EEVEE Next replaced shadow_method)
         self.faces_dir = faces_dir
         self.arm, self.leg = {}, {}
         # a wrapped gift held in front of the chest, shown with pose(gift=True) (arms in the 'carry' pose)
@@ -477,18 +481,34 @@ def act(do, t, phase=0.0, seat=SEAT):
 
 
 def build_grade(sc):
-    sc.use_nodes = True
-    ct = sc.node_tree
-    ct.nodes.clear()
+    # Blender <= 4.x keeps the compositor on scene.node_tree; Blender 5.x moved it to a node group
+    # (scene.compositing_node_group) with a Group Output and ShaderNodeMix instead of MixRGB.
+    if getattr(sc, 'node_tree', None) is not None:
+        sc.use_nodes = True
+        ct = sc.node_tree
+        ct.nodes.clear()
+        rl = ct.nodes.new('CompositorNodeRLayers')
+        hs = ct.nodes.new('CompositorNodeHueSat')
+        mix = ct.nodes.new('CompositorNodeMixRGB')
+        mix.blend_type = 'MULTIPLY'
+        comp = ct.nodes.new('CompositorNodeComposite')
+        ct.links.new(rl.outputs['Image'], hs.inputs['Image'])
+        ct.links.new(hs.outputs['Image'], mix.inputs[1])
+        ct.links.new(mix.outputs['Image'], comp.inputs['Image'])
+        return dict(hs=hs, mix=mix, fac=mix.inputs[0], color=mix.inputs[2])
+    ct = bpy.data.node_groups.new('BlockyGrade', 'CompositorNodeTree')
+    sc.compositing_node_group = ct
+    ct.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
     rl = ct.nodes.new('CompositorNodeRLayers')
     hs = ct.nodes.new('CompositorNodeHueSat')
-    mix = ct.nodes.new('CompositorNodeMixRGB')
+    mix = ct.nodes.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
     mix.blend_type = 'MULTIPLY'
-    comp = ct.nodes.new('CompositorNodeComposite')
+    comp = ct.nodes.new('NodeGroupOutput')
     ct.links.new(rl.outputs['Image'], hs.inputs['Image'])
-    ct.links.new(hs.outputs['Image'], mix.inputs[1])
-    ct.links.new(mix.outputs['Image'], comp.inputs['Image'])
-    return dict(hs=hs, mix=mix)
+    ct.links.new(hs.outputs['Image'], mix.inputs[6])   # A (colour)
+    ct.links.new(mix.outputs[2], comp.inputs[0])      # Result (colour)
+    return dict(hs=hs, mix=mix, fac=mix.inputs[0], color=mix.inputs[7])  # B (colour)
 
 
 def set_grade(G, mood, tint):
@@ -499,8 +519,8 @@ def set_grade(G, mood, tint):
     if mood == 'flash':  # old-photo warmth, but the blue stool must still read blue
         sat, fac, col = 0.5, 0.55, (1.0, 0.8, 0.55)  # a clear sepia: reads as 'long ago' at a glance
     G['hs'].inputs['Saturation'].default_value = sat
-    G['mix'].inputs['Fac'].default_value = fac
-    G['mix'].inputs[2].default_value = (*col, 1)
+    G['fac'].default_value = fac
+    G['color'].default_value = (*col, 1)
 
 
 def look_at(cam, pos, aim, lens):

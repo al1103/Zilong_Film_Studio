@@ -116,6 +116,8 @@ Thị trấn giữ nguyên qua mọi tập (cùng cây đa, loa, bảng tin, nh�
 
 - Dài 60–100 s. Giọng kể ~4,4 âm tiết/giây; tiếng Việt đếm theo âm tiết (từ có gạch nối đếm từng phần,
   số đếm theo cách đọc: 64 = 3 âm tiết).
+- Tập ngắn đặc biệt tự khai báo khung dài riêng trong brief: `town.duration`, vd `[25, 40]` cho bản 30 s
+  (`examples/town/khoc-mot-minh.json`); thiếu trường này thì bộ kiểm dùng 60–100 s như cũ.
 - Shot ≤ 3,2 s (cứng 4,6 s), cắt theo câu.
 - Phụ đề hiện **từng chữ** đúng lúc đọc, cụm 2–4 âm tiết, chữ trắng viền đen, `*từ nhấn*` màu vàng,
   đặt trên 20% đáy và lệch trái khỏi cột nút bên phải. `.srt` một dòng mỗi câu để chủ repo tự thu giọng.
@@ -125,3 +127,6 @@ Thị trấn giữ nguyên qua mọi tập (cùng cây đa, loa, bảng tin, nh�
 
 `examples/town/ghe-cua-ba.json` "Ghế của bà": thị trấn cấm ngồi; 99 ghế đỏ chờ bà của Bi suốt 40 năm,
 ghế thứ 100 nằm trong balo; Bi ngồi xuống thay bà, loa hát trọn bài và cả thị trấn được ngồi. 88 s, 45 shot.
+
+`examples/town/khoc-mot-minh.json` "Khóc một mình": bản ngắn 30 s, 13 câu, 18 shot — thị trấn cấm khóc một mình,
+Bi mới tới ngồi khóc một mình trên bậc thềm, và lần đầu bác Lâm khóc cùng cả phố.
