@@ -107,7 +107,7 @@ export function checkSubjects(brief, table = loadSubjects()) {
   const moves = new Set(inside.map(cameraOf));
   if (moves.size < minPaths) issues.push(`The 3D close-ups move only ${moves.size} way(s) (${[...moves].join(', ')}): use at least ${minPaths} camera paths (orbit, spiral, crane, top, slide, through, pull).`);
   const accent = brief?.habit?.accent;
-  if (accent && !['gold', 'teal', 'coral', 'violet', 'lime', 'aqua', 'magenta', 'blue'].includes(accent)) issues.push(`habit.accent "${accent}" is not a known colour.`);
+  if (accent && !['gold', 'teal', 'coral', 'violet', 'lime', 'aqua', 'magenta', 'blue', 'peach'].includes(accent)) issues.push(`habit.accent "${accent}" is not a known colour.`);
   return issues;
 }
 

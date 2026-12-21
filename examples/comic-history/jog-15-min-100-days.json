@@ -1,0 +1,321 @@
+{
+  "name": "jog-15-min-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of a 15-Minute Easy Jog",
+  "publish": {
+    "title": "100 Days of a 15-Minute Easy Jog",
+    "description": "What a 15-minute easy jog every day for 100 days could look like (1,500 minutes in all), shown as 3D close-ups of the heart, lungs and shin bones on day 1 and day 100: a fast small heartbeat becoming slower and fuller, short shallow breaths becoming slow and deep, and each landing loading the shin bone. A 2014 study of 55,137 adults followed for about 15 years (Lee et al., Journal of the American College of Cardiology) linked running, even under 51 minutes a week (5 to 10 minutes a day), to a 45% lower risk of dying from heart disease or stroke and a 30% lower risk of death from any cause. These are links across studies, not a promise for one person, the runners used their own pace and time from a 15-minute easy jog, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have heart or joint problems.\n\nSource: Lee et al., Journal of the American College of Cardiology, 2014 (American College of Cardiology release, 29 July 2014).",
+    "tags": [
+      "100 days",
+      "jogging",
+      "running",
+      "easy jog",
+      "habit",
+      "challenge",
+      "health",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "FIRST BLOCK",
+        "at": 2.6,
+        "clean": true
+      },
+      {
+        "text": "BREATHS EASE",
+        "at": 14.96,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 16.72,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "easy jog heart lung bone",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "15-minute easy jog every day",
+    "days": 100,
+    "session": 900,
+    "sound": "strings",
+    "format": "inside-out",
+    "walker": "3d",
+    "kind": "jog",
+    "accent": "teal",
+    "shots": [
+      {
+        "text": "JOG 15 MIN. / HEART?",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "heart",
+        "state": 0.2,
+        "label": "HEART · DAY 1",
+        "how": "SMALL SQUEEZE, FAST BEAT",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Opening inside the day-1 heart in teal light, beating fast with small quick squeezes, camera sliding past the heart.",
+        "bright": 2,
+        "lift": 45
+      },
+      {
+        "text": "FOR 100 DAYS.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "lung",
+        "state": 0.15,
+        "label": "LUNGS · DAY 1",
+        "how": "SHORT, FAST, SHALLOW BREATHS",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.12,
+        "see": "Day-1 lungs in teal light, puffing fast and shallow at the start of the first jog, camera circling the airways."
+      },
+      {
+        "text": "FIRST / BLOCK. GASP.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "street",
+        "gait": "run",
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-1 runner on a grey morning street, out of breath after the first block, camera pushing in."
+      },
+      {
+        "text": "SHINS / PING.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "bone",
+        "state": 0.2,
+        "label": "SHIN BONE · DAY 1",
+        "how": "EACH STRIDE LOADS THE BONE",
+        "path": "top",
+        "push": 0.12,
+        "see": "Day-1 shin bone cut-away in teal light, a faint load signal with each landing, camera looking down from above."
+      },
+      {
+        "text": "DAY 7",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 7 marked by a gold box and the first week crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "EASY / STRIDE.",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "street",
+        "gait": "run",
+        "mood": "steady",
+        "cam": "pan-right",
+        "see": "Day-7 runner moving along a bright street with a steady easy stride, camera panning right."
+      },
+      {
+        "text": "HEART / FINDS IT.",
+        "tone": "mechanism",
+        "day": 7,
+        "scene": "body3d",
+        "set": "heart",
+        "state": 0.3,
+        "label": "HEART · DAY 7",
+        "how": "FEWER BEATS, MORE PER BEAT",
+        "path": "crane",
+        "push": 0.12,
+        "see": "Day-7 heart in teal light, beating more steadily with more blood per beat, camera rising from below."
+      },
+      {
+        "text": "BREATHS / STEADY.",
+        "tone": "mechanism",
+        "day": 7,
+        "scene": "body3d",
+        "set": "lung",
+        "state": 0.35,
+        "label": "LUNGS · DAY 7",
+        "how": "SAME LUNGS, USED BETTER",
+        "path": "spiral",
+        "orbit": 30,
+        "push": 0.12,
+        "see": "Day-7 lungs in teal light, breathing more slowly and fully, same size, camera spiralling around the airways."
+      },
+      {
+        "text": "ONE MORE / BLOCK.",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "street",
+        "gait": "run",
+        "mood": "steady",
+        "cam": "pan-left",
+        "see": "Day-30 runner on a bright street keeping an easy pace, camera panning left with the stride."
+      },
+      {
+        "text": "DAY 30",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, white flash on the cut."
+      },
+      {
+        "text": "HEART / KEEPS UP.",
+        "tone": "mechanism",
+        "day": 30,
+        "scene": "body3d",
+        "set": "heart",
+        "state": 0.4,
+        "label": "HEART · DAY 30",
+        "how": "FEWER BEATS, MORE PER BEAT",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0.12,
+        "see": "Day-30 heart in teal light beating slower and fuller, more blood pushed up the aorta, camera circling the heart."
+      },
+      {
+        "text": "BONES / ADAPT.",
+        "tone": "mechanism",
+        "day": 30,
+        "scene": "body3d",
+        "set": "bone",
+        "state": 0.3,
+        "label": "SHIN BONE · DAY 30",
+        "how": "LOAD SWAPS OLD BONE FOR NEW",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Day-30 shin bone cut-away in teal light, a brighter load signal climbing the inner lattice, camera sliding past."
+      },
+      {
+        "text": "COLD. TIRED. / QUIT?",
+        "tone": "pain",
+        "day": 60,
+        "scene": "street",
+        "gait": "run",
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-60 runner labouring through a cold grey street, tired and ready to stop, camera pushing in as the text asks about quitting."
+      },
+      {
+        "text": "DAY 60",
+        "tone": "neutral",
+        "day": 60,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 60 marked by a gold box, the page half full of red crosses, white flash on the cut."
+      },
+      {
+        "text": "WARM / STRIDE.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "street",
+        "gait": "run",
+        "mood": "strong",
+        "cam": "pan-right",
+        "see": "Day-100 runner gliding through a warm sunlit street, relaxed and strong, camera panning right."
+      },
+      {
+        "text": "STRONGER / EVERY BEAT.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "heart",
+        "state": 1,
+        "change": [
+          "heart"
+        ],
+        "label": "HEART · DAY 100",
+        "how": "FULLER SQUEEZE, SLOWER BEAT",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.12,
+        "see": "Day-100 heart beating slow and strong in bright teal light, a full slug of blood up the aorta, camera circling."
+      },
+      {
+        "text": "BREATHS / EASE UP.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "lung",
+        "state": 1,
+        "change": [
+          "breathing"
+        ],
+        "label": "LUNGS · DAY 100",
+        "how": "SLOW, DEEP BREATHS",
+        "path": "top",
+        "push": 0.12,
+        "see": "Day-100 lungs in bright teal light, slow deep breaths filling every air sac, camera looking down."
+      },
+      {
+        "text": "BONE / REBUILDS.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "bone",
+        "state": 1,
+        "change": [
+          "bone-loading"
+        ],
+        "label": "SHIN BONE · DAY 100",
+        "how": "EACH STRIDE LOADS THE BONE",
+        "path": "crane",
+        "push": 0.12,
+        "see": "Day-100 shin bone cut-away glowing teal, a bright load signal steady on each landing, camera rising from below."
+      },
+      {
+        "text": "SAME BODY. / EASIER RUN.",
+        "tone": "reward",
+        "scene": "split",
+        "gait": "run",
+        "change": [
+          "heart",
+          "breathing",
+          "bone-loading"
+        ],
+        "cam": "pull",
+        "zoom": 1.2,
+        "hud": {
+          "total": [
+            0,
+            1500
+          ],
+          "unit": "MIN"
+        },
+        "see": "Split screen one camera angle: day-1 runner grey and tired on the left, day-100 runner warm and strong on the right, same body."
+      },
+      {
+        "text": "STILL / RUNNING.",
+        "tone": "reward",
+        "scene": "street",
+        "gait": "run",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-100 runner moving easily through the evening street, upright and calm, camera panning left."
+      },
+      {
+        "text": "HEART. / WORTH IT.",
+        "tone": "reward",
+        "scene": "street",
+        "gait": "run",
+        "mood": "strong",
+        "cam": "emerge",
+        "zoom": 3.2,
+        "at": [
+          0.46,
+          0.48
+        ],
+        "see": "Coming out of the body onto the day-100 runner on a sunset street, easy stride, the daily jog done."
+      }
+    ],
+    "seconds": 18.970588235294116
+  }
+}

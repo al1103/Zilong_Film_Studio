@@ -6,7 +6,7 @@
 //   node tools/studio.mjs intake <thư mục dự án> (--brief B.json | --genre G | --profile P) [--title T] [--dimension 2d|3d]
 //   node tools/studio.mjs next <thư mục dự án>            # các agent chạy được ngay (song song được)
 //   node tools/studio.mjs gate <thư mục> <A0..A10> pass|fail --done "..." --measure "..." --blocked "..." [--to A2] [--brief B.json]
-//   node tools/studio.mjs decide <thư mục> "<quyết định của chủ repo>"
+//   node tools/studio.mjs decide <thư mục> "<quyết định của đạo diễn hoặc chủ repo>"
 //   node tools/studio.mjs status <thư mục>
 //
 // Trạng thái nằm ở <thư mục>/studio.json; studio.md được viết lại sau mỗi lệnh để người đọc.
@@ -97,7 +97,9 @@ function dependents(agent, studio) {
 }
 
 // Ghi một cổng. pass chỉ được khi mọi đầu vào đã qua. fail trả lỗi về agent chịu trách nhiệm (--to, mặc định
-// chính agent đó): agent ấy và mọi agent sau nó mở lại. Quá maxFixRounds vòng thì cần chủ repo quyết.
+// chính agent đó): agent ấy và mọi agent sau nó mở lại. Quá maxFixRounds vòng thì đạo diễn tự chọn cách sửa tốt
+// nhất và đi tiếp (chủ repo 18/12: "tự suy nghĩ cái nào hơn thay vì hỏi tôi"; studio.afterMaxRounds "director").
+// Chỉ khi afterMaxRounds là "owner" thì sổ mới ghi "Cần chủ repo quyết".
 export function recordGate(state, agent, verdict, { done: did = '', measure = '', blocked = '', to } = {}, studio = loadStudio(), cfg = studioConfig()) {
   if (!ORDER.includes(agent)) throw new Error(`Không có agent ${agent}.`);
   if (!['pass', 'fail'].includes(verdict)) throw new Error('Kết luận cổng là pass hoặc fail.');
@@ -123,7 +125,9 @@ export function recordGate(state, agent, verdict, { done: did = '', measure = ''
     if (a !== agent) g.status = a === owner ? 'fail' : 'open';
   }
   if (state.gates[owner].rounds >= maxRounds) {
-    state.needsOwner = `Cổng ${agent} trượt ${state.gates[owner].rounds} vòng, lỗi trả về ${owner}: ${did} / ${blocked}`;
+    const why = `Cổng ${agent} trượt ${state.gates[owner].rounds} vòng, lỗi trả về ${owner}: ${did} / ${blocked}`;
+    if ((cfg.afterMaxRounds ?? 'director') === 'owner') state.needsOwner = why;
+    else state.directorDecides = `${why}. Đạo diễn tự chọn cách sửa tốt nhất (đổi hướng, đổi phương án, bỏ chi tiết gây lỗi), ghi bằng \`decide\`, rồi chạy lại ${owner}; không hạ ngưỡng chấm.`;
   }
   return state;
 }
@@ -141,6 +145,7 @@ export function renderMarkdown(state, studio = loadStudio()) {
     `- Brief: ${state.brief ?? 'chưa có (A2 viết)'}`,
   ];
   if (state.needsOwner) lines.push('', `**Cần chủ repo quyết:** ${state.needsOwner}`);
+  if (state.directorDecides) lines.push('', `**Đạo diễn tự quyết:** ${state.directorDecides}`);
   const ready = readyAgents(state, studio);
   lines.push('', `Chạy được ngay: ${ready.length ? ready.map((a) => `${a} ${studio.agents[a].name}`).join(', ') : 'không còn'}`, '');
   lines.push('| Cổng | Agent | Việc | Trạng thái | Vòng sửa |', '|---|---|---|---|---|');
@@ -156,7 +161,7 @@ export function renderMarkdown(state, studio = loadStudio()) {
       `1. Xong: ${e.done}`, `2. Số đo: ${e.measure}`, `3. Vướng: ${e.blocked}`);
   }
   if (state.decisions.length) {
-    lines.push('', '## Quyết định của chủ repo (không bàn lại)');
+    lines.push('', '## Quyết định đã chốt (không bàn lại)');
     for (const d of state.decisions) lines.push(`- ${d.at.slice(0, 10)}: ${d.text}`);
   }
   return `${lines.join('\n')}\n`;
@@ -202,6 +207,7 @@ function main(argv) {
     const state = load(dir);
     const ready = readyAgents(state, studio);
     if (state.needsOwner) console.log(`Cần chủ repo quyết: ${state.needsOwner}`);
+    if (state.directorDecides) console.log(`Đạo diễn tự quyết: ${state.directorDecides}`);
     for (const a of ready) {
       const extra = studio.profiles[state.profile].checks?.[a] ?? [];
       console.log(`${a} ${studio.agents[a].name}: ${studio.agents[a].job} → ${studio.agents[a].output}`);
@@ -223,11 +229,13 @@ function main(argv) {
     const e = state.gates[agent].log.at(-1);
     console.log(`${agent} ${verdict === 'pass' ? 'ĐẠT' : `TRƯỢT → ${e.to}`}\n1. Xong: ${e.done}\n2. Số đo: ${e.measure}\n3. Vướng: ${e.blocked}`);
     if (state.needsOwner) console.log(`Cần chủ repo quyết: ${state.needsOwner}`);
+    if (state.directorDecides) console.log(`Đạo diễn tự quyết: ${state.directorDecides}`);
     return;
   }
   if (cmd === 'decide') {
     const state = load(dir);
     state.decisions.push({ at: new Date().toISOString(), text: rest.slice(1).join(' ') });
+    state.directorDecides = null;               // một quyết định đã chốt: đạo diễn đi tiếp
     save(dir, state, studio);
     return;
   }

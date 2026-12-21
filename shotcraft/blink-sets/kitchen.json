@@ -1,0 +1,24 @@
+{
+  "set": "kitchen",
+  "look": "The Blink family's kitchen (chapter 1's birthday morning), built in tools/blink/kitchen.py build_kitchen: table with the cake, counter with stove, toaster and the giant cookie jar (gold letter), fridge, whiteboard, window onto the yard. Its places live in shotcraft/blink-bible.json (places); this file only adds the set's setfx.",
+  "lowZ": 2.75,
+  "letterPlace": "counter-top",
+  "letterPlaces": {
+    "jar": {"default": true, "place": "counter-top", "aliases": ["counter-top", "cookie-jar"], "about": "the cookie jar on the counter (the Y of chapter 1)"},
+    "fridge": {"at": [6.35, 4.08, 3.55], "rot": [90, 0, 0], "size": 0.75, "card": {"size": [0.85, 0.95], "color": [0.25, 0.45, 0.85]}, "place": "kitchen-letter-fridge", "about": "a blue magnet card on the fridge door, right of the handle, at chest height"},
+    "board": {"at": [2.1, 5.75, 3.75], "rot": [90, 0, 0], "size": 0.6, "card": {"size": [0.7, 0.75], "color": [0.2, 0.25, 0.55]}, "place": "kitchen-letter-board", "about": "a navy sticky note in the bottom-left corner of the whiteboard (clear of the eye and the rules)"},
+    "window": {"at": [0.05, 6.03, 4.0], "rot": [90, 0, 0], "size": 0.7, "card": {"size": [0.85, 0.9], "color": [0.2, 0.25, 0.55]}, "place": "kitchen-letter-window", "about": "a navy sticker on the window glass above the counter, right of the middle bar"}
+  },
+  "places": {
+    "kitchen-letter-fridge": {"at": [6.35, 4.08], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"fridge\"; aim cam az about -90"},
+    "kitchen-letter-board": {"at": [2.1, 5.75], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"board\"; aim cam az about -90"},
+    "kitchen-letter-window": {"at": [0.05, 6.03], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"window\"; aim cam az about -90"}
+  },
+  "placeZ": {"kitchen-letter-fridge": 3.55, "kitchen-letter-board": 3.75, "kitchen-letter-window": 4.0},
+  "setfx": ["steam", "toaster-pop", "lights-dim"],
+  "setfxAbout": {
+    "steam": "a blue kettle appears on the stove ring and breathes white steam puffs from its spout; a mug anyone holds in the shot steams too (the steam fx in a shot's \"fx\" is the hero-hand particle stream, this is the set's own)",
+    "toaster-pop": "the toaster's lever is down, two slices of toast jump up at 40% of the shot and settle sticking out",
+    "lights-dim": "the room light sinks to about 35% over the first 40% of the shot (power cut, bedtime, a spooky beat); faces stay readable"
+  }
+}

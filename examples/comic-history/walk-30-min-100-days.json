@@ -1,0 +1,290 @@
+{
+  "name": "walk-30-min-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of a 30-Minute Brisk Walk",
+  "publish": {
+    "title": "100 Days of a 30-Minute Brisk Walk",
+    "description": "What a 30-minute brisk walk every day for 100 days could look like (3,000 minutes, about 50 hours), shown as 3D close-ups of the blood vessels, heart and leg muscles on day 1 and day 100: tight vessels and a fast small heartbeat easing into wider flow, slower fuller beats and leg fibres that fire together instead of tiring fast. A 2023 meta-analysis of 196 studies covering 94 cohorts and more than 30 million adults (Garcia et al., British Journal of Sports Medicine) linked 75 minutes a week of moderate activity, about 11 minutes a day, to a 23% lower risk of early death. These are links across studies, not a promise for one person, the studies used different amounts and speeds of walking from a 30-minute brisk walk, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a heart condition or joint problems. Frames show the before and after side by side.\n\nSources: Garcia et al., British Journal of Sports Medicine, online February 2023.",
+    "tags": [
+      "100 days",
+      "walking",
+      "brisk walk",
+      "steps",
+      "habit",
+      "challenge",
+      "health",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "WHICH HALF?",
+        "at": 0.42,
+        "clean": true
+      },
+      {
+        "text": "HEART EASES",
+        "at": 11.67,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 18.23,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "brisk walk heart vessels muscles",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "30-minute brisk walk every day",
+    "days": 100,
+    "session": 1800,
+    "sound": "clock",
+    "format": "versus",
+    "walker": "3d",
+    "kind": "walk",
+    "accent": "gold",
+    "shots": [
+      {
+        "text": "WHICH HALF / IS 100?",
+        "tone": "neutral",
+        "day": 1,
+        "scene": "split",
+        "cam": "pull",
+        "zoom": 1.25,
+        "see": "Split screen one camera angle: day-1 walker grey and slow on the left, day-100 walker warm and strong at sunset on the right, asking which half is day 100."
+      },
+      {
+        "text": "30 MIN / WALK.",
+        "tone": "neutral",
+        "day": 1,
+        "scene": "street",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.55
+        ],
+        "see": "Day-1 walker slumped on a grey street, shoulders down, camera diving fast toward the legs."
+      },
+      {
+        "text": "VESSELS / TIGHT.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 0.1,
+        "label": "BLOOD VESSEL · DAY 1",
+        "how": "TIGHT VESSELS, SLOW FLOW",
+        "path": "spiral",
+        "orbit": 35,
+        "push": 0.12,
+        "see": "Day-1 blood vessel in gold light, narrowed and stiff with slow flow, camera spiralling around the vessel."
+      },
+      {
+        "text": "30 MIN. / FLIES BY.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "street",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-100 walker striding upright and easy on a warm bright street, camera panning left with the stride."
+      },
+      {
+        "text": "HEART / RACES.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "heart",
+        "state": 0.1,
+        "label": "HEART · DAY 1",
+        "how": "FAST, SMALL BEATS",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Day-1 heart in gold light beating fast with small quick squeezes, camera sliding past the heart."
+      },
+      {
+        "text": "COLD. / RAIN. WIND.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "street",
+        "mood": "tired",
+        "cam": "tilt-down",
+        "see": "Day-1 walker hunched on a cold grey street, camera tilting down toward the pavement."
+      },
+      {
+        "text": "LEGS / HEAVY.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 0.15,
+        "label": "LEG MUSCLE · DAY 1",
+        "how": "FIBRES TIRE FAST",
+        "path": "crane",
+        "push": 0.12,
+        "see": "Day-1 leg muscle fibres in gold light, dim and tiring quickly, camera rising from below."
+      },
+      {
+        "text": "STEPS / FEEL LIGHT.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "street",
+        "mood": "strong",
+        "cam": "pan-right",
+        "see": "Day-100 walker moving lightly through a sunlit street, arms swinging, camera panning right."
+      },
+      {
+        "text": "DAY 30",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, white flash on the cut."
+      },
+      {
+        "text": "SORE. / ALMOST QUIT.",
+        "tone": "pain",
+        "scene": "street",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-30 walker stopping on a cold street, tired and ready to quit, camera pushing in."
+      },
+      {
+        "text": "VESSELS / RELAX.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 0.35,
+        "label": "BLOOD VESSEL · DAY 30",
+        "how": "VESSELS OPEN UP",
+        "path": "orbit",
+        "orbit": 25,
+        "push": 0.12,
+        "see": "Day-30 blood vessel opening wider with steady flow in gold light, camera circling the vessel."
+      },
+      {
+        "text": "LEGS / LIKE LEAD.",
+        "tone": "pain",
+        "scene": "street",
+        "sky": "night",
+        "rain": true,
+        "mood": "tired",
+        "cam": "pan-left",
+        "see": "Day-30 walker dragging heavy legs down a rainy night street, camera panning left."
+      },
+      {
+        "text": "HEART / EASES UP.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "body3d",
+        "set": "heart",
+        "state": 1,
+        "change": [
+          "heart"
+        ],
+        "label": "HEART · DAY 100",
+        "how": "SLOWER, FULLER BEATS",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0.12,
+        "see": "Day-100 heart beating slow and full in bright gold light, more blood up the aorta each beat, camera circling."
+      },
+      {
+        "text": "THREE THOUSAND / MINUTES.",
+        "tone": "reward",
+        "scene": "street",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pull",
+        "hud": {
+          "total": [
+            0,
+            3000
+          ],
+          "unit": "MIN"
+        },
+        "see": "Day-100 walker on a warm street, the clock turning into a total of 3,000 minutes."
+      },
+      {
+        "text": "DAY 100",
+        "tone": "neutral",
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with all one hundred days crossed off in red, gold glow on the final box, white flash on the cut."
+      },
+      {
+        "text": "FLOW / EASES.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 1,
+        "change": [
+          "vessel"
+        ],
+        "label": "BLOOD VESSEL · DAY 100",
+        "how": "WIDER, EASIER FLOW",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Day-100 blood vessel wide and smooth in bright gold light, blood cells flowing evenly, camera sliding past."
+      },
+      {
+        "text": "STEPS / STEADIER.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 1,
+        "change": [
+          "muscle-endurance"
+        ],
+        "label": "LEG MUSCLE · DAY 100",
+        "how": "MORE FIBRES FIRE TOGETHER",
+        "path": "top",
+        "push": 0.12,
+        "see": "Day-100 leg muscle fibres glowing gold with steady signals across every fibre, camera looking down."
+      },
+      {
+        "text": "STILL / WALKING.",
+        "tone": "reward",
+        "scene": "street",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-100 walker moving through the warm evening street, shoulders relaxed, camera panning left."
+      },
+      {
+        "text": "SAME ROUTE. / LIGHTER FEET.",
+        "tone": "reward",
+        "scene": "street",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-right",
+        "see": "Day-100 walker on the same sunny route, light steps and upright posture, camera panning right."
+      },
+      {
+        "text": "SAME BODY. / EASIER WALK.",
+        "tone": "reward",
+        "scene": "split",
+        "change": [
+          "vessel",
+          "heart",
+          "muscle-endurance"
+        ],
+        "cam": "pull",
+        "zoom": 1.2,
+        "see": "Split screen one camera angle: day-1 walker grey and tired on the left, day-100 walker warm and strong on the right, same body."
+      }
+    ],
+    "seconds": 18.75
+  }
+}

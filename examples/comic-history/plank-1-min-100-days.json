@@ -1,0 +1,329 @@
+{
+  "name": "plank-1-min-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of a 1-Minute Plank",
+  "publish": {
+    "title": "100 Days of a 1-Minute Plank",
+    "description": "What a 1-minute plank every day for 100 days could look like, shown as 3D close-ups of the core muscles and bone on day 1 and day 100: the trunk muscles holding still, more fibres firing together during each hold, a longer and steadier hold, and load signals telling bone to rebuild. A 2019 trial of 21 college athletes (Hung et al., PLOS ONE) found 8 weeks of core training, 3 sessions a week, raised plank-test endurance from about 194 to 242 seconds and improved static balance; a 2023 network meta-analysis of 270 randomised trials and 15,827 people (Edwards et al., British Journal of Sports Medicine) linked isometric exercise training to an 8.24 mmHg drop in resting systolic blood pressure, about 84% more than the 4.49 mmHg linked to aerobic training. Those trials used structured isometric sessions (often 4 x 2-minute wall squats, 3 times a week) and multi-exercise core programmes, not a single 1-minute plank a day, so this is what 100 days could look like, not a promise. Isometric holds raise blood pressure while you hold them; the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have high blood pressure, a heart condition, or back pain. Frames show the before and after side by side.\n\nSources: BJSM blog, 'What's the best exercise training to reduce blood pressure?', September 2023; Hung et al., PLOS ONE, March 2019.",
+    "tags": [
+      "100 days",
+      "plank",
+      "core",
+      "isometric exercise",
+      "habit",
+      "challenge",
+      "health",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "USELESS HOLD?",
+        "at": 0.7,
+        "clean": true
+      },
+      {
+        "text": "STEADIER HOLD",
+        "at": 19.7,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 21.52,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "plank core endurance",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "1-minute plank every day",
+    "kind": "strength",
+    "days": 100,
+    "session": 60,
+    "sound": "clock",
+    "format": "myth",
+    "walker": "3d",
+    "accent": "magenta",
+    "shots": [
+      {
+        "text": "1 MIN PLANK. / USELESS?",
+        "tone": "neutral",
+        "day": 1,
+        "scene": "plank",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "push",
+        "beats": 3,
+        "see": "Day-1 character on a mat in a shaky plank, core trembling, camera pushing in as the words ask if a one-minute plank is useless.",
+        "zoom": 1.7
+      },
+      {
+        "text": "FOR 100 DAYS.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "plank",
+        "sky": "night",
+        "rain": true,
+        "mood": "tired",
+        "cam": "pan-left",
+        "see": "Day-1 character holding a shaky plank in night rain, elbows slipping, the timer counting down, the text promising one hundred days."
+      },
+      {
+        "text": "CORE / GIVES OUT.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "plank",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.5
+        ],
+        "see": "Day-1 character shaking in a low plank on a bright mat, camera diving fast toward the core as the frame turns red at the cut."
+      },
+      {
+        "text": "TEN SECONDS. / SHAKING.",
+        "tone": "pain",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 0,
+        "label": "CORE MUSCLE · DAY 1",
+        "how": "TRUNK MUSCLES HOLD STILL",
+        "path": "spiral",
+        "orbit": 35,
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Inside day-1 core muscle fibres in magenta light, dim and flickering unevenly, camera spiralling around the bundle while the hold already shakes."
+      },
+      {
+        "text": "DAY 3",
+        "scene": "calendar",
+        "flash": true,
+        "day": 3,
+        "cam": "still",
+        "see": "Calendar card with day 3 marked by a gold box and the first days crossed off in red, a white flash on the cut."
+      },
+      {
+        "text": "EVERYTHING / ACHES.",
+        "tone": "pain",
+        "scene": "plank",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "tilt-down",
+        "see": "Day-3 character stiff and sore in a shaky plank on a mat, camera tilting down toward the wobbling legs."
+      },
+      {
+        "text": "ONE MINUTE / A DAY.",
+        "tone": "neutral",
+        "scene": "plank",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pull",
+        "see": "Day-3 character holding a steadier plank on a mat, timer ticking, camera slowly pulling back to show the daily minute."
+      },
+      {
+        "text": "DAY 7",
+        "scene": "calendar",
+        "flash": true,
+        "day": 7,
+        "cam": "still",
+        "see": "Calendar card with day 7 marked by a gold box and the first week crossed off in red, a white flash on the cut."
+      },
+      {
+        "text": "FIBRES / LIGHT UP.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 0.3,
+        "label": "CORE MUSCLE · DAY 7",
+        "how": "FIBRES FIRE TOGETHER",
+        "path": "slide",
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-7 core muscle fibres in magenta, brighter and firing in small pulses, camera sliding sideways past the bundle."
+      },
+      {
+        "text": "DAY 14. / FORGOT.",
+        "tone": "pain",
+        "scene": "plank",
+        "sky": "night",
+        "mood": "tired",
+        "cam": "pan-right",
+        "see": "Day-14 character alone on a dark night mat, plank sagging, having skipped the workout, camera panning right across the empty mat."
+      },
+      {
+        "text": "GUILT / CREEPS IN.",
+        "tone": "pain",
+        "scene": "plank",
+        "sky": "night",
+        "mood": "tired",
+        "cam": "tilt-up",
+        "see": "Close view of the day-14 character in a tired shaking plank on the dark mat, elbows down, camera tilting up from the mat."
+      },
+      {
+        "text": "DAY 30",
+        "scene": "calendar",
+        "flash": true,
+        "day": 30,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, a white flash on the cut."
+      },
+      {
+        "text": "BACK HURTS. / QUIT?",
+        "tone": "pain",
+        "scene": "plank",
+        "sky": "day",
+        "rain": true,
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-30 character trembling in a hard plank in the rain, camera pushing in as the words ask whether to quit."
+      },
+      {
+        "text": "MORE FIBRES / JOIN IN.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 0.45,
+        "label": "CORE MUSCLE · DAY 30",
+        "how": "MORE FIBRES JOIN EACH HOLD",
+        "path": "crane",
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-30 core muscle fibres glowing magenta as many more fibres pulse together, camera rising from below in a crane move."
+      },
+      {
+        "text": "BP DROP: / 84% MORE.",
+        "tone": "reward",
+        "scene": "bars",
+        "rise": 84,
+        "title": "BP DROP VS AEROBIC",
+        "names": [
+          "AEROBIC",
+          "ISOMETRIC"
+        ],
+        "source": "LINKED · 270 TRIALS · 15,827 PEOPLE",
+        "cam": "still",
+        "see": "Bar chart titled blood pressure drop versus aerobic exercise, the gold isometric bar ends 84 percent taller, labelled +84 percent."
+      },
+      {
+        "text": "BONES / FEEL THE LOAD.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "bone",
+        "state": 0.2,
+        "label": "BONE · DAY 30",
+        "how": "LOAD TELLS BONE TO REBUILD",
+        "path": "top",
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-30 bone cut-away in magenta light, a faint load signal climbing the inner lattice, camera looking down from above."
+      },
+      {
+        "text": "ONE MINUTE. / ANYWAY.",
+        "tone": "reward",
+        "scene": "plank",
+        "sky": "day",
+        "mood": "steady",
+        "cam": "pull",
+        "see": "Day-30 character back on the mat in a shaky plank, timer running, camera pulling back as the daily minute starts again."
+      },
+      {
+        "text": "DAY 60",
+        "scene": "calendar",
+        "flash": true,
+        "day": 60,
+        "cam": "still",
+        "see": "Calendar card with day 60 marked by a gold box, the page half full of red crosses, a white flash on the cut."
+      },
+      {
+        "text": "ONE MINUTE / FLIES BY.",
+        "tone": "reward",
+        "scene": "plank",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-60 character holding a strong steady plank on a warm mat, shoulders calm, camera panning left across the mat."
+      },
+      {
+        "text": "DAY 100",
+        "scene": "calendar",
+        "flash": true,
+        "day": 100,
+        "cam": "still",
+        "see": "Calendar card with day 100 marked by a glowing gold box and almost all one hundred days crossed off in red, a white flash on the cut."
+      },
+      {
+        "text": "ROCK-STEADY / HOLD.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 1,
+        "change": [
+          "muscle-endurance"
+        ],
+        "label": "CORE MUSCLE · DAY 100",
+        "how": "LONGER, STEADIER HOLD",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-100 core muscle fibres bright magenta, signals running evenly across every fibre, camera circling the bundle."
+      },
+      {
+        "text": "BONE / REBUILDS ITSELF.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "bone",
+        "state": 1,
+        "change": [
+          "bone-loading"
+        ],
+        "label": "BONE · DAY 100",
+        "how": "EACH HOLD LOADS BONE",
+        "push": -0.15,
+        "zoom": 1,
+        "see": "Day-100 bone cut-away glowing magenta, a bright load signal climbs the lattice on each hold, camera pulling back slightly."
+      },
+      {
+        "text": "SAME BODY. / STEADIER.",
+        "tone": "reward",
+        "scene": "split",
+        "hud": {
+          "total": [
+            0,
+            100
+          ],
+          "unit": "MIN"
+        },
+        "cam": "pull",
+        "see": "Split screen one camera angle: day-1 character grey and shaking in a plank on the left, day-100 character warm and steady in a plank on the right, same body.",
+        "action": "plank"
+      },
+      {
+        "text": "PLANK. / WORTH IT.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 1,
+        "change": [
+          "muscle-endurance"
+        ],
+        "label": "CORE MUSCLE · DAY 100",
+        "how": "LONGER, STEADIER HOLD",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0,
+        "zoom": 1,
+        "see": "Back inside the day-100 core muscle, bright magenta pulses steady across the fibres, camera circling the opposite way to close the myth."
+      }
+    ]
+  }
+}

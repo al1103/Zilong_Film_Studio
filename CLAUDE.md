@@ -7,6 +7,12 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
 
 - **Trả lời bằng tiếng Việt**, ngắn gọn, thực tế.
 - **Làm xong thì tự push và tự merge**, không cần hỏi lại.
+- **Tự quyết, tự duyệt, tự dựng (chủ repo 18/12: "tự suy nghĩ cái nào hơn thay vì hỏi tôi", "tự duyệt chọn phương án
+  tốt nhất trong đống và render không cần sự can thiệp của tôi"):** agent tự chọn hướng kể, nhân vật, phương án, cách
+  sửa; duyệt qua `video-reviewer` + `video-approver`; dựng bản đầy đủ (kể cả 3D lâu) và merge vào main khi CI và
+  approver qua, không hỏi chủ repo. Quá 3 vòng TỪ CHỐI thì đạo diễn tự chọn cách sửa tốt nhất và đi tiếp
+  (`studio.afterMaxRounds: "director"`), không hạ ngưỡng chấm. **Vẫn hỏi chủ repo chỉ khi:** tải lên YouTube, việc tốn
+  tiền (kể cả chạy GitHub Actions khi chưa bảo), đổi tài khoản hay bảo mật, xoá không lấy lại được.
 - **Mọi quy tắc, cài đặt và quyết định mới thì tự lưu vào git ngay** (chủ repo 18/12: "lưu hết vào git sau không cần
   nhắc lại"): ghi vào file này hoặc tài liệu liên quan, config vào `opuscraft.config.json`, rồi push và merge
   trong cùng lượt làm, không chờ được nhắc. Video vẫn không bao giờ lên git.
@@ -25,6 +31,8 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   **Ngoại lệ kênh lịch sử (chủ repo 18/12, chọn "2D phẳng"):** nhân vật lịch sử được tự vẽ bằng code,
   kiểu 2D phẳng khớp bản đồ màu phẳng (`tools/comic-history/flatcast.py`, `comic.characters: "flat"`,
   mặc định trong `opuscraft.config.json`). Tờ nhân vật chủ repo tự vẽ (`PUPPET_SHEETS`) vẫn được ưu tiên.
+  **Từ 18/12 (tự dựng không chờ):** không dừng chờ ảnh. Agent chọn tờ nhân vật có sẵn hoặc nhân vật vẽ bằng code
+  (flatcast, walker, khối R6) cho bản giao, và để `prompts.json` trong thư mục dự án để chủ repo thay khi muốn.
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
 - **Nhân vật lịch sử đúng người, đúng thời (chủ repo 18/12: "vẽ nhân vật đẹp hơn ... dính liền với thực tế
   trong câu truyện"):** mỗi phe mặc đồ của thời và nơi trong câu chuyện, chọn trong `puppet.flat`:
@@ -63,7 +71,7 @@ dặn để không phải nhắc lại. Chi tiết kỹ thuật nằm ở các t
   báo 3 dòng sau mỗi cổng. Phiên chính là đạo diễn: mở sổ `node tools/studio.mjs intake <thư mục> --genre|--brief`,
   gọi agent `studio-a0-facts` … `studio-a10-qc` bằng công cụ Agent (A0 và A1 song song), ghi cổng bằng
   `tools/studio.mjs gate`. Cổng A8 và A10 dùng `video-reviewer` + `video-approver`. Không agent nào sửa bài của
-  agent khác; trượt thì trả về đúng agent, quá 3 vòng thì hỏi chủ repo. Hồ sơ thể loại và chiều 2D/3D:
+  agent khác; trượt thì trả về đúng agent, quá 3 vòng thì đạo diễn tự chọn cách sửa tốt nhất và đi tiếp. Hồ sơ thể loại và chiều 2D/3D:
   `shotcraft/studio-profiles.json`. Chi tiết: [docs/studio-agents.md](docs/studio-agents.md).
 - **Tự quyết, tự duyệt, tự dựng (chủ repo 18/12: "tự suy nghĩ cái nào hơn thay vì hỏi tôi", "tự duyệt chọn phương án
   tốt nhất trong đống và render không cần sự can thiệp của tôi"):** tự chọn phương án tốt hơn (mạch truyện, nhân vật,
@@ -100,9 +108,15 @@ chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, d�
 
 ## Đầu ra mặc định của mỗi video
 
-- Bản **không lời** `<tên>-no-voice.mp4`: chỉ nhạc và hiệu ứng kịch tính, nhạc hạ nhỏ đúng chỗ có
-  lời. Chủ repo **tự thu giọng** theo file `.srt`. Đây là mặc định (`narration.noVoiceCut` trong
-  `opuscraft.config.json`, PR #13); `NO_VOICE=0` để bỏ cho một lần chạy.
+- **File giao (chủ repo 18/12: "video xuất ra gồm 1 bản video không có tiếng chỉ có âm thanh Ambience, Foley, Hard SFX
+  và srt, tôi tự lồng tiếng sau"):** mỗi video giao **một** bản không lời, âm thanh chỉ có ambience (nền nơi chốn),
+  foley (bước chân, giấy, hơi thở, tim) và hard SFX (cú đập, whoosh, riser), **không nhạc**, kèm `.srt`. Chủ repo
+  **tự thu giọng** theo `.srt`. Config: `delivery` trong `opuscraft.config.json` (`audio: ["ambience","foley","sfx"]`,
+  đọc qua `node tools/quality-config.mjs delivery.music`); `make-comic.sh` (bản `<tên>-no-voice.mp4`, `parts.sh`),
+  `make-habit.sh` (`sfx.wav` của `habit.py`) và `make-roblox.sh` (`audio.py --no-music`) đều đọc nó. Nhạc vẫn làm
+  (`comic.music`, `habit.sound`) nhưng chỉ nằm riêng ở `<work>/music-stem.wav` (`delivery.musicStem`), không bao giờ
+  trong file giao. `DELIVER_MUSIC=1` đưa nhạc lại cho một lần chạy; `NO_VOICE=0` bỏ bản không lời của comic-history.
+  Pipeline mới (blocky, blink...) cũng đọc `delivery.music` khi trộn.
 - Nhạc nền chọn bằng `comic.music`: `march` (mặc định, hành khúc vui), `mystery` (trầm, bí ẩn, cho chủ đề tò mò) hoặc `pulse` (nhạc điện tử sáng, cho look kinetic). User chọn làm kiểu nhạc mới bằng code (16/12); đổi nhạc chỉ cần trộn lại âm thanh, không dựng lại hình.
 - **Look `page` là mặc định cho video lịch sử** (18/12, chủ repo chọn "Dùng page mặc định"; `comic.historyLook` trong opuscraft.config.json). Brief lịch sử mới nên có 2 nhân vật cãi nhau bằng `bubble` (1–3 từ, mỗi lúc một bong bóng) và cao trào `stack` khi đất đổi chủ nhiều lần. Muốn look cũ thì ghi `"look": "paper"`.
 - Look `page` (18/12, chủ repo: "thử sử dụng lemo comic-history cho video lịch sử"): giống phim mẫu Lemo, nhân vật to 1,3×, cãi nhau bằng bong bóng thoại (`bubble`), cao trào đất chồng lớp (`stack`). Mẫu: `examples/comic-history/pheasant-island-page.json` (QA 12/12).
@@ -164,9 +178,9 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Agent tự duyệt** (chủ repo 18/12: "có 1 con agent nữa tự duyệt"): subagent `video-approver`
   (`.claude/agents/video-approver.md`) chạy sau `video-reviewer`, tự kiểm lại 7 cổng cứng (10 mục ≥8, không lỗi chặn,
   khung đủ cỡ, không lặp, nguồn, luật máy), ghi `approval.md` DUYỆT/TỪ CHỐI; TỪ CHỐI thì sửa và chạy lại, tối đa 3
-  vòng rồi hỏi chủ repo. Thay chủ repo ở bước duyệt mô tả hình, mạch kể và bản xem trước; `make-habit.sh` đọc
-  `approval.md` qua `tools/approval-check.mjs` (mã băm khớp khung hiện tại). Vẫn là việc của chủ repo: vẽ ảnh mới,
-  tải lên YouTube, việc tốn tiền. Chi tiết: [docs/video-approver.md](docs/video-approver.md).
+  vòng rồi đạo diễn tự chọn cách sửa tốt nhất (18/12). Thay chủ repo ở bước duyệt mô tả hình, mạch kể và bản xem trước;
+  `make-habit.sh` đọc `approval.md` qua `tools/approval-check.mjs` (mã băm khớp khung hiện tại). Vẫn là việc của chủ
+  repo: tải lên YouTube, việc tốn tiền, tài khoản/bảo mật, xoá không lấy lại được. Chi tiết: [docs/video-approver.md](docs/video-approver.md).
 - **Agent review kịch bản** (chủ repo, 16/12): `node tools/review-script.mjs brief.json --fix out.json`
   chấm kịch bản có giữ chân người xem không, chỉ đúng beat và câu yếu, rồi sửa đúng chỗ đó và chấm lại.
   Tự chạy sau `title-to-brief` và trong `make-comic.sh`; báo cáo `.review.md`; tắt bằng `REVIEW=0`.
@@ -219,7 +233,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Nhân vật đi bộ tự vẽ (challenge):** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker`
   khi dựng brief `look: kinetic` có `kinetic.shots`. Xem [docs/challenge.md](docs/challenge.md).
 - **Short habit:** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-habit.sh <brief>`
-  (~1,5 phút cho 21 s). Không có giọng: mp4 có nhạc + tiếng động, .srt là chữ trên màn hình.
+  (~1,5 phút cho 21 s). Không có giọng: mp4 chỉ có ambience, foley, hard SFX (không nhạc, chủ repo 18/12; nhạc ở `music-stem.wav`), .srt là chữ trên màn hình.
   Shot `"scene": "body3d"` là cận cảnh 3D Blender (tim, mạch máu, cơ chân; ngày 1 với ngày 100), xem docs/habit.md.
 - **Mô tả hình trước khi render (17/12, chủ repo):** mỗi shot habit có `"see"` (tả khung hình); `make-habit.sh` render một khung mỗi shot và `tools/review-look.mjs` chấm (code + agent Claude ≥8; không có khoá thì agent `video-approver` ghi `approval.md`, hoặc chủ repo `LOOK_APPROVED=1`) trước bản đầy đủ. Video 100 ngày mặc định 3D (≥3 shot `body3d`), đầu phải gây tò mò, cắt lớp 3D có nhãn bộ phận và so sánh ngày 1/ngày 100, cuối cho thấy cơ thể ngày 100 bằng `"change"` có nguồn (dáng, bước, thở, tim, mạch, sức bền cơ; không chân to). Chi tiết docs/habit.md. Mô tả hình do `video-reviewer` chấm và `video-approver` duyệt trước khi render (18/12), không chờ chủ repo.
 - **Video 100 ngày 3D (17/12, chủ repo "dựng 3d", "tất", "lưu hết quy tắc"):** nhân vật 3D Blender theo bản vẽ
@@ -241,6 +255,13 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   Giấy phép riêng: dùng miễn phí, không được bán, chia sẻ phải dẫn link kênh SyphoDev, nên không chép file của họ vào repo.
   Không dùng cookie `ROBLOSECURITY`, chỉ Open Cloud key từ biến môi trường. Chi tiết và việc từng skill làm:
   [docs/roblox.md](docs/roblox.md).
+- **Kênh "Every Time I BLINK" (18/12, chủ repo "thêm 1 kênh nũa", chọn "3D Blender"):** kênh truyện thiếu nhi tiếng
+  Anh, 16:9, chương 45–90 s, mỗi lần chớp mắt Toby già thêm một tuổi. `bash make-blink.sh examples/blink/blink-ch1.json`
+  (dừng ở sheet.jpg chờ duyệt). Nhân vật, tuổi, chỗ đứng: `shotcraft/blink-bible.json`; bộ kiểm `tools/blink/episode.mjs`;
+  hồ sơ studio `blink`. Chi tiết: [docs/blink.md](docs/blink.md). Giao (chủ repo 18/12): `<tên>-no-voice.mp4` chỉ có
+  ambience + foley + hard SFX, không nhạc, không lời, kèm `<tên>.srt` để chủ repo tự lồng tiếng (`blink.audio` trong
+  opuscraft.config.json; `stems/` có 3 lớp tách riêng). Chương 1 là sinh nhật 9 tuổi (đèn flash, pháo giấy, ước nến),
+  không dùng mạch bữa sáng + bảng luật để khác truyện Nhà Bin; bố áo len cam gỉ, mũ lưỡi trai xanh than, không kính.
 - **Video Roblox 6 s (18/12, chủ repo "làm 1 video 6s bằng roblox"):** `bash make-roblox.sh examples/roblox/last-jump.json`.
   Blender dựng bản xem trước kiểu khối R6 (EEVEE 720p ~10 s/khung, phóng lên 1080×1920), nhạc + SFX bằng code, `.srt`,
   kit, 3 thumbnail; kèm bộ cutscene `.rbxmx` cho Roblox Studio từ cùng spec để quay bản thật. Không logo/tài sản Roblox.

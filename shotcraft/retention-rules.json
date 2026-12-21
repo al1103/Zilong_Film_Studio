@@ -19,12 +19,21 @@
     "captionStartsBy": 0.1
   },
   "beats": {
-    "reveals": [4, 6],
-    "revealSeconds": [7, 25],
+    "reveals": [
+      4,
+      6
+    ],
+    "revealSeconds": [
+      7,
+      25
+    ],
     "maxNumbersPerBeat": 2
   },
   "twist": {
-    "at": [0.6, 0.75]
+    "at": [
+      0.6,
+      0.75
+    ]
   },
   "ending": {
     "question": false,
@@ -40,14 +49,31 @@
     "maxSides": 4,
     "maxNumberCardsPerBeat": 2,
     "focalGapSeconds": 0.5,
-    "bigCards": ["number", "title", "stamp"],
-    "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot"]
+    "bigCards": [
+      "number",
+      "title",
+      "stamp"
+    ],
+    "mapChanges": [
+      "patch",
+      "arrow",
+      "band",
+      "route",
+      "tear",
+      "blot"
+    ]
   },
   "captions": {
-    "wordsPerLine": [2, 4]
+    "wordsPerLine": [
+      2,
+      4
+    ]
   },
   "narration": {
-    "wordsPerMinute": [180, 200],
+    "wordsPerMinute": [
+      180,
+      200
+    ],
     "maxGapSeconds": 3
   },
   "promptRules": [
@@ -67,50 +93,130 @@
     "doc": "docs/references/o-cai-lang-nay-kham-pha.md",
     "premiseMaxWords": 20,
     "closingMaxWords": 12,
-    "beatTags": ["proof", "human"],
+    "beatTags": [
+      "proof",
+      "human"
+    ],
     "required": false
   },
   "explainer": {
     "doc": "docs/explainer.md",
-    "steps": [3, 5],
+    "steps": [
+      3,
+      5
+    ],
     "required": false
   },
   "challenge": {
     "doc": "docs/challenge.md",
-    "milestones": [2, 4],
+    "milestones": [
+      2,
+      4
+    ],
     "required": false
   },
   "habit": {
     "doc": "docs/habit.md",
-    "shots": [18, 30],
+    "shots": [
+      18,
+      30
+    ],
     "maxWords": 4,
     "insideViews": 3,
-    "insideScenes": ["xray", "vessel", "muscle", "brain", "bars", "body3d"],
+    "insideScenes": [
+      "xray",
+      "vessel",
+      "muscle",
+      "brain",
+      "bars",
+      "body3d",
+      "gut"
+    ],
     "required": false
   },
   "arc": {
     "doc": "docs/retention-rules.md",
     "struggle": 2,
     "dipFrom": 0.35,
-    "turnAt": [0.55, 0.78],
+    "turnAt": [
+      0.55,
+      0.78
+    ],
     "insideRun": 3,
-    "characterScenes": ["street", "feet", "split", "route", "retro"],
-    "skipScenes": ["calendar"],
+    "characterScenes": [
+      "street",
+      "feet",
+      "split",
+      "route",
+      "retro",
+      "bike",
+      "swim",
+      "squat",
+      "eat",
+      "plank"
+    ],
+    "skipScenes": [
+      "calendar"
+    ],
     "required": false
   },
   "look": {
     "doc": "docs/habit.md",
-    "seeWords": [4, 30],
-    "changes": ["posture", "stride", "breathing", "heart", "vessel", "muscle-endurance", "leg-strength", "bone-loading", "sleep-depth", "joint-fluid"],
-    "noSource": ["bigger", "bulk", "abs", "six-pack", "slimmer", "weight loss", "lose weight", "fat loss", "muscle size", "grows", "grow"],
+    "seeWords": [
+      4,
+      30
+    ],
+    "changes": [
+      "posture",
+      "stride",
+      "breathing",
+      "heart",
+      "vessel",
+      "muscle-endurance",
+      "leg-strength",
+      "bone-loading",
+      "sleep-depth",
+      "joint-fluid",
+      "gut-health",
+      "blood-sugar"
+    ],
+    "noSource": [
+      "bigger",
+      "bulk",
+      "abs",
+      "six-pack",
+      "slimmer",
+      "weight loss",
+      "lose weight",
+      "fat loss",
+      "muscle size",
+      "grows",
+      "grow"
+    ],
     "body3dFromDays": 100,
     "minBody3d": 3,
-    "lumaBand": [20, 225],
+    "lumaBand": [
+      20,
+      225
+    ],
     "changeDiff": 6,
     "hookShots": 2,
     "revealFrom": 0.5,
     "labelWords": 5,
-    "organWords": ["heart", "vessel", "muscle", "brain", "lung", "knee", "joint", "bone", "tendon"],
+    "organWords": [
+      "heart",
+      "vessel",
+      "muscle",
+      "brain",
+      "lung",
+      "knee",
+      "joint",
+      "bone",
+      "tendon",
+      "gut",
+      "stomach",
+      "intestine"
+    ],
     "dayOne": 0.35,
     "dayLast": 0.8,
     "required": false
@@ -119,13 +225,23 @@
     "compareFrom": 1000
   },
   "length": {
-    "seconds": [43, 65],
-    "styles": ["comic-history", "kinetic", "3d"]
+    "seconds": [
+      43,
+      65
+    ],
+    "styles": [
+      "comic-history",
+      "kinetic",
+      "3d"
+    ]
   },
   "safeZone": {
     "bottom": 0.8,
     "right": 0.88,
-    "rightRail": [0.45, 0.85],
+    "rightRail": [
+      0.45,
+      0.85
+    ],
     "minLabelPx": 30
   },
   "kit": {
@@ -135,7 +251,11 @@
   "series": {
     "maxSameKindInRow": 2,
     "maxSharedWords": 8,
-    "kinds": ["battle", "border", "curiosity"]
+    "kinds": [
+      "battle",
+      "border",
+      "curiosity"
+    ]
   },
   "genres": {
     "default": "history",
@@ -174,21 +294,36 @@
       ],
       "overrides": {
         "beats": {
-          "reveals": [4, 8],
-          "revealSeconds": [7, 40]
+          "reveals": [
+            4,
+            8
+          ],
+          "revealSeconds": [
+            7,
+            40
+          ]
         },
         "twist": {
-          "at": [0.45, 0.85]
+          "at": [
+            0.45,
+            0.85
+          ]
         },
         "ending": {
           "question": false,
           "loop": false
         },
         "narration": {
-          "wordsPerMinute": [150, 200]
+          "wordsPerMinute": [
+            150,
+            200
+          ]
         },
         "length": {
-          "seconds": [43, 180]
+          "seconds": [
+            43,
+            180
+          ]
         },
         "story": {
           "required": true
@@ -216,25 +351,43 @@
           "speechStartsWithinSeconds": 1
         },
         "beats": {
-          "reveals": [8, 80],
-          "revealSeconds": [5, 60]
+          "reveals": [
+            8,
+            80
+          ],
+          "revealSeconds": [
+            5,
+            60
+          ]
         },
         "twist": {
-          "at": [0.5, 0.85]
+          "at": [
+            0.5,
+            0.85
+          ]
         },
         "ending": {
           "question": false,
           "loop": false
         },
         "narration": {
-          "wordsPerMinute": [140, 190]
+          "wordsPerMinute": [
+            140,
+            190
+          ]
         },
         "length": {
-          "seconds": [300, 1500]
+          "seconds": [
+            300,
+            1500
+          ]
         },
         "parts": {
           "length": {
-            "seconds": [120, 900]
+            "seconds": [
+              120,
+              900
+            ]
           }
         },
         "visual": {
@@ -264,16 +417,31 @@
       ],
       "overrides": {
         "beats": {
-          "reveals": [4, 7]
+          "reveals": [
+            4,
+            7
+          ]
         },
         "twist": {
-          "at": [0.55, 0.8]
+          "at": [
+            0.55,
+            0.8
+          ]
         },
         "explainer": {
           "required": true
         },
         "visual": {
-          "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot", "versus", "ring"]
+          "mapChanges": [
+            "patch",
+            "arrow",
+            "band",
+            "route",
+            "tear",
+            "blot",
+            "versus",
+            "ring"
+          ]
         }
       }
     },
@@ -292,10 +460,16 @@
       ],
       "overrides": {
         "beats": {
-          "reveals": [4, 7]
+          "reveals": [
+            4,
+            7
+          ]
         },
         "length": {
-          "seconds": [30, 60]
+          "seconds": [
+            30,
+            60
+          ]
         },
         "challenge": {
           "required": true
@@ -304,7 +478,18 @@
           "required": true
         },
         "visual": {
-          "mapChanges": ["patch", "arrow", "band", "route", "tear", "blot", "versus", "ring", "calendar", "curve"]
+          "mapChanges": [
+            "patch",
+            "arrow",
+            "band",
+            "route",
+            "tear",
+            "blot",
+            "versus",
+            "ring",
+            "calendar",
+            "curve"
+          ]
         }
       }
     },
@@ -321,8 +506,13 @@
       ],
       "overrides": {
         "length": {
-          "seconds": [15, 25],
-          "styles": ["habit"]
+          "seconds": [
+            15,
+            25
+          ],
+          "styles": [
+            "habit"
+          ]
         },
         "habit": {
           "required": true
@@ -337,26 +527,63 @@
     }
   },
   "precedence": {
-    "history": ["facts", "phone", "pacing", "story"],
-    "story": ["phone", "story", "pacing"],
-    "longform": ["facts", "pacing", "story"],
-    "explainer": ["facts", "phone", "pacing", "story"],
-    "challenge": ["facts", "phone", "pacing", "story"],
-    "habit": ["facts", "phone", "pacing", "story"]
+    "history": [
+      "facts",
+      "phone",
+      "pacing",
+      "story"
+    ],
+    "story": [
+      "phone",
+      "story",
+      "pacing"
+    ],
+    "longform": [
+      "facts",
+      "pacing",
+      "story"
+    ],
+    "explainer": [
+      "facts",
+      "phone",
+      "pacing",
+      "story"
+    ],
+    "challenge": [
+      "facts",
+      "phone",
+      "pacing",
+      "story"
+    ],
+    "habit": [
+      "facts",
+      "phone",
+      "pacing",
+      "story"
+    ]
   },
   "formats": {
     "doc": "docs/longform.md",
     "short": {
-      "size": [1080, 1920],
+      "size": [
+        1080,
+        1920
+      ],
       "fps": 30
     },
     "long": {
-      "size": [1920, 1080],
+      "size": [
+        1920,
+        1080
+      ],
       "fps": 30,
       "safeZone": {
         "bottom": 0.9,
         "right": 0.97,
-        "rightRail": [1.0, 1.0],
+        "rightRail": [
+          1,
+          1
+        ],
         "minLabelPx": 26
       }
     }
@@ -364,14 +591,28 @@
   "stage": {
     "doc": "docs/retention-rules.md (Sân khấu lịch sử: bớt bản đồ, chủ repo 18/12)",
     "why": "Owner, Dec 18: \"mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem\". A history Short uses the map as a short anchor and spends most of its time in drawn places (a wall, ships, a camp), on one person living the consequence, and on close-up objects.",
-    "genres": ["history"],
+    "genres": [
+      "history"
+    ],
     "maxMapShare": 0.4,
     "minSceneBeats": 3,
     "minCloseUps": 2,
-    "closeUps": ["prop", "counter"],
+    "closeUps": [
+      "prop",
+      "counter"
+    ],
     "maxCutSeconds": 4,
     "wordsPerMinute": 185,
-    "ideas": ["a drawn set off the map: wall, ships, camp, harbour chain", "one person living the consequence, close", "a prop shot: letter, coin, cannonball, calendar, clock", "a reaction face", "then | now split screen", "a scale comparison with an everyday object", "a ticking counter or clock", "a sound cue on every new thing"]
+    "ideas": [
+      "a drawn set off the map: wall, ships, camp, harbour chain",
+      "one person living the consequence, close",
+      "a prop shot: letter, coin, cannonball, calendar, clock",
+      "a reaction face",
+      "then | now split screen",
+      "a scale comparison with an everyday object",
+      "a ticking counter or clock",
+      "a sound cue on every new thing"
+    ]
   },
   "scenes": {
     "doc": "docs/longform.md (T1-T8)",
@@ -385,7 +626,11 @@
       "T7": "title card: a big banner that pops in and settles",
       "T8": "epilogue montage: fast cuts; real media only when the user supplies licensed files, otherwise drawn"
     },
-    "required": ["T2", "T3", "T7"],
+    "required": [
+      "T2",
+      "T3",
+      "T7"
+    ],
     "realMedia": "T8"
   }
 }

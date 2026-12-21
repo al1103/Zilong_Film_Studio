@@ -34,7 +34,9 @@ import math
 import os
 import random
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+
+import actions as ACT
 
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 _FONTS = {}
@@ -734,6 +736,40 @@ class Scenes:
 
     # ---------------------------------------------------------- split
     def split(self, out, t, lt, p):
+        action = p.get('action')
+        if action:
+            left = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+            pl = dict(p)
+            pl.update(mood='tired', sky_f=0.0, x_center=0.25)
+            ACT.DRAW[action](self, left, t, lt, pl)
+            right = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+            pr = dict(p)
+            pr.update(mood='strong', sky_f=1.0, x_center=0.73)
+            ACT.DRAW[action](self, right, t, lt, pr)
+            g = ImageOps.grayscale(left.convert('RGB')).convert('RGBA')
+            left = Image.blend(left, g, 0.85)
+            left = ImageEnhance.Brightness(left).enhance(0.96)
+            left.alpha_composite(Image.new('RGBA', (W, H), (26, 52, 108, 22)))
+            right = ImageEnhance.Color(right).enhance(1.25)
+            right = ImageEnhance.Brightness(right).enhance(1.07)
+            u = ease(lt / 0.35)
+            cut = int(W * (0.5 + 0.5 * (1 - u)))
+            out.alpha_composite(left)
+            mask = Image.new('L', (W, H), 0)
+            md = ImageDraw.Draw(mask)
+            pts = [(cut + (22 if k % 2 else -22), H * k / 20) for k in range(21)]
+            md.polygon([(W, 0)] + pts + [(W, H)], fill=255)
+            right.putalpha(mask)
+            out.alpha_composite(right)
+            d = ImageDraw.Draw(out)
+            d.line(pts, fill=(255, 255, 255), width=10, joint='curve')
+            f = font('Inter-Black.otf', 44)
+            for text, cx, col in (('BEFORE · DAY 1', 0.25 * W, (150, 205, 255)), ('AFTER · DAY 100', 0.74 * W, GOLD)):
+                tw = text_w(text, f)
+                cy = 0.73 * H
+                d.rounded_rectangle((cx - tw / 2 - 26, cy - 50, cx + tw / 2 + 26, cy + 50), 24, fill=INK, outline=col, width=6)
+                d.text((cx, cy), text, font=f, fill=col, anchor='mm')
+            return {}
         left = Image.new('RGBA', (W, H), (0, 0, 0, 255))
         gname = p.get('gait', 'walk')
         prog = 'sky_f' in p                       # sky by progress: day-1 morning against the day-100 sunset
@@ -743,7 +779,11 @@ class Scenes:
         self.street(right, t, lt, {'mood': 'strong', 'sky_f': 1.0, 'gait': gname} if prog
                     else {'mood': 'strong', 'sky': 'dusk', 'gait': gname}, walker_x=0.73 * W, hf=0.30 * H)
         g = ImageOps.grayscale(left.convert('RGB')).convert('RGBA')
-        left = Image.blend(left, g, 0.55)
+        left = Image.blend(left, g, 0.85)
+        left = ImageEnhance.Brightness(left).enhance(0.96)
+        left.alpha_composite(Image.new('RGBA', (W, H), (26, 52, 108, 22)))
+        right = ImageEnhance.Color(right).enhance(1.25)
+        right = ImageEnhance.Brightness(right).enhance(1.07)
         u = ease(lt / 0.35)
         cut = int(W * (0.5 + 0.5 * (1 - u)))
         out.alpha_composite(left)
@@ -755,13 +795,29 @@ class Scenes:
         out.alpha_composite(right)
         d = ImageDraw.Draw(out)
         d.line(pts, fill=(255, 255, 255), width=10, joint='curve')
-        f = font('Inter-Black.otf', 64)
-        for text, cx, col in (('DAY 1', 0.25 * W, (200, 200, 210)), ('DAY 100', 0.73 * W, GOLD)):
+        f = font('Inter-Black.otf', 44)
+        for text, cx, col in (('BEFORE · DAY 1', 0.25 * W, (150, 205, 255)), ('AFTER · DAY 100', 0.74 * W, GOLD)):
             tw = text_w(text, f)
             cy = 0.73 * H  # under the feet, clear of a two-line caption
             d.rounded_rectangle((cx - tw / 2 - 26, cy - 50, cx + tw / 2 + 26, cy + 50), 24, fill=INK, outline=col, width=6)
             d.text((cx, cy), text, font=f, fill=col, anchor='mm')
         return {}
+
+    # ------------------------------------------- the habit-action scenes
+    def bike(self, out, t, lt, p):
+        return ACT.draw_bike(self, out, t, lt, p)
+
+    def swim(self, out, t, lt, p):
+        return ACT.draw_swim(self, out, t, lt, p)
+
+    def squat(self, out, t, lt, p):
+        return ACT.draw_squat(self, out, t, lt, p)
+
+    def eat(self, out, t, lt, p):
+        return ACT.draw_eat(self, out, t, lt, p)
+
+    def plank(self, out, t, lt, p):
+        return ACT.draw_plank(self, out, t, lt, p)
 
     def draw(self, out, scene, t, lt, p):
         fn = getattr(self, scene, None)

@@ -1,0 +1,312 @@
+{
+  "name": "oats-breakfast-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of Oatmeal for Breakfast",
+  "publish": {
+    "title": "100 Days of Oatmeal for Breakfast",
+    "description": "What one bowl of oats at breakfast every day for 100 days (100 bowls in all) could look like, shown as 3D close-ups of the gut and blood vessels on day 1 and day 100: at the kitchen table the character eats a plain bowl on day 1 and a warm bowl of oats by day 100; inside, the soluble fibre in oats moves through the gut, feeds gut bacteria and slows how fast sugar enters the blood. Reviews of dietary fibre research describe how fermentable fibres resist digestion, are broken down by gut bacteria into short-chain fatty acids that support the gut lining and shift the gut flora, and how soluble fibres such as oat beta-glucan thicken in the gut and slow nutrient absorption (Metabolism 2012; Nutrients 2010). The exact fibre in one bowl depends on the oats and the portion, these are illustrations, there is no promise of a health result or a body change, and this video is not medical advice. Ask a doctor if you have a digestive condition or a special diet. Frames show the before and after side by side.\n\nSources: The health benefits of dietary fiber (Metabolism, 2012); Effects of Dietary Fiber and Its Components on Metabolic Health (Nutrients, 2010).",
+    "tags": [
+      "100 days",
+      "eating",
+      "oats",
+      "oatmeal",
+      "breakfast",
+      "fibre",
+      "gut health",
+      "habit",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "BOWL MUSH?",
+        "at": 2.46,
+        "clean": true
+      },
+      {
+        "text": "FED BETTER",
+        "at": 17.46,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 17.46,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "oats breakfast gut fibre blood sugar",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "one bowl of oats at breakfast every day",
+    "days": 100,
+    "session": 60,
+    "sound": "tribal",
+    "format": "checkpoints",
+    "walker": "3d",
+    "kind": "eat",
+    "accent": "peach",
+    "shots": [
+      {
+        "text": "EAT OATS / AT BREAKFAST?",
+        "tone": "neutral",
+        "day": 1,
+        "scene": "eat",
+        "mood": "tired",
+        "cam": "push",
+        "beats": 3,
+        "see": "Day-1 character at the kitchen table with a plain bowl of oats, camera pushing in as the words ask about eating oats at breakfast.",
+        "zoom": 1.35
+      },
+      {
+        "text": "FOR 100 DAYS.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "eat",
+        "mood": "tired",
+        "cam": "pan-left",
+        "see": "Day-1 character slumped over a plain bowl of oats at the table, the text promising one hundred days."
+      },
+      {
+        "text": "BOWL / MUSH?",
+        "tone": "pain",
+        "day": 1,
+        "scene": "eat",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.5
+        ],
+        "see": "Close view of the day-1 character stirring a plain bowl of oats, camera diving toward the belly as the frame turns red."
+      },
+      {
+        "text": "EMPTY / FUEL.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0,
+        "label": "GUT · DAY 1",
+        "how": "LOW FIBRE, FAST SUGAR",
+        "path": "spiral",
+        "orbit": 35,
+        "push": 0.12,
+        "see": "Day-1 gut dim and slow, food bits sparse and sluggish, a few bacteria, camera spiralling around the gut."
+      },
+      {
+        "text": "SUGAR / RUSH.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 0,
+        "label": "BLOOD VESSEL · DAY 1",
+        "how": "SUGAR ENTERS FAST",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Day-1 blood vessel narrow, blood cells jostling fast, sugar rushing into the blood, camera sliding past the vessel."
+      },
+      {
+        "text": "DAY 3",
+        "tone": "neutral",
+        "day": 3,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 3 marked by a gold box and the first days crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "FIBRE / ARRIVES.",
+        "tone": "mechanism",
+        "day": 3,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.2,
+        "label": "GUT · DAY 3",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Day-3 gut in warm peach light, fibre bits moving slowly through the coils, a few bacteria starting to glow, camera sliding past."
+      },
+      {
+        "text": "CHEW / SLOWER.",
+        "tone": "neutral",
+        "day": 3,
+        "scene": "eat",
+        "mood": "steady",
+        "cam": "tilt-down",
+        "see": "Day-3 character at the kitchen table with a warm bowl of oats, eating slowly, camera tilting down toward the bowl."
+      },
+      {
+        "text": "DAY 7",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 7 marked by a gold box and the first week crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "FOOD / SLOWS DOWN.",
+        "tone": "mechanism",
+        "day": 7,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.3,
+        "label": "GUT · DAY 7",
+        "how": "FOOD MOVES SLOWER",
+        "path": "crane",
+        "push": 0.12,
+        "see": "Day-7 gut in warm peach light, food moving steadily and slowly through the coils, camera rising from below."
+      },
+      {
+        "text": "WARM / BOWL.",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "eat",
+        "mood": "steady",
+        "cam": "pan-right",
+        "see": "Day-7 character eating a warm bowl of oats at the kitchen table, steam rising, camera panning right."
+      },
+      {
+        "text": "DAY 30",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, white flash on the cut."
+      },
+      {
+        "text": "GUT / WAKES UP.",
+        "tone": "mechanism",
+        "day": 30,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.35,
+        "label": "GUT · DAY 30",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "top",
+        "push": 0.12,
+        "see": "Day-30 gut in warm peach light, more bacteria glowing along the lower coils, camera looking down."
+      },
+      {
+        "text": "SAME / OATS. AGAIN.",
+        "tone": "pain",
+        "day": 30,
+        "scene": "eat",
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-30 character staring tiredly at the same bowl of oats, pushing it away, camera pushing in."
+      },
+      {
+        "text": "DAY 60",
+        "tone": "neutral",
+        "day": 60,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 60 marked by a gold box, the page half full of red crosses, white flash on the cut."
+      },
+      {
+        "text": "BACTERIA / BLOOM.",
+        "tone": "mechanism",
+        "day": 60,
+        "scene": "body3d",
+        "set": "gut",
+        "state": 0.6,
+        "label": "GUT · DAY 60",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0.12,
+        "see": "Day-60 gut glowing peach, bacteria sparkling across the coils, food moving smoothly, camera circling the gut."
+      },
+      {
+        "text": "SECONDS / PLEASE.",
+        "tone": "reward",
+        "day": 60,
+        "scene": "eat",
+        "mood": "steady",
+        "cam": "pull",
+        "see": "Day-60 character eating the warm bowl of oats with a smile, empty bowl beside, camera pulling back from the warm table."
+      },
+      {
+        "text": "DAY 100",
+        "tone": "neutral",
+        "day": 100,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with all one hundred days crossed off in red, gold glow on the final box, white flash on the cut."
+      },
+      {
+        "text": "GUT / IN BALANCE.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "gut",
+        "state": 1,
+        "change": [
+          "gut-health"
+        ],
+        "label": "GUT · DAY 100",
+        "how": "FIBRE FEEDS GUT BACTERIA",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.12,
+        "see": "Day-100 gut glowing peach, bacteria sparkling across the coils, food moving smoothly, camera circling the gut."
+      },
+      {
+        "text": "SUGAR / STEADIER.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "vessel",
+        "state": 1,
+        "change": [
+          "blood-sugar"
+        ],
+        "label": "BLOOD VESSEL · DAY 100",
+        "how": "SUGAR ENTERS SLOWER",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0.12,
+        "see": "Day-100 blood vessel wide and smooth, sugar and cells flowing evenly, camera circling the vessel."
+      },
+      {
+        "text": "SAME BODY. / FED BETTER.",
+        "tone": "reward",
+        "scene": "split",
+        "action": "eat",
+        "change": [
+          "gut-health",
+          "blood-sugar"
+        ],
+        "cam": "pull",
+        "zoom": 1.2,
+        "hud": {
+          "total": [
+            0,
+            100
+          ],
+          "unit": "BOWLS"
+        },
+        "see": "Split screen one camera angle: day-1 character grey eating a plain bowl on the left, day-100 character warm eating a warm bowl of oats on the right."
+      },
+      {
+        "text": "OATS. / WORTH IT.",
+        "tone": "reward",
+        "scene": "eat",
+        "mood": "strong",
+        "cam": "push",
+        "see": "Day-100 character smiling at the kitchen table with a warm empty bowl, warm evening light, camera pushing in on the final statement."
+      }
+    ],
+    "seconds": 18.75
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "name": "swimming-10-min-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of a 10-Minute Swim",
+  "publish": {
+    "title": "100 Days of a 10-Minute Swim",
+    "description": "What a 10-minute swim every day for 100 days could look like (1,000 minutes in all), shown as 3D close-ups of the lungs, heart and working back muscles on day 1 and day 100: quick shallow breaths becoming slower and deeper, a fast small heartbeat becoming slower and fuller, and more muscle fibres firing together during each pull. A 2024 systematic review and meta-analysis of recreational sports (Oja et al., Sports Medicine - Open; 136 papers from 76 studies among 2.6 million adults) linked swimming to a 24% lower risk of death from any cause (HR 0.76, 95% CI 0.63 to 0.92) and to better body composition and blood lipids. These are links seen across studies, not a promise for one person, the studies used different amounts of swimming from a 10-minute daily swim, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a heart or lung condition. Frames show the before and after side by side.\n\nSources: Oja et al., Sports Medicine - Open, April 2024.",
+    "tags": [
+      "100 days",
+      "swimming",
+      "swim",
+      "cardio",
+      "habit",
+      "challenge",
+      "health",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "THIS LUNG?",
+        "at": 0.6,
+        "clean": true
+      },
+      {
+        "text": "EVERY BEAT",
+        "at": 15.84,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 17.6,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "swimming lungs heart back muscle",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "10-minute swim every day",
+    "days": 100,
+    "session": 600,
+    "sound": "strings",
+    "format": "rewind",
+    "walker": "3d",
+    "kind": "swim",
+    "accent": "aqua",
+    "shots": [
+      {
+        "text": "100 DAYS. / THIS LUNG?",
+        "tone": "reward",
+        "day": 100,
+        "beats": 3,
+        "scene": "body3d",
+        "set": "lung",
+        "state": 1,
+        "change": [
+          "breathing"
+        ],
+        "label": "LUNGS · DAY 100",
+        "how": "SLOWER, DEEPER BREATHS",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.12,
+        "see": "Opening on the result: day-100 lungs glowing aqua, slow deep breaths filling every air sac, camera circling the airways.",
+        "bright": 1.08,
+        "lift": 16
+      },
+      {
+        "text": "SWIM 10 MIN / DAILY.",
+        "tone": "neutral",
+        "day": 1,
+        "rewind": true,
+        "scene": "swim",
+        "mood": "tired",
+        "cam": "pull",
+        "see": "Rewind to day 1: the swimmer gassing at the pool edge, tired and tense, the warm colours draining grey."
+      },
+      {
+        "text": "FIRST LENGTH / GASP.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "swim",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.55
+        ],
+        "see": "Day-1 swimmer gasping through the first length in a grey pool, camera diving fast toward the back as the frame turns red."
+      },
+      {
+        "text": "AIR / FEELS THIN.",
+        "tone": "pain",
+        "scene": "body3d",
+        "set": "lung",
+        "state": 0,
+        "label": "LUNGS · DAY 1",
+        "how": "FAST, SHALLOW BREATHS",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Day-1 lungs in grey aqua light, air sacs working fast and shallow, camera sliding past the airway.",
+        "day": 1
+      },
+      {
+        "text": "SUGAR? NO. / OXYGEN.",
+        "tone": "pain",
+        "scene": "swim",
+        "mood": "tired",
+        "cam": "tilt-down",
+        "see": "Day-1 swimmer slapping the water, short of breath, camera tilting down across the lane.",
+        "day": 1
+      },
+      {
+        "text": "HEART / HAMMERS.",
+        "tone": "pain",
+        "scene": "body3d",
+        "set": "heart",
+        "state": 0,
+        "label": "HEART · DAY 1",
+        "how": "FAST, SMALL BEATS",
+        "path": "crane",
+        "push": 0.12,
+        "see": "Day-1 heart in grey aqua light beating fast with small quick squeezes, camera rising from below.",
+        "day": 1
+      },
+      {
+        "text": "DAY 3",
+        "tone": "neutral",
+        "day": 3,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 3 marked by a gold box and the first days crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "ARMS / HEAVY.",
+        "tone": "pain",
+        "scene": "swim",
+        "mood": "tired",
+        "cam": "pan-right",
+        "see": "Day-3 swimmer dragging through the lane, arms heavy, camera panning right across the water.",
+        "day": 3
+      },
+      {
+        "text": "DAY 7",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 7 marked by a gold box and the first week crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "PULL / FROM THE BACK.",
+        "tone": "mechanism",
+        "day": 7,
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 0.25,
+        "label": "BACK MUSCLE · DAY 7",
+        "how": "SIGNALS START TO SPREAD",
+        "path": "spiral",
+        "orbit": 30,
+        "push": 0.12,
+        "see": "Day-7 back muscle fibres in aqua light, pulses starting to run along the bundle, camera spiralling around the fibres."
+      },
+      {
+        "text": "ONE MORE / LENGTH.",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "swim",
+        "mood": "steady",
+        "cam": "pan-left",
+        "see": "Day-30 swimmer moving along a bright pool lane, steady and focused, camera panning left."
+      },
+      {
+        "text": "DAY 30",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, white flash on the cut."
+      },
+      {
+        "text": "BREATHS / LAST LONGER.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "lung",
+        "state": 0.4,
+        "label": "LUNGS · DAY 30",
+        "how": "BREATHS DEEPER, SLOWER",
+        "path": "top",
+        "push": 0.12,
+        "see": "Day-30 lungs in aqua light, breathing deeper and slower, air sacs filling more fully, camera looking down.",
+        "day": 30
+      },
+      {
+        "text": "DAY 60",
+        "tone": "neutral",
+        "day": 60,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 60 marked by a gold box, the page half full of red crosses, white flash on the cut."
+      },
+      {
+        "text": "COLD. TIRED. / QUIT?",
+        "tone": "pain",
+        "scene": "swim",
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-60 swimmer labouring through a cold dark lane, splashing hard, camera pushing in as the text asks about quitting.",
+        "day": 60
+      },
+      {
+        "text": "EASIER / EVERY LENGTH.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "heart",
+        "state": 0.55,
+        "label": "HEART · DAY 60",
+        "how": "MORE BLOOD PER BEAT",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0.12,
+        "see": "Day-60 heart beating slower and fuller in aqua light, more blood pushed per beat, camera circling the heart.",
+        "day": 60
+      },
+      {
+        "text": "WARM POOL. / HOME.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "swim",
+        "mood": "strong",
+        "cam": "pan-right",
+        "see": "Day-100 swimmer gliding smoothly through a warm sunlit pool, calm and relaxed, camera panning right."
+      },
+      {
+        "text": "STRONGER / EVERY BEAT.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "heart",
+        "state": 1,
+        "change": [
+          "heart"
+        ],
+        "label": "HEART · DAY 100",
+        "how": "SLOWER, FULLER BEATS",
+        "path": "crane",
+        "push": 0.12,
+        "see": "Day-100 heart beating slow and strong in bright aqua light, a full slug of blood up the aorta, camera rising from below.",
+        "day": 100
+      },
+      {
+        "text": "SAME SIZE, / MORE GO.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 1,
+        "change": [
+          "muscle-endurance"
+        ],
+        "label": "BACK MUSCLE · DAY 100",
+        "how": "MORE FIBRES FIRE TOGETHER",
+        "path": "top",
+        "push": 0.12,
+        "see": "Day-100 back muscle fibres bright aqua, signals running evenly across every fibre, same size, camera looking down.",
+        "day": 100
+      },
+      {
+        "text": "SAME BODY. / CALMER.",
+        "tone": "reward",
+        "scene": "split",
+        "action": "swim",
+        "change": [
+          "breathing",
+          "heart",
+          "muscle-endurance"
+        ],
+        "cam": "pull",
+        "zoom": 1.2,
+        "hud": {
+          "total": [
+            0,
+            1000
+          ],
+          "unit": "MIN"
+        },
+        "see": "Split screen one camera angle: day-1 swimmer grey and splashing on the left, day-100 swimmer warm and calm on the right, same body.",
+        "day": 100
+      },
+      {
+        "text": "SWIM. / WORTH IT?",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "lung",
+        "state": 1,
+        "change": [
+          "breathing"
+        ],
+        "label": "LUNGS · DAY 100",
+        "how": "SLOWER, DEEPER BREATHS",
+        "path": "orbit",
+        "orbit": -30,
+        "push": 0,
+        "see": "Back inside the day-100 lungs glowing aqua, slow deep breaths steady across the air sacs, camera circling to close the loop question.",
+        "day": 100
+      }
+    ],
+    "seconds": 18.970588235294116
+  }
+}

@@ -1,0 +1,1088 @@
+{
+  "name": "blink-ch11",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 11)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "ONE PHOTO = THREE YEARS?!",
+  "premise": "Dad wants one new family photo with the self-timer, but grown-up Toby keeps blinking before it clicks.",
+  "blink": {
+    "chapter": 11,
+    "chapterTitle": "The family photo",
+    "set": "living",
+    "setfx": "tripod",
+    "start": 35,
+    "letter": {
+      "char": "Y",
+      "place": "photos"
+    },
+    "next": "Operation Don't Blink"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "dad",
+      "text": "How hard is one family *photo*?",
+      "role": "hook",
+      "shots": [
+        {
+          "see": "Mid on the orange sofa: thirty-five-year-old Toby in glasses squeezed in the middle between Mom and Pip with her red balloon, all grinning a bit too hard at a camera we can't see; Dad's voice comes from off screen",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -90,
+            "aimz": 4.6
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "living-sofa-l",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                -0.35,
+                0
+              ]
+            },
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "happy-open"
+            },
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                0.6,
+                0
+              ],
+              "hold": "balloon"
+            }
+          ],
+          "id": "hook",
+          "sfx": [
+            {
+              "kind": "click",
+              "at": 0.6
+            }
+          ]
+        },
+        {
+          "see": "Wide living room: Dad stands at the tripod by the TV, its camera aimed at Mom, Toby and Pip with her red balloon on the sofa, the family photo wall behind them",
+          "cam": {
+            "on": "living-sofa",
+            "size": "wide",
+            "move": "push",
+            "az": -100,
+            "shift": [
+              2.5,
+              -2.0
+            ]
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "living-sofa-l",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                -0.35,
+                0
+              ]
+            },
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "happy-open"
+            },
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                0.6,
+                0
+              ],
+              "hold": "balloon"
+            },
+            {
+              "id": "dad",
+              "at": "living-tripod",
+              "do": "stand",
+              "face": "happy",
+              "yaw": -150
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "open",
+      "who": "toby",
+      "text": "Easy. Just don't *blink*.",
+      "shots": [
+        {
+          "see": "Close on grown-up Toby on the middle seat of the sofa, glasses on, smiling a little too hard, a drop of sweat",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -75
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "sweat"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "try1",
+      "who": "dad",
+      "text": "Timer's on! Ten seconds... *go*!",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Dad jabs the button on the tripod camera with one finger, the red timer light starts to blink",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "push",
+            "az": -120
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "living-tripod",
+              "do": "point",
+              "face": "happy",
+              "yaw": -150
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.3
+            }
+          ]
+        },
+        {
+          "see": "Seen from the side, Dad sprints across the rug from the tripod toward the sofa, arms pumping, the tripod behind him",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "drift",
+            "az": -140
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "living-sofa-r",
+              "do": "run",
+              "face": "happy",
+              "off": [
+                2.9,
+                -0.3
+              ],
+              "yaw": -100,
+              "from": "living-tripod"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.2
+            },
+            {
+              "kind": "step",
+              "at": 0.55
+            },
+            {
+              "kind": "step",
+              "at": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "try1",
+      "who": "mom",
+      "text": "Toby, hold the *balloon*! Smile!",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Mid on the sofa: Toby now holds Pip's red balloon on its string; it floats up behind his head, right under the big clock; Mom and Pip grin beside him, the timer ticking",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -90,
+            "aimz": 5.5
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "living-sofa-l",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                -0.35,
+                0
+              ]
+            },
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "happy-open",
+              "hold": "balloon"
+            },
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                0.6,
+                0
+              ]
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.15,
+              "gain": 0.6
+            },
+            {
+              "kind": "tink",
+              "at": 0.6,
+              "gain": 0.5
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby: the balloon bobs up against the clock right behind his head, POP! He jumps, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "shake",
+            "az": -100,
+            "aimz": 5.4
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "shock",
+              "hold": "balloon"
+            }
+          ],
+          "blink": {
+            "to": 36,
+            "at": 0.4
+          },
+          "setfx": "timer-noflash",
+          "fx": "burst"
+        }
+      ]
+    },
+    {
+      "beat": "try1",
+      "who": "counter",
+      "text": "Age: *thirty-six*.",
+      "story": "proof",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 0
+          }
+        }
+      ]
+    },
+    {
+      "beat": "try1",
+      "who": "toby",
+      "text": "Ugh. Who's cleaning *that* up?",
+      "shots": [
+        {
+          "see": "Low camera: thirty-six-year-old Toby stands up in front of the sofa, squinting and wagging a finger at the balloon mess like a fussy grown-up, his head up by the big clock",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "drift",
+            "az": -65
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "point",
+              "face": "squint",
+              "off": [
+                1.2,
+                -1.4
+              ],
+              "yaw": -60
+            }
+          ],
+          "compare": "clock",
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "try1",
+      "who": "dad",
+      "text": "Eyes closed! Try *two*!",
+      "shots": [
+        {
+          "see": "Dad up at the end of the sofa points at Toby, sweating: the photo caught him with his eyes shut",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "living-sofa-r",
+              "do": "point",
+              "face": "sweat",
+              "off": [
+                2.9,
+                -0.3
+              ],
+              "yaw": -110
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.2,
+              "gain": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "try2",
+      "who": "toby",
+      "text": "That red light... blink... *blink*...",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Toby gets up from the sofa and walks over to the tripod, curious about its little red light",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift",
+            "az": -100
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tripod",
+              "do": "stand",
+              "face": "calm",
+              "yaw": -130,
+              "from": "living-sofa"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.1
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby staring into the self-timer light; it blinks red faster and faster, his eyes copy it, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -170,
+            "shift": [
+              -0.4,
+              -0.3
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tripod",
+              "do": "stand",
+              "face": "strain",
+              "yaw": -140
+            }
+          ],
+          "blink": {
+            "to": 37,
+            "at": 0.8
+          },
+          "setfx": "timer-noflash"
+        }
+      ]
+    },
+    {
+      "beat": "try2",
+      "who": "counter",
+      "text": "Age: *thirty-seven*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "try2",
+      "who": "dad",
+      "text": "You're not even *in* it!",
+      "shots": [
+        {
+          "see": "Wide: Mom and Pip posed on the sofa around an empty middle seat, Dad at the end pointing at it; thirty-seven-year-old Toby stands way over by the tripod",
+          "cam": {
+            "on": "living-sofa",
+            "size": "wide",
+            "move": "push",
+            "az": -100,
+            "shift": [
+              2.4,
+              -1.5
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-tripod",
+              "do": "stand",
+              "face": "sweat",
+              "yaw": -120
+            },
+            {
+              "id": "mom",
+              "at": "living-sofa-l",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                -0.35,
+                0
+              ]
+            },
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                0.6,
+                0
+              ]
+            },
+            {
+              "id": "dad",
+              "at": "living-sofa-r",
+              "do": "point",
+              "face": "shock",
+              "off": [
+                3.4,
+                -0.3
+              ],
+              "yaw": -85
+            }
+          ],
+          "compare": "empty-seat",
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.3,
+              "gain": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "try3",
+      "who": "mom",
+      "text": "Don't watch the light. Watch the *clock*!",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Mom hops up in front of the sofa and holds both hands up toward the big round clock; Toby sits behind her",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "push",
+            "az": -80,
+            "shift": [
+              1.0,
+              0.8
+            ]
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "living-sofa-l",
+              "do": "hold-up",
+              "face": "happy",
+              "off": [
+                0.6,
+                -1.6
+              ],
+              "yaw": -80
+            },
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "calm"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Insert: the big round clock over the sofa, its hands ticking round",
+          "cam": {
+            "on": "living-sofa",
+            "size": "prop",
+            "move": "still",
+            "az": -75,
+            "aimz": 6.4,
+            "lift": 3.3
+          },
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.2
+            },
+            {
+              "kind": "tink",
+              "at": 0.8
+            },
+            {
+              "kind": "sparkle",
+              "at": 1.0,
+              "gain": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "try3",
+      "who": "toby",
+      "text": "Tick... tock... eyes... *open*...",
+      "shots": [
+        {
+          "see": "Close on Toby on the sofa, eyes huge and watering, staring up at the clock while the timer beeps faster",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "strain"
+            }
+          ],
+          "setfx": "timer-noflash"
+        }
+      ]
+    },
+    {
+      "beat": "relief",
+      "who": "toby",
+      "text": "Got it! *Phew*...",
+      "tone": "reward",
+      "shots": [
+        {
+          "see": "Wide: the family on the sofa cheers, Dad at the end with both arms up",
+          "cam": {
+            "on": "living-sofa",
+            "size": "wide",
+            "move": "pull",
+            "az": -95,
+            "shift": [
+              1.5,
+              -1.0
+            ]
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "living-sofa-l",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                -0.35,
+                0
+              ]
+            },
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "happy-open"
+            },
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                0.6,
+                0
+              ]
+            },
+            {
+              "id": "dad",
+              "at": "living-sofa-r",
+              "do": "shock",
+              "face": "happy",
+              "off": [
+                3.4,
+                -0.3
+              ],
+              "yaw": -100
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.1
+            }
+          ]
+        },
+        {
+          "see": "Mid on Toby from the side as he lets out a big breath and finally relaxes his eyes, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "still",
+            "az": -60
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "happy"
+            }
+          ],
+          "blink": {
+            "to": 38,
+            "at": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "relief",
+      "who": "counter",
+      "text": "Age: *thirty-eight*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "relief",
+      "who": "toby",
+      "text": "Dad's chair is so *comfy*.",
+      "shots": [
+        {
+          "see": "Thirty-eight-year-old Toby sinks into Dad's big green armchair with a happy sigh, the chair wrapped round him",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -135
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-armchair",
+              "do": "sit",
+              "face": "happy"
+            }
+          ],
+          "compare": "armchair",
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.15,
+              "gain": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "dad",
+      "text": "Wait... *my* eyes are closed!",
+      "role": "twist",
+      "shots": [
+        {
+          "see": "Close on Dad back at the tripod, peering at the new photo on the little screen",
+          "cam": {
+            "on": "dad",
+            "size": "close",
+            "move": "push",
+            "az": -120
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "living-tripod",
+              "do": "chin",
+              "face": "calm",
+              "yaw": -150
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Dad throws both hands up, mouth wide open",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "shake",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "living-tripod",
+              "do": "shock",
+              "face": "shock",
+              "yaw": -100
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.1,
+              "gain": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "pip",
+      "text": "Dad *blinked*!",
+      "shots": [
+        {
+          "see": "Pip hops beside the sofa, pointing and laughing at Dad",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "drift",
+            "az": -55
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "point",
+              "face": "happy",
+              "off": [
+                1.0,
+                -1.5
+              ],
+              "yaw": -70
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "warm",
+      "who": "toby",
+      "text": "Eyes open, eyes closed... we're *all* in it.",
+      "story": "human",
+      "tone": "reward",
+      "shots": [
+        {
+          "see": "Wide, matching the opening: Mom, Toby and Pip on the sofa and Dad leaning in at the end, everyone laughing",
+          "cam": {
+            "on": "living-sofa",
+            "size": "wide",
+            "move": "still",
+            "az": -100,
+            "shift": [
+              2.5,
+              -2.0
+            ]
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "living-sofa-l",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                -0.35,
+                0
+              ]
+            },
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "happy-open"
+            },
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "sit",
+              "face": "happy",
+              "off": [
+                0.6,
+                0
+              ]
+            },
+            {
+              "id": "dad",
+              "at": "living-sofa-r",
+              "do": "laugh",
+              "face": "happy",
+              "off": [
+                3.4,
+                -0.3
+              ],
+              "yaw": -100
+            }
+          ],
+          "fx": "sparkle",
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "see": "Insert past the floor lamp: the family photo wall, a navy picture card in the gap where today's photo will hang; the gold Y glints on it",
+          "cam": {
+            "on": "living-letter-photos",
+            "size": "prop",
+            "move": "push",
+            "az": -90,
+            "lift": -1.6
+          },
+          "letter": true,
+          "setfx": "lamp-off",
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.3,
+              "gain": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "pip",
+      "text": "Staring contest! In my *room*!",
+      "shots": [
+        {
+          "see": "Close on Pip on the sofa turning to Toby with a sly grin, pointing right at him: a challenge",
+          "cam": {
+            "on": "pip",
+            "size": "close",
+            "move": "push",
+            "az": -100
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "living-sofa-r",
+              "do": "point",
+              "face": "sly",
+              "off": [
+                0.6,
+                0
+              ],
+              "yaw": -120
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.15,
+              "gain": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "toby",
+      "text": "Operation Don't Blink... how *hard* can it be?",
+      "hold": 0.6,
+      "shots": [
+        {
+          "see": "Close on Toby turning to Pip, eyes huge and determined behind his glasses",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -80
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "living-sofa",
+              "do": "sit",
+              "face": "strain",
+              "yaw": -60
+            }
+          ]
+        },
+        {
+          "see": "Wide: Pip marches off across the rug toward the hall door and Toby hurries after her, eyes wide open; cut to black, the chapter 12 card",
+          "cam": {
+            "on": "living-center",
+            "size": "wide",
+            "move": "drift",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "living-door",
+              "do": "walk",
+              "face": "sly",
+              "off": [
+                2.0,
+                1.5
+              ],
+              "yaw": -110,
+              "from": "living-sofa-r"
+            },
+            {
+              "id": "toby",
+              "at": "living-door",
+              "do": "walk",
+              "face": "strain",
+              "off": [
+                4.6,
+                2.7
+              ],
+              "yaw": -110,
+              "from": "living-sofa"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.2
+            },
+            {
+              "kind": "step",
+              "at": 0.6
+            },
+            {
+              "kind": "whoosh",
+              "at": 1.2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 4,
+      "text": "POPPED BY A CLOCK?!"
+    },
+    {
+      "line": 16,
+      "text": "DAD BLINKED?!"
+    },
+    {
+      "line": 8,
+      "text": "RED LIGHT = BLINK!"
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}

@@ -56,7 +56,11 @@ Hai agent chấm đã có được dùng lại ở cổng, không làm thêm b�
   lại agent đó và mọi agent sau nó.
 - Không sửa đầu ra của agent nào, kể cả lỗi một chữ: trả về agent đó với lý do cụ thể (file, dòng, giây, khung,
   giá trị đúng). Agent ấy sửa file của chính nó.
-- Quá 3 vòng sửa ở một agent (`studio.maxFixRounds`) thì dừng và ghi "Cần chủ repo quyết" với một câu hỏi.
+- Quá 3 vòng sửa ở một agent (`studio.maxFixRounds`) thì bạn tự quyết (chủ repo 18/12: "tự suy nghĩ cái nào hơn
+  thay vì hỏi tôi"; `studio.afterMaxRounds: "director"`): chọn cách sửa tốt nhất (đổi hướng, đổi phương án, bỏ chi
+  tiết gây lỗi), ghi bằng `node tools/studio.mjs decide <thư mục> "..."`, rồi trả về agent đó. Không hạ ngưỡng chấm.
+- Tự dựng không chờ (chủ repo 18/12: "tự duyệt chọn phương án tốt nhất trong đống và render không cần sự can thiệp
+  của tôi"): `video-approver` DUYỆT thì A8 dựng bản đầy đủ ngay; A10 KÝ và CI qua thì push và merge vào main.
 
 ## Luật cứng (lấy từ bản prompt studio, luật repo thắng khi khác)
 
@@ -68,10 +72,12 @@ Hai agent chấm đã có được dùng lại ở cổng, không làm thêm b�
 6. Lịch sử: A2 không viết khi A0 chưa đạt; số lệch với kịch bản cũ chỉ báo một lần kèm số đúng và nguồn; quyết
    định cuối của chủ repo ghi bằng `node tools/studio.mjs decide <thư mục> "..."`.
 
-Khác với bản prompt gốc, luật của repo thắng: giao bản không lời + `.srt` (chủ repo tự thu giọng), nhạc tự làm
-bằng code (không nhạc thương mại), thumbnail không clickbait, video không lên git, cần ảnh mới thì đưa prompt
-trước. Việc vẫn là của chủ repo: vẽ ảnh mới, tải lên YouTube, chọn AI use / Made for kids, việc tốn tiền (kể cả
-chạy GitHub Actions khi chủ repo chưa bảo), đổi chiều hình giữa chừng.
+Khác với bản prompt gốc, luật của repo thắng: giao một bản không lời + `.srt` (chủ repo tự thu giọng), âm thanh file
+giao chỉ ambience + foley + hard SFX, không nhạc (chủ repo 18/12, `delivery` trong `opuscraft.config.json`; nhạc tự
+làm bằng code chỉ ở stem riêng), thumbnail không clickbait, video không lên git, cần nhân vật mới thì dùng tờ có sẵn
+hoặc vẽ bằng code và để prompt sẵn cho chủ repo. Việc vẫn là của chủ repo, chỉ những việc này: tải lên YouTube (chọn
+AI use / Made for kids), việc tốn tiền (kể cả chạy GitHub Actions khi chủ repo chưa bảo), đổi tài khoản hay bảo mật,
+xoá không lấy lại được.
 
 ## Chi phí
 

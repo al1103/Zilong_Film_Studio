@@ -30,8 +30,8 @@ export const secondsOf = (brief, table = loadFormats()) => (brief?.habit?.shots 
   .reduce((sum, s) => sum + (Number(s.beats) || 2), 0) * 60 / bpmOf(brief, table);
 
 const asks = (shot) => /\?|…|\.\.\./.test(String(shot?.text || ''));
-const INSIDE = new Set(['xray', 'vessel', 'muscle', 'brain', 'bars', 'body3d']);
-const WALKER = new Set(['street', 'feet', 'split']);
+const INSIDE = new Set(['xray', 'vessel', 'muscle', 'brain', 'bars', 'body3d', 'gut']);
+const WALKER = new Set(['street', 'feet', 'split', 'bike', 'swim', 'squat', 'eat', 'plank']);
 
 // Does the shot list follow its format? One line per problem.
 export function checkFormat(brief, table = loadFormats()) {

@@ -1,0 +1,326 @@
+{
+  "name": "squats-30-a-day-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of 30 Bodyweight Squats",
+  "publish": {
+    "title": "100 Days of 30 Bodyweight Squats",
+    "description": "What 30 bodyweight squats every day for 100 days (3,000 squats) could look like, shown as 3D close-ups of the thigh muscles, knees and shin bones on day 1 and day 100: more muscle fibres fire together, each bend pumps joint fluid out of and back into the knee cartilage, and each squat loads the bone, which tells it to rebuild. A 2023 trial of 13 sedentary young women (Wei et al., Scientific Reports) found 6 weeks of supervised squat training, 2 sessions a week, raised knee extensor and flexor strength in both the bodyweight group (n = 6) and the barbell group; a 2022 meta-analysis of 16 cohort studies (Momma et al., British Journal of Sports Medicine) linked 30-60 minutes a week of muscle-strengthening activity to a 10-17% lower risk of all-cause mortality, but 30 squats a day is only about 10-15 minutes a week, below that range, so it should not be expected to give that figure. These are results from small or observational studies, not a promise for one person, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have knee or back problems. Frames show the before and after side by side.\n\nSources: Wei et al., Scientific Reports, August 2023; Momma et al., British Journal of Sports Medicine, July 2022.",
+    "tags": [
+      "100 days",
+      "squats",
+      "bodyweight",
+      "legs",
+      "habit",
+      "challenge",
+      "health",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "HOW HARD?",
+        "at": 0.54,
+        "clean": true
+      },
+      {
+        "text": "STRONGER LEGS",
+        "at": 16.76,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 16.76,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "bodyweight squats knee muscle bone",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "30 bodyweight squats every day",
+    "days": 100,
+    "session": 90,
+    "sound": "halftime",
+    "format": "checkpoints",
+    "walker": "3d",
+    "kind": "strength",
+    "accent": "aqua",
+    "shots": [
+      {
+        "text": "30 SQUATS. / HOW HARD?",
+        "tone": "neutral",
+        "day": 1,
+        "scene": "squat",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "push",
+        "beats": 3,
+        "see": "Day-1 squatter on a grey morning street, legs bent in a shaky squat, camera pushing in as the words ask how hard thirty squats will be.",
+        "zoom": 1.4
+      },
+      {
+        "text": "FOR 100 DAYS.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "squat",
+        "sky": "night",
+        "mood": "tired",
+        "cam": "tilt-up",
+        "see": "Day-1 squatter hunched in night rain, lowering into a shaky squat, the clock counting down, the text promising one hundred days."
+      },
+      {
+        "text": "LEGS / SHAKE.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "squat",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.55
+        ],
+        "see": "Tired squatter bent forward on a grey street, legs shaking, camera diving fast toward the thighs as the frame turns red."
+      },
+      {
+        "text": "KNEES / CREAK.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "knee",
+        "state": 0,
+        "label": "KNEE · DAY 1",
+        "how": "EACH BEND PUMPS JOINT FLUID",
+        "path": "spiral",
+        "orbit": 35,
+        "push": 0.12,
+        "see": "Day-1 knee joint in aqua light with little joint fluid moving and a strained tendon, camera spiralling around the knee."
+      },
+      {
+        "text": "DAY 7",
+        "tone": "neutral",
+        "day": 7,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 7 marked by a gold box and the first week crossed off in red, white flash on the cut."
+      },
+      {
+        "text": "THIGHS / WAKE.",
+        "tone": "mechanism",
+        "day": 7,
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 0.25,
+        "label": "THIGH MUSCLE · DAY 7",
+        "how": "MORE FIBRES FIRE TOGETHER",
+        "path": "spiral",
+        "push": 0.12,
+        "see": "Day-7 thigh muscle fibres in aqua light, dim but starting to flicker together, camera sliding sideways past the bundle.",
+        "orbit": 30
+      },
+      {
+        "text": "STAND. SIT. / REPEAT.",
+        "tone": "pain",
+        "scene": "squat",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "pull",
+        "see": "Day-7 squatter stiffly lowering and rising on a grey street, legs sore, camera panning right across the mat.",
+        "day": 7
+      },
+      {
+        "text": "DAY 30",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, white flash on the cut."
+      },
+      {
+        "text": "THIGHS / JOIN IN.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 0.35,
+        "label": "THIGH MUSCLE · DAY 30",
+        "how": "SIGNALS RUN THE FIBRES",
+        "path": "through",
+        "push": 0.12,
+        "see": "Day-30 thigh muscle fibres in aqua light, signals running along the bundle as more fibres fire, camera rising from below.",
+        "day": 30
+      },
+      {
+        "text": "LEGS / LIKE JELLY.",
+        "tone": "pain",
+        "scene": "squat",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "pan-right",
+        "see": "Day-30 squatter wobbling on a grey street, legs heavy and unsteady mid-squat, camera pushing in.",
+        "day": 30
+      },
+      {
+        "text": "DAY 60",
+        "tone": "neutral",
+        "day": 60,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 60 marked by a gold box, the page half full of red crosses, white flash on the cut."
+      },
+      {
+        "text": "BONES / FEEL IT.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "bone",
+        "state": 0.3,
+        "label": "SHIN BONE · DAY 60",
+        "how": "LOAD TELLS BONE TO REBUILD",
+        "path": "orbit",
+        "push": 0.12,
+        "see": "Day-60 shin bone cut-away in aqua light, a faint load signal climbing the inner lattice on each squat, camera looking down.",
+        "day": 60,
+        "orbit": 30
+      },
+      {
+        "text": "KNEES / ACHE. QUIT?",
+        "tone": "pain",
+        "scene": "squat",
+        "sky": "night",
+        "mood": "tired",
+        "cam": "tilt-up",
+        "see": "Day-60 squatter sitting low on a dark street, hands on aching knees, camera tilting down as the text asks about quitting.",
+        "day": 60
+      },
+      {
+        "text": "DAY 100",
+        "tone": "neutral",
+        "day": 100,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with all one hundred days crossed off in red, gold glow on the final box, white flash on the cut."
+      },
+      {
+        "text": "BEND / SMOOTH.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "knee",
+        "state": 1,
+        "change": [
+          "joint-fluid"
+        ],
+        "label": "KNEE · DAY 100",
+        "how": "MOVEMENT FEEDS CARTILAGE",
+        "path": "slide",
+        "orbit": -30,
+        "push": 0.12,
+        "see": "Day-100 knee bending smoothly in bright aqua light, joint fluid pumped in and out of the cartilage, camera circling the knee."
+      },
+      {
+        "text": "LEGS / STRONGER.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "muscle",
+        "state": 1,
+        "change": [
+          "muscle-endurance"
+        ],
+        "label": "THIGH MUSCLE · DAY 100",
+        "how": "STUDY: LEG STRENGTH UP",
+        "path": "top",
+        "push": 0.2,
+        "see": "Day-100 thigh muscle fibres bright aqua, signals running evenly across every fibre, same size, camera flying through the bundle."
+      },
+      {
+        "text": "ONE MORE / SET.",
+        "tone": "reward",
+        "scene": "squat",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pull",
+        "see": "Day-100 squatter moving smoothly up and down on a warm bright street, shoulders relaxed, camera panning right."
+      },
+      {
+        "text": "KNEES / THANK YOU.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "knee",
+        "state": 1,
+        "change": [
+          "leg-strength"
+        ],
+        "label": "KNEE · DAY 100",
+        "how": "MOVEMENT FEEDS CARTILAGE",
+        "path": "spiral",
+        "push": 0.12,
+        "see": "Day-100 knee in bright aqua light bending easily with steady fluid flow, the study leg strength up, camera sliding past.",
+        "orbit": -30
+      },
+      {
+        "text": "BONE / REBUILDS.",
+        "tone": "reward",
+        "scene": "body3d",
+        "set": "bone",
+        "state": 1,
+        "change": [
+          "bone-loading"
+        ],
+        "label": "SHIN BONE · DAY 100",
+        "how": "EACH SQUAT LOADS BONE",
+        "path": "slide",
+        "push": 0.12,
+        "see": "Day-100 shin bone cut-away glowing aqua, a bright load signal climbing the lattice on each squat, camera looking down."
+      },
+      {
+        "text": "STANDING / TALLER.",
+        "tone": "reward",
+        "scene": "squat",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-100 squatter standing tall on a sunset street, hands relaxed, camera panning left across the mat."
+      },
+      {
+        "text": "SAME BODY. / STRONGER LEGS.",
+        "tone": "reward",
+        "scene": "split",
+        "action": "squat",
+        "change": [
+          "joint-fluid",
+          "muscle-endurance",
+          "leg-strength",
+          "bone-loading"
+        ],
+        "cam": "pull",
+        "zoom": 1.2,
+        "hud": {
+          "total": [
+            0,
+            3000
+          ],
+          "unit": "REPS"
+        },
+        "see": "Split screen one camera angle: day-1 squatter grey and hunched on the left, day-100 squatter warm and steady on the right, same body."
+      },
+      {
+        "text": "30 SQUATS. / WORTH IT.",
+        "tone": "reward",
+        "scene": "squat",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-100 squatter rising smoothly into the warm evening light, camera pushing in on the final statement."
+      }
+    ],
+    "seconds": 18
+  }
+}

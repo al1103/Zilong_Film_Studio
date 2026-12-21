@@ -1,0 +1,1140 @@
+{
+  "name": "blink-ch8",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 8)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "FIRST JOB, NO BLINKING?!",
+  "premise": "Every blink makes Toby one year older; his family's first-job send-off keeps making him blink.",
+  "blink": {
+    "chapter": 8,
+    "chapterTitle": "First job at breakfast",
+    "set": "kitchen",
+    "start": 26,
+    "letter": {
+      "char": "U",
+      "place": "fridge"
+    },
+    "next": "Onion tears"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "toby",
+      "text": "Can I get to my first job without *blinking*?",
+      "shots": [
+        {
+          "see": "Close by the hall door: twenty-six-year-old Toby in glasses, star hoodie, eyes forced wide open, the fridge behind him",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -105
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "strain",
+              "yaw": -105
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.3
+            }
+          ],
+          "id": "hook",
+          "letter": true
+        },
+        {
+          "see": "Wide breakfast kitchen from the hall side: grown-up Toby by the door, Dad reading his newspaper, Mom at the stove, Pip waving from the table",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull",
+            "az": -95,
+            "shift": [
+              -3.4,
+              1.2
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "happy-open",
+              "yaw": -110
+            },
+            {
+              "id": "dad",
+              "at": [
+                2.9,
+                2.4
+              ],
+              "do": "phone",
+              "face": "calm",
+              "yaw": -100
+            },
+            {
+              "id": "mom",
+              "at": "stove",
+              "do": "talk",
+              "face": "happy",
+              "yaw": -70
+            },
+            {
+              "id": "pip",
+              "at": "pip-stand",
+              "do": "wave",
+              "face": "happy"
+            }
+          ],
+          "props": [
+            "paper",
+            "cake"
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.4
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "open",
+      "who": "mom",
+      "text": "Your lunch is in the *fridge*!",
+      "shots": [
+        {
+          "see": "Mom at the stove turns to Toby, smiling: first-day lunch is ready in the fridge",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "push",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "stove",
+              "do": "talk",
+              "face": "happy",
+              "yaw": -70
+            }
+          ],
+          "letter": true,
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.2
+            }
+          ]
+        },
+        {
+          "see": "Insert: the white fridge door, a blue magnet card on it with the gold U glinting",
+          "cam": {
+            "on": "kitchen-letter-fridge",
+            "size": "mid",
+            "move": "push",
+            "az": -90
+          },
+          "actors": [],
+          "letter": true,
+          "w": 1.6,
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.3
+            }
+          ]
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "beat": "scarf",
+      "who": "dad",
+      "text": "Grandma's lucky *scarf*! Nice and snug... *snugger*!",
+      "shots": [
+        {
+          "see": "Two-shot by the door: Dad wraps Grandma's red knitted scarf round Toby's neck and pulls the knot, proud; Toby smiles",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "push",
+            "az": -95,
+            "shift": [
+              1.5,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": [
+                3.0,
+                0.0
+              ],
+              "do": "pull",
+              "face": "happy",
+              "yaw": -25
+            },
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "happy-open",
+              "yaw": -140,
+              "wear": "scarf"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.3
+            }
+          ],
+          "letter": true
+        },
+        {
+          "see": "Close on Toby as Dad tugs the scarf tighter: his eyes bulge behind the glasses, they squeeze shut, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -115
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "strain",
+              "yaw": -120,
+              "wear": "scarf"
+            },
+            {
+              "id": "dad",
+              "at": [
+                3.0,
+                0.0
+              ],
+              "do": "pull",
+              "face": "happy",
+              "yaw": -20
+            }
+          ],
+          "blink": {
+            "to": 27,
+            "at": 0.65
+          },
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.2
+            },
+            {
+              "kind": "cloth",
+              "at": 1.9
+            }
+          ],
+          "w": 1.3,
+          "letter": true
+        }
+      ],
+      "story": "proof",
+      "tone": "pain"
+    },
+    {
+      "beat": "scarf",
+      "who": "counter",
+      "text": "Age: *twenty-seven*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 0,
+            "az": -90
+          }
+        }
+      ]
+    },
+    {
+      "beat": "scarf",
+      "who": "toby",
+      "text": "Ow! My *back* just went click!",
+      "shots": [
+        {
+          "see": "Twenty-seven-year-old Toby by the hall door, scarf still tight, rubs his back with both hands; the fridge beside him is no taller than he is now",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "crane-up",
+            "az": -160
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "rub-back",
+              "face": "sweat",
+              "yaw": -150,
+              "wear": "scarf"
+            }
+          ],
+          "compare": "fridge",
+          "sfx": [
+            {
+              "kind": "click",
+              "at": 0.4
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "briefcase",
+      "who": "pip",
+      "text": "I packed your *briefcase*!",
+      "shots": [
+        {
+          "see": "Pip by the door trots up hugging Toby's brown briefcase to her chest: ta-da!",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "push",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                3.2,
+                -0.6
+              ],
+              "do": "carry",
+              "face": "happy",
+              "yaw": -80,
+              "hold": "briefcase"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.2
+            },
+            {
+              "kind": "step",
+              "at": 0.5
+            }
+          ],
+          "letter": true
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "briefcase",
+      "who": "toby",
+      "text": "Thanks! Off to *work*!",
+      "shots": [
+        {
+          "see": "Toby hugs the briefcase to his chest; the latch snaps open and a storm of white papers bursts into his face, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -100,
+            "shift": [
+              -1.3,
+              -0.3
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "carry",
+              "face": "happy-open",
+              "yaw": -105,
+              "wear": "scarf",
+              "hold": "briefcase"
+            },
+            {
+              "id": "pip",
+              "at": [
+                3.0,
+                1.2
+              ],
+              "do": "stand",
+              "face": "happy",
+              "yaw": -40
+            }
+          ],
+          "fx": {
+            "kind": "papers"
+          },
+          "blink": {
+            "to": 28,
+            "at": 0.3
+          },
+          "sfx": [
+            {
+              "kind": "latch",
+              "at": 0.8
+            },
+            {
+              "kind": "whoosh",
+              "at": 1.0
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "briefcase",
+      "who": "counter",
+      "text": "Age: *twenty-eight*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 1,
+            "az": -90
+          }
+        }
+      ]
+    },
+    {
+      "beat": "briefcase",
+      "who": "toby",
+      "text": "Hmph. *Kids* these days...",
+      "shots": [
+        {
+          "see": "Low angle: twenty-eight-year-old Toby towers over Pip, frowning down at her like a grumpy grown-up; Pip giggles",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "squint",
+              "yaw": -100,
+              "wear": "scarf",
+              "hold": "briefcase"
+            },
+            {
+              "id": "pip",
+              "at": [
+                3.2,
+                -0.6
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "yaw": -30
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.3
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "briefcase",
+      "who": "pip",
+      "text": "You sound just like *Dad*!",
+      "shots": [
+        {
+          "see": "Close on Pip laughing up at her big brother",
+          "cam": {
+            "on": "pip",
+            "size": "close",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                3.2,
+                -0.6
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "yaw": -70
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.4,
+              "gain": 0.6
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "slap",
+      "who": "dad",
+      "text": "Go get 'em, *champ*!",
+      "shots": [
+        {
+          "see": "Dad strides up beside Toby by the door, winding up his hand, beaming",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "push",
+            "az": -90,
+            "shift": [
+              1.3,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": [
+                3.0,
+                0.0
+              ],
+              "do": "wave",
+              "face": "happy",
+              "yaw": -60
+            },
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "happy-open",
+              "yaw": -150,
+              "wear": "scarf",
+              "hold": "briefcase"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.1
+            },
+            {
+              "kind": "step",
+              "at": 0.4
+            }
+          ],
+          "letter": true
+        },
+        {
+          "see": "Close on Toby: Dad's big slap lands on his back, his glasses jump, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "shake",
+            "az": -110
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "shock",
+              "yaw": -115,
+              "wear": "scarf",
+              "hold": "briefcase"
+            },
+            {
+              "id": "dad",
+              "at": [
+                3.0,
+                0.0
+              ],
+              "do": "hand-shoulder",
+              "face": "happy",
+              "yaw": -10
+            }
+          ],
+          "blink": {
+            "to": 29,
+            "at": 0.4
+          },
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.75
+            }
+          ],
+          "w": 1.4,
+          "letter": true
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "slap",
+      "who": "counter",
+      "text": "Age: *twenty-nine*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 2,
+            "az": -90
+          }
+        }
+      ]
+    },
+    {
+      "beat": "slap",
+      "who": "toby",
+      "text": "Oof. Nap time *yet*?",
+      "shots": [
+        {
+          "see": "Low angle: twenty-nine-year-old Toby by the door, scarf and briefcase, a huge yawn, the fridge beside him",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-down",
+            "az": -115
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "stand",
+              "face": "yawn",
+              "yaw": -115,
+              "wear": "scarf",
+              "hold": "briefcase"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.2,
+              "gain": 0.5
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "pip",
+      "text": "Toby... your job starts *Monday*.",
+      "shots": [
+        {
+          "see": "Pip in front of the table holds Toby's phone out at her chest, its lit screen to us; she reads it very seriously",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "push",
+            "az": -80
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                1.0,
+                -2.6
+              ],
+              "do": "measure",
+              "face": "calm",
+              "yaw": -80,
+              "hold": "phone"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "beep",
+              "at": 0.3
+            }
+          ],
+          "letter": true
+        }
+      ],
+      "role": "twist"
+    },
+    {
+      "beat": "twist",
+      "who": "dad",
+      "text": "And today is... *Sunday*!",
+      "shots": [
+        {
+          "see": "Dad lowers his newspaper to his side with a sheepish grin",
+          "cam": {
+            "on": "dad",
+            "size": "mid",
+            "move": "push",
+            "az": -100
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": [
+                3.0,
+                0.0
+              ],
+              "do": "talk",
+              "face": "happy",
+              "yaw": -100
+            }
+          ],
+          "props": [
+            "paper"
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.3
+            }
+          ],
+          "letter": true
+        },
+        {
+          "see": "Close on Toby by the door, both hands flying up, mouth open",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -110
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                6.0,
+                0.0
+              ],
+              "do": "shock",
+              "face": "shock",
+              "yaw": -115,
+              "wear": "scarf"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.2
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "human",
+      "who": "toby",
+      "text": "Three years older... for *nothing*?",
+      "shots": [
+        {
+          "see": "Toby flops onto his little chair at the table, scarf drooping, the birthday cake in front of him",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "sad",
+              "yaw": -90,
+              "wear": "scarf"
+            }
+          ],
+          "props": [
+            "cake"
+          ],
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.15
+            }
+          ],
+          "letter": true
+        }
+      ],
+      "story": "human",
+      "tone": "pain"
+    },
+    {
+      "beat": "warm",
+      "who": "pip",
+      "text": "Not nothing! Now you get breakfast with *us*!",
+      "shots": [
+        {
+          "see": "Close on Pip beside his chair, beaming",
+          "cam": {
+            "on": "pip",
+            "size": "close",
+            "move": "push",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                2.6,
+                1.7
+              ],
+              "do": "stand",
+              "face": "happy",
+              "yaw": -110
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.5,
+              "gain": 0.6
+            }
+          ],
+          "letter": true
+        },
+        {
+          "see": "Two-shot at the table: Pip, at his right, pats grown-up Toby's arm and he smiles for the first time this morning",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift",
+            "az": -90,
+            "shift": [
+              1.2,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "happy-open",
+              "yaw": -90,
+              "wear": "scarf"
+            },
+            {
+              "id": "pip",
+              "at": [
+                2.6,
+                1.7
+              ],
+              "do": "hand-shoulder",
+              "face": "happy",
+              "yaw": -125
+            }
+          ],
+          "props": [
+            "cake"
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.3
+            }
+          ],
+          "letter": true
+        }
+      ],
+      "tone": "reward"
+    },
+    {
+      "beat": "warm",
+      "who": "mom",
+      "text": "Leftover birthday *cake*!",
+      "shots": [
+        {
+          "see": "Wide: the family gathers round the table and the leftover birthday cake; Mom cheers from the stove, Dad laughs, Pip claps, Toby grins",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull",
+            "az": -90,
+            "shift": [
+              -1.2,
+              0.6
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "happy-open",
+              "yaw": -90,
+              "wear": "scarf"
+            },
+            {
+              "id": "pip",
+              "at": [
+                2.6,
+                1.7
+              ],
+              "do": "stand",
+              "face": "happy",
+              "yaw": -80
+            },
+            {
+              "id": "dad",
+              "at": [
+                4.8,
+                3.2
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "yaw": -110
+            },
+            {
+              "id": "mom",
+              "at": [
+                -5.3,
+                3.4
+              ],
+              "do": "talk",
+              "face": "happy",
+              "yaw": -70
+            }
+          ],
+          "props": [
+            "cake"
+          ],
+          "sfx": [
+            {
+              "kind": "clink",
+              "at": 0.3
+            },
+            {
+              "kind": "sparkle",
+              "at": 0.8,
+              "gain": 0.6
+            }
+          ],
+          "letter": true
+        },
+        {
+          "see": "Close on Toby at the table, happy, glasses shining",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "still",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "happy-open",
+              "yaw": -95,
+              "wear": "scarf"
+            }
+          ],
+          "props": [
+            "cake"
+          ],
+          "letter": true
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "beat": "hook-next",
+      "who": "mom",
+      "text": "Now help me chop *onions*!",
+      "shots": [
+        {
+          "see": "Mom at the stove holds out a big brown onion at her chest, cheerful",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "push",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": [
+                -5.3,
+                3.4
+              ],
+              "do": "measure",
+              "face": "happy",
+              "yaw": -90,
+              "hold": "onion-brown"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.3
+            }
+          ],
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "hook-next",
+      "who": "toby",
+      "text": "Onions? Teary eyes mean... *blinking*!",
+      "shots": [
+        {
+          "see": "Close on Toby at the table, smile dropping as he works it out",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -90
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "shock",
+              "yaw": -90,
+              "wear": "scarf"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "ding",
+              "at": 0.5,
+              "gain": 0.5
+            }
+          ],
+          "letter": true
+        },
+        {
+          "see": "Low across the table top: Mom leans in beside Toby's chair and holds the big brown onion out right in front of him, cheerful; Toby leans back, scared; cut to black, the chapter 9 card",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "push",
+            "az": -90,
+            "shift": [
+              -1.2,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "scared",
+              "yaw": -90,
+              "wear": "scarf"
+            },
+            {
+              "id": "mom",
+              "at": [
+                -2.4,
+                2.6
+              ],
+              "do": "measure",
+              "face": "happy",
+              "yaw": -45,
+              "hold": "onion-brown"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.2,
+              "gain": 0.6
+            },
+            {
+              "kind": "shake",
+              "at": 0.6
+            }
+          ],
+          "letter": true
+        }
+      ],
+      "hold": 0.6
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "FIRST JOB, NO BLINKING?!"
+    },
+    {
+      "line": 8,
+      "text": "BRIEFCASE POP = BLINK!"
+    },
+    {
+      "line": 16,
+      "text": "TODAY IS SUNDAY?!"
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}

@@ -59,3 +59,20 @@ test('bad values are refused with the setting named', () => {
   assert.throws(() => loadQualityConfig({ env: { OPUSCRAFT_SCENE_MOTION: 'loop' } }), /OPUSCRAFT_SCENE_MOTION/);
   assert.throws(() => loadQualityConfig({ env: { OPUSCRAFT_SCENE_FRAMES: '0' } }), /OPUSCRAFT_SCENE_FRAMES/);
 });
+
+test('the delivered file: no voice, only ambience, foley and hard SFX, music kept apart (owner 18/12)', () => {
+  const d = loadQualityConfig({ env: {} }).delivery;
+  assert.deepEqual(d, { voice: false, audio: ['ambience', 'foley', 'sfx'], music: false, musicStem: true });
+  assert.equal(loadQualityConfig({ env: { DELIVER_MUSIC: '1' } }).delivery.music, true);
+  assert.deepEqual(loadQualityConfig({ env: { DELIVER_MUSIC: '1' } }).delivery.audio, ['ambience', 'foley', 'sfx', 'music']);
+  assert.equal(loadQualityConfig({ env: { DELIVER_MUSIC: '0' }, file: {} }).delivery.music, false);
+  assert.equal(loadQualityConfig({ env: {}, file: {} }).delivery.music, true, 'a config with no delivery keeps the old full mix');
+  assert.throws(() => loadQualityConfig({ env: {}, file: { delivery: { audio: ['voiceover'] } } }), /delivery.audio/);
+});
+
+test('the mix steps read delivery.music: make-comic, make-habit and make-roblox leave the music out of the delivered file', async () => {
+  const fs = await import('node:fs');
+  for (const script of ['make-comic.sh', 'make-habit.sh', 'make-roblox.sh', 'tools/comic-history/parts.sh']) {
+    assert.match(fs.readFileSync(script, 'utf8'), /quality-config\.mjs delivery\.music/, script);
+  }
+});

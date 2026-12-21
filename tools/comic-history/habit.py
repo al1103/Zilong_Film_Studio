@@ -15,7 +15,9 @@ walker.png and walker_xray.png>), or the code-drawn walker when it isn't set.
 Usage: python3 tools/comic-history/habit.py BRIEF.json WORK_DIR
        python3 tools/comic-history/habit.py --preview BRIEF.json OUT_DIR   (one frame per shot)
        python3 tools/comic-history/habit.py --frames BRIEF.json            (their plate numbers)
-Writes WORK_DIR/frames/frame-%05d.png, WORK_DIR/music.wav (not normalised),
+Writes WORK_DIR/frames/frame-%05d.png, WORK_DIR/music.wav (music + effects, not normalised),
+WORK_DIR/sfx.wav (ambience, foley and hard SFX only: the delivered sound, owner 18/12),
+WORK_DIR/music-stem.wav (the music alone, never delivered),
 WORK_DIR/timeline.json (captions, layout report, the shots' times) and
 WORK_DIR/kit-brief.json (a brief kit.py can read). make-habit.sh runs the rest.
 
@@ -47,7 +49,7 @@ import wave
 from multiprocessing import Pool
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -210,6 +212,39 @@ def tag(out, text, cy, col=CYAN, size=38):
     d.rounded_rectangle((x0, cy - 34, x1, cy + 34), 16, fill=(8, 10, 20, 235), outline=col, width=4)
     d.text((W / 2, cy), text, font=f, fill=(235, 245, 255), anchor='mm')
     return cy + 34
+
+
+def state_pill(out, text, cy, col):
+    """A small BEFORE / AFTER badge above a 3D close-up's label so the change reads at a glance."""
+    f = font(BOLD, 30)
+    tw = text_w(text, f)
+    d = ImageDraw.Draw(out)
+    x0, x1 = W / 2 - tw / 2 - 20, W / 2 + tw / 2 + 20
+    d.rounded_rectangle((x0, cy - 22, x1, cy + 22), 11, fill=(8, 10, 20, 235), outline=col, width=3)
+    d.text((W / 2, cy), text, font=f, fill=col, anchor='mm')
+
+
+def organ_look(layer, state):
+    """Before/after contrast for a 3D close-up: dim, cool and greyed on the low state, vivid and
+    warmly glowing on the high state (same geometry and size; only light and colour change)."""
+    st = float(state or 0.0)
+    if st <= 0.45:
+        k = max(0.0, min(1.0, (0.45 - st) / 0.45))
+        img = ImageEnhance.Color(layer).enhance(1.0 - 0.70 * k)
+        img = ImageEnhance.Brightness(img).enhance(1.0 - 0.22 * k)
+        img = ImageEnhance.Contrast(img).enhance(1.0 + 0.10 * k)
+        img.alpha_composite(Image.new('RGBA', img.size, (26, 52, 108, int(78 * k))))
+        return img
+    if st >= 0.80:
+        k = max(0.75, min(1.0, (st - 0.80) / 0.20) if st > 0.80 else 1.0)
+        img = ImageEnhance.Color(layer).enhance(1.0 + 0.32 * k)
+        img = ImageEnhance.Brightness(img).enhance(1.0 - 0.26 * k)
+        img = ImageEnhance.Contrast(img).enhance(1.0 + 0.28 * k)
+        glow = img.filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * 0.10))
+        img = ImageChops.screen(img.convert('RGB'), glow.convert('RGB')).convert('RGBA')
+        img.alpha_composite(Image.new('RGBA', img.size, ACCENT + (10,)))
+        return img
+    return layer
 
 
 def how_line(out, text, top, u, col):
@@ -600,6 +635,7 @@ def draw_set(out, s, t, lt, plan):
         if not os.path.exists(path):
             raise SystemExit(f'missing 3D plate {path}: run body3d.py first (docs/habit.md)')
         layer.alpha_composite(Image.open(path).convert('RGBA').resize((W, H), Image.LANCZOS))
+        layer = organ_look(layer, s.get('state', 0.0))
         fn = None
     elif fn:
         if scene == 'calendar':
@@ -611,7 +647,7 @@ def draw_set(out, s, t, lt, plan):
     else:
         if scene == 'xray':
             p.setdefault('labels', [])
-        if plan.up['sky'] and scene in ('street', 'feet', 'split'):
+        if plan.up['sky'] and scene in ('street', 'feet', 'split', 'bike', 'swim', 'squat', 'eat'):
             p['sky_f'] = min(1.0, max(0.0, (s['day'] - 1) / max(1, plan.days - 1)))
         if plan.up['ghost'] and scene == 'street' and s['day'] >= plan.days and s.get('cam') != 'dive':
             p['ghost'] = True
@@ -653,7 +689,15 @@ def draw_set(out, s, t, lt, plan):
     grade(layer, s, plan)
     out.alpha_composite(layer)
     if scene == 'body3d' and s.get('label'):
-        bottom = tag(out, s['label'], TAG_Y * H, GOLD if s.get('tone') == 'reward' else CYAN)
+        st = float(s.get('state', 0.0) or 0.0)
+        lbl = s['label']
+        col = GOLD if s.get('tone') == 'reward' else CYAN
+        if st <= 0.30:
+            lbl = 'BEFORE · ' + lbl
+            col = (150, 205, 255)
+        elif st >= 0.80:
+            lbl = 'AFTER · ' + lbl
+        bottom = tag(out, lbl, TAG_Y * H, col)
         if s.get('how'):                                  # what the habit does to this part (owner 18/12)
             how_line(out, s['how'], bottom + 22, lt / max(0.3, s['dur']), how_colour())
 
@@ -665,7 +709,8 @@ CAMS = ('push', 'pull', 'pan-left', 'pan-right', 'tilt-up', 'tilt-down', 'dive',
 # The day-100 colour follows the habit (repo owner 18/12: the 100-day videos looked the same):
 # gold for walking, teal for jogging, coral for stairs, violet for sleep ... as body3d.py uses.
 ACCENT_RGB = {'gold': (255, 190, 60), 'teal': (20, 242, 200), 'coral': (255, 92, 66), 'violet': (158, 92, 255),
-              'lime': (140, 255, 46), 'aqua': (46, 178, 255), 'magenta': (255, 72, 184), 'blue': (82, 128, 255)}
+              'lime': (140, 255, 46), 'aqua': (46, 178, 255), 'magenta': (255, 72, 184), 'blue': (82, 128, 255),
+              'peach': (255, 150, 110)}
 ACCENT = ACCENT_RGB['gold']
 
 
@@ -716,8 +761,8 @@ def grade(layer, s, plan):
         c = np.array(acc, dtype=np.float32) / 255.0
         warm = 0.55 * warm + 0.45 * (0.86 + 0.24 * c / max(1e-3, float(c.max())))
     tint = np.array([0.93, 0.98, 1.08], dtype=np.float32) * (1 - f) + warm * f
-    expo = 0.95 + 0.25 * f            # day 1 a little dim, day 100 in warm, bright light (the opening frame too)
-    rgb = np.clip(rgb * tint * expo, 0, 255)
+    expo = (0.95 + 0.25 * f) * float(s.get('bright', 1.0))   # a shot may open the film brighter ("bright", "lift")
+    rgb = np.clip(rgb * tint * expo + float(s.get('lift', 0.0)), 0, 255)
     a[..., :3] = rgb
     layer.paste(Image.fromarray(a.astype(np.uint8), 'RGBA'))
 
@@ -941,7 +986,10 @@ def music(plan, path, variant=None):
     hat_n, clap_n, air = noise_band(7000, 14000), noise_band(900, 5000), noise_band(400, 9000)
     scuff_n, click_n = noise_band(500, 2400), noise_band(2200, 8000)
     low_n = noise_band(60, 400)
-    out = np.zeros(N)
+    # Two stems (owner 18/12, delivery.audio in opuscraft.config.json): `score` is the music, `fx`
+    # the foley and hard SFX. `out` points at the one being written; `add` and every `out +=` follow it.
+    score = np.zeros(N)
+    out = score
 
     # --- short sounds, computed only where they ring (cheap enough for 16th-note parts)
     def add(start, dur, fn):
@@ -1092,6 +1140,8 @@ def music(plan, path, variant=None):
         k += 1
 
     # ------------------------------------------------ a sound on each new day and on each cut
+    fx = np.zeros(N)
+    out = fx                                                  # from here on: foley and hard SFX
     day_hit, cut = prof.get('dayHit', 'sub'), prof.get('cut', 'whoosh')
     for s in plan.shots:
         if s['index'] and s['day'] != s['prev_day']:
@@ -1236,10 +1286,12 @@ def music(plan, path, variant=None):
                     hiss(w, click_n, 0.01, g * 0.8)
                 else:
                     thump(w, 90 + 6 * i, 40, 0.08, g * 1.4)
-        elif riser == 'crescendo':                            # the strings swell
+        elif riser == 'crescendo':                            # the strings swell (music)
+            out = score
             for fr in chords[0]:
                 add(a - 2.4, 2.4, lambda u, aa, b, fr=fr: 0.05 * sum(np.sin(2 * np.pi * n * fr * 2 * np.maximum(u, 0)) / n for n in range(1, 6))
                     * (np.clip(u, 0, 2.4) / 2.4) ** 2.5)
+            out = fx
         else:                                                 # 'sweep': a rising tone through the air
             seg = (t > a - 2.0) & (t < a)
             u = (t[seg] - (a - 2.0)) / 2.0
@@ -1248,41 +1300,72 @@ def music(plan, path, variant=None):
         a = last[0]['t']
         seg = (t >= a - beat) & (t < a)
         fade = np.clip((t[seg] - (a - beat)) / 0.02, 0, 1)
-        out[seg] *= 1 - 0.94 * fade
+        for buf in (score, fx):
+            buf[seg] *= 1 - 0.94 * fade
 
     # ------------------------------------------------ the ending: every profile stops hard (the loop point)
     end = prof.get('end', 'stop')
     tail = max(0.0, plan.end - beat)
     if end == 'tapestop':                                    # the tape slows to a stop over the last beat
         i0 = int(tail * SR)
-        seg = out[i0:].copy()
-        n = len(seg)
-        if n > 10:
-            u = np.arange(n) / n
-            pos = np.cumsum(1 - u) / max(1e-9, np.sum(1 - u)) * n * 0.5
-            out[i0:] = np.interp(pos, np.arange(n), seg) * (1 - u ** 3)
-    elif end == 'chord':                                     # the band stops, one big chord rings to the cut
-        out[int(tail * SR):] *= 0.15
-        for fr in chords[0]:
-            tone(tail, fr, beat * 1.2, 0.09, 'saw', att=0.004, dec=0.6)
-        thump(tail, 66, 40, 0.5, 0.4, bend=0.1)
-    elif end == 'ding':
-        out[int(tail * SR):] *= 0.2
-        tone(tail, 1318.5, beat * 1.2, 0.2, 'bell', att=0.001, dec=0.7)
-    elif end == 'gong':
-        out[int(tail * SR):] *= 0.3
-        for fr, g, d in ((98, 0.22, 1.4), (145, 0.13, 1.1), (203, 0.09, 0.9)):
-            tone(tail, fr, beat * 1.2, g, 'sine', att=0.006, dec=d)
+        for buf in (score, fx):
+            seg = buf[i0:].copy()
+            n = len(seg)
+            if n > 10:
+                u = np.arange(n) / n
+                pos = np.cumsum(1 - u) / max(1e-9, np.sum(1 - u)) * n * 0.5
+                buf[i0:] = np.interp(pos, np.arange(n), seg) * (1 - u ** 3)
+    elif end in ('chord', 'ding', 'gong'):
+        for buf in (score, fx):
+            buf[int(tail * SR):] *= {'chord': 0.15, 'ding': 0.2, 'gong': 0.3}[end]
+        if end == 'chord':                                   # the band stops, one big chord rings to the cut
+            out = score
+            for fr in chords[0]:
+                tone(tail, fr, beat * 1.2, 0.09, 'saw', att=0.004, dec=0.6)
+            out = fx
+            thump(tail, 66, 40, 0.5, 0.4, bend=0.1)
+        elif end == 'ding':
+            tone(tail, 1318.5, beat * 1.2, 0.2, 'bell', att=0.001, dec=0.7)
+        else:
+            for fr, g, d in ((98, 0.22, 1.4), (145, 0.13, 1.1), (203, 0.09, 0.9)):
+                tone(tail, fr, beat * 1.2, g, 'sine', att=0.006, dec=d)
     elif end == 'reverse':
         add(tail, beat, lambda u, aa, b: 0.22 * hat_n[aa:b] * (np.clip(u, 0, beat) / beat) ** 3)
-    out[-int(0.006 * SR):] *= np.linspace(1, 0, int(0.006 * SR))   # the hard stop
-    out /= np.abs(out).max() * 1.05
-    pcm = (np.repeat(out[:, None], 2, axis=1) * 32767).astype(np.int16)
-    with wave.open(path, 'wb') as w:
-        w.setnchannels(2)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(pcm.tobytes())
+    stop = np.linspace(1, 0, int(0.006 * SR))
+    for buf in (score, fx):
+        buf[-len(stop):] *= stop                              # the hard stop
+
+    # Ambience under every shot, by place: air outside, a low body rumble inside, a quiet room on the
+    # calendar and charts. Only in the no-music stem (the full mix keeps its old sound).
+    outside, inside, room = noise_band(150, 2500), noise_band(40, 260), noise_band(100, 900)
+    amb = np.zeros(N)
+    for s in plan.shots:
+        scene = s.get('scene', 'street')
+        w = np.clip(np.minimum((t - s['t'] + 0.05) / 0.1, (s['t_end'] + 0.05 - t) / 0.1), 0, 1)
+        if scene in ('street', 'feet', 'split', 'bike', 'swim', 'squat'):
+            amb += 0.05 * outside * w
+        elif scene in ('body3d', 'vessel', 'muscle', 'brain', 'xray'):
+            amb += 0.09 * inside * (0.75 + 0.25 * np.sin(2 * np.pi * t / (beat * 2))) * w
+        else:
+            amb += 0.035 * room * w
+    if plan.up['drop'] and last:
+        a = last[0]['t']
+        seg = (t >= a - beat) & (t < a)
+        amb[seg] *= 0.2
+    amb[-len(stop):] *= stop
+
+    def write(where, x):
+        x = x / (np.abs(x).max() * 1.05 + 1e-9)
+        with wave.open(where, 'wb') as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((np.repeat(x[:, None], 2, axis=1) * 32767).astype(np.int16).tobytes())
+
+    write(path, score + fx)                                  # music + effects, as before
+    folder = os.path.dirname(os.path.abspath(path))
+    write(os.path.join(folder, 'music-stem.wav'), score)     # the music alone, never delivered
+    write(os.path.join(folder, 'sfx.wav'), amb + fx)         # the delivered sound: ambience, foley, hard SFX
 
 
 # ------------------------------------------------------------------ main

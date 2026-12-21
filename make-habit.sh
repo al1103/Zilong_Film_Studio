@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # make-habit.sh BRIEF.json [OUT.mp4] — the 20-second "100 days" Short with words
 # instead of a voice (docs/habit.md): tools/comic-history/habit.py draws the
-# frames and our own 140 BPM track -> loudness.sh (-14 LUFS) -> grade.sh
+# frames and the sound (ambience, foley, hard SFX; music kept apart) -> loudness.sh (-14 LUFS) -> grade.sh
 # STYLE=kinetic -> kit.py (.srt from the shots' words, .kit.md, 3 thumbnails from
 # clean frames) -> tools/qa-video.mjs --genre habit.
 # WALKER_SHEETS=<dir with walker.png and walker_xray.png> draws the owner's walker;
@@ -14,6 +14,10 @@ BRIEF=${1:?usage: make-habit.sh BRIEF.json [OUT.mp4]}
 NAME=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).name)' "$BRIEF")
 OUT=${2:-out/$NAME.mp4}
 WORK=${WORK:-out/work/$NAME}
+case "$WORK" in
+  [A-Za-z]:*|/*) ;;
+  *) WORK="$(pwd -W 2>/dev/null || pwd)/$WORK" ;;
+esac
 mkdir -p "$WORK" "$(dirname "$OUT")"
 # Variety check (repo owner 18/12: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu"):
 # the 3D close-ups show what this habit really trains (shotcraft/body-subjects.json) and must
@@ -33,18 +37,45 @@ fi
 # The 3D walker (docs/habit.md): brief habit.walker "3d" — the default for 100-day
 # briefs unless habit.walker is "2d" — renders the owner's character as a cel-shaded
 # Blender model (tools/comic-history/walker3d.py) into WALKER3D once, then reuses it.
-W3D=$(python3 -c 'import json,sys; h=json.load(open(sys.argv[1])).get("habit",{}); w=h.get("walker"); print(1 if w=="3d" or (w is None and h.get("days",0)>=100) else 0)' "$BRIEF")
+W3D=$(python3 -c 'import json,sys
+b=json.load(open(sys.argv[1])); h=b.get("habit",{}); w=h.get("walker")
+need=any(s.get("scene") in ("street","feet") or (s.get("scene")=="split" and not s.get("action")) for s in h.get("shots",[]))
+print(1 if need and (w=="3d" or (w is None and h.get("days",0)>=100)) else 0)' "$BRIEF")
 if [ "$W3D" = 1 ]; then
   export WALKER3D=${WALKER3D:-$WORK/walker3d}
   mkdir -p "$WALKER3D"
-  # Shots with "gait": "run" or "climb" need their own sets (full and feet, three moods).
+  # Only the sets this brief actually draws: full-body sprites for walk/run/climb, and feet sprites
+  # only when a "feet" shot uses them (walking briefs that never show feet render 3 sets, not 7+).
   SETS=$(python3 -c 'import json,sys
 h=json.load(open(sys.argv[1])).get("habit",{})
-g=sorted({s.get("gait") for s in h.get("shots",[])} & {"run","climb"})
-base="full-tired,full-steady,full-strong,full-tired-stand,feet-tired,feet-steady,feet-strong"
-print(",".join([base]+[f"{v}-{m}-{x}" for x in g for v in ("full","feet") for m in ("tired","steady","strong")]))' "$BRIEF")
+sh=h.get("shots",[])
+gaits=sorted({s.get("gait") for s in sh} & {"run","climb"})
+need_feet=any(s.get("scene")=="feet" for s in sh)
+vs=("full","feet") if need_feet else ("full",)
+sets=[f"{v}-{m}{("-"+x) if x else ""}" for x in ([None]+gaits) for v in vs for m in ("tired","steady","strong")]
+print(",".join(sorted(set(sets))))' "$BRIEF")
   blender -b --factory-startup --python tools/comic-history/walker3d.py -- "$WALKER3D" \
     --sets "$SETS" --samples "${SAMPLES:-8}" --skip-existing > "$WALKER3D/render.log" 2>&1
+fi
+# The habit-action character (docs/habit.md): bike, swim, squat, eat and plank
+# shots are rendered in 3D by Blender (tools/comic-history/action3d.py) into
+# shared RGBA sprites (ACTION3D, default out/action3d); actions.py puts them over
+# the 2D backgrounds and lighting. Existing sets are reused (--skip-existing).
+ACTIONS=$(python3 -c 'import json,sys
+h=json.load(open(sys.argv[1])).get("habit",{})
+acts={"bike","swim","squat","eat","plank"}
+ss=set()
+for s in h.get("shots",[]):
+  if s.get("scene")=="split" and s.get("action") in acts:
+    ss.add(s["action"]+"-tired"); ss.add(s["action"]+"-strong")
+  elif s.get("scene") in acts:
+    ss.add(s["scene"]+"-"+s.get("mood","steady"))
+print(",".join(sorted(ss)))' "$BRIEF")
+if [ -n "$ACTIONS" ]; then
+  export ACTION3D=${ACTION3D:-$(python3 -c "import os;print(os.path.abspath(os.path.join('out','action3d')))")}
+  mkdir -p "$ACTION3D"
+  blender -b --factory-startup --python tools/comic-history/action3d.py -- "$ACTION3D" \
+    --sets "$ACTIONS" --samples "${ACTION_SPRITE_SAMPLES:-4}" --skip-existing > "$ACTION3D/render.log" 2>&1
 fi
 python3 tools/comic-history/habit.py --preview "$BRIEF" "$WORK/preview"
 set +e
@@ -71,7 +102,11 @@ if grep -q '"body3d"' "$BRIEF"; then          # 3D close-ups: Blender plates fir
   wait
 fi
 python3 tools/comic-history/habit.py "$BRIEF" "$WORK"
-bash tools/comic-history/loudness.sh "$WORK/music.wav" "$WORK/mix.wav" -14
+# The delivered sound (owner 18/12, delivery.audio in opuscraft.config.json): no voice and, by
+# default, no music: only ambience, foley and hard SFX (habit.py's sfx.wav). The music stays apart
+# in $WORK/music-stem.wav; DELIVER_MUSIC=1 puts it back for one run (music.wav, the old mix).
+if [ "$(node tools/quality-config.mjs delivery.music)" = true ]; then SOUND="$WORK/music.wav"; else SOUND="$WORK/sfx.wav"; fi
+bash tools/comic-history/loudness.sh "$SOUND" "$WORK/mix.wav" -14
 AUDIO="$WORK/mix.wav" STYLE=kinetic bash grade.sh "$WORK/frames/frame-%05d.png" "$OUT"
 python3 tools/comic-history/kit.py "$WORK/kit-brief.json" "$WORK/timeline.json" "$OUT"
 node tools/qa-video.mjs --script "$BRIEF" --genre habit --style habit --layout "$WORK/timeline.json" --kit auto "$OUT"

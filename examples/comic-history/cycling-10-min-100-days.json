@@ -1,0 +1,364 @@
+{
+  "name": "cycling-10-min-100-days",
+  "genre": "habit",
+  "style": "habit",
+  "kind": "curiosity",
+  "title": "100 Days of a 10-Minute Bike Ride",
+  "publish": {
+    "title": "100 Days of a 10-Minute Bike Ride",
+    "description": "What a 10-minute bike ride every day for 100 days could look like, shown as 3D close-ups of the knees, lungs and heart on day 1 and day 100: joint fluid pumped in and out of the knee cartilage on each pedal stroke, faster shallow breaths becoming slower and deeper at rest, and a fuller squeeze pushing more blood up the aorta with each beat. A 2024 systematic review and meta-analysis of recreational sports (Oja et al., Sports Medicine - Open; 136 papers from 76 studies among 2.6 million adults) linked cycling to a 21% lower risk of death from any cause, and a 2017 UK Biobank study of 263,450 commuters (Celis-Morales et al., BMJ) linked cycle commuting to a 41% lower risk of all-cause mortality. These are links seen across studies, not a promise for one person; the trials and cohorts used different amounts of cycling from a single 10-minute daily ride, the close-ups are illustrations, and this video is not medical advice. Ask a doctor before starting if you have a knee or heart condition. Frames show the before and after side by side.\n\nSources: Oja et al., Sports Medicine - Open, April 2024; Celis-Morales et al., BMJ, April 2017.",
+    "tags": [
+      "100 days",
+      "cycling",
+      "bike ride",
+      "cardio",
+      "habit",
+      "challenge",
+      "health",
+      "3d animation",
+      "shorts"
+    ],
+    "thumbnails": [
+      {
+        "text": "WHICH HALF?",
+        "at": 0.7,
+        "clean": true
+      },
+      {
+        "text": "EASIER BREATHS",
+        "at": 8.7,
+        "clean": true
+      },
+      {
+        "text": "BEFORE AFTER",
+        "at": 23.18,
+        "clean": true
+      }
+    ]
+  },
+  "series": {
+    "kind": "curiosity",
+    "era": "modern",
+    "subject": "cycling knee lung heart",
+    "lang": "en"
+  },
+  "habit": {
+    "daily": "10-minute bike ride every day",
+    "days": 100,
+    "session": 600,
+    "sound": "synthwave",
+    "format": "versus",
+    "walker": "3d",
+    "kind": "cycle",
+    "accent": "lime",
+    "shots": [
+      {
+        "text": "WHICH HALF / IS 100?",
+        "tone": "neutral",
+        "scene": "split",
+        "cam": "pull",
+        "zoom": 1.25,
+        "beats": 3,
+        "see": "Split screen, one camera angle: day-1 cyclist grey and slow on the left, day-100 cyclist warm and fast at sunset on the right, asking which half is day 100.",
+        "action": "bike",
+        "bright": 1.14,
+        "lift": 16
+      },
+      {
+        "text": "10 MIN / BIKE.",
+        "tone": "neutral",
+        "day": 1,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "dive",
+        "at": [
+          0.47,
+          0.62
+        ],
+        "see": "Day-1 cyclist hunched over the handlebars on a grey morning street, pedalling slowly, camera diving fast toward the knees."
+      },
+      {
+        "text": "KNEES / CREAK.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "knee",
+        "state": 0,
+        "label": "KNEE · DAY 1",
+        "how": "CARTILAGE HAS NO BLOOD SUPPLY",
+        "path": "spiral",
+        "orbit": 35,
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-1 knee joint in lime light, kneecap wobbling, tendon strained red, only a little joint fluid moving, camera spiralling around the knee."
+      },
+      {
+        "text": "10 MIN. / FLIES BY.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-100 cyclist riding upright and easy on a warm bright street, smooth pedalling, camera panning left with the ride."
+      },
+      {
+        "text": "EVERY PEDAL / FEEDS IT.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "body3d",
+        "set": "knee",
+        "state": 1,
+        "change": [
+          "joint-fluid"
+        ],
+        "label": "KNEE · DAY 100",
+        "how": "EACH PEDAL PUMPS JOINT FLUID",
+        "path": "slide",
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-100 knee bending smoothly in bright lime light, joint fluid pumped in and out of the cartilage on each pedal stroke, camera sliding past."
+      },
+      {
+        "text": "RAIN. HILLS. / TRAFFIC.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "bike",
+        "sky": "night",
+        "rain": true,
+        "mood": "tired",
+        "cam": "tilt-down",
+        "see": "Day-1 cyclist hunched into the rain on a dark street, wheels turning slowly, camera tilting down toward the pedals."
+      },
+      {
+        "text": "LUNGS / BURN.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "body3d",
+        "set": "lung",
+        "state": 0.1,
+        "label": "LUNGS · DAY 1",
+        "how": "FAST, SHALLOW BREATHS",
+        "path": "crane",
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-1 lungs in lime light, breathing fast and shallow up the hill, air sacs puffing quickly, camera rising from below."
+      },
+      {
+        "text": "TEN MINUTES / EASY.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-right",
+        "see": "Day-100 cyclist pedalling smoothly down a sunlit street, steady knees and light feet, camera tracking right."
+      },
+      {
+        "text": "BREATHS / COME EASY.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "body3d",
+        "set": "lung",
+        "state": 1,
+        "change": [
+          "breathing"
+        ],
+        "label": "LUNGS · DAY 100",
+        "how": "SLOWER, DEEPER BREATHS",
+        "path": "top",
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-100 lungs in bright lime light, same size, slower deeper breaths filling every air sac, camera looking down from above."
+      },
+      {
+        "text": "LEGS / LIKE LEAD.",
+        "tone": "pain",
+        "day": 1,
+        "scene": "bike",
+        "sky": "day",
+        "rain": true,
+        "mood": "tired",
+        "cam": "push",
+        "see": "Day-1 cyclist struggling up a rainy slope, legs heavy, camera pushing in on the strained ride."
+      },
+      {
+        "text": "DAY 30",
+        "tone": "neutral",
+        "day": 30,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with day 30 marked by a gold box and a month of red crosses filling in, white flash on the cut."
+      },
+      {
+        "text": "SORE. / ALMOST QUIT.",
+        "tone": "pain",
+        "scene": "bike",
+        "sky": "day",
+        "mood": "tired",
+        "cam": "tilt-up",
+        "see": "Day-30 cyclist stopped on a cold street, tired and ready to quit, camera tilting up from the pedals to the slumped shoulders."
+      },
+      {
+        "text": "BACK / SCREAMS. STOP?",
+        "tone": "pain",
+        "scene": "bike",
+        "sky": "night",
+        "rain": true,
+        "mood": "tired",
+        "cam": "pan-right",
+        "see": "Day-30 cyclist climbing slowly in night rain, hand on a sore back, camera panning right as doubt creeps in."
+      },
+      {
+        "text": "HEART / KEEPS UP.",
+        "tone": "mechanism",
+        "scene": "body3d",
+        "set": "heart",
+        "state": 0.3,
+        "label": "HEART · DAY 30",
+        "how": "MORE BLOOD PER BEAT",
+        "path": "orbit",
+        "orbit": 25,
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-30 heart in lime light beating slower and fuller, more blood pushed up the aorta each beat, camera circling the heart."
+      },
+      {
+        "text": "EASIER / EVERY BEAT.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "body3d",
+        "set": "heart",
+        "state": 1,
+        "change": [
+          "heart"
+        ],
+        "label": "HEART · DAY 100",
+        "how": "SLOWER, FULLER BEATS",
+        "path": "spiral",
+        "orbit": 40,
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-100 heart beating slow and strong in bright lime light, a full slug of blood up the aorta each beat, camera spiralling closer."
+      },
+      {
+        "text": "21% LOWER / RISK.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bars",
+        "drop": 21,
+        "title": "ALL-CAUSE MORTALITY",
+        "names": [
+          "NON-CYCLISTS",
+          "CYCLISTS"
+        ],
+        "source": "LINKED · 2.6M ADULTS",
+        "cam": "still",
+        "see": "Bar chart titled all-cause mortality, non-cyclists against cyclists, the gold cyclists bar drops 21 percent, labelled -21 percent, source line below."
+      },
+      {
+        "text": "ONE THOUSAND / MINUTES.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pull",
+        "hud": {
+          "total": [
+            0,
+            1000
+          ],
+          "unit": "MIN"
+        },
+        "see": "Day-100 cyclist rolling easily on a sunny street, the clock turning into a total of 1,000 minutes."
+      },
+      {
+        "text": "DAY 100",
+        "tone": "neutral",
+        "day": 100,
+        "scene": "calendar",
+        "flash": true,
+        "cam": "still",
+        "see": "Calendar card with all one hundred days crossed off in red, gold glow on the final box, white flash on the cut."
+      },
+      {
+        "text": "HILLS / FEEL FLAT.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "push",
+        "see": "Day-100 cyclist riding up an easy hill with a light smooth pedal stroke, warm evening light, camera pushing in."
+      },
+      {
+        "text": "BREATHS / STAY EASY.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "body3d",
+        "set": "lung",
+        "state": 1,
+        "label": "LUNGS · DAY 100",
+        "how": "SLOWER, DEEPER BREATHS",
+        "path": "orbit",
+        "orbit": 30,
+        "push": 0.12,
+        "zoom": 1,
+        "see": "Day-100 lungs glowing lime, slow deep breaths at rest, camera circling the airways."
+      },
+      {
+        "text": "TEN MINUTES / DONE.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "emerge",
+        "zoom": 3.2,
+        "at": [
+          0.45,
+          0.55
+        ],
+        "see": "Coming out of the body onto the day-100 cyclist's orange shoes on a sunset street, easy pedalling, one more ride done."
+      },
+      {
+        "text": "STILL / RIDING.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-right",
+        "see": "Day-100 cyclist riding through the warm evening street, shoulders relaxed, camera panning right."
+      },
+      {
+        "text": "SAME ROUTE. / EASIER NOW.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "bike",
+        "sky": "day",
+        "mood": "strong",
+        "cam": "pan-left",
+        "see": "Day-100 cyclist on the same sunny route, relaxed and upright, camera panning left with the smooth ride."
+      },
+      {
+        "text": "SAME BIKE. / NEW LEGS.",
+        "tone": "reward",
+        "day": 100,
+        "scene": "split",
+        "change": [
+          "joint-fluid",
+          "breathing",
+          "heart"
+        ],
+        "cam": "pull",
+        "zoom": 1.2,
+        "see": "Split screen one camera angle: day-1 cyclist grey and tired on the left, day-100 cyclist warm and strong on the right, same bike, new legs.",
+        "action": "bike"
+      }
+    ]
+  }
+}
