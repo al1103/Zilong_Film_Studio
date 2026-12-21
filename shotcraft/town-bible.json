@@ -1,0 +1,281 @@
+{
+  "note": "Thị trấn Gạch Hồng: bối cảnh và dàn nhân vật cố định của truyện 'Ở thị trấn này...' (docs/town-stories.md). Tự thiết kế, không chép kênh nào. Blender (tools/town/town.py) và bộ kiểm tra (tools/town/check-episode.mjs) cùng đọc file này.",
+  "town": {
+    "name": "Gạch Hồng",
+    "look": "khối vuông kiểu R6, mái ngói đỏ, tường vôi nhiều màu, lát gạch hồng, pastel ấm, không viền đen",
+    "places": {
+      "square": {
+        "at": [
+          0,
+          0
+        ],
+        "about": "quảng trường lát gạch hồng bán kính ~17, cây đa giữa"
+      },
+      "banyan": {
+        "at": [
+          0,
+          0
+        ],
+        "about": "cây đa khối: thân nâu, rễ phụ, tán lá khối xanh"
+      },
+      "ring": {
+        "at": [
+          0,
+          0
+        ],
+        "about": "vòng tròn sơn trắng bán kính 11,5"
+      },
+      "stools": {
+        "at": [
+          0,
+          0
+        ],
+        "about": "ba vòng ghế quanh gốc đa (bán kính 5,5 / 7,5 / 9,5, đủ 100 chỗ); chỗ số 0 là \"gap\""
+      },
+      "loa": {
+        "at": [
+          14,
+          12
+        ],
+        "about": "cột loa phường hai phễu, biển treo dưới loa"
+      },
+      "board": {
+        "at": [
+          -14,
+          14
+        ],
+        "about": "bảng tin tường vàng cạnh quảng trường (lịch, thông báo)"
+      },
+      "steps": {
+        "at": [
+          -26,
+          -15.8
+        ],
+        "about": "bậc thềm nhà Bi, nhà ống xanh ngọc"
+      },
+      "shop": {
+        "at": [
+          26,
+          13
+        ],
+        "about": "tiệm tạp hoá cô Tư, mái bạt sọc, thùng hàng"
+      },
+      "cafe": {
+        "at": [
+          26,
+          -13
+        ],
+        "about": "quán cà phê vỉa hè, dù, quầy"
+      },
+      "pho": {
+        "at": [
+          44,
+          13
+        ],
+        "about": "quán phở, cột đèn"
+      },
+      "school": {
+        "at": [
+          -44,
+          13
+        ],
+        "about": "trường vàng mở mặt trước, bàn học trong lớp"
+      },
+      "bus": {
+        "at": [
+          46,
+          -11
+        ],
+        "about": "bến xe buýt, xe buýt khối xanh lá"
+      },
+      "bench": {
+        "at": [
+          -44,
+          -13
+        ],
+        "about": "ghế đá công viên trước nhà bà Sáu"
+      },
+      "gate": {
+        "at": [
+          70,
+          0
+        ],
+        "about": "cổng thị trấn hai trụ, biển tên"
+      },
+      "outside": {
+        "at": [
+          80,
+          0
+        ],
+        "about": "đường đất ngoài cổng"
+      },
+      "gap": {
+        "at": [
+          5.5,
+          0
+        ],
+        "about": "chỗ ghế số 0 ở vòng trong, quay ra hướng +x"
+      }
+    }
+  },
+  "cast": {
+    "bi": {
+      "name": "Bi",
+      "role": "nhân vật chính, người kể ngôi thứ nhất, mới chuyển tới",
+      "item": "balo cam to, nhô quá vai, miếng vá ngôi sao",
+      "kid": true,
+      "colors": {
+        "shirt": [
+          0.36,
+          0.72,
+          0.95
+        ],
+        "pants": [
+          0.13,
+          0.17,
+          0.32
+        ],
+        "skin": [
+          0.96,
+          0.78,
+          0.6
+        ],
+        "hair": [
+          0.08,
+          0.06,
+          0.05
+        ],
+        "item": [
+          1.0,
+          0.5,
+          0.08
+        ]
+      }
+    },
+    "na": {
+      "name": "Na",
+      "role": "bạn nhà bên, nhanh nhảu, biết hết luật",
+      "item": "áo mưa vàng có mũ trùm",
+      "kid": true,
+      "colors": {
+        "shirt": [
+          1.0,
+          0.82,
+          0.12
+        ],
+        "pants": [
+          0.2,
+          0.55,
+          0.35
+        ],
+        "skin": [
+          0.93,
+          0.72,
+          0.55
+        ],
+        "hair": [
+          0.1,
+          0.07,
+          0.05
+        ],
+        "item": [
+          1.0,
+          0.82,
+          0.12
+        ]
+      }
+    },
+    "bac-lam": {
+      "name": "bác Lâm",
+      "role": "tổ trưởng dân phố, nghiêm mà mềm lòng",
+      "item": "loa cầm tay trắng đỏ, không rời tay",
+      "kid": false,
+      "colors": {
+        "shirt": [
+          0.55,
+          0.36,
+          0.22
+        ],
+        "pants": [
+          0.42,
+          0.42,
+          0.45
+        ],
+        "skin": [
+          0.9,
+          0.7,
+          0.52
+        ],
+        "hair": [
+          0.78,
+          0.78,
+          0.8
+        ],
+        "item": [
+          0.9,
+          0.15,
+          0.12
+        ]
+      }
+    },
+    "co-tu": {
+      "name": "cô Tư",
+      "role": "chủ tiệm tạp hoá, nói nhiều, tốt bụng",
+      "item": "nón lá",
+      "kid": false,
+      "colors": {
+        "shirt": [
+          0.62,
+          0.4,
+          0.78
+        ],
+        "pants": [
+          0.1,
+          0.1,
+          0.12
+        ],
+        "skin": [
+          0.92,
+          0.72,
+          0.55
+        ],
+        "hair": [
+          0.08,
+          0.06,
+          0.05
+        ],
+        "item": [
+          0.93,
+          0.85,
+          0.6
+        ]
+      }
+    }
+  },
+  "avoid": {
+    "note": "Nhận diện của kênh khác: không dùng cho nhân vật nào của mình.",
+    "looks": [
+      "vest đỏ",
+      "mũ phớt đỏ",
+      "fedora",
+      "kính tròn vàng",
+      "mặt xám"
+    ],
+    "phrases": [
+      "In This Town",
+      "Except me",
+      "Except ME"
+    ],
+    "rules": [
+      "không chạm đất",
+      "không nói tên",
+      "không dùng tay",
+      "không thở",
+      "không tắm",
+      "chạm đất",
+      "nói tên mình",
+      "dùng tay",
+      "tắm"
+    ]
+  }
+}

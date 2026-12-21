@@ -247,10 +247,25 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   Giấy phép riêng: dùng miễn phí, không được bán, chia sẻ phải dẫn link kênh SyphoDev, nên không chép file của họ vào repo.
   Không dùng cookie `ROBLOSECURITY`, chỉ Open Cloud key từ biến môi trường. Chi tiết và việc từng skill làm:
   [docs/roblox.md](docs/roblox.md).
+- **Kênh "Every Time I BLINK" (18/12, chủ repo "thêm 1 kênh nũa", chọn "3D Blender"):** kênh truyện thiếu nhi tiếng
+  Anh, 16:9, chương 45–90 s, mỗi lần chớp mắt Toby già thêm một tuổi. `bash make-blink.sh examples/blink/blink-ch1.json`
+  (dừng ở sheet.jpg chờ duyệt). Nhân vật, tuổi, chỗ đứng: `shotcraft/blink-bible.json`; bộ kiểm `tools/blink/episode.mjs`;
+  hồ sơ studio `blink`. Chi tiết: [docs/blink.md](docs/blink.md). Giao (chủ repo 18/12): `<tên>-no-voice.mp4` chỉ có
+  ambience + foley + hard SFX, không nhạc, không lời, kèm `<tên>.srt` để chủ repo tự lồng tiếng (`blink.audio` trong
+  opuscraft.config.json; `stems/` có 3 lớp tách riêng). Chương 1 là sinh nhật 9 tuổi (đèn flash, pháo giấy, ước nến),
+  không dùng mạch bữa sáng + bảng luật để khác truyện Nhà Bin; bố áo len cam gỉ, mũ lưỡi trai xanh than, không kính.
 - **Video Roblox 6 s (18/12, chủ repo "làm 1 video 6s bằng roblox"):** `bash make-roblox.sh examples/roblox/last-jump.json`.
   Blender dựng bản xem trước kiểu khối R6 (EEVEE 720p ~10 s/khung, phóng lên 1080×1920), nhạc + SFX bằng code, `.srt`,
   kit, 3 thumbnail; kèm bộ cutscene `.rbxmx` cho Roblox Studio từ cùng spec để quay bản thật. Không logo/tài sản Roblox.
   Chi tiết: [docs/roblox-video.md](docs/roblox-video.md).
+- **Truyện kiểu Roblox dựng bằng Blender (18/12, chủ repo "setup cho roblox", "học roblox", "dùng blender để render chứ"):**
+  `bash make-blocky.sh <brief>`, dừng ở ảnh duyệt (`beats.md` + `sheet.jpg`) tới khi `LOOK_APPROVED=1`. Hai khuôn dùng chung
+  `tools/blocky` (người khối, mặt, nhịp chữ tiếng Việt theo âm tiết, nhạc + tiếng động, phụ đề từng chữ, kit):
+  `format: "town"` "Ở thị trấn này..." Short 9:16 ([docs/town-stories.md](docs/town-stories.md), thị trấn Gạch Hồng, 3 câu hỏi
+  luật, 7 nhịp) và `format: "counter"` truyện có bộ đếm 16:9 chia chương ([docs/counter-stories.md](docs/counter-stories.md),
+  nhà Bin, HUD + đồng hồ + góc thấp sau mỗi lần cơ chế xảy ra, phụ đề màu theo người nói, chữ vàng giấu). Không chép nhân vật,
+  lời, tiêu đề của Gelo hay Skylox (`avoid` trong bible); không logo hay chữ Roblox trong hình, tiêu đề, thumbnail.
+  Kit để chủ kênh tự chọn "Made for kids" (COPPA). Mặc định ở `opuscraft.config.json` → `blocky`, `town`, `counter`.
 - **Style reel trên GitHub (18/12, chủ repo "dựng hết sau đó tôi chỉ cầm về trên máy cá nhân"):**
   `.github/workflows/style-reel.yml` (chạy tay) dựng mỗi style Lemo một đoạn 7 s trên máy GitHub, ghép thành
   `style-reel*.mp4` dưới 100 MB + `.srt` chương + `styles.md`, kèm từng đoạn riêng và 8 card shotcraft có code.

@@ -1,0 +1,545 @@
+{
+  "name": "blink-ch1",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 1)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "ONE BLINK = ONE YEAR?!",
+  "premise": "On his ninth birthday, Toby learns that every blink makes him one year older; birthday traditions keep making him blink.",
+  "blink": {
+    "chapter": 1,
+    "chapterTitle": "The birthday blink",
+    "start": 9,
+    "letter": {
+      "char": "Y",
+      "place": "cookie-jar"
+    },
+    "next": "Tape my eyes open"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "dad",
+      "text": "Birthday boy! Say *cheese*!",
+      "shots": [
+        {
+          "see": "Wide birthday kitchen: balloons, bunting, a two-tier cake in front of nine-year-old Toby; Mom and Pip beside him, Dad aims the party camera; the gold Y glints in the cookie jar",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "happy"
+            },
+            {
+              "id": "mom",
+              "at": "beside",
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "pip",
+              "at": "pip-stand",
+              "do": "stand",
+              "face": "happy"
+            },
+            {
+              "id": "dad",
+              "at": "photo",
+              "do": "photo",
+              "face": "happy"
+            }
+          ],
+          "props": [
+            "cake",
+            "camera"
+          ],
+          "letter": true,
+          "id": "hook"
+        },
+        {
+          "see": "Close on Toby grinning for the photo; the camera flash pops white, he blinks, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "chair",
+              "do": "sit",
+              "face": "happy"
+            },
+            {
+              "id": "dad",
+              "at": "photo",
+              "do": "photo",
+              "face": "calm"
+            }
+          ],
+          "blink": {
+            "to": 10,
+            "at": 0.6
+          },
+          "props": [
+            "cake",
+            "camera"
+          ],
+          "fx": "flash",
+          "letter": true
+        }
+      ]
+    },
+    {
+      "beat": "proof",
+      "who": "counter",
+      "text": "Age: *ten*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 0
+          }
+        }
+      ],
+      "story": "proof"
+    },
+    {
+      "beat": "proof",
+      "who": "toby",
+      "text": "Why are my sleeves so *short*?",
+      "shots": [
+        {
+          "see": "Toby stands up from his chair, sleeves halfway up his arms; low angle, the table and cake look small beside him",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -12
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "shock",
+              "yaw": -30
+            }
+          ],
+          "props": [
+            "cake"
+          ],
+          "compare": "table"
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "second",
+      "who": "pip",
+      "text": "Surprise! *POP!*",
+      "shots": [
+        {
+          "see": "Pip jumps up next to Toby with a pink popper; confetti bursts at his face, he blinks, BLINK!",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "drift",
+            "az": -90,
+            "shift": [
+              1.9,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "pip-stand",
+              "do": "point",
+              "face": "happy",
+              "yaw": -30
+            },
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "calm"
+            }
+          ],
+          "blink": {
+            "to": 11,
+            "at": 0.3
+          },
+          "props": [
+            "popper",
+            "cake"
+          ],
+          "fx": "confetti"
+        }
+      ]
+    },
+    {
+      "beat": "second",
+      "who": "counter",
+      "text": "Age: *eleven*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "second",
+      "who": "mom",
+      "text": "Sweetie... you were *this* small a minute ago!",
+      "shots": [
+        {
+          "see": "Mom holds a flat hand out at her shoulder, where Toby's head used to reach",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "beside",
+              "do": "measure",
+              "face": "shock"
+            },
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "sweat"
+            }
+          ],
+          "compare": "mom"
+        },
+        {
+          "see": "Toby stares down at his own arms: the green sleeves stop halfway to his wrists",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "look-hands",
+              "face": "scared"
+            }
+          ]
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "realize",
+      "who": "toby",
+      "text": "Every time I *blink*... I get one year *older*!",
+      "shots": [
+        {
+          "see": "Close on Toby, eyes wide: he has worked it out",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -40
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "point",
+              "face": "shock"
+            }
+          ]
+        },
+        {
+          "see": "Wide: the whole family frozen around the cake, staring at Toby",
+          "cam": {
+            "on": "toby",
+            "size": "wide",
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "mom",
+              "at": "beside",
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "dad",
+              "at": "photo",
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "pip",
+              "at": "pip-stand",
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": [
+            "cake"
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "wish",
+      "who": "mom",
+      "text": "Okay... cake! Close your eyes and make a *wish*!",
+      "shots": [
+        {
+          "see": "Mom smiles out of habit and lights the candles",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "push",
+            "az": -60
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "beside",
+              "do": "talk",
+              "face": "happy"
+            },
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "calm"
+            }
+          ],
+          "props": [
+            "cake",
+            "candles"
+          ]
+        },
+        {
+          "see": "Close on Toby leaning over the cake, little flames dancing under his chin",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "push",
+            "az": -110
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "happy"
+            }
+          ],
+          "props": [
+            "cake",
+            "candles"
+          ],
+          "letter": true
+        }
+      ],
+      "role": "twist"
+    },
+    {
+      "beat": "wish",
+      "who": "dad",
+      "text": "Wait! Not your *eyes*!",
+      "shots": [
+        {
+          "see": "Close on Dad lowering the camera, shouting",
+          "cam": {
+            "on": "dad",
+            "size": "close",
+            "move": "push",
+            "az": 168
+          },
+          "actors": [
+            {
+              "id": "dad",
+              "at": "photo",
+              "do": "shout",
+              "face": "shout"
+            }
+          ],
+          "props": [
+            "camera"
+          ]
+        },
+        {
+          "see": "Close on Toby squeezing his eyes shut for the wish, candlelight on his face, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "calm"
+            }
+          ],
+          "blink": {
+            "to": 12,
+            "at": 0.4
+          },
+          "props": [
+            "cake",
+            "candles"
+          ]
+        }
+      ],
+      "tone": "pain"
+    },
+    {
+      "beat": "wish",
+      "who": "counter",
+      "text": "Age: *twelve*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "stop",
+      "who": "toby",
+      "text": "I wish... I could just stop *blinking*.",
+      "shots": [
+        {
+          "see": "Toby, now twelve, stands as tall as Mom's chin; Pip looks way up at him; the candles still burn",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "sweat"
+            },
+            {
+              "id": "mom",
+              "at": "beside",
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "pip",
+              "at": "pip-stand",
+              "do": "stand",
+              "face": "shock"
+            }
+          ],
+          "props": [
+            "cake",
+            "candles"
+          ],
+          "compare": "mom"
+        }
+      ],
+      "story": "human",
+      "tone": "mechanism"
+    },
+    {
+      "beat": "hook-next",
+      "who": "toby",
+      "text": "My eyes are so dry... Best *birthday* ever...",
+      "shots": [
+        {
+          "see": "Close on Toby fighting not to blink: eyes huge, red lines, a tear in each corner",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -70
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "strain"
+            }
+          ]
+        },
+        {
+          "see": "Extreme close on Toby's eyes, lids half down and dropping, frame shakes; cut to black, the chapter 2 card",
+          "cam": {
+            "on": "toby",
+            "size": "xclose",
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "toby-stand",
+              "do": "stand",
+              "face": "droop"
+            }
+          ]
+        }
+      ],
+      "hold": 0.6
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 2,
+      "text": "EVERY BLINK = +1 YEAR?!"
+    },
+    {
+      "line": 7,
+      "text": "DON'T MAKE A WISH!"
+    },
+    {
+      "line": 10,
+      "text": "AGE TWELVE NOW?!"
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}

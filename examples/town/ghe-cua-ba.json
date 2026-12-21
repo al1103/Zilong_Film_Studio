@@ -1,0 +1,1404 @@
+{
+  "name": "ghe-cua-ba",
+  "title": "Ở thị trấn này, KHÔNG AI được NGỒI XUỐNG...",
+  "genre": "story",
+  "format": "town",
+  "look": "town3d",
+  "lang": "vi",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "hook": "CẤM NGỒI",
+  "premise": "Thị trấn Gạch Hồng không ai được ngồi, vì 40 năm nay cả thị trấn đứng chờ bà của Bi về ngồi chiếc ghế đầu tiên.",
+  "town": {
+    "rule": "Không ai được ngồi xuống.",
+    "frame": "Quảng trường đông người ai cũng đứng, 99 cái ghế nhựa đỏ bị xích quanh gốc đa, biển CẤM NGỒI trên cột loa.",
+    "gags": [
+      "ông bán phở ngủ đứng dựa cột đèn",
+      "học sinh học trên bàn cao tới cằm",
+      "quán cà phê xếp ghế thành tháp, khách uống đứng",
+      "xe buýt không ghế, ai cũng đu tay vịn",
+      "bà Sáu đứng đan cái khăn dài ba mét",
+      "loa vừa hát là cả phố phải nhảy"
+    ],
+    "exception": "Bi mang trong balo cái ghế thứ một trăm của bà.",
+    "cost": "Ai ngồi xuống thì loa phường hát và cả thị trấn phải nhảy.",
+    "reveal": "Cả thị trấn đứng chờ bà của Bi về ngồi đầu tiên, bốn mươi năm.",
+    "resolve": "Bi đặt ghế của bà vào chỗ trống và ngồi xuống thay bà, điều bị cấm, thế là loa hát hết bài và ai cũng được ngồi.",
+    "seeds": [
+      {
+        "id": "ghe-do",
+        "plant": 16,
+        "pay": 33,
+        "what": "99 ghế đỏ xích quanh cây đa, thiếu một chỗ"
+      },
+      {
+        "id": "lich",
+        "plant": 17,
+        "pay": 29,
+        "what": "lịch đếm 14.610 ngày = 40 năm"
+      },
+      {
+        "id": "loa",
+        "plant": 11,
+        "pay": 32,
+        "what": "loa chỉ hát một câu rồi tắt"
+      },
+      {
+        "id": "balo",
+        "plant": 8,
+        "pay": 25,
+        "what": "balo của bà, trong có ghế nhựa xanh"
+      }
+    ],
+    "music": "xom",
+    "tint": "warm",
+    "comment": "Nếu về thị trấn Gạch Hồng, bạn sẽ mang ghế màu gì?"
+  },
+  "lines": [
+    {
+      "beat": "luat",
+      "text": "Ở thị trấn này, không ai được *ngồi* xuống.",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Toàn cảnh quảng trường nắng: cây đa giữa, vòng ghế đỏ bị xích quanh gốc, đám đông ai cũng đứng nhìn lên, biển CẤM NGỒI ở cột loa",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "crowd": {
+            "n": 26,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "look": "banyan",
+            "seed": 1
+          }
+        },
+        {
+          "id": "sign",
+          "see": "Cận biển CẤM NGỒI treo dưới hai phễu loa, trời xanh",
+          "cam": {
+            "on": "loa",
+            "size": "sign",
+            "az": -120,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Ông bán phở *ngủ đứng*, dựa vào cột đèn.",
+      "shots": [
+        {
+          "see": "Ông bán phở tạp dề trắng đứng ngủ nghiêng dựa cột đèn, nồi phở bốc hơi",
+          "cam": {
+            "on": "pho",
+            "size": "mid",
+            "az": -70,
+            "move": "drift"
+          },
+          "actors": [
+            {
+              "id": "pho",
+              "extra": "cook",
+              "at": "pho",
+              "off": [
+                1.5,
+                -1
+              ],
+              "yaw": -90,
+              "do": "sleep-lean",
+              "face": "sleepy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Học sinh học trên *bàn cao* tới cằm.",
+      "shots": [
+        {
+          "see": "Lớp học mở mặt trước: hàng bàn cao tới cằm, học sinh đứng gác cằm lên bàn, cô giáo chỉ bảng",
+          "cam": {
+            "on": "school",
+            "size": "mid",
+            "az": -90,
+            "move": "pull"
+          },
+          "crowd": {
+            "n": 6,
+            "grid": "desks",
+            "do": "chin",
+            "face": "calm",
+            "seed": 2,
+            "kids": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Quán cà phê xếp ghế thành *tháp*, khách uống đứng.",
+      "shots": [
+        {
+          "see": "Tháp ghế nhựa đỏ cao gấp ba người, khách đứng cầm ly cà phê dưới dù",
+          "cam": {
+            "on": "cafe",
+            "size": "mid",
+            "az": 70,
+            "move": "crane-up"
+          },
+          "crowd": {
+            "n": 4,
+            "place": "cafe",
+            "r": [
+              2.5,
+              5
+            ],
+            "do": "drink",
+            "look": "cam",
+            "seed": 3
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Xe buýt không có ghế, chỉ có *tay vịn*.",
+      "shots": [
+        {
+          "see": "Xe buýt xanh lá đỗ ở bến, nhìn ngang thấy hàng người đứng đu tay vịn qua cửa sổ",
+          "cam": {
+            "on": "bus",
+            "size": "mid",
+            "az": 75,
+            "move": "drift"
+          },
+          "props": {
+            "bus_riders": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "luat",
+      "text": "Bà Sáu đứng đan len, đan được cái khăn dài *ba mét*.",
+      "shots": [
+        {
+          "see": "Bà Sáu tóc bạc đứng cạnh ghế đá bỏ trống, khăn len đỏ dài vắt quá ghế chạy dài trên đất",
+          "cam": {
+            "on": "bench",
+            "size": "mid",
+            "az": 80,
+            "move": "orbit-l"
+          },
+          "actors": [
+            {
+              "id": "sau",
+              "extra": "granny",
+              "at": "bench",
+              "off": [
+                0,
+                1.8
+              ],
+              "yaw": 90,
+              "do": "knit",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "scarf": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "canh-bao",
+      "text": "Ai lỡ ngồi xuống, *loa phường* sẽ hát, và cả thị trấn phải *nhảy*.",
+      "shots": [
+        {
+          "see": "Cận hai phễu loa phường rung, vòng sóng âm toả ra",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Đám đông quảng trường nhảy đều một điệu, tay giơ lên, mặt khổ sở",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 30,
+            "move": "orbit-r"
+          },
+          "crowd": {
+            "n": 22,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "dance",
+            "face": "sad",
+            "seed": 4
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Tôi chuyển tới hôm thứ Hai, mang theo cái *balo* của bà.",
+      "shots": [
+        {
+          "see": "Bi đeo balo cam to đi qua cổng thị trấn, nhìn quanh",
+          "cam": {
+            "on": "gate",
+            "size": "mid",
+            "az": 200,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                4,
+                0
+              ],
+              "to": [
+                -3,
+                0
+              ],
+              "yaw": 180,
+              "do": "walk",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Cận lưng Bi: balo cam to có miếng vá ngôi sao",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 20,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gate",
+              "off": [
+                -6,
+                0
+              ],
+              "yaw": 180,
+              "do": "stand",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bà dặn: tới nơi thì cứ *ngồi* nghỉ chân.",
+      "shots": [
+        {
+          "see": "Bi đứng trước bậc thềm nhà ống xanh ngọc, lau trán",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 100,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                2
+              ],
+              "yaw": 90,
+              "do": "wipe",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Thế là tôi *ngồi* xuống bậc thềm.",
+      "shots": [
+        {
+          "see": "Bi ngồi xuống bậc thềm, balo vẫn đeo, mặt thoải mái",
+          "cam": {
+            "on": "steps",
+            "size": "close",
+            "az": 90,
+            "move": "still"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Loa phường hát đúng *một câu*, rồi tắt.",
+      "shots": [
+        {
+          "see": "Loa phường rung một nhịp rồi tắt, sóng âm dừng giữa chừng",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -70,
+            "move": "shake"
+          },
+          "props": {
+            "loa_wave": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Cả phố đã kịp *nhảy* được nửa điệu.",
+      "shots": [
+        {
+          "see": "Cả phố đứng khựng giữa điệu nhảy, một chân co, tay giơ, nhìn về Bi",
+          "cam": {
+            "on": "steps",
+            "size": "wide",
+            "az": 60,
+            "move": "pull"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "shock"
+            }
+          ],
+          "crowd": {
+            "n": 12,
+            "place": "steps",
+            "box": [
+              -8,
+              4,
+              8,
+              12
+            ],
+            "do": "freeze",
+            "look": "bi",
+            "face": "shock",
+            "seed": 5
+          }
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "Bác Lâm tổ trưởng cầm loa chạy tới: Ở đây *cấm ngồi*!",
+      "shots": [
+        {
+          "see": "Bác Lâm ria bạc chạy tới, giơ loa cầm tay hét",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 20,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                9,
+                5
+              ],
+              "to": [
+                3,
+                3
+              ],
+              "yaw": 200,
+              "do": "run",
+              "face": "angry"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                0.6
+              ],
+              "yaw": 90,
+              "do": "sit",
+              "face": "shock"
+            }
+          ]
+        },
+        {
+          "see": "Cận mặt bác Lâm hét vào loa cầm tay",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": -150,
+            "move": "shake"
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                2.5,
+                3
+              ],
+              "yaw": 210,
+              "do": "shout",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "den",
+      "text": "*Na* nhà bên kéo tôi đứng dậy.",
+      "shots": [
+        {
+          "see": "Na áo mưa vàng kéo tay Bi đứng lên, bác Lâm khoanh tay sau lưng",
+          "cam": {
+            "on": "steps",
+            "size": "mid",
+            "az": 70,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "steps",
+              "off": [
+                -1.8,
+                1.6
+              ],
+              "yaw": 0,
+              "do": "pull",
+              "face": "scared"
+            },
+            {
+              "id": "bi",
+              "at": "steps",
+              "off": [
+                0,
+                1.4
+              ],
+              "yaw": 160,
+              "do": "stand",
+              "face": "shock"
+            },
+            {
+              "id": "bac-lam",
+              "at": "steps",
+              "off": [
+                3,
+                4
+              ],
+              "yaw": 210,
+              "do": "stand",
+              "face": "angry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Nhưng ở đây có *ba thứ* lạ.",
+      "shots": [
+        {
+          "see": "Bi và Na đứng nhìn quảng trường từ xa, cây đa ở giữa",
+          "cam": {
+            "on": "na",
+            "size": "ots",
+            "az": 200,
+            "move": "push"
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                -15,
+                -3
+              ],
+              "yaw": 10,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -15,
+                -0.8
+              ],
+              "yaw": 0,
+              "do": "point",
+              "face": "calm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "*Chín mươi chín* cái ghế đỏ, xích quanh cây đa.",
+      "shots": [
+        {
+          "see": "Nhìn từ trên xuống: vòng 99 ghế nhựa đỏ bị xích quanh gốc đa, có một chỗ trống",
+          "cam": {
+            "on": "stools",
+            "size": "top",
+            "az": -90,
+            "move": "crane-down"
+          }
+        },
+        {
+          "see": "Cận chỗ trống giữa hai ghế đỏ, sợi xích chùng xuống",
+          "cam": {
+            "on": "gap",
+            "size": "close",
+            "az": 0,
+            "move": "push"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Một tấm *lịch* đếm mười bốn nghìn ngày.",
+      "shots": [
+        {
+          "see": "Bảng tin vàng: tấm lịch to ghi 14.610 NGÀY, số đổi lên một",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_tick": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "manh-moi",
+      "text": "Và cái loa chưa bao giờ hát *hết một bài*.",
+      "shots": [
+        {
+          "see": "Loa phường im lặng lúc chiều, chim đậu trên phễu",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -80,
+            "move": "drift"
+          },
+          "light": "dusk"
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Chiều thứ Tư, *cô Tư* tạp hoá mỏi chân, ngồi lên thùng hàng.",
+      "shots": [
+        {
+          "see": "Cô Tư đội nón lá đứng xoa lưng trước tiệm tạp hoá",
+          "cam": {
+            "on": "co-tu",
+            "size": "mid",
+            "az": -60,
+            "move": "push"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                0,
+                -2.5
+              ],
+              "yaw": -90,
+              "do": "rub-back",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "see": "Cô Tư ngồi phịch lên thùng hàng, thở ra",
+          "cam": {
+            "on": "co-tu",
+            "size": "close",
+            "az": -100,
+            "move": "still"
+          },
+          "light": "dusk",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                1.5,
+                -2.5
+              ],
+              "yaw": -90,
+              "do": "sit",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "crate": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "*Loa hát*. Cả thị trấn nhảy tới tối.",
+      "shots": [
+        {
+          "see": "Loa rung mạnh, sóng âm toả",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -45,
+            "move": "shake"
+          },
+          "light": "dusk",
+          "props": {
+            "loa_wave": true
+          }
+        },
+        {
+          "see": "Hoàng hôn rồi đêm: cả quảng trường nhảy, đèn đường bật sáng",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": 120,
+            "move": "orbit-l"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 24,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "dance",
+            "face": "sad",
+            "seed": 6
+          },
+          "actors": [
+            {
+              "id": "na",
+              "at": "square",
+              "off": [
+                -12,
+                -6
+              ],
+              "yaw": 30,
+              "do": "dance",
+              "face": "sad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Hàng của cô Tư *lăn khắp phố*.",
+      "shots": [
+        {
+          "see": "Bắp cải, cam, hộp mì lăn trên đường lát gạch dưới đèn đêm, cô Tư vừa nhảy vừa đuổi",
+          "cam": {
+            "on": "shop",
+            "size": "mid",
+            "az": -50,
+            "move": "drift"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "co-tu",
+              "at": "shop",
+              "off": [
+                -2,
+                -6
+              ],
+              "yaw": -20,
+              "do": "dance",
+              "face": "shock"
+            }
+          ],
+          "props": {
+            "spill": true,
+            "crate": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "cai-gia",
+      "text": "Cả phố *nhìn tôi*. Mọi chuyện bắt đầu từ khi tôi tới.",
+      "shots": [
+        {
+          "see": "Bi đứng giữa phố, xung quanh mọi người quay lại nhìn chằm chằm",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 200,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "square",
+              "off": [
+                16,
+                -4
+              ],
+              "yaw": 180,
+              "do": "stand",
+              "face": "sad"
+            }
+          ],
+          "crowd": {
+            "n": 12,
+            "place": "square",
+            "box": [
+              18,
+              -12,
+              30,
+              6
+            ],
+            "do": "stand",
+            "look": "bi",
+            "face": "angry",
+            "seed": 7
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tối đó, *bác Lâm* gọi tôi ra cây đa.",
+      "shots": [
+        {
+          "see": "Đêm, cây đa sáng đèn, bác Lâm đứng cạnh vòng ghế đỏ, Bi đi tới",
+          "cam": {
+            "on": "banyan",
+            "size": "wide",
+            "az": -30,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "stools",
+              "off": [
+                7.5,
+                -2
+              ],
+              "yaw": 180,
+              "do": "stand",
+              "face": "calm"
+            },
+            {
+              "id": "bi",
+              "at": "stools",
+              "off": [
+                14,
+                -5
+              ],
+              "to": [
+                10,
+                -3
+              ],
+              "yaw": 160,
+              "do": "walk",
+              "face": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác hỏi: cái *balo* này, cháu lấy ở đâu?",
+      "shots": [
+        {
+          "see": "Bác Lâm cúi nhìn balo cam của Bi, chỉ tay",
+          "cam": {
+            "on": "bi",
+            "size": "ots",
+            "az": 25,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "stools",
+              "off": [
+                7.6,
+                -2
+              ],
+              "yaw": -30,
+              "do": "point",
+              "face": "shock"
+            },
+            {
+              "id": "bi",
+              "at": "stools",
+              "off": [
+                9.6,
+                -3
+              ],
+              "yaw": 150,
+              "do": "stand",
+              "face": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Tôi mở balo. Bên trong là một cái *ghế nhựa xanh*.",
+      "shots": [
+        {
+          "see": "Bi giơ cái ghế nhựa xanh lấy từ balo, đèn ấm chiếu lên",
+          "cam": {
+            "on": "bi",
+            "size": "close",
+            "az": 150,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "stools",
+              "off": [
+                9.6,
+                -3
+              ],
+              "yaw": 150,
+              "do": "hold-up",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "blue_stool": "hand"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bác Lâm nhìn cái ghế, rồi *khóc*.",
+      "shots": [
+        {
+          "see": "Cận mặt bác Lâm, nước mắt, loa cầm tay hạ xuống",
+          "cam": {
+            "on": "bac-lam",
+            "size": "xclose",
+            "az": 0,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "stools",
+              "off": [
+                7.6,
+                -2
+              ],
+              "yaw": 0,
+              "do": "stand",
+              "face": "cry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "*Bốn mươi năm* trước, bà tôi rời thị trấn, mang theo cái ghế thứ một trăm.",
+      "shots": [
+        {
+          "see": "Hồi tưởng màu nâu cũ: một cô gái ôm ghế xanh đi ra cổng, cậu bé vẫy tay",
+          "cam": {
+            "on": "gate",
+            "size": "mid",
+            "az": 180,
+            "move": "drift"
+          },
+          "light": "flash",
+          "actors": [
+            {
+              "id": "young-ba",
+              "extra": "young-woman",
+              "at": "gate",
+              "off": [
+                -2,
+                0
+              ],
+              "to": [
+                5,
+                0
+              ],
+              "yaw": 0,
+              "do": "carry",
+              "face": "happy"
+            },
+            {
+              "id": "young-lam",
+              "extra": "boy",
+              "at": "gate",
+              "off": [
+                -6,
+                2
+              ],
+              "yaw": 0,
+              "do": "wave",
+              "face": "sad"
+            }
+          ],
+          "props": {
+            "blue_stool": "young-ba"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bà hứa sẽ về, *ngồi đầu tiên*.",
+      "shots": [
+        {
+          "see": "Hồi tưởng: dân thị trấn xếp 99 ghế đỏ quanh cây đa non, chừa một chỗ",
+          "cam": {
+            "on": "stools",
+            "size": "wide",
+            "az": 40,
+            "move": "crane-up"
+          },
+          "light": "flash",
+          "crowd": {
+            "n": 10,
+            "place": "square",
+            "r": [
+              11,
+              12.5
+            ],
+            "do": "stand",
+            "look": "banyan",
+            "face": "happy",
+            "seed": 8
+          },
+          "props": {
+            "chains": false
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Cả thị trấn *đứng chờ* bà. Bốn mươi năm.",
+      "shots": [
+        {
+          "see": "Tua nhanh: lịch nhảy số ào ào tới 14.610",
+          "cam": {
+            "on": "board",
+            "size": "sign",
+            "az": -90,
+            "move": "push"
+          },
+          "props": {
+            "calendar_spin": true
+          }
+        },
+        {
+          "see": "Toàn cảnh đêm, cả thị trấn đứng quanh vòng ghế, nhìn Bi",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -150,
+            "move": "pull"
+          },
+          "light": "night",
+          "crowd": {
+            "n": 26,
+            "place": "square",
+            "r": [
+              12.5,
+              17
+            ],
+            "do": "stand",
+            "look": "banyan",
+            "face": "sad",
+            "seed": 9
+          }
+        }
+      ]
+    },
+    {
+      "beat": "lat",
+      "text": "Bà giờ đi lại khó, nên bà *gửi tôi* về.",
+      "shots": [
+        {
+          "see": "Bi ôm ghế xanh, bác Lâm đặt tay lên vai Bi",
+          "cam": {
+            "on": "bi",
+            "size": "mid",
+            "az": 120,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "stools",
+              "off": [
+                9.2,
+                -3
+              ],
+              "yaw": 160,
+              "do": "carry",
+              "face": "calm"
+            },
+            {
+              "id": "bac-lam",
+              "at": "stools",
+              "off": [
+                7.8,
+                -1.8
+              ],
+              "yaw": -40,
+              "do": "hand-shoulder",
+              "face": "happy"
+            }
+          ],
+          "props": {
+            "blue_stool": "hand"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tôi đặt ghế xanh vào chỗ trống, và *ngồi xuống*.",
+      "shots": [
+        {
+          "see": "Bi ngồi xuống ghế nhựa xanh ở chỗ trống giữa hai ghế đỏ",
+          "cam": {
+            "on": "gap",
+            "size": "close",
+            "az": 0,
+            "move": "push"
+          },
+          "light": "night",
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gap",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": "out",
+              "do": "sit-low",
+              "face": "calm"
+            }
+          ],
+          "props": {
+            "blue_stool": "placed"
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Lần đầu tiên, loa phường hát *hết cả bài*.",
+      "shots": [
+        {
+          "see": "Loa phường hát, sóng âm toả, đèn dây sáng lên quanh cây đa",
+          "cam": {
+            "on": "loa",
+            "size": "close",
+            "az": -60,
+            "move": "orbit-r"
+          },
+          "light": "night",
+          "props": {
+            "loa_wave": true,
+            "lights": true
+          }
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "*Xích rơi* xuống. Cả thị trấn cùng ngồi.",
+      "shots": [
+        {
+          "see": "Xích rơi khỏi vòng ghế đỏ",
+          "cam": {
+            "on": "stools",
+            "size": "mid",
+            "az": 30,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "chains": "falling",
+            "blue_stool": "placed",
+            "lights": true
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gap",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": "out",
+              "do": "sit-low",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "see": "Toàn cảnh: cả thị trấn ngồi đầy vòng ghế quanh cây đa, đèn dây",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "pull"
+          },
+          "light": "night",
+          "props": {
+            "chains": false,
+            "blue_stool": "placed",
+            "lights": true
+          },
+          "crowd": {
+            "n": 99,
+            "place": "stools",
+            "do": "sit-stools",
+            "face": "happy",
+            "seed": 10
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gap",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": "out",
+              "do": "sit-low",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Tối đó, không ai *đứng dậy* nổi.",
+      "shots": [
+        {
+          "see": "Bác Lâm, cô Tư và mọi người ngồi, cố đứng lên mà không nổi, Na cười",
+          "cam": {
+            "on": "bac-lam",
+            "size": "mid",
+            "az": 20,
+            "move": "drift"
+          },
+          "light": "night",
+          "props": {
+            "chains": false,
+            "blue_stool": "placed",
+            "lights": true
+          },
+          "crowd": {
+            "n": 96,
+            "place": "stools",
+            "do": "sit-struggle",
+            "face": "shock",
+            "seed": 11
+          },
+          "actors": [
+            {
+              "id": "bac-lam",
+              "at": "stools",
+              "slot": 2,
+              "yaw": "out",
+              "do": "sit-struggle",
+              "face": "shock"
+            },
+            {
+              "id": "co-tu",
+              "at": "stools",
+              "slot": 4,
+              "yaw": "out",
+              "do": "sit-struggle",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "stools",
+              "off": [
+                9,
+                3
+              ],
+              "yaw": 200,
+              "do": "laugh",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Đăng ký kênh nhé, nhưng nhớ *ngồi* mà bấm.",
+      "shots": [
+        {
+          "see": "Na và Bi ngồi trên hai ghế, giơ ngón cái",
+          "cam": {
+            "on": "gap",
+            "size": "mid",
+            "az": 0,
+            "move": "push"
+          },
+          "light": "night",
+          "props": {
+            "chains": false,
+            "blue_stool": "placed",
+            "lights": true
+          },
+          "actors": [
+            {
+              "id": "bi",
+              "at": "gap",
+              "off": [
+                0,
+                0
+              ],
+              "yaw": "out",
+              "do": "sit-low-thumb",
+              "face": "happy"
+            },
+            {
+              "id": "na",
+              "at": "gap",
+              "off": [
+                0,
+                0
+              ],
+              "slot": 1,
+              "yaw": "out",
+              "do": "sit-low-thumb",
+              "face": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "chot",
+      "text": "Ở thị trấn này, giờ ai cũng được *ngồi*.",
+      "shots": [
+        {
+          "id": "loop",
+          "see": "Toàn cảnh quảng trường giống khung đầu, nắng sớm, nhưng ai cũng ngồi trên ghế quanh cây đa",
+          "cam": {
+            "on": "square",
+            "size": "wide",
+            "az": -60,
+            "move": "push"
+          },
+          "props": {
+            "chains": false,
+            "blue_stool": "placed"
+          },
+          "crowd": {
+            "n": 99,
+            "place": "stools",
+            "do": "sit-stools",
+            "face": "happy",
+            "seed": 12
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 1,
+      "text": "CẤM NGỒI"
+    },
+    {
+      "line": 25,
+      "text": "GHẾ CỦA BÀ"
+    },
+    {
+      "line": 12,
+      "text": "AI NGỒI?"
+    }
+  ]
+}

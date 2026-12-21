@@ -1,0 +1,867 @@
+{
+  "name": "blink-ch10",
+  "title": "Every Time I BLINK, I Get 1 Year OLDER! (chapter 10)",
+  "genre": "story",
+  "format": "blink",
+  "lang": "en",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "hook": "CAN BUBBLES BEAT GLASSES?!",
+  "premise": "Every blink makes Toby one year older; Pip's bubbles keep popping on his face.",
+  "blink": {
+    "chapter": 10,
+    "chapterTitle": "Bubble trouble",
+    "set": "yard",
+    "start": 32,
+    "letter": {
+      "char": "G",
+      "place": "yard-birdhouse"
+    },
+    "setfx": "pigeons-gone",
+    "next": "The family photo"
+  },
+  "lines": [
+    {
+      "beat": "open",
+      "who": "pip",
+      "text": "Toby! Are you too big for *bubbles*?",
+      "shots": [
+        {
+          "id": "hook",
+          "see": "Close on six-year-old Pip on the grass, pink bubble wand up by her face, a stream of bubbles floating off toward Toby on the bench (frame right)",
+          "cam": {
+            "on": "pip",
+            "size": "close",
+            "move": "push",
+            "az": -85,
+            "shift": [
+              -0.5,
+              0
+            ],
+            "aimz": 3.6
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": "yard-bench",
+              "do": "drink",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "off": [
+                -3.4,
+                -1.5
+              ],
+              "yaw": -70
+            },
+            {
+              "id": "toby",
+              "at": "yard-bench",
+              "do": "sit",
+              "face": "calm"
+            }
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "pip"
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "open",
+      "who": "toby",
+      "text": "Too big? *Never!* My glasses keep my eyes safe.",
+      "shots": [
+        {
+          "see": "Wide sunny yard: thirty-two-year-old Toby in glasses sits on the park bench under the big tree, Pip waves her wand on the grass, swing set and house behind",
+          "cam": {
+            "on": "yard-bench",
+            "size": "wide",
+            "move": "pull",
+            "az": -95,
+            "shift": [
+              -1.2,
+              -0.6
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "yard-bench",
+              "do": "sit",
+              "face": "happy-open"
+            },
+            {
+              "id": "pip",
+              "at": "yard-bench",
+              "do": "wave",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "off": [
+                -3.4,
+                -1.5
+              ],
+              "yaw": -50
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.4
+            }
+          ]
+        },
+        {
+          "see": "Mid on Toby on the bench, grinning, thumb up beside his glasses",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -95
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "yard-bench",
+              "do": "sit-low-thumb",
+              "face": "happy-open"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "nose",
+      "who": "pip",
+      "text": "Then catch my *bubbles*!",
+      "story": "proof",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Close on Toby on the bench: a stream of bubbles floats in from Pip, one slips under his glasses and pops on his nose, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -110
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "yard-bench",
+              "do": "sit",
+              "face": "shock"
+            },
+            {
+              "id": "pip",
+              "at": "yard-bench",
+              "do": "drink",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "off": [
+                -3.4,
+                -1.5
+              ],
+              "yaw": -50
+            }
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "pip"
+          },
+          "blink": {
+            "to": 33,
+            "at": 0.72
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.66
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "nose",
+      "who": "counter",
+      "text": "Age: *thirty-three*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 0
+          }
+        }
+      ]
+    },
+    {
+      "beat": "nose",
+      "who": "toby",
+      "text": "On my *nose*?! Glasses don't cover noses!",
+      "shots": [
+        {
+          "see": "Low angle from the grass: Toby jumps up off the bench, the bench only reaches the back of his knees",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -85
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": "yard-bench",
+              "do": "shock",
+              "face": "shock"
+            }
+          ],
+          "compare": "bench",
+          "sfx": [
+            {
+              "kind": "thud",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "plan",
+      "who": "toby",
+      "text": "New plan. I pop them *first*!",
+      "tone": "mechanism",
+      "shots": [
+        {
+          "see": "Mid: Toby plants his feet on the lawn by the slide, both hands up like a goalkeeper, ready",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -75
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.8,
+                0.6
+              ],
+              "do": "hold-up",
+              "face": "sly"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "cloth",
+              "at": 0.2
+            },
+            {
+              "kind": "step",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "plan",
+      "who": "pip",
+      "text": "Ready... set... *blow!*",
+      "shots": [
+        {
+          "see": "Wide two-shot: Pip on the lawn takes a huge breath and blows, a long stream of bubbles flies at Toby by the slide",
+          "cam": {
+            "on": "pip",
+            "size": "wide",
+            "move": "drift",
+            "az": -95,
+            "shift": [
+              -1.8,
+              0.4
+            ]
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                -6.4,
+                0.3
+              ],
+              "do": "drink",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "yaw": -130
+            },
+            {
+              "id": "toby",
+              "at": [
+                -9.8,
+                0.6
+              ],
+              "do": "hold-up",
+              "face": "sly"
+            }
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "pip"
+          },
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.25
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby clapping a bubble right in front of his face: SPLASH, soap in his eyes, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "shake",
+            "az": -80
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.8,
+                0.6
+              ],
+              "do": "cover",
+              "face": "shock"
+            },
+            {
+              "id": "pip",
+              "at": [
+                -6.4,
+                0.3
+              ],
+              "do": "drink",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "yaw": -130
+            }
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "pip"
+          },
+          "blink": {
+            "to": 34,
+            "at": 0.7
+          },
+          "sfx": [
+            {
+              "kind": "pop",
+              "at": 0.62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "plan",
+      "who": "counter",
+      "text": "Age: *thirty-four*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 1
+          }
+        }
+      ]
+    },
+    {
+      "beat": "plan",
+      "who": "pip",
+      "text": "Toby, you're taller than the *slide*!",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Low angle: Toby stumbles back beside the kids' slide, arms flung up, squinting the soap away; the slide's top deck only reaches his waist",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -60,
+            "shift": [
+              -1.4,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.8,
+                4.2
+              ],
+              "do": "shock",
+              "face": "squint"
+            }
+          ],
+          "compare": "slide",
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "pip",
+      "text": "Sorry, Toby... no more *bubbles*.",
+      "role": "twist",
+      "tone": "pain",
+      "shots": [
+        {
+          "see": "Mid on Pip on the lawn, wand hanging down, bottom lip out, eyes on her shoes",
+          "cam": {
+            "on": "pip",
+            "size": "mid",
+            "move": "push",
+            "az": -100
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                -6.4,
+                0.3
+              ],
+              "do": "stand",
+              "face": "sad",
+              "hold": "bubble-wand",
+              "yaw": -100
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "drip",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "toby",
+      "text": "Hey, no frowns. Let *me* blow one!",
+      "shots": [
+        {
+          "see": "Mid two-shot: Toby walks over and takes the little wand from Pip with a big kind smile",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "drift",
+            "az": -95,
+            "shift": [
+              1.4,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.2,
+                0.6
+              ],
+              "do": "point",
+              "face": "happy-open",
+              "hold": "bubble-wand",
+              "yaw": -70
+            },
+            {
+              "id": "pip",
+              "at": [
+                -6.4,
+                0.3
+              ],
+              "do": "stand",
+              "face": "calm",
+              "yaw": -110
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "step",
+              "at": 0.2
+            },
+            {
+              "kind": "clink",
+              "at": 0.8
+            }
+          ]
+        },
+        {
+          "see": "Close on Toby blowing gently into the wand: the bubbles puff out and float straight back into his own face, pop, BLINK!",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -60
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.2,
+                0.6
+              ],
+              "do": "drink",
+              "face": "happy-open",
+              "hold": "bubble-wand",
+              "yaw": -90
+            }
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "toby"
+          },
+          "blink": {
+            "to": 35,
+            "at": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "counter",
+      "text": "Age: *thirty-five*.",
+      "shots": [
+        {
+          "see": "Wrist counter insert: the digits tick up one year, gold sparkle",
+          "cam": {
+            "on": "counter",
+            "size": "prop",
+            "move": "still",
+            "variant": 2
+          }
+        }
+      ]
+    },
+    {
+      "beat": "twist",
+      "who": "pip",
+      "text": "Your bubble came *back*!",
+      "hold": 1.0,
+      "shots": [
+        {
+          "see": "Low angle: tiny pink wand in Toby's big hand, he gapes at it in shock, Pip giggling far below his elbow",
+          "cam": {
+            "on": "toby",
+            "size": "low",
+            "move": "crane-up",
+            "az": -100,
+            "shift": [
+              1.4,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.2,
+                0.6
+              ],
+              "do": "look-hands",
+              "face": "shock",
+              "hold": "bubble-wand",
+              "yaw": -90
+            },
+            {
+              "id": "pip",
+              "at": [
+                -6.4,
+                0.3
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "yaw": -110
+            }
+          ],
+          "compare": "wand",
+          "sfx": [
+            {
+              "kind": "boing",
+              "at": 0.4
+            }
+          ]
+        },
+        {
+          "see": "Insert: push up the big tree to the bird house, the gold G glints above its roof",
+          "cam": {
+            "on": "yard-birdhouse",
+            "size": "prop",
+            "move": "push",
+            "az": -100
+          },
+          "letter": true,
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.5
+            },
+            {
+              "kind": "sparkle",
+              "at": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "warm",
+      "who": "toby",
+      "text": "Worth it. You're laughing *again*.",
+      "story": "human",
+      "tone": "reward",
+      "shots": [
+        {
+          "see": "Mid two-shot: Toby gives the wand back to Pip and they laugh together on the lawn",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -95,
+            "shift": [
+              1.4,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.2,
+                0.6
+              ],
+              "do": "laugh",
+              "face": "happy-open"
+            },
+            {
+              "id": "pip",
+              "at": [
+                -6.4,
+                0.3
+              ],
+              "do": "laugh",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "yaw": -110
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "warm",
+      "who": "pip",
+      "text": "Best big brother *ever*.",
+      "shots": [
+        {
+          "see": "Close on Pip beaming up at him, wand held tight to her chest",
+          "cam": {
+            "on": "pip",
+            "size": "close",
+            "move": "push",
+            "az": -105
+          },
+          "actors": [
+            {
+              "id": "pip",
+              "at": [
+                -6.4,
+                0.3
+              ],
+              "do": "hand-shoulder",
+              "face": "happy",
+              "hold": "bubble-wand",
+              "yaw": -110
+            }
+          ],
+          "fx": "sparkle",
+          "sfx": [
+            {
+              "kind": "sparkle",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "mom",
+      "text": "Toby! Pip! Family *photo* time!",
+      "shots": [
+        {
+          "see": "Mid on Mom beside the blue back door of the house, waving them inside with a big smile",
+          "cam": {
+            "on": "mom",
+            "size": "mid",
+            "move": "push",
+            "az": -95,
+            "shift": [
+              0.8,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "mom",
+              "at": "yard-door",
+              "do": "wave",
+              "face": "happy",
+              "off": [
+                -1.8,
+                -0.2
+              ]
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "latch",
+              "at": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "beat": "next",
+      "who": "toby",
+      "text": "Family photo... and Pip still has *bubbles*...",
+      "hold": 0.6,
+      "shots": [
+        {
+          "see": "Close on Toby swallowing hard, eyes wide behind his glasses",
+          "cam": {
+            "on": "toby",
+            "size": "close",
+            "move": "push",
+            "az": -80
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.2,
+                0.6
+              ],
+              "do": "stand",
+              "face": "strain"
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "tink",
+              "at": 0.6
+            }
+          ]
+        },
+        {
+          "see": "Mid two-shot: Toby stands stiff with his eyes held wide while Pip sneaks one more stream of bubbles at him from the lawn; cut to black, the chapter 11 card",
+          "cam": {
+            "on": "toby",
+            "size": "mid",
+            "move": "push",
+            "az": -95,
+            "shift": [
+              1.8,
+              0
+            ]
+          },
+          "actors": [
+            {
+              "id": "toby",
+              "at": [
+                -9.2,
+                0.6
+              ],
+              "do": "stand",
+              "face": "strain"
+            },
+            {
+              "id": "pip",
+              "at": [
+                -5.6,
+                0.2
+              ],
+              "do": "drink",
+              "face": "sly",
+              "hold": "bubble-wand",
+              "yaw": -110
+            }
+          ],
+          "sfx": [
+            {
+              "kind": "whoosh",
+              "at": 0.3
+            }
+          ],
+          "fx": {
+            "kind": "bubbles",
+            "from": "pip"
+          }
+        }
+      ]
+    }
+  ],
+  "thumbnails": [
+    {
+      "line": 2,
+      "text": "BUBBLE ON MY NOSE?!"
+    },
+    {
+      "line": 8,
+      "text": "TALLER THAN THE SLIDE!"
+    },
+    {
+      "line": 10,
+      "text": "HIS OWN BUBBLE?!"
+    }
+  ],
+  "series": {
+    "kind": "curiosity",
+    "topic": "blink aging story",
+    "language": "en"
+  }
+}

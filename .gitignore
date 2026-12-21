@@ -27,6 +27,9 @@ out/*-comic/
 *.webm
 *.mkv
 out/style-reel/
+out/blocky/
+out/blink/
+out/town/
 out/studio/
 # Generated Blender sprite frames and per-video work dirs
 out/work/

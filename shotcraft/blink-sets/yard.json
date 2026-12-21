@@ -1,0 +1,39 @@
+{
+  "set": "yard",
+  "look": "Sunny back yard opening through a garden gate onto a small park: cream house wall with a blue back door, white picket fence, striped lawn, red-and-blue swing set, park bench under a big blocky tree with a bird house, pigeons, a picnic table, sandbox, slide, football goal, far houses and green hills under a blue sky.",
+  "lowZ": 2.9,
+  "letterPlace": "yard-birdhouse",
+  "letterPlaces": {
+    "birdhouse": {"default": true, "place": "yard-birdhouse", "aliases": ["yard-birdhouse"], "about": "on the bird house roof in the big tree (the G)"},
+    "door": {"at": [-7.6, 6.88, 2.08], "rot": [90, 0, 0], "size": 0.75, "place": "yard-letter-door", "about": "a gold letter on the blue back door's upper panel, under its window (kid height)"},
+    "picnic": {"at": [-4.1, -1.95, 3.07], "rot": [90, 0, 0], "size": 0.75, "place": "yard-letter-picnic", "about": "standing on the picnic table between the lemonade jug and the cups"},
+    "swing": {"at": [-5.0, 4.12, 7.65], "rot": [90, 0, 0], "size": 0.7, "place": "yard-letter-swing", "about": "bolted to the front of the swing set's red top bar, left of the chains (high: wide or low-angle shots)"}
+  },
+  "world": {"bg": [0.42, 0.68, 1.0], "strength": 0.7, "sun": 3.4, "sunColor": [1.0, 0.95, 0.84], "fill": 1000},
+  "variants": {
+    "dusk": {"world": {"bg": [0.98, 0.62, 0.48], "strength": 0.75, "sun": 2.4, "sunColor": [1.0, 0.62, 0.38], "fill": 900}},
+    "snow": {"world": {"bg": [0.78, 0.86, 0.97], "strength": 1.0, "sun": 2.8, "sunColor": [0.9, 0.94, 1.0], "fill": 1500}},
+    "morning": {"world": {"bg": [0.62, 0.8, 1.0], "strength": 1.0, "sun": 3.6, "sunColor": [1.0, 0.9, 0.75], "fill": 1300}}
+  },
+  "setfx": ["pigeons-fly", "pigeons-land", "pigeons-gone", "swing", "wind", "kite", "kite-free", "kite-gone", "snow-ground", "ball-kick"],
+  "places": {
+    "yard-bench": {"at": [4.8, 3.6], "yaw": -90, "camAz": -90, "do": "sit", "about": "park bench under the big tree, left seat (seat top 1.55), facing camera"},
+    "yard-bench-r": {"at": [6.9, 3.6], "yaw": -90, "camAz": -100, "do": "sit", "about": "park bench, right end under the bird house"},
+    "yard-swing": {"at": [-2.8, 4.4], "yaw": -90, "camAz": -60, "do": "sit", "about": "the swing seat (top 1.55); setfx swing rocks it about the bar at z 7.55"},
+    "yard-tree": {"at": [8.2, 1.6], "yaw": -105, "camAz": -110, "do": "stand", "about": "under the big tree's canopy, trunk and bird house behind"},
+    "yard-lawn": {"at": [-0.4, 0.4], "yaw": -90, "camAz": -90, "do": "stand", "about": "middle of the striped lawn, swing set and house behind"},
+    "yard-path": {"at": [2.0, 5.0], "yaw": -90, "camAz": -95, "do": "stand", "about": "on the stepping-stone path just inside the open gate, park behind"},
+    "yard-door": {"at": [-7.5, 5.2], "yaw": -90, "camAz": -100, "do": "stand", "about": "at the blue back door, on the path"},
+    "yard-goal": {"at": [7.3, -2.8], "yaw": -100, "camAz": -80, "do": "stand", "about": "beside the football goal and ball (sports day)"},
+    "yard-pigeons": {"at": [3.8, 0.4], "yaw": -80, "camAz": -95, "do": "stand", "about": "on the grass with eight pigeons pecking all around"},
+    "yard-picnic": {"at": [-4.2, -0.55], "yaw": -90, "camAz": -90, "do": "sit", "about": "back seat of the picnic table (seat 1.55, table top 2.75) facing camera"},
+    "yard-birdhouse": {"at": [9.2, 4.75, 4.5], "about": "bird house on the tree trunk; the gold letter sits on its roof"},
+    "yard-kite": {"at": [12.4, 4.2, 9.3], "about": "the kite caught in the right side of the tree canopy"},
+    "yard-sky": {"at": [4.0, 16.0, 9.0], "about": "sky over the park where the pigeons and the kite fly to"},
+    "yard-gate": {"at": [1.9, 7.35], "about": "the open garden gate onto the park"},
+    "yard-letter-door": {"at": [-7.6, 6.88], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"door\"; aim cam az about -90"},
+    "yard-letter-picnic": {"at": [-4.1, -1.95], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"picnic\"; aim cam az about -90"},
+    "yard-letter-swing": {"at": [-5.0, 4.12], "camAz": -90, "about": "camera target only (no one stands here): the gold letter at letter place \"swing\"; aim cam az about -90"}
+  },
+  "placeZ": {"yard-bench": 3.2, "yard-bench-r": 3.2, "yard-swing": 3.4, "yard-tree": 4.2, "yard-lawn": 3.2, "yard-path": 3.2, "yard-door": 3.4, "yard-goal": 2.4, "yard-pigeons": 1.4, "yard-picnic": 3.0, "yard-birdhouse": 5.2, "yard-kite": 9.0, "yard-sky": 9.0, "yard-gate": 2.2, "yard-letter-door": 2.08, "yard-letter-picnic": 3.07, "yard-letter-swing": 7.65}
+}
