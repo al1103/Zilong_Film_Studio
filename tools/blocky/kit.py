@@ -623,16 +623,24 @@ def configure_render(sc, samples):
     sc.render.image_settings.file_format = 'PNG'
     sc.render.dither_intensity = 1.0
     vs = sc.view_settings
+    # each setting is applied on its own: a build without AgX (or with a different look name) must
+    # not throw away the parts that did work
     try:
         vs.view_transform = LOOK['view']
-        vs.look = LOOK['look']
-        vs.exposure = LOOK['exposure']
-        SAT = LOOK['saturation']
-    except TypeError:                       # a build without AgX: keep the old Standard look and values
+    except TypeError:                       # no AgX in this build: keep the old Standard look
         vs.view_transform = 'Standard'
-        vs.look = 'None'
-        vs.exposure = 0.75
         SAT = 1.18
+        vs.exposure = 0.75
+    else:
+        SAT = LOOK['saturation']
+        vs.exposure = LOOK['exposure']
+        # the look name differs between Blender versions (AgX - High Contrast / AgX - Punchy / ...)
+        for candidate in (LOOK['look'], 'AgX - Medium High Contrast', 'AgX - Base Contrast', 'None'):
+            try:
+                vs.look = candidate
+                break
+            except TypeError:
+                continue
     ee = sc.eevee
     ee.taa_render_samples = max(1, int(samples))
     for attr, val in (
