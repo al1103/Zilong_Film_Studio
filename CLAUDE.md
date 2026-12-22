@@ -289,6 +289,14 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   loang cũ, tường `rough>=0.8` có bump thạch cao; `kit.look_at` bật DOF f/1.2 lấy nét vào điểm ngắm; `compose.finish` thêm
   hạt phim 2.8 (trước chữ). Tắt từng phần bằng `LOOK_RT=0`, `LOOK_MAT=0`, `LOOK_DOF=0`, `LOOK_GRAIN=0`. Chi tiết
   docs/town-stories.md mục "Chân thực hơn".
+- **Chuyển động mượt + khung khớp nhau (23/12, chủ repo "hành động mượt mà hơn các khung hình khớp nhau hơn"):** dùng chung
+  cho `town.py` và `house.py`, nằm trong code dùng chung nên **mọi tập dựng sau đều nhận** (không sửa video nào).
+  `blocky.step` 2 → 1 (30 fps, `jobs` 4); `camera_for(..., carry=...)` + `end_state` giữ trạng thái camera cuối của shot trước
+  rồi mờ dần trong 1/3 đầu shot → không còn giật về điểm gốc ở điểm cắt; hai shot liền nhau cùng chủ thể giữ trục máy
+  (`az`, trừ khi lệch >55°) → match cut; `kit.act` lái bước chân bằng quãng đường đã đi (chân không trượt, dừng mềm), tự quay
+  mặt theo hướng đi, dùng đồng hồ tuyệt đối để nhịp không bị bật lại khi cắt; `actor_phase` theo id; đám đông không khai
+  báo `look` thì nhìn nhân vật đầu shot. `house.py` cũng có bóng chạm đất. Chi tiết docs/town-stories.md mục "Mượt hơn +
+  khung khớp hơn".
 - **Truyện khối dựng trên GitHub (18/12, tự quyết vì 30 tập mỗi dạng):** `.github/workflows/blocky-render.yml` dựng song song
   mỗi brief một máy (repo công khai, miễn phí). Chỉ brief có `<brief>.approval.md` ghi "Kết luận: DUYỆT" mới dựng
   (`tools/blocky/queue.mjs`); thêm brief vào `render-queue/blocky.txt` rồi push. Chi tiết docs/town-stories.md.

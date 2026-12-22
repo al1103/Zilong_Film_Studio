@@ -547,14 +547,29 @@ def seat_for(a, do):
     return SEAT
 
 
-def place_person(P, a, t, u, phase=0.0):
+# ground covered by one full stride cycle (two steps) at full swing, in body units (leg length 2)
+STRIDE = {'walk': 4.2, 'carry': 4.2, 'walk-hold': 4.2, 'run': 6.5, 'walk-back': 3.25, 'tiptoe': 1.95}
+
+
+def place_person(P, a, t, u, phase=0.0, clock=None):
     do = a.get('do', 'stand')
     pos, slot_ang = actor_pos(a, u)
-    p = act(do, t, phase, seat_for(a, do))
-    bob = p.pop('bob', 0.0)
     yaw = a.get('yaw', 0)
     if yaw == 'out':
         yaw = slot_ang or 0
+    kw = {}
+    if 'to' in a:
+        tx, ty = a['to']
+        dist = math.hypot(tx, ty)
+        # the walk cycle is driven by the distance actually travelled: legs swing with the ground
+        # speed (smoothstep's slope), so feet do not slide, and they ease to a stand at both ends
+        x = min(1.0, u * 1.05)
+        kw['amp'] = max(0.0, 6.0 * x * (1.0 - x) / 1.5)
+        kw['walk_phase'] = smooth(x) * dist / (STRIDE.get(do, 4.2) * P.scale)
+        if 'yaw' not in a and dist > 1e-3:  # no yaw given: face the way the actor walks
+            yaw = math.degrees(math.atan2(ty, tx)) + (180.0 if do == 'walk-back' else 0.0)
+    p = act(do, t, phase, seat_for(a, do), clock=clock, **kw)
+    bob = p.pop('bob', 0.0)
     P.pose((pos[0], pos[1], pos[2] + bob), yaw=yaw, gift=bool(a.get('gift')), **p)
     P.face(a.get('face', 'calm'))
     P.show(True)
@@ -601,8 +616,9 @@ def crowd_spots(c, used_slots, rng):
 DESKS = []
 
 
-def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
+def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10), clock=None):
     rng = random.Random(c.get('seed', 0))
+    clk = t if clock is None else clock
     spots = crowd_spots(c, used_slots, rng)
     offset = (c.get('seed', 0) * 23) % POOL
     look = c.get('look')
@@ -613,7 +629,7 @@ def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
             x, y, ang = SLOTS[v]
             a = dict(at=[x, y], do=c.get('do', 'sit-stools'), yaw=ang, face=c.get('face', 'happy'))
             seat_do = a['do'] if a['do'].startswith('sit') else 'sit-stools'
-            p = act(seat_do, t, phase, SEAT)
+            p = act(seat_do, clk, phase, SEAT)
             bob = p.pop('bob', 0.0)
             P.pose((x, y, bob), yaw=ang, **p)
             P.face(c.get('face', 'happy'))
@@ -630,6 +646,10 @@ def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
                     target = resolve_place(look)
                 except KeyError:  # looks at someone not in this shot: face the camera instead
                     print(f'town: crowd look {look!r} is not in this shot, facing the camera')
+        elif look is None and actors_pos:
+            # no look given: watch the first actor in the shot, not the lens, so the crowd keeps the
+            # same orientation when the next shot cuts to another camera angle (look: "cam" faces the lens)
+            target = next(iter(actors_pos.values()))
         if target is not None:
             tx, ty = target[0], target[1]
             yaw = math.degrees(math.atan2(ty - y, tx - x)) + rng.uniform(-12, 12)
@@ -638,7 +658,7 @@ def stage_crowd(S, c, t, actors_pos, used_slots, cam_pos=(0, -30, 10)):
         do = c.get('do', 'stand')
         if c.get('grid') == 'desks':
             yaw = -90
-        p = act(do, t + rng.uniform(0, 0.3), phase)
+        p = act(do, clk + rng.uniform(0, 0.3), phase)
         bob = p.pop('bob', 0.0)
         P.pose((x, y, bob), yaw=yaw, gift=c.get('gift', do == 'carry'), **p)
         if c.get('kids'):
@@ -659,7 +679,20 @@ PLACE_Z = {'loa': 10.6, 'board': 3.4, 'stools': 1.4, 'banyan': 5.0, 'steps': 1.6
            'bus': 4.0, 'gate': 6.0, 'bench': 1.8, 'school': 3.5, 'pho': 2.5}
 
 
-def camera_for(cam_spec, u, t, actors_pos, actors_scale):
+def shot_subject(cam_spec):
+    """What the camera looks at: an actor id, a place name or a prop id."""
+    on = cam_spec.get('on', 'square')
+    return None if isinstance(on, list) else on
+
+
+def camera_for(cam_spec, u, t, actors_pos, actors_scale, carry=None):
+    """Camera position for a shot.
+
+    carry: the end state of the previous shot's camera (az offset in degrees, distance factor and
+    the move that produced them). A cut between two shots is a hard cut, but the camera should not
+    snap back to its neutral pose: the new shot starts from where the old one ended, so the
+    movement reads as one continuous camera move across the cut.
+    """
     on = cam_spec.get('on', 'square')
     if isinstance(on, list):  # a point on the ground [x, y]
         on = tuple(on)
@@ -693,6 +726,12 @@ def camera_for(cam_spec, u, t, actors_pos, actors_scale):
         aimz = 3.0
     h, aimz = cam_spec.get('h', h), cam_spec.get('aimz', aimz)  # per-shot override, e.g. to see a stool under a sitter
     k = smooth(u)
+    # the state the previous shot ended in: the new shot starts there and eases back to its own
+    # move, so the camera glides across the cut instead of snapping to a new pose
+    c_az, c_dist = (carry or (0.0, 1.0))
+    # ease the carried offset out over the first third of the shot (fast enough to read as a cut,
+    # slow enough that the frame does not jump)
+    w = smooth(min(1.0, u / 0.34))
     if move == 'push':
         dist *= lerp(1.14, 0.9, k)
     elif move == 'pull':
@@ -709,6 +748,11 @@ def camera_for(cam_spec, u, t, actors_pos, actors_scale):
         h += lerp(0.35, -0.2, k) * max(3.0, dist * 0.5)
     else:
         az += lerp(-1.5, 1.5, k)
+    # carry the previous offset / distance into this shot, faded out over the first third
+    if abs(c_az) > 1e-6:
+        az += c_az * (1.0 - w)
+    if abs(c_dist - 1.0) > 1e-6:
+        dist *= lerp(c_dist, 1.0, w)
     a = math.radians(az)
     if size == 'top':
         pos = (tx + dist * math.cos(a), ty + dist * math.sin(a), h + (lerp(6, -4, k) if move == 'crane-down' else 0))
@@ -722,7 +766,41 @@ def camera_for(cam_spec, u, t, actors_pos, actors_scale):
     if move == 'shake':
         amp = 0.12 * math.exp(-u * 2.5) + 0.03
         pos = (pos[0] + amp * math.sin(t * 61), pos[1] + amp * math.sin(t * 47 + 1), pos[2] + amp * math.sin(t * 53 + 2))
-    return pos, aim, lens
+    end = end_state(cam_spec, carry)
+    return pos, aim, lens, end
+
+
+def end_state(cam_spec, carry=None):
+    """Where this shot's camera move ends (az offset in degrees, distance factor). The next shot
+    starts from there so the movement is continuous across the cut."""
+    on = cam_spec.get('on', 'square')
+    size = cam_spec.get('size', 'mid')
+    move = cam_spec.get('move', 'still')
+    dist, h, aimz, lens = SIZES[size]
+    if on == 'loa' and size in ('close', 'xclose'):
+        dist *= 1.8
+    if size == 'sign':
+        dist = SIGN_DIST.get(on, dist)
+    c_az, c_dist = (carry or (0.0, 1.0))
+    k = 1.0
+    if move == 'push':
+        dist *= 0.9
+    elif move == 'pull':
+        dist *= 1.14
+    elif move == 'drift':
+        return (c_az + 5.0, c_dist)
+    elif move == 'orbit-l':
+        return (c_az + 14.0, c_dist)
+    elif move == 'orbit-r':
+        return (c_az - 14.0, c_dist)
+    elif move == 'crane-up':
+        return (c_az, c_dist)
+    elif move == 'crane-down':
+        return (c_az, c_dist)
+    else:
+        return (c_az + 1.5, c_dist)
+    base = dist / (SIZES[size][0] * (1.8 if (on == 'loa' and size in ('close', 'xclose')) else 1.0))
+    return (c_az, base)
 
 
 # ---------------------------------------------------------------- one frame
@@ -743,18 +821,30 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
         P = S.people[a['id']]
         if a.get('at') == 'gap' or a.get('slot') is not None:
             used_slots.add(a.get('slot', 0))
-        pos = place_person(P, a, t, u, phase=i * 1.3)
+        pos = place_person(P, a, t, u, phase=actor_phase(a['id']), clock=t_abs)
         actors_pos[a['id']] = (pos[0], pos[1])
         actors_scale[a['id']] = P.scale
-    pos, aim, lens = camera_for(shot['cam'], u, t, actors_pos, actors_scale)
+    # match cut: when this shot looks at the same subject as the previous one, keep that camera
+    # axis (only the distance/height change), so the cut joins instead of jumping across the square
+    cam_spec = shot['cam']
+    prev_subj, prev_az = shot.get('_prev_subject'), shot.get('_prev_az')
+    subj = shot_subject(cam_spec)
+    if prev_subj is not None and subj == prev_subj and prev_az is not None:
+        # same subject: reuse the axis, but only if the new angle is not a deliberate large swing
+        if abs(((cam_spec.get('az', -90) - prev_az + 180) % 360) - 180) > 55:
+            cam_spec = dict(cam_spec, az=prev_az)
+    pos, aim, lens, cam_end = camera_for(cam_spec, u, t, actors_pos, actors_scale, carry=shot.get('_carry'))
     look_at(cam, pos, aim, lens)
+    shot['_carry'] = cam_end
+    shot['_prev_subject'] = subj
+    shot['_prev_az'] = cam_spec.get('az', -90)
     if 'crowd' in shot:
-        stage_crowd(S, shot['crowd'], t, actors_pos, used_slots, pos)
+        stage_crowd(S, shot['crowd'], t, actors_pos, used_slots, pos, clock=t_abs)
     if props.get('bus_riders'):
         bx, by = PLACES['bus']
         for k in range(5):
             P = S.pool[(60 + k) % POOL]
-            p = act('hang', t, k * 1.1)
+            p = act('hang', t_abs, k * 1.1)
             p.pop('bob', 0)
             P.pose((bx - 5 + k * 2.4, by - 1.2, 0.2), yaw=-90 + (k % 2) * 180, **p)
             P.face(['sleepy', 'calm', 'sad', 'calm', 'sleepy'][k])

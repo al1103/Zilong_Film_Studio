@@ -75,11 +75,11 @@
     "town": { "res": [720, 1280] },
     "counter": { "res": [1280, 720] },
     "samples": 8,
-    "step": 2,
-    "jobs": 2,
+    "step": 1,
+    "jobs": 4,
     "music": false,
     "deliver": "no-voice mp4 (ambience + foley + hard SFX, no music) + .srt; owner dubs the voice later",
-    "note": "owner 18/12 'dùng blender để render chứ': blocky stories render in Blender on twos, upscaled by tools/blocky/compose.py; make-blocky.sh stops after the look sheet until LOOK_APPROVED=1",
+    "note": "owner 18/12 'dùng blender để render chứ': blocky stories render in Blender at 30 fps (step 1, on ones since 23/12), upscaled by tools/blocky/compose.py; make-blocky.sh stops after the look sheet until LOOK_APPROVED=1; GitHub runs (BLOCKY_JOBS set) render town at 540x960 to stay inside the job timeout",
     "blink": {
       "res": [
         960,

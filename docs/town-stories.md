@@ -81,6 +81,37 @@ Thêm một lớp "ảnh chụp mô hình thật" lên trên look ở trên. B�
 - **Đo tại máy 12 nhân (có GPU), 6 khung liền nhau 720×1280, 8 samples:** tắt các pass 16.4 s → bật 16.9 s (2.2 → 2.3 s/khung,
   ~+7%); 5 khung xem trước: 540×960 13.6 s → 720×1280 14.6 s. `counter` (1280×720) dựng thử 3 khung: sáng, ấm, không lỗi.
 
+### Mượt hơn + khung khớp hơn (23/12, chủ repo "hành động mượt mà hơn các khung hình khớp nhau hơn")
+
+Các thay đổi này nằm trong **code dùng chung**, không phải sửa video nào: mọi tập dựng sau (kể cả tập cũ dựng lại) đều
+nhận. Bỏ qua tệp brief nào cũng không tắt được.
+
+- **30 fps thay vì 15 (`opuscraft.config.json` → `blocky.step` 2 → 1, `jobs` 2 → 4):** khung hình không còn bị giữ 2 lần
+  (trước đó chuyển động đứt quãng). `make-blocky.sh` truyền `--step "$STEP"` cho cả Blender lẫn `compose.py`.
+- **Camera liền mạch qua mỗi lần cắt (`town.py`/`house.py` → `camera_for(..., carry=...)` + `end_state`):** trước đây mỗi shot
+  bắt đầu lại từ tư thế camera trung tính nên ở điểm cắt camera **giật về điểm gốc**. Nay shot sau bắt đầu đúng từ trạng thái
+  cuối của shot trước (lệch góc + hệ số khoảng cách) rồi **mờ dần trong 1/3 đầu shot** (`smooth(u/0.34)`), nên chuyển động
+  camera đọc như một cày quét liên tục qua điểm cắt, không bị "reset".
+- **Khớp khung (match cut) trên cùng chủ thể:** hai shot liền nhau cùng nhìn một nhân vật/địa điểm sẽ **giữ nguyên trục
+  máy** (`az`), chỉ đổi khoảng cách và chiều cao — trừ khi góc mới lệch quá 55° (cố ý đổi hướng) thì mới cho phép đổi trục.
+  Cắt kiểu này là "khớp hình", không phải nhảy ngang qua quảng trường.
+- **Bước chân không trượt và không giật (`kit.act` + `actor_phase`):**
+  - Nhân vật đi được lái bằng **quãng đường đã đi** (`walk_phase`), không phải thời gian → chân không trượt trên mặt đường;
+    biên độ đi giảm dần về 0 ở hai đầu (`amp = 6x(1-x)/1.5`) nên khởi động và dừng mềm, không bật lại tư thế.
+  - Nhân vật đi không có `yaw` sẽ **tự quay mặt theo hướng đi** (`atan2`), không còn đi ngang hướng camera.
+  - Chu kỳ đứng/thở dùng **đồng hồ tuyệt đối của video** (`clock = t_abs`) thay vì thời gian trong shot → khi cắt sang góc
+    máy khác, nhân vật tiếp tục đúng nhịp cũ, không bị "bật lại" một cái.
+  - `actor_phase(id)` cố định theo **id** (không theo thứ tự shot) → đám đông và các nhân vật phụ không đổi nhịp giữa
+    các shot.
+  - Đám đông mà không khai báo `look` sẽ **nhìn nhân vật đầu tiên trong shot** thay vì nhìn ống kính → ít nhảy hướng khi
+    cắt góc.
+- **Bóng chạm đất cho cả khuôn `counter`:** `house.py` cũng tạo đĩa bóng dưới chân người đứng trên sàn (bỏ qua người đứng
+  trên quầy/ghế), như `town.py`.
+- **Đo:** 60 khung 720×1280 liền nhau (2 s, 30 fps) dựng 3 min 2 s (~3,1 s/kung) — chậm hơn khi "trên hai" (một ảnh dùng
+  cho 2 khung) nhưng chuyển động mượt. Sai khác giữa các khung liên tiếp trong một shot tăng đều và không có đột biến; điểm
+  cắt đúng là bước nhảy duy nhất. Với `step 1` ở 720×1280 trên GitHub, timeout 340 phút có thể không đủ cho tập dài →
+  `make-blocky.sh` tự dùng 540×960 khi `BLOCKY_JOBS` được set (chạy trên GitHub), còn chạy tay thì giữ 720×1280.
+
 ## Dựng trên GitHub (18/12, tự quyết)
 
 Máy cloud của Claude chỉ có 4 nhân, 30 tập × 1,5 giờ là gần hai ngày liền. Repo công khai nên máy chạy GitHub miễn phí,

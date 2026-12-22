@@ -8,7 +8,7 @@
 #   2. faces, one preview frame per shot, labelled look sheet (sheet.jpg)
 #      -> stops here until the look is approved: the video-approver agent writes $OUT/approval.md
 #         (DUYỆT + hash of the current preview, tools/approval-check.mjs) or the owner sets LOOK_APPROVED=1
-#   3. full render "on twos" in BLOCKY_JOBS parallel Blender processes
+#   3. full render at 30 fps (step 1) in BLOCKY_JOBS parallel Blender processes
 #   4. sound in code at -14 LUFS: ambience + foley + hard SFX, no music and no voice (owner dubs from the .srt;
 #      blocky.music in the config turns music back on), captions word by word, HUD, .srt, kit, 3 thumbnails
 #      -> $OUT/<name>-no-voice.mp4 + <name>.srt
@@ -23,6 +23,10 @@ RES=${BLOCKY_RES:-$(cfg res "540 960")}
 SAMPLES=${BLOCKY_SAMPLES:-$(cfg samples 8)}
 STEP=${BLOCKY_STEP:-$(cfg step 2)}
 JOBS=${BLOCKY_JOBS:-$(cfg jobs 2)}
+# GitHub runners export BLOCKY_JOBS=4 on 4 shared cores with software GL: a town episode at 720x1280 and
+# 30 fps would not finish inside the 340-minute job timeout, so there it renders at 540x960. A local run
+# (BLOCKY_JOBS unset) keeps the configured 720x1280; BLOCKY_RES always wins.
+if [ "$FMT" = town ] && [ -n "${BLOCKY_JOBS:-}" ] && [ -z "${BLOCKY_RES:-}" ]; then RES="540 960"; fi
 case $FMT in
   town) SCENE=tools/town/town.py ;;
   counter) SCENE=tools/counter/house.py ;;

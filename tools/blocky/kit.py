@@ -447,22 +447,40 @@ class Person:
             self.leg[side].rotation_euler = Euler((0, math.radians(-legs[i]), 0))
 
 
-def act(do, t, phase=0.0, seat=SEAT):
-    """Pose kwargs for an action at time t (s) into the shot; phase de-syncs a crowd."""
-    ph = t * 2 * math.pi + phase
+def actor_phase(aid):
+    """Stable de-sync phase per actor id (not per shot index), so an idle / wave cycle carries over a
+    cut instead of snapping to a new angle when the actor moves to another slot in the next shot."""
+    return (sum((k + 1) * ord(ch) for k, ch in enumerate(aid)) % 19) * 0.33
+
+
+def act(do, t, phase=0.0, seat=SEAT, clock=None, amp=1.0, walk_phase=None):
+    """Pose kwargs for an action at time t (s) into the shot; phase de-syncs a crowd.
+    clock: absolute video time for the looping cycles, so a pose continues across a cut without
+    snapping ('shock' keeps using t: it is a reaction that starts with its shot).
+    amp / walk_phase: for a walking actor, swing amplitude (0 = at rest, 1 = full stride) and the
+    stride position in cycles travelled, so the feet follow the ground instead of sliding and the
+    legs ease down to a stand when the walk ends."""
+    ph = (t if clock is None else clock) * 2 * math.pi + phase
     breathe = math.sin(ph * 0.35) * 1.5
     sit_drop = 2.0 - (seat + 0.5)
     sitting = dict(drop=sit_drop, legs=(88, 88), lean=-4)
+
+    def swing(freq):
+        if walk_phase is not None:
+            return amp * math.sin(2 * math.pi * walk_phase + phase)
+        return amp * math.sin(ph * freq)
+
     if do in ('walk', 'carry'):
-        sw = 32 * math.sin(ph * 1.7)
-        p = dict(arms=(-sw, sw), legs=(sw, -sw), lean=4, bob=abs(math.sin(ph * 1.7)) * 0.12)
+        c = swing(1.7)
+        sw = 32 * c
+        p = dict(arms=(-sw, sw), legs=(sw, -sw), lean=4, bob=abs(c) * 0.12)
         if do == 'carry':
             p['arms'] = (62, 62)
             p['arm_out'] = (-8, -8)
         return p
     if do == 'run':
-        sw = 55 * math.sin(ph * 2.6)
-        return dict(arms=(-sw, sw), legs=(sw, -sw), lean=14, bob=abs(math.sin(ph * 2.6)) * 0.3, arm_out=(0, 0))
+        c = swing(2.6)
+        return dict(arms=(-55 * c, 55 * c), legs=(55 * c, -55 * c), lean=14, bob=abs(c) * 0.3, arm_out=(0, 0))
     if do == 'stand':
         return dict(lean=breathe * 0.5, arms=(2 + breathe, 2 - breathe), head=(breathe, 0))
     if do == 'sit':
@@ -531,15 +549,17 @@ def act(do, t, phase=0.0, seat=SEAT):
     if do == 'hold-high':  # right hand up: a balloon string, a kite line, a sign
         return dict(arms=(4 + breathe, 160), arm_out=(0, 6), head=(-8, 0))
     if do == 'walk-hold':
-        sw = 32 * math.sin(ph * 1.7)
-        return dict(arms=(-sw, 72), arm_out=(0, -4), legs=(sw, -sw), lean=4, bob=abs(math.sin(ph * 1.7)) * 0.12)
+        c = swing(1.7)
+        sw = 32 * c
+        return dict(arms=(-sw, 72), arm_out=(0, -4), legs=(sw, -sw), lean=4, bob=abs(c) * 0.12)
     if do == 'tiptoe':
-        sw = 14 * math.sin(ph * 1.2)
-        return dict(arms=(40, 40), arm_out=(12, 12), legs=(sw, -sw), lean=10, bob=0.25 + abs(math.sin(ph * 1.2)) * 0.06,
-                    head=(6, 0))
+        c = swing(1.2)
+        sw = 14 * c
+        return dict(arms=(40, 40), arm_out=(12, 12), legs=(sw, -sw), lean=10, bob=0.25 + abs(c) * 0.06, head=(6, 0))
     if do == 'walk-back':  # walking backwards, looking over a shoulder
-        sw = 24 * math.sin(ph * 1.5)
-        return dict(arms=(sw, -sw), legs=(-sw, sw), lean=-6, bob=abs(math.sin(ph * 1.5)) * 0.1, head=(0, 35))
+        c = swing(1.5)
+        sw = 24 * c
+        return dict(arms=(sw, -sw), legs=(-sw, sw), lean=-6, bob=abs(c) * 0.1, head=(0, 35))
     if do == 'bow':
         return dict(lean=28, arms=(8, 8), head=(14, 0))
     if do == 'clap':

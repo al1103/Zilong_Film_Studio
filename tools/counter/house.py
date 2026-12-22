@@ -246,7 +246,7 @@ def actor_pos(a, u):
     return p, yaw
 
 
-def stage_person(P, a, t, u, phase):
+def stage_person(P, a, t, u, phase, clock=None):
     do = a.get('do', 'stand')
     pos, yaw = actor_pos(a, u)
     moving = a.get('from') and u < 0.7
@@ -256,7 +256,18 @@ def stage_person(P, a, t, u, phase):
         do = 'stand'
     s = P.scale
     seat = (SEAT_Z / s) if do.startswith('sit') else SEAT
-    p = act(do, t, phase, seat)
+    kw = {}
+    if moving:
+        # stride follows the ground travelled (smoothstep over u/0.7) and eases to rest at the end,
+        # so the feet do not slide and the legs settle into the standing pose without a snap
+        f = place(a['from'])
+        x = min(1.0, u / 0.7)
+        kw['amp'] = max(0.0, 6.0 * x * (1.0 - x) / 1.5)
+        dist = math.hypot(pos.x - f.x, pos.y - f.y)
+        kw['walk_phase'] = smooth(x) * dist / ((6.5 if do == 'run' else 4.2) * s)
+        if 'yaw' not in a and dist > 1e-3:
+            yaw = math.degrees(math.atan2(pos.y - f.y, pos.x - f.x))
+    p = act(do, t, phase, seat, clock=clock, **kw)
     bob = p.pop('bob', 0.0) * s
     P.pose((pos.x, pos.y, pos.z + bob), yaw=yaw, **p)
     P.face(a.get('face', 'calm'))
@@ -273,7 +284,9 @@ SIZES = {  # distance, camera height above the target base, aim height, lens (al
 }
 
 
-def camera_for(cam_spec, u, t, actors, H):
+def camera_for(cam_spec, u, t, actors, H, carry=None):
+    """Camera position for a shot. carry: the end state of the previous shot (az offset, distance
+    factor) so a cut does not snap the camera back to a neutral pose."""
     on = cam_spec.get('on', 'table')
     size = cam_spec.get('size', 'mid')
     move = cam_spec.get('move', 'still')
@@ -284,16 +297,16 @@ def camera_for(cam_spec, u, t, actors, H):
         aim = INSERT + Vector((0.6, 0, 1.05))
         if n == 0:    # front, high, gentle push
             pos = INSERT + Vector((0.6 + lerp(-0.25, 0.25, k), -3.2 * lerp(1.1, 0.92, k), 3.4 * lerp(1.1, 0.92, k)))
-            return pos, aim, 40
+            return pos, aim, 40, (0.0, 0.92)
         if n == 1:    # low from the left, sliding right
             pos = INSERT + Vector((lerp(-2.2, -1.5, k), -2.2, 3.2))
-            return pos, aim, 45
+            return pos, aim, 45, (0.0, 1.0)
         if n == 2:    # straight down, slow turn: the screen fills the frame
             a = math.radians(lerp(-12, 12, k))
             pos = aim + Vector((0.4 * math.sin(a), -0.4 * math.cos(a), lerp(3.6, 3.0, k)))
-            return pos, aim, 38
+            return pos, aim, 38, (0.0, 1.0)
         pos = INSERT + Vector((lerp(2.4, 1.7, k), -2.4, 3.2))   # from the right, closer, a slight tilt
-        return pos, aim, 50
+        return pos, aim, 50, (0.0, 1.0)
     dist, h, aimz, lens = SIZES.get(size, SIZES['mid'])
     az = cam_spec.get('az', -90)
     if on in actors:
@@ -322,6 +335,10 @@ def camera_for(cam_spec, u, t, actors, H):
             h = aimz + 0.6
             dist *= 0.6
     k = smooth(u)
+    # the state the previous shot ended in: the new shot starts there and eases back to its own
+    # move, so the camera glides across the cut instead of snapping to a new pose
+    c_az, c_dist = (carry or (0.0, 1.0))
+    w = smooth(min(1.0, u / 0.34))
     if move == 'push':
         dist *= lerp(1.12, 0.9, k)
     elif move == 'pull':
@@ -334,6 +351,10 @@ def camera_for(cam_spec, u, t, actors, H):
         h += lerp(0.4, -0.25, k) * max(0.4, dist * 0.3)
     else:
         az += lerp(-1.2, 1.2, k)
+    if abs(c_az) > 1e-6:
+        az += c_az * (1.0 - w)
+    if abs(c_dist - 1.0) > 1e-6:
+        dist *= lerp(c_dist, 1.0, w)
     a = math.radians(az)
     pos = Vector((tx + dist * math.cos(a), ty + dist * math.sin(a), bz + h))
     aim = Vector((tx, ty, bz + aimz))
@@ -344,7 +365,18 @@ def camera_for(cam_spec, u, t, actors, H):
     if move == 'shake':
         amp = (0.12 * math.exp(-u * 2.5) + 0.03) * max(0.15, dist / 8)
         pos += Vector((amp * math.sin(t * 61), amp * math.sin(t * 47 + 1), amp * math.sin(t * 53 + 2)))
-    return pos, aim, lens
+    # end state: az offset and distance factor, so the next shot can continue from here
+    if move == 'push':
+        e_az, e_dist = c_az, 0.9
+    elif move == 'pull':
+        e_az, e_dist = c_az, 1.15
+    elif move == 'drift':
+        e_az, e_dist = c_az + 5.0, c_dist
+    elif move == 'still':
+        e_az, e_dist = c_az + 1.2, c_dist
+    else:
+        e_az, e_dist = c_az, c_dist
+    return pos, aim, lens, (e_az, e_dist)
 
 
 def apply(S, W, I, G, cam, shot, t_abs, H):
@@ -362,8 +394,23 @@ def apply(S, W, I, G, cam, shot, t_abs, H):
         P = S.people[a['id']]
         if a['id'] != HERO:
             P.scale = P.base
-        pos, surface = stage_person(P, a, t, u, i * 1.3)
+        pos, surface = stage_person(P, a, t, u, actor_phase(a['id']), clock=t_abs)
         actors[a['id']] = [pos, P.scale, None, surface]
+    # contact shadows under every person standing on the floor (kit.contact_shadow)
+    blobs, nb = W.get('blobs', []), 0
+    for b in blobs:
+        b.hide_render = True
+    for cid, v in actors.items():
+        P = S.people[cid]
+        if nb >= len(blobs):
+            break
+        if abs(v[3]) > 0.2 or abs(P.root.location.z) > 0.12:   # on a chair/counter or in the air
+            continue
+        b = blobs[nb]; nb += 1
+        b.hide_render = False
+        r = 0.82 * P.scale
+        b.location = (P.root.location.x, P.root.location.y, 0.03)
+        b.scale = (r, r, 1.0)
     bpy.context.view_layer.update()
     for cid, v in actors.items():
         n = S.people[cid].neck.matrix_world.translation
@@ -443,8 +490,17 @@ def apply(S, W, I, G, cam, shot, t_abs, H):
     spec = dict(shot['cam'])
     if spec.get('on') == HERO:
         spec['_s0'] = hero.base * height_at(H, shot['start'] + 1e-3) / COUNTER['start']
-    pos, aim, lens = camera_for(spec, u, t, actors, H)
+    # match cut: the same subject keeps the camera axis of the previous shot, so the cut joins
+    prev_subj, prev_az = shot.get('_prev_subject'), shot.get('_prev_az')
+    subj = spec.get('on')
+    if prev_subj is not None and subj == prev_subj and prev_az is not None:
+        if abs(((spec.get('az', -90) - prev_az + 180) % 360) - 180) > 55:
+            spec['az'] = prev_az
+    pos, aim, lens, cam_end = camera_for(spec, u, t, actors, H, carry=shot.get('_carry'))
     look_at(cam, pos, aim, lens)
+    shot['_carry'] = cam_end
+    shot['_prev_subject'] = subj
+    shot['_prev_az'] = spec.get('az', -90)
 
 
 def main():
@@ -476,6 +532,7 @@ def main():
     sc.render.fps = fps
     configure_render(sc, args.samples)   # the shared look: AgX, exposure, shadow rays, fast GI (kit.py)
     W = build_house()
+    W['blobs'] = [contact_shadow(f'contact{k}') for k in range(24)]
     I = build_insert()
     build_world(sc)
     G = build_grade(sc)

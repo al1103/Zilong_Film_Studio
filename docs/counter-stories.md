@@ -10,6 +10,11 @@ gửi chỉ là tài liệu nền. Tiền đề "bị khen thì nhỏ đi" sát 
 thành **bị giục "nhanh lên" thì nhỏ đi**: chuyện buổi sáng đi học quen với trẻ Việt Nam, không còn trùng ý video nào.
 
 Dùng chung bộ dựng với [town-stories.md](town-stories.md): `bash make-blocky.sh <brief>` đọc `format`. Dùng chung cả
+Mượt hơn + khung khớp hơn (23/12): `house.py` dùng chung `camera_for(..., carry=...)` với `town.py` — camera liền mạch qua
+điểm cắt và giữ trục máy khi hai shot liền nhau cùng nhìn một chủ thể (match cut); nhân vật đi được lái bằng quãng đường đã
+đi nên chân không trượt; đám đông/nhân vật phụ giữ nhịp qua các shot; người đứng trên sàn có bóng chạm đất. Chi tiết ở
+[town-stories.md](town-stories.md) mục "Mượt hơn + khung khớp hơn".
+
 look (23/12): `house.py` gọi `configure_render` trong `tools/blocky/kit.py` (AgX High Contrast, exposure 1.2, saturation 1.3,
 2 tia bóng, fast GI) và khung dựng qua `finish` trong `compose.py` (unsharp nhẹ, bloom, vignette) — xem mục "Look" ở
 [town-stories.md](town-stories.md). Lớp "chân thực hơn" (23/12: ray tracing EEVEE, bump thạch cao trên tường, DOF theo ống
