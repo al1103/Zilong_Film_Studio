@@ -12,7 +12,9 @@ thành **bị giục "nhanh lên" thì nhỏ đi**: chuyện buổi sáng đi h�
 Dùng chung bộ dựng với [town-stories.md](town-stories.md): `bash make-blocky.sh <brief>` đọc `format`. Dùng chung cả
 look (23/12): `house.py` gọi `configure_render` trong `tools/blocky/kit.py` (AgX High Contrast, exposure 1.2, saturation 1.3,
 2 tia bóng, fast GI) và khung dựng qua `finish` trong `compose.py` (unsharp nhẹ, bloom, vignette) — xem mục "Look" ở
-[town-stories.md](town-stories.md).
+[town-stories.md](town-stories.md). Lớp "chân thực hơn" (23/12: ray tracing EEVEE, bump thạch cao trên tường, DOF theo ống
+kính, hạt phim trong `finish`) cũng tự áp cho `counter` vì nằm chung `kit.py`/`compose.py`; riêng ánh sáng ban ngày kiểu
+nắng chiếu ngang và độ phân giải 720×1280 chỉ có ở `town.py`.
 
 ## Bài học hình ảnh (Skylox) và chỗ nó nằm trong code
 

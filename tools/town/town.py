@@ -86,7 +86,7 @@ def build_house(name, x, y_front, side, w, h, col, rng, shopfront=None):
     roof = mat('roof', (0.82, 0.33, 0.2), 0.7)
     prism(f'{name}_roof', w + 0.6, d + 1.0, 2.6, (x, cy, h), roof, rot=(0, 0, 0))
     box(f'{name}_eave', (w + 0.8, 0.6, 0.35), (x, y_front - side * 0.3, h), roof, bevel=0.08)
-    glass = mat('glass', (0.25, 0.35, 0.5), 0.2)
+    glass = mat('glass', (0.10, 0.16, 0.26), 0.06, spec=0.9, plain=True)   # real glazing: dark, glossy, reflects sky/lights
     frame = mat('frame', (0.97, 0.97, 0.95), 0.6)
     fy = y_front - side * 0.08
     floors = int(h // 4.2)
@@ -120,10 +120,10 @@ def build_town(rng):
     # bake the scale into the mesh: brick_mat reads object coordinates, and on an unscaled 1x1 plane
     # the whole street was a single giant brick (flat mauve ground on every street/bus shot)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.76, 0.52, 0.5), 0.35))
+    st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.90, 0.82, 0.78), 0.35))
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=17.5, depth=0.12, location=(0, 0, 0.0))
     pl = bpy.context.active_object
-    pl.data.materials.append(brick_mat('plaza', (0.96, 0.7, 0.68), (0.9, 0.62, 0.62), (0.98, 0.93, 0.9), 0.45))
+    pl.data.materials.append(brick_mat('plaza', (0.96, 0.7, 0.68), (0.9, 0.62, 0.62), (0.90, 0.80, 0.77), 0.45))
     ring('paint_ring', 11.5, 0.22, 0.07, mat('paint', (0.98, 0.98, 0.96), 0.5), flat=0.15)
 
     # banyan
@@ -200,7 +200,7 @@ def build_stools(W, red):
 def build_rest(W, rng, red):
     # loudspeaker pole with its sign
     lx, ly = PLACES['loa']
-    pole = mat('pole', (0.55, 0.57, 0.6), 0.5)
+    pole = mat('pole', (0.50, 0.52, 0.56), 0.32, metal=0.85)   # galvanised steel: catches sky reflections
     box('loa_pole', (0.5, 0.5, 12), (lx, ly, 6), pole, bevel=0.1)
     horn = mat('horn', (0.92, 0.92, 0.9), 0.4)
     W['horns'] = []
@@ -405,7 +405,7 @@ def build_world(sc):
     nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
     bpy.ops.object.light_add(type='SUN')
     sun = bpy.context.active_object
-    sun.data.angle = math.radians(9)
+    sun.data.angle = math.radians(4)
     bpy.ops.object.light_add(type='SUN')
     fill = bpy.context.active_object
     fill.data.use_shadow = False
@@ -443,11 +443,13 @@ def set_light(L, mood, W):
         L['bg'].inputs['Strength'].default_value = 0.7
         lamp, bulbs = 900, 8
     else:
-        sun.rotation_euler = Euler((math.radians(42), math.radians(18), math.radians(-35)))
-        sun.data.energy, sun.data.color = 3.2, (1.0, 0.96, 0.88)
+        # sun from the side (was almost behind the camera): long shadows across the street and a lit
+        # side / shaded side on every wall and character, which is what makes the frame read as 3D
+        sun.rotation_euler = Euler((math.radians(48), math.radians(16), math.radians(-62)))
+        sun.data.energy, sun.data.color = 4.4, (1.0, 0.96, 0.88)
         fill.rotation_euler = Euler((math.radians(-60), 0, math.radians(150)))
-        fill.data.energy, fill.data.color = 0.9, (0.7, 0.8, 1.0)
-        L['bg'].inputs['Strength'].default_value = 0.6
+        fill.data.energy, fill.data.color = 0.45, (0.66, 0.78, 1.0)
+        L['bg'].inputs['Strength'].default_value = 0.5
         lamp, bulbs = 0, 2
     if mood == 'flash':            # old-photo flashback: dim to the midtones so the sepia tint reads under AgX
         sun.data.energy *= 0.55

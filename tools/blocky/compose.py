@@ -53,10 +53,11 @@ def plain(text):
 #   * soft bloom: areas brighter than ~190 glow a little (lamps at night, sunlit walls);
 #   * a gentle vignette pulls the eye to the middle of the frame.
 LOOK_SHARPEN, LOOK_BLOOM, LOOK_VIGNETTE = 65, 0.32, 0.26
+LOOK_GRAIN = (int(os.environ.get('LOOK_GRAIN', '1')) != 0) and 2.8
 _vignettes = {}
 
 
-def finish(im):
+def finish(im, seed=0):
     W, H = im.size
     if LOOK_SHARPEN:
         im = im.filter(ImageFilter.UnsharpMask(radius=2.2, percent=LOOK_SHARPEN, threshold=2))
@@ -75,6 +76,14 @@ def finish(im):
             f = 1.0 - LOOK_VIGNETTE * np.clip((r - 0.45) / 0.55, 0.0, 1.0) ** 1.8
             _vignettes[(W, H)] = Image.fromarray((np.stack([f, f, f], -1) * 255).astype(np.uint8))
         im = ImageChops.multiply(im, _vignettes[(W, H)])
+    if LOOK_GRAIN:
+        # fine film grain, a little stronger in the shadows: hides the flatness of pure CG gradients and
+        # makes the upscaled frame feel photographed (deterministic per frame, applied before the text)
+        a = np.asarray(im, dtype=np.float32)
+        n = np.random.default_rng(0x9E3779B1 ^ int(seed)).normal(0.0, LOOK_GRAIN, size=a.shape[:2]).astype(np.float32)
+        lum = a @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        n *= (1.18 - 0.5 * (lum / 255.0))
+        im = Image.fromarray(np.clip(a + n[..., None], 0, 255).astype(np.uint8))
     return im
 
 
@@ -327,7 +336,7 @@ def main():
             im = Image.open(os.path.join(a.frames, f'{k:05d}.png')).convert('RGB')
             if im.size != (W, H):
                 im = im.resize((W, H), Image.LANCZOS)
-            im = finish(im)
+            im = finish(im, k)
             cache = (k, im)
         im = cache[1].copy()
         d = ImageDraw.Draw(im)

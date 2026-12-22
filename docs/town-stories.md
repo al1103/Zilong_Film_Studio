@@ -53,6 +53,34 @@ Một chỗ duy nhất trong `tools/blocky/kit.py` → `configure_render(sc, sam
 Đo trên 13 khung 540×960, 8 samples: look cũ 25.5 s, look mới 26.3 s; nhiễu bóng (lệch chuẩn tần số cao) 3.63 / 2.31
 → 2.54 / 1.26. Không đổi thời lượng dựng, không cần duyệt lại brief.
 
+### Chân thực hơn (23/12, chủ repo "render chất lượng chân thực hơn")
+
+Thêm một lớp "ảnh chụp mô hình thật" lên trên look ở trên. Bật/tắt từng phần để so sánh bằng biến môi trường
+`LOOK_RT=0`, `LOOK_MAT=0`, `LOOK_DOF=0`, `LOOK_GRAIN=0` (mặc định đều bật).
+
+- **Độ phân giải:** `blocky.town.res` 540×960 → **720×1280** (compose phóng 1,5× thay vì 2×, khung sắc hơn rõ ở mặt,
+  mắt, mạch gạch). `counter` giữ 1280×720. Thời gian dựng trên GitHub của một tập town ở 540×960 là 1h27m; timeout `blocky-render.yml` giữ 340 phút,
+  ước tính 720×1280 + các pass mới mất ~2,5–3,5 h nên vẫn còn lề (token push hiện tại không có quyền `workflow` để sửa file workflow).
+- **Nắng chiếu ngang (`town.py` → `set_light`, ban ngày):** hướng nắng `(48°, 16°, -62°)` thay vì gần sau lưng camera,
+  năng lượng 4.4, đèn lấp 0.45, nền trời 0.5, `sun.angle = 4°` (bóng gọn thay vì nhoè). Mỗi bức tường và nhân vật có
+  mặt nắng / mặt khuất, bóng đổ dài trên đường → khối đọc rõ 3D. Chiều/đêm giữ nguyên; `flash` vẫn hạ đèn ×0.55.
+- **Ray tracing EEVEE Next (`kit.configure_render`, chỉ khi build có `use_raytracing`):** `SCREEN`, nửa phân giải
+  (`resolution_scale 2`), chất lượng 0.5, `trace_max_roughness 0.6`, khử nhiễu; fast GI `GLOBAL_ILLUMINATION` nửa phân giải
+  chất lượng 0.5; `use_overscan` 3% (DOF/RT không nhoè mép khung). Kính cửa sổ và cột đèn thép phản chiếu trời/thành phố.
+- **Vật liệu:**
+  - `glass`: xanh đen bóng (`(0.10, 0.16, 0.26)`, rough 0.06, spec 0.9, `plain=True`) — kính thật, phản chiếu, thay vì ô xanh phẳng.
+  - `pole`: thép mạ kẽm (`metal 0.85`, rough 0.32).
+  - `brick_mat`: mạch vữa dịu hơn (đường (0.90, 0.82, 0.78), quảng trường (0.90, 0.80, 0.77)), bump theo mặt nạ mạch
+    (`strength 1.0`, `distance 0.10`), phủ lớp loang cũ (nhân 0.80–1.04, noise scale 0.55).
+  - `mat()`: mặt phẳng mờ lớn (`rough >= 0.8`: tường vôi, cỏ, trần) có noise bump thạch cao (scale 4.2, detail 2,
+    `strength 0.28`, `distance 0.035`) và roughness dao động ±0.10; đồ chơi/quần áo/nhân vật giữ sạch (và rẻ khi tô).
+- **Độ sâu trường ảnh (`kit.look_at`):** bật DOF, lấy nét đúng khoảng cách tới điểm ngắm, khẩu `f/1.2`. Ống dài (cận/hook)
+  mới thấy nền mờ nhẹ; toàn cảnh gần như không đổi — cảm giác ảnh macro mô hình thu nhỏ.
+- **Hạt phim (`compose.finish`):** grain luma 2.8 (mạnh hơn trong tối: `1.18 - 0.5·luma/255`), tất định theo số khung
+  (`seed = k`), chạy **trước** khi vẽ chữ nên phụ đề vẫn sạch. Cùng chỗ với unsharp/bloom/vignette.
+- **Đo tại máy 12 nhân (có GPU), 6 khung liền nhau 720×1280, 8 samples:** tắt các pass 16.4 s → bật 16.9 s (2.2 → 2.3 s/khung,
+  ~+7%); 5 khung xem trước: 540×960 13.6 s → 720×1280 14.6 s. `counter` (1280×720) dựng thử 3 khung: sáng, ấm, không lỗi.
+
 ## Dựng trên GitHub (18/12, tự quyết)
 
 Máy cloud của Claude chỉ có 4 nhân, 30 tập × 1,5 giờ là gần hai ngày liền. Repo công khai nên máy chạy GitHub miễn phí,

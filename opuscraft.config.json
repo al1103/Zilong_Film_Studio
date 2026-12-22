@@ -72,7 +72,7 @@
     "note": "owner 18/12: each 100-day video picks its own habit.sound and habit.format (node tools/variety-check.mjs --pick)"
   },
   "blocky": {
-    "town": { "res": [540, 960] },
+    "town": { "res": [720, 1280] },
     "counter": { "res": [1280, 720] },
     "samples": 8,
     "step": 2,

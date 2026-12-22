@@ -37,20 +37,50 @@ def lin(c):
     return tuple((x / 12.92) if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c[:3])
 
 
-def mat(name, color, rough=0.55, emit=0.0, emit_color=None):
-    key = (name, tuple(round(c, 3) for c in color), rough, emit)
+def flag(name, default=1):
+    """Experiment/rollback switch: LOOK_RT=0, LOOK_MAT=0, LOOK_DOF=0, LOOK_GRAIN=0 turn a realism pass off."""
+    return int(os.environ.get(name, str(default))) != 0
+
+
+def mat(name, color, rough=0.55, emit=0.0, emit_color=None, metal=0.0, spec=None, plain=False):
+    key = (name, tuple(round(c, 3) for c in color), rough, emit, metal, spec, plain)
     if key in _mats:
         return _mats[key]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    b = m.node_tree.nodes['Principled BSDF']
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*lin(color), 1)
     b.inputs['Roughness'].default_value = rough
     if 'Specular IOR Level' in b.inputs:
-        b.inputs['Specular IOR Level'].default_value = 0.25
+        b.inputs['Specular IOR Level'].default_value = 0.25 if spec is None else spec
+    if 'Metallic' in b.inputs and metal:
+        b.inputs['Metallic'].default_value = metal
     if emit:
         b.inputs['Emission Color'].default_value = (*lin(emit_color or color), 1)
         b.inputs['Emission Strength'].default_value = emit
+    elif not plain and rough >= 0.8 and flag('LOOK_MAT'):
+        # big matte surfaces (plaster walls, grass, ceilings) are never one flat constant: a soft
+        # procedural noise wobbles roughness and nudges the normal, so sunlight rolls over a stucco
+        # grain instead of a flat colour. Toys and clothes stay clean (and cheap to shade).
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = 4.2
+        nz.inputs['Detail'].default_value = 2.0
+        nz.inputs['Roughness'].default_value = 0.6
+        nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        mr = nt.nodes.new('ShaderNodeMapRange')
+        mr.inputs['From Min'].default_value = 0.32
+        mr.inputs['From Max'].default_value = 0.68
+        mr.inputs['To Min'].default_value = max(0.04, rough - 0.10)
+        mr.inputs['To Max'].default_value = min(1.0, rough + 0.10)
+        nt.links.new(nz.outputs['Fac'], mr.inputs['Value'])
+        nt.links.new(mr.outputs['Result'], b.inputs['Roughness'])
+        bp = nt.nodes.new('ShaderNodeBump')
+        bp.inputs['Strength'].default_value = 0.28
+        bp.inputs['Distance'].default_value = 0.035
+        nt.links.new(nz.outputs['Fac'], bp.inputs['Height'])
+        nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     _mats[key] = m
     return m
 
@@ -70,6 +100,46 @@ def brick_mat(name, c1, c2, mortar, scale=0.6):
     br.inputs['Mortar Size'].default_value = 0.025
     nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
     nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    if flag('LOOK_MAT'):
+        # the mortar joints are a real groove: bump from the brick mask + dusty roughness variation
+        inv = nt.nodes.new('ShaderNodeMath')
+        inv.operation = 'SUBTRACT'
+        inv.inputs[0].default_value = 1.0
+        nt.links.new(br.outputs['Fac'], inv.inputs[1])
+        bp = nt.nodes.new('ShaderNodeBump')
+        bp.inputs['Strength'].default_value = 1.0
+        bp.inputs['Distance'].default_value = 0.10
+        nt.links.new(inv.outputs[0], bp.inputs['Height'])
+        nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+        # aged bricks: large-scale damp/dust mottling multiplied over the brick colours
+        nz2 = nt.nodes.new('ShaderNodeTexNoise')
+        nz2.inputs['Scale'].default_value = 0.55
+        nz2.inputs['Detail'].default_value = 2.0
+        nt.links.new(tc.outputs['Object'], nz2.inputs['Vector'])
+        mr2 = nt.nodes.new('ShaderNodeMapRange')
+        mr2.inputs['From Min'].default_value = 0.35
+        mr2.inputs['From Max'].default_value = 0.65
+        mr2.inputs['To Min'].default_value = 0.80
+        mr2.inputs['To Max'].default_value = 1.04
+        nt.links.new(nz2.outputs['Fac'], mr2.inputs['Value'])
+        mx = nt.nodes.new('ShaderNodeMix')
+        mx.data_type = 'RGBA'
+        mx.blend_type = 'MULTIPLY'
+        mx.inputs[0].default_value = 1.0
+        nt.links.new(br.outputs['Color'], mx.inputs[6])
+        nt.links.new(mr2.outputs['Result'], mx.inputs[7])
+        nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+        nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = 2.2
+        nz.inputs['Detail'].default_value = 4.0
+        nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        mr = nt.nodes.new('ShaderNodeMapRange')
+        mr.inputs['From Min'].default_value = 0.3
+        mr.inputs['From Max'].default_value = 0.7
+        mr.inputs['To Min'].default_value = 0.66
+        mr.inputs['To Max'].default_value = 0.94
+        nt.links.new(nz.outputs['Fac'], mr.inputs['Value'])
+        nt.links.new(mr.outputs['Result'], b.inputs['Roughness'])
     return m
 
 
@@ -562,6 +632,27 @@ def configure_render(sc, samples):
                 setattr(ee, attr, val)
             except (TypeError, ValueError):
                 pass
+    if hasattr(ee, 'use_raytracing') and flag('LOOK_RT'):
+        # realism pass: screen-space ray tracing gives true reflections (glass, metal) and one real light
+        # bounce; half-res passes + denoise keep the cost small (GitHub runners render on CPU/llvmpipe)
+        for attr, val in (('use_raytracing', True), ('ray_tracing_method', 'SCREEN'),
+                          ('use_overscan', True), ('overscan_size', 3.0),
+                          ('fast_gi_method', 'GLOBAL_ILLUMINATION'), ('fast_gi_resolution', '2'),
+                          ('fast_gi_quality', 0.5), ('fast_gi_ray_count', 2), ('fast_gi_step_count', 8)):
+            if hasattr(ee, attr):
+                try:
+                    setattr(ee, attr, val)
+                except (TypeError, ValueError):
+                    pass
+        ro = getattr(ee, 'ray_tracing_options', None)
+        if ro is not None:
+            for attr, val in (('resolution_scale', 2), ('screen_trace_quality', 0.5),
+                              ('screen_trace_thickness', 0.15), ('trace_max_roughness', 0.6), ('use_denoise', True)):
+                if hasattr(ro, attr):
+                    try:
+                        setattr(ro, attr, val)
+                    except (TypeError, ValueError):
+                        pass
 
 
 def set_grade(G, mood, tint):
@@ -635,3 +726,10 @@ def look_at(cam, pos, aim, lens):
     d = Vector(aim) - Vector(pos)
     cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     cam.data.lens = lens
+    if flag('LOOK_DOF'):
+        # focus on the subject; at f/1.2 only close shots (long lens, subject a few metres away) get a
+        # soft background, which reads like a macro photo of a miniature set; wide shots stay sharp
+        dof = cam.data.dof
+        dof.use_dof = True
+        dof.focus_distance = max(0.5, d.length)
+        dof.aperture_fstop = 1.2

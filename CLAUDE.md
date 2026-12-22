@@ -283,6 +283,12 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   chạm đất `contact_shadow` dưới chân người đứng; mặt đường phố được `transform_apply(scale=True)` để có vân gạch.
   `tools/blocky/compose.py` → `finish` chạy trước khi vẽ chữ: unsharp nhẹ + bloom vùng sáng + vignette nhẹ. Chi tiết
   docs/town-stories.md mục "Look".
+- **Look chân thực hơn (23/12, chủ repo "render chất lượng chân thực hơn"):** `town` dựng ở 720×1280 (`blocky.town.res`); nắng ngày chiếu ngang (48°,16°,-62°), energy 4.4, lấp 0.45, `sun.angle 4°`
+  để có bóng đổ dài và mặt nắng/mặt khuất; `kit.configure_render` bật ray tracing EEVEE Next (SCREEN, nửa phân giải, khử
+  nhiễu) + fast GI `GLOBAL_ILLUMINATION` + overscan; kính bóng tối phản chiếu, cột thép metallic, gạch có bump mạch +
+  loang cũ, tường `rough>=0.8` có bump thạch cao; `kit.look_at` bật DOF f/1.2 lấy nét vào điểm ngắm; `compose.finish` thêm
+  hạt phim 2.8 (trước chữ). Tắt từng phần bằng `LOOK_RT=0`, `LOOK_MAT=0`, `LOOK_DOF=0`, `LOOK_GRAIN=0`. Chi tiết
+  docs/town-stories.md mục "Chân thực hơn".
 - **Truyện khối dựng trên GitHub (18/12, tự quyết vì 30 tập mỗi dạng):** `.github/workflows/blocky-render.yml` dựng song song
   mỗi brief một máy (repo công khai, miễn phí). Chỉ brief có `<brief>.approval.md` ghi "Kết luận: DUYỆT" mới dựng
   (`tools/blocky/queue.mjs`); thêm brief vào `render-queue/blocky.txt` rồi push. Chi tiết docs/town-stories.md.
