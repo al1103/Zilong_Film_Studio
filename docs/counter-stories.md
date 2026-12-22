@@ -9,7 +9,10 @@ Gelo; `shotcraft/counter-bible.json` → `avoid` liệt kê cụm từ và kiể
 gửi chỉ là tài liệu nền. Tiền đề "bị khen thì nhỏ đi" sát video gốc, nên 18/12 (chủ repo giao tự quyết) cơ chế đổi
 thành **bị giục "nhanh lên" thì nhỏ đi**: chuyện buổi sáng đi học quen với trẻ Việt Nam, không còn trùng ý video nào.
 
-Dùng chung bộ dựng với [town-stories.md](town-stories.md): `bash make-blocky.sh <brief>` đọc `format`.
+Dùng chung bộ dựng với [town-stories.md](town-stories.md): `bash make-blocky.sh <brief>` đọc `format`. Dùng chung cả
+look (23/12): `house.py` gọi `configure_render` trong `tools/blocky/kit.py` (AgX High Contrast, exposure 1.2, saturation 1.3,
+2 tia bóng, fast GI) và khung dựng qua `finish` trong `compose.py` (unsharp nhẹ, bloom, vignette) — xem mục "Look" ở
+[town-stories.md](town-stories.md).
 
 ## Bài học hình ảnh (Skylox) và chỗ nó nằm trong code
 

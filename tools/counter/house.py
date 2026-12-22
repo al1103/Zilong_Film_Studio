@@ -474,17 +474,7 @@ def main():
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = args.res
     sc.render.fps = fps
-    sc.render.image_settings.file_format = 'PNG'
-    sc.view_settings.view_transform = 'Standard'
-    sc.render.engine = 'BLENDER_EEVEE'
-    sc.eevee.taa_render_samples = args.samples
-    # EEVEE Next (Blender 4.2+/5.x) dropped these legacy look knobs: set only the ones this build has
-    for attr, val in (('use_soft_shadows', False),  # soft shadows at 8 samples leave stepped, doubled edges
-                      ('use_gtao', True), ('gtao_distance', 1.0),
-                      ('shadow_cascade_size', '2048'), ('shadow_cube_size', '512'),
-                      ('use_bloom', True), ('bloom_intensity', 0.03)):
-        if hasattr(sc.eevee, attr):
-            setattr(sc.eevee, attr, val)
+    configure_render(sc, args.samples)   # the shared look: AgX, exposure, shadow rays, fast GI (kit.py)
     W = build_house()
     I = build_insert()
     build_world(sc)

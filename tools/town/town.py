@@ -117,6 +117,9 @@ def build_town(rng):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.0))
     st = bpy.context.active_object
     st.scale = (150, 36, 1)
+    # bake the scale into the mesh: brick_mat reads object coordinates, and on an unscaled 1x1 plane
+    # the whole street was a single giant brick (flat mauve ground on every street/bus shot)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.76, 0.52, 0.5), 0.35))
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=17.5, depth=0.12, location=(0, 0, 0.0))
     pl = bpy.context.active_object
@@ -402,7 +405,7 @@ def build_world(sc):
     nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
     bpy.ops.object.light_add(type='SUN')
     sun = bpy.context.active_object
-    sun.data.angle = math.radians(6)
+    sun.data.angle = math.radians(9)
     bpy.ops.object.light_add(type='SUN')
     fill = bpy.context.active_object
     fill.data.use_shadow = False
@@ -429,23 +432,27 @@ def set_light(L, mood, W):
     sun, fill = L['sun'], L['fill']
     if mood == 'dusk':
         sun.rotation_euler = Euler((math.radians(72), math.radians(10), math.radians(-120)))
-        sun.data.energy, sun.data.color = 3.0, (1.0, 0.68, 0.42)
-        fill.data.energy, fill.data.color = 0.6, (0.6, 0.55, 0.9)
-        L['bg'].inputs['Strength'].default_value = 0.9
+        sun.data.energy, sun.data.color = 3.4, (1.0, 0.68, 0.42)
+        fill.data.energy, fill.data.color = 0.9, (0.6, 0.55, 0.9)
+        L['bg'].inputs['Strength'].default_value = 1.0
         lamp, bulbs = 120, 3
     elif mood == 'night':
         sun.rotation_euler = Euler((math.radians(40), math.radians(-20), math.radians(140)))
-        sun.data.energy, sun.data.color = 0.5, (0.55, 0.65, 1.0)
-        fill.data.energy, fill.data.color = 0.35, (0.4, 0.5, 0.9)
-        L['bg'].inputs['Strength'].default_value = 0.6
+        sun.data.energy, sun.data.color = 0.55, (0.55, 0.65, 1.0)
+        fill.data.energy, fill.data.color = 0.45, (0.4, 0.5, 0.9)
+        L['bg'].inputs['Strength'].default_value = 0.7
         lamp, bulbs = 900, 8
     else:
         sun.rotation_euler = Euler((math.radians(42), math.radians(18), math.radians(-35)))
-        sun.data.energy, sun.data.color = 2.8, (1.0, 0.96, 0.88)
+        sun.data.energy, sun.data.color = 3.2, (1.0, 0.96, 0.88)
         fill.rotation_euler = Euler((math.radians(-60), 0, math.radians(150)))
-        fill.data.energy, fill.data.color = 0.5, (0.7, 0.8, 1.0)
-        L['bg'].inputs['Strength'].default_value = 0.4
+        fill.data.energy, fill.data.color = 0.9, (0.7, 0.8, 1.0)
+        L['bg'].inputs['Strength'].default_value = 0.6
         lamp, bulbs = 0, 2
+    if mood == 'flash':            # old-photo flashback: dim to the midtones so the sepia tint reads under AgX
+        sun.data.energy *= 0.55
+        fill.data.energy *= 0.55
+        L['bg'].inputs['Strength'].default_value *= 0.55
     for lp in L['lamps']:
         lp.data.energy = lamp
         lp.hide_render = lamp == 0
@@ -726,6 +733,8 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
     set_grade(G, mood, tint)
     for P in S.all():
         P.show(False)
+    for b in W.get('blobs', []):
+        b.hide_render = True
     actors_pos, actors_scale = {}, {}
     used_slots = set()
     for i, a in enumerate(shot.get('actors', [])):
@@ -748,6 +757,20 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
             P.pose((bx - 5 + k * 2.4, by - 1.2, 0.2), yaw=-90 + (k % 2) * 180, **p)
             P.face(['sleepy', 'calm', 'sad', 'calm', 'sleepy'][k])
             P.show(True)
+    # contact shadows under every person standing on the ground (kit.contact_shadow)
+    blobs, nb = W.get('blobs', []), 0
+    for P in S.all():
+        if not P.on or nb >= len(blobs):
+            continue
+        lx, ly, lz = P.root.location
+        if lz > 0.12:                      # riding the bus or placed high: no ground under the feet in frame
+            continue
+        b = blobs[nb]
+        nb += 1
+        b.hide_render = False
+        r = (1.12 if lz < -0.05 else 0.82) * P.scale   # seated bodies cover a tight blob: widen it so the shade peeks out
+        b.location = (lx, ly, 0.075 if lx * lx + ly * ly < 17.4 ** 2 else 0.03)   # above the plaza disc (top at 0.06)
+        b.scale = (r, r, 1.0)
     # stools and chains
     blue = props.get('blue_stool', 'backpack')
     seats_taken = used_slots
@@ -947,26 +970,18 @@ def main():
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = args.res
     sc.render.fps = fps
-    sc.render.image_settings.file_format = 'PNG'
-    sc.view_settings.view_transform = 'Standard'
-    sc.view_settings.look = 'None'
-    sc.view_settings.exposure = 0.75  # palettes are now linearised (kit.lin), which darkens them
     if args.engine == 'EEVEE':
-        sc.render.engine = 'BLENDER_EEVEE'
-        sc.eevee.taa_render_samples = args.samples
-        # EEVEE Next (Blender 4.2+/5.x) dropped these legacy look knobs: set only the ones this build has
-        for attr, val in (('use_soft_shadows', False),  # soft shadows at 8 samples leave stepped, doubled edges
-                          ('use_gtao', True), ('gtao_distance', 1.5),
-                          ('shadow_cascade_size', '2048'), ('shadow_cube_size', '512'),
-                          ('use_bloom', True), ('bloom_intensity', 0.04)):
-            if hasattr(sc.eevee, attr):
-                setattr(sc.eevee, attr, val)
+        configure_render(sc, args.samples)   # the shared look: AgX, exposure, shadow rays, fast GI (kit.py)
     else:
+        sc.render.image_settings.file_format = 'PNG'
+        sc.view_settings.view_transform = 'Standard'
+        sc.view_settings.exposure = 0.75
         sc.render.engine = 'CYCLES'
         sc.cycles.samples = args.samples
         sc.cycles.device = 'CPU'
     rng = random.Random(7)
     W = build_town(rng)
+    W['blobs'] = [contact_shadow(f'contact{k}') for k in range(110)]
     DESKS.extend(W['desks'])
     L = build_world(sc)
     G = build_grade(sc)

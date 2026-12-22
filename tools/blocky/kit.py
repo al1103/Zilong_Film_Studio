@@ -257,6 +257,7 @@ class Person:
         box(f'{name}_giftrib1', (1.14, 0.22, 1.04), (0, 0, 0), ribbon, self.gift, 0.02)
         box(f'{name}_giftrib2', (0.22, 1.94, 1.04), (0, 0, 0), ribbon, self.gift, 0.02)
         self.gift_on = False
+        self.on = False
         for side, y in (('l', 1.5), ('r', -1.5)):
             sh = empty(f'{name}_sh_{side}', (0, y, 1.75), self.hips)
             box(f'{name}_arm_{side}', (1.0, 1.0, 1.96), (0, 0, -0.77), skin, sh, 0.12)  # top sits under the sleeve top: coplanar tops z-fought into a skin grid
@@ -354,6 +355,7 @@ class Person:
         self.face_plane.data.materials[0] = face_mat(self.faces_dir, expr)
 
     def show(self, on):
+        self.on = on
         set_hidden(self.root, not on)
         if on:
             set_hidden(self.gift, not self.gift_on)
@@ -511,16 +513,121 @@ def build_grade(sc):
     return dict(hs=hs, mix=mix, fac=mix.inputs[0], color=mix.inputs[7])  # B (colour)
 
 
+# ---------------------------------------------------------------- the look (23/12)
+# Owner 23/12: "render sao cho video sau mạch truyện nào cũng đẹp hơn". One place for how every
+# blocky episode is lit, antialiased and graded (town and counter share this file):
+#   * AgX + High Contrast instead of Standard: bright colours roll off into filmic highlights
+#     instead of clipping to neon, shade keeps its colour, and the picture gets a gentle contrast curve;
+#   * exposure/saturation are retuned for AgX (the old Standard values wash out under AgX);
+#   * EEVEE quality: 2 shadow rays + 8 steps and a finer fast-GI pass (EEVEE Next), legacy AO/bloom on
+#     Blender <= 4.1, dithering on so gradients do not band.
+LOOK = dict(view='AgX', look='AgX - High Contrast', exposure=1.2, saturation=1.3,
+            shadow_rays=2, shadow_steps=8, fast_gi_quality=0.5)
+SAT = LOOK['saturation']     # the grade's saturation; configure_render lowers it if the build lacks AgX
+
+
+def configure_render(sc, samples):
+    """Render settings shared by every blocky scene (call right after read_factory_settings)."""
+    global SAT
+    sc.render.engine = 'BLENDER_EEVEE'
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.dither_intensity = 1.0
+    vs = sc.view_settings
+    try:
+        vs.view_transform = LOOK['view']
+        vs.look = LOOK['look']
+        vs.exposure = LOOK['exposure']
+        SAT = LOOK['saturation']
+    except TypeError:                       # a build without AgX: keep the old Standard look and values
+        vs.view_transform = 'Standard'
+        vs.look = 'None'
+        vs.exposure = 0.75
+        SAT = 1.18
+    ee = sc.eevee
+    ee.taa_render_samples = max(1, int(samples))
+    for attr, val in (
+            ('use_shadows', True),
+            ('shadow_ray_count', LOOK['shadow_rays']),      # EEVEE Next: 1 ray leaves grainy penumbrae
+            ('shadow_step_count', LOOK['shadow_steps']),
+            ('shadow_resolution_scale', 1.0),
+            ('use_fast_gi', True),                          # EEVEE Next ambient occlusion / bounce
+            ('fast_gi_quality', LOOK['fast_gi_quality']),
+            ('use_gtao', True), ('gtao_distance', 1.5), ('gtao_factor', 1.0),   # legacy EEVEE (Blender <= 4.1)
+            ('use_soft_shadows', False),
+            ('shadow_cascade_size', '2048'), ('shadow_cube_size', '512'),
+            ('use_bloom', True), ('bloom_intensity', 0.05), ('bloom_threshold', 1.0), ('bloom_radius', 6.5),
+    ):
+        if hasattr(ee, attr):
+            try:
+                setattr(ee, attr, val)
+            except (TypeError, ValueError):
+                pass
+
+
 def set_grade(G, mood, tint):
-    sat = 1.18
+    sat = SAT
     fac, col = 0.0, (1, 1, 1)
     if tint == 'warm':
         fac, col = 0.12, (1.0, 0.93, 0.85)
     if mood == 'flash':  # old-photo warmth, but the blue stool must still read blue
-        sat, fac, col = 0.5, 0.55, (1.0, 0.8, 0.55)  # a clear sepia: reads as 'long ago' at a glance
+        # under AgX the old (1.0, 0.8, 0.55) tint washed out to cream: a deeper multiply, and the
+        # scene's lights are dimmed in town.py set_light so the tint lands on the midtones
+        sat, fac, col = 0.38, 0.85, (0.62, 0.38, 0.18)
     G['hs'].inputs['Saturation'].default_value = sat
     G['fac'].default_value = fac
     G['color'].default_value = (*col, 1)
+
+
+_blob_img = None
+
+
+def contact_shadow(name='contact'):
+    """A soft dark disc on the ground under a character's feet (owner 23/12: "đẹp hơn"). Grounds the
+    blocky people when the sun shadow falls away from the camera or they stand in a house's shade,
+    where the renderer's own shadow does not reach. Flat 2x2 quad, scaled per person by the scene."""
+    global _blob_img
+    if _blob_img is None:
+        n = 32
+        img = bpy.data.images.new('contact_blob', n, n, alpha=True)
+        px = [0.0] * (n * n * 4)
+        for y in range(n):
+            for x in range(n):
+                dx, dy = (x + 0.5) / n * 2 - 1, (y + 0.5) / n * 2 - 1
+                a = max(0.0, 1.0 - min(1.0, (dx * dx + dy * dy) ** 0.5)) ** 1.35
+                i = (y * n + x) * 4
+                px[i:i + 4] = (0.03, 0.02, 0.04, a * 0.72)
+        img.pixels = px
+        _blob_img = img
+    m = bpy.data.materials.new(name + '_mat')
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.01, 0.01, 0.02, 1)
+    b.inputs['Roughness'].default_value = 1.0
+    if 'Specular IOR Level' in b.inputs:
+        b.inputs['Specular IOR Level'].default_value = 0.0
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = _blob_img
+    tex.extension = 'CLIP'
+    nt.links.new(tex.outputs['Alpha'], b.inputs['Alpha'])
+    for attr, val in (('surface_render_method', 'BLENDED'), ('blend_method', 'BLEND'),
+                      ('shadow_method', 'NONE'), ('use_transparent_shadow', False)):
+        if hasattr(m, attr):
+            try:
+                setattr(m, attr, val)
+            except (TypeError, ValueError):
+                pass
+    me = bpy.data.meshes.new(name + '_mesh')
+    me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, (u, v) in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+        uv.data[i].uv = (u, v)
+    me.materials.append(m)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(ob)
+    if hasattr(ob, 'visible_shadow'):
+        ob.visible_shadow = False
+    return ob
 
 
 def look_at(cam, pos, aim, lens):

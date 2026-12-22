@@ -276,6 +276,13 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   nhà Bin, HUD + đồng hồ + góc thấp sau mỗi lần cơ chế xảy ra, phụ đề màu theo người nói, chữ vàng giấu). Không chép nhân vật,
   lời, tiêu đề của Gelo hay Skylox (`avoid` trong bible); không logo hay chữ Roblox trong hình, tiêu đề, thumbnail.
   Kit để chủ kênh tự chọn "Made for kids" (COPPA). Mặc định ở `opuscraft.config.json` → `blocky`, `town`, `counter`.
+- **Look truyện khối (23/12, chủ repo "render sao cho video sau mạch truyện nào cũng đẹp hơn"):** một chỗ trong
+  `tools/blocky/kit.py` → `configure_render` cho cả `town.py` và `house.py`: AgX + `AgX - High Contrast`, exposure 1.2,
+  saturation 1.3 (`kit.SAT`), 2 tia bóng + 8 bước, fast GI 0.5, dithering (bản không có AgX tự lùi về Standard 0.75/1.18).
+  `town.py` → `set_light` chỉnh lại nắng/chiều/đêm, hồi tưởng `flash` hạ đèn còn 55% cho sepia đọc rõ; `apply` đặt bóng
+  chạm đất `contact_shadow` dưới chân người đứng; mặt đường phố được `transform_apply(scale=True)` để có vân gạch.
+  `tools/blocky/compose.py` → `finish` chạy trước khi vẽ chữ: unsharp nhẹ + bloom vùng sáng + vignette nhẹ. Chi tiết
+  docs/town-stories.md mục "Look".
 - **Truyện khối dựng trên GitHub (18/12, tự quyết vì 30 tập mỗi dạng):** `.github/workflows/blocky-render.yml` dựng song song
   mỗi brief một máy (repo công khai, miễn phí). Chỉ brief có `<brief>.approval.md` ghi "Kết luận: DUYỆT" mới dựng
   (`tools/blocky/queue.mjs`); thêm brief vào `render-queue/blocky.txt` rồi push. Chi tiết docs/town-stories.md.

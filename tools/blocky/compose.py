@@ -21,7 +21,8 @@ import re
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -42,6 +43,39 @@ def font(px):
 
 def plain(text):
     return re.sub(r'\*([^*]+)\*', r'\1', text)
+
+
+# ---------------------------------------------------------------- finish look (23/12)
+# Owner 23/12: "render sao cho video sau mạch truyện nào cũng đẹp hơn". Applied once per rendered
+# frame, after the Blender frame is scaled to the brief's size and before any text (so captions and
+# the hook card stay crisp):
+#   * a light unsharp mask puts back the crispness lost in the 2x upscale from 540x960;
+#   * soft bloom: areas brighter than ~190 glow a little (lamps at night, sunlit walls);
+#   * a gentle vignette pulls the eye to the middle of the frame.
+LOOK_SHARPEN, LOOK_BLOOM, LOOK_VIGNETTE = 65, 0.32, 0.26
+_vignettes = {}
+
+
+def finish(im):
+    W, H = im.size
+    if LOOK_SHARPEN:
+        im = im.filter(ImageFilter.UnsharpMask(radius=2.2, percent=LOOK_SHARPEN, threshold=2))
+    if LOOK_BLOOM:
+        a = np.asarray(im, dtype=np.float32)
+        lum = a @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        hi = np.clip((lum - 190.0) / 65.0, 0.0, 1.0)[..., None] * a
+        hl = Image.fromarray(np.clip(hi, 0, 255).astype(np.uint8))
+        glow = hl.resize((max(1, W // 4), max(1, H // 4)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(7))
+        glow = glow.resize((W, H), Image.BILINEAR).point(lambda v: int(v * LOOK_BLOOM))
+        im = ImageChops.screen(im, glow)
+    if LOOK_VIGNETTE:
+        if (W, H) not in _vignettes:
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / np.sqrt(2.0)
+            f = 1.0 - LOOK_VIGNETTE * np.clip((r - 0.45) / 0.55, 0.0, 1.0) ** 1.8
+            _vignettes[(W, H)] = Image.fromarray((np.stack([f, f, f], -1) * 255).astype(np.uint8))
+        im = ImageChops.multiply(im, _vignettes[(W, H)])
+    return im
 
 
 # ---------------------------------------------------------------- text
@@ -293,6 +327,7 @@ def main():
             im = Image.open(os.path.join(a.frames, f'{k:05d}.png')).convert('RGB')
             if im.size != (W, H):
                 im = im.resize((W, H), Image.LANCZOS)
+            im = finish(im)
             cache = (k, im)
         im = cache[1].copy()
         d = ImageDraw.Draw(im)
@@ -318,7 +353,7 @@ def main():
     for i, th in enumerate(b.get('thumbnails', [])[:3], 1):
         at = th.get('at', line_mid(tl, th.get('line', 1)))
         k = max([f for f in have if f <= at * fps] or have[:1])
-        im = Image.open(os.path.join(a.frames, f'{k:05d}.png')).convert('RGB').resize((W, H), Image.LANCZOS)
+        im = finish(Image.open(os.path.join(a.frames, f'{k:05d}.png')).convert('RGB').resize((W, H), Image.LANCZOS))
         card(ImageDraw.Draw(im), W, H, th['text'], 0.2 if H > W else 0.18, 190 if H > W else 150, YELLOW, max_w=0.86)
         im.save(f'{base}-thumb-{i}.png')
         thumbs.append({'text': th['text'], 'at': at})

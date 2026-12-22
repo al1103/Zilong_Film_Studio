@@ -27,6 +27,32 @@ LOOK_APPROVED=1 bash make-blocky.sh examples/town/ghe-cua-ba.json
 
 Mặc định ở `opuscraft.config.json` → `blocky` (độ phân giải theo khuôn, samples, step, jobs) và `town`.
 
+## Look (23/12, chủ repo "render sao cho video sau mạch truyện nào cũng đẹp hơn")
+
+Một chỗ duy nhất trong `tools/blocky/kit.py` → `configure_render(sc, samples)` cho cả hai khuôn (`town.py`, `house.py`):
+
+- **Màu và tương phản:** `AgX` + look `AgX - High Contrast`, exposure `1.2`, saturation `1.3` (thay `Standard` cũ). Màu tường,
+  da không còn cháy thành neon, vùng tối giữ màu, ảnh có đường cong tương phản nhẹ. Bản Blender không có AgX (≤ 3.x) tự
+  lùi về `Standard`, exposure `0.75`, saturation `1.18` như cũ. Hệ số saturation nằm ở `kit.SAT` để `set_grade` đọc.
+- **Chất lượng EEVEE:** 2 tia bóng + 8 bước (`shadow_ray_count`, `shadow_step_count`), fast GI `0.5`, dithering bật
+  (hết dải màu ở trời chuyển sắc). Trên Blender ≤ 4.1 vẫn bật AO/bloom cũ qua `hasattr`. Thời gian dựng gần như không đổi.
+- **Ánh sáng (`town.py` → `set_light`):** đèn trời mềm hơn (`angle 9°`), nắng ngày 3.2 / chiều 3.4 / đêm 0.55, đèn lấp
+  sáng hơn, nền trời sáng hơn một chút. Cảnh hồi tưởng `flash` hạ đèn còn 55% để lớp sepia (0.62, 0.38, 0.18 × 0.85,
+  saturation 0.38) rơi vào vùng trung gian, đọc ra ảnh cũ ngay dưới AgX.
+- **Bóng chạm đất:** `kit.contact_shadow()` là một đĩa mềm tối (ảnh 32×32, alpha blended) đặt dưới chân mỗi người đang
+  đứng trên đất (`town.py` → `apply`, tối đa 110 cùng lúc, bỏ qua người ngồi trên cao/bus). Bóng đổ của trời không tới
+  chỗ người đứng trong bóng nhà hay sau lưng camera; đĩa này giữ nhân vật dính xuống mặt đường. Người ngồi (gốc toạ độ
+  âm) dùng đĩa rộng hơn (1.12 lần thay vì 0.82) để vẫn thấy quanh thân.
+- **Sửa nền đường:** mặt đường phố trước đây là một viên gạch khổng lồ (màu hồng phẳng) vì `brick_mat` đọc toạ độ Object
+  trên mặt phẳng 1×1 chưa áp scale; đã `transform_apply(scale=True)` trước khi gán vật liệu → có vân gạch đúng.
+- **Hậu kỳ (`tools/blocky/compose.py` → `finish`):** chạy một lần cho mỗi khung sau khi phóng lên cỡ brief và **trước**
+  khi vẽ chữ (phụ đề, thẻ hook vẫn sắc): unsharp mask nhẹ (`radius 2.2, 65%, threshold 2`) trả lại độ nét mất khi phóng
+  2× từ 540×960; bloom mềm cho vùng sáng > 190 (đèn đêm, tường có nắng) `0.32`; vignette nhẹ `0.26` hút mắt vào giữa.
+  Thumbnail cũng qua `finish`. Mỗi khung 1080×1920 thêm ~0.3 s.
+
+Đo trên 13 khung 540×960, 8 samples: look cũ 25.5 s, look mới 26.3 s; nhiễu bóng (lệch chuẩn tần số cao) 3.63 / 2.31
+→ 2.54 / 1.26. Không đổi thời lượng dựng, không cần duyệt lại brief.
+
 ## Dựng trên GitHub (18/12, tự quyết)
 
 Máy cloud của Claude chỉ có 4 nhân, 30 tập × 1,5 giờ là gần hai ngày liền. Repo công khai nên máy chạy GitHub miễn phí,
