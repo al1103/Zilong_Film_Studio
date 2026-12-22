@@ -46,7 +46,7 @@ import os
 import random
 import sys
 import wave
-from multiprocessing import Pool
+from multiprocessing import Pool, Process
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
@@ -64,6 +64,9 @@ if os.environ.get('WALKER3D'):        # the 3D walker (walker3d.py sprites); x-r
     W3D.Walker3D(os.environ['WALKER3D']).use()
 
 W, H, FPS = FIG.W, FIG.H, 30
+# PNG compression of the intermediate frames (0-9): ffmpeg re-encodes them to h264, so the PNG is
+# lossless either way. zlib level 3 is ~40% faster to write than the default 6 and only ~5% bigger.
+PNG_LEVEL = int(os.environ.get('PNG_LEVEL', '3'))
 BLACK, BOLD = 'Inter-Black.otf', 'Inter-ExtraBold.otf'
 INK = (14, 14, 22)
 WHITE = (255, 255, 255)
@@ -686,7 +689,7 @@ def draw_set(out, s, t, lt, plan):
         layer.alpha_composite(Image.new('RGBA', (W, H), (255, 120, 110, int(150 * (1 - lt / 0.15)))))
     if s.get('rewind'):
         rewind_overlay(layer, lt)
-    grade(layer, s, plan)
+    layer = grade(layer, s, plan)
     out.alpha_composite(layer)
     if scene == 'body3d' and s.get('label'):
         st = float(s.get('state', 0.0) or 0.0)
@@ -746,15 +749,12 @@ def set_accent(brief):
 
 def grade(layer, s, plan):
     """Colour that tells the story (docs/habit.md): day 1 cold and grey, warming shot by shot
-    to a gold day 100. Only the picture is graded; the HUD and the words stay as they are."""
+    to a gold day 100. Only the picture is graded; the HUD and the words stay as they are.
+    Returns the graded layer (a new image; the input is left untouched)."""
     if plan.days < 2 or s.get('grade') is False:
-        return
+        return layer
     f = min(1.0, max(0.0, (s['day'] - 1) / (plan.days - 1)))
-    a = np.asarray(layer, dtype=np.float32)
-    rgb = a[..., :3]
-    lum = rgb @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
     sat = 0.72 + 0.43 * f
-    rgb = lum[..., None] + (rgb - lum[..., None]) * sat
     warm = np.array([1.07, 1.0, 0.88], dtype=np.float32)
     acc = getattr(plan, 'accent', ACCENT_RGB['gold'])
     if acc != ACCENT_RGB['gold']:                 # lean the day-100 light toward the habit's colour
@@ -762,9 +762,23 @@ def grade(layer, s, plan):
         warm = 0.55 * warm + 0.45 * (0.86 + 0.24 * c / max(1e-3, float(c.max())))
     tint = np.array([0.93, 0.98, 1.08], dtype=np.float32) * (1 - f) + warm * f
     expo = (0.95 + 0.25 * f) * float(s.get('bright', 1.0))   # a shot may open the film brighter ("bright", "lift")
-    rgb = np.clip(rgb * tint * expo + float(s.get('lift', 0.0)), 0, 255)
-    a[..., :3] = rgb
-    layer.paste(Image.fromarray(a.astype(np.uint8), 'RGBA'))
+    # The same grade folded into one 3x3 matrix + offset: out_c = sum_j M[c,j] * in_j + lift, with
+    # M = diag(sat*k) + outer((1-sat)*k, L), k = tint*expo, L the luma weights. One float32 matmul on
+    # the RGB channels instead of six elementwise passes over the whole RGBA frame (~3x faster,
+    # within 1/255 of the old result).
+    k = tint * expo
+    L = np.array([0.299, 0.587, 0.114], dtype=np.float32)
+    M = (np.diag(sat * k) + np.outer((1.0 - sat) * k, L)).astype(np.float32)
+    lift = float(s.get('lift', 0.0))
+    a = np.asarray(layer)
+    rgb = a[..., :3].reshape(-1, 3).astype(np.float32)
+    out = rgb @ M.T
+    if lift:
+        out += lift
+    np.clip(out, 0, 255, out=out)
+    res = a.copy()
+    res[..., :3] = out.astype(np.uint8).reshape(a.shape[0], a.shape[1], 3)
+    return Image.fromarray(res, 'RGBA')
 
 
 def sparks(layer, lt, s):
@@ -898,7 +912,7 @@ def render_frame(args):
     if s['index'] and lt < 0.08 and (lay.get('cut', 'flash') == 'flash' or s.get('flash')):
         a = 190 if s.get('flash') else 70
         out.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(a * (1 - lt / 0.08)))))
-    out.convert('RGB').save(os.path.join(frames_dir, f'frame-{n + 1:05d}.png'))
+    out.convert('RGB').save(os.path.join(frames_dir, f'frame-{n + 1:05d}.png'), compress_level=PNG_LEVEL)
     return report
 
 
@@ -1380,6 +1394,17 @@ def kit_brief(brief, plan):
     return out
 
 
+def jobs():
+    """Worker processes for the frame pool (JOBS env, else every logical CPU)."""
+    return max(1, int(os.environ.get('JOBS', os.cpu_count() or 2)))
+
+
+def _music_track(brief, path):
+    """Top-level so main() can synthesise the track in a second process while the frame
+    pool is busy (the music is single-threaded numpy and took ~6 s of wall time on its own)."""
+    music(Plan(brief), path, music_variant(brief))
+
+
 def main(brief_path, work):
     brief = json.load(open(brief_path))
     plan = Plan(brief)
@@ -1389,10 +1414,20 @@ def main(brief_path, work):
         if name.startswith('frame-') and name.endswith('.png'):
             os.remove(os.path.join(frames_dir, name))
     count = int(round(plan.end * FPS))
-    with Pool(int(os.environ.get('JOBS', os.cpu_count() or 2))) as pool:
-        reports = pool.map(render_frame, [(brief, n, frames_dir) for n in range(count)], chunksize=4)
     variant = music_variant(brief)
-    music(plan, os.path.join(work, 'music.wav'), variant)
+    # The soundtrack does not depend on the frames: synthesise it in a child process while the
+    # pool renders, so its ~6 s run alongside the frames instead of after them.
+    track = Process(target=_music_track, args=(brief, os.path.join(work, 'music.wav')))
+    track.start()
+    try:
+        with Pool(jobs()) as pool:
+            # chunksize 2: frames differ ~2x in cost (a split or a 3D plate is heavier than a
+            # street shot), so hand them out in small batches and let idle workers pick up more.
+            reports = pool.map(render_frame, [(brief, n, frames_dir) for n in range(count)], chunksize=2)
+    finally:
+        track.join()
+    if track.exitcode != 0:
+        raise SystemExit(f'music synthesis failed (exit {track.exitcode})')
     kb = kit_brief(brief, plan)
     for k, spec in enumerate(kb.get('publish', {}).get('thumbnails', [])):
         if spec.get('clean') and 'at' in spec:
@@ -1437,13 +1472,21 @@ def preview_frames(brief):
 
 def preview(brief_path, out_dir):
     """One finished frame (HUD and words included) from the middle of each shot,
-    as OUT_DIR/shot-NN.png, for tools/review-look.mjs to check against each shot's "see"."""
+    as OUT_DIR/shot-NN.png, for tools/review-look.mjs to check against each shot's "see".
+    Rendered in parallel: the look check sits on the critical path before the full render."""
     brief = json.load(open(brief_path))
     os.makedirs(out_dir, exist_ok=True)
-    for k, n in enumerate(preview_frames(brief)):
-        render_frame((brief, n, out_dir))
+    numbers = preview_frames(brief)
+    tasks = [(brief, n, out_dir) for n in numbers]
+    if len(tasks) > 1:
+        with Pool(min(jobs(), len(tasks))) as pool:
+            pool.map(render_frame, tasks, chunksize=1)
+    else:
+        for task in tasks:
+            render_frame(task)
+    for k, n in enumerate(numbers):
         os.replace(os.path.join(out_dir, f'frame-{n + 1:05d}.png'), os.path.join(out_dir, f'shot-{k + 1:02d}.png'))
-    print(json.dumps({'preview': out_dir, 'shots': len(preview_frames(brief))}))
+    print(json.dumps({'preview': out_dir, 'shots': len(numbers)}))
 
 
 if __name__ == '__main__':

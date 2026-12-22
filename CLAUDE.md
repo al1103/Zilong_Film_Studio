@@ -234,6 +234,8 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
 - **Short habit:** `WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-habit.sh <brief>`
   (~1,5 phút cho 21 s). Không có giọng: mp4 chỉ có ambience, foley, hard SFX (không nhạc, chủ repo 18/12; nhạc ở `music-stem.wav`), .srt là chữ trên màn hình.
   Shot `"scene": "body3d"` là cận cảnh 3D Blender (tim, mạch máu, cơ chân; ngày 1 với ngày 100), xem docs/habit.md.
+  Tối ưu 22/12: vẽ khung song song, nhạc chạy song song với khung, preview song song, `grade()` bằng ma trận
+  float32, PNG mức 3 — `habit.py` 107 s → 77 s (711 khung, 12 luồng), preview 14 s → 5 s, ảnh ra như cũ (PSNR 50 dB).
 - **Mô tả hình trước khi render (17/12, chủ repo):** mỗi shot habit có `"see"` (tả khung hình); `make-habit.sh` render một khung mỗi shot và `tools/review-look.mjs` chấm (code + agent Claude ≥8; không có khoá thì agent `video-approver` ghi `approval.md`, hoặc chủ repo `LOOK_APPROVED=1`) trước bản đầy đủ. Video 100 ngày mặc định 3D (≥3 shot `body3d`), đầu phải gây tò mò, cắt lớp 3D có nhãn bộ phận và so sánh ngày 1/ngày 100, cuối cho thấy cơ thể ngày 100 bằng `"change"` có nguồn (dáng, bước, thở, tim, mạch, sức bền cơ; không chân to). Chi tiết docs/habit.md. Mô tả hình do `video-reviewer` chấm và `video-approver` duyệt trước khi render (18/12), không chờ chủ repo.
 - **Video 100 ngày 3D (17/12, chủ repo "dựng 3d", "tất", "lưu hết quy tắc"):** nhân vật 3D Blender theo bản vẽ
   của chủ repo, camera chuyển động mỗi shot, mở bằng tim ngày 100 rồi tua về ngày 1, một cú máy liền xuyên vào

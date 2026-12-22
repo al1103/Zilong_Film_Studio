@@ -17,6 +17,13 @@ WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker \
 `tools/qa-video.mjs --genre habit`. Khoảng 1,5 phút cho 21 giây trên 4 CPU.
 Không có `WALKER_SHEETS` thì dùng nhân vật vẽ bằng code (figure.py).
 
+Tối ưu tốc độ (22/12): khung hình vẽ song song theo `JOBS` (mặc định mọi CPU), nhạc tổng hợp ở tiến trình
+riêng **trong lúc** vẽ khung (không còn cộng ~6–8 s sau khi vẽ xong), preview một khung mỗi shot cũng chạy
+song song (look check nằm trên đường tới hạn), `grade()` gộp thành một phép nhân ma trận 3×3 float32
+(nhanh gấp ~3 lần, lệch ≤1/255 so với bản cũ), PNG khung trung gian nén mức 3 (`PNG_LEVEL`, mất ~5% dung
+lượng, ghi nhanh ~40%). Đo trên 12 luồng, phim 24 s (711 khung): 107 s → 77 s cho `habit.py` (frames + nhạc),
+preview 14 s → 5 s; ảnh ra trùng khớp bản cũ (PSNR 50 dB với mp4 đã giao, QA vẫn 10/10 mọi mục).
+
 Không có giọng đọc và không nhạc (chủ repo 18/12: "chỉ có âm thanh Ambience, Foley, Hard SFX và srt"): file mp4 chỉ có
 ambience (gió phố, tiếng trong cơ thể, phòng), foley (bước chân, hơi thở, tim) và hard SFX (`sfx.wav` của `habit.py`);
 nhạc theo `habit.sound` vẫn làm nhưng chỉ nằm ở `music-stem.wav` trong thư mục work (`DELIVER_MUSIC=1` đưa lại).
