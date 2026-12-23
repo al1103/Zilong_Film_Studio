@@ -234,8 +234,7 @@ nhịp, chữ và nguồn. Từ nay Short challenge và habit chấm thêm mục
 1. **Vật lộn:** ít nhất 2 khoảnh khắc khó (`tone` pain), lúc khó cuối nằm từ 35% thời lượng trở đi. Lúc khó là của riêng thói quen
    này (nói không hết câu ở tầng 5), không phải "ALMOST QUIT" chung chung.
 2. **Biến chuyển:** cảnh `mechanism` hoặc `reward` đầu tiên sau lúc khó cuối là twist, đặt ở 50–88%.
-3. **Kết là kết quả của phép thử** đã chạy suốt video (`"test": true` ở ít nhất 3 ngày, lần cuối ở ngày cuối, sau 65%). Chỉ khuôn
-   `rewind` còn phải lặp một từ khoá của hook.
+3. **Kết là kết quả của phép thử** đã chạy suốt video (`"test": true` ở ít nhất 3 ngày, lần cuối ở ngày cuối, sau 65%).
 4. **Cảnh bên trong gắn với nhân vật (habit):** mỗi chuỗi cảnh bên trong cơ thể (x-ray, mạch máu, cơ, não,
    biểu đồ, body3d) đi ngay sau một cảnh walker (phố, bàn chân, split; thẻ lịch không tính), tối đa 3 cảnh liền.
    Cảnh tim đập nhanh đi sau cảnh nhân vật thở dốc, không đứng một mình để liệt kê bộ phận.
@@ -250,8 +249,8 @@ rồi "lưu quy tắc này lại". Áp cho mọi thể loại, trên các quy t�
 
 1. **Khung đầu là một câu hỏi người xem muốn biết đáp án,** và đáp án chưa lộ (xem "Cốt truyện giữ người xem").
 2. **Leo thang rõ:** mỗi nhịp sau phải lớn hơn hoặc khó hơn nhịp trước; một twist mạnh.
-3. **Kết nối vòng bằng hình** khi hợp (khung cuối khớp khung đầu), không bằng cách đọc lại câu đầu. Khuôn `rewind` giữ câu hỏi kéo
-   bình luận, viết riêng cho từng video.
+3. **Kết vòng bằng hình** (khung cuối khớp khung đầu) chỉ khi hợp và không phải video 100 ngày: 100 ngày không quay về cảnh
+   đầu (chủ repo 23/12: "Bỏ đoạn kết lặp").
 4. **Hình đẹp nhất có thể:** 3D khi chủ đề là cơ thể hay vật thể, camera luôn chuyển động có chủ đích, màu kể
    chuyện (xem [habit.md](habit.md)). Chữ không bao giờ chuyển động theo camera.
 5. **Gợi ý nâng cấp mỗi video (bắt buộc):** chủ repo 17/12: "vậy tại sao không gợi ý mấy cái đó cho tôi đến khi

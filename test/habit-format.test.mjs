@@ -60,7 +60,7 @@ test('the same sound or format as the last videos fails; the picker hands out an
 
 test('the QA rules follow the format: no loop question for a verdict, day 1 and day 100 may take turns in versus', () => {
   const jog = read('jogging-100-days.json');
-  assert.equal(formatRules(jog).loop, true);
+  assert.equal(formatRules(jog).loop, undefined);
   const myth = structuredClone(jog);
   myth.habit.format = 'myth';
   const last = myth.habit.shots[myth.habit.shots.length - 1];

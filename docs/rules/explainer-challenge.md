@@ -12,7 +12,7 @@
   bản phân tích kênh 100 ngày): theo [docs/challenge.md](../challenge.md). Tùy chọn, mặc định không đổi.
   Hook hứa việc nhỏ có số + số ngày (`challenge.daily`, `days`), HUD DAY x/N và tổng cộng dồn luôn trên
   hình, 2–4 mốc ngày (`milestone`, event `calendar` gạch X), một beat `total`, `tone` tô màu phụ đề,
-  twist kiểm tra bằng chứng (event `curve`), kết quay về ngày 1, 30–60 s. Không chép nhân vật que, nhạc,
+  twist kiểm tra bằng chứng (event `curve`), kết ở ngày cuối (không quay về ngày 1, chủ repo 23/12), 30–60 s. Không chép nhân vật que, nhạc,
   tiêu đề kênh mẫu; không hứa thay đổi cơ thể; không làm hàng loạt video thử thách gần giống nhau.
   Video đầu: `examples/comic-history/steps-100-days.json` (look kinetic, nhạc pulse).
   Chủ repo 17/12 "dạng card này không sinh động không thu hút": video thử thách mới dùng cảnh động

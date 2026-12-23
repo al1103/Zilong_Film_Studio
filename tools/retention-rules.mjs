@@ -775,8 +775,7 @@ export const coherenceProblems = (script, allRules) => (isLegacy(script) ? [] : 
 // habit Short can pass every countable rule and still tell no story. It needs
 // the character struggling (at least two pain moments, the last of them late,
 // a near-quit and not only the hook), one clear turn (the first mechanism or
-// reward moment after the last pain) inside the twist window, an ending that
-// repeats a key word of the hook, and in a habit Short every inside view tied to
+// reward moment after the last pain) inside the twist window, and in a habit Short every inside view tied to
 // a moment of the walker: each run of inside views starts right after a walker
 // shot (calendar cards don't count) and holds at most a few views.
 export function checkArc(script, rules = rulesFor(genreOf(script))) {
@@ -809,12 +808,6 @@ export function checkArc(script, rules = rulesFor(genreOf(script))) {
     issues.push(`Turn: the change after the last hard moment (${what.toLowerCase()} ${turn + 1}) starts at ${pct(starts[turn])}; move it to ${pct(from)}–${pct(to)}.`);
   }
 
-  const hook = keyWords(units.slice(0, habit ? 2 : 1).map((unit) => unit.text).join(' '));
-  const end = keyWords(habit ? units[units.length - 1].text : lastSentence(units[units.length - 1].text));
-  // (since 23/12 only the "rewind" format still loops in words; elsewhere it made every video end on "... WORTH IT")
-  if (habit && formatRules(script).loop && hook.size && ![...end].some((word) => hook.has(word))) {
-    issues.push(`Ending: the last ${what.toLowerCase()} should loop back to the hook; repeat one of its words (${[...hook].slice(0, 4).join(', ')}).`);
-  }
 
   if (habit) {
     const inside = new Set(rules.habit?.insideScenes || []);
@@ -912,21 +905,13 @@ export function checkLook(script, rules = rulesFor(genreOf(script))) {
     const n = shots.filter((shot) => shot.scene === 'body3d').length;
     if (n < (look.minBody3d ?? 3)) issues.push(`A ${days}-day Short shows the inside of the body in 3D: use at least ${look.minBody3d ?? 3} "body3d" shots (found ${n}), or set "habit.look": "2d".`);
     issues.push(...checkCamera(shots, look));
-    // The ending follows the brief's format (habit.format, owner 18/12: each 100-day video built
-    // differently): "rewind" loops back to shot 1 with a question, the others end their own way
-    // (tools/habit-format.mjs checks those).
     const a = shots[0];
-    const z = shots[shots.length - 1];
-    if (fr.loop && shots.length > 2 && (a.scene !== z.scene || (a.set || '') !== (z.set || ''))) {
-      issues.push(`Loop: end on the same scene as shot 1 (${a.scene}${a.set ? ` ${a.set}` : ''}), so the Short repeats without a seam.`);
-    }
-    if (fr.endQuestion && shots.length > 2 && !/\?/.test(String(z.text))) issues.push(`Loop: the last shot asks the viewer something ("WHICH HEART / IS YOURS?"), so they answer in the comments.`);
     const tail = shots.slice(-5, -1);
     if (fr.split === 'tail' && shots.length > 6 && script?.habit?.upgrades?.split !== false && !tail.some((shot) => shot.scene === 'split')) {
       issues.push('Ending: put a "split" shot (day 1 beside day 100, one camera) in the 4 shots before the last, so the change is seen side by side (repo owner 18/12).');
     }
-    if (fr.split === 'first-last' && shots.length > 2 && (a.scene !== 'split' || z.scene !== 'split')) {
-      issues.push(`Format "${fr.name}": open and close on a "split" shot (day 1 beside day 100).`);
+    if (fr.split === 'first-tail' && shots.length > 2 && a.scene !== 'split') {
+      issues.push(`Format "${fr.name}": open on a "split" shot (day 1 beside day 100).`);
     }
   }
   return issues;

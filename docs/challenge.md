@@ -34,8 +34,8 @@ khoá của hook. `checkChallenge` trong `tools/retention-rules.mjs` kiểm các
 ## Hình (look kinetic, `tools/comic-history/kinetic.py`)
 
 - **HUD** góc trên bên trái, tự bật khi brief có `challenge`: DAY x/N và tổng đang cộng (`per` x ngày).
-  Số đếm lên tới `day` của mỗi beat (theo lịch nếu beat có `calendar`), nảy lên ở mỗi mốc, và quay về
-  DAY 1 khi kéo lùi cuối video. Nằm ngoài 20% đáy và thanh nút bên phải.
+  Số đếm lên tới `day` của mỗi beat (theo lịch nếu beat có `calendar`), nảy lên ở mỗi mốc và giữ ở ngày cuối
+  (không quay về DAY 1, chủ repo 23/12: "Bỏ đoạn kết lặp"). Nằm ngoài 20% đáy và thanh nút bên phải.
 - **`calendar`**: lưới N ô, gạch X đỏ lần lượt tới `day`; ô mốc viền vàng. Mỗi dấu X có một tiếng bút.
   `{"do": "calendar", "day": 30, "at": 0.2, "until": 3.2}`
 - **`curve`**: biểu đồ đường mọc dần từng điểm, cho beat bằng chứng. `points` là `[x, y, "nhãn"]`,
