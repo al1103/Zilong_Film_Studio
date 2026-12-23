@@ -34,12 +34,35 @@ Claude giữ nguyên. Số liệu về model lấy từ tài liệu chính thứ
 
 `suggest-style` ([AI chọn style](chon-style.md)), `title-to-brief`, `review-script`, `review-look` và `look-at` đi qua `tools/llm.mjs`. Xem đang dùng gì: `node tools/llm.mjs which`.
 
-- Có thông tin đăng nhập Claude (biến môi trường hoặc `ant auth login`) thì vẫn dùng Claude, kể cả khi có thêm key DeepSeek.
-- Chỉ có `DEEPSEEK_API_KEY`, hoặc đang ở trong `claude-deepseek.sh`, thì dùng DeepSeek.
+- **Chủ repo 24/12: dùng DeepSeek-V4.1-Flash-1214 cho các bước này.** `llm.provider` đã đặt `deepseek`; tên model trên API
+  là `deepseek-flash` (tài liệu chính thức ghi bản đang chạy là 1214, không có tên để khoá riêng bản đó).
+- Muốn quay lại Claude: `llm.provider` `"claude"`, hoặc `"auto"` (có đăng nhập Claude thì dùng Claude).
 - Ép một lần: `OPUSCRAFT_PROVIDER=deepseek` hoặc `claude`. Ép luôn: `llm.provider` trong `opuscraft.config.json`.
 - Một tiêu đề gọi AI khoảng 4 đến 20 lần (dàn ý, viết, đọc lạnh, chấm, sửa; nhiều nhất khi phải viết dàn ý thứ hai). Muốn rẻ hơn:
   `PLAN=0`, `RETHINK=0`, `REVIEW_ROUNDS=1`.
 - `node tools/llm.mjs usage` cho biết đã tốn bao nhiêu token và bao nhiêu lần lấy lại kết quả cũ.
+
+## Làm phim lịch sử vẽ bằng code từ đề tài (`write-drawn`)
+
+Model chỉ viết truyện (lời kể, ai, ở đâu, chuyện gì, thứ gì hiện lên); code tự dàn cảnh (`tools/stage-brief.mjs`):
+vị trí, cỡ mặt, động tác, máy quay, thời điểm chữ. Vì vậy phần hình không phụ thuộc model giỏi hay yếu.
+
+```bash
+node tools/write-drawn.mjs "His Boss Said No Harm" --article "London Beer Flood"      # hoặc --source nguon.txt --url https://...
+PREVIEW_ONLY=1 REVIEW=0 bash make-comic.sh out/briefs/his-boss-said-no-harm.json   # xem khung nháp trước
+REVIEW=0 bash make-comic.sh out/briefs/his-boss-said-no-harm.json                  # dựng cả phim
+```
+
+Dừng ngay, không tốn lượt gọi nữa, khi: hình không kể được truyện (model ghi `missing`), thời đó chưa có bối cảnh đã tra
+cứu, hoặc nhân vật chưa có trang phục (thầy tu không được mặc giáp). Trượt cổng khác thì gửi lỗi cho model sửa, tối đa 3 lần;
+lỗi vặt (nhãn quá dài, tên lạ trong `who`) code tự sửa. Số và tên phải có trong nguồn. Cổng không kiểm được một câu
+nói đúng hay sai về con số đó, và không chấm được đẹp xấu: vẫn phải xem khung nháp.
+
+**Kho hình hiện có hạn chế** (đo 24/12, người viết thay DeepSeek): ba đề tài mới (ngỗng cứu Rome, thầy tu bay,
+đại hoả hoạn London) đều chưa dựng được: thiếu ngỗng, áo thầy tu, cảnh bay, bối cảnh 1666. Muốn làm hàng loạt phải
+vẽ thêm kho trước, hoặc chọn đề tài nằm trong kho (`PLACES`, `OUTFIT_YEARS`, `SETTING_YEARS` trong `tools/stage-brief.mjs`).
+
+Chưa chạy với key DeepSeek thật.
 
 ## Chọn model nào
 

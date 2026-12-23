@@ -59,3 +59,4 @@
 - **Bước Gemini:** `sheets.py` đọc `GEMINI_API_KEY` (hoặc `GOOGLE_API_KEY`) từ môi trường. Gói
   miễn phí có hạn mức 0 cho model vẽ ảnh (lỗi 429), cần bật billing; chủ repo đang chọn tự vẽ
   tờ nhân vật và gửi ảnh.
+- **Phim vẽ từ đề tài dùng `node tools/write-drawn.mjs`** (chủ repo 24/12: model yếu cũng phải ra chất lượng): model chỉ viết truyện, code dàn cảnh. Kho hình không kể được truyện thì dừng, không dựng bản thiếu. Chi tiết docs/deepseek.md.

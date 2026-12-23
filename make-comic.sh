@@ -209,6 +209,8 @@ if [ "$CHARACTERS" = "flat" ]; then
   fi
 fi
 look_gate python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK/look" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
+# A draft to look at before paying for the full render: a frame every 2.5 s, then stop.
+if [ "${PREVIEW_ONLY:-0}" = 1 ]; then echo "[comic] preview: $WORK/look/frames"; exit 0; fi
 python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
 fi
 python3 tools/comic-history/audio.py "$WORK/timeline.json" "$TRACK" "$WORK/mix-raw.wav"
