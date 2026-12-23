@@ -23,13 +23,13 @@ không dùng để giao.
 | # | Việc | Lệnh | Đạt khi | Ai giữ |
 |---|---|---|---|---|
 | 1 | Mở sổ studio, chia việc A0–A10 | `node tools/studio.mjs intake <thư mục> --genre G`, rồi `next` | có `studio.json`; mỗi cổng ghi bằng `gate` | BẠN |
-| 2 | Tra cứu trên mạng, ghi nguồn | viết `<tên>.facts.md` cạnh brief | mọi số, tên, sự kiện có nguồn | MÁY chỉ kiểm có file; đúng sai là BẠN |
+| 2 | Tra cứu trên mạng, ghi nguồn | viết `<tên>.facts.md` cạnh brief | mọi số, tên, sự kiện có nguồn | MÁY chỉ kiểm có file; đúng sai là BẠN, kể cả file do `write-drawn` tự ghi |
 | 3 | Viết brief | viết tay, `node tools/title-to-brief.mjs "<tiêu đề>"`, hoặc `node tools/write-drawn.mjs` (`docs/deepseek.md`) | có `shape`, `spine`, `link`, `ask`; `publish.description` có "Sources:". Viết tay thì viết **hai bản từ hai góc kể**, rồi `node tools/review-script.mjs --duel a.json b.json` chọn (không có key thì nhờ một agent khác chỉ đọc lời) | MÁY (bước 4); chọn bản: hai tool tự làm, viết tay là BẠN |
 | 4 | Cổng cốt truyện | `node tools/brief-gate.mjs <brief>` (100 ngày thêm `node tools/variety-check.mjs <brief>`) | thoát 0 | MÁY |
 | 5 | Người lạ đọc 12 giây đầu | `node tools/review-script.mjs <brief> --fix <out>` | thoát 0 | BẠN: `make-comic.sh` chạy hộ nhưng vẫn dựng khi còn góp ý hoặc thiếu key |
-| 6 | Đủ ảnh và nhân vật | cắt giấy: `python3 tools/collage/build.py assets <brief>` | thiếu ảnh thì đưa prompt cho chủ repo và chờ | MÁY dừng khi thiếu ảnh hoặc nguồn trang phục |
+| 6 | Đủ ảnh và nhân vật | cắt giấy: `python3 tools/collage/build.py assets <brief>`; phim vẽ: `write-drawn` tự kiểm kho hình | cắt giấy thiếu ảnh thì đưa prompt cho chủ repo và chờ; phim vẽ thiếu hình thì vẽ thêm hoặc đổi đề tài | MÁY dừng khi thiếu ảnh, nguồn trang phục hoặc hình |
 | 7 | Dựng xem trước | `PREVIEW_ONLY=1 bash make-comic.sh <brief>` (hoặc `make-habit.sh`) | cổng hình đạt | MÁY |
-| 8 | **Nhìn** khung xem trước | agent `video-reviewer` rồi `video-approver`; model không đọc ảnh: `node tools/look-at.mjs <ảnh...>` | `approval.md` DUYỆT | 100 ngày, khối, Blink: MÁY. Phim vẽ, cắt giấy: BẠN |
+| 8 | **Nhìn** khung xem trước | agent `video-reviewer` rồi `video-approver`; model không đọc ảnh: `node tools/look-at.mjs <ảnh...>` | mỗi câu có hình khớp; `approval.md` DUYỆT | 100 ngày, khối, Blink: MÁY. Phim vẽ, cắt giấy: BẠN |
 | 9 | Dựng đầy đủ | lệnh ở bảng trên | `qa-video`, `policy-check`, `render-check`, `giao-check` đạt | MÁY (cắt giấy không chạy `qa-video`) |
 | 10 | Chấm bản cuối, so với video trước | `docs/output-rubric.md`; ghép khung hai video | mỗi mục ≥ 8, hơn video trước; không chấm được thì ghi rõ | BẠN |
 | 11 | Giao | mp4 không lời + `.srt` + kit + 3 thumbnail, dưới 100 MB | `node tools/giao-check.mjs <mp4> --brief <brief>` thoát 0 | MÁY (bước 9 đã gọi) |
@@ -37,6 +37,11 @@ không dùng để giao.
 | 13 | Tải lên YouTube | | chỉ chủ repo làm | chủ repo |
 
 ## Chỗ dễ nhầm
+
+- Brief từ `title-to-brief` chưa có `.facts.md` và "Sources:": tự tra cứu và thêm, không thì bước 4 chặn.
+- Brief từ `write-drawn`: bước 5 chỉ chấm, không `--fix` (viết lại thì mất bước so số và tên với nguồn); xem trước và
+  dựng đều thêm `REVIEW=0`. Kho hình ở `tools/stage-brief.mjs` (chưa có nhà thờ lớn như St Paul): xem khung, câu nào ra
+  sai hình thì đổi câu hoặc vẽ thêm.
 
 - `make-blocky.sh` và `make-blink.sh` chưa được duyệt thì dừng nhưng vẫn **thoát 0**: đọc dòng in ra, đừng tưởng đã dựng xong.
 - `make-habit.sh` thoát 3 nghĩa là chờ duyệt ở bước 8.
