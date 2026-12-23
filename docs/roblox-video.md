@@ -23,6 +23,20 @@ EEVEE 720×1280 khoảng 10 s một khung (180 khung ≈ 30 phút), rồi phóng
 Mặc định ở khối `roblox` trong `opuscraft.config.json`; đổi một lần bằng `ROBLOX_RES="1080 1920"`,
 `ROBLOX_SAMPLES`, `ROBLOX_ENGINE`, xem thử vài khung bằng `ROBLOX_FRAMES=1-30`.
 
+## Chi tiết bề mặt (23/12, chủ repo "Nâng cả ba loại")
+
+`obby_short.py` dùng chung `tools/blocky/detail.py` với truyện khối (docs/town-stories.md, "Chi tiết bề mặt"). Cùng nhân vật, cùng màu,
+cùng khuôn mặt; thêm:
+
+- **Nhân vật:** vân vải, quần denim, cổ áo, nút, thắt lưng, giày có đế, ngón tay, đường chỉ mũ, tóc dưới mũ.
+- **Ô gạch và bệ:** viền, rãnh, bu lông, khe hông, giá đỡ; bệ đích lát đá, vạch vàng đen ở mép trượt, tấm ốp có đinh, cột xuống dung nham, đèn góc.
+- **Dung nham:** vỏ nguội nứt nhỏ, muội, vùng nóng nguội; đá bazan có chân phát sáng; tàn lửa bay (chỉ theo giờ hành động).
+- **Chân trời:** núi lửa bậc khối, cột khói, mây, đảo vỡ, trời có dải mây. Sương ở compositor hạ tương phản để nhân vật rõ nhất;
+  tàn lửa không bao giờ nằm giữa máy quay và nhân vật.
+
+Đo ở 720×1280, 32 mẫu: 17,1 → 25,9 giây CPU mỗi khung (+51%). Tắt: `LOOK_DETAIL=0`.
+Bộ kit Studio chưa có phần trang trí này: nó chỉ ở bản xem trước Blender.
+
 ## Spec
 
 Một file JSON là nguồn duy nhất cho cả Blender lẫn Studio:
