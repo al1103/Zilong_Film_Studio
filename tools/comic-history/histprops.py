@@ -220,12 +220,12 @@ def object_card(kind, text='', size=420, seed=0, colour=None):
         img, d = _canvas(w, h)
         d.rectangle((0, 0, w * K - 1, h * K - 1), fill=PAPER, outline=INK, width=lw)
         lines = [s for s in (text or '').split('/') if s.strip()][:3]
-        f = _font(w * 0.085 * K, 'OldStandard-Italic.ttf')
+        f = _font(w * 0.115 * K, 'OldStandard-Bold.ttf')
         y = h * K * 0.18
         for s in lines:
             d.text((w * K * 0.1, y), s.strip(), font=f, fill=INK)
-            y += w * 0.12 * K
-        for k in range(len(lines), 5):              # ruled lines of handwriting below the words
+            y += w * 0.145 * K
+        for k in range(len(lines) + 1, 5):          # ruled lines of handwriting below the words
             yy = h * K * (0.22 + 0.14 * k)
             d.line((w * K * 0.1, yy, w * K * (0.9 - 0.15 * (k % 2)), yy), fill=(120, 104, 86), width=max(2, lw // 2))
         d.ellipse((w * K * 0.72, h * K * 0.66, w * K * 0.9, h * K * 0.92), fill=col or (170, 52, 44), outline=INK, width=lw)

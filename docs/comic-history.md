@@ -432,3 +432,12 @@ only whether the key is set; GitHub masks the value.
 - Coastlines and borders are modern (Natural Earth); old borders are drawn as patches.
 
 Examples: `examples/comic-history/cannae.json`, `hastings.json`, `midway.json`.
+
+## Chuyển động và đồ vẽ thêm (23/12, video London Beer Flood)
+
+- Sự kiện trên cảnh: `surge` (sóng quét, `level`, `from`, `crest`), `spray` (văng), `drip` (nhỏ giọt), `breach` (tường vỡ).
+  Vẽ mỗi khung bằng `tools/comic-history/motion.py`.
+- Sự kiện `puppet` có `move: [{"at", "to": [x, y], "dur"}]` để đi hoặc chạy; thêm động tác `worry`, `run`. Nhân vật vẽ bằng
+  code tự chớp mắt, thở, mấp máy môi khi có bong bóng; không còn đinh ghim ở khớp. `age: "old"` thêm nét tuổi.
+- Đồ cảnh mới: `vat` (`slipped`, `burst`), `tea`, `flood`; nhà `terrace` (bối cảnh `london-1814`); trang phục `clerk-1814`,
+  `woman-1814`.

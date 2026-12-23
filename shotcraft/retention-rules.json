@@ -60,7 +60,9 @@
       "band",
       "route",
       "tear",
-      "blot"
+      "blot",
+      "surge",
+      "breach"
     ]
   },
   "captions": {
@@ -705,6 +707,15 @@
     "phraseWords": 5,
     "phraseVideos": 3,
     "signature": ["ở thị trấn này", "đăng ký kênh nhé", "not medical advice"]
+  },
+  "craft": {
+    "doc": "docs/rules/lich-su.md (Cổng tay nghề, chủ repo 23/12)",
+    "why": "Owner, Dec 23: \"chất lượng phim thế nào phải tốt hơn hiện tại chứ\" and \"xiết chặt luôn\". The film before this rule had simple faces, a battle that barely moved and small text on a phone, and every gate passed it.",
+    "motion": ["surge", "spray", "drip", "breach", "rain"],
+    "faceSize": 600,
+    "faceShots": 3,
+    "minText": { "stamp": 72, "bubble": 68 },
+    "before": ["alesia-two-walls"]
   },
   "hold": {
     "doc": "docs/retention-rules.md (Cốt truyện giữ người xem, chủ repo 23/12)",

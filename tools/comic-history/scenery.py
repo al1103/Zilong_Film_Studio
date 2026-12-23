@@ -646,10 +646,174 @@ def snow_cap(c, pts, th):
     c.d.polygon([(px, py - th * 0.55) for px, py in pts] + low[::-1], fill=SNOW, outline=(150, 170, 200), width=max(1, c.ln // 2))
 
 
+def terrace(c, x, y, w, h, st, tint, env):
+    """A London brick terrace front: flat face, a party wall standing above the roof, sash windows, a cellar hatch."""
+    rng, d, ln = c.rng, c.d, c.ln
+    walls = st.get('walls', [[170, 112, 90]])
+    wall = tuple(walls[int(rng.integers(len(walls)))])
+    if tint:
+        wall = mix(wall, tint, 0.25)
+    trim = tuple(st.get('trim', [236, 228, 208]))
+    roof = tuple(st.get('roof', [88, 84, 92]))
+    lit = env['lit']
+    c.shadow(x + w * 0.1, y + h * 0.01, w * 1.3, h * 0.10, 0.34)
+    top = y - h
+    d.polygon([(x - w * 0.46, top + h * 0.1), (x - w * 0.34, top - h * 0.04), (x + w * 0.34, top - h * 0.04), (x + w * 0.46, top + h * 0.1)],
+              fill=roof, outline=INK, width=ln)
+    for s in (-1, 1):                                # party walls and chimneys above the roof
+        cx = x + s * w * 0.44
+        d.rectangle((cx - w * 0.06, top - h * 0.12, cx + w * 0.06, top + h * 0.1), fill=dark(wall, 0.2), outline=INK, width=ln)
+        for k in (-1, 1):
+            d.rectangle((cx + k * w * 0.025 - w * 0.016, top - h * 0.17, cx + k * w * 0.025 + w * 0.016, top - h * 0.12), fill=(186, 116, 82), outline=INK, width=max(1, ln // 2))
+    courses(c, x - w / 2, top + h * 0.08, x + w / 2, y, wall, max(8, h * 0.028), max(20, w * 0.11), 0.10)
+    d.rectangle((x - w / 2, top + h * 0.08, x + w / 2, y), outline=INK, width=ln)
+    d.rectangle((x - w * 0.52, top + h * 0.06, x + w * 0.52, top + h * 0.11), fill=trim, outline=INK, width=max(1, ln // 2))
+    for row, v in enumerate((0.76, 0.51)):
+        for u in (-0.28, 0.0, 0.28):
+            wx, wy = x + w * u, y - h * v
+            d.rectangle((wx - w * 0.095, wy - h * 0.022, wx + w * 0.095, wy), fill=dark(wall, 0.35))   # brick arch
+            window(c, wx, wy, w * 0.15, h * 0.15, lit and (row + int(u * 10)) % 2 == 0, None, (3, 4), trim)
+    door(c, x - w * 0.27, y, w * 0.19, h * 0.27, tint and dark(tint, 0.1) or (62, 78, 70), True)
+    for u in (0.06, 0.3):
+        window(c, x + w * u, y - h * 0.27, w * 0.15, h * 0.15, lit, None, (3, 3), trim)
+    d.rectangle((x + w * 0.04, y - h * 0.075, x + w * 0.38, y), fill=(38, 30, 30), outline=INK, width=ln)      # cellar window
+    for k in range(1, 6):
+        bx = x + w * (0.04 + 0.34 * k / 6)
+        d.line((bx, y - h * 0.075, bx, y), fill=(96, 92, 96), width=max(2, ln // 2 + 1))
+
+
+AMBER = (188, 112, 38)
+FOAM = (244, 232, 204)
+HOOP = (72, 70, 78)
+
+
+def vat(c, x, y, w, h, env, slipped=False, burst=False):
+    """A brewery porter vat: a tall wooden cask bound with iron hoops, base at (x, y).
+    slipped: one hoop has dropped at one end, leaving a pale mark. burst: the front has given way."""
+    d, ln, rng = c.d, c.ln, c.rng
+    col = mix(WOOD, env['ground'], 0.06)
+
+    def half(v):                                     # half width at height v (0 base .. 1 rim): wider at the foot
+        return w * (0.5 - 0.09 * v)
+
+    c.shadow(x, y, w * 1.25, h * 0.08, 0.42)
+    vs = np.linspace(0, 1, 16)
+    left = [(x - half(v), y - h * v) for v in vs]
+    d.polygon(left + [(x + half(v), y - h * v) for v in vs[::-1]], fill=col, outline=INK, width=ln * 2)
+    n = 17
+    for k in range(n):
+        u = -1 + 2 * (k + 0.5) / n
+        tone = dark(col, 0.05 + 0.3 * max(0.0, u) ** 1.5) if k % 2 else light(col, 0.05 * max(0.0, -u))
+        d.polygon([(x + half(0) * (u - 1 / n), y - 4), (x + half(1) * (u - 1 / n), y - h + 4),
+                   (x + half(1) * (u + 1 / n), y - h + 4), (x + half(0) * (u + 1 / n), y - 4)], fill=tone)
+        d.line((x + half(0) * (u - 1 / n), y - 4, x + half(1) * (u - 1 / n), y - h + 4), fill=dark(col, 0.42), width=max(2, ln))
+    th = h * 0.042
+    heights = (0.07, 0.22, 0.40, 0.58, 0.76, 0.92)
+
+    def hoop(va, vb, colour=HOOP):
+        a, b = half(va) + w * 0.012, half(vb) + w * 0.012
+        pts = [(x - a + (a + b) * t, y - h * (va + (vb - va) * t) + h * 0.018 * arch(t)) for t in np.linspace(0, 1, 18)]
+        d.polygon(pts + [(px, py - th) for px, py in pts[::-1]], fill=colour, outline=INK, width=ln)
+        for t in range(1, 17, 3):
+            px, py = pts[t]
+            d.ellipse((px - th * 0.14, py - th * 0.64, px + th * 0.14, py - th * 0.36), fill=light(colour, 0.35))
+
+    for i, v in enumerate(heights):
+        if slipped and i == 2:
+            d.line((x - half(v), y - h * v - th * 0.5, x + half(v), y - h * v - th * 0.5), fill=light(col, 0.3), width=int(th * 0.7))
+            hoop(v + 0.005, v - 0.15)
+            continue
+        if burst and i in (1, 2, 3):
+            continue
+        hoop(v, v)
+    d.ellipse((x - half(1), y - h - h * 0.028, x + half(1), y - h + h * 0.028), fill=dark(col, 0.2), outline=INK, width=ln * 2)
+    d.ellipse((x - half(1) * 0.9, y - h - h * 0.018, x + half(1) * 0.9, y - h + h * 0.018), fill=dark(col, 0.45))
+    lx = x - half(0) - w * 0.085                     # a ladder to the top, for scale
+    for off in (-w * 0.04, w * 0.04):
+        d.line((lx + off, y, lx + off + w * 0.09, y - h * 1.04), fill=dark(WOOD, 0.25), width=ln * 4)
+    for k in range(1, 15):
+        v = k / 15
+        d.line((lx - w * 0.04 + w * 0.09 * v, y - h * 1.04 * v, lx + w * 0.04 + w * 0.09 * v, y - h * 1.04 * v), fill=dark(WOOD, 0.25), width=ln * 3)
+    if burst:
+        cy = y - h * 0.4
+        hole = [(x + w * (0.05 + (0.30 + 0.09 * (k % 2)) * math.cos(k / 14 * math.tau)), cy - h * (0.23 + 0.07 * (k % 2)) * math.sin(k / 14 * math.tau)) for k in range(14)]
+        d.polygon(hole, fill=(60, 34, 20), outline=INK, width=ln * 2)
+        gush = [(x - w * 0.14, cy - h * 0.06), (x + w * 0.24, cy - h * 0.09), (x + w * 0.52, y - h * 0.16), (x + w * 0.74, y + h * 0.03),
+                (x - w * 0.62, y + h * 0.03), (x - w * 0.42, y - h * 0.18)]
+        d.polygon(gush, fill=AMBER, outline=INK, width=ln * 2)
+        for k in range(46):
+            px, py = x + rng.uniform(-0.64, 0.72) * w, y - abs(rng.normal(0, 0.09)) * h
+            r = rng.uniform(0.012, 0.042) * w
+            d.ellipse((px - r, py - r * 0.7, px + r, py + r * 0.7), fill=FOAM, outline=INK, width=max(1, ln // 2))
+        for k in range(8):                           # staves thrown out
+            px, py = x + rng.uniform(-0.6, 0.62) * w, cy + rng.uniform(-0.2, 0.34) * h
+            a = rng.uniform(-1.3, 1.3)
+            ex, ey = math.cos(a) * w * 0.13, math.sin(a) * w * 0.13
+            d.line((px - ex, py - ey, px + ex, py + ey), fill=INK, width=int(w * 0.045))
+            d.line((px - ex, py - ey, px + ex, py + ey), fill=col, width=int(w * 0.045) - ln * 2)
+
+
+def flood(c, x, y, w, h, env):
+    """A wave of porter across the street: amber water with a foam crest, carrying casks, planks and bricks."""
+    d, ln, rng = c.d, c.ln, c.rng
+
+    def crest(t):
+        return y - h * (0.55 + 0.42 * math.exp(-((t - 0.3) / 0.2) ** 2) + 0.07 * math.sin(t * 19))
+
+    top = [(x - w / 2 + w * t, crest(t)) for t in np.linspace(0, 1, 48)]
+    d.polygon(top + [(x + w / 2, c.h), (x - w / 2, c.h)], fill=AMBER, outline=INK, width=ln * 2)
+    for off, k in ((0.2, 0.14), (0.42, 0.24), (0.66, 0.34)):
+        d.line([(px, py + h * off) for px, py in top], fill=dark(AMBER, k), width=max(6, ln * 3), joint='curve')
+    for px, py in top[::2]:
+        for _ in range(3):
+            qx, qy = px + rng.uniform(-0.03, 0.03) * w, py + rng.uniform(-0.05, 0.06) * h
+            r = rng.uniform(0.016, 0.034) * w
+            d.ellipse((qx - r, qy - r, qx + r, qy + r), fill=FOAM, outline=INK, width=max(1, ln // 2))
+    for k in range(34):                              # bricks of the broken wall
+        px, py = x + rng.uniform(-0.48, 0.48) * w, y - rng.uniform(-0.25, 0.42) * h
+        bw, bh = w * 0.032, w * 0.016
+        a = rng.uniform(-1.2, 1.2)
+        ca, sa = math.cos(a), math.sin(a)
+        d.polygon([(px + ca * i * bw - sa * j * bh, py + sa * i * bw + ca * j * bh) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
+                  fill=(164, 90, 68), outline=INK, width=ln)
+    for k in range(5):                               # planks and staves
+        px, py = x + rng.uniform(-0.45, 0.45) * w, y - rng.uniform(0.0, 0.34) * h
+        a = rng.uniform(-0.6, 0.6)
+        ex, ey = math.cos(a) * w * 0.085, math.sin(a) * w * 0.085
+        d.line((px - ex, py - ey, px + ex, py + ey), fill=INK, width=int(w * 0.026))
+        d.line((px - ex, py - ey, px + ex, py + ey), fill=WOOD, width=int(w * 0.026) - ln * 2)
+    barrel(c, x + w * 0.22, y - h * 0.12, h * 0.34, env)
+    barrel(c, x - w * 0.34, y + h * 0.1, h * 0.28, env)
+
+
+def tea_table(c, x, y, w, h, env):
+    """A small table with a cloth, a teapot and two cups."""
+    d, ln = c.d, c.ln
+    top = y - h
+    c.shadow(x, y, w * 1.15, h * 0.18, 0.34)
+    for s_ in (-1, 1):
+        d.rectangle((x + s_ * w * 0.36 - w * 0.03, top, x + s_ * w * 0.36 + w * 0.03, y), fill=dark(WOOD, 0.2), outline=INK, width=ln)
+    d.polygon([(x - w / 2, top), (x + w / 2, top), (x + w * 0.46, top + h * 0.34), (x - w * 0.46, top + h * 0.34)], fill=(236, 228, 208), outline=INK, width=ln)
+    for k in range(1, 6):
+        xx = x - w * 0.46 + w * 0.92 * k / 6
+        d.line((xx, top + 4, xx, top + h * 0.33), fill=(196, 150, 140), width=max(2, ln))
+    pw, ph = w * 0.22, h * 0.34
+    d.ellipse((x - pw / 2, top - ph, x + pw / 2, top), fill=(92, 108, 150), outline=INK, width=ln)
+    d.line((x + pw * 0.45, top - ph * 0.5, x + pw * 0.86, top - ph * 0.9), fill=(92, 108, 150), width=max(5, int(ph * 0.14)))
+    d.arc((x - pw * 0.86, top - ph * 0.82, x - pw * 0.3, top - ph * 0.22), 90, 270, fill=INK, width=max(4, ln * 2))
+    d.ellipse((x - pw * 0.12, top - ph * 1.14, x + pw * 0.12, top - ph * 0.96), fill=(92, 108, 150), outline=INK, width=ln)
+    for s_ in (-1, 1):
+        cx = x + s_ * w * 0.3
+        d.chord((cx - w * 0.07, top - ph * 0.62, cx + w * 0.07, top + ph * 0.02), 0, 180, fill=(246, 242, 232), outline=INK, width=ln)
+
+
 def house(c, x, y, w, h, st, tint, env):
     """One building of the style, base at (x, y). tint: the colour of the side that holds it."""
     rng, d, ln = c.rng, c.d, c.ln
     kind = st.get('house', 'plain')
+    if kind == 'terrace':
+        terrace(c, x, y, w, h, st, tint, env)
+        return
     snow, lit = env['snow'], env['lit']
     wall = tuple(st.get('walls', [[222, 206, 176]])[int(rng.integers(len(st.get('walls', [0]))))])
     roof = tuple(st.get('roof', [168, 92, 68]))
@@ -1498,7 +1662,7 @@ def paint(size, panel, st, seed, project, old_setpiece, side_colour):
                 if a < py * SS < b:
                     py = (a + 6 if py * SS - a < (b - a) * 0.6 else b + 10) / SS
             spots.append((px * SS, py * SS, float(p.get('w', 0.2)) * c.w, float(p.get('h', 0.12)) * c.h))
-    if len(spots) >= 2 and not split:
+    if len(spots) >= 2 and not split and st.get('house') != 'terrace':
         far_town(c, hy, spots, st, envs[0])
     unknown = []
     # things on the water stand in it, so the water is laid first whatever the order in the brief
@@ -1518,6 +1682,12 @@ def paint(size, panel, st, seed, project, old_setpiece, side_colour):
                     y = a + 6 if y - a < (b - a) * 0.6 else b + 10
         if kind == 'house':
             house(c, x, y, w, h, ps, tint, env)
+        elif kind == 'tea':
+            tea_table(c, x, y, w, h, env)
+        elif kind == 'vat':
+            vat(c, x, y, w, h, env, bool(p.get('slipped')), bool(p.get('burst')))
+        elif kind == 'flood':
+            flood(c, x, y, w, h, env)
         elif kind == 'hill-town':
             for k in range(6):
                 hh = y - h * 0.5 * (1 - abs(k - 3) / 3)

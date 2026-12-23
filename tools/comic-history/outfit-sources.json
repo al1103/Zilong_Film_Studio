@@ -39,6 +39,21 @@
       {"url": "https://en.wikipedia.org/wiki/Puttee", "says": "puttees worn by most armies during or shortly before World War I; British khaki service uniform 1902-1938"}
     ]
   },
+  "clerk-1814": {
+    "era": "about 1800-1820, Britain: a clerk or tradesman",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1810-1819/", "says": "men wore tailcoats, waistcoats cut straight across, high shirt collars with tied cravats; pantaloons by day tucked into boots"},
+      {"url": "https://janeaustensworld.com/2013/06/21/regency-fashion-mens-breeches-pantaloons-and-trousers/", "says": "tradesmen wore breeches of leather or coarse cloth; trousers were worn by working men"}
+    ]
+  },
+  "woman-1814": {
+    "era": "about 1800-1820, Britain: a working or married woman at home",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Mobcap", "says": "gathered linen cap with a frilled brim and often a ribbon band, worn indoors mainly by married women in the 18th and early 19th centuries"},
+      {"url": "https://fashionhistory.fitnyc.edu/1810-1819/", "says": "high-waisted gowns dominant"},
+      {"url": "https://agreeabletyrant.dar.org/gallery/1800-1810/work-dress/", "says": "working women wore kerchiefs at the neck and aprons; caps kept hair clean"}
+    ]
+  },
   "roman": {
     "era": "late Republic, 1st century BC (Caesar's legions)",
     "sources": [

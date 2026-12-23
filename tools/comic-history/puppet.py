@@ -21,9 +21,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 BRASS = (217, 177, 88)
 INK = (43, 34, 25)
-ACTS = ('stand', 'point', 'cheer', 'angry', 'shock', 'shrug', 'slump')
+ACTS = ('stand', 'point', 'cheer', 'angry', 'shock', 'shrug', 'slump', 'worry', 'run')
+FLAT_HEAD = 1.16      # drawn characters get a slightly bigger head: faces read on a phone
 HEAD_FOR = {'stand': 'calm', 'point': 'calm', 'cheer': 'happy', 'angry': 'angry', 'shock': 'shocked',
-            'shrug': 'calm', 'slump': 'shocked'}
+            'shrug': 'calm', 'slump': 'shocked', 'worry': 'worried', 'run': 'shocked'}
 
 
 def rot(v, deg):
@@ -96,6 +97,9 @@ class Puppet:
         natural = ((head.pins['neck'][1] - head.pins['crown'][1]) * 1.15
                    + (torso.pins['hip_l'][1] - torso.pins['neck'][1])
                    + (leg.pins['end'][1] - leg.pins['top'][1]))
+        self.flat = bool(index.get('flat'))                  # drawn in code: no brass pins, bigger head
+        self.head_scale = FLAT_HEAD if self.flat else 1.0
+        natural += (head.pins['neck'][1] - head.pins['crown'][1]) * 1.15 * (self.head_scale - 1)
         self.k = height / natural
         mirror = facing == 'left'
         self.p = {role: part.scaled(self.k, mirror) for role, part in raw.items()}
@@ -138,6 +142,8 @@ class Puppet:
         return add(joint, rot(((b[0] - a[0]) * scale, (b[1] - a[1]) * scale), angle))
 
     def brass(self, d, at):
+        if self.flat:
+            return
         r = max(3, self.height * 0.017)
         d.ellipse((at[0] - r, at[1] - r, at[0] + r, at[1] + r), fill=BRASS, outline=INK, width=max(1, round(r * 0.35)))
         d.ellipse((at[0] - r * 0.3, at[1] - r * 0.3, at[0] + r * 0.3, at[1] + r * 0.3), fill=INK)
@@ -203,9 +209,11 @@ class Puppet:
         self.place(canvas, P['torso'], 'hip_l', hl, lean)
         for hip in hips.values():
             self.brass(d, hip)
-        head = P.get('head_' + s.get('head', 'calm')) or P['head_calm']
+        name = 'head_' + s.get('head', 'calm')
+        extra = '_blink' if s.get('blink') else '_talk' if s.get('talk') else ''
+        head = P.get(name + extra) or P.get(name) or P['head_calm']
         ha = lean - s.get('tilt', 0) * self.sign
-        pop = s.get('pop', 1.0)
+        pop = s.get('pop', 1.0) * self.head_scale
         hat = P.get('hat')
         if hat is not None and 'brow' in hat.pins:
             # an open helmet: its inside and cheek guards go behind the head,
@@ -250,10 +258,12 @@ ARMS = {
     'shock': {'front': (70, -25), 'back': (70, -25)},
     'shrug': {'front': (40, 85), 'back': (40, 85)},
     'slump': {'front': (3, 3), 'back': (3, 3)},
+    'worry': {'front': (45, 140), 'back': (16, 30)},
+    'run': {'front': (60, 80), 'back': (60, 80)},
     'point': {'back': (35, -100)},          # back hand on the hip
 }
-LEAN = {'stand': 0, 'cheer': -3, 'angry': -8, 'shock': -10, 'shrug': 0, 'slump': 12, 'point': 4}
-TILT = {'stand': 0, 'cheer': -6, 'angry': 4, 'shock': -8, 'shrug': 10, 'slump': 14, 'point': 3}
+LEAN = {'worry': 5, 'run': 13, 'stand': 0, 'cheer': -3, 'angry': -8, 'shock': -10, 'shrug': 0, 'slump': 12, 'point': 4}
+TILT = {'worry': 7, 'run': -3, 'stand': 0, 'cheer': -6, 'angry': 4, 'shock': -8, 'shrug': 10, 'slump': 14, 'point': 3}
 
 
 def act_pose(act, u, rest_hand, target):
@@ -262,6 +272,11 @@ def act_pose(act, u, rest_hand, target):
          'arms': dict(ARMS.get(act, ARMS['stand'])), 'legs': (0, 0), 'lift': 0.0}
     if act == 'point':
         s['arms']['front'] = {'ik': target if target is not None else rest_hand}
+    if act == 'run':                         # arms pump and legs swing for as long as the act lasts
+        k = math.sin(math.tau * 2.6 * u)
+        s['arms'] = {'front': (20 + 55 * k, 85), 'back': (20 - 55 * k, 85)}
+        s['legs'] = (34 * k, -34 * k)
+        s['lift'] = 7.0 * abs(k)
     if act == 'angry':                       # wind-up, then a tremble
         s['lean'] += 1.6 * math.sin(70 * u)
     if act == 'shrug':
@@ -292,7 +307,7 @@ def blend(a, b, w):
     return out
 
 
-def pose_at(acts, tp, height, rest_hand, enter=None, leave=None, travel=0.0):
+def pose_at(acts, tp, height, rest_hand, enter=None, leave=None, travel=0.0, phase=0.0, talk=False):
     """The pose at paper time tp. acts: [(t, act, target)], sorted. enter: the time the
     puppet lands (it hops in over 0.8 s before). leave: when it hops away. travel: how far
     (px, signed) it hops from or to the side. Returns (pose, dx) where dx shifts the puppet."""
@@ -312,6 +327,10 @@ def pose_at(acts, tp, height, rest_hand, enter=None, leave=None, travel=0.0):
             cur['pop'] = 1.09
     idle = 1.8 * math.sin(math.tau * 0.55 * tp)
     cur['lean'] = cur['lean'] + idle
+    cur['squash'] = 1 + 0.009 * math.sin(math.tau * 0.45 * tp + phase)          # breathing
+    cur['tilt'] = cur.get('tilt', 0) + 2.2 * math.sin(math.tau * 0.27 * tp + phase * 2)
+    cur['blink'] = (tp + phase) % 2.7 < 0.14
+    cur['talk'] = bool(talk) and int(tp * 7) % 2 == 0
     dx = 0.0
     for start, direction in ((enter, -1), (leave, 1)):
         if start is None:

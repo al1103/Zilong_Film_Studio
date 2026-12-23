@@ -38,6 +38,14 @@
   quay lại, 43 giây đến 3 phút. Không sao chép làng, nhân vật hay luật của kênh khác.
 - **Tờ nhân vật: cắt thẳng ở khớp** (vai, khuỷu, hông), không bo tròn hay vẽ thừa quá khớp, để nối vào
   tay không dài ra; prompt trong `sheets.py` và guide đã ghi rõ độ dài từng mảnh.
+- **Cổng tay nghề (chủ repo 23/12: "chất lượng phim thế nào phải tốt hơn hiện tại chứ", "tại sao ban đầu tạo không
+  chăm chút ngay từ đầu xiết chặt luôn"):** làm kỹ ngay từ bản đầu, không chờ chủ repo chê. `tools/brief-gate.mjs` chặn
+  brief mới khi: có nhịp không gì chuyển động; cú lật chỉ có chữ đóng dấu mà không có hành động; dưới 3 lần nhân vật cỡ lớn
+  (`size` >= 600 hoặc `close`); dấu đóng cỡ dưới 72, bong bóng dưới 68. Mức: retention-rules.json `craft`.
+  Chuyển động có sẵn: `move` (đi, chạy), `then` (đổi động tác: `worry`, `run`, `shock`...), `surge` (sóng quét), `spray`
+  (văng), `drip` (nhỏ giọt), `breach` (tường vỡ). Nhân vật tự chớp mắt, thở, mấp máy môi khi có bong bóng.
+- **So với video trước khi giao (cùng lời chủ repo):** ghép khung của video mới cạnh video lịch sử gần nhất (mặt, chuyển
+  động, cỡ chữ); không hơn rõ thì sửa tiếp. Gửi kèm tấm so sánh và nói rõ còn yếu gì.
 - **comic-history (bản đồ giấy):** `bash make-comic.sh <brief.json> [out.mp4]`. Chi tiết:
   [docs/comic-history.md](../comic-history.md). Ví dụ: `examples/comic-history/`
   (Waterloo, Cannae, Hastings, Midway, đều có nhân vật).
