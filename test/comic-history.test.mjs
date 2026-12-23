@@ -132,5 +132,5 @@ test('page look: a speech bubble fits its text and its tail points at the speake
 test('history briefs default to the collage look (owner, 23/12; "page" before that)', () => {
   const config = JSON.parse(readFileSync('opuscraft.config.json', 'utf8'));
   assert.equal(config.comic.historyLook, 'collage');
-  assert.match(readFileSync('make-comic.sh', 'utf8'), /historyLook[^]*exec bash make-collage\.sh/);
+  assert.match(readFileSync('make-comic.sh', 'utf8'), /collage\/look\.mjs[^]*exec bash make-collage\.sh/);
 });

@@ -17,6 +17,7 @@ export SCALE=${COLLAGE_SCALE:-1} SAMPLES=${COLLAGE_SAMPLES:-12} FPS=30
 BRIEF_IN=${COLLAGE_BRIEF_IN:-$BRIEF}   # brief gốc: .facts.md và thư mục ảnh nằm cạnh nó (make-comic có thể đưa bản đã review)
 BESIDE="$(dirname "$BRIEF_IN")/${NAME}-assets"
 if [ -z "${COLLAGE_ASSETS:-}" ] && [ -d "$BESIDE" ]; then export COLLAGE_ASSETS=$BESIDE; fi
+export GATE_LOOK=collage                                  # luật tay nghề cho phim vẽ con rối không áp ở đây
 node tools/brief-gate.mjs "$BRIEF"                       # cổng cốt truyện
 python3 tools/collage/build.py prepare "$BRIEF" "$WORK"  # thiếu ảnh: in prompt rồi dừng
 

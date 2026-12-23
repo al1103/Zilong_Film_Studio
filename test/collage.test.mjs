@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { storyProblems } from '../tools/brief-gate.mjs';
+import { craftProblems, storyProblems } from '../tools/brief-gate.mjs';
+import { lookOf } from '../tools/collage/look.mjs';
 
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const brief = JSON.parse(read('examples/collage/mona-lisa-theft.json'));
@@ -61,4 +62,17 @@ test('missing pictures are listed with a prompt and stop the build', () => {
 
 test('the skill author\'s engine and pictures are not in the repo', () => {
   assert.deepEqual(fs.readdirSync(new URL('../tools/collage', import.meta.url)).filter((f) => /engine\.js|collage\.py|three/.test(f)), []);
+});
+
+test('new history Shorts take the collage look; drawn films, long films and own looks do not', () => {
+  const comic = { historyLook: 'collage', drawnFilms: ['cannae'] };
+  assert.equal(lookOf({ name: 'new-one', genre: 'history' }, comic), 'collage');
+  assert.equal(lookOf({ name: 'cannae' }, comic), 'page');
+  assert.equal(lookOf({ name: 'long-one', format: 'long' }, comic), '');
+  assert.equal(lookOf({ name: 'tale', genre: 'story' }, comic), '');
+  assert.equal(lookOf({ name: 'x', comic: { look: 'page' } }, comic), 'page');
+  // the drawn-puppet craft rules do not block a collage brief
+  const brief = { name: 'new-one', comic: { panels: [], look: 'collage' }, beats: [{ events: [{ do: 'puppet' }] }] };
+  assert.deepEqual(craftProblems(brief), []);
+  assert.match(read('make-collage.sh'), /GATE_LOOK=collage[^]*brief-gate\.mjs/);
 });
