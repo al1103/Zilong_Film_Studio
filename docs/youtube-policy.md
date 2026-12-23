@@ -34,7 +34,7 @@ dung giống nhau, thay đổi rất ít". Ví dụ YouTube tự nêu: **kênh d
 trên nhiều video, mỗi video đọc một kịch bản AI.**
 
 **Chỗ pipeline dễ dính:**
-- Routine làm 4 video/ngày, render không duyệt, cùng khuôn "100 Days of X".
+- Routine từng làm 4 video/ngày, render không duyệt, cùng khuôn "100 Days of X" (23/12: còn 1 video/ngày).
 - Nhạc habit trước đây là **một bản 140 BPM giống hệt nhau** ở mọi video 100 ngày (đúng ví dụ của luật spam).
   Đã sửa: `habit.py` chọn giọng, vòng hợp âm, kiểu hi-hat và tiếng stab theo tên brief (`habit.music`).
 - Mạch truyện 100 ngày giống nhau: walker vật lộn, suýt bỏ ngày ~40, ngày 100 khoẻ ("cùng tình huống, cùng kết cục").
@@ -48,8 +48,8 @@ trên nhiều video, mỗi video đọc một kịch bản AI.**
 - Xen kẽ `comic.music` giữa các video lịch sử; không để ba video liền nhau cùng một bản.
 - Giọng là của chủ repo (thu theo `.srt`): đây là "góc nhìn riêng" mà YPP cần. **Không đăng bản giọng máy**
   (`-narrated-reference.mp4`).
-- Nhịp đăng: 4 video/ngày trên **một** kênh là nhiều. Nên chia theo kênh (100 ngày một kênh, lịch sử một kênh)
-  và ưu tiên chất lượng hơn số lượng.
+- Nhịp dựng: 1 video/ngày (chủ repo 23/12), xen kẽ lịch sử và 100 ngày. Nên chia theo kênh (100 ngày một kênh,
+  lịch sử một kênh) và ưu tiên chất lượng hơn số lượng.
 
 ### Đọc lại 23/12 và cổng chặn "làm bằng khuôn"
 

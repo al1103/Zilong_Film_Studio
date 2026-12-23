@@ -10,6 +10,8 @@ chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, d�
 - **Cổng "làm bằng khuôn" (chủ repo 23/12: "cải thiện để khong bị dính"):** `brief-gate.mjs` chạy `tools/sameness.mjs` (câu
   trùng video cũ) và đòi "Sources:" trong mô tả; `variety-check.mjs` so thứ tự cảnh. Trượt thì viết lại, không đổi vài chữ
   cho qua, không thêm vào danh sách brief cũ.
+- **Nhịp dựng (chủ repo 23/12: "Giảm còn 1 video"):** routine hằng ngày dựng đúng 1 video, ngày lịch sử, ngày 100 ngày
+  xen kẽ (xem ngày trước trong `daily/topics-used.md`).
 - **Công bố AI:** kit ghi câu trả lời cho mục AI use (hoạt hình vẽ bằng code: No). Có ảnh/video AI trông thật về
   người, nơi, sự kiện thật thì đặt `publish.realistic: true` để kit ghi Yes.
 - **Sức khoẻ:** mọi số có trong `.facts.md` (kể cả số tự tính), không hứa chữa/bảo đảm, không xưng bác sĩ,
