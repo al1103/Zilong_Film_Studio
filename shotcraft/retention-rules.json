@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
@@ -31,13 +31,13 @@
   },
   "twist": {
     "at": [
-      0.6,
-      0.75
+      0.45,
+      0.85
     ]
   },
   "ending": {
     "question": false,
-    "loop": true
+    "loop": false
   },
   "visual": {
     "doc": "docs/retention-rules.md (Tầng hình ảnh)",
@@ -77,15 +77,22 @@
     "maxGapSeconds": 3
   },
   "promptRules": [
+    "THE FIRST FIVE SECONDS decide it: by second 5 the viewer must see one person or group, know what they are trying to do and what is about to go wrong. Open in the middle of the action, in the present tense. No date, place, definition or scoreboard gets a sentence of its own there, and no map, calendar or empty title page fills the screen.",
+    "KEEP THE ANSWER: the first line opens one question and never says how it ends. If the best fact is the result (who won, how long it took, the trick that worked), it belongs near the end; open on the moment before it. Test: could a stranger guess the ending from the first line? Then rewrite the first line.",
+    "QUESTION CHAIN: every beat but the last leaves the viewer waiting for one specific thing (its \"ask\", a question). A beat may answer the last question only by opening a worse one. If a viewer could leave after a beat and miss nothing, that beat is in the wrong place or should go.",
+    "ONE PERSON WITH SOMETHING TO LOSE: tell it through someone, and say early what they lose if it fails (\"stakes\"). Facts happen to them or because of them; a fact that changes nothing they are waiting for is cut, however interesting.",
+    "BACKGROUND ONLY WHEN IT IS NEEDED: the year, the place and who is who come as a few words inside a sentence where something happens, at the moment the story needs them. Never a beat that only explains, and never backstory just before the moment they are waiting for.",
+    "THE ENDING PAYS WITH SOMETHING NEW: answer the question, then stop within one or two sentences, on the detail that makes the viewer see the opening differently. That detail is understood at once with no explaining, and it is at least as big as the question was; nothing comes after it. Never read the first line again as the last line.",
+    "Plain words, one hearing. Tense, hopeful or funny holds better than sad or solemn. Never add a feeling, a quote or a detail the sources do not give to make it tenser.",
     "The picture is already moving under the first word: the first beat's camera and action start at frame one.",
-    "Frame 0 is the thumbnail of the feed: it already shows a bright, coloured picture (the first map or character, never an empty page or a dark fade-in), a big hook card of 2 to 5 words centred in the safe zone (in a comic brief: comic.hook), motion and a sound hit from the first frame, and the first caption line from 0 s.",
+    "Frame 0 is the thumbnail of the feed: it already shows a bright, coloured picture (the person the story follows, in the middle of it; never an empty page or a dark fade-in), a big hook card of 2 to 5 words centred in the safe zone (in a comic brief: comic.hook), motion and a sound hit from the first frame, and the first caption line from 0 s.",
     "One fact per beat: at most two numbers (dates, counts, distances) in a beat's narration; never cram several dates or borders into one cue.",
     "Every big number (1,000 or more) gets one everyday scale comparison the viewer can feel: a stadium crowd, football pitches, a city-to-city distance. In a comic brief put it in the number event's \"compare\" field.",
     "Phone first: big unit blocks and big labels, one fixed colour per side or border for the whole video, no tiny whole-map overview while the story runs, no label on top of another, nothing important in the bottom 20% or the right edge where the app's buttons sit.",
     "Ship a publishing kit with every video: a title, a description, tags and three thumbnail texts of two to four words that are readable small and add to the title rather than repeat it.",
     "Characters read like stickers on a phone: flat, a thick light outline (the puppet's card edge), a big face with one clear expression.",
-    "Draw the map as a game board: one fixed colour per side for the whole film plus one neutral, thick arrows that grow along the attack, territory recolours when it changes hands, big numbers only at turning points, short labels kept off the arrow paths.",
-    "One new visual state per beat and one main focal point per frame (a face, an arrow or a big number, never two at once); something always moves, and the twist changes the map.",
+    "When a beat really needs a map, draw it as a game board: one fixed colour per side for the whole film plus one neutral, thick arrows that grow along the attack, territory recolours when it changes hands, big numbers only at turning points, short labels kept off the arrow paths.",
+    "One new visual state per beat and one main focal point per frame (a face, an arrow or a big number, never two at once); something always moves, and the twist changes the picture (or the map, when there is one).",
     "Limited animation only: slide, rotate, scale, face swap, a small looping shake, recolour or a growing arrow. The motion lands on the narration's key word.",
     "Set each new scene in one frame before the narration explains it: where, when and which side, shown by the side colour or flag, the uniform and one setting prop on a flat colour background with a ground strip. Cut hard between beats; zoom-cut to a face or detail for the punchline."
   ],
@@ -139,8 +146,8 @@
     "struggle": 2,
     "dipFrom": 0.35,
     "turnAt": [
-      0.55,
-      0.78
+      0.5,
+      0.88
     ],
     "insideRun": 3,
     "characterScenes": [
@@ -262,25 +269,24 @@
     "history": {
       "label": "history and geography (OverSimplified and GeoGlobeTales pacing)",
       "promptRules": [
-        "Hook: the first sentence of the first beat states the premise as a paradox, a question or a flat statement of the rule, in at most 10 words, spoken within the first 3 seconds. No greeting, no intro, no channel name, no 'in this video'.",
-        "Pick the angle a curious viewer already half-knows (a famous event, place or record) and open on the flawed or surprising side of it.",
-        "Anchor the time and the place within the first two beats (a year and a place name).",
-        "After the hook, 4 to 6 reveal beats that each raise the stakes over the last one, told as cause, escalation, climax, consequence. Each reveal runs 7 to 25 seconds.",
-        "One twist beat (a reversal or the final obstacle) lands between 60% and 75% of the way through the narration.",
-        "The last beat ends on one short punchline of at most 12 words that loops back to the hook (it repeats a key word of the first sentence), so the replay feels like a continuation. It may carry feeling and recast the opening, but in history and geography only after the facts are clear. An open question is not needed.",
-        "One stage: every shot happens on the same map or place with one continuous camera that never stops; something visible changes every 2 to 5 seconds (a zoom, a new colour fill, a label, a line drawn further, a new object).",
+        "Hook: the first sentence is at most 10 words, spoken within 3 seconds: a person in trouble, a plan that cannot work or a threat already under way, with the outcome left out. No greeting, no intro, no channel name, no 'in this video', no record or result (\"the shortest war lasted 38 minutes\" is an ending, not a hook).",
+        "Pick an event, place or record a curious viewer half-knows and enter it through the person who had the most to lose that day.",
+        "The year and the place are heard by the end of beat 3, as words inside an action (\"In August 1896, Khalid makes himself sultan of Zanzibar\"), and shown as a small tag on the picture.",
+        "After the hook, 4 to 6 beats, each caused by the one before and each raising what can be lost. Something goes against the person by beat 3 (its link is \"but\"). Beats differ in length: short when it is tense, longer only where the viewer is waiting for the answer.",
+        "One twist beat, wherever this story really turns (between 45% and 85% of the narration). It overturns something the viewer was led to believe, and the hook does not mention it.",
+        "The last beat answers the hook's question and ends on a new, true, concrete detail in at most 12 words (what it cost, who paid, what is left of it). Emotion or a joke is welcome when the facts carry it.",
+        "Stay with the person and the place: the camera keeps moving inside a shot, cuts are hard between beats, and something visible changes every 2 to 5 seconds (a new object, a reaction, a zoom, a label).",
         "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
-        "Sides get one flat, saturated colour each, with bold white labels.",
         "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact.",
-        "Length: 43 to 65 seconds; clarity beats a fixed length, so add a beat for a scale comparison rather than rushing.",
-        "The premise is the paradox the video explains, stated as plain fact; the story serves the facts. Emotion, if any, comes only after the facts are clear."
+        "Length: 43 to 65 seconds, which is 130 to 200 words of narration in all. Too long? Cut the beat nobody is waiting for; never rush.",
+        "The premise is the paradox the video explains, stated as plain fact. It guides you; the narration must not give it away before the twist."
       ],
       "overrides": {}
     },
     "story": {
       "label": "fiction told as a village-style story (Ở cái làng này)",
       "promptRules": [
-        "Hook: the first sentence states the premise as plain fact (\"In this town, ...\"), in at most 10 words, spoken within the first 3 seconds. No greeting, no intro.",
+        "Hook: the first sentence states the premise as plain fact (\"In this town, ...\"), in at most 10 words, spoken within the first 3 seconds, while the picture shows someone living it or breaking it. By second 5 one person is in trouble with the rule. No greeting, no intro, no tour of examples first.",
         "One premise per video: a single rule or paradox, stated as plain fact in one sentence (\"In this town, your front door decides your country.\"). The title and the hook state it; every beat only tests that one premise.",
         "Prove the premise first with a small, concrete, light example (tag that beat \"proof\"), then escalate to a bigger consequence that lands on one named person or group who has to live with it to the end (tag that beat \"human\"). The mood moves strange, then funny, then worried, then tender.",
         "Specific lived details drive the story (what people ate, carried, said), never decoration.",
@@ -411,7 +417,7 @@
         "Show size with something familiar before the number (a body, a room, a city, a known building); every big number keeps its everyday comparison.",
         "The words carry numbers and causes; the picture carries size, shape and feeling. One accent colour per frame and one constant anchor (the object or the step graphic) on screen.",
         "Draw only what cannot be shown, then come back to the object; a drawing is never the proof itself.",
-        "The payoff comes back to the object of the hook (repeat its key word) so the Short loops, and the viewer now sees the object differently.",
+        "The payoff comes back to the object of the hook and says the one thing that makes the viewer see it differently; it does not repeat the hook's sentence.",
         "Facts are checked like history: put the source of every number in the description, and leave out a figure you cannot source.",
         "Learn only the structure: never copy another creator's characters, catchphrases, logos, thumbnails or channel look. Captions stay burned in."
       ],
@@ -449,13 +455,14 @@
       "label": "N-day challenge (one small daily action, counted day by day to a big total)",
       "doc": "docs/challenge.md",
       "promptRules": [
+        "Same test, again and again: pick one small, visible test the person fails on day 1 (saying a full sentence at the top of the stairs). Show it again at the milestones, never say early whether they pass it on the last day, and let that be what the viewer waits for.",
         "Small daily promise: the hook names one small, concrete action and how long it runs, as numbers (\"10,000 steps a day. For 100 days.\"). Put them in \"challenge.daily\" and \"challenge.days\". The action is the kind a viewer could start today; no greeting, no 'I tried'.",
         "The counter is the anchor: every beat carries the \"day\" it reaches, and a live DAY x/N read-out with the running count stays on screen the whole video (top left, clear of the bottom 20% and the button rail).",
         "Count, don't just state: 2 to 4 milestone days in order (\"milestone\": 30, 60, 100), the last one the final day. Each milestone shows the days crossed off on a calendar and says what changed by then; the picture stays the same scene with a new state, not a new setting.",
         "One beat gives the running total (\"total\": the daily amount times the days) with an everyday comparison, because a big total is the reward of the format.",
         "Pain and mechanism before the reward: one beat says what is hard about doing it every day, one explains why it works (or whether it does), and one short light line breaks the rhythm. Each beat's \"tone\" is neutral, pain, mechanism or reward, and the captions take its colour (white, red, cyan, gold).",
         "The twist checks the promise against real evidence: where the number comes from, whether the benefit holds, where it stops growing. Say what is known as an association and name the study in the description; never promise a body change or a cure.",
-        "End on 'same X, new Y' or on the total, then loop: the last line sends the viewer back to day one (repeat the hook's key word).",
+        "End on the result of the test the video has been running, or on the total made human. Not 'same X, new Y', not 'worth it'.",
         "Learn only the format: never copy another channel's character, anatomy drawings, music or titles. Never promise a number of days the video does not show, and never mass-produce near-identical challenge videos (one per idea, one script each)."
       ],
       "overrides": {
@@ -498,10 +505,12 @@
       "doc": "docs/habit.md",
       "promptRules": [
         "No voice: 1 to 4 big words per shot carry the story, in caps, coloured by meaning (white neutral, red pain, cyan how it works, gold reward). The .srt holds the same words for a voice recorded later.",
+        "The first two shots name the action in words a stranger understands (\"5 FLOORS. NO LIFT.\"), and the test starts within 5 seconds. \"5 MINUTES. THIS HEART?\" fails: five minutes of what? No calendar card in the first 5 seconds.",
+        "Write each video its own words: no \"WORTH IT\", \"ALMOST QUIT\", \"SAME BODY\", \"WHICH HEART IS YOURS?\", \"BACK TO DAY 1\". The hard moment belongs to this habit and this person.",
         "One shot per two music beats (about 0.85 s at 140 BPM), 18 to 30 shots, 15 to 25 seconds; cut on the beat, a white flash on each new day.",
         "The HUD never leaves: DAY x/N with a days bar, and a session clock (0:00 / 11:00) that runs within each day; near the end it turns into the running total.",
         "Alternate the walker (street, feet, split), an inside view with a small label (x-ray, blood vessel, leg muscle, brain, a bar chart) and a crossed-off calendar for each milestone day (1, 7, 30, 60, 100).",
-        "Spine: hook (the daily action and the days) -> shock (what is hard on day 1) -> grind (milestones and how it works) -> payoff (the evidence, the total, same street / new you) -> a hard stop that loops to day 1.",
+        "SAME TEST: the story is one small, visible test the person fails on day 1 and tries again on later days (\"test\": true on those shots, at least 3 different days, the last one near the end). Example: climb five floors, then say one full sentence; on day 1 the words on screen break up (\"H... HEL... LO\"). The words are the test, so the viewer sees it fail or work. Everything else (inside views, calendars, the evidence) explains why the next try goes better or worse.",
         "Honest science on screen: say 'linked' for a study result, name the study in the description, never promise a cure or a body change. Learn only the format of the reference: our character, colours, sets and music."
       ],
       "overrides": {
@@ -590,20 +599,46 @@
   },
   "coherence": {
     "doc": "docs/retention-rules.md (Xương sống và móc nối, chủ repo 23/12)",
-    "spineWords": [2, 25],
+    "spineWords": [
+      2,
+      25
+    ],
     "whyMinWords": 3,
     "beatsPerThen": 10,
     "repeatShare": 0.7
   },
   "picture": {
     "doc": "docs/output-rubric.md (Chi tiết hình). empty = % khung là mảng phẳng lớn, đo trên khung xem trước PNG; burnt = % khung cháy sáng phẳng. emptyMean chấm cả bộ khung, emptyFrame chấm từng khung (quá 1/4 số khung vượt là trượt). warnOnly: chỉ báo, chưa đủ mẫu để chặn.",
-    "comic": { "emptyMean": 45, "emptyFrame": 60 },
-    "kinetic": { "warnOnly": true },
-    "habit": { "emptyMean": 30, "emptyFrame": 60, "burntFrame": 20 },
-    "roblox": { "emptyMean": 35, "emptyFrame": 55, "burntMean": 12 },
-    "town": { "emptyMean": 15, "emptyFrame": 35 },
-    "counter": { "emptyMean": 32, "emptyFrame": 50 },
-    "blink": { "emptyMean": 30, "emptyFrame": 50, "warnOnly": true }
+    "comic": {
+      "emptyMean": 45,
+      "emptyFrame": 60
+    },
+    "kinetic": {
+      "warnOnly": true
+    },
+    "habit": {
+      "emptyMean": 30,
+      "emptyFrame": 60,
+      "burntFrame": 20
+    },
+    "roblox": {
+      "emptyMean": 35,
+      "emptyFrame": 55,
+      "burntMean": 12
+    },
+    "town": {
+      "emptyMean": 15,
+      "emptyFrame": 35
+    },
+    "counter": {
+      "emptyMean": 32,
+      "emptyFrame": 50
+    },
+    "blink": {
+      "emptyMean": 30,
+      "emptyFrame": 50,
+      "warnOnly": true
+    }
   },
   "stage": {
     "doc": "docs/retention-rules.md (Sân khấu lịch sử: bớt bản đồ, chủ repo 18/12)",
@@ -649,5 +684,49 @@
       "T7"
     ],
     "realMedia": "T8"
+  },
+  "hold": {
+    "doc": "docs/retention-rules.md (Cốt truyện giữ người xem, chủ repo 23/12)",
+    "why": "Owner, Dec 23: \"cái tôi muôn nhát là cốt truyện để giữ chân ngừoi xem\". On the published Short zanzibar-38-minutes viewers left fastest between seconds 4 and 12, where the script had already told the result and stopped on a map.",
+    "openingSeconds": 5,
+    "giveaway": 0.6,
+    "endingEcho": 0.75,
+    "firstButBy": 3,
+    "habitTests": 3,
+    "habitLastTestFrom": 0.65,
+    "stock": {
+      "habit": [
+        "WORTH IT",
+        "(ALMOST QUIT|\\bQUIT\\?)",
+        "SAME BODY",
+        "WHICH \\w+ (IS|ARE) YOURS",
+        "^BACK TO DAY 1",
+        "ONE MORE (DAY|FLIGHT|LENGTH|BLOCK|SET)",
+        "STILL (SLOW|HEAVY|GASPING)",
+        "\\bOLD \\w+\\.? NEW \\w+"
+      ],
+      "history": [
+        "nobody knows why",
+        "here's the catch",
+        "that's how long it took",
+        "little did (he|she|they) know",
+        "changed (history|the world) forever"
+      ],
+      "town": [
+        "(ba|vài) (thứ|điều|chuyện) (lạ|kỳ)",
+        "mọi chuyện bắt đầu từ khi tôi (tới|đến)",
+        "từ khi tôi (tới|đến)"
+      ]
+    }
+  },
+  "shapes": {
+    "trap": "The viewer sees the danger before the person does, and waits for them to walk into it.",
+    "impossible-job": "They must do something that cannot be done with what they have. How?",
+    "backfire": "Every fix makes it worse, and each one looked sensible.",
+    "mystery": "Something is wrong and each clue kills one explanation. The last one standing is a surprise.",
+    "clock": "A deadline is running and the person is not ready.",
+    "bluff": "Two sides, one is lying or wrong about the other. Who gives in first?",
+    "same-test": "The same small test comes back again and again. Will they pass it this time?",
+    "choice": "Two bad options, and choosing one costs the other."
   }
 }

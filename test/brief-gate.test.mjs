@@ -4,23 +4,23 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { checkCoherence, coherenceProblems, isLegacy, isVietnamese, loadRetentionRules, storyFlow } from '../tools/retention-rules.mjs';
+import { checkBriefRetention, checkCoherence, coherenceProblems, isLegacy, isVietnamese, loadRetentionRules, storyFlow } from '../tools/retention-rules.mjs';
 import { pictureProblems, pictureProfile, storyProblems, settingProblems } from '../tools/brief-gate.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const spines = read('test/fixtures/spines.json');
 // A brief already in the repo, told again as a new one: its own words, with the spine and links the rule asks for.
 function told(id) {
-  const { spine, links = [] } = spines[id];
+  const { spine, links = [], asks = {} } = spines[id];
   const brief = { ...read(`examples/${id}.json`), name: 'new-video', spine };
   const link = ([how, why]) => ({ link: { how, why } });
   if (brief.beats) brief.beats = brief.beats.map((b, i) => (links[i - 1] ? { ...b, ...link(links[i - 1]) } : b));
   if (brief.lines) {
     const seen = new Set();
     brief.lines = brief.lines.map((l) => {
-      const first = !seen.has(l.beat) && links[l.beat];
+      const first = !seen.has(l.beat);
       seen.add(l.beat);
-      return first ? { ...l, ...link(links[l.beat]) } : l;
+      return first ? { ...l, ...(links[l.beat] ? link(links[l.beat]) : {}), ...(asks[l.beat] ? { ask: asks[l.beat] } : {}) } : l;
     });
   }
   return brief;
@@ -31,8 +31,34 @@ const gate = (brief, ...args) => {
   return spawnSync('node', ['tools/brief-gate.mjs', file, ...args], { encoding: 'utf8' });
 };
 
-test('good stories of every shape pass once they say their spine and links', () => {
-  for (const id of Object.keys(spines)) assert.deepEqual(checkCoherence(told(id)), [], id);
+const drafts = fs.readdirSync(new URL('../examples/story-drafts/', import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => `examples/story-drafts/${f}`);
+
+test('good stories pass: every rewritten draft, a town tale and a shot list', () => {
+  assert.ok(drafts.length >= 4);
+  for (const file of drafts) assert.deepEqual([...storyProblems(read(file)), ...checkBriefRetention(read(file))], [], file);
+  for (const id of ['town/chai-nhua', 'roblox/last-jump']) assert.deepEqual(checkCoherence(told(id)), [], id);
+});
+
+test('coherent is not enough: the breaks that lose viewers are named', () => {
+  const says = (id, ...patterns) => { const out = checkCoherence(told(id)).join('\n'); for (const p of patterns) assert.match(out, p, id); };
+  // The published one: result told in the hook, then a sentence of geography over a map, nobody to follow.
+  says('comic-history/zanzibar-38-minutes', /Hook kể trước kết quả/, /beat 2 chỉ giải thích/, /chưa có ai để theo dõi/, /chỉ đọc lại câu mở/, /Khung 0 là bản đồ/, /Không để lại câu hỏi nào: beat 1, beat 2/);
+  says('comic-history/trenton-christmas-crossing', /chỉ đọc lại câu mở/);
+  says('comic-history/dancing-plague-1518', /câu khuôn "nobody knows why"/, /rắc rối phải đến sớm/);
+  says('comic-history/stairs-100-days', /câu khuôn "WORTH IT"/, /chưa nói đang làm việc gì/, /tờ lịch ở giây 4\.3/, /Thiếu phép thử lặp lại/);
+});
+
+test('each hold check fires on the edit that breaks it', () => {
+  const zan = () => read('examples/story-drafts/zanzibar-bluff.json');
+  const has = (edit, pattern) => { const b = zan(); edit(b); assert.match(checkCoherence(b).join('\n'), pattern); };
+  has((b) => { b.beats[0].narration = "Khalid gets the bill for the shells of the shortest war in history. He thinks they're bluffing."; }, /Hook lộ đáp án/);
+  has((b) => { b.beats[3].ask = b.beats[2].ask; }, /vẫn treo đúng câu hỏi/);
+  has((b) => { b.beats.at(-1).ask = 'And then?'; }, /đoạn kết: trả lời/);
+  has((b) => { b.shape = 'saga'; }, /shape "saga" không có/);
+  has((b) => { b.beats[4].narration += ` ${'The ships wait and the clock runs on. '.repeat(10)}`; }, /Lời dài \d+ từ, quá 65 giây/);
+  const test100 = read('examples/story-drafts/stairs-one-sentence-100-days.json');
+  test100.habit.shots.at(-2).test = false;
+  assert.match(checkCoherence(test100).join('\n'), /đến quá sớm|phải là ngày 100/);
 });
 
 test('a new brief with no spine or links stops; the same brief from before the rule only warns', () => {
@@ -45,7 +71,7 @@ test('a new brief with no spine or links stops; the same brief from before the r
   const fresh = gate({ ...old, name: 'new-video' });
   assert.equal(fresh.status, 1);
   assert.match(fresh.stderr, /TRƯỢT[\s\S]*xương sống/);
-  assert.equal(gate(told('comic-history/trenton-christmas-crossing')).status, 0);
+  assert.equal(gate(read('examples/story-drafts/zanzibar-bluff.json')).status, 0);
 });
 
 test('every committed example is on the legacy list or passes, so approved queue entries keep rendering', () => {

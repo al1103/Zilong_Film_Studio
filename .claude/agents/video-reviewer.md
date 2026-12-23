@@ -56,11 +56,12 @@ bằng PIL) trước khi kết luận.
 
 ## Mười mục chấm (0–10, đạt là ≥ 8)
 
-1. **Hook và khung mở đầu:** khung 0 tự kéo người đang lướt (câu hỏi hoặc kết quả, 2–5 từ chữ to, sáng ≥ 100/255,
-   chuyển động ngay); hook không tự lộ đáp án; 3 giây đầu không đứng hình.
+1. **Hook và khung mở đầu:** khung 0 tự kéo người đang lướt (một người đang gặp chuyện, 2–5 từ chữ to, sáng ≥ 100/255,
+   chuyển động ngay); 3 giây đầu không đứng hình. **Đọc lạnh trước khi đọc cả brief:** chỉ lời và hình giây 0–5, rồi 5–12: theo dõi
+   ai, chuyện gì sắp hỏng, có ở lại không, đoán kết ra sao. Muốn lướt, hoặc đoán trúng kết, thì mục này dưới 8 dù câu chữ hay.
 2. **Mạch truyện** (chủ repo 23/12: "cốt truyện phải hay mạch lạc"): kể lại phim trong một câu (ai muốn gì, gì cản, lật ra
    sao, cuối cùng đổi gì); đọc nối các nhịp bằng "vì thế"/"nhưng", chỗ nào chỉ nối được bằng "rồi" là dưới 8, ghi rõ chỗ
-   nối yếu nhất; câu hỏi của hook phải được trả lời thật; `node tools/brief-gate.mjs BRIEF` đạt. Thêm: vật lộn ≥ 2 lần, lúc suýt bỏ từ 35%, twist 55–78%, kết quay về từ của hook, khung cuối khớp
+   nối yếu nhất; câu hỏi của hook phải được trả lời thật; `node tools/brief-gate.mjs BRIEF` đạt. Thêm: vật lộn ≥ 2 lần, sau mỗi nhịp ghi được người xem đang chờ gì, câu cuối mang chi tiết mới (đọc lại câu đầu là dưới 8), khung cuối khớp
    khung đầu khi khuôn yêu cầu. Lúc khó phải là của riêng video này, không phải khuôn chung của loạt.
 3. **Nhịp và giữ chân:** một ý mỗi shot, cắt 0,8–2 s (habit) hoặc 2–4 s (lịch sử), cảnh bên trong đi sau cảnh
    nhân vật, không quãng nào thiếu thứ mới.

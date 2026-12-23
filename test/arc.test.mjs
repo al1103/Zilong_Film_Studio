@@ -20,7 +20,7 @@ test('the body-change brief has a struggle, a late turn and an ending that loops
 test('the first 11-minute walk brief counts right but tells no story', () => {
   const issues = checkArc(read('brisk-walk-11-min-100-days')).join(' ');
   assert.match(issues, /Struggle: the last hard moment/);
-  assert.match(issues, /Turn: .* move it to 55%–78%/);
+  assert.match(issues, /Turn: .* move it to 50%–88%/);
   assert.match(issues, /Ending: the last shot should loop back/);
   assert.match(issues, /4 body views in a row from shot 11/);
 });

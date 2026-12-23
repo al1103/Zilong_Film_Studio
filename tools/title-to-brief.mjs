@@ -1,14 +1,18 @@
 #!/usr/bin/env node
 // title-to-brief.mjs — writes a full video brief (beats, narration, focus,
 // categories, research queries, shot notes) from just a title, using Claude or DeepSeek.
-// The result is checked by tools/analyze-brief.mjs; one corrected retry is
-// asked for if the analyzer rejects it.
+// It works in two steps: first three different ways to tell the story (planStory), of which the one a
+// stranger would stay for is kept, then the full brief on that outline. The result is checked by
+// tools/analyze-brief.mjs and the story gate; up to two corrected retries are asked for if they reject it.
 //
-// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--style N|id] [--no-review]
+// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--style N|id] [--no-review] [--no-plan]
 // --style: a style id, or the number of a suggestion from tools/suggest-style.mjs for the same title
 // (its genre is used too when --genre is not given). The brief keeps it as pickedStyle.
 // After writing, the retention reviewer (tools/review-script.mjs) reads the brief, fixes the
 // weak lines it names and leaves its feedback in <out>.review.md. --no-review or REVIEW=0 skips it.
+// When the review says the story itself fails, the second outline is written too and the better one is kept
+// (RETHINK=0 skips that).
+// The three outlines are kept in <out>.outline.md. --no-plan or PLAN=0 skips that step (one AI call less).
 // Credentials: `ant auth login`, ANTHROPIC_API_KEY or DEEPSEEK_API_KEY (tools/llm.mjs;
 // never stored in the repo). OPUSCRAFT_MODEL overrides the model.
 import fs from 'node:fs';
@@ -16,10 +20,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { learned } from './youtube-stats.mjs';
 import { CLAUDE_MODEL, makeClient } from './llm.mjs';
 import { narrationLanguage, slugify } from '../src/briefVideoUtils.js';
 import { BEAT_ROLES, GENRES, LINKS, SPINE, STORY_TAGS, checkBriefRetention, checkCoherence, loadRetentionRules, promptRules, rulesFor } from './retention-rules.mjs';
 
+// The first rules in shotcraft/retention-rules.json "promptRules" are the story ones; the rest are about the picture.
+const HOLD_RULES = 7;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export { slugify };
 export const DEFAULT_MODEL = CLAUDE_MODEL;
@@ -40,14 +47,14 @@ export function briefVocabulary() {
 }
 
 export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {}) {
-  const text = { type: 'string' };
   const list = { type: 'array', items: { type: 'string' } };
   const schema = {
     type: 'object',
     additionalProperties: false,
-    required: ['premise', 'spine', 'brief', 'beats', 'publish'],
+    required: ['premise', 'shape', 'spine', 'brief', 'beats', 'publish'],
     properties: {
       premise: text,
+      shape: { type: 'string', enum: Object.keys(loadRetentionRules().shapes || {}) },
       spine: {
         type: 'object',
         additionalProperties: false,
@@ -75,7 +82,7 @@ export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {
         items: {
           type: 'object',
           additionalProperties: false,
-          required: ['role', 'story', 'link', 'title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
+          required: ['role', 'story', 'link', 'ask', 'title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
           properties: {
             role: { type: 'string', enum: BEAT_ROLES },
             story: { type: 'string', enum: ['none', ...STORY_TAGS] },
@@ -85,6 +92,7 @@ export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {
               required: ['how', 'why'],
               properties: { how: { type: 'string', enum: ['none', ...LINKS] }, why: text },
             },
+            ask: text,
             title: text,
             narration: text,
             focus: list,
@@ -113,8 +121,8 @@ export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {
       properties: { object: text, steps: list },
     };
     const beat = schema.properties.beats.items;
-    beat.required.push('step', 'ask', 'test');
-    Object.assign(beat.properties, { step: { type: 'integer' }, ask: text, test: { type: 'boolean' } });
+    beat.required.push('step', 'test');
+    Object.assign(beat.properties, { step: { type: 'integer' }, test: { type: 'boolean' } });
   }
   if (genre === 'challenge') {
     // docs/challenge.md: the daily action and the days, and per beat the day it
@@ -138,7 +146,106 @@ export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {
   return schema;
 }
 
-export function buildPrompt(title, { beats = 7, language, genre = 'history', rules: allRules = loadRetentionRules() } = {}) {
+// Step one: three outlines that tell the same true events in different ways, before any line is written.
+// Fixing lines afterwards cannot save a story that gives its ending away or has nobody in it.
+const text = { type: 'string' };
+export function outlineSchema(rules = loadRetentionRules()) {
+  return {
+    type: 'object',
+    additionalProperties: false,
+    required: ['outlines', 'pick', 'second', 'why'],
+    properties: {
+      outlines: {
+        type: 'array',
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['shape', 'spine', 'firstLine', 'firstFive', 'beats', 'lastLine', 'guess', 'unsure'],
+          properties: {
+            shape: { type: 'string', enum: Object.keys(rules.shapes || {}) },
+            spine: { type: 'object', additionalProperties: false, required: SPINE, properties: Object.fromEntries(SPINE.map((key) => [key, text])) },
+            firstLine: text,
+            firstFive: text,
+            beats: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['happens', 'ask'], properties: { happens: text, ask: text } } },
+            lastLine: text,
+            guess: text,
+            unsure: text,
+          },
+        },
+      },
+      pick: { type: 'integer' },
+      second: { type: 'integer' },
+      why: text,
+    },
+  };
+}
+
+// Weak first lines from this channel's own videos and what holds instead (docs/retention-rules.md).
+const HOOK_PAIRS = [
+  ['The shortest war in history lasted thirty eight minutes. One side had five hundred killed or wounded.', "Five warships are aimed at this man's palace. He thinks they're bluffing.", 'the first told the result in 7 seconds; most viewers swiped away'],
+  ['In 1453, an army sailed its warships over a hill.', 'One iron chain keeps an enemy navy out of this city.', 'the first is the twist; the second makes you watch the chain'],
+  ['From this island, you can see tomorrow.', "She's about to swim from America to the Soviet Union.", 'the first is a fact about a place; the second is a person about to do something dangerous'],
+];
+
+export function buildOutlinePrompt(title, { beats = 7, language, genre = 'history', rules: allRules = loadRetentionRules(), real = learned({ genre }) } = {}) {
+  const spoken = (language || narrationLanguage(title)) === 'vi' ? 'Vietnamese' : 'English';
+  return [
+    `Before anything is written, find the best way to tell this as a short vertical video: "${title}" (genre: ${genre}, about ${beats} beats).`,
+    '',
+    'Give three outlines that would feel like three different videos: a different person to follow, a different question, a different shape. Shapes:',
+    ...Object.entries(allRules.shapes || {}).map(([name, what]) => `- ${name}: ${what}`),
+    '',
+    'What decides whether people stay:',
+    ...promptRules({ ...allRules, promptRules: (allRules.promptRules || []).slice(0, HOLD_RULES), genres: undefined }, genre),
+    '',
+    'First lines that lost viewers, and what to do instead. Learn the move, never reuse the words:',
+    ...HOOK_PAIRS.map(([weak, strong, why]) => `- Weak: "${weak}" Strong: "${strong}" (${why})`),
+    '',
+    ...(real.length ? [...real, ''] : []),
+    `For each outline, in ${spoken}:`,
+    '- spine: who, wants, against, stakes (what they lose if it fails), turn, change, question (what the first line makes the viewer ask) and answer (kept for the end).',
+    '- firstLine: at most 10 words. firstFive: what the viewer sees and hears from second 0 to 5; a person is in it and something is going wrong.',
+    `- beats: about ${beats} of them, trouble in the second or third and the turn in the second half; "happens" is one short line of what happens (not what is explained) and "ask" is what the viewer is waiting to find out after it, a question that gets worse each time; "" for the last.`,
+    '- lastLine: a new, concrete detail, not the first line again.',
+    '- guess: read only your firstLine as a stranger would and write the ending they would guess. If it is the real ending, change the firstLine first.',
+    '- unsure: any date, number, quote or event in this outline you are not certain of, or "".',
+    '',
+    genre === 'story' ? 'It is fiction: invent the people and the rule, never use real people.' : 'Only well established facts, people and events. Never invent a feeling, a quote, a person or a danger to make it tenser; if the true story has no such moment, choose another person or another moment of it.',
+    '',
+    'pick: the number (1 to 3) of the outline a stranger who has already swiped forty videos away would stay for, and why in one sentence. Prefer the one whose ending they cannot guess and whose second beat hurts more than the first. Never pick one that leans on something in "unsure". second: the next best, used if a test viewer leaves the first.',
+  ].join('\n');
+}
+
+export async function planStory(title, { client, model = DEFAULT_MODEL, beats = 7, language, genre = 'history' } = {}) {
+  client ||= await makeClient({ task: 'title-to-brief' });
+  const message = await client.beta.messages.stream({
+    model,
+    max_tokens: 16000,
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+    output_config: { effort: 'high', format: { type: 'json_schema', schema: outlineSchema() } },
+    system: 'You find the story in a topic. You know why people stop scrolling, and you never change a fact to get there.',
+    messages: [{ role: 'user', content: buildOutlinePrompt(title, { beats, language, genre }) }],
+  }).finalMessage();
+  const plan = JSON.parse(responseText(message));
+  if (!plan.outlines?.length) throw new Error('no outline came back');
+  const pick = Math.min(Math.max(1, Number(plan.pick) || 1), plan.outlines.length);
+  const rest = plan.outlines.map((_, i) => i + 1).filter((n) => n !== pick);
+  const second = rest.includes(Number(plan.second)) ? Number(plan.second) : rest[0];
+  return { ...plan, pick, second, chosen: plan.outlines[pick - 1], other: second ? plan.outlines[second - 1] : null };
+}
+
+export function outlineReport(title, plan) {
+  return `${[
+    `# Dàn ý: ${title}`, '', `Chọn số ${plan.pick}: ${plan.why}`,
+    ...plan.outlines.flatMap((o, i) => ['', `## ${i + 1}. ${o.shape}${i + 1 === plan.pick ? ' (đã chọn)' : ''}`, '',
+      `- **Câu đầu:** ${o.firstLine}`, `- **5 giây đầu:** ${o.firstFive}`,
+      ...o.beats.map((b, k) => `${k + 1}. ${b.happens}${b.ask ? ` → *${b.ask}*` : ''}`),
+      `- **Câu cuối:** ${o.lastLine}`, `- **Người lạ sẽ đoán:** ${o.guess}`, ...(o.unsure ? [`- **Cần kiểm lại:** ${o.unsure}`] : [])]),
+  ].join('\n')}\n`;
+}
+
+export function buildPrompt(title, { beats = 7, language, genre = 'history', outline, avoid, rules: allRules = loadRetentionRules() } = {}) {
   const rules = rulesFor(genre, allRules);
   const story = rules.genre === 'story';
   const explainer = rules.genre === 'explainer';
@@ -165,9 +272,17 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
     'Follow the house retention rules (docs/retention-rules.md):',
     ...promptRules(allRules, rules.genre),
     '',
-    `premise: the video's one rule or paradox as a plain statement of fact, one sentence of at most ${rules.story?.premiseMaxWords || 20} words, in ${spoken}; the hook states it.`,
+    ...(outline ? [
+      'The story is already chosen. Tell this outline: keep its person, question, order and ending, drop anything you are not certain is true, and make every line better than the outline\'s.',
+      JSON.stringify(outline, null, 1),
+      '',
+    ] : []),
+    ...(avoid ? [`Another version of this story was already written and a test viewer left it. Do not make the same mistakes:\n${avoid}`, ''] : []),
+    `premise: the video's one rule or paradox as a plain statement of fact, one sentence of at most ${rules.story?.premiseMaxWords || 20} words, in ${spoken}; ${story ? 'the hook states it.' : 'it guides you, and the narration keeps it for the twist or later.'}`,
     '',
-    `spine: the whole story in seven short lines in ${spoken}, written before the beats, each 2 to 25 words: who (the one person, group or thing the story follows; named in the first half), wants (what they are after), against (what stands in the way), turn (the twist), change (what is different at the end), question (what the hook makes the viewer ask) and answer (what the last beat says to it). The narration must really say these things, in the same key words.`,
+    `shape: how it is told, one of ${Object.keys(allRules.shapes || {}).join(', ')}.`,
+    '',
+    `spine: the whole story in eight short lines in ${spoken}, written before the beats, each 2 to 25 words: who (the one person, group or thing the story follows; in the narration by beat 2), wants (what they are after), against (what stands in the way), stakes (what they lose if it fails, said early), turn (the twist), change (what is different at the end), question (what the hook makes the viewer ask) and answer (what the last beat says to it). The narration must really say these things, in the same key words.`,
     '',
     `For each beat:`,
     '- link: how the beat follows from what came before: "so" (it happens because of it), "but" (it goes against it) or "then" (only later in time; at most once in the video, never for the twist), and why: one short clause in the narration\'s language that names the earlier thing it follows from. "none" and "" for beat 1 only. If only "then" fits, the beat does not belong: change it or cut it. Never tell the same idea twice, and never bring in a new name in the last beat.',
@@ -190,10 +305,11 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
       '',
       'challenge: daily (the small daily action, a few words with its number) and days (how many days it runs).',
     ] : []),
+    ...(explainer ? [] : ['- ask: the one thing the viewer is waiting to find out when this beat ends, as a question; different and worse each time; "" for the last beat. If you cannot name one, cut the beat.']),
     `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
-    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is 8 to 16 words and opens with the premise (as a paradox, a question or a flat statement of the rule); each reveal or twist is ${revealWords} words; ${story
+    `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is one or two sentences, 8 to 16 words in all, the first at most 10${story ? ' and opens with the premise as a flat statement of the rule' : ': someone in trouble or about to do something, with the ending kept back'}; each reveal or twist is ${revealWords} words; ${story
       ? `the payoff ends on one short emotional line, at most ${rules.story?.closingMaxWords || 12} words, that recasts the opening.`
-      : `the payoff ends on a punchline whose last sentence, at most ${rules.story?.closingMaxWords || 12} words, repeats a key word of the hook, so the video loops back to its start.`} Together the narration tells the whole story from start to finish.`,
+      : `the payoff answers the hook's question, and its last sentence, at most ${rules.story?.closingMaxWords || 12} words, is a new concrete detail, never the hook said again.`} Together the narration tells the whole story from start to finish.`,
     '- focus: 2 or 3 short keywords for the beat.',
     '- categories: 1 to 3 motion categories from the allowed list; the first beat includes "opening" and the last includes "outro".',
     '- researchQuery and imageQuery: short English search phrases that find a matching Wikipedia article and a Wikimedia Commons image.',
@@ -237,6 +353,7 @@ export function toScript(title, generated, { genre = 'history' } = {}) {
     title,
     genre: GENRES.includes(genre) ? genre : 'history',
     ...(generated.premise ? { premise: generated.premise.trim() } : {}),
+    ...(generated.shape ? { shape: generated.shape } : {}),
     ...(generated.spine ? { spine: Object.fromEntries(SPINE.map((key) => [key, String(generated.spine[key] || '').trim()])) } : {}),
     ...(generated.explainer ? { explainer: { object: generated.explainer.object.trim(), steps: generated.explainer.steps.map((step) => step.trim()) } } : {}),
     ...(generated.challenge ? { challenge: { daily: generated.challenge.daily.trim(), days: generated.challenge.days } } : {}),
@@ -275,16 +392,16 @@ function responseText(message) {
   return message.content.filter((block) => block.type === 'text').map((block) => block.text).join('');
 }
 
-export async function generateBrief(title, { client, model = DEFAULT_MODEL, beats = 7, language, genre = 'history', log = console.error } = {}) {
+export async function generateBrief(title, { client, model = DEFAULT_MODEL, beats = 7, language, genre = 'history', outline, avoid, tries = 3, log = console.error } = {}) {
   if (!GENRES.includes(genre)) throw new Error(`Unknown genre "${genre}"; use ${GENRES.join(' or ')}.`);
   if (genre === "habit") throw new Error("Habit briefs are written by hand as shot lists (docs/habit.md, examples/comic-history/brisk-walk-11-min-100-days.json).");
   if (!title || !String(title).trim()) throw new Error('A title is required.');
   client ||= await makeClient({ task: 'title-to-brief' });
   const schema = briefSchema(briefVocabulary(), { genre });
-  const prompt = buildPrompt(title, { beats, language, genre });
+  const prompt = buildPrompt(title, { beats, language, genre, outline, avoid });
   let messages = [{ role: 'user', content: prompt }];
   let lastError = '';
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
+  for (let attempt = 1; attempt <= tries; attempt += 1) {
     const message = await client.beta.messages.stream({
       model,
       max_tokens: 32000,
@@ -322,6 +439,39 @@ export async function generateBrief(title, { client, model = DEFAULT_MODEL, beat
   throw new Error(`Could not get a valid brief: ${lastError}`);
 }
 
+// Why a test viewer left, in the words the next attempt needs.
+const whyItFailed = (review) => [
+  ...(review.cold && !review.cold.stay5 ? [`- Left by second 5: ${review.cold.why5}`] : []),
+  ...(review.cold && !review.cold.stay12 ? [`- Left by second 12: ${review.cold.why12}`] : []),
+  ...(review.guessed ? [`- The ending was easy to guess: ${review.cold?.ending || 'from the first lines'}`] : []),
+  ...(review.dropOff?.why ? [`- Weakest moment: ${review.dropOff.why}`] : []),
+  ...review.fixes.slice(0, 4).map((f) => `- ${f.problem}`),
+].join('\n');
+const rank = ({ result }) => {
+  const r = result.reviews.at(-1);
+  return (result.pass ? 1000 : 0) - (r.swiped ? 100 : 0) - (r.guessed ? 50 : 0) - r.checks.length * 5 + Object.values(r.scores).reduce((a, b) => a + b, 0);
+};
+
+// Outline, write, review. When the review says the story is the problem (not the wording), the second outline is
+// written too and the better of the two is kept: patching lines never turned a told-too-early ending into a story.
+export async function writeStory(title, { plan = null, client, reviewClient, model = DEFAULT_MODEL, beats = 7, language, genre = 'history', rounds = 2, reviewLang = 'vi', rethink = true, log = console.error } = {}) {
+  const { needsNewStory, reviewLoop } = await import('./review-script.mjs');
+  const run = async (outline, avoid, tries = rounds) => {
+    const script = await generateBrief(title, { client, beats, language, genre, model, outline: outline || undefined, avoid, log });
+    const result = await reviewLoop(script, { client: reviewClient, model, rounds: tries, lang: reviewLang, log }).catch((error) => { log(`[brief] review skipped: ${error.message}`); return null; });
+    return { script: result?.script || script, result };
+  };
+  // One round of fixes on the first version: more rounds only polish a story that may be dropped.
+  const first = await run(plan?.chosen, undefined, rethink && plan?.other ? Math.min(rounds, 1) : rounds);
+  const last = first.result?.reviews.at(-1);
+  if (!rethink || !plan?.other || !last || !needsNewStory(last)) return first;
+  log(`[brief] a test viewer would leave this version; writing the other outline (${plan.other.shape})`);
+  const second = await run(plan.other, whyItFailed(last)).catch((error) => { log(`[brief] second version dropped: ${error.message}`); return null; });
+  const best = second?.result && rank(second) > rank(first) ? second : first;
+  log(`[brief] kept the ${best === first ? 'first' : 'second'} version`);
+  return best;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const flag = (name) => {
@@ -336,9 +486,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const genreFlag = flag('--genre') || process.env.GENRE;
   const noReview = args.includes('--no-review') || process.env.REVIEW === '0';
   if (args.includes('--no-review')) args.splice(args.indexOf('--no-review'), 1);
+  const noPlan = args.includes('--no-plan') || process.env.PLAN === '0';
+  if (args.includes('--no-plan')) args.splice(args.indexOf('--no-plan'), 1);
   const [title, outArg] = args;
   if (!title) {
-    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--style N|id] [--no-review]');
+    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--style N|id] [--no-review] [--no-plan]');
     process.exit(1);
   }
   // Checked before any AI call, so a typo in --style costs nothing.
@@ -357,20 +509,26 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const out = outArg || path.join('out', 'briefs', `${slugify(title)}.json`);
   const model = process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL;
-  generateBrief(title, { beats, language, genre, model })
-    .then(async (generated) => {
-      let script = generated;
-      if (!noReview) {
-        try {
-          const { reviewLoop, reviewReport } = await import('./review-script.mjs');
-          const result = await reviewLoop(script, { model, rounds: Number(process.env.REVIEW_ROUNDS || 2), lang: process.env.REVIEW_LANG || 'vi' });
-          script = result.script;
-          fs.mkdirSync(path.dirname(out), { recursive: true });
-          fs.writeFileSync(out.replace(/\.json$/, '') + '.review.md', reviewReport(result, { name: script.name }));
-          if (!result.pass) console.error(`[brief] the reviewer still has notes; see ${out.replace(/\.json$/, '')}.review.md`);
-        } catch (error) {
-          console.error(`[brief] review skipped: ${error.message}`);
-        }
+  const base = out.replace(/\.json$/, '');
+  const plan = noPlan || genre === 'habit' ? Promise.resolve(null) : planStory(title, { beats, language, genre, model })
+    .then((p) => {
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(`${base}.outline.md`, outlineReport(title, p));
+      console.error(`[brief] outline ${p.pick} of ${p.outlines.length} (${p.chosen.shape}): ${p.chosen.firstLine}`);
+      return p;
+    })
+    .catch((error) => { console.error(`[brief] outline step skipped: ${error.message}`); return null; });
+  plan.then(async (p) => {
+    if (noReview) return { script: await generateBrief(title, { beats, language, genre, model, outline: p?.chosen }) };
+    return writeStory(title, { plan: p, beats, language, genre, model, rounds: Number(process.env.REVIEW_ROUNDS || 2), reviewLang: process.env.REVIEW_LANG || 'vi', rethink: process.env.RETHINK !== '0' });
+  })
+    .then(async ({ script: written, result }) => {
+      let script = written;
+      if (result) {
+        const { reviewReport } = await import('./review-script.mjs');
+        fs.mkdirSync(path.dirname(out), { recursive: true });
+        fs.writeFileSync(`${base}.review.md`, reviewReport(result, { name: script.name }));
+        if (!result.pass) console.error(`[brief] the reviewer still has notes; see ${base}.review.md`);
       }
       if (pickedStyle) script = { ...script, pickedStyle };
       fs.mkdirSync(path.dirname(out), { recursive: true });

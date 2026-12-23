@@ -17,8 +17,8 @@ này. Đây là phần luôn áp dụng; phần còn lại nằm trong `docs/rul
 6. **File giao:** một mp4 không lời, không nhạc, chỉ ambience + foley + hard SFX, kèm `.srt`, kit, 3 thumbnail, dưới
    100 MB. Chủ repo tự thu giọng.
 7. **Không bao giờ đưa video lên git, không dựng lại video cũ khi chưa được bảo.** Đổi cấu hình là đổi cấu hình.
-8. **Mọi video mới phải qua hai cổng trước khi dựng** (`tools/brief-gate.mjs`, chủ repo 23/12): cốt truyện hay, mạch lạc
-   (`spine` + `link` trong brief) và hình đủ chi tiết. Trượt thì sửa, không hạ mức, không thêm vào danh sách brief cũ.
+8. **Mọi video mới phải qua hai cổng trước khi dựng** (`tools/brief-gate.mjs`, chủ repo 23/12): cốt truyện giữ người xem
+   (5 giây đầu có người và chuyện sắp hỏng, không lộ kết quả, `spine` + `link` + `ask` trong brief) và hình đủ chi tiết. Trượt thì sửa, không hạ mức, không thêm vào danh sách brief cũ.
 9. **Luật, cài đặt, quyết định mới thì lưu git ngay trong lượt:** luật chung một dòng ở đây, luật thể loại ở `docs/rules/`,
    cài đặt ở `opuscraft.config.json`.
 10. **API key chỉ đọc từ biến môi trường.** Không xin, không in, không ghi key vào chat, repo hay log.
@@ -37,6 +37,7 @@ này. Đây là phần luôn áp dụng; phần còn lại nằm trong `docs/rul
 | chủ đề mới, chưa biết chọn style nào | `docs/chon-style.md` (`npm run style:suggest -- "<chủ đề>"`) |
 | tiếng, `.srt`, kit, giao file | `docs/rules/giao-file.md` |
 | tiêu đề, thumbnail, đăng | `docs/rules/youtube.md` |
+| có số YouTube mới, hoặc sắp viết kịch bản | `docs/so-lieu-youtube.md` (`npm run stats -- report`) |
 | sửa code, GitHub Actions | `docs/rules/pipeline.md` |
 | lời chủ repo về cách làm việc | `docs/rules/lam-viec.md` |
 | chạy bằng DeepSeek, chọn model, chi phí | `docs/deepseek.md` |

@@ -14,7 +14,7 @@ const good = brief(
 test('rules file has the agreed numbers', () => {
   const rules = loadRetentionRules();
   assert.equal(rules.hook.maxSeconds, 3);
-  assert.deepEqual(rules.twist.at, [0.6, 0.75]);
+  assert.deepEqual(rules.twist.at, [0.45, 0.85]);
   assert.deepEqual(rules.captions.wordsPerLine, [2, 4]);
   assert.equal(rules.visual.maxSecondsWithoutChange, 5);
   assert.ok(promptRules(rules).length >= 8);
@@ -24,7 +24,7 @@ test('a brief that follows the rules has no issues', () => {
   assert.deepEqual(checkBriefRetention(good), []);
 });
 
-test('long hook, missing twist, early twist and an ending that does not loop are reported', () => {
+test('long hook, missing twist, and early twist are reported; an ending need not repeat the hook', () => {
   const longHook = structuredClone(good);
   longHook.beats[0].narration = words(14);
   assert.match(checkBriefRetention(longHook).join(' '), /hook's first sentence has 14 words/);
@@ -36,20 +36,20 @@ test('long hook, missing twist, early twist and an ending that does not loop are
   const early = structuredClone(good);
   early.beats[4].role = 'reveal';
   early.beats[1].role = 'twist';
-  assert.match(checkBriefRetention(early).join(' '), /move it to 60–75%/);
+  assert.match(checkBriefRetention(early).join(' '), /move it to 45–85%/);
 
   const flat = structuredClone(good);
   flat.beats[6].narration = words(12);
-  assert.match(checkBriefRetention(flat).join(' '), /loop back to the hook/);
+  assert.deepEqual(checkBriefRetention(flat), [], 'the last line brings something new instead of the hook again');
 });
 
 test('wordCount ignores extra spaces', () => {
   assert.equal(wordCount('  three  little   words '), 3);
 });
 
-test('Shorts lessons: loop ending, one fact per beat, big numbers get a comparison', () => {
+test('Shorts lessons: one fact per beat, big numbers get a comparison', () => {
   const rules = loadRetentionRules();
-  assert.equal(rules.ending.loop, true);
+  assert.equal(rules.ending.loop, false);
   assert.deepEqual(rules.length.seconds, [43, 65]);
   assert.equal(rules.kit.thumbnails, 3);
   assert.ok(keyWords('Six minutes turned the war.').has('minut'));
@@ -73,7 +73,7 @@ test('genres: history is the default, story briefs follow the story profile', ()
   assert.equal(genreOf({ genre: 'story' }), 'story');
   const history = rulesFor('history', rules);
   const story = rulesFor('story', rules);
-  assert.equal(history.ending.loop, true);
+  assert.equal(history.ending.loop, false);
   assert.equal(story.ending.loop, false);
   assert.deepEqual(history.length.seconds, [43, 65]);
   assert.deepEqual(story.length.seconds, [43, 180]);

@@ -1,0 +1,340 @@
+{
+ "name": "stairs-one-sentence-100-days",
+ "title": "5 Floors a Day. Can You Still Talk?",
+ "genre": "habit",
+ "style": "habit",
+ "kind": "curiosity",
+ "draft": "Kịch bản chữ, chưa dựng. Sự thật: stairs-one-sentence-100-days.facts.md",
+ "shape": "same-test",
+ "premise": "After five floors of stairs you cannot finish one sentence. After 100 days you can.",
+ "spine": {
+  "who": "the walker",
+  "wants": "to climb five floors and still say one sentence",
+  "against": "no air left at the top",
+  "stakes": "the lift is right there and wins if the walker gives up",
+  "turn": "the same muscle, less panic",
+  "change": "the sentence comes out in one go",
+  "question": "Can you talk after 5 floors?",
+  "answer": "I'm fine, even when the lift is broken"
+ },
+ "publish": {
+  "title": "5 Floors a Day. Can You Still Talk?",
+  "description": "One test, 100 days: climb five floors, then say one sentence. The CDC uses talking as a simple measure of effort: in vigorous activity you cannot say more than a few words without pausing for a breath. In a small study (24 inactive young adults, 2019), climbing three flights three times a day, three days a week, for six weeks gave a modest rise in fitness. The walker is a drawn character, not a study result, and this is not medical advice. Ask a doctor first if you have a health condition.",
+  "tags": [
+   "100 days",
+   "stairs",
+   "talk test",
+   "take the stairs",
+   "fitness",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "SAY ONE SENTENCE",
+    "at": 3
+   },
+   {
+    "text": "\"I'M FI...\"",
+    "at": 9
+   },
+   {
+    "text": "LIFT'S BROKEN",
+    "at": 21
+   }
+  ]
+ },
+ "series": {
+  "kind": "curiosity",
+  "era": "modern",
+  "subject": "stairs talk test",
+  "lang": "en"
+ },
+ "habit": {
+  "daily": "climb 5 floors of stairs",
+  "days": 100,
+  "session": 120,
+  "walker": "3d",
+  "sound": "clock",
+  "format": "checkpoints",
+  "accent": "blue",
+  "shots": [
+   {
+    "text": "TALK AFTER / 5 FLOORS?",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "day",
+    "day": 1,
+    "mood": "steady",
+    "cam": "tilt-up",
+    "zoom": 1.12,
+    "see": "The 3D walker on day 1 at the foot of a stairwell, looking up five floors, about to start."
+   },
+   {
+    "text": "STAIRS. / NO LIFT.",
+    "scene": "feet",
+    "gait": "climb",
+    "sky": "day",
+    "mood": "steady",
+    "cam": "pan-right",
+    "zoom": 1.12,
+    "see": "Close view of orange shoes on the first steps, past the closed lift doors."
+   },
+   {
+    "text": "DAY 1: / \"I'M...\"",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "day",
+    "tone": "pain",
+    "mood": "tired",
+    "walk": false,
+    "cam": "push",
+    "zoom": 1.2,
+    "test": true,
+    "see": "The 3D walker on the top landing, one hand on the rail, mouth open to speak. Bent over, hands on knees, the word stops."
+   },
+   {
+    "text": "\"I'M... / FI...\"",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "day",
+    "tone": "pain",
+    "mood": "tired",
+    "walk": false,
+    "cam": "dive",
+    "at": [
+     0.47,
+     0.5
+    ],
+    "zoom": 1.2,
+    "test": true,
+    "see": "The 3D walker on the top landing, one hand on the rail, mouth open to speak. Closer on the face: one finger up, asking for a second."
+   },
+   {
+    "text": "LEGS TAKE / THE AIR.",
+    "scene": "body3d",
+    "set": "muscle",
+    "state": 0.1,
+    "label": "THIGH MUSCLE · DAY 1",
+    "how": "THIGHS STRAIGHTEN THE KNEE",
+    "path": "slide",
+    "push": 0.2,
+    "tone": "mechanism",
+    "see": "Day-1 thigh muscle in dim light, fibres flickering and tiring as each step straightens the knee."
+   },
+   {
+    "text": "THE LIFT / IS OPEN.",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "day",
+    "tone": "pain",
+    "mood": "tired",
+    "walk": false,
+    "cam": "pull",
+    "zoom": 1.18,
+    "see": "The lift doors stand open and lit beside the stairs; the 3D walker looks at them, tired, not moving."
+   },
+   {
+    "text": "DAY 7",
+    "scene": "calendar",
+    "flash": true,
+    "day": 7,
+    "see": "Calendar card with day 7 crossed off, white flash on the cut."
+   },
+   {
+    "text": "BONES / FEEL IT.",
+    "scene": "body3d",
+    "set": "bone",
+    "state": 0.2,
+    "label": "SHIN BONE · DAY 7",
+    "how": "EACH STEP LOADS THE BONE",
+    "path": "crane",
+    "orbit": 24,
+    "push": 0.1,
+    "tone": "mechanism",
+    "see": "Inside the shin bone on day 7: a faint load signal climbs the struts with each step."
+   },
+   {
+    "text": "AGAIN: / \"I'M FI...\"",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "day",
+    "tone": "pain",
+    "mood": "tired",
+    "walk": false,
+    "cam": "push",
+    "zoom": 1.25,
+    "test": true,
+    "see": "The 3D walker on the top landing, one hand on the rail, mouth open to speak. Same landing, same rail, same finger up."
+   },
+   {
+    "text": "ONE LETTER / BETTER.",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "day",
+    "mood": "steady",
+    "walk": false,
+    "cam": "pull",
+    "zoom": 1.2,
+    "see": "The 3D walker laughs without air, sits down on the top step."
+   },
+   {
+    "text": "BONES / COUNT EVERY STEP.",
+    "scene": "body3d",
+    "set": "bone",
+    "state": 0.3,
+    "label": "SHIN BONE · DAY 7",
+    "how": "EACH STEP LOADS THE BONE",
+    "path": "spiral",
+    "orbit": 40,
+    "push": 0.3,
+    "tone": "mechanism",
+    "see": "Inside the shin bone: the load signal climbs brighter with each step."
+   },
+   {
+    "text": "DAY 30",
+    "scene": "calendar",
+    "flash": true,
+    "day": 30,
+    "see": "Calendar card with day 30 crossed off, a full month of crosses."
+   },
+   {
+    "text": "LEGS / LEARN THE CLIMB.",
+    "scene": "body3d",
+    "set": "muscle",
+    "state": 0.3,
+    "label": "THIGH MUSCLE · DAY 30",
+    "how": "THIGHS STRAIGHTEN THE KNEE",
+    "path": "spiral",
+    "orbit": 40,
+    "push": 0.3,
+    "tone": "mechanism",
+    "see": "Thigh muscle at day 30: signals run further along the fibres and tire later."
+   },
+   {
+    "text": "\"I'M FINE... / WAIT.\"",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "day",
+    "tone": "pain",
+    "mood": "tired",
+    "walk": false,
+    "cam": "push",
+    "zoom": 1.3,
+    "test": true,
+    "see": "The 3D walker on the top landing, one hand on the rail, mouth open to speak. The sentence comes out, then the breath is gone."
+   },
+   {
+    "text": "DAY 60",
+    "scene": "calendar",
+    "flash": true,
+    "day": 60,
+    "see": "Calendar card with day 60 crossed off."
+   },
+   {
+    "text": "SAME MUSCLE. / LESS PANIC.",
+    "scene": "body3d",
+    "set": "muscle",
+    "state": 0.8,
+    "label": "THIGH MUSCLE · DAY 60",
+    "how": "6 WEEKS OF STAIRS: FITTER",
+    "path": "orbit",
+    "orbit": 32,
+    "push": 0.1,
+    "tone": "mechanism",
+    "change": [
+     "muscle-endurance"
+    ],
+    "see": "Thigh muscle at day 60: signals run the whole fibre in step, same size as day 1."
+   },
+   {
+    "text": "DAY 100",
+    "scene": "calendar",
+    "flash": true,
+    "day": 100,
+    "see": "Calendar card with day 100 crossed off, every square red."
+   },
+   {
+    "text": "5 FLOORS. / LISTEN.",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "dusk",
+    "mood": "strong",
+    "cam": "push",
+    "zoom": 1.15,
+    "see": "The 3D walker comes up the last steps upright, eyes on us, breath held for the sentence."
+   },
+   {
+    "text": "5,000 STEPS / LATER.",
+    "scene": "feet",
+    "gait": "climb",
+    "sky": "dusk",
+    "mood": "strong",
+    "cam": "pan-right",
+    "zoom": 1.12,
+    "hud": {
+     "total": [
+      0,
+      5000
+     ],
+     "unit": "STEPS"
+    },
+    "see": "Orange shoes on the last flight, the clock turns into the running total."
+   },
+   {
+    "text": "BONE: / READY.",
+    "scene": "body3d",
+    "set": "bone",
+    "state": 1,
+    "label": "SHIN BONE · DAY 100",
+    "how": "EACH STEP LOADS THE BONE",
+    "path": "top",
+    "orbit": 20,
+    "push": 0.12,
+    "through": true,
+    "tone": "mechanism",
+    "change": [
+     "bone-loading"
+    ],
+    "see": "Shin bone on day 100: a bright load signal runs up the struts on every step."
+   },
+   {
+    "text": "DAY 1. / DAY 100.",
+    "scene": "split",
+    "gait": "climb",
+    "sky": "day",
+    "change": [
+     "posture",
+     "breathing"
+    ],
+    "cam": "pull",
+    "tone": "mechanism",
+    "see": "Split: the day-1 walker bent over the rail, the day-100 walker standing straight on the same landing."
+   },
+   {
+    "text": "\"I'M FINE.\"",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "dusk",
+    "tone": "reward",
+    "mood": "strong",
+    "walk": false,
+    "cam": "push",
+    "zoom": 1.3,
+    "test": true,
+    "see": "The 3D walker on the top landing, one hand on the rail, mouth open to speak. Standing straight, the sentence comes out in one go."
+   },
+   {
+    "text": "LIFT'S BROKEN. / STILL FINE.",
+    "scene": "street",
+    "gait": "climb",
+    "sky": "dusk",
+    "tone": "reward",
+    "mood": "strong",
+    "cam": "pull",
+    "zoom": 1.12,
+    "beats": 3,
+    "see": "The lift doors with an out of order sign; the 3D walker shrugs, turns and goes back to the stairs."
+   }
+  ]
+ }
+}

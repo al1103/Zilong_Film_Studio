@@ -4,6 +4,8 @@
 // retention rules (docs/retention-rules.md), points at the exact beat and field
 // that loses the viewer, and (with --fix) has the writer rewrite only those
 // spots. The loop runs until the review passes or the rounds run out.
+// Before it, a cold read: another call that gets only what is said and shown in the first
+// twelve seconds, no title and no plan, and says whether it would have stayed.
 //
 //   node tools/review-script.mjs brief.json                    review only, prints the feedback
 //   node tools/review-script.mjs brief.json --fix out.json     review, fix the named spots, review again
@@ -22,7 +24,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLAUDE_MODEL, makeClient as llmClient } from './llm.mjs';
 import { loadQualityConfig } from './quality-config.mjs';
-import { checkBriefRetention, checkOpening, checkVisual, coherenceProblems, genreOf, loadRetentionRules, promptRules, wordCount } from './retention-rules.mjs';
+import { checkBriefRetention, checkOpening, checkVisual, coherenceProblems, genreOf, loadRetentionRules, promptRules } from './retention-rules.mjs';
+import { beatSeconds, timeline } from './story-timeline.mjs';
+import { learned } from './youtube-stats.mjs';
 
 export const DEFAULT_MODEL = CLAUDE_MODEL;
 export const AREAS = ['idea', 'hook', 'opening', 'escalation', 'twist', 'ending', 'clarity', 'coherence'];
@@ -30,15 +34,24 @@ export const TEXT_FIELDS = ['narration', 'title', 'hook', 'premise', 'publishTit
 const FIELDS = [...TEXT_FIELDS, 'events'];
 
 const AREA_TEXT = {
-  idea: 'the topic and the angle: a stranger in the feed would stop for this idea, and this take is not the same video other channels already made on it (a new angle, a format brought over from another niche for the first time, or the fact most versions skip); a copy of a viral script scores 0',
-  hook: 'the first sentence: a paradox, question or flat rule in at most 10 words that makes a scroller stop',
-  opening: 'frame 0 and the first second: the hook card text (comic.hook), what the first beat shows at once, nothing to wait for',
-  escalation: 'each beat raises the stakes over the last; no beat repeats or stalls; one fact per beat',
-  twist: 'one real reversal at the right point that changes what the viewer thought',
-  ending: 'the payoff lands in a short line that loops back to the hook (or, for a story, recasts the opening)',
+  idea: 'a stranger in the feed cares about this person and this question, and this take is not the same video other channels already made; a copy of a viral script scores 0',
+  hook: 'the first line opens one question the viewer needs answered, in at most 10 words, and keeps the answer back. A first line that tells the result, the record or the twist scores 4 or less, however striking the fact is',
+  opening: 'second 0 to 12: by second 5 a person is on screen, we know what they are trying to do and that it is about to go wrong; from 5 to 12 it gets worse for them. A sentence that only gives the date, the place or a definition there, or a picture that is only a map, scores 4 or less',
+  escalation: 'after every beat the viewer waits for something specific, and it is worse than what they waited for before; no beat could be skipped without loss',
+  twist: 'one real reversal that overturns what the viewer was led to believe, not hinted at earlier',
+  ending: 'the question is answered and the last line adds a new, concrete, true detail; an ending that repeats the first line or sums up scores 5 or less',
   clarity: 'short plain spoken sentences a viewer gets on one hearing; numbers made tangible; no jargon',
   coherence: 'one story told in order: the same person or thing wants the same thing from start to end, every beat happens because of (so) or against (but) the one before, nobody and nothing important appears from nowhere, and the question the hook opens gets a real answer at the end; read the beats aloud joined with "so" or "but", and if only "and then" fits anywhere, score under 8',
 };
+
+// What low scores mean the story itself is wrong: new lines on the same plan will not help (title-to-brief starts over).
+export const STORY_AREAS = ['idea', 'hook', 'opening', 'escalation', 'ending', 'coherence'];
+
+// A script this reviewer's own rules once passed with 9s, and how it did with real viewers.
+const CALIBRATION = [
+  'Calibrate on a real case. This opening was once scored hook 9, opening 9: "The shortest war in history lasted thirty eight minutes. One side had five hundred killed or wounded. The other, one wounded sailor." then "August 1896. Zanzibar, an island off East Africa, under British protection." over a map. When it was published, most viewers left, and fastest from second 4 to 12: the ending was told at once, then came background, and nobody to follow. That is a hook of 3 and an opening of 3.',
+  'Do not reward a line for being clever, a fact for being surprising or a rule for being followed. The only question is whether someone who does not care yet keeps watching. An average script is a 5; 8 means you would bet on it.',
+];
 
 const textOf = (value) => (typeof value === 'string' ? value : value?.text) || '';
 
@@ -52,8 +65,18 @@ export function reviewSchema() {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['verdict', 'scores', 'dropOff', 'weakLink', 'fixes'],
+    required: ['waits', 'guessed', 'scores', 'dropOff', 'weakLink', 'fixes', 'verdict'],
     properties: {
+      waits: {
+        type: 'array',
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['beat', 'waitingFor', 'stays'],
+          properties: { beat: { type: 'integer' }, waitingFor: { type: 'string' }, stays: { type: 'boolean' } },
+        },
+      },
+      guessed: { type: 'boolean' },
       verdict: { type: 'string', enum: ['pass', 'revise'] },
       scores: { type: 'object', additionalProperties: false, required: AREAS, properties: scores },
       dropOff: {
@@ -111,12 +134,21 @@ export function patchSchema() {
   };
 }
 
+// Where a comic beat happens, in words: a reader of event names cannot tell a map from a room.
+function stageOf(script, beat) {
+  const panels = script.comic?.panels;
+  if (!panels?.length) return '';
+  let p = panels.find((x) => x.id === beat.camera?.panel) || panels[0];
+  if (p.copyOf) p = { ...panels.find((x) => x.id === p.copyOf), ...p };
+  if (p.kind !== 'scene') return `a ${p.kind === 'page' ? 'comic page' : 'map'}`;
+  return `a drawn scene (${[p.place || p.id, ...new Set((p.props || []).map((x) => x.kind))].join(', ')})`;
+}
+
 // The brief as the reviewer sees it: numbered beats, what is said and what is shown.
 export function scriptForReview(script) {
-  const wpm = 185;
   let at = 0;
   const beats = (script.beats || []).map((beat, i) => {
-    const seconds = Number(beat.narrationSeconds) || Math.max(2, (wordCount(beat.narration) / wpm) * 60 + 0.8);
+    const seconds = beatSeconds(beat);
     const line = {
       beat: i + 1,
       startsAt: Math.round(at * 10) / 10,
@@ -126,6 +158,7 @@ export function scriptForReview(script) {
       ...(beat.link ? { follows: `${beat.link.how}: ${beat.link.why}` } : {}),
       title: beat.title,
       narration: beat.narration,
+      ...(stageOf(script, beat) ? { on: stageOf(script, beat) } : {}),
       shows: (beat.events || []).map((e) => `${e.do}${e.text ? ` "${e.text}"` : ''}${e.side ? ` side ${e.side}` : ''}${e.act ? ` ${e.act}` : ''} @${e.at ?? 0}s`)
         .concat(beat.visualContext ? [`${beat.visualContext.composition}; ${beat.visualContext.action}`] : []),
     };
@@ -143,7 +176,50 @@ export function scriptForReview(script) {
   };
 }
 
-export function buildReviewPrompt(script, { allRules = loadRetentionRules(), checks = pipelineChecks(script, allRules), lang = 'vi', min = 8 } = {}) {
+// ------------------------------------------------------------- the cold read
+// What a stranger has heard and seen by a given second: no title, no plan, nothing that explains.
+export function openingWindows(script, edges = [0, 5, 12]) {
+  const beats = script.habit?.shots ? script.habit.shots.map((x) => x.see || x.scene || '') : scriptForReview(script).beats.map((b) => [b.on, ...b.shows].filter(Boolean).join(' | '));
+  const rows = timeline(script).map((r) => ({ at: r.at, says: `${r.onScreen ? '[on screen] ' : ''}${r.says}`, shows: r.first ? beats[r.beat] || '' : '' }));
+  const card = textOf(script.comic?.hook) || script.hookCard;
+  return edges.slice(1).map((to, k) => {
+    const seen = rows.filter((r) => r.at >= edges[k] && r.at < to).map((r) => `- ${r.at.toFixed(1)}s "${r.says}"${r.shows ? ` (picture: ${r.shows})` : ''}`);
+    if (!k && card) seen.unshift(`- 0.0s [big text on screen] "${card}"`);
+    return seen.join('\n');
+  });
+}
+
+export function coldSchema() {
+  const text = { type: 'string' };
+  return {
+    type: 'object',
+    additionalProperties: false,
+    required: ['who', 'trouble', 'stay5', 'why5', 'stay12', 'why12', 'ending'],
+    properties: { who: text, trouble: text, stay5: { type: 'boolean' }, why5: text, stay12: { type: 'boolean' }, why12: text, ending: text },
+  };
+}
+
+export function buildColdPrompt(script, { lang = 'vi' } = {}) {
+  const [five, twelve] = openingWindows(script);
+  return [
+    'You are scrolling a phone feed. You have swiped away forty videos and the next one is one thumb movement away. You know nothing about this one: no title, no description.',
+    '',
+    'Seconds 0 to 5:',
+    five || '- (nothing is said or shown)',
+    '',
+    'Answer from these seconds alone: who (the person you are following, "nobody" if there is none), trouble (what is about to go wrong for them, "nothing" if you cannot tell), stay5 (do you keep watching?) and why5 (one short reason).',
+    '',
+    'Seconds 5 to 12:',
+    twelve || '- (nothing is said or shown)',
+    '',
+    'Now stay12 (still watching?), why12 (one short reason) and ending (how you think it ends, in one sentence).',
+    '',
+    'Most videos get swiped, so say true only when you need to know what happens next. Knowing already how it ends, being told where and when, or having nobody to follow are reasons to swipe.',
+    `Write the reasons in ${lang === 'en' ? 'English' : 'Vietnamese'}.`,
+  ].join('\n');
+}
+
+export function buildReviewPrompt(script, { allRules = loadRetentionRules(), checks = pipelineChecks(script, allRules), lang = 'vi', min = 8, cold = null, real = learned({ genre: genreOf(script) }) } = {}) {
   const genre = genreOf(script);
   const feedback = lang === 'en' ? 'English' : 'Vietnamese';
   return [
@@ -157,6 +233,20 @@ export function buildReviewPrompt(script, { allRules = loadRetentionRules(), che
     checks.length
       ? `The pipeline's own checks already flag these; each one needs a fix too:\n${checks.map((c) => `- ${c}`).join('\n')}`
       : 'The pipeline\'s own checks pass.',
+    '',
+    ...(cold ? [
+      'A stranger has already read the first twelve seconds with no title and no plan. Take this as evidence, not as an opinion to argue with:',
+      `- Followed: ${cold.who}. Trouble: ${cold.trouble}.`,
+      `- At 5 s ${cold.stay5 ? 'stayed' : 'SWIPED'}: ${cold.why5}`,
+      `- At 12 s ${cold.stay12 ? 'stayed' : 'SWIPED'}: ${cold.why12}`,
+      `- Guessed ending: ${cold.ending}`,
+      '',
+    ] : []),
+    'waits: go through the beats in order. For each, waitingFor is the one specific thing the viewer still wants to know when the beat ends ("nothing" if there is none), and stays is false when you would swipe during it.',
+    `guessed: true when ${cold ? 'the stranger\'s guess above is' : 'the ending you would guess from the first twelve seconds is'} already the real ending or the twist.`,
+    '',
+    ...CALIBRATION,
+    ...real,
     '',
     `Score each area from 0 to 10 (${min} or more passes):`,
     ...AREAS.map((area) => `- ${area}: ${AREA_TEXT[area]}`),
@@ -186,7 +276,7 @@ export function buildRevisePrompt(script, review) {
     'Apply these retention fixes to the script, and change nothing else.',
     '',
     'Return one patch per spot you change: beat (1-based, 0 for the whole video), field, index (0 unless the field is thumbnail) and value (the full new text for that field).',
-    'Rules: keep every fact, number and name exactly as the script states them; keep the script\'s language; keep the beat\'s role (the hook stays the hook, the twist stays the twist); a hook card is 2 to 5 words; a beat title is at most 6 words; narration stays short plain spoken sentences of about the same length (within 20%) so the picture still fits.',
+    'Rules: keep every fact, number and name exactly as the script states them; keep the script\'s language; keep the beat\'s role (the hook stays the hook, the twist stays the twist); a hook card is 2 to 5 words; a beat title is at most 6 words; narration stays short plain spoken sentences, the same length or shorter (never more than 10% longer) so the picture still fits; do not end the video on the words it opened with.',
     '',
     'The fixes (from the reviewer):',
     ...fixes.map((fix) => `- beat ${fix.beat}, ${fix.field}${fix.field === 'thumbnail' ? ` ${fix.index}` : ''}: ${fix.problem} Suggested: ${fix.fix}`),
@@ -253,23 +343,38 @@ async function ask(client, model, schema, system, prompt) {
   return JSON.parse(responseText(message));
 }
 
-const REVIEWER = 'You are the retention editor for a channel of short history and story videos. You review scripts before they are animated and point at the exact line that loses the viewer. You are strict and concrete, and you never change facts.';
+const STRANGER = 'You are an ordinary viewer scrolling short videos on a phone. You are honest and impatient, and you do not help the video.';
+const REVIEWER = 'You are the retention editor for a channel of short history and story videos. You review scripts before they are animated and point at the exact line that loses the viewer. You are strict and concrete, you judge as a viewer and not as a writer, and you never change facts.';
 const WRITER = 'You revise short-video scripts. You change only the spots you are given and keep every fact.';
 
 const makeClient = (client) => client || llmClient({ task: 'review-script', cache: true });
 
+// The first twelve seconds, read by someone who knows nothing. A call of its own: a model that has seen the plan
+// cannot un-know it, and then every opening looks clear.
+export async function coldRead(script, { client, model = DEFAULT_MODEL, lang = 'vi' } = {}) {
+  const raw = await ask(await makeClient(client), model, coldSchema(), STRANGER, buildColdPrompt(script, { lang }));
+  return typeof raw?.stay5 === 'boolean' ? raw : null;
+}
+
 // One review. The verdict is decided here, not by the model alone: every score
-// at the pass mark and no pipeline check left.
-export async function reviewScript(script, { client, model = DEFAULT_MODEL, lang = 'vi', allRules = loadRetentionRules(), min = loadQualityConfig().qa.minScore } = {}) {
+// at the pass mark, no pipeline check left, and the stranger still watching at 5 and 12 seconds.
+export async function reviewScript(script, { client, model = DEFAULT_MODEL, lang = 'vi', allRules = loadRetentionRules(), min = loadQualityConfig().qa.minScore, cold: useCold = true } = {}) {
   client = await makeClient(client);
   const checks = pipelineChecks(script, allRules);
-  const raw = await ask(client, model, reviewSchema(), REVIEWER, buildReviewPrompt(script, { allRules, checks, lang, min }));
+  const cold = useCold ? await coldRead(script, { client, model, lang }) : null;
+  const raw = await ask(client, model, reviewSchema(), REVIEWER, buildReviewPrompt(script, { allRules, checks, lang, min, cold }));
   const scores = Object.fromEntries(AREAS.map((area) => [area, Math.max(0, Math.min(10, Math.round(Number(raw.scores?.[area]) || 0)))]));
   const fixes = (raw.fixes || []).filter((fix) => FIELDS.includes(fix.field)).slice(0, 8);
   const low = AREAS.filter((area) => scores[area] < min);
-  const pass = low.length === 0 && checks.length === 0;
-  return { pass, scores, low, dropOff: raw.dropOff || null, weakLink: raw.weakLink || null, fixes, checks };
+  const leaves = (raw.waits || []).filter((w) => w.stays === false);
+  const swiped = Boolean(cold && !(cold.stay5 && cold.stay12));
+  const guessed = raw.guessed === true;
+  const pass = low.length === 0 && checks.length === 0 && !swiped && !guessed;
+  return { pass, scores, low, cold, swiped, guessed, leaves, dropOff: raw.dropOff || null, weakLink: raw.weakLink || null, fixes, checks };
 }
+
+// True when the plan is the problem, not the wording.
+export const needsNewStory = (review) => !review.pass && (review.swiped || review.guessed || review.low.some((area) => STORY_AREAS.includes(area)));
 
 export async function reviseScript(script, review, { client, model = DEFAULT_MODEL } = {}) {
   client = await makeClient(client);
@@ -280,14 +385,14 @@ export async function reviseScript(script, review, { client, model = DEFAULT_MOD
 
 // Review, fix the named spots, review again, until it passes or `rounds` fixes were tried.
 // A fix that breaks the pipeline's own checks is thrown away.
-export async function reviewLoop(script, { client, model = DEFAULT_MODEL, rounds = 2, lang = 'vi', fix = true, log = console.error, allRules = loadRetentionRules() } = {}) {
+export async function reviewLoop(script, { client, model = DEFAULT_MODEL, rounds = 2, lang = 'vi', fix = true, cold = true, log = console.error, allRules = loadRetentionRules() } = {}) {
   client = await makeClient(client);
   const reviews = [];
   let current = script;
   for (let round = 0; ; round += 1) {
-    const review = await reviewScript(current, { client, model, lang, allRules });
+    const review = await reviewScript(current, { client, model, lang, allRules, cold });
     reviews.push(review);
-    log(`[review] round ${round + 1}: ${review.pass ? 'pass' : 'revise'} (${AREAS.map((a) => `${a} ${review.scores[a]}`).join(', ')})`);
+    log(`[review] round ${round + 1}: ${review.pass ? 'pass' : 'revise'} (${AREAS.map((a) => `${a} ${review.scores[a]}`).join(', ')}${review.swiped ? '; the cold read swiped away' : ''}${review.guessed ? '; the ending can be guessed' : ''})`);
     if (review.pass || !fix || round >= rounds) break;
     const before = pipelineChecks(current, allRules).length;
     const revised = await reviseScript(current, review, { client, model });
@@ -310,6 +415,11 @@ export function reviewReport(result, { name = '' } = {}) {
   result.reviews.forEach((review, i) => {
     lines.push(`## Lượt ${i + 1}: ${review.pass ? 'đạt' : 'cần sửa'}`, '');
     lines.push(AREAS.map((area) => `${area} ${review.scores[area]}/10`).join(' · '), '');
+    if (review.cold) {
+      const c = review.cold;
+      lines.push(`Người lạ chỉ xem 12 giây đầu: theo dõi ${c.who}; rắc rối: ${c.trouble}.`, `- Giây 5: ${c.stay5 ? 'ở lại' : 'LƯỚT ĐI'}. ${c.why5}`, `- Giây 12: ${c.stay12 ? 'ở lại' : 'LƯỚT ĐI'}. ${c.why12}`, `- Đoán kết: ${c.ending}${review.guessed ? ' (đoán trúng: hook lộ quá nhiều)' : ''}`, '');
+    }
+    if (review.leaves?.length) lines.push(`Chỗ muốn lướt: ${review.leaves.map((w) => `beat ${w.beat} (đang chờ: ${w.waitingFor})`).join('; ')}.`, '');
     if (review.dropOff?.beat) lines.push(`Người xem dễ bỏ đi nhất ở beat ${review.dropOff.beat}: ${review.dropOff.why}`, '');
     if (review.weakLink?.beat) lines.push(`Chỗ nối yếu nhất trong truyện là beat ${review.weakLink.beat}: ${review.weakLink.why}`, '');
     for (const check of review.checks) lines.push(`- Kiểm tra tự động: ${check}`);

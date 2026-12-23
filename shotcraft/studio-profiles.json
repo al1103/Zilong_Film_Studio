@@ -18,7 +18,7 @@
   "gates": {
     "A0": ["Mọi số, năm, nơi, tên người sẽ lên phim có nguồn trong .facts.md (kể cả số tự tính)", "Chỗ nguồn vênh nhau ghi rõ số đã chọn và lý do; chỗ là truyền thuyết hoặc còn tranh cãi ghi rõ", "Có danh sách điều phim không được nói", "Lịch sử: trang phục, người, nơi có nguồn để flatcast.py --check qua sau này", "Dòng 'khác ở đâu' so với video gần nhất cùng kênh"],
     "A1": ["Số đo lấy từ file thật hoặc từ hồ sơ đã đo trong retention-rules.json và docs/references/, không ước lượng miệng", "Bản đồ nhịp theo chương hoặc theo beat", "Hai danh sách: được học (khuôn) và không được chép (lời, nhân vật, tên riêng, nhạc)", "Thể loại mới: ít nhất 3 video mẫu và một hồ sơ mới trong shotcraft/studio-profiles.json"],
-    "A2": ["Brief theo đúng thể loại (genre) và qua luật máy của thể loại", "Mọi số chỉ lấy từ .facts.md", "Hook ≤ 10 từ trong 3 giây đầu, twist đúng khoảng, câu kết quay về từ của hook", "Không trùng lời ≥ 8 từ với loạt (series-check) và không chép kịch bản kênh mẫu", "Mỗi câu gắn với một khung vẽ được", "Mạch truyện: brief có spine và link, node tools/brief-gate.mjs <brief> đạt; đọc nối các nhịp bằng \"vì thế\" hoặc \"nhưng\" vẫn xuôi"],
+    "A2": ["Brief theo đúng thể loại (genre) và qua luật máy của thể loại", "Mọi số chỉ lấy từ .facts.md", "Hook ≤ 10 từ trong 3 giây đầu, hook không lộ kết quả, twist đúng khoảng, câu kết là chi tiết mới", "Không trùng lời ≥ 8 từ với loạt (series-check) và không chép kịch bản kênh mẫu", "Mỗi câu gắn với một khung vẽ được", "Mạch truyện: brief có spine và link, node tools/brief-gate.mjs <brief> đạt; đọc nối các nhịp bằng \"vì thế\" hoặc \"nhưng\" vẫn xuôi"],
     "A3": ["Mỗi nhân vật một màu và một dấu hiệu cố định, nhận ra ở cỡ feed", "Lịch sử: outfit hoặc figure đúng người đúng thời, có nguồn; không vẽ mặt người thật, cờ, biểu tượng chính trị", "Cần ảnh mới thì có prompt cho chủ repo, chưa render bằng hình thay thế"],
     "A4": ["Mỗi chương hoặc mỗi phần một bảng màu và một tương phản tỉ lệ rõ", "Tắt tiếng, chỉ nhìn bối cảnh vẫn biết đang ở đâu, thời nào", "Lịch sử: bản đồ ≤ 40% (checkStage)"],
     "A5": ["Mỗi shot có thời điểm, cỡ cảnh, vị trí nhân vật, HUD, chữ, tiếng động và dòng see", "Đọc bảng shot không lời vẫn hiểu truyện, và shot nào cũng phục vụ spine", "Không quãng nào quá 3 giây không có thứ mới; khung 0 sáng, đầy hình, hook chữ to", "Luật máy về hình và mở đầu qua (checkVisual, checkOpening, checkLook khi có)"],
@@ -38,7 +38,7 @@
       "length": "43–65 s (retention-rules.json), hiểu được trong lần xem đầu",
       "rhythm": "cắt 2–4 s, bản đồ ≤ 40%, nghịch lý thấy được trên bản đồ, nguyên nhân trước kết quả",
       "voice": "bản không lời + .srt, chủ repo tự thu giọng tiếng Anh; giọng máy ~185 từ/phút chỉ để căn nhịp",
-      "structure": "hook ≤ 10 từ, 4–6 nhịp leo thang, twist 60–75%, câu kết ≤ 12 từ quay về hook",
+      "structure": "hook ≤ 10 từ, 4–6 nhịp leo thang, twist 45–85%, câu kết ≤ 12 từ là chi tiết mới",
       "packaging": "kit.py: .kit.md + 3 thumbnail chữ to, không clickbait",
       "pipeline": "bash make-comic.sh <brief.json>",
       "rules": ["docs/rules/lich-su.md"],

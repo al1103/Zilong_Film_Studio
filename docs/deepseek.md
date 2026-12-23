@@ -37,6 +37,8 @@ Claude giữ nguyên. Số liệu về model lấy từ tài liệu chính thứ
 - Có thông tin đăng nhập Claude (biến môi trường hoặc `ant auth login`) thì vẫn dùng Claude, kể cả khi có thêm key DeepSeek.
 - Chỉ có `DEEPSEEK_API_KEY`, hoặc đang ở trong `claude-deepseek.sh`, thì dùng DeepSeek.
 - Ép một lần: `OPUSCRAFT_PROVIDER=deepseek` hoặc `claude`. Ép luôn: `llm.provider` trong `opuscraft.config.json`.
+- Một tiêu đề gọi AI khoảng 4 đến 20 lần (dàn ý, viết, đọc lạnh, chấm, sửa; nhiều nhất khi phải viết dàn ý thứ hai). Muốn rẻ hơn:
+  `PLAN=0`, `RETHINK=0`, `REVIEW_ROUNDS=1`.
 - `node tools/llm.mjs usage` cho biết đã tốn bao nhiêu token và bao nhiêu lần lấy lại kết quả cũ.
 
 ## Chọn model nào

@@ -40,7 +40,7 @@ async function fakeDeepSeek(replies) {
   return { seen, baseUrl, client: (extra) => deepseekClient({ key: 'sk-test', config: { ...config.deepseek, baseUrl }, wait: async () => {}, ...extra }), close: () => new Promise((r) => { server.close(r); }) };
 }
 
-const review = { verdict: 'pass', scores: Object.fromEntries(AREAS.map((a) => [a, 9])), dropOff: { beat: 1, why: 'ổn' }, weakLink: { beat: 2, why: 'ổn' }, fixes: [] };
+const review = { waits: [], guessed: false, verdict: 'pass', scores: Object.fromEntries(AREAS.map((a) => [a, 9])), dropOff: { beat: 1, why: 'ổn' }, weakLink: { beat: 2, why: 'ổn' }, fixes: [] };
 
 test('Claude stays the default; DeepSeek needs its key or an explicit choice', () => {
   assert.equal(choose({}).provider, 'claude');
@@ -83,10 +83,11 @@ test('a request with pictures goes to the vision model even when v4-pro is chose
   assert.equal(toDeepSeek({ ...body, model: CLAUDE_MODEL, messages: [{ role: 'user', content: 'x' }] }, config.deepseek).model, 'deepseek-flash', 'a Claude model name is never sent to DeepSeek');
 });
 
+const cold = { who: 'Hannibal', trouble: 'outnumbered', stay5: true, why5: 'x', stay12: true, why12: 'x', ending: 'he loses' };
 test('review-script runs on DeepSeek: JSON mode, schema in the prompt, key only in the header', async () => {
   const ds = await fakeDeepSeek([{ json: review }]);
   try {
-    const result = await reviewScript(cannae, { client: ds.client() });
+    const result = await reviewScript(cannae, { client: ds.client(), cold: false });
     assert.equal(result.pass, true);
     const [{ url, auth, body }] = ds.seen;
     assert.equal(url, '/chat/completions');
@@ -101,7 +102,7 @@ test('review-script runs on DeepSeek: JSON mode, schema in the prompt, key only 
 test('a reply that breaks the schema is sent back with the exact errors, then accepted', async () => {
   const ds = await fakeDeepSeek([{ json: { ...review, verdict: 'maybe' } }, { json: '   ' }, { json: review }]);
   try {
-    assert.equal((await reviewScript(cannae, { client: ds.client() })).pass, true);
+    assert.equal((await reviewScript(cannae, { client: ds.client(), cold: false })).pass, true);
     assert.equal(ds.seen.length, 3);
     assert.match(ds.seen[1].body.messages.at(-1).content, /\$\.verdict must be one of pass, revise/);
     assert.equal(ds.seen[2].body.messages.at(-1).role, 'user', 'a blank reply is simply asked again');
@@ -111,16 +112,16 @@ test('a reply that breaks the schema is sent back with the exact errors, then ac
 
 test('gives up with the reason after the repairs; a gate never passes on bad JSON', async () => {
   const ds = await fakeDeepSeek([{ json: '{"a":' }, { json: '{"a":' }, { json: '{"a":' }]);
-  try { await assert.rejects(reviewScript(cannae, { client: ds.client() }), /did not return JSON that fits after 3 tries/); } finally { await ds.close(); }
+  try { await assert.rejects(reviewScript(cannae, { client: ds.client(), cold: false }), /did not return JSON that fits after 3 tries/); } finally { await ds.close(); }
 });
 
 test('busy servers are retried; a bad key or an empty balance is not, and the key never shows', async () => {
   const busy = await fakeDeepSeek([{ status: 503 }, { status: 429 }, { json: review, finish: 'insufficient_system_resource' }, { json: review }]);
-  try { assert.equal((await reviewScript(cannae, { client: busy.client() })).pass, true); assert.equal(busy.seen.length, 4); } finally { await busy.close(); }
+  try { assert.equal((await reviewScript(cannae, { client: busy.client(), cold: false })).pass, true); assert.equal(busy.seen.length, 4); } finally { await busy.close(); }
   for (const [status, why] of [[401, /DEEPSEEK_API_KEY/], [402, /balance/]]) {
     const ds = await fakeDeepSeek([{ status, text: 'bad key sk-test' }]);
     try {
-      await assert.rejects(reviewScript(cannae, { client: ds.client() }), (e) => { assert.match(e.message, why); assert.ok(!e.message.includes('sk-test')); return true; });
+      await assert.rejects(reviewScript(cannae, { client: ds.client(), cold: false }), (e) => { assert.match(e.message, why); assert.ok(!e.message.includes('sk-test')); return true; });
       assert.equal(ds.seen.length, 1);
     } finally { await ds.close(); }
   }
@@ -129,8 +130,8 @@ test('busy servers are retried; a bad key or an empty balance is not, and the ke
 test('a filtered or cut-off reply is an error, not a score', async () => {
   const ds = await fakeDeepSeek([{ json: '', finish: 'content_filter' }, { json: '{"verdict"', finish: 'length' }]);
   try {
-    await assert.rejects(reviewScript(cannae, { client: ds.client() }), /declined.*content filter/s);
-    await assert.rejects(reviewScript(cannae, { client: ds.client() }), /token limit/);
+    await assert.rejects(reviewScript(cannae, { client: ds.client(), cold: false }), /declined.*content filter/s);
+    await assert.rejects(reviewScript(cannae, { client: ds.client(), cold: false }), /token limit/);
   } finally { await ds.close(); }
 });
 
@@ -187,7 +188,7 @@ test('an identical review is answered from disk; a changed one, or a failed one,
 
 test('the whole command runs on DeepSeek with only DEEPSEEK_API_KEY set, and the second run is free', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'llm-cli-'));
-  const ds = await fakeDeepSeek([{ json: review }]);
+  const ds = await fakeDeepSeek([{ json: cold }, { json: review }]);
   try {
     const cfg = JSON.parse(fs.readFileSync(path.join(root, 'opuscraft.config.json'), 'utf8'));
     cfg.llm.deepseek.baseUrl = ds.baseUrl;
@@ -204,7 +205,7 @@ test('the whole command runs on DeepSeek with only DEEPSEEK_API_KEY set, and the
     assert.match(first.err, /review-script: DeepSeek/);
     const second = await run();
     assert.equal(second.code, 0, second.err);
-    assert.equal(ds.seen.length, 1, 'the second review came from disk');
+    assert.equal(ds.seen.length, 2, 'the cold read and the review came from disk the second time');
     const files = fs.readdirSync(path.join(dir, 'cache')).map((f) => fs.readFileSync(path.join(dir, 'cache', f), 'utf8')).join('');
     assert.ok(!files.includes('sk-test') && !first.err.includes('sk-test'), 'the key is not written anywhere');
   } finally { await ds.close(); fs.rmSync(dir, { recursive: true }); }
