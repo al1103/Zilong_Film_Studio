@@ -153,7 +153,7 @@
     "note": "owner 18/12: one delivered video with no voice and only Ambience, Foley, Hard SFX, plus the .srt; the owner dubs the voice later. Music stays out of the delivered file (a separate stem in the work folder)."
   },
   "llm": {
-    "provider": "auto",
+    "provider": "deepseek",
     "cache": true,
     "deepseek": {
       "model": "deepseek-flash",
@@ -162,6 +162,6 @@
       "effort": "high",
       "maxTokens": 64000
     },
-    "note": "owner 23/12 'tối ưu hệ thông sao phù hợp với cả chạy deepseek': the repo's own AI steps run on Claude or DeepSeek (tools/llm.mjs, docs/deepseek.md). auto keeps Claude when Claude credentials exist, else DEEPSEEK_API_KEY. deepseek-flash also reads pictures; deepseek-v4-pro does not. cache answers an identical review from disk (LLM_CACHE=0 skips it)."
+    "note": "owner 23/12 'tối ưu hệ thông sao phù hợp với cả chạy deepseek': the repo's own AI steps run on Claude or DeepSeek (tools/llm.mjs, docs/deepseek.md). Owner 24/12: DeepSeek-V4.1-Flash-1214 for all these steps; its API name is deepseek-flash, so provider is deepseek (auto or claude switch back). deepseek-flash also reads pictures; deepseek-v4-pro does not. cache answers an identical review from disk (LLM_CACHE=0 skips it)."
   }
 }

@@ -42,7 +42,7 @@ này. Đây là phần luôn áp dụng; phần còn lại nằm trong `docs/rul
 | có số YouTube mới, hoặc sắp viết kịch bản | `docs/so-lieu-youtube.md` (`npm run stats -- report`) |
 | sửa code, GitHub Actions | `docs/rules/pipeline.md` |
 | lời chủ repo về cách làm việc | `docs/rules/lam-viec.md` |
-| chạy bằng DeepSeek, chọn model, chi phí | `docs/deepseek.md` |
+| chạy bằng DeepSeek (mọi bước AI: `deepseek-flash`), chi phí, phim vẽ từ đề tài (`write-drawn`) | `docs/deepseek.md` |
 
 ## Chạy studio
 

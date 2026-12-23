@@ -1404,6 +1404,9 @@ class Film:
             dxp = dyp = 0.0                           # the nudge, in panel px
             for ts in (e['t'] + 0.5, e['t'] + 1.5, e['t'] + 2.5):
                 ts = min(ts, self.end - 0.05)
+                beat = e.get('beat')                  # judged in its own shot: the next beat's camera is elsewhere
+                if beat is not None and beat + 1 < len(self.B):
+                    ts = min(ts, max(e['t'], self.B[beat + 1] - 0.4))
                 if self.pull and ts >= self.pull[0]:
                     ts = max(e['t'], self.pull[0] - 0.1)
                 cx, cy, h = self.camera(ts)
