@@ -11,6 +11,7 @@
     "make:brief": "bash make-brief.sh",
     "make:title": "bash make-title.sh",
     "brief:title": "node tools/title-to-brief.mjs",
+    "stats": "node tools/youtube-stats.mjs",
     "qa": "node tools/qa-video.mjs",
     "brief:renderer": "node tools/select-brief-renderer.mjs",
     "brief:blender": "node tools/render-blender-scenes.mjs",

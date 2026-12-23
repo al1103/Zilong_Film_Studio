@@ -35,3 +35,5 @@ out/studio/
 out/work/
 out/action3d/
 out/styles/
+# Số liệu YouTube của kênh là riêng tư, repo thì công khai (tools/youtube-stats.mjs)
+data/youtube-stats*.json
