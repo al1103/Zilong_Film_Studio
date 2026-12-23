@@ -39,6 +39,9 @@ Trường bạn sở hữu: `name`, `title`, `genre`, lời/chữ của từng b
 - `node tools/review-script.mjs <brief> --fix <out>` khi có khoá API; không có thì ghi "chưa chạy".
 - Mọi số trong lời có trong `.facts.md`. Câu nào không có khung vẽ được thì cắt.
 
+- **Hai góc kể:** viết trọn hai bản (khác người theo dõi hoặc khác khoảnh khắc, khác `shape`), chạy `node tools/review-script.mjs --duel a.json b.json`
+  (không có key: một agent khác chỉ đọc lời của hai bản, không biết bản nào là ý bạn). Nộp bản được chọn, ghi lý do vào báo cáo.
+
 ## Luật
 
 Học khuôn, viết mới hoàn toàn; không chép lời, nhân vật, tên riêng, câu chốt của kênh mẫu. Hook ≤ 10 từ trong 3

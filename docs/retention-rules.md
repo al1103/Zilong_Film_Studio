@@ -10,7 +10,7 @@ Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc the
 
 | `genre` | Dùng cho | Kể theo | Độ dài | Kết |
 |---|---|---|---|---|
-| `history` (mặc định) | Lịch sử, địa lý, trận đánh, biên giới | Kênh lịch sử: OverSimplified, GeoGlobeTales | 43–65 s | Trả lời câu hỏi của hook, câu cuối ≤12 từ là chi tiết mới |
+| `history` (mặc định) | Lịch sử, địa lý, trận đánh, biên giới | Kênh lịch sử: OverSimplified, GeoGlobeTales | 43–65 s | Trả lời câu hỏi của hook, câu cuối ≤14 từ là chi tiết mới |
 | `story` | Truyện hư cấu | Phong cách truyện "Ở cái làng này" | 43 s–3 phút, chỉ dài khi hậu quả cần | Một câu cảm xúc ≤12 từ |
 | `longform` | Phim lịch sử dài 16:9 | Bản đồ giải thích + rối giấy, cảnh T1–T8 ([longform.md](longform.md)) | 5–25 phút | Câu chốt, không cần quay vòng |
 | `explainer` | Khoa học, cơ chế ẩn, công nghệ | Vật cầm tay + chuỗi câu hỏi mở rộng, 3–5 bước đánh số, phép thử nhìn thấy ([explainer.md](explainer.md)) | 43–65 s | Quay về vật cầm tay, nhìn nó khác đi |
@@ -39,11 +39,17 @@ quả rồi dừng lại giải thích năm và nơi trên bản đồ. Bản ch
    người xem đang chờ.
 6. **Kết trả bằng điều mới:** trả lời câu hỏi, dừng ở một chi tiết có thật, hiểu ngay, lớn ít nhất bằng câu hỏi. Không đọc lại câu đầu.
 7. **Không câu khuôn:** "WORTH IT", "ALMOST QUIT", "SAME BODY", "ba điều lạ"... (danh sách `hold.stock`).
+8. **Hai góc kể, một người đọc mù chọn.** Theo ai và mở ở khoảnh khắc nào quyết định nhiều hơn câu chữ: 25 cặp kịch bản cùng chủ đề, ba người
+   chấm độc lập cùng chọn một bản ở 19 cặp. Nên viết trọn hai bản rồi chọn, đừng gọt một bản mãi.
+9. **Không nói giảm để giữ bí mật:** đã nhắc thì gọi đúng tên ("rat poison", không phải "a medicine"); cú sốc đặt ở giữa truyện.
+10. **Không khuôn:** tối đa một nửa số nhịp mở bằng "So"/"But" (máy chặn), không dòng "He is <tên>", không nhồi ngày, nơi, họ tên vào một câu.
+
+Đã thử và **không** đưa vào luật (đo ở [references/hoc-kenh-lon.md](references/hoc-kenh-lon.md)): câu dài như kênh lớn, bắt buộc một vật gài sớm.
 
 **Kiểu kể (`shape`)**, chọn một, hai video liền nhau không trùng: `trap` (người xem thấy nguy trước nhân vật), `impossible-job`,
 `backfire` (càng chữa càng hỏng), `mystery`, `clock`, `bluff`, `same-test` (một phép thử lặp lại), `choice`.
 
-**Máy làm gì:** `title-to-brief` viết 3 dàn ý khác nhau rồi mới viết lời theo dàn ý tốt nhất; `checkHold` (trong `brief-gate`) chặn hook
+**Máy làm gì:** `title-to-brief` viết 3 dàn ý khác nhau, viết lời cho hai dàn ý tốt nhất rồi cho người đọc mù chọn; `checkHold` (trong `brief-gate`) chặn hook
 lộ kết quả, nhịp 2 chỉ giải thích, thiếu `ask`, thiếu rắc rối, câu cuối lặp câu đầu, câu khuôn, lời quá dài; `review-script` cho một
 người lạ **đọc lạnh** 12 giây đầu (không tiêu đề, không dàn ý) và phải ở lại ở cả giây 5 và giây 12; trượt vì truyện thì viết hẳn
 dàn ý thứ hai chứ không vá câu. Số YouTube thật của kênh được đưa vào prompt ([so-lieu-youtube.md](so-lieu-youtube.md)).
@@ -125,7 +131,7 @@ Nguồn: phân tích OverSimplified và GeoGlobeTales, cùng bài học từ kê
 1. **Hook trong 3 giây:** câu đầu tối đa 10 từ, là một người đang gặp chuyện hoặc sắp làm việc khó, chưa nói kết quả. Hình đã chuyển động ngay từ khung đầu. Không chào, không intro, không "trong video này".
 2. **Leo thang:** sau hook là 4–6 nhịp tiết lộ, mỗi nhịp 7–25 giây, nhịp sau tăng mức độ so với nhịp trước (nhân → leo thang → cao trào → hậu quả).
 3. **Twist** ở đúng chỗ câu chuyện này lật, trong khoảng 45–85% lời dẫn; hook không nhắc trước.
-4. **Kết** trả lời câu hỏi của hook; câu cuối tối đa 12 từ là một chi tiết mới, có thật (ai phải trả giá, còn lại gì).
+4. **Kết** trả lời câu hỏi của hook; câu cuối tối đa 14 từ là một chi tiết mới, có thật (ai phải trả giá, còn lại gì).
 5. **Một sân khấu:** mọi cảnh ở cùng một trang giấy, camera bay liên tục, cứ 2–4 giây có một thay đổi nhìn thấy được (cắt cảnh, vật thể mới, phản ứng, zoom, màu tô). Bản đồ chỉ là mỏ neo ngắn, xem "Sân khấu lịch sử" bên dưới.
 6. **Số lớn trên hình:** con số chính của nhịp nằm ngay trong tiêu đề trên màn hình ("300", "480 TCN", "2 ngày").
 7. **Tốc độ đọc:** khoảng 180–200 từ/phút, câu ngắn; joke nhẹ chen giữa các sự kiện, không thay sự kiện.
@@ -272,7 +278,7 @@ khi view đứng một mức thì thử niche bending (mượn format đã chạ
 
 | Bước | Áp dụng |
 |---|---|
-| `title-to-brief` | `--genre history\|story\|explainer\|challenge` (mặc định history, hoặc biến `GENRE`). Prompt gồm tầng chung và quy tắc của thể loại; brief có `genre`, `premise`, mỗi beat có `role` (`hook`, `reveal`, `twist`, `payoff`) và `story` (`proof`, `human` hoặc không). Trước khi viết lời có bước 3 dàn ý (`<out>.outline.md`; tắt: `--no-plan` hoặc `PLAN=0`). Brief vi phạm bị trả lại, tối đa 2 lần. Review nói hỏng ở truyện thì viết dàn ý thứ hai và giữ bản tốt hơn (`RETHINK=0` để tắt). |
+| `title-to-brief` | `--genre history\|story\|explainer\|challenge` (mặc định history, hoặc biến `GENRE`). Prompt gồm tầng chung và quy tắc của thể loại; brief có `genre`, `premise`, mỗi beat có `role` (`hook`, `reveal`, `twist`, `payoff`) và `story` (`proof`, `human` hoặc không). Trước khi viết lời có bước 3 dàn ý (`<out>.outline.md`; tắt: `--no-plan` hoặc `PLAN=0`). Brief vi phạm bị trả lại, tối đa 2 lần. Hai dàn ý tốt nhất đều thành kịch bản; người đọc mù chọn (`DUEL=0`: chỉ viết bản hai khi review nói hỏng ở truyện; `RETHINK=0`: không bao giờ). |
 | Kiểm brief | `checkBriefRetention` chọn quy tắc theo `genre`: hook, vị trí twist, số nhịp, một ý mỗi nhịp, so sánh cho số lớn. story kiểm tiền đề (có, ≤20 từ, nằm trong tiêu đề hoặc hook), nhịp `proof` trước nhịp `human` và trước twist, câu cuối ≤12 từ; explainer kiểm vật cầm tay, 3–5 bước, chuỗi `ask`, phép thử và twist ở bước cuối (`checkExplainer`); challenge kiểm lời hứa trong hook, `day` chỉ tăng, 2–4 mốc có lịch, tổng cộng dồn (`checkChallenge`). |
 | Phụ đề | `chunkCaption` tách tối đa 4 từ mỗi dòng. |
 | `tools/review-script.mjs` | **Agent review kịch bản** (chạy sau `title-to-brief` và trong `make-comic.sh`, trước khi dựng). Trước tiên một lượt **đọc lạnh** chỉ thấy lời và hình của giây 0–5 rồi 5–12. Sau đó một model thứ hai đọc cả kịch bản như người đang lướt, ghi người xem đang chờ gì sau mỗi nhịp, chấm 8 mục (idea, hook, opening, escalation, twist, ending, clarity, coherence, đạt từ 8/10), chỉ ra beat người xem dễ bỏ đi nhất và từng chỗ yếu (beat nào, trường nào, vì sao, câu thay thế). Với `--fix`, cho viết lại **chỉ đúng những chỗ đó** (lời đọc, tiêu đề beat, thẻ hook, premise, tiêu đề đăng, chữ thumbnail), giữ nguyên sự thật, rồi review lại (tối đa 2 vòng). Bản sửa nào làm hỏng kiểm tra tự động thì bỏ. Góp ý về phần hình (`events`) ghi vào báo cáo để sửa tay. Báo cáo: `<brief>.review.md` hoặc `out/<tên>.review.md`. Tắt: `REVIEW=0` hoặc `--no-review`; `REVIEW_STRICT=1` dừng dựng khi chưa đạt. Không có thông tin đăng nhập Claude thì bỏ qua và dùng brief gốc. |

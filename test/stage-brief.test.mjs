@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { beatSeconds, calendarLeaf, digits, factProblems, openingTag, saidAt, stageBrief, stagedProblems, tidyStory } from '../tools/stage-brief.mjs';
-import { fetchArticle, storyPrompt, writeDrawn } from '../tools/write-drawn.mjs';
+import { fetchArticle, storyPrompt, writeDrawn, writeDrawnTwice } from '../tools/write-drawn.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const hand = JSON.parse(fs.readFileSync(path.join(root, 'examples/comic-history/london-beer-flood-1814.json'), 'utf8'));
@@ -187,6 +187,24 @@ test('the writer sends rejections back to the model until the story passes', asy
   assert.match(storyPrompt('x', 'SRC-TEXT'), /clerk-1814 \(1800\.\.1830\)[\s\S]*TITLE: x\nSOURCE:\nSRC-TEXT/);
   const shared = storyPrompt('One', 'a').split('TITLE:')[0];
   assert.equal(storyPrompt('Two', 'b').split('TITLE:')[0], shared);   // cached between films
+});
+
+test('two ways into the same events are written and a blind reader chooses; a failed second keeps the first', async () => {
+  const facts = `${fs.readFileSync(path.join(root, 'examples/comic-history/london-beer-flood-1814.facts.md'), 'utf8')}\nIt was a Monday.`;
+  const other = { ...thinStory(), shape: 'bluff' };
+  const seen = [];
+  const vote = (better) => ({ better, why: 'w', loser: 'l' });
+  const run = (replies, votes, extra) => writeDrawnTwice('London beer flood 1814', facts, { sourceUrl: 'https://en.wikipedia.org/wiki/London_Beer_Flood', client: answering(replies, seen), reviewClient: answering(votes), tries: 1, log: () => {}, ...extra });
+  assert.equal((await run([thinStory(), other], [vote('B'), vote('A')])).story.shape, 'bluff');
+  assert.match(seen[1], /Another writer already followed .* Find a different way/s);
+  assert.equal(seen[1].indexOf(seen[0]), 0);            // the shared opening stays first, so it is still cached
+  assert.notEqual((await run([thinStory(), other], [vote('A'), vote('A')])).story.shape, 'bluff', 'split vote');
+  const bad = thinStory();
+  bad.cast[0].outfit = 'roman';
+  assert.notEqual((await run([thinStory(), bad], [])).story.shape, 'bluff');
+  const before = seen.length;
+  await run([thinStory()], [], { both: false });
+  assert.equal(seen.length, before + 1);
 });
 
 test('an article is read as plain text with its address', async () => {

@@ -6,8 +6,8 @@
    với structured output theo schema lấy từ `shotcraft/catalog.json` và
    `shotcraft/library.json`. Tiêu đề tiếng Việt cho lời dẫn tiếng Việt. Brief được kiểm
    bằng `tools/analyze-brief.mjs` và luật truyện; nếu bị từ chối, tool hỏi lại tối đa hai lần kèm lỗi.
-   Trước đó tool viết ba dàn ý rồi chọn một (`<brief>.outline.md`, tắt bằng `--no-plan`); sau đó `review-script` đọc lạnh 12 giây
-   đầu và chấm, hỏng ở truyện thì viết dàn ý thứ hai và giữ bản tốt hơn (`RETHINK=0` để tắt).
+   Trước đó tool viết ba dàn ý rồi chọn một (`<brief>.outline.md`, tắt bằng `--no-plan`); hai dàn ý tốt nhất đều được viết
+   thành kịch bản, `review-script` đọc lạnh 12 giây đầu và chấm, rồi một người đọc mù chỉ thấy lời chọn bản họ sẽ xem hết (`DUEL=0` để tắt).
    Request bật server-side fallback (`fallbacks: "default"`) để một lần từ chối an toàn
    không làm hỏng cả lượt chạy.
 2. `make-brief.sh` dựng lồng tiếng (`docs/narration.md`), phụ đề, render hai bản và grade.

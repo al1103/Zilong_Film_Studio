@@ -56,6 +56,8 @@ test('each hold check fires on the edit that breaks it', () => {
   has((b) => { b.beats[3].ask = b.beats[2].ask; }, /vẫn treo đúng câu hỏi/);
   has((b) => { b.beats.at(-1).ask = 'And then?'; }, /đoạn kết: trả lời/);
   has((b) => { b.shape = 'saga'; }, /shape "saga" không có/);
+  has((b) => { b.beats[1].narration = `So ${b.beats[1].narration}`; b.beats[5].narration = `But ${b.beats[5].narration}`; }, /5\/6 nhịp mở bằng "So" hoặc "But"/);
+  has((b) => { b.beats.slice(1).forEach((x, i) => { x.link.how = i ? 'so' : 'but'; }); }, /Chỉ có 1 lần "but"/);
   has((b) => { b.beats[4].narration += ` ${'The ships wait and the clock runs on. '.repeat(10)}`; }, /Lời dài \d+ từ, quá 65 giây/);
   const test100 = read('examples/story-drafts/stairs-one-sentence-100-days.json');
   test100.habit.shots.at(-2).test = false;

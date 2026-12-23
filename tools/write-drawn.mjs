@@ -90,9 +90,9 @@ export async function fetchArticle(name, fetchImpl = fetch) {
   return { text: page.extract, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}` };
 }
 
-export async function writeDrawn(title, source, { client, model = CLAUDE_MODEL, sourceUrl, tries = 3, log = console.error } = {}) {
+export async function writeDrawn(title, source, { client, model = CLAUDE_MODEL, sourceUrl, tries = 3, unlike, log = console.error } = {}) {
   client ||= await makeClient({ task: 'title-to-brief' });
-  const prompt = storyPrompt(title, source);
+  const prompt = storyPrompt(title, source) + (unlike ? `\n\nAnother writer already followed "${unlike.spine.who}" as a "${unlike.shape}", opening on: "${unlike.beats[0].narration}". Find a different way into the same true events: another person or moment, another question, another shape.` : '');
   let content = prompt;
   let problems = [];
   const used = [];
@@ -135,6 +135,23 @@ export async function writeDrawn(title, source, { client, model = CLAUDE_MODEL, 
   throw new Error(`No story passed the gates after ${tries} tries:\n${problems.join('\n')}`);
 }
 
+// Two whole stories from two ways in, then a reader who sees only the words chooses (duel in review-script.mjs).
+// DUEL=0 writes one. A second story that fails its gates, or a choice that cannot be made, keeps the first.
+export async function writeDrawnTwice(title, source, { client, reviewClient, both = true, log = console.error, ...rest } = {}) {
+  const first = await writeDrawn(title, source, { client, log, ...rest });
+  if (!both) return first;
+  try {
+    const { duel } = await import('./review-script.mjs');
+    const second = await writeDrawn(title, source, { client, log, ...rest, unlike: first.story });
+    const vote = await duel(first.brief, second.brief, { client: reviewClient, model: rest.model });
+    log(`[drawn] blind choice: ${vote.winner === null ? 'split, keeping the first' : `the ${vote.winner ? 'second' : 'first'} (${vote.why})`}`);
+    return vote.winner ? second : first;
+  } catch (error) {
+    log(`[drawn] kept the first story: ${error.message}`);
+    return first;
+  }
+}
+
 export function factsFile(brief, sourceUrl) {
   return `${[
     `# ${brief.title}: facts`, '',
@@ -161,7 +178,7 @@ async function main(argv) {
   let source;
   if (article) ({ text: source, url } = await fetchArticle(article));
   else source = fs.readFileSync(file, 'utf8');
-  const { story, brief } = await writeDrawn(title, source, { sourceUrl: url, model: process.env.OPUSCRAFT_MODEL || CLAUDE_MODEL });
+  const { story, brief } = await writeDrawnTwice(title, source, { sourceUrl: url, model: process.env.OPUSCRAFT_MODEL || CLAUDE_MODEL, both: process.env.DUEL !== '0' });
   const out = outArg || path.join('out', 'briefs', `${brief.name}.json`);
   const base = out.replace(/\.json$/, '');
   fs.mkdirSync(path.dirname(out), { recursive: true });

@@ -198,7 +198,25 @@ test('when a stranger leaves, the other outline is written and the better versio
   assert.match(won.client.calls[1].messages[0].content, /no one to follow/);
   const lost = await run([cold(false), verdict(6), cold(false), verdict(4)]);
   assert.equal(lost.script.beats[0].title, 'The valley');
-  const fine = await run([cold(true), verdict(9)]);
-  assert.equal(fine.client.calls.length, 1, 'a story that holds is not written twice');
+  const fine = await run([cold(true), verdict(9)], { both: false });
+  assert.equal(fine.client.calls.length, 1, 'DUEL=0: a story that holds is not written twice');
   assert.equal((await run([cold(false), verdict(6)], { rethink: false })).client.calls.length, 1);
+});
+
+test('two whole stories are written and a reader who sees only the words chooses', async () => {
+  const plan = { ...threeWays, chosen: threeWays.outlines[1], other: threeWays.outlines[2] };
+  const better = structuredClone(good);
+  better.beats[0].title = 'Second try';
+  const choice = (x) => message({ better: x, why: 'the hills close in', loser: 'x' });
+  const run = async (...picks) => {
+    const reviewClient = fakeClient([cold(true), verdict(9), cold(true), verdict(8), ...picks.map(choice)]);
+    const out = await writeStory('Điện Biên Phủ', { plan, client: fakeClient([message(good), message(better)]), reviewClient, log: () => {} });
+    return { title: out.script.beats[0].title, calls: reviewClient.calls };
+  };
+  const second = await run('B', 'A');                         // asked twice, order swapped: both times the second story
+  assert.equal(second.title, 'Second try', 'the reader beats the higher score');
+  const asked = second.calls.at(-1).messages[0].content;
+  assert.match(asked, /### Script A[\s\S]*### Script B/);
+  assert.doesNotMatch(asked, /Second try|spine|"scores"/);
+  assert.equal((await run('A', 'A')).title, 'The valley', 'a split vote goes by the scores');
 });

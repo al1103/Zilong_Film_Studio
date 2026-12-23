@@ -204,7 +204,7 @@ export function buildOutlinePrompt(title, { beats = 7, language, genre = 'histor
     ...(real.length ? [...real, ''] : []),
     `For each outline, in ${spoken}:`,
     '- spine: who, wants, against, stakes (what they lose if it fails), turn, change, question (what the first line makes the viewer ask) and answer (kept for the end).',
-    '- firstLine: at most 10 words. firstFive: what the viewer sees and hears from second 0 to 5; a person is in it and something is going wrong.',
+    '- firstLine: at most 10 words, clear to someone who knows nothing about the topic. firstFive: what the viewer sees and hears from second 0 to 5; a person is in it and something is going wrong.',
     `- beats: about ${beats} of them, trouble in the second or third and the turn in the second half; "happens" is one short line of what happens (not what is explained) and "ask" is what the viewer is waiting to find out after it, a question that gets worse each time; "" for the last.`,
     '- lastLine: a new, concrete detail, not the first line again.',
     '- guess: read only your firstLine as a stranger would and write the ending they would guess. If it is the real ending, change the firstLine first.',
@@ -309,7 +309,7 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', out
     `- title: the on-screen headline, at most 6 words, in ${spoken}; lead with the beat's key number when it has one.`,
     `- narration: what the voice says, in ${spoken}, in short plain spoken sentences. The hook is one or two sentences, 8 to 16 words in all, the first at most 10${story ? ' and opens with the premise as a flat statement of the rule' : ': someone in trouble or about to do something, with the ending kept back'}; each reveal or twist is ${revealWords} words; ${story
       ? `the payoff ends on one short emotional line, at most ${rules.story?.closingMaxWords || 12} words, that recasts the opening.`
-      : `the payoff answers the hook's question, and its last sentence, at most ${rules.story?.closingMaxWords || 12} words, is a new concrete detail, never the hook said again.`} Together the narration tells the whole story from start to finish.`,
+      : `the payoff answers the hook's question, and its last sentence, at most 14 words, is itself the last new concrete detail, never the hook said again.`} At most two beats start with "So" or "But": the cause is in what happens. Together the narration tells the whole story from start to finish.`,
     '- focus: 2 or 3 short keywords for the beat.',
     '- categories: 1 to 3 motion categories from the allowed list; the first beat includes "opening" and the last includes "outro".',
     '- researchQuery and imageQuery: short English search phrases that find a matching Wikipedia article and a Wikimedia Commons image.',
@@ -452,24 +452,40 @@ const rank = ({ result }) => {
   return (result.pass ? 1000 : 0) - (r.swiped ? 100 : 0) - (r.guessed ? 50 : 0) - r.checks.length * 5 + Object.values(r.scores).reduce((a, b) => a + b, 0);
 };
 
-// Outline, write, review. When the review says the story is the problem (not the wording), the second outline is
-// written too and the better of the two is kept: patching lines never turned a told-too-early ending into a story.
-export async function writeStory(title, { plan = null, client, reviewClient, model = DEFAULT_MODEL, beats = 7, language, genre = 'history', rounds = 2, reviewLang = 'vi', rethink = true, log = console.error } = {}) {
-  const { needsNewStory, reviewLoop } = await import('./review-script.mjs');
+// Outline, write, review, twice: the two best outlines each become a whole script, and a reader who sees only the
+// words says which one they would watch to the end. Choosing between two finished stories beats polishing one: which
+// person and moment a script follows mattered far more in our blind tests than any wording rule
+// (docs/references/hoc-kenh-lon.md). both: false (DUEL=0) writes the second only when the review says the story is
+// the problem; rethink: false (RETHINK=0) never does.
+export async function writeStory(title, { plan = null, client, reviewClient, model = DEFAULT_MODEL, beats = 7, language, genre = 'history', rounds = 2, reviewLang = 'vi', rethink = true, both = true, log = console.error } = {}) {
+  const { duel, needsNewStory, reviewLoop } = await import('./review-script.mjs');
+  const loop = (script, tries) => reviewLoop(script, { client: reviewClient, model, rounds: tries, lang: reviewLang, log }).catch((error) => { log(`[brief] review skipped: ${error.message}`); return null; });
   const run = async (outline, avoid, tries = rounds) => {
     const script = await generateBrief(title, { client, beats, language, genre, model, outline: outline || undefined, avoid, log });
-    const result = await reviewLoop(script, { client: reviewClient, model, rounds: tries, lang: reviewLang, log }).catch((error) => { log(`[brief] review skipped: ${error.message}`); return null; });
+    const result = await loop(script, tries);
     return { script: result?.script || script, result };
   };
   // One round of fixes on the first version: more rounds only polish a story that may be dropped.
   const first = await run(plan?.chosen, undefined, rethink && plan?.other ? Math.min(rounds, 1) : rounds);
   const last = first.result?.reviews.at(-1);
-  if (!rethink || !plan?.other || !last || !needsNewStory(last)) return first;
-  log(`[brief] a test viewer would leave this version; writing the other outline (${plan.other.shape})`);
-  const second = await run(plan.other, whyItFailed(last)).catch((error) => { log(`[brief] second version dropped: ${error.message}`); return null; });
-  const best = second?.result && rank(second) > rank(first) ? second : first;
+  if (!rethink || !plan?.other || !last) return first;
+  const failed = needsNewStory(last);
+  if (!both && !failed) return first;
+  log(`[brief] ${failed ? 'a test viewer would leave this version; ' : ''}writing the other outline (${plan.other.shape})`);
+  const second = await run(plan.other, failed ? whyItFailed(last) : undefined, Math.min(rounds, 1)).catch((error) => { log(`[brief] second version dropped: ${error.message}`); return null; });
+  if (!second?.result) return first;
+  // A version the stranger left, or that breaks a pipeline check, loses to one that does not. Otherwise the reader chooses.
+  const sound = ({ result }) => { const r = result.reviews.at(-1); return !r.swiped && !r.checks.length; };
+  let best = rank(second) > rank(first) ? second : first;
+  if (both && sound(first) === sound(second)) {
+    const vote = await duel(first.script, second.script, { client: reviewClient, model }).catch((error) => { log(`[brief] blind choice skipped: ${error.message}`); return null; });
+    if (vote && vote.winner !== null) best = vote.winner ? second : first;
+    if (vote) log(`[brief] blind choice: ${vote.winner === null ? 'split, going by the scores' : `the ${vote.winner ? 'second' : 'first'} (${vote.why})`}`);
+  } else if (sound(first) !== sound(second)) best = sound(second) ? second : first;
   log(`[brief] kept the ${best === first ? 'first' : 'second'} version`);
-  return best;
+  if (best.result.pass || rounds <= 1) return best;
+  const more = await loop(best.script, rounds - 1);
+  return more ? { script: more.script, result: { ...more, reviews: [...best.result.reviews, ...more.reviews] } } : best;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -520,7 +536,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     .catch((error) => { console.error(`[brief] outline step skipped: ${error.message}`); return null; });
   plan.then(async (p) => {
     if (noReview) return { script: await generateBrief(title, { beats, language, genre, model, outline: p?.chosen }) };
-    return writeStory(title, { plan: p, beats, language, genre, model, rounds: Number(process.env.REVIEW_ROUNDS || 2), reviewLang: process.env.REVIEW_LANG || 'vi', rethink: process.env.RETHINK !== '0' });
+    return writeStory(title, { plan: p, beats, language, genre, model, rounds: Number(process.env.REVIEW_ROUNDS || 2), reviewLang: process.env.REVIEW_LANG || 'vi', rethink: process.env.RETHINK !== '0', both: process.env.DUEL !== '0' });
   })
     .then(async ({ script: written, result }) => {
       let script = written;
