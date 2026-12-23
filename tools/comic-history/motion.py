@@ -52,23 +52,43 @@ def surge(d, e, age, size, s):
     tall = float(e.get('crest', 0.16)) * PH * (1 - 0.35 * min(1.0, max(0.0, age - dur) / 3.0))   # the front sinks as it spreads
     front = (PW * (1.1 - 1.45 * u)) if side < 0 else (PW * (-0.1 + 1.45 * u))
 
-    def top(x, shift=0.0):
+    swell = 1.0 + 0.5 * min(1.0, max(0.0, age - dur))          # after the front passes, the swell grows: never a flat sheet
+
+    def top(x, shift=0.0, k=1.0):
         behind = (x - front) * -side                              # >= 0 behind the front
         if behind < 0:
             return PH + 40
         nose = min(1.0, behind / (PW * 0.06))
         hump = math.exp(-((behind - PW * 0.13) / (PW * 0.13)) ** 2)
-        wave = math.sin(x * 0.0125 + side * age * -7.5 + shift) * 17 * s + math.sin(x * 0.031 - side * age * -11 + shift) * 8 * s
+        wave = (math.sin(x * 0.0105 - side * age * 6.2 + shift) * 34 * s + math.sin(x * 0.027 + side * age * 9.5 + shift * 2) * 13 * s
+                + math.sin(x * 0.0041 - side * age * 2.6 + shift) * 20 * s) * swell * k
         return level + (1 - nose) * PH * 0.12 - tall * hump + wave
 
-    xs = np.linspace(-30, PW + 30, 90)
-    for off, shade, phase in ((0.0, 0.0, 0.0), (0.045, 0.13, 1.7), (0.10, 0.26, 3.4)):
-        pts = [(float(x), top(float(x), phase) + off * PH) for x in xs]
+    xs = np.linspace(-30, PW + 30, 110)
+    bands = ((0.0, 0.0, 0.0, 1.0), (0.05, 0.10, 1.9, 0.9), (0.105, 0.21, 3.7, 0.8), (0.17, 0.32, 5.1, 0.7), (0.25, 0.42, 0.9, 0.6))
+    for off, shade, phase, k in bands:
+        pts = [(float(x), top(float(x), phase + age * off * 9, k) + off * PH) for x in xs]
         wet = [(x, y) for x, y in pts if y < PH + 30]
         if len(wet) < 2:
             return
         d.polygon(wet + [(wet[-1][0], PH + 60), (wet[0][0], PH + 60)], fill=_dark(col, shade))
-        d.line(wet, fill=INK if off == 0 else _dark(col, shade + 0.18), width=int((5 if off == 0 else 4) * s), joint='curve')
+        d.line(wet, fill=INK if off == 0 else _dark(col, shade + 0.2), width=int((5 if off == 0 else 4) * s), joint='curve')
+        lip = tuple(min(255, int(v + (255 - v) * 0.34)) for v in _dark(col, shade))
+        d.line([(x, y + 13 * s) for x, y in wet], fill=lip, width=int(7 * s), joint='curve')        # light under each crest
+    for i in range(4):                                            # breaking curls that travel with the flow
+        x = (i * (PW + 300) / 4 + side * age * 330 * s) % (PW + 300) - 150
+        band = bands[i % 3]
+        y = top(x, band[2] + age * band[0] * 9, band[3]) + band[0] * PH
+        if y >= PH or top(x) >= PH:
+            continue
+        R = (58 + 18 * (i % 2)) * s * (0.85 + 0.15 * math.sin(age * 5 + i))
+        spin = -side
+        outer = [(x + spin * math.cos(a) * R * (1 - a / 9.0), y - math.sin(a) * R * (1 - a / 9.0)) for a in np.linspace(0.0, 4.4, 26)]
+        d.line(outer, fill=INK, width=int(26 * s), joint='curve')
+        d.line(outer, fill=FOAM, width=int(17 * s), joint='curve')
+        d.line(outer[:12], fill=col, width=int(6 * s), joint='curve')
+        for j in range(5):
+            _blob(d, x + spin * R * (0.9 + 0.16 * j), y - R * 0.25 + math.sin(age * 11 + j) * 12 * s, (11 - j) * s * 1.4, FOAM, int(2 * s))
     for k in range(26):                                           # streaks of foam running in the body: it never sits still
         x = (float(rng.uniform(0, PW)) + side * age * float(rng.uniform(220, 560)) * s) % (PW + 300) - 150
         depth = float(rng.uniform(0.04, 0.30)) * PH
@@ -78,12 +98,12 @@ def surge(d, e, age, size, s):
         ln = float(rng.uniform(50, 170)) * s
         pts = [(x + ln * j / 8, y + math.sin(j * 0.9 + age * 8 + k) * 9 * s) for j in range(9)]
         d.line(pts, fill=(214, 156, 74) if k % 3 else FOAM, width=int(float(rng.uniform(5, 12)) * s), joint='curve')
-    for k in range(70):                                           # foam riding the crest
+    for k in range(90):                                           # foam riding the crest
         x = float(rng.uniform(-30, PW + 30))
         x += math.sin(age * 9 + k) * 12 * s
         y = top(x) + float(rng.uniform(-8, 30)) * s + math.sin(age * 13 + k * 1.7) * 7 * s
         if y < PH:
-            _blob(d, x, y, float(rng.uniform(9, 26)) * s, FOAM, int(2 * s))
+            _blob(d, x, y, float(rng.uniform(9, 28)) * s, FOAM, int(2 * s))
     for k in range(int(e.get('debris', 16))):                     # bricks, staves and casks carried along
         x = (float(rng.uniform(0, PW)) + side * age * float(rng.uniform(150, 420)) * s) % (PW + 120) - 60
         y = top(x) + float(rng.uniform(0.02, 0.24)) * PH + math.sin(age * 6 + k) * 9 * s

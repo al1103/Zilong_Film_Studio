@@ -44,6 +44,10 @@
   (`size` >= 600 hoặc `close`); dấu đóng cỡ dưới 72, bong bóng dưới 68. Mức: retention-rules.json `craft`.
   Chuyển động có sẵn: `move` (đi, chạy), `then` (đổi động tác: `worry`, `run`, `shock`...), `surge` (sóng quét), `spray`
   (văng), `drip` (nhỏ giọt), `breach` (tường vỡ). Nhân vật tự chớp mắt, thở, mấp máy môi khi có bong bóng.
+- **Có sẵn trong bộ dựng, brief không phải xin (chủ repo 23/12: "lần sau render phải tốt luôn từ khâu đầu"):** tay
+  chân cong mềm, gối gập khi đi, đổi chân trụ, tay vung theo lời; sóng cuộn tiếp sau khi ập tới; cảnh phố ngoài trời
+  (từ hai nhà) tự có người qua lại mặc đồ của hai phe (`comic.extras: false` để tắt, khi đó brief phải tự thêm người);
+  cảnh đang có sóng, tường vỡ hay văng thì không có người qua lại; thẻ cũ biến mất khi thẻ mới chiếm chỗ.
 - **So với video trước khi giao (cùng lời chủ repo):** ghép khung của video mới cạnh video lịch sử gần nhất (mặt, chuyển
   động, cỡ chữ); không hơn rõ thì sửa tiếp. Gửi kèm tấm so sánh và nói rõ còn yếu gì.
 - **comic-history (bản đồ giấy):** `bash make-comic.sh <brief.json> [out.mp4]`. Chi tiết:

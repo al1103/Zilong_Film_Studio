@@ -437,6 +437,7 @@ Examples: `examples/comic-history/cannae.json`, `hastings.json`, `midway.json`.
 
 - Sự kiện trên cảnh: `surge` (sóng quét, `level`, `from`, `crest`), `spray` (văng), `drip` (nhỏ giọt), `breach` (tường vỡ).
   Vẽ mỗi khung bằng `tools/comic-history/motion.py`.
+- Phố ngoài trời tự có người qua lại (`comic.extras`); tay chân vẽ cong mềm (`limbs` trong rig của `flatcast.py`).
 - Sự kiện `puppet` có `move: [{"at", "to": [x, y], "dur"}]` để đi hoặc chạy; thêm động tác `worry`, `run`. Nhân vật vẽ bằng
   code tự chớp mắt, thở, mấp máy môi khi có bong bóng; không còn đinh ghim ở khớp. `age: "old"` thêm nét tuổi.
 - Đồ cảnh mới: `vat` (`slipped`, `burst`), `tea`, `flood`; nhà `terrace` (bối cảnh `london-1814`); trang phục `clerk-1814`,

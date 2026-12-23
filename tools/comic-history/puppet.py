@@ -21,10 +21,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 BRASS = (217, 177, 88)
 INK = (43, 34, 25)
-ACTS = ('stand', 'point', 'cheer', 'angry', 'shock', 'shrug', 'slump', 'worry', 'run')
+ACTS = ('stand', 'point', 'cheer', 'angry', 'shock', 'shrug', 'slump', 'worry', 'run', 'walk')
 FLAT_HEAD = 1.16      # drawn characters get a slightly bigger head: faces read on a phone
 HEAD_FOR = {'stand': 'calm', 'point': 'calm', 'cheer': 'happy', 'angry': 'angry', 'shock': 'shocked',
-            'shrug': 'calm', 'slump': 'shocked', 'worry': 'worried', 'run': 'shocked'}
+            'shrug': 'calm', 'slump': 'shocked', 'worry': 'worried', 'run': 'shocked', 'walk': 'calm'}
 
 
 def rot(v, deg):
@@ -99,6 +99,7 @@ class Puppet:
                    + (leg.pins['end'][1] - leg.pins['top'][1]))
         self.flat = bool(index.get('flat'))                  # drawn in code: no brass pins, bigger head
         self.head_scale = FLAT_HEAD if self.flat else 1.0
+        self.limbs = index.get('limbs') if self.flat else None    # soft limbs drawn here instead of rigid parts
         natural += (head.pins['neck'][1] - head.pins['crown'][1]) * 1.15 * (self.head_scale - 1)
         self.k = height / natural
         mirror = facing == 'left'
@@ -148,7 +149,80 @@ class Puppet:
         d.ellipse((at[0] - r, at[1] - r, at[0] + r, at[1] + r), fill=BRASS, outline=INK, width=max(1, round(r * 0.35)))
         d.ellipse((at[0] - r * 0.3, at[1] - r * 0.3, at[0] + r * 0.3, at[1] + r * 0.3), fill=INK)
 
+    def noodle(self, canvas, pts, widths_from, shadow=True):
+        """One soft limb. pts = (start, joint, end): a curve that passes through the joint, with one ink outline.
+        widths_from: [(from_t, colour, width_px)] painted in order, so a sleeve, cuff or boot follows the bend."""
+        a, j, b = pts
+        c = (2 * j[0] - (a[0] + b[0]) / 2, 2 * j[1] - (a[1] + b[1]) / 2)      # control point: the curve goes through j
+        c = (c[0] * 0.8 + j[0] * 0.2, c[1] * 0.8 + j[1] * 0.2)
+        curve = [((1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0],
+                  (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]) for t in (i / 24 for i in range(25))]
+        width = max(w for _, _, w in widths_from)
+        ow = max(2, round(self.height * 0.0085))
+        pad = width + ow * 3
+        x0, y0 = math.floor(min(p[0] for p in curve) - pad), math.floor(min(p[1] for p in curve) - pad)
+        x1, y1 = math.ceil(max(p[0] for p in curve) + pad), math.ceil(max(p[1] for p in curve) + pad)
+        layer = Image.new('RGBA', ((x1 - x0) * 2, (y1 - y0) * 2), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+
+        def path(points, fill, w):
+            """A round brush pressed along the curve: smooth on the bends, no notches."""
+            r = w                                             # the layer is twice the size: radius = the width
+            for (ax, ay), (bx, by) in zip(points, points[1:]):
+                n = max(1, int(math.dist((ax, ay), (bx, by)) * 2 / max(1.0, r * 0.2)))
+                for i in range(n + 1):
+                    x, y = (ax + (bx - ax) * i / n - x0) * 2, (ay + (by - ay) * i / n - y0) * 2
+                    d.ellipse((x - r, y - r, x + r, y + r), fill=fill)
+
+        path(curve, INK + (255,), width + 2 * ow)
+        for start, colour, w in widths_from:
+            path(curve[int(start * 24):], tuple(colour) + (255,), w)
+        layer = layer.resize((x1 - x0, y1 - y0), Image.LANCZOS)
+        if shadow:
+            off = max(2, round(self.height * 0.011))
+            sh = layer.split()[3].filter(ImageFilter.GaussianBlur(off * 0.6)).point(lambda v: int(v * 0.3))
+            canvas.paste((40, 30, 22), (x0 + off, y0 + off), sh)
+        canvas.paste(layer, (x0, y0), layer)
+
+    def soft_arm(self, canvas, shoulder, upper, fore):
+        L = self.limbs
+        unit = self.height / 440.0
+        elbow = add(shoulder, rot((0, self.L1), upper))
+        hand = add(elbow, rot((0, self.L2 * 0.92), fore))
+        parts = [(0.0, L['sleeve'], 30 * unit), (0.5, L['fore'], 27 * unit)]
+        if L.get('cuff'):
+            parts.append((0.91, L['cuff'], 29 * unit))
+        self.noodle(canvas, (shoulder, elbow, hand), parts)
+        d = ImageDraw.Draw(canvas)
+        palm = add(hand, rot((0, 9 * unit), fore))
+        ow = max(2, round(self.height * 0.0085))
+        r = 15.5 * unit
+        d.ellipse((palm[0] - r, palm[1] - r, palm[0] + r, palm[1] + r), fill=tuple(L['skin']), outline=INK, width=ow)
+        thumb = add(palm, rot((self.sign * 13 * unit, -4 * unit), fore))
+        t = 7 * unit
+        d.ellipse((thumb[0] - t, thumb[1] - t, thumb[0] + t, thumb[1] + t), fill=tuple(L['skin']), outline=INK, width=ow)
+
+    def soft_leg(self, canvas, hip, foot, bend):
+        """Hip to ankle with a knee that bends forward; bend 0..1."""
+        L = self.limbs
+        unit = self.height / 440.0
+        mid = ((hip[0] + foot[0]) / 2, (hip[1] + foot[1]) / 2)
+        short = max(0.0, self.leg_len - math.dist(hip, foot))          # a lowered hip has to go somewhere: the knee
+        knee = (mid[0] + self.sign * (short * 1.5 + bend * 26 * unit), mid[1])
+        ankle = (foot[0], foot[1] - 9 * unit)
+        parts = [(0.0, L['leg'], 29 * unit)]
+        if L.get('lower'):
+            parts.append((0.52, L['lower'], 30 * unit))
+        self.noodle(canvas, (hip, knee, ankle), parts)
+        d = ImageDraw.Draw(canvas)
+        ow = max(2, round(self.height * 0.0085))
+        x0, x1 = sorted((foot[0] - self.sign * 16 * unit, foot[0] + self.sign * 27 * unit))
+        d.rounded_rectangle((x0, foot[1] - 20 * unit, x1, foot[1] + 4 * unit), 10 * unit, fill=tuple(L['shoe']), outline=INK, width=ow)
+
     def arm(self, canvas, d, shoulder, upper, fore):
+        if self.limbs:
+            self.soft_arm(canvas, shoulder, upper, fore)
+            return
         P = self.p
         self.place(canvas, P['upper_arm'], 'top', shoulder, upper)
         elbow = self.joint_of(P['upper_arm'], 'top', shoulder, upper, 'end')
@@ -184,6 +258,9 @@ class Puppet:
         d = ImageDraw.Draw(canvas)
         root = (self.root[0], self.root[1] - s.get('lift', 0))
         lean = s.get('lean', 0) * self.sign * -1       # positive lean = towards where the puppet faces
+        stand = root                                   # where the feet are planted
+        if self.limbs:                                 # weight shifts and bobs on bending knees; feet stay put
+            root = (root[0] + s.get('sway', 0.0), root[1] + s.get('bob', 0.0))
         def on_torso(pin):                             # the torso hangs from the middle of its hips
             return add(root, rot(sub(P['torso'].pins[pin], self.hip), lean))
         hips = {k: on_torso(k) for k in ('hip_l', 'hip_r')}
@@ -204,8 +281,16 @@ class Puppet:
         ba = arm_angles(back, arms.get('back', (12, 8)))
         self.arm(canvas, d, joints[back], *ba)
         legs = s.get('legs', (0, 0))
-        for hip, ang in (('hip_l', legs[0]), ('hip_r', legs[1])):
-            self.place(canvas, P['leg'], 'top', hips[hip], lean * 0.2 + ang)
+        if self.limbs:
+            knees = s.get('knees', (0.0, 0.0))
+            for hip, ang, bend in (('hip_l', legs[0], knees[0]), ('hip_r', legs[1], knees[1])):
+                base = (stand[0] + rot(sub(P['torso'].pins[hip], self.hip), 0)[0], stand[1] + P['torso'].pins[hip][1] - self.hip[1])
+                foot = add(base, rot((0, self.leg_len), ang))
+                foot = (foot[0], min(foot[1] - bend * self.height * 0.05, base[1] + self.leg_len))
+                self.soft_leg(canvas, hips[hip], foot, bend)
+        else:
+            for hip, ang in (('hip_l', legs[0]), ('hip_r', legs[1])):
+                self.place(canvas, P['leg'], 'top', hips[hip], lean * 0.2 + ang)
         self.place(canvas, P['torso'], 'hip_l', hl, lean)
         for hip in hips.values():
             self.brass(d, hip)
@@ -277,6 +362,13 @@ def act_pose(act, u, rest_hand, target):
         s['arms'] = {'front': (20 + 55 * k, 85), 'back': (20 - 55 * k, 85)}
         s['legs'] = (34 * k, -34 * k)
         s['lift'] = 7.0 * abs(k)
+        s['knees'] = (max(0.0, math.cos(math.tau * 2.6 * u)), max(0.0, -math.cos(math.tau * 2.6 * u)))
+    if act == 'walk':                        # an easy gait: the lifted leg bends, the arms swing against it
+        k, c = math.sin(math.tau * 1.7 * u), math.cos(math.tau * 1.7 * u)
+        s['arms'] = {'front': (10 + 24 * k, 22), 'back': (10 - 24 * k, 22)}
+        s['legs'] = (19 * k, -19 * k)
+        s['knees'] = (0.8 * max(0.0, c), 0.8 * max(0.0, -c))
+        s['lift'] = 3.0 * abs(c)
     if act == 'angry':                       # wind-up, then a tremble
         s['lean'] += 1.6 * math.sin(70 * u)
     if act == 'shrug':
@@ -331,6 +423,17 @@ def pose_at(acts, tp, height, rest_hand, enter=None, leave=None, travel=0.0, pha
     cur['tilt'] = cur.get('tilt', 0) + 2.2 * math.sin(math.tau * 0.27 * tp + phase * 2)
     cur['blink'] = (tp + phase) % 2.7 < 0.14
     cur['talk'] = bool(talk) and int(tp * 7) % 2 == 0
+    cur['sway'] = height * 0.010 * math.sin(math.tau * 0.21 * tp + phase)          # weight from one foot to the other
+    cur['bob'] = height * 0.006 * (1 + math.sin(math.tau * 0.45 * tp + phase))
+    if k > 0 and 0 <= tp - t0 < 0.45 and act != acts[k - 1][1]:                     # dip before a new pose
+        cur['bob'] += height * 0.035 * math.sin(math.pi * (tp - t0) / 0.45)
+    front = cur['arms'].get('front')
+    if not isinstance(front, dict):
+        swing = 16 * math.sin(math.tau * 1.3 * tp) if talk else 3.5 * math.sin(math.tau * 0.45 * tp + phase)
+        cur['arms']['front'] = (front[0] + swing * 0.5, front[1] + swing)
+    back = cur['arms'].get('back')
+    if not isinstance(back, dict):
+        cur['arms']['back'] = (back[0] + 3 * math.sin(math.tau * 0.45 * tp + phase + 1.4), back[1])
     dx = 0.0
     for start, direction in ((enter, -1), (leave, 1)):
         if start is None:
