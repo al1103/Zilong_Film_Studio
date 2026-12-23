@@ -62,7 +62,9 @@
       "tear",
       "blot",
       "surge",
-      "breach"
+      "breach",
+      "geese",
+      "blaze"
     ]
   },
   "captions": {
@@ -711,7 +713,7 @@
   "craft": {
     "doc": "docs/rules/lich-su.md (Cổng tay nghề, chủ repo 23/12)",
     "why": "Owner, Dec 23: \"chất lượng phim thế nào phải tốt hơn hiện tại chứ\" and \"xiết chặt luôn\". The film before this rule had simple faces, a battle that barely moved and small text on a phone, and every gate passed it.",
-    "motion": ["surge", "spray", "drip", "breach", "rain"],
+    "motion": ["surge", "spray", "drip", "breach", "rain", "geese", "blaze"],
     "faceSize": 600,
     "faceShots": 3,
     "minText": { "stamp": 72, "bubble": 68 },

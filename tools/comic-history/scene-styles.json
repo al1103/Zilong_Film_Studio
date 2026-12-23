@@ -3,82 +3,494 @@
  "styles": {
   "plain": {
    "says": "Neutral rural set for any time: plastered cottages, small boats, canvas tents. Not a claim about a real place.",
-   "house": "plain", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "beams",
-   "walls": [[222, 206, 176], [214, 196, 170], [206, 190, 172]], "roof": [168, 96, 72], "trim": [96, 104, 92], "stone": [186, 176, 156]
+   "house": "plain",
+   "boat": "rowing",
+   "ship": "square",
+   "tent": "canvas",
+   "interior": "beams",
+   "walls": [
+    [
+     222,
+     206,
+     176
+    ],
+    [
+     214,
+     196,
+     170
+    ],
+    [
+     206,
+     190,
+     172
+    ]
+   ],
+   "roof": [
+    168,
+    96,
+    72
+   ],
+   "trim": [
+    96,
+    104,
+    92
+   ],
+   "stone": [
+    186,
+    176,
+    156
+   ]
   },
   "colonial-1776": {
    "says": "Delaware valley, 1776: mostly wooden houses (clapboard here), some stone and brick, sash windows with many panes; Durham boats about 60 by 8 ft, pointed and decked at both ends, pushed with iron-tipped poles and steered with a long sweep; white canvas wedge tents.",
-   "house": "clapboard", "boat": "durham", "ship": "square", "tent": "canvas", "interior": "panels",
-   "walls": [[214, 206, 188], [186, 168, 138], [176, 178, 170]], "roof": [112, 98, 88], "trim": [74, 92, 84], "stone": [170, 160, 146],
+   "house": "clapboard",
+   "boat": "durham",
+   "ship": "square",
+   "tent": "canvas",
+   "interior": "panels",
+   "walls": [
+    [
+     214,
+     206,
+     188
+    ],
+    [
+     186,
+     168,
+     138
+    ],
+    [
+     176,
+     178,
+     170
+    ]
+   ],
+   "roof": [
+    112,
+    98,
+    88
+   ],
+   "trim": [
+    74,
+    92,
+    84
+   ],
+   "stone": [
+    170,
+    160,
+    146
+   ],
    "sources": [
-    {"url": "https://trentonhistory.org/Documents/OneHundred.html", "says": "about seventy houses north of the creek in 1777, most of them wooden, with a stone jail, a stone bakery and a brick house of 1740"},
-    {"url": "https://williamtrenthouse.org/house.html", "says": "multi-paned sliding sash windows set symmetrically, brick on a fieldstone foundation"},
-    {"url": "https://en.wikipedia.org/wiki/Durham_boat", "says": "about 60 ft by 8 ft, vertical sides, sharp at both ends, each end decked, iron-tipped setting poles 12 to 18 ft long"},
-    {"url": "https://allthingsliberty.com/2020/12/christmas-night-1776-how-did-they-cross/", "says": "a stern sweep over 30 ft long; guns and horses crossed on flat ferries, not in Durham boats; floating ice, snow and sleet that night"},
-    {"url": "https://tentsmiths.com/?p=2469", "says": "a Continental Army wedge tent of 1781 made in white canvas"}
+    {
+     "url": "https://trentonhistory.org/Documents/OneHundred.html",
+     "says": "about seventy houses north of the creek in 1777, most of them wooden, with a stone jail, a stone bakery and a brick house of 1740"
+    },
+    {
+     "url": "https://williamtrenthouse.org/house.html",
+     "says": "multi-paned sliding sash windows set symmetrically, brick on a fieldstone foundation"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Durham_boat",
+     "says": "about 60 ft by 8 ft, vertical sides, sharp at both ends, each end decked, iron-tipped setting poles 12 to 18 ft long"
+    },
+    {
+     "url": "https://allthingsliberty.com/2020/12/christmas-night-1776-how-did-they-cross/",
+     "says": "a stern sweep over 30 ft long; guns and horses crossed on flat ferries, not in Durham boats; floating ice, snow and sleet that night"
+    },
+    {
+     "url": "https://tentsmiths.com/?p=2469",
+     "says": "a Continental Army wedge tent of 1781 made in white canvas"
+    }
    ]
   },
   "alsace-1500": {
    "says": "Strasbourg around 1500-1600: timber-framed houses with steep roofs and open lofts; masonry ground floor and leaded glass are drawing choices.",
-   "house": "timber", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "beams", "street": "cobble",
-   "walls": [[236, 222, 190], [226, 196, 150], [214, 178, 150], [204, 204, 184]], "roof": [170, 84, 62], "trim": [110, 70, 52], "stone": [196, 156, 136],
+   "house": "timber",
+   "boat": "rowing",
+   "ship": "square",
+   "tent": "canvas",
+   "interior": "beams",
+   "street": "cobble",
+   "walls": [
+    [
+     236,
+     222,
+     190
+    ],
+    [
+     226,
+     196,
+     150
+    ],
+    [
+     214,
+     178,
+     150
+    ],
+    [
+     204,
+     204,
+     184
+    ]
+   ],
+   "roof": [
+    170,
+    84,
+    62
+   ],
+   "trim": [
+    110,
+    70,
+    52
+   ],
+   "stone": [
+    196,
+    156,
+    136
+   ],
    "sources": [
-    {"url": "https://frenchmoments.eu/strasbourg-petite-france-district/", "says": "half-timbered houses of the 16th and 17th centuries with steep roofs whose lofts stay open, used by tanners to dry hides"}
+    {
+     "url": "https://frenchmoments.eu/strasbourg-petite-france-district/",
+     "says": "half-timbered houses of the 16th and 17th centuries with steep roofs whose lofts stay open, used by tanners to dry hides"
+    }
    ]
   },
   "england-1066": {
    "says": "English village, 11th century and later Middle Ages: low timber-framed cots, wattle-and-daub walls, thatch, wooden shutters, no chimney and no glass.",
-   "house": "thatch", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "beams",
-   "walls": [[212, 192, 156], [198, 176, 142]], "roof": [186, 152, 92], "trim": [112, 84, 58], "stone": [176, 168, 150],
+   "house": "thatch",
+   "boat": "rowing",
+   "ship": "square",
+   "tent": "canvas",
+   "interior": "beams",
+   "walls": [
+    [
+     212,
+     192,
+     156
+    ],
+    [
+     198,
+     176,
+     142
+    ]
+   ],
+   "roof": [
+    186,
+    152,
+    92
+   ],
+   "trim": [
+    112,
+    84,
+    58
+   ],
+   "stone": [
+    176,
+    168,
+    150
+   ],
    "sources": [
-    {"url": "https://htt.herefordshire.gov.uk/herefordshires-past/the-medieval-period/villages/how-were-village-houses-constructed", "says": "timber-framed cots with wattle-and-daub infill and thatched roofs; no glass, a wooden shutter was a luxury; no chimneys"}
+    {
+     "url": "https://htt.herefordshire.gov.uk/herefordshires-past/the-medieval-period/villages/how-were-village-houses-constructed",
+     "says": "timber-framed cots with wattle-and-daub infill and thatched roofs; no glass, a wooden shutter was a luxury; no chimneys"
+    }
    ]
   },
   "rome": {
    "says": "Roman world: low tiled roofs of flat tiles with rounded cover tiles; plastered walls with a dark red foot and small high windows are drawing choices; leather army tents about ten feet square and five feet tall.",
-   "house": "roman", "boat": "galley", "ship": "galley", "tent": "leather", "interior": "masonry",
-   "walls": [[232, 216, 184], [224, 200, 160]], "roof": [186, 98, 66], "trim": [120, 70, 50], "stone": [206, 192, 164],
+   "house": "roman",
+   "boat": "galley",
+   "ship": "galley",
+   "tent": "leather",
+   "interior": "masonry",
+   "walls": [
+    [
+     232,
+     216,
+     184
+    ],
+    [
+     224,
+     200,
+     160
+    ]
+   ],
+   "roof": [
+    186,
+    98,
+    66
+   ],
+   "trim": [
+    120,
+    70,
+    50
+   ],
+   "stone": [
+    206,
+    192,
+    164
+   ],
    "sources": [
-    {"url": "https://en.wikipedia.org/wiki/Imbrex_and_tegula", "says": "roofs of flat tegula tiles with rounded imbrex tiles covering the joints"},
-    {"url": "https://larp.com/legioxx/tentcamp.html", "says": "a reconstructed Roman goatskin tent about ten feet square and five feet tall, made of small panels"}
+    {
+     "url": "https://en.wikipedia.org/wiki/Imbrex_and_tegula",
+     "says": "roofs of flat tegula tiles with rounded imbrex tiles covering the joints"
+    },
+    {
+     "url": "https://larp.com/legioxx/tentcamp.html",
+     "says": "a reconstructed Roman goatskin tent about ten feet square and five feet tall, made of small panels"
+    }
    ]
   },
   "gaul-52bc": {
    "says": "Gaul and the siege of Alesia, 52 BC: Gallic houses of timber posts, woven rods and daub under thatch; town ramparts of stone facing with timber beam ends (murus gallicus); Roman siege works of earth bank, timber palisade with battlements and timber turrets, ditches and hidden stakes; leather army tents.",
-   "house": "thatch", "boat": "rowing", "ship": "square", "tent": "leather", "interior": "beams", "tower": "timber", "beams": true,
-   "walls": [[206, 184, 148], [190, 168, 132]], "roof": [180, 148, 90], "trim": [108, 80, 56], "stone": [178, 168, 148],
+   "house": "thatch",
+   "boat": "rowing",
+   "ship": "square",
+   "tent": "leather",
+   "interior": "beams",
+   "tower": "timber",
+   "beams": true,
+   "walls": [
+    [
+     206,
+     184,
+     148
+    ],
+    [
+     190,
+     168,
+     132
+    ]
+   ],
+   "roof": [
+    180,
+    148,
+    90
+   ],
+   "trim": [
+    108,
+    80,
+    56
+   ],
+   "stone": [
+    178,
+    168,
+    148
+   ],
    "sources": [
-    {"url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/7F*.html", "says": "ch. 72-73: trenches, a rampart and palisade 12 ft high with battlements, turrets every 80 ft, sharpened stumps, hidden stake pits called lilies, buried iron hooks"},
-    {"url": "https://en.wikipedia.org/wiki/Murus_gallicus", "says": "a frame of long timber beams filled with earth and rubble, large stones at the face"},
-    {"url": "https://www.ancient-history-sites.com/?p=132624", "says": "timber posts, woven rods and daub, roofs of reed or straw thatch"},
-    {"url": "https://larp.com/legioxx/tentcamp.html", "says": "a reconstructed Roman goatskin tent about ten feet square and five feet tall"}
+    {
+     "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/7F*.html",
+     "says": "ch. 72-73: trenches, a rampart and palisade 12 ft high with battlements, turrets every 80 ft, sharpened stumps, hidden stake pits called lilies, buried iron hooks"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Murus_gallicus",
+     "says": "a frame of long timber beams filled with earth and rubble, large stones at the face"
+    },
+    {
+     "url": "https://www.ancient-history-sites.com/?p=132624",
+     "says": "timber posts, woven rods and daub, roofs of reed or straw thatch"
+    },
+    {
+     "url": "https://larp.com/legioxx/tentcamp.html",
+     "says": "a reconstructed Roman goatskin tent about ten feet square and five feet tall"
+    }
    ]
   },
   "constantinople-1453": {
    "says": "Constantinople, 1453: walls of limestone with courses of brick, towers up to 20 m; galleys with one row of oars showing, a lateen sail and a spur at the bow.",
-   "house": "roman", "boat": "galley", "ship": "galley", "tent": "canvas", "interior": "masonry",
-   "walls": [[222, 204, 172], [212, 188, 154]], "roof": [176, 98, 72], "trim": [96, 88, 76], "stone": [206, 196, 172], "bands": [176, 98, 76],
+   "house": "roman",
+   "boat": "galley",
+   "ship": "galley",
+   "tent": "canvas",
+   "interior": "masonry",
+   "walls": [
+    [
+     222,
+     204,
+     172
+    ],
+    [
+     212,
+     188,
+     154
+    ]
+   ],
+   "roof": [
+    176,
+    98,
+    72
+   ],
+   "trim": [
+    96,
+    88,
+    76
+   ],
+   "stone": [
+    206,
+    196,
+    172
+   ],
+   "bands": [
+    176,
+    98,
+    76
+   ],
    "sources": [
-    {"url": "https://www.worldhistory.org/Theodosian_Walls/", "says": "limestone blocks and brick courses; inner wall about 12 m, towers about 20 m, some 70 m apart, a ditch 20 m wide"},
-    {"url": "https://en.wikipedia.org/wiki/Galley", "says": "late medieval war galleys: length to breadth about 8 to 1, some 25 pairs of oars, lateen sails, a spur at the bow"}
+    {
+     "url": "https://www.worldhistory.org/Theodosian_Walls/",
+     "says": "limestone blocks and brick courses; inner wall about 12 m, towers about 20 m, some 70 m apart, a ditch 20 m wide"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Galley",
+     "says": "late medieval war galleys: length to breadth about 8 to 1, some 25 pairs of oars, lateen sails, a spur at the bow"
+    }
    ]
   },
   "london-1814": {
    "says": "St Giles and the Horse Shoe Brewery, London, 1814: poor brick terraces with party walls above the roofline and lived-in cellars on a cobbled cul-de-sac; a tall wooden porter vat bound with iron hoops; a high brick brewery wall. Window pattern and colours are drawing choices.",
-   "house": "terrace", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "masonry", "street": "cobble",
-   "walls": [[176, 112, 88], [158, 104, 86], [188, 140, 104]], "roof": [92, 88, 96], "trim": [236, 228, 208], "stone": [178, 110, 88],
+   "house": "terrace",
+   "boat": "rowing",
+   "ship": "square",
+   "tent": "canvas",
+   "interior": "masonry",
+   "street": "cobble",
+   "walls": [
+    [
+     176,
+     112,
+     88
+    ],
+    [
+     158,
+     104,
+     86
+    ],
+    [
+     188,
+     140,
+     104
+    ]
+   ],
+   "roof": [
+    92,
+    88,
+    96
+   ],
+   "trim": [
+    236,
+    228,
+    208
+   ],
+   "stone": [
+    178,
+    110,
+    88
+   ],
    "sources": [
-    {"url": "https://en.wikipedia.org/wiki/London_Beer_Flood", "says": "wooden vat 22 ft tall bound with iron hoops of about 700 lb; a brick rear wall 25 ft high; New Street, a cul-de-sac in the St Giles rookery slum, with people living in cellars"},
-    {"url": "https://en.wikipedia.org/wiki/Terraced_houses_in_the_United_Kingdom", "says": "London brick terraces; the 1774 Building Act made party walls stand above the roofline"},
-    {"url": "https://www.ucl.ac.uk/bloomsbury-project/streets/dyott_street.htm", "says": "an 1815 Act calls the houses round Dyott Street for the most part poor and mean and in a very decayed state"}
+    {
+     "url": "https://en.wikipedia.org/wiki/London_Beer_Flood",
+     "says": "wooden vat 22 ft tall bound with iron hoops of about 700 lb; a brick rear wall 25 ft high; New Street, a cul-de-sac in the St Giles rookery slum, with people living in cellars"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Terraced_houses_in_the_United_Kingdom",
+     "says": "London brick terraces; the 1774 Building Act made party walls stand above the roofline"
+    },
+    {
+     "url": "https://www.ucl.ac.uk/bloomsbury-project/streets/dyott_street.htm",
+     "says": "an 1815 Act calls the houses round Dyott Street for the most part poor and mean and in a very decayed state"
+    }
    ]
   },
   "belgium-1815": {
    "says": "Brabant farm, 1815: walled farm buildings of sandstone and red brick; the limewash worn off the brick is a drawing choice.",
-   "house": "farm", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "beams",
-   "walls": [[236, 228, 210], [226, 212, 190]], "roof": [170, 88, 66], "trim": [86, 98, 84], "stone": [188, 150, 126],
+   "house": "farm",
+   "boat": "rowing",
+   "ship": "square",
+   "tent": "canvas",
+   "interior": "beams",
+   "walls": [
+    [
+     236,
+     228,
+     210
+    ],
+    [
+     226,
+     212,
+     190
+    ]
+   ],
+   "roof": [
+    170,
+    88,
+    66
+   ],
+   "trim": [
+    86,
+    98,
+    84
+   ],
+   "stone": [
+    188,
+    150,
+    126
+   ],
    "sources": [
-    {"url": "https://en.wikipedia.org/wiki/La_Haye_Sainte", "says": "a walled farmhouse compound in sandstone and red brick, much of it rebuilt in the 1700s"}
+    {
+     "url": "https://en.wikipedia.org/wiki/La_Haye_Sainte",
+     "says": "a walled farmhouse compound in sandstone and red brick, much of it rebuilt in the 1700s"
+    }
+   ]
+  },
+  "london-1666": {
+   "says": "The City of London before the Great Fire, 1666: tall timber-framed houses whose upper floors project over narrow cobbled alleys. Plaster colours, tiles and window pattern are drawing choices.",
+   "house": "jetty",
+   "boat": "rowing",
+   "ship": "square",
+   "tent": "canvas",
+   "interior": "beams",
+   "street": "cobble",
+   "walls": [
+    [
+     222,
+     206,
+     172
+    ],
+    [
+     206,
+     178,
+     140
+    ],
+    [
+     230,
+     218,
+     190
+    ]
+   ],
+   "roof": [
+    120,
+    82,
+    66
+   ],
+   "trim": [
+    88,
+    62,
+    46
+   ],
+   "stone": [
+    170,
+    150,
+    128
+   ],
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Fire_of_London",
+     "says": "typical multi-storey timbered tenement houses had jetties (projecting upper floors); an overcrowded warren of narrow, winding, cobbled alleys"
+    },
+    {
+     "url": "https://www.nationalarchives.gov.uk/education/resources/great-fire-of-london-examine-the-evidence/jettied-buildings-helped-the-fire-spread/",
+     "says": "timber-framed, jettied buildings lined both sides of narrow streets"
+    }
    ]
   }
  }

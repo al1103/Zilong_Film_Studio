@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { beatSeconds, digits, factProblems, openingTag, saidAt, stageBrief, stagedProblems, tidyStory } from '../tools/stage-brief.mjs';
+import { spawnSync } from 'node:child_process';
+import { beatSeconds, calendarLeaf, digits, factProblems, openingTag, saidAt, stageBrief, stagedProblems, tidyStory } from '../tools/stage-brief.mjs';
 import { fetchArticle, storyPrompt, writeDrawn } from '../tools/write-drawn.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,6 +120,54 @@ test('no half-way figures, no armoured monk, and a story the drawings cannot sho
   assert.equal(seen.length, 1);                      // no second call, no tokens spent on it
   assert.equal(openingTag({ place: 'Capitoline Hill, Rome', year: -390 }), 'Capitoline Hill, 390 BC');
   assert.equal(openingTag({ place: 'Malmesbury Abbey, England', year: 1010, when: 'early 11th century' }), 'early 11th century');
+});
+
+test('geese, fire, flight and a fall are drawn from one word of the story', () => {
+  const story = thinStory();
+  story.beats[2].effect = 'geese';
+  story.beats[3].effect = 'fire';
+  story.beats[4].effect = 'fly';
+  story.beats[7].effect = 'fall';
+  const { brief, problems } = stageBrief(story);
+  assert.deepEqual(problems, []);
+  const has = (i, what) => brief.beats[i].events.find((e) => e.do === what);
+  assert.ok(has(2, 'geese') && has(3, 'blaze'));
+  for (const i of [4, 7]) assert.ok(has(i, 'puppet').wings && has(i, 'puppet').move.length);
+  assert.ok(has(7, 'puppet').move[0].to[1] > has(7, 'puppet').where[1]);      // a fall goes down
+  assert.equal(calendarLeaf('September 2, 1666'), 'September/2');
+});
+
+test('a monk is never drawn in armour or another colour, and 1666 has its own narrow street', () => {
+  const story = { ...thinStory(), year: 1066, setting: 'england-1066' };
+  story.cast = story.cast.map((c) => ({ ...c, name: 'William', role: 'monk', outfit: 'medieval' }));
+  assert.match(stageBrief(story).problems.join('\n'), /a monk wears outfit "monk-benedictine"/);
+  story.cast = story.cast.map((c) => ({ ...c, outfit: 'monk-benedictine', look: 'adult' }));
+  const { brief } = stageBrief(story);
+  assert.ok(Object.values(brief.comic.cast).every((c) => !c.puppet.flat.coat));
+  const london = { ...thinStory(), year: 1666, setting: 'london-1666' };
+  london.cast = london.cast.map((c) => ({ ...c, outfit: c.outfit === 'woman-1814' ? 'townswoman-1666' : 'townsman-1666' }));
+  const street = stageBrief(london).brief.comic.panels.find((p) => p.id === 'street-3');
+  assert.equal(street.props.filter((p) => p.kind === 'house').length, 4);
+  assert.ok(!street.props.some((p) => p.kind === 'wall'));
+});
+
+test('the new dress, set and moving things draw, and their research is written down', () => {
+  const code = `
+import sys, tempfile; sys.path.insert(0, 'tools/comic-history')
+import flatcast, motion, scenery
+from PIL import Image, ImageDraw
+new = ['monk-benedictine', 'townsman-1666', 'townswoman-1666', 'roman-civilian']
+brief = {'comic': {'cast': {n: {'side': 'A', 'puppet': {'flat': {'outfit': n}}} for n in new}}}
+assert flatcast.research_problems(brief) == []
+for n in new: flatcast.build(n, {'side': 'A', 'puppet': {'flat': {'outfit': n}}}, tempfile.mkdtemp())
+assert scenery.STYLES['london-1666']['house'] == 'jetty' and scenery.STYLES['london-1666']['sources']
+img = Image.new('RGB', (1080, 1920)); d = ImageDraw.Draw(img)
+for kind in ('geese', 'blaze'): motion.draw(d, {'do': kind, 'where': [0.5, 0.6], 'alarm': True, 'seed': 1}, 0.8, img.size, 1.0)
+motion.wings(d, 540, 1200, 420, 0.3, True, 1.0)
+assert img.getbbox()
+`;
+  const run = spawnSync('python3', ['-c', code], { cwd: root, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
 });
 
 const answering = (replies, seen = []) => ({ beta: { messages: { stream: (body) => ({ finalMessage: async () => {

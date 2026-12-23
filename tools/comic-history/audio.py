@@ -307,6 +307,18 @@ def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, 
             fx += stamp(at, 1.0) + 0.5 * bandnoise(60, 400) * env(at, 0.004, 0.25)
             for k in range(9):
                 fx += slap(at + 0.12 + 0.09 * k, 0.4 - 0.03 * k)
+        elif kind == 'geese':                    # honks, quick and loud when the flock is alarmed
+            end = min(e.get('t_end', at + 4), at + 4)
+            x, step = at + 0.15, 0.26 if e.get('alarm') else 0.9
+            while x < end:
+                f = 430 + 90 * ((int(x * 37)) % 3)
+                fx += (0.3 if e.get('alarm') else 0.14) * tone(f, x, 0.09, (1, 0.8, 0.6, 0.4), 0.004, 0.05)
+                x += step
+        elif kind == 'blaze':                    # a low roar and crackles
+            end = min(e.get('t_end', at + 6), at + 6)
+            fx += 0.2 * bandnoise(60, 300) * window(at, end, 0.6)
+            for k in range(int((end - at) * 9)):
+                fx += 0.12 * bandnoise(2000, 8000) * env(at + k / 9 + 0.05 * ((k * 7) % 3), 0.0005, 0.008)
         elif kind == 'spray':
             fx += 0.14 * bandnoise(1800, 8000) * window(at, at + float(e.get('dur', 1.0)) + 0.5, 0.12)
         elif kind == 'drip':
