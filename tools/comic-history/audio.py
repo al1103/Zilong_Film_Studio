@@ -299,6 +299,22 @@ def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, 
                 fx += slap(x, 0.3 * q)
             if e.get('t_end') is not None:
                 fx += slap(e['t_end'] + 0.2, 0.25 * q) + slap(e['t_end'] + 0.6, 0.2 * q)
+        elif kind == 'surge':                    # a low rumble and the wash of the liquid arriving
+            end = at + float(e.get('dur', 1.4)) + 2.2
+            fx += 0.55 * bandnoise(40, 220) * window(at, end, 0.35) + 0.16 * bandnoise(600, 4200) * window(at + 0.1, end - 0.6, 0.45)
+            fx += stamp(at + 0.15, 0.7)
+        elif kind == 'breach':                   # masonry giving way: a heavy hit and a tumble of bricks
+            fx += stamp(at, 1.0) + 0.5 * bandnoise(60, 400) * env(at, 0.004, 0.25)
+            for k in range(9):
+                fx += slap(at + 0.12 + 0.09 * k, 0.4 - 0.03 * k)
+        elif kind == 'spray':
+            fx += 0.14 * bandnoise(1800, 8000) * window(at, at + float(e.get('dur', 1.0)) + 0.5, 0.12)
+        elif kind == 'drip':
+            end = e.get('t_end', at + 3)
+            x = at + 0.45
+            while x < end:
+                fx += 0.12 * tone(880.0, x, 0.025, (1, 0.3), 0.001, 0.09)
+                x += 0.63
         elif kind == 'rain':
             fx += 0.06 * bandnoise(1500, 9000) * window(at, e.get('t_end', at + 2), 0.3)
     if punch:                                    # the opening hit on frame 0: a stamp, a low boom and a paper slap

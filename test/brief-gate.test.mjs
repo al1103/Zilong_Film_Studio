@@ -171,3 +171,17 @@ test('history sets need a sourced time and place on a new brief', () => {
   assert.deepEqual(settingProblems(brief({ sources: [{ url: 'https://example.org/houses', says: 'low stone houses' }] })), []);
   assert.deepEqual(settingProblems({ ...brief(), genre: 'story' }), []);
 });
+
+test('a new drawn film must move in every beat, show faces large and keep text readable (owner 23/12)', async () => {
+  const { craftProblems } = await import('../tools/brief-gate.mjs');
+  const still = { do: 'puppet', where: [0.5, 0.9], at: 0 };
+  const brief = { name: 'new-film', comic: { panels: [] }, beats: [{ role: 'hook', events: [still, { do: 'stamp', text: 'x', size: 40, at: 1 }] }, { role: 'twist', events: [still] }] };
+  const issues = craftProblems(brief).join('\n');
+  assert.match(issues, /Nhịp 1: không có gì chuyển động/);
+  assert.match(issues, /cú lật/);
+  assert.match(issues, /Mặt nhân vật nhỏ/);
+  assert.match(issues, /tối thiểu 72/);
+  const good = { do: 'puppet', where: [0.5, 0.9], at: 0, size: 640, move: [{ at: 1, to: [0.2, 0.9] }] };
+  assert.deepEqual(craftProblems({ name: 'new-film', comic: { panels: [] }, beats: [{ role: 'hook', events: [good, good] }, { role: 'twist', events: [good] }] }), []);
+  assert.deepEqual(craftProblems({ ...brief, name: 'alesia-two-walls' }), []);
+});

@@ -19,7 +19,34 @@ import { templateProblems } from './sameness.mjs';
 export function storyProblems(brief, rules = loadRetentionRules()) {
   // A habit Short's struggle, turn and loop (checkArc) used to be scored only on the finished mp4.
   return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : []), ...settingProblems(brief),
-    ...templateProblems(brief, rules), ...sourceProblems(brief), ...loopProblems(brief)];
+    ...templateProblems(brief, rules), ...sourceProblems(brief), ...loopProblems(brief), ...craftProblems(brief, rules)];
+}
+
+// Picture craft, asked of every new drawn film (owner 23/12: "chất lượng phim thế nào phải tốt hơn hiện tại chứ",
+// "tại sao ban đầu tạo không chăm chút ngay từ đầu xiết chặt luôn"): every beat moves, faces come close enough to
+// read, text is not shrunk below what a phone shows, and the turn is acted, not only stamped. Levels:
+// retention-rules.json "craft"; films made before the rule are listed there.
+export function craftProblems(brief, rules = loadRetentionRules()) {
+  const craft = rules.craft;
+  if (!craft || !brief.comic?.panels || ['kinetic', '3d'].includes(brief.comic.look) || craft.before.includes(brief.name)) return [];
+  const beats = brief.beats || [];
+  const events = beats.flatMap((b) => b.events || []);
+  if (!events.some((e) => e.do === 'puppet')) return [];
+  const moves = (e) => craft.motion.includes(e.do) || (e.do === 'puppet' && ((e.move || []).length > 0 || (e.then || []).length > 0));
+  const issues = [];
+  beats.forEach((beat, i) => {
+    if (!(beat.events || []).some(moves)) issues.push(`Nhịp ${i + 1}: không có gì chuyển động. Cho nhân vật đổi động tác ("then"), đi hoặc chạy ("move"), hoặc thêm chuyển động (${craft.motion.join(', ')}).`);
+    if (beat.role === 'twist' && !(beat.events || []).some((e) => craft.motion.includes(e.do) || (e.do === 'puppet' && (e.move || []).length))) {
+      issues.push(`Nhịp ${i + 1} (cú lật): phải có hành động thật (chạy, đi, ${craft.motion.join(', ')}), không chỉ chữ đóng dấu.`);
+    }
+  });
+  const close = events.filter((e) => e.do === 'puppet' && (e.close || Number(e.size) >= craft.faceSize)).length;
+  if (close < craft.faceShots) issues.push(`Mặt nhân vật nhỏ trên điện thoại: cần ít nhất ${craft.faceShots} lần nhân vật cỡ lớn ("size" >= ${craft.faceSize} hoặc "close": true), mới có ${close}.`);
+  for (const e of events) {
+    const min = craft.minText[e.do];
+    if (min && e.size != null && Number(e.size) < min) issues.push(`Chữ "${e.text}" cỡ ${e.size}, khó đọc trên điện thoại: ${e.do} tối thiểu ${min}.`);
+  }
+  return issues;
 }
 
 // A 100-day video does not end where it began (owner 23/12: "Bỏ đoạn kết lặp"): the last shot shows something
@@ -44,7 +71,7 @@ export function sourceProblems(brief) {
 
 // History sets are drawn for a real time and place (owner 18/12: tra trên mạng trước khi vẽ; scenery.py 23/12): a scene
 // with buildings, boats, tents or walls names a sourced style, or brings its own sources.
-const DATED = ['house', 'hill-town', 'boat', 'ship', 'tent', 'wall', 'tower', 'palisade', 'trench', 'stakes'];
+const DATED = ['house', 'vat', 'flood', 'hill-town', 'boat', 'ship', 'tent', 'wall', 'tower', 'palisade', 'trench', 'stakes'];
 const stylesFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'comic-history', 'scene-styles.json');
 export function settingProblems(brief) {
   if (!brief.comic?.panels || !['history', 'longform'].includes(brief.genre || 'history')) return [];
