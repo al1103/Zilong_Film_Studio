@@ -10,7 +10,9 @@ Usage:
 
 Per frame it prints: size, average brightness (luma 0-255), contrast (luma spread),
 blown highlights and crushed blacks (% of pixels), sharpness (variance of the
-Laplacian in the middle band, where the subject is), noise (Immerkaer sigma), JPEG
+Laplacian in the middle band, where the subject is), empty (% of the frame in large
+near-flat areas, a plain gradient counts as flat), burnt (% in flat areas with a channel
+at 245+: glow that ate the surface), noise (Immerkaer sigma), JPEG
 or codec blockiness (8x8 seam ratio, robust to 2x/4x upscaled frames), and how much it differs from the frame before.
 Each frame gets a list of flags. A flag is a reason for the reviewer to look at that
 frame at full size, not a verdict: a calendar card is meant to be flat, a white
@@ -51,7 +53,7 @@ LIMITS = {
 def laplacian_var(gray):
     g = gray.astype(np.float32)
     lap = -4 * g[1:-1, 1:-1] + g[:-2, 1:-1] + g[2:, 1:-1] + g[1:-1, :-2] + g[1:-1, 2:]
-    return float(lap.var())
+    return float(lap.var()) if lap.size else 0.0
 
 
 def noise_sigma(gray):
@@ -61,6 +63,8 @@ def noise_sigma(gray):
          - 2 * g[1:-1, :-2] + 4 * g[1:-1, 1:-1] - 2 * g[1:-1, 2:]
          + g[2:, :-2] - 2 * g[2:, 1:-1] + g[2:, 2:])
     h, w = gray.shape
+    if not k.size:
+        return 0.0
     return float(np.sqrt(np.pi / 2) * np.abs(k).sum() / (6 * (w - 2) * (h - 2)))
 
 
@@ -77,6 +81,8 @@ def blockiness(gray):
     """
     g = gray.astype(np.float32)
     dx = np.abs(np.diff(g, axis=1))
+    if dx.shape[1] < 9:
+        return 1.0
     cols = np.arange(dx.shape[1])
     seam = dx[:, cols % 8 == 7].mean()
     off = dx[:, cols % 8 != 7].mean()
@@ -87,6 +93,49 @@ def blockiness(gray):
     if same > 0.5:
         ratio = min(ratio, float(seam / same))
     return ratio
+
+
+EMPTY = {'tol': 1.0, 'burnt_tol': 2.4, 'burnt_at': 245, 'min_area': 0.02}   # limits per genre: retention-rules.json "picture"
+
+
+def plain_areas(img):
+    """(empty %, burnt %): how much of the frame shows nothing (owner 23/12, "chất lượng phải tốt").
+
+    The frame shrinks to 432 px on its short side (grain and codec noise average out) and splits into 8x8 blocks.
+    A block is empty when almost nothing is left after taking out its own brightness slope, so a bare gradient sky
+    is as empty as a flat wall. Only areas of 2% of the frame or more count, which leaves out the insides of
+    letters, HUD cards and small shapes."""
+    w, h = img.size
+    k = 432 / min(w, h)
+    s = np.asarray(img.resize((round(w * k), round(h * k)), Image.BOX), np.float32)
+    rows, cols = s.shape[0] // 8, s.shape[1] // 8
+    b = s[:rows * 8, :cols * 8].reshape(rows, 8, cols, 8, 3).transpose(0, 2, 1, 3, 4)
+    u = np.arange(8, dtype=np.float32) - 3.5
+    mean = b.mean((2, 3), keepdims=True)
+    gx = (b * u[None, None, None, :, None]).sum((2, 3), keepdims=True) / (8 * (u ** 2).sum())
+    gy = (b * u[None, None, :, None, None]).sum((2, 3), keepdims=True) / (8 * (u ** 2).sum())
+    rest = b - mean - gx * u[None, None, None, :, None] - gy * u[None, None, :, None, None]
+    detail = np.sqrt((rest ** 2).mean((2, 3))).max(-1)
+    flat = detail < EMPTY['tol']
+    least = EMPTY['min_area'] * rows * cols
+    seen = np.zeros_like(flat)
+    empty = 0
+    for start in zip(*np.nonzero(flat)):
+        if seen[start]:
+            continue
+        seen[start] = True
+        stack, n = [start], 0
+        while stack:
+            y, x = stack.pop()
+            n += 1
+            for c in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= c[0] < rows and 0 <= c[1] < cols and flat[c] and not seen[c]:
+                    seen[c] = True
+                    stack.append(c)
+        if n >= least:
+            empty += n
+    burnt = (mean[:, :, 0, 0].max(-1) >= EMPTY['burnt_at']) & (detail < EMPTY['burnt_tol'])
+    return round(100 * empty / flat.size, 1), round(100 * float(burnt.mean()), 1)
 
 
 def measure(path, size=None, img=None):
@@ -104,6 +153,7 @@ def measure(path, size=None, img=None):
         'sharp': round(laplacian_var(band), 1), 'noise': round(noise_sigma(gray), 2),
         'blocky': round(blockiness(gray), 3),
     }
+    m['empty'], m['burnt'] = plain_areas(img)
     flags = []
     if size and (w, h) != size:
         flags.append(f'size {w}x{h}, expected {size[0]}x{size[1]}')
@@ -262,9 +312,9 @@ def main(argv):
     else:
         rows += link([measure(f, size) for f in files], None)
     summary = {'frames': len(rows), 'flagged': sum(1 for r in rows if r['flags']), 'limits': LIMITS, 'rows': rows}
-    lines = ['| Frame | Luma | Contrast | Blown % | Sharp | Noise | Flags |', '|---|---|---|---|---|---|---|']
+    lines = ['| Frame | Luma | Contrast | Blown % | Empty % | Burnt % | Sharp | Noise | Flags |', '|---|---|---|---|---|---|---|---|---|']
     for r in rows:
-        lines.append(f"| {os.path.basename(r['file'])} | {r['luma']} | {r['contrast']} | {r['blown']} | {r['sharp']} | {r['noise']} | {'; '.join(r['flags']) or 'ok'} |")
+        lines.append(f"| {os.path.basename(r['file'])} | {r['luma']} | {r['contrast']} | {r['blown']} | {r['empty']} | {r['burnt']} | {r['sharp']} | {r['noise']} | {'; '.join(r['flags']) or 'ok'} |")
     table = '\n'.join(lines) + '\n'
     if json_out:
         with open(json_out, 'w') as fh:

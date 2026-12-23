@@ -12,7 +12,29 @@ Chấm trên file .mp4 cuối cùng, xem trên điện thoại (9:16, 1080×1920
 | 6 | Nội dung khớp chủ đề | Hình minh hoạ đúng nội dung từng beat, có thông tin ngoài tiêu đề | review người + kiểm tra research/beat |
 | 5b | Giữ chân (docs/retention-rules.md) | Giọng bắt đầu trong 1s, 3s đầu không đứng hình; brief có hook ≤10 từ, twist ở 60–75%, câu hỏi kết; 180–200 từ/phút | `silencedetect`, `freezedetect`, `--script` |
 | 5c | Mạch truyện (`arc`, challenge và habit) | Nhân vật vật lộn ≥2 lần, có một lúc suýt bỏ từ 35% trở đi; một biến chuyển rõ (cảnh mechanism/reward đầu tiên sau lúc khó cuối) ở 55–78%; câu cuối lặp một từ của hook; mỗi chuỗi cảnh bên trong cơ thể đi ngay sau một cảnh walker, tối đa 3 cảnh liền | `checkArc` trên brief (`--script`); thiếu một ý là dưới 8 |
+| 5e | Mạch lạc (`coherence`, mọi thể loại, chủ repo 23/12) | Một câu chuyện: có `spine`, mỗi nhịp nối với nhịp trước bằng "vì thế" hoặc "nhưng", câu hỏi của hook được trả lời ở cuối | `tools/brief-gate.mjs` trước khi dựng; `qa-video` trên mp4; brief cũ không chấm |
 | 5d | Hình đúng mô tả (`look`, habit) | Mỗi shot có `see`; đầu gây tò mò; cắt lớp 3D có nhãn và so sánh ngày 1/100; cơ thể ngày 100 hiện ra với thay đổi có nguồn; 100 ngày dùng 3D; khung xem trước khớp mô tả (agent ≥8, hoặc `video-approver` DUYỆT, hoặc chủ repo duyệt) | `checkLook` + `tools/review-look.mjs` trước render |
 | 7 | Render ổn định | `make:brief` chạy hết không lỗi trên máy sạch; test pass; có smoke test render | CI + test |
 
 Chạy `node tools/qa-video.mjs out/<video>.mp4` (thêm `--script <brief.json>`) để đo các mục 1, 3, 5, 5b tự động; lệnh trả về lỗi khi một mục dưới 8.
+
+## Chi tiết hình (bắt buộc trước khi dựng đủ, chủ repo 23/12)
+
+`node tools/brief-gate.mjs brief.json --frames <khung xem trước>` đo bằng `tools/frame-quality.py`:
+
+- **trống:** % khung là mảng phẳng lớn (từ 2% khung trở lên; trời chuyển màu trơn cũng tính là trống);
+- **cháy:** % khung phẳng vì quá sáng.
+
+| Loại | Trống, hình cũ | Trống, hình mới | Mức trung bình tối đa |
+|---|---|---|---|
+| 100 ngày (`habit`) | 38 (preview), 41–45 (mp4 18/12) | 17 | 30 |
+| Roblox | 50 (cháy 20) | 24 (cháy 5) | 35 (cháy 12) |
+| Thị trấn (`town`) | 21 | 8 | 15 |
+| Đếm số (`counter`) | 45 | 21 | 32 |
+| Blink | 35 | 24 | 30, chỉ cảnh báo (2 khung mẫu) |
+| Lịch sử, truyện giấy (`comic`) | 66 (preview), 44–66 (mp4 18/12) | đang nâng | 40, chỉ cảnh báo tới khi đo hình mới |
+| Kinetic, gấp giấy 3D | chưa đo | chưa đo | chỉ in số đo |
+
+Mức ở `shotcraft/retention-rules.json` → `picture`; `warnOnly: true` là chỉ báo. Số "trống" nói cảnh có nhiều chi tiết hay không,
+không nói cảnh đẹp hay không: nền nhiễu hạt cũng qua, nên `video-reviewer` vẫn phải nhìn khung thật. Đo trên khung PNG xem trước;
+mp4 nén làm mờ vân nên ra số cao hơn.

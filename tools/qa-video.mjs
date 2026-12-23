@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
 import { narrationGaps } from '../src/briefVideoUtils.js';
-import { checkArc, checkBriefRetention, checkLook, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkStage, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
+import { checkArc, checkCoherence, isLegacy, checkBriefRetention, checkLook, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkStage, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALL_RULES = loadRetentionRules();
@@ -118,6 +118,14 @@ export function scoreMeasurements(m, script, options = {}) {
     const issues = checkArc(script, RULES);
     scores.arc = clampScore(10 - issues.length * 3);
     notes.arc = issues.length ? issues.join(' ') : 'story arc: struggle, a late low point, a turn in the twist window, the ending loops to the hook';
+  }
+
+  // Coherence (owner 23/12, "cốt truyện phải hay mạch lạc"): one spine, every beat linked to the one before.
+  // Briefs written before the rule keep their old score. Each gap costs 3, like the arc.
+  if (script && (script.beats?.length || script.lines?.length || script.habit?.shots) && !isLegacy(script)) {
+    const issues = checkCoherence(script, ALL_RULES);
+    scores.coherence = clampScore(10 - issues.length * 3);
+    notes.coherence = issues.length ? issues.join(' ') : 'mạch truyện: có xương sống, mỗi nhịp nối với nhịp trước, hook được trả lời';
   }
 
   // Frame 0 and the first second (Khung mở đầu): measured on the picture for any

@@ -4,6 +4,8 @@ cd "$(dirname "$0")"
 
 SCRIPT=${1:?Usage: bash make-brief.sh <script.json>}
 SELECTION=${2:-out/brief-style-selection.json}
+# Story gate (owner 23/12: "cốt truyện phải hay mạch lạc"): stops a new brief with no spine or loose links.
+node tools/brief-gate.mjs "$SCRIPT"
 node tools/ensure-sim.mjs
 
 # Voice first: beats stretch to fit their narration before anything is timed.

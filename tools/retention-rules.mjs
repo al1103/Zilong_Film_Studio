@@ -508,6 +508,155 @@ export function checkStage(script, allRules = loadRetentionRules()) {
   return problems;
 }
 
+// Mạch truyện (chủ repo 23/12: "cốt truyện phải hay mạch lạc", docs/retention-rules.md "Xương sống và móc nối"):
+// a brief says in one place what its story is ("spine": who, wants, against, turn, change, plus the question the
+// hook opens and the answer the end gives), and every beat after the first says how it follows from what came
+// before ("link": { how: so | but | then, why }). checkCoherence holds the text to that. It runs before narration
+// and Blender (tools/brief-gate.mjs), in title-to-brief, in the script reviewer and in qa-video. Formats told in a
+// few words on screen (habit, roblox shot lists) need only the spine. Briefs from before the rule are listed in
+// shotcraft/legacy-briefs.json: they only warn.
+export const LINKS = ['so', 'but', 'then'];
+export const SPINE = ['who', 'wants', 'against', 'turn', 'change', 'question', 'answer'];
+const SPINE_VI = { who: 'nhân vật chính', wants: 'muốn gì', against: 'cái gì cản', turn: 'cú lật', change: 'cuối cùng đổi gì', question: 'câu hỏi mà hook mở ra', answer: 'câu trả lời ở cuối' };
+const VI_LETTERS = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/giu;
+const VI_STOP = new Set(('và là của có không một những các cho với thì mà được đã đang sẽ này kia đó đây ở trong ngoài ra vào lên xuống đi lại khi nào ai gì '
+  + 'cũng chỉ rất như để vì nên nhưng rồi bị người tôi bạn nó họ mình cả mỗi từ đến tới theo thế vậy sao hơn nhất nữa còn vẫn hay hoặc nếu bao nhiêu chưa phải sau trước giờ lúc '
+  + 'cái con chiếc cứ mới luôn à ơi nhé nha đâu làm').split(' '));
+const plainText = (text = '') => String(text).replace(/[*_]/g, '').normalize('NFC');
+
+export function isVietnamese(text = '') {
+  return (plainText(text).match(VI_LETTERS) || []).length / Math.max(1, wordCount(text)) > 0.3;
+}
+
+// The words that carry a sentence's idea: stemmed content words and numbers in English, non-filler syllables in Vietnamese.
+export function ideaWords(text = '', vi = isVietnamese(text)) {
+  const clean = plainText(text).toLowerCase();
+  if (vi) return new Set((clean.match(/[\p{L}\p{N}]+/gu) || []).filter((w) => (w.length >= 2 || /\d/.test(w)) && !VI_STOP.has(w)));
+  return new Set([...keyWords(clean), ...numbersIn(clean)]);
+}
+const shares = (a, b) => [...a].some((w) => b.has(w));
+
+// The story in order: beats, or the "beat" groups of a line-by-line format (town, counter, blink).
+export function storyUnits(script) {
+  if (script?.beats?.length) return script.beats.map((b, i) => ({ name: `beat ${i + 1}`, role: b.role, link: b.link, text: plainText(b.narration || b.say || '') }));
+  const units = [];
+  for (const line of script?.lines || []) {
+    const last = units.at(-1);
+    if (last && last.beat === line.beat) { last.text += ` ${plainText(line.text)}`; last.link ||= line.link; } else {
+      units.push({ name: `nhịp "${line.beat}"`, beat: line.beat, role: ['twist', 'lat'].includes(line.beat) ? 'twist' : line.role, link: line.link, text: plainText(line.text) });
+    }
+  }
+  return units;
+}
+
+const NOT_NAMES = /^(I|A|Mr|Mrs|Ms|Dr|January|February|March|April|May|June|July|August|September|October|November|December|(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?|Christmas|Day|God|Earth|Mom|Dad|Grandma|Grandpa|Uncle|Aunt|[IVXL]+|[A-Z0-9]+|\p{Lu}\p{L}*(ans?|ish|ese|French|Dutch|Greeks?|Turks?|Germans?))$/u;
+// Proper names in a text: capitalised words that do not open a sentence; a name explained on the spot
+// ("their commander, Johann Rall," / "Rall, their commander,") introduces itself.
+export function lateNames(text, known) {
+  const out = [];
+  for (const sentence of plainText(text).split(/(?<=[.!?…:])\s+/)) {
+    for (const m of sentence.matchAll(/(?<=\s)\p{Lu}[\p{L}'’]+(?:\s\p{Lu}[\p{L}'’]+)*/gu)) {
+      const words = m[0].replace(/['’]s\b/g, '').split(/\s+/).filter((w) => !NOT_NAMES.test(w));
+      if (!words.length || words.some((w) => known.includes(w.toLowerCase()))) continue;
+      const before = sentence.slice(0, m.index).trimEnd();
+      const after = sentence.slice(m.index + m[0].length);
+      if (/,$/.test(before) || /^,\s+(the|a|an|his|her|their|its|một|người|vị)\b/iu.test(after)) continue;
+      if (/\b(a|an|the|his|her|their)\s+(\p{Ll}+\s+){0,2}(named|called)$|(tên|tên là|gọi là)$/iu.test(before)) continue;
+      out.push(m[0]);
+    }
+  }
+  return out;
+}
+
+export function checkCoherence(script, allRules = loadRetentionRules()) {
+  const rule = allRules.coherence || {};
+  const issues = [];
+  const spine = script?.spine || {};
+  const shots = script?.habit?.shots || (!script?.beats?.length && !script?.lines?.length ? script?.shots : null);
+  const units = shots
+    ? shots.map((s, i) => ({ name: `shot ${i + 1}`, text: plainText(s.text || s.caption || '').replace(/\//g, ' ') }))
+    : storyUnits(script);
+  if (units.length < 3) return ['Truyện cần ít nhất mở, giữa và kết.'];
+  const vi = isVietnamese(units.map((u) => u.text).join(' '));
+  const ideas = (text) => ideaWords(text, vi);
+
+  const [least, most] = rule.spineWords || [2, 25];
+  const missing = SPINE.filter((k) => wordCount(spine[k]) < (k === 'who' ? 1 : least));
+  if (missing.length) issues.push(`Thiếu xương sống truyện: "spine" cần ${missing.map((k) => `${k} (${SPINE_VI[k]})`).join(', ')}.`);
+  for (const k of SPINE) if (wordCount(spine[k]) > most) issues.push(`spine.${k} dài ${wordCount(spine[k])} từ; nói gọn trong ${most} từ.`);
+  if (missing.length === SPINE.length) return issues;          // nothing to hold the text to yet
+
+  const opening = ideas([script.title, script.hook, script.comic?.hook?.text ?? script.comic?.hook, script.premise, units[0].text, units[1].text].filter((x) => typeof x === 'string').join(' '));
+  const ending = ideas(units.slice(shots ? -3 : -2).map((u) => u.text).join(' '));
+  if (spine.question && !shares(ideas(spine.question), opening)) issues.push(`Hook không mở ra câu hỏi của truyện ("${spine.question}"): đoạn mở phải nhắc tới nó.`);
+  if (spine.answer) {
+    if (!shares(ideas(spine.answer), ending)) issues.push(`Lời hứa của hook chưa được trả: đoạn kết không nói tới "${spine.answer}".`);
+    if (spine.question && ![...ideas(spine.answer)].some((w) => !ideas(spine.question).has(w))) issues.push('spine.answer chỉ lặp lại câu hỏi; ghi câu trả lời thật.');
+  }
+  if (shots) return issues;
+
+  const half = units.slice(0, Math.max(2, Math.ceil(units.length / 2))).map((u) => u.text).join(' ');
+  if (spine.who && !shares(ideas(spine.who), ideas(`${script.title || ''} ${script.premise || ''} ${half}`))) issues.push(`Nhân vật chính ("${spine.who}") không được giới thiệu ở nửa đầu.`);
+  const twist = units.findIndex((u) => u.role === 'twist');
+  if (twist > 0 && spine.turn && !shares(ideas(spine.turn), ideas(`${units[twist].text} ${units[twist + 1]?.text || ''}`))) issues.push(`Cú lật trong spine.turn ("${spine.turn}") không có trong lời của ${units[twist].name}.`);
+
+  // every beat follows from what came before
+  let thens = 0;
+  let buts = 0;
+  units.forEach((u, i) => {
+    if (i === 0) return;
+    const link = u.link || {};
+    if (!LINKS.includes(link.how) || wordCount(link.why) < (rule.whyMinWords ?? 3)) {
+      issues.push(`${u.name} chưa nối với phần trước: thêm "link": { "how": "so" (vì thế) | "but" (nhưng), "why": "..." }.`);
+      return;
+    }
+    if (link.how === 'then') thens += 1;
+    if (link.how === 'but') buts += 1;
+    if (!shares(ideas(link.why), ideas(units.slice(0, i).map((x) => x.text).join(' ')))) issues.push(`Móc nối của ${u.name} ("${link.why}") không nhắc tới điều gì đã xảy ra trước đó.`);
+    if (i === twist && link.how === 'then') issues.push(`Cú lật (${u.name}) không thể nối bằng "và rồi": nó phải đảo điều vừa kể ("but") hoặc là hậu quả của nó ("so").`);
+  });
+  const allowed = Math.max(1, Math.floor(units.length / (rule.beatsPerThen ?? 10)));
+  if (thens > allowed) issues.push(`Có ${thens} chỗ nối bằng "và rồi"; tối đa ${allowed}. Truyện mạch lạc đi bằng "vì thế" và "nhưng".`);
+  if (!buts && thens + buts < units.length - 1 && !issues.some((x) => x.includes('chưa nối'))) issues.push('Không có chỗ nào "nhưng": truyện chưa gặp trở ngại nào.');
+
+  issues.push(...storyFlow(script, units, vi, rule));
+  return issues;
+}
+
+// The two checks that need no extra field: a name dropped on the viewer at the end, and a beat told twice.
+export function storyFlow(script, units = storyUnits(script), vi = isVietnamese(units.map((u) => u.text).join(' ')), rule = loadRetentionRules().coherence || {}) {
+  const issues = [];
+  const spine = script.spine || {};
+  // what the picture already showed counts as introduced too: staged actors, map labels, "see" lines
+  const shown = script.beats?.length ? script.beats.slice(0, -1) : (script.lines || []).filter((l) => l.beat !== units.at(-1)?.beat);
+  const known = plainText([script.title, script.hook, script.premise, spine.who, spine.against, ...units.slice(0, -1).map((u) => u.text), JSON.stringify([shown, script.comic?.sides, script.comic?.panels])].filter(Boolean).join(' ')).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const teaser = /next/.test(units.at(-1)?.beat || '');        // a chapter that ends on the next one's hook
+  const late = units.length && !teaser ? lateNames(units.at(-1).text, known) : [];
+  if (late.length) issues.push(`Đoạn kết nhắc ${late.join(', ')} mà trước đó chưa giới thiệu: gài sớm hơn, hoặc giải thích ngay tại chỗ.`);
+  const sets = units.map((u) => ideaWords(u.text, vi));
+  const often = new Set([...new Set(sets.flatMap((s) => [...s]))].filter((w) => sets.filter((s) => s.has(w)).length > Math.max(2, units.length * 0.4)));
+  for (let a = 0; a < units.length; a += 1) {
+    for (let b = a + 1; b < units.length; b += 1) {
+      if ((a === 0 && b === units.length - 1) || units[b].role === 'twist') continue;   // the ending loops to the hook, the twist pays back its clues
+      const [x, y] = [sets[a], sets[b]].map((s) => [...s].filter((w) => !often.has(w)));
+      const small = Math.min(x.length, y.length);
+      if (small < 4) continue;
+      const same = x.filter((w) => sets[b].has(w)).length / small;
+      if (same >= (rule.repeatShare ?? 0.7)) issues.push(`${units[b].name} kể lại ý của ${units[a].name} (${Math.round(same * 100)}% từ trùng): bỏ bớt một, hoặc cho nó thêm điều mới.`);
+    }
+  }
+  return issues;
+}
+
+export const LEGACY_PATH = path.join(ROOT, 'shotcraft', 'legacy-briefs.json');
+let legacyNames;
+export function isLegacy(script) {
+  legacyNames ||= new Set(JSON.parse(fs.readFileSync(LEGACY_PATH, 'utf8')).names);
+  return legacyNames.has(script?.name);
+}
+// What counts against a brief: nothing for one written before the rule.
+export const coherenceProblems = (script, allRules) => (isLegacy(script) ? [] : checkCoherence(script, allRules));
+
 // Story arc (QA area "arc", docs/retention-rules.md "Mạch truyện"): a challenge or
 // habit Short can pass every countable rule and still tell no story. It needs
 // the character struggling (at least two pain moments, the last of them late,

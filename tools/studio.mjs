@@ -17,6 +17,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { storyProblems } from './brief-gate.mjs';
+import { isLegacy } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PROFILES_PATH = path.join(ROOT, 'shotcraft', 'studio-profiles.json');
@@ -274,7 +276,15 @@ function main(argv) {
     const [, agent, verdict] = rest;
     const report = { done: flag('--done'), measure: flag('--measure'), blocked: flag('--blocked'), to: flag('--to') };
     const briefPath = flag('--brief');
-    const state = recordGate(load(dir), agent, verdict, report, studio);
+    const before = load(dir);
+    // Kịch bản và bảng shot chỉ qua cổng khi mạch truyện qua (chủ repo 23/12, tools/brief-gate.mjs).
+    const written = briefPath ?? before.brief;
+    if (verdict === 'pass' && ['A2', 'A5'].includes(agent) && written && fs.existsSync(written)) {
+      const script = JSON.parse(fs.readFileSync(written, 'utf8'));
+      const problems = isLegacy(script) ? [] : storyProblems(script);
+      if (problems.length) throw new Error(`${agent} chưa đạt: mạch truyện trượt.\n${problems.map((p) => `- ${p}`).join('\n')}`);
+    }
+    const state = recordGate(before, agent, verdict, report, studio);
     if (briefPath) {
       state.brief = briefPath;
       state.title = JSON.parse(fs.readFileSync(briefPath, 'utf8')).title ?? state.title;

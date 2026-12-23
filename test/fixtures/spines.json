@@ -1,0 +1,28 @@
+{
+ "comic-history/trenton-christmas-crossing": {
+  "spine": { "who": "Washington's army", "wants": "one win before the enlistments end", "against": "an icy river, a storm and rested Hessians", "turn": "the Hessians were not drunk, they were worn out", "change": "men about to go home sign on again", "question": "Why does the army that is losing the war cross an icy river to attack?", "answer": "The crossing on Christmas night gave the losing army men who signed on again" },
+  "links": [["but", "the army that attacks is cold, tired and about to go home"], ["so", "that small army needs a target it can beat"], ["but", "the frozen river stands between them and the Hessians"], ["so", "the crossing makes them three hours late, so they march at once"], ["but", "the attack looks easy because of a legend about the Hessians"], ["so", "the worn out Hessians can't hold the town"], ["so", "nearly 900 captured and hardly a loss changes minds in the army"]]
+ },
+ "comic-history/dancing-plague-1518": {
+  "spine": { "who": "a woman in Strasbourg and her city", "wants": "the dancing to stop", "against": "the doctors order more dancing", "turn": "the city's own records don't mention a single death", "change": "by September it ends on its own", "question": "Why would a woman start dancing in the street and not stop?", "answer": "nobody knows why, and it is still argued" },
+  "links": [["so", "the woman who starts dancing lives in one real street"], ["so", "her dancing in the street pulls others in"], ["so", "400 dancers force the city to ask the doctors"], ["but", "the cure of more dancing backfires"], ["but", "people sent to the shrine became a tale of death"], ["so", "with the tales of death gone, only the dancing is left to explain"]]
+ },
+ "comic-history/zanzibar-38-minutes": {
+  "spine": { "who": "Khalid, the rival heir", "wants": "to keep the sultan's palace", "against": "five British warships and a deadline", "turn": "the ships open fire at nine oh two", "change": "Khalid flees and his supporters pay for the shells", "question": "How can a whole war last thirty eight minutes?", "answer": "Khalid ran, and the whole war was over in thirty eight minutes" },
+  "links": [["so", "the shortest war needs a place to happen"], ["but", "the island under British protection loses its sultan"], ["so", "Khalid has moved into the palace and must defend it"], ["but", "Khalid's old cannons face five warships, so Britain sets a deadline"], ["but", "Khalid did not believe they would open fire"], ["so", "the royal yacht is sunk and nothing protects the palace"], ["so", "with the flag down Khalid has to run"]]
+ },
+ "comic-history/gps-einstein": {
+  "spine": { "who": "your phone", "wants": "to know where you stand", "against": "clocks in orbit that do not agree with clocks on your desk", "turn": "the clock in orbit gains time every day", "change": "the clocks are tuned slow so the phone is right", "question": "How does your phone know where you stand?", "answer": "Einstein's relativity is working in your pocket" },
+  "links": [["so", "to know where you stand the phone has to listen"], ["so", "each satellite sends the exact time, so lateness can be measured"], ["so", "each delay gives one distance"], ["but", "it all depends on a clock being right"], ["but", "the two clocks looked perfect"], ["so", "a clock that gains time every day ruins the distance"], ["so", "the clocks are tuned, and that tuning is relativity"]]
+ },
+ "town/chai-nhua": {
+  "spine": { "who": "tôi, người mới tới thị trấn", "wants": "biết vì sao chai tự lăn về", "against": "cả phố chỉ đồn, không ai thấy người trả chai", "turn": "ông Ba trồng hoa vào chai rồi trả về", "change": "cả thị trấn cùng ông Ba trồng hoa", "question": "Vì sao ở thị trấn này không ai được vứt chai nhựa?", "answer": "chai nào cũng còn nở hoa được" },
+  "links": { "canh-bao": ["so", "ai cũng giữ chai nhựa vì có một lời đồn"], "den": ["but", "tôi chưa biết lời đồn nên vứt chai"], "manh-moi": ["so", "tôi ngồi canh cửa ba ngày nên nghe được tiếng lạ"], "cai-gia": ["but", "chưa kịp hiểu tiếng lạch cạch thì bác Lâm cũng vứt chai"], "lat": ["so", "cái chai của tôi về với một bông hoa nên tôi rình"], "chot": ["so", "ông Ba trồng không kịp một mình"] }
+ },
+ "comic-history/stairs-100-days": {
+  "spine": { "who": "the walker", "wants": "to climb 5 flights a day for 100 days", "against": "stiff knees and a tempting lift", "turn": "movement feeds the cartilage", "change": "the same knee kept moving", "question": "What do 5 flights a day do to this knee?", "answer": "5 flights were worth it for the knee" }
+ },
+ "roblox/last-jump": {
+  "spine": { "who": "the runner", "wants": "to finish the lava obby", "against": "tiles that drop into lava", "turn": "the platform starts to sink", "change": "49 more stages appear", "question": "Is this the last jump?", "answer": "No, it is only stage 1 of 50" }
+ }
+}
