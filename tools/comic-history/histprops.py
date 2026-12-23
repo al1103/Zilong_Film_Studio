@@ -100,6 +100,24 @@ def setpiece(d, kind, x, y, w, h, line, rng, colour=None):
             d.line([(x, y - hh), (x, y - h)], fill=INK, width=line)
             d.polygon([(x, y - h), (x + w * 0.3, y - hh - 4), (x, y - hh - 4)], fill=SAIL, outline=INK, width=line)
         return True
+    if kind == 'palisade':                          # sharpened timbers in a row
+        n = max(4, int(w / max(14.0, h * 0.18)))
+        step = w / n
+        for k in range(n):
+            x0 = x - w / 2 + k * step
+            top = y - h + (0 if k % 2 == 0 else step * 0.7)
+            d.polygon([(x0, y), (x0, top), (x0 + step / 2, top - step * 0.5), (x0 + step, top), (x0 + step, y)], fill=col or WOOD, outline=INK, width=line)
+        d.line([(x - w / 2, y - h * 0.5), (x + w / 2, y - h * 0.5)], fill=INK, width=line + 2)
+        return True
+    if kind == 'trench':
+        d.rectangle((x - w / 2, y - h, x + w / 2, y), fill=(84, 62, 44), outline=INK, width=line)
+        return True
+    if kind == 'stakes':
+        n = max(4, int(w / max(20.0, h * 0.6)))
+        for k in range(n):
+            sx = x - w / 2 + (k + 0.5) * w / n
+            d.polygon([(sx - h * 0.14, y), (sx, y - h), (sx + h * 0.14, y)], fill=col or WOOD, outline=INK, width=line)
+        return True
     if kind == 'tent':
         d.polygon([(x - w / 2, y), (x, y - h), (x + w / 2, y)], fill=col or CLOTH, outline=INK, width=line)
         d.polygon([(x - w * 0.1, y), (x, y - h * 0.55), (x + w * 0.1, y)], fill=_shade(col or CLOTH, 0.45), outline=INK, width=line)

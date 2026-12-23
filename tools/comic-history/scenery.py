@@ -77,7 +77,7 @@ def ground_kind(ground, indoor, setting):
     return 'dirt'
 
 
-LAND = ('house', 'hill-town', 'tent', 'wall', 'tower', 'fence', 'bush', 'wheat', 'fire')
+LAND = ('house', 'hill-town', 'tent', 'wall', 'tower', 'fence', 'bush', 'wheat', 'fire', 'palisade', 'trench', 'stakes')
 
 
 class Canvas:
@@ -988,6 +988,12 @@ def wall_piece(c, x, y, w, h, st, tint, tower):
     rh = max(12, h / (22 if not tower else 26))
     courses(c, x0, top, x1, y, col, rh, rh * 2.2, 0.10, **kw)
     d.rectangle((x0, top, x1, y), outline=INK, width=ln)
+    if st.get('beams'):                              # murus gallicus: the ends of the timber frame show in the face
+        gap = max(34.0, h / 6)
+        for row, yy in enumerate(np.arange(top + gap * 0.6, y - gap * 0.3, gap)):
+            for xx in np.arange(x0 + gap * (0.5 + 0.5 * (row % 2)), x1 - gap * 0.3, gap * 1.15):
+                r = gap * 0.16
+                d.rectangle((xx - r, yy - r, xx + r, yy + r), fill=dark(WOOD, 0.1), outline=INK, width=max(1, ln // 2 + 1))
     m = max(16, min(w, c.w) / (17 if not tower else 6))
     mx, k = x0, 0
     while mx < x1 - 2:
@@ -1008,6 +1014,100 @@ def wall_piece(c, x, y, w, h, st, tint, tower):
     for _ in range(int(w / 60)):                     # weeds and fallen stones at the foot
         px = c.rng.uniform(x0, x1)
         tuft(c, px, y + 8, m * 0.35, (110, 118, 76), 5)
+
+
+def plank(c, x0, y0, x1, y1, col, point=0.0):
+    """One upright timber, with a sharpened top when point > 0 and a little grain."""
+    d, ln, rng = c.d, c.ln, c.rng
+    tone = mix(col, (60, 40, 30), float(rng.uniform(0.0, 0.22)))
+    mid = (x0 + x1) / 2
+    pts = [(x0, y1), (x0, y0 + point), (mid, y0), (x1, y0 + point), (x1, y1)] if point else [(x0, y1), (x0, y0), (x1, y0), (x1, y1)]
+    d.polygon(pts, fill=tone, outline=INK, width=max(1, ln // 2 + 1))
+    d.line((x0 + (x1 - x0) * 0.28, y0 + point + ln * 2, x0 + (x1 - x0) * 0.28, y1 - ln * 2), fill=light(tone, 0.16), width=max(2, ln))
+    gx = x0 + (x1 - x0) * float(rng.uniform(0.55, 0.8))
+    gy = y0 + (y1 - y0) * float(rng.uniform(0.2, 0.6))
+    d.line((gx, gy, gx, gy + (y1 - y0) * 0.22), fill=dark(tone, 0.3), width=max(1, ln // 2))
+
+
+def palisade(c, x, y, w, h, tint, env):
+    """A Roman siege line: an earth bank, a row of timbers on it and a breastwork with battlements."""
+    d, ln, rng = c.d, c.ln, c.rng
+    earth = mix(env['ground'], (110, 82, 56), 0.45)
+    bank = h * 0.30
+    x0, x1 = x - w / 2, x + w / 2
+    pts = [(x0 - bank, y), *[(px, y - bank - rng.uniform(0, bank * 0.16)) for px in np.linspace(x0, x1, 24)], (x1 + bank, y)]
+    c.shadow(x, y + 4, w * 1.05, max(14, h * 0.07), 0.35)
+    d.polygon(pts, fill=earth, outline=INK, width=ln)
+    for _ in range(int(w / 26)):
+        px, py = rng.uniform(x0, x1), y - rng.uniform(bank * 0.1, bank * 0.8)
+        d.line((px, py, px + rng.uniform(8, 22), py + rng.uniform(-3, 3)), fill=dark(earth, 0.28), width=max(2, ln))
+    wood = mix(light(WOOD, 0.08), tint, 0.18) if tint else light(WOOD, 0.08)
+    step = max(18.0, min(w, c.w) / 30)
+    px, k = x0, 0
+    while px < x1 - step * 0.4:
+        top = y - h - (step * 0.9 if k % 2 == 0 else 0) + float(rng.uniform(-4, 4))
+        plank(c, px, top, min(px + step, x1), y - bank * 0.8, wood, point=step * 0.45)
+        px += step
+        k += 1
+    for v in (0.46, 0.80):                           # the lashed rails
+        yy = y - h * v
+        d.line((x0, yy, x1, yy), fill=INK, width=max(8, int(h * 0.055)))
+        d.line((x0, yy, x1, yy), fill=dark(wood, 0.14), width=max(5, int(h * 0.036)))
+    if env['snow']:
+        snow_cap(c, [(px, y - bank) for px in np.linspace(x0, x1, 16)], h * 0.05)
+
+
+def timber_tower(c, x, y, w, h, tint, env):
+    """A wooden turret on four posts with cross braces and a plank parapet."""
+    d, ln = c.d, c.ln
+    wood = mix(light(WOOD, 0.05), tint, 0.18) if tint else light(WOOD, 0.05)
+    c.shadow(x + w * 0.1, y + 4, w * 1.4, max(14, h * 0.05), 0.35)
+    deck = y - h * 0.68
+    post = max(10.0, w * 0.11)
+    for u in (-0.44, 0.44):
+        plank(c, x + w * u - post / 2, deck, x + w * u + post / 2, y, wood)
+    for a, b in ((-0.44, 0.44), (0.44, -0.44)):
+        for y0, y1 in ((deck + h * 0.03, y - h * 0.34), (y - h * 0.34, y - h * 0.02)):
+            d.line((x + w * a, y0, x + w * b, y1), fill=INK, width=max(7, int(w * 0.07)))
+            d.line((x + w * a, y0, x + w * b, y1), fill=dark(wood, 0.08), width=max(4, int(w * 0.045)))
+    d.rectangle((x - w * 0.6, deck - h * 0.03, x + w * 0.6, deck + h * 0.03), fill=dark(wood, 0.2), outline=INK, width=ln)
+    step = w * 1.12 / 7
+    for k in range(7):
+        px = x - w * 0.56 + k * step
+        plank(c, px, deck - h * (0.22 if k % 2 == 0 else 0.16), px + step, deck - h * 0.03, wood, point=step * 0.3)
+    for u in (-0.5, 0.5):
+        d.line((x + w * u, deck - h * 0.15, x + w * u, y - h * 0.98), fill=INK, width=max(6, int(w * 0.05)))
+    d.polygon([(x - w * 0.66, y - h * 0.94), (x, y - h * 1.14), (x + w * 0.66, y - h * 0.94)], fill=dark(wood, 0.28), outline=INK, width=ln)
+
+
+def trench(c, x, y, w, h, env):
+    """A ditch seen from the near side: a dark cut with a lit far wall and spoil along the edge."""
+    d, ln, rng = c.d, c.ln, c.rng
+    earth = mix(env['ground'], (104, 78, 54), 0.5)
+    x0, x1 = x - w / 2, x + w / 2
+    far = [(px, y - h + rng.uniform(-3, 3)) for px in np.linspace(x0, x1, 26)]
+    near = [(px, y + rng.uniform(-3, 3)) for px in np.linspace(x1, x0, 26)]
+    d.polygon(far + near, fill=dark(earth, 0.5), outline=INK, width=ln)
+    d.polygon([*far, (x1, y - h * 0.55), (x0, y - h * 0.55)], fill=earth)
+    d.line(far, fill=light(earth, 0.25), width=max(4, ln + 1))
+    for _ in range(int(w / 30)):
+        px = rng.uniform(x0, x1)
+        r = rng.uniform(4, 11)
+        d.ellipse((px - r, y - r * 0.6, px + r, y + r * 0.8), fill=mix(earth, (170, 150, 120), 0.4), outline=INK, width=max(1, ln // 2))
+
+
+def stakes(c, x, y, w, h, env):
+    """Sharpened stakes in staggered rows of shallow pits (the 'lilies')."""
+    d, ln, rng = c.d, c.ln, c.rng
+    wood = light(WOOD, 0.16)
+    for row, (dy, s) in enumerate(((-0.55, 0.7), (-0.25, 0.85), (0.08, 1.0))):
+        step = max(26.0, h * 0.62 * s)
+        px = x - w / 2 + (row % 2) * step / 2
+        while px <= x + w / 2:
+            by = y + h * dy + rng.uniform(-3, 3)
+            d.ellipse((px - step * 0.34, by - step * 0.09, px + step * 0.34, by + step * 0.11), fill=(74, 56, 40), outline=INK, width=max(1, ln // 2))
+            plank(c, px - step * 0.09, by - h * 0.55 * s, px + step * 0.09, by, wood, point=h * 0.2 * s)
+            px += step
 
 
 def hill(c, x, y, w, h, ground, env):
@@ -1435,8 +1535,16 @@ def paint(size, panel, st, seed, project, old_setpiece, side_colour):
             boat(c, x, y, w, h, ps, tint, {**env, 'afloat': afloat}, kind == 'ship')
         elif kind == 'tent':
             tent(c, x, y, w, h, ps, tint, env)
+        elif kind == 'tower' and ps.get('tower') == 'timber':
+            timber_tower(c, x, y, w, h, tint, env)
         elif kind in ('wall', 'tower'):
             wall_piece(c, x, y, w, h, ps, tint, kind == 'tower')
+        elif kind == 'palisade':
+            palisade(c, x, y, w, h, tint, env)
+        elif kind == 'trench':
+            trench(c, x, y, w, h, env)
+        elif kind == 'stakes':
+            stakes(c, x, y, w, h, env)
         elif kind == 'hill':
             hill(c, x, y, w, h, env['ground'], env)
         elif kind in ('sun', 'moon'):

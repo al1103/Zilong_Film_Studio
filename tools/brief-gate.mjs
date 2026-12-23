@@ -22,7 +22,7 @@ export function storyProblems(brief, rules = loadRetentionRules()) {
 
 // History sets are drawn for a real time and place (owner 18/12: tra trên mạng trước khi vẽ; scenery.py 23/12): a scene
 // with buildings, boats, tents or walls names a sourced style, or brings its own sources.
-const DATED = ['house', 'hill-town', 'boat', 'ship', 'tent', 'wall', 'tower'];
+const DATED = ['house', 'hill-town', 'boat', 'ship', 'tent', 'wall', 'tower', 'palisade', 'trench', 'stakes'];
 const stylesFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'comic-history', 'scene-styles.json');
 export function settingProblems(brief) {
   if (!brief.comic?.panels || !['history', 'longform'].includes(brief.genre || 'history')) return [];

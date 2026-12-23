@@ -116,17 +116,26 @@ OUTFITS = {
                          'buttons': 'none', 'legs': 'hose', 'belt': True},
     'townswoman-1518':  {'hair': 'updo', 'hat': 'veil', 'coatLength': 'dress', 'collar': 'plain',
                          'buttons': 'none', 'belt': False},
+    'gaul':             {'hair': 'long', 'beard': 'mustache', 'hat': 'none', 'coatLength': 'tunic', 'collar': 'none',
+                         'buttons': 'none', 'belt': True, 'legs': 'trousers', 'legsColour': (112, 96, 76),
+                         'cape': True, 'capeColour': (96, 120, 84), 'check': True, 'torc': True},
+    'gaul-warrior':     {'hair': 'long', 'beard': 'mustache', 'hat': 'gaul-helmet', 'armour': 'mail',
+                         'coatLength': 'tunic', 'collar': 'none', 'buttons': 'none', 'legs': 'trousers',
+                         'legsColour': (112, 96, 76), 'cape': True, 'capeColour': (96, 120, 84), 'check': True},
+    'gaul-woman':       {'hair': 'long', 'hat': 'none', 'coatLength': 'dress', 'collar': 'plain', 'buttons': 'none',
+                         'belt': False, 'cape': True, 'capeColour': (132, 108, 80), 'check': True},
 }
 
 HAT_COLOURS = {'turban': (244, 240, 230), 'helmet': (150, 154, 162), 'fez': (178, 52, 48),
                'tricorne': BLACKHAT, 'bicorne': BLACKHAT, 'shako': BLACKHAT, 'wide-brim': (44, 40, 48),
                'crown': GOLD, 'crest-helmet': STEEL, 'top-hat': BLACKHAT, 'bowler': BLACKHAT,
                'nasal-helmet': STEEL, 'laurel': (104, 146, 74), 'flatcap': BLACKHAT, 'bork': (244, 240, 230),
-               'widow-crown': (226, 229, 236), 'mitre': GOLD, 'veil': WHITE}
+               'widow-crown': (226, 229, 236), 'mitre': GOLD, 'veil': WHITE,
+               'gaul-helmet': (184, 140, 76)}
 # How far a hat's band sits below the crown pin, so it rests on the brow and not on top of the head.
 HAT_DROP = {'tricorne': 12, 'bicorne': 16, 'shako': 14, 'wide-brim': 16, 'crown': 10, 'crest-helmet': 6,
             'kepi': 12, 'top-hat': 14, 'bowler': 14, 'nasal-helmet': 8, 'laurel': 16, 'flatcap': 12, 'bork': 12,
-            'widow-crown': 18, 'mitre': 12, 'veil': 18}
+            'widow-crown': 18, 'mitre': 12, 'veil': 18, 'gaul-helmet': 8}
 BEARD_NAMES = ('none', 'full', 'goatee', 'mustache', 'curled', 'thin', 'chin', 'sideburns')
 
 
@@ -455,6 +464,13 @@ def hat_part(look):
         d.rectangle(S(cx - 46, hy - 4, cx + 46, hy + 6), fill=deeper(col, 0.2), outline=INK, width=2 * K)
         d.line(S(cx, hy - 52, cx, hy - 6), fill=deeper(col, 0.25), width=3 * K)
         d.rounded_rectangle(S(cx - 5, hy + 2, cx + 5, hy + 46), 3 * K, fill=col, outline=INK, width=2 * K)
+    elif hat == 'gaul-helmet':                           # a pointed bronze bowl with a knob and cheek pieces (no horns)
+        poly(d, [(cx - 46, hy + 4), (cx - 44, hy - 20), (cx - 24, hy - 46), (cx, hy - 62), (cx + 24, hy - 46),
+                 (cx + 44, hy - 20), (cx + 46, hy + 4)], col)
+        d.ellipse(S(cx - 7, hy - 74, cx + 7, hy - 58), fill=lighter(col, 0.25), outline=INK, width=2 * K)
+        d.rounded_rectangle(S(cx - 50, hy - 6, cx + 50, hy + 5), 4 * K, fill=deeper(col, 0.2), outline=INK, width=2 * K)
+        for sx in (-1, 1):
+            poly(d, [(cx + sx * 48, hy), (cx + sx * 34, hy), (cx + sx * 34, hy + 36), (cx + sx * 46, hy + 28)], col, 2)
     elif hat == 'laurel':                                # a wreath round the brow, leaves pointing to the front
         for sx in (-1, 1):
             for i in range(6):
@@ -545,6 +561,12 @@ def torso(look):
         cape = (236, 232, 224) if look['cape'] == 'ermine' else look['cape_col']
         bottom = 258 if length in ('robe', 'dress') or look['cape'] == 'ermine' else 196
         poly(d, [(cx - 50, 22), (cx + 50, 22), (cx + 64, bottom), (cx - 64, bottom)], cape)
+        if look.get('check') and look['cape'] != 'ermine':       # a checked wool cloak
+            for x in range(-52, 60, 18):
+                d.line(S(cx + x * 0.8, 24, cx + x, bottom - 3), fill=lighter(cape, 0.28), width=4 * K)
+            for y in range(48, bottom - 6, 26):
+                d.line(S(cx - 50 - (y - 22) * 14 / (bottom - 22) + 3, y, cx + 50 + (y - 22) * 14 / (bottom - 22) - 3, y),
+                       fill=deeper(cape, 0.3), width=4 * K)
         if look['cape'] == 'ermine':
             for y in range(46, bottom - 6, 24):
                 for x in range(-54, 56, 22):
@@ -611,6 +633,9 @@ def torso(look):
                 poly(d, [(cx + sx * 14, 22), (cx + sx * 30, 28), (cx + sx * 22, 92), (cx + sx * 14, 104)],
                      look.get('lapel_col') or coat2, 2)
     collar_of(d, look)
+    if look.get('torc'):                                 # a twisted gold neck ring, open at the front
+        d.arc(S(cx - 20, 8, cx + 20, 40), 110, 430, fill=INK, width=9 * K)
+        d.arc(S(cx - 20, 8, cx + 20, 40), 110, 430, fill=GOLD, width=5 * K)
     if look['buttons'] == 'row' and not armour and lapels != 'plastron':
         for y in range(68 if look['collar'] == 'cravat' else 44, 128 if length != 'dress' else 118, 16):
             d.ellipse(S(cx - 3.5, y - 3.5, cx + 3.5, y + 3.5), fill=trim, outline=INK, width=K)
@@ -817,7 +842,8 @@ def look_of(key, spec, n):
         'coat2': hexcol(flat.get('coat2'), lighter(coat, 0.3)),
         'trim': hexcol(flat.get('trim'), lighter(coat, 0.45)),
         'vest': hexcol(flat.get('vest'), None) if flat.get('vest') else None,
-        'skin': hexcol(flat.get('skin'), SKINS[n % len(SKINS)]),
+        # a named person keeps one face, whatever order the cast is listed in
+        'skin': hexcol(flat.get('skin'), SKINS[0 if (spec.get('puppet') or {}).get('flat', {}).get('figure') else n % len(SKINS)]),
         'hair': hair,
         'hair_col': hair_col,
         'hat': hat,
@@ -827,6 +853,8 @@ def look_of(key, spec, n):
         'beard': beard,
         'cape': 'ermine' if cape == 'ermine' else bool(cape),
         'cape_col': hexcol(flat.get('capeColour'), deeper(coat, 0.35)),
+        'check': bool(flat.get('check')),
+        'torc': bool(flat.get('torc')),
         'coat_len': flat.get('coatLength', 'short'),
         'collar': flat.get('collar', 'plain'),
         'lapels': flat.get('lapels', False),

@@ -129,7 +129,7 @@ A panel with `copyOf` repeats another panel, with that panel's paper already pas
   fractions of the panel. `image` (a backdrop the owner drew, looked up in `$BACKDROPS`),
   `horizon`, `indoor`, `sky`, `ground`, `props` [{kind: hill|water|wheat|bush|fence|desk|screen|shelf|window, at, w, h}].
   History sets (tools/comic-history/histprops.py): `wall`, `tower`, `ship`, `boat`, `tent`, `house`, `hill-town`, `ice`,
-  `sea`, `chain`, `logs`, `cannon`, `sun`, `moon`, `fire`; a prop may take `side` (its colour) or `colour`.
+  `sea`, `chain`, `logs`, `cannon`, `sun`, `moon`, `fire`, and for siege works `palisade`, `trench`, `stakes` (a style with `"tower": "timber"`, like gaul-52bc, draws `tower` as a wooden turret); a prop may take `side` (its colour) or `colour`.
   `split` {left: {label, sky, ground}, right: {...}} shows then | now side by side with a label on each half.
   The side key is shown on map panels only.
   **Detailed stage** (tools/comic-history/scenery.py, on by default: `comic.detail`): the same props drawn with a graded
@@ -138,7 +138,7 @@ A panel with `copyOf` repeats another panel, with that panel's paper already pas
   `{"style": "colonial-1776", "season": "winter", "weather": "snow"}`; a panel's own `setting` or a prop's `style` overrides.
   A `boat` prop may say `"boat": "durham|ferry|galley|rowing"` (guns and horses crossed the Delaware on ferry flats, not in Durham boats).
   Styles and the web pages behind them: tools/comic-history/scene-styles.json (`colonial-1776`, `alsace-1500`,
-  `england-1066`, `rome`, `constantinople-1453`, `belgium-1815`, neutral `plain`). For another time or place, research it
+  `england-1066`, `rome`, `gaul-52bc`, `constantinople-1453`, `belgium-1815`, neutral `plain`). For another time or place, research it
   and add a style with `sources`, or write `sources` [{url, says}] in `comic.setting`; tools/brief-gate.mjs stops a new brief
   whose sets have neither. `weather: "snow"` turns the `rain` event into falling snow. On these scenes a puppet's feet
   stand just above the caption, so the caption no longer covers its body. A house whose foot falls in a `sea` band moves
@@ -252,7 +252,7 @@ brightness 60-200) stay as in the kinetic look. Example:
 
 ### Hook card
 
-`comic.hook` puts a big card on frame 0 of a Short: `{"text": "Outnumbered. Still won.",
+`comic.hook` puts a big card on frame 0 of a Short (`"y"`, a share of the height, default 0.4, moves it off a face): `{"text": "Outnumbered. Still won.",
 "sub": "optional second line", "until": 1.6}`, a plain string, or `false` to turn it off.
 2 to 5 words, set in capitals at 96–150 px and centred at 40% of the height; it flies off at
 `until` (default: 1.8 s, or just before beat 1's first number, title or stamp card). Without
