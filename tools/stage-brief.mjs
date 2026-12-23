@@ -26,10 +26,11 @@ export const OUTFIT_YEARS = {
   'civilian-1800s': [1800, 1900], 'gentleman-1900s': [1880, 1930], tudor: [1485, 1610], ottoman: [1400, 1900], sailor: [1750, 1920],
   arctic: [-3000, 2100], 'hessian-grenadier': [1740, 1790], 'townsfolk-1518': [1480, 1580], 'townswoman-1518': [1480, 1580],
   gaul: [-400, 0], 'gaul-warrior': [-400, 0], 'gaul-woman': [-400, 0],
+  'monk-benedictine': [600, 1540], 'townsman-1666': [1600, 1700], 'townswoman-1666': [1600, 1700], 'roman-civilian': [-500, 476],
 };
 export const SETTING_YEARS = {
   'colonial-1776': [1700, 1800], 'alsace-1500': [1400, 1650], 'england-1066': [900, 1450], rome: [-500, 476], 'gaul-52bc': [-200, 50],
-  'constantinople-1453': [1300, 1500], 'london-1814': [1790, 1840], 'belgium-1815': [1790, 1840],
+  'constantinople-1453': [1300, 1500], 'london-1666': [1600, 1680], 'london-1814': [1790, 1840], 'belgium-1815': [1790, 1840],
 };
 
 // Drawn places. "dated" places show buildings or boats, so they need a researched setting style.
@@ -41,13 +42,16 @@ export const PLACES = {
   office: { panel: () => room([206, 184, 150], [138, 108, 80], [prop('window', [0.24, 0.4], 0.26, 0.17), prop('shelf', [0.84, 0.64], 0.22, 0.24), prop('desk', [0.5, 0.73], 0.36, 0.1)], { setting: { interior: 'panels' } }) },
   hall: { panel: () => room([190, 176, 156], [124, 100, 78], [prop('window', [0.76, 0.4], 0.24, 0.16), prop('shelf', [0.14, 0.64], 0.2, 0.22), prop('desk', [0.5, 0.73], 0.44, 0.1)], { setting: { interior: 'panels' } }) },
   brewery: { dated: true, panel: (state) => room([170, 116, 96], [132, 108, 86], [prop('vat', [0.52, 0.715], 0.62, 0.47, state ? { [state]: true } : {})], { horizon: 0.66 }) },
-  street: { dated: true, panel: () => open([172, 176, 190], [126, 114, 104], [prop('wall', [0.5, 0.535], 1.1, 0.2), prop('house', [0.14, 0.63], 0.27, 0.17), prop('house', [0.42, 0.6], 0.24, 0.14), prop('house', [0.86, 0.64], 0.28, 0.18)]) },
+  street: { dated: true, panel: (state, setting) => open([172, 176, 190], [126, 114, 104], setting === 'london-1666'
+    // tall narrow houses crowding an alley
+    ? [prop('house', [0.1, 0.63], 0.26, 0.24), prop('house', [0.37, 0.6], 0.22, 0.2), prop('house', [0.63, 0.6], 0.22, 0.21), prop('house', [0.9, 0.64], 0.26, 0.25)]
+    : [prop('wall', [0.5, 0.535], 1.1, 0.2), prop('house', [0.14, 0.63], 0.27, 0.17), prop('house', [0.42, 0.6], 0.24, 0.14), prop('house', [0.86, 0.64], 0.28, 0.18)]) },
   field: { panel: () => open([180, 200, 214], [128, 146, 92], [prop('hill', [0.28, 0.56], 0.8, 0.14), prop('hill', [0.82, 0.56], 0.6, 0.1), prop('fence', [0.78, 0.66], 0.36, 0.05), prop('bush', [0.12, 0.68], 0.2, 0.06)]) },
   harbour: { dated: true, panel: () => open([168, 188, 205], [86, 120, 138], [prop('house', [0.12, 0.57], 0.22, 0.14), prop('ship', [0.66, 0.63], 0.46, 0.2), prop('boat', [0.3, 0.68], 0.26, 0.06)]) },
   camp: { dated: true, panel: () => open([190, 170, 150], [128, 120, 88], [prop('tent', [0.16, 0.62], 0.26, 0.13), prop('tent', [0.5, 0.59], 0.2, 0.1), prop('tent', [0.85, 0.63], 0.28, 0.14), prop('fire', [0.5, 0.7], 0.1, 0.06)]) },
   walls: { dated: true, panel: () => open([176, 186, 204], [132, 124, 96], [prop('wall', [0.5, 0.6], 1.1, 0.2), prop('tower', [0.17, 0.61], 0.2, 0.32), prop('tower', [0.85, 0.61], 0.2, 0.32)]) },
 };
-export const EFFECTS = ['none', 'water', 'burst', 'collapse', 'rain'];
+export const EFFECTS = ['none', 'water', 'burst', 'collapse', 'rain', 'fire', 'geese', 'fly', 'fall'];
 export const MOODS = ['calm', 'worry', 'shock', 'happy', 'angry', 'sad'];
 export const SHOWS = ['stamp', 'says', 'number', 'clock', 'letter', 'calendar'];
 const MOOD_ACTS = { calm: ['stand', 'point'], worry: ['worry', 'shock'], shock: ['shock', 'point'], happy: ['cheer', 'stand'], angry: ['angry', 'point'], sad: ['slump', 'worry'] };
@@ -75,7 +79,7 @@ function castSpec(member, index, seen) {
   const flat = { outfit: member.outfit };
   if (member.look === 'old') Object.assign(flat, { age: 'old', hairColour: '#8d857d' });
   if (member.look === 'child') Object.assign(flat, { hat: 'none' });
-  if (seen > 0) flat.coat = COATS[(index + seen) % COATS.length];
+  if (seen > 0 && !['monk-benedictine', 'roman-civilian'].includes(member.outfit)) flat.coat = COATS[(index + seen) % COATS.length];
   if (Object.keys(flat).length > 1) flat.sources = OUTFIT_SOURCES[member.outfit]?.sources;   // a changed preset shows its sources
   return { flat };
 }
@@ -118,6 +122,7 @@ export function openingTag(story) {
 
 // Dress the library does not have. Armour on a monk is a false picture that every other gate would pass.
 const ARMOURED = ['medieval', 'viking', 'roman', 'gaul-warrior', 'ww1'];
+const MONASTIC = /\b(monk|abbot)\b/i;
 const UNARMED = /\b(monk|nun|abbot|abbess|priest|bishop|peasant|farmer|baker|merchant|scholar|child)\b/i;
 
 // Buildings and ships are only drawn for a time and place somebody has researched. When there is none for the year,
@@ -150,6 +155,9 @@ export function storyInputProblems(story) {
   for (const c of cast) {
     if (ARMOURED.includes(c.outfit) && UNARMED.test(`${c.role} ${c.name}`)) issues.push(`cast "${c.id}" (${c.role || c.name}): there is no dress for this person yet; ${c.outfit} is armour.`);
   }
+  for (const c of cast) {
+    if (MONASTIC.test(`${c.role} ${c.name}`) && c.outfit !== 'monk-benedictine') issues.push(`cast "${c.id}" (${c.role || c.name}): a monk wears outfit "monk-benedictine".`);
+  }
   const places = Object.entries(PLACES).filter(([, p]) => !p.dated || (story.setting && story.setting !== 'plain')).map(([k]) => k);
   (story.beats || []).forEach((beat, i) => {
     const n = `beat ${i + 1}`;
@@ -180,6 +188,16 @@ function closeUpFrom(beat) {
   if (big && !/^1[0-9]{3}$|^20[0-9]{2}$/.test(big[0])) return { kind: 'number', value: Number(big[0].replace(/,/g, '')), sub: beat.title || '' };
   if (/\b(note|letter)\b/i.test(text)) return { kind: 'letter', text: beat.title || 'A note' };
   return null;
+}
+
+// "September 2, 1666" or "2 September" -> "September/2": the header takes one word.
+export function calendarLeaf(text = '') {
+  const month = String(text).match(/January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday/i)?.[0];
+  const day = String(text).match(/\b([12]?\d|3[01])\b/)?.[0];
+  if (month && day) return `${month}/${day}`;
+  const year = String(text).match(/\b\d{3,4}\b/)?.[0];
+  if (year) return `Year/${year}`;
+  return String(text).slice(0, 10);
 }
 
 function letterLines(text) {
@@ -225,7 +243,7 @@ export function stageBrief(story) {
   const panelFor = (place, i) => {
     const id = `${place}-${i + 1}`;
     const state = place !== 'brewery' || burstAt < 0 ? undefined : i < burstAt ? 'slipped' : 'burst';   // the vat stays broken
-    panels.push({ id, kind: 'scene', ...PLACES[place].panel(state) });
+    panels.push({ id, kind: 'scene', ...PLACES[place].panel(state, story.setting) });
     return id;
   };
 
@@ -237,7 +255,7 @@ export function stageBrief(story) {
   if (opening) beats[0].show = beats[0].show.filter((s) => s !== opening);
 
   for (const beat of beats) {
-    if (beat.role !== 'twist' || ['water', 'burst', 'collapse'].includes(beat.effect)) continue;
+    if (beat.role !== 'twist' || ['water', 'burst', 'collapse', 'geese', 'fire'].includes(beat.effect)) continue;
     if (beat.show.at(-1)?.kind === 'stamp' || !beat.title || beat.title.length > LIMITS.stamp) continue;
     if (beat.show.length >= LIMITS.shows) beat.show.pop();
     beat.show.push({ kind: 'stamp', text: beat.title, last: true });
@@ -279,11 +297,27 @@ export function stageBrief(story) {
       events.push(e);
     });
 
+    // A flight and a fall: the first person leaves the ground, on wings.
+    const airborne = ['fly', 'fall'].includes(beat.effect) && events.find((e) => e.do === 'puppet');
+    if (airborne && beat.effect === 'fly') {
+      Object.assign(airborne, { where: [0.26, 0.6], size: 420, act: 'cheer', then: [{ at: r1(seconds * 0.6), act: 'shock' }], wings: true,
+        move: [{ at: 0.5, to: [0.5, 0.54], dur: 1.2 }, { at: 1.7, to: [0.72, 0.63], dur: r1(Math.max(1, seconds - 2.2)) }] });
+      delete airborne.target;
+    } else if (airborne) {
+      Object.assign(airborne, { where: [0.42, 0.45], size: 480, act: 'shock', then: [{ at: 1.3, act: 'slump' }], wings: true,
+        move: [{ at: 0.4, to: [0.56, 0.89], dur: 0.8 }] });
+      delete airborne.target;
+    }
+    if (beat.effect === 'geese') events.push({ do: 'geese', where: [0.5, 0.69], at: 0.2, n: 4, alarm: twist || beat.mood === 'shock' });
+    // Over water the fire stays on the far bank, at the foot of the buildings.
+    if (beat.effect === 'fire') events.push({ do: 'blaze', where: [0.5, beat.place === 'harbour' ? 0.572 : 0.6], at: 0, ...(beat.place === 'harbour' ? { h: 0.11 } : {}) });
+
     // The disaster itself.
     if (beat.effect === 'water') events.push({ do: 'spray', where: [0.85, 0.52], at: 0, dur: 0.9, power: 1.4 }, { do: 'surge', level: 0.66, from: 'right', crest: 0.22, dur: 2, at: who.length ? 1.2 : 0.1, debris: 24, shake: 16 });
     if (beat.effect === 'burst') events.push({ do: 'spray', where: [0.53, 0.52], at: 0, dur: Math.min(3.6, r1(seconds)), power: 1.3 },
       { do: 'breach', where: [0.17, 0.43], at: r1(Math.min(seconds - 0.8, 2.6)), shake: 20 });    // the wall beside it gives way
-    if (beat.effect === 'collapse') events.push({ do: 'breach', where: [0.2, 0.44], at: 0.6, shake: 20 });
+    const indoors = !!PLACES[beat.place].panel().indoor;
+    if (beat.effect === 'collapse') events.push({ do: 'breach', where: [0.2, indoors ? 0.44 : 0.56], at: 0.6, shake: 20, ...(indoors ? {} : { hole: false }) });
     if (beat.effect === 'rain') events.push({ do: 'rain', at: 0 });
 
     // Cards: one at a time, each on the words that say it.
@@ -302,21 +336,21 @@ export function stageBrief(story) {
       const side = [busyLeft ? 0.66 : 0.5, busyLeft ? 0.36 : 0.3];
       if (s.kind === 'stamp') {
         const length = String(s.text).length;
-        events.push({ do: 'stamp', text: s.text, where: [0.5, 0.28], at, size: length <= 7 ? 120 : length <= 14 ? 96 : 80, ...(twist ? { shake: 16 } : {}), ...until });
+        events.push({ do: 'stamp', text: s.text, where: [0.5, beat.effect === 'fly' ? 0.2 : 0.28], at, size: length <= 7 ? 120 : length <= 14 ? 96 : 80, ...(twist ? { shake: 16 } : {}), ...until });
       } else if (s.kind === 'says') {
         events.push({ do: 'bubble', who: s.who && who.includes(s.who) ? s.who : who.at(-1), text: String(s.text).toUpperCase(), at, ...until });
       } else if (s.kind === 'number') {
         const value = Number(s.value);
-        events.push({ do: 'counter', from: value, to: value, ...(s.prefix ? { prefix: s.prefix } : {}), ...(s.suffix ? { suffix: s.suffix } : {}), sub: String(s.sub || beat.title || '').slice(0, LIMITS.sub), where: [0.5, 0.29], at, count: 0.6, ...until });
+        events.push({ do: 'counter', from: value, to: value, ...(s.prefix ? { prefix: s.prefix } : {}), ...(s.suffix ? { suffix: s.suffix } : {}), sub: String(s.sub || beat.title || '').slice(0, LIMITS.sub), where: [0.5, beat.effect === 'fly' ? 0.2 : 0.29], at, count: 0.6, ...until });
       } else {
-        const text = s.kind === 'letter' ? letterLines(s.text || 'A note') : String(s.text || '');
+        const text = s.kind === 'letter' ? letterLines(s.text || 'A note') : s.kind === 'calendar' ? calendarLeaf(s.text) : String(s.text || '');
         events.push({ do: 'prop', object: s.kind, text, where: side, size: s.kind === 'letter' ? 440 : 310, at, ...until });
       }
     });
 
     if (first) events.push({ do: 'tag', text: openingTag(story), at: 0.3, until: r1(Math.min(seconds, 3.6)) });
     // A turn with no disaster still has to break something on screen: its stamp tears apart.
-    if (twist && !['water', 'burst', 'collapse'].includes(beat.effect)) {
+    if (twist && !['water', 'burst', 'collapse', 'geese', 'fire'].includes(beat.effect)) {
       const stamp = events.filter((e) => e.do === 'stamp').at(-1);
       if (stamp) { stamp.id = `turn${i}`; events.push({ do: 'tear', target: stamp.id, at: r1(Math.min(seconds - 0.6, stamp.at + 1.1)) }); delete stamp.until; }
     }
@@ -333,13 +367,13 @@ export function stageBrief(story) {
         }
         const following = Math.min(...events.filter((e) => ['stamp', 'bubble', 'counter', 'prop'].includes(e.do) && e.at > at).map((e) => e.at - 0.1), at + 1);
         const ready = staying.filter((id) => at > 1.2 || !events.some((e) => e.do === 'puppet' && e.who === id && e.move));   // not while walking in
-        if (ready.length) events.push({ do: 'bubble', who: ready[guard % ready.length], text: guard % 2 ? '!' : '?', at, until: r1(following) });
+        if (ready.length) events.push({ do: 'bubble', who: ready[0], text: guard % 2 ? '!' : '?', at, until: r1(following) });
         else events.push({ do: 'spray', where: [0.53, 0.52], at, dur: 0.8, power: 0.8 });
       }
     }
 
     const hard = first || twist || beat.effect !== 'none';
-    const zoom = i % 2 ? [1.06, 1.22] : [1.0, 1.14];
+    const zoom = i % 2 ? [1.04, 1.14] : [1.0, 1.1];
     lastPlace = beat.place;
     lastPeople = who;
     return {
@@ -348,7 +382,7 @@ export function stageBrief(story) {
       narration: beat.narration,
       ...(beat.ask ? { ask: beat.ask } : {}),
       ...(i && beat.link ? { link: beat.link } : {}),
-      camera: { panel, enter: hard ? 'punch' : payoff ? 'slide' : 'cut', zoom, focus: [[0.5, 0.53], [i % 2 ? 0.45 : 0.55, 0.57]] },
+      camera: { panel, enter: hard ? 'punch' : payoff ? 'slide' : 'cut', zoom, focus: [[0.5, 0.53], [0.5, i % 2 ? 0.57 : 0.55]] },
       events,
     };
   });

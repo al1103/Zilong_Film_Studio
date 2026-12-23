@@ -120,6 +120,14 @@ OUTFITS = {
                          'vest': (206, 178, 124), 'lapels': True, 'belt': False, 'legs': 'boots', 'legsColour': (196, 176, 140)},
     'woman-1814':       {'hair': 'updo', 'hat': 'mobcap', 'coatLength': 'dress', 'collar': 'kerchief', 'buttons': 'none',
                          'belt': False},
+    'monk-benedictine': {'hair': 'tonsure', 'hat': 'none', 'collar': 'none', 'buttons': 'none', 'coatLength': 'robe',
+                         'coat': '#332e38', 'cowl': True, 'scapular': True, 'belt': False, 'legsColour': '#332e38'},
+    'townsman-1666':    {'hair': 'long', 'hat': 'wide-brim', 'collar': 'band', 'coatLength': 'tunic', 'buttons': 'row',
+                         'legs': 'breeches', 'legsColour': '#4a3d32', 'stockings': '#bcb09a'},
+    'townswoman-1666':  {'hair': 'updo', 'hat': 'coif', 'coatLength': 'dress', 'collar': 'white-kerchief', 'buttons': 'none',
+                         'belt': False, 'apron': True},
+    'roman-civilian':   {'hair': 'short', 'hat': 'none', 'collar': 'none', 'buttons': 'none', 'coatLength': 'long', 'belt': False,
+                         'coat': '#e9e2d0', 'drape': True, 'legs': 'bare'},
     'gaul':             {'hair': 'long', 'beard': 'mustache', 'hat': 'none', 'coatLength': 'tunic', 'collar': 'none',
                          'buttons': 'none', 'belt': True, 'legs': 'trousers', 'legsColour': (112, 96, 76),
                          'cape': True, 'capeColour': (96, 120, 84), 'check': True, 'torc': True},
@@ -135,11 +143,11 @@ HAT_COLOURS = {'turban': (244, 240, 230), 'helmet': (150, 154, 162), 'fez': (178
                'crown': GOLD, 'crest-helmet': STEEL, 'top-hat': BLACKHAT, 'bowler': BLACKHAT,
                'nasal-helmet': STEEL, 'laurel': (104, 146, 74), 'flatcap': BLACKHAT, 'bork': (244, 240, 230),
                'widow-crown': (226, 229, 236), 'mitre': GOLD, 'veil': WHITE,
-               'gaul-helmet': (184, 140, 76), 'mobcap': WHITE}
+               'gaul-helmet': (184, 140, 76), 'mobcap': WHITE, 'coif': WHITE}
 # How far a hat's band sits below the crown pin, so it rests on the brow and not on top of the head.
 HAT_DROP = {'tricorne': 12, 'bicorne': 16, 'shako': 14, 'wide-brim': 16, 'crown': 10, 'crest-helmet': 6,
             'kepi': 12, 'top-hat': 14, 'bowler': 14, 'nasal-helmet': 8, 'laurel': 16, 'flatcap': 12, 'bork': 12,
-            'widow-crown': 18, 'mitre': 12, 'veil': 18, 'gaul-helmet': 8, 'mobcap': 20}
+            'widow-crown': 18, 'mitre': 12, 'veil': 18, 'gaul-helmet': 8, 'mobcap': 20, 'coif': 14}
 BEARD_NAMES = ('none', 'full', 'goatee', 'mustache', 'curled', 'thin', 'chin', 'sideburns')
 
 
@@ -256,6 +264,13 @@ def hair_front(d, look):
         return
     top = cy - r - (6 if style in ('wig-long', 'curly', 'updo') else 2)
     low = cy - 0.42 * r
+    if style == 'tonsure':                           # a ring of hair round a shaved crown
+        d.chord(S(cx - r - 3, cy - r - 2, cx + r + 3, 2 * low - cy + r + 2), 180, 360, fill=col, outline=INK, width=outline_w())
+        d.ellipse(S(cx - 25, cy - r - 3, cx + 25, cy - r + 25), fill=look['skin'], outline=INK, width=2 * K)
+        for sx in (-1, 1):
+            x = cx + sx * (r - 4)
+            d.rectangle(S(x - 5, low - 2, x + 5, cy + 6), fill=col)
+        return
     d.chord(S(cx - r - 1, top, cx + r + 1, 2 * low - top), 180, 360, fill=col, outline=INK, width=outline_w())
     if style in ('wig-long', 'curly'):               # a row of curls along the hairline
         for i in range(5):
@@ -424,7 +439,12 @@ def hat_part(look):
     trim = look['trim']
     img, d = canvas(200, 170)
     cx, hy = 100, 110                                    # hy: where the base pin goes
-    if hat == 'turban':                                  # a wrapped turban with a small top
+    if hat == 'coif':                                    # a close white cap tied under the ears
+        d.chord(S(cx - 50, hy - 20, cx + 50, hy + 66), 180, 360, fill=col, outline=INK, width=outline_w())
+        for sx in (-1, 1):
+            poly(d, [(cx + sx * 50, hy + 20), (cx + sx * 36, hy + 22), (cx + sx * 40, hy + 66), (cx + sx * 50, hy + 56)], col, 2)
+        d.arc(S(cx - 42, hy - 8, cx + 42, hy + 54), 200, 340, fill=deeper(col, 0.18), width=2 * K)
+    elif hat == 'turban':                                # a wrapped turban with a small top
         d.ellipse(S(cx - 54, hy - 48, cx + 54, hy + 16), fill=col, outline=INK, width=outline_w())
         for k in range(3):
             d.arc(S(cx - 50, hy - 42 + k * 12, cx + 50, hy + 4 + k * 6), 200, 340, fill=deeper(col, 0.2), width=3 * K)
@@ -596,6 +616,11 @@ def collar_of(d, look):
         poly(d, [(cx - 22, 20), (cx + 22, 20), (cx, 50)], (36, 36, 48), 2)
     elif kind == 'plain':
         poly(d, [(cx - 18, 18), (cx + 18, 18), (cx, 40)], lighter(look['coat'], 0.35), 2)
+    elif kind == 'band':                                 # a falling band: a flat white linen collar
+        for sx in (-1, 1):
+            poly(d, [(cx, 16), (cx + sx * 30, 20), (cx + sx * 26, 48), (cx + sx * 2, 40)], WHITE, 2)
+    elif kind == 'white-kerchief':                       # a white neckcloth over the shoulders
+        poly(d, [(cx - 34, 20), (cx + 34, 20), (cx + 8, 58), (cx, 64), (cx - 8, 58)], WHITE, 2)
 
 
 def torso(look):
@@ -680,6 +705,19 @@ def torso(look):
             else:
                 poly(d, [(cx + sx * 14, 22), (cx + sx * 30, 28), (cx + sx * 22, 92), (cx + sx * 14, 104)],
                      look.get('lapel_col') or coat2, 2)
+    if look.get('apron'):
+        poly(d, [(cx - 30, 130), (cx + 30, 130), (cx + 42, 238), (cx - 42, 238)], (232, 226, 210), 2)
+        d.rectangle(S(cx - 34, 126, cx + 34, 136), fill=(214, 206, 188), outline=INK, width=2 * K)
+    if look.get('scapular'):                             # a plain strip of cloth over the tunic, front to hem
+        poly(d, [(cx - 22, 22), (cx + 22, 22), (cx + 26, 252), (cx - 26, 252)], lighter(coat, 0.13), 2)
+    if look.get('cowl'):                                 # the hood lying on the shoulders
+        poly(d, [(cx - 46, 18), (cx + 46, 18), (cx + 34, 50), (cx, 66), (cx - 34, 50)], lighter(coat, 0.06), 3)
+        d.arc(S(cx - 24, 4, cx + 24, 40), 10, 170, fill=deeper(coat, 0.4), width=4 * K)
+    if look.get('drape'):                                # a toga: white wool thrown over one shoulder
+        fold = (245, 241, 230)
+        poly(d, [(cx + 46, 20), (cx + 16, 18), (cx - 46, 118), (cx - 58, 206), (cx - 6, 212), (cx + 6, 138), (cx + 48, 78)], fold, 3)
+        for k in (0, 16, 32):
+            d.line(S(cx + 34 - k // 4, 28 + k, cx - 34 + k // 3, 128 + k), fill=deeper(fold, 0.2), width=3 * K)
     collar_of(d, look)
     if look.get('torc'):                                 # a twisted gold neck ring, open at the front
         d.arc(S(cx - 20, 8, cx + 20, 40), 110, 430, fill=INK, width=9 * K)
@@ -903,6 +941,10 @@ def look_of(key, spec, n):
         'cape_col': hexcol(flat.get('capeColour'), deeper(coat, 0.35)),
         'check': bool(flat.get('check')),
         'torc': bool(flat.get('torc')),
+        'cowl': bool(flat.get('cowl')),
+        'scapular': bool(flat.get('scapular')),
+        'apron': bool(flat.get('apron')),
+        'drape': bool(flat.get('drape')),
         'coat_len': flat.get('coatLength', 'short'),
         'collar': flat.get('collar', 'plain'),
         'lapels': flat.get('lapels', False),
@@ -978,7 +1020,7 @@ def wanted(brief):
     return out
 
 
-STREET_LIQUID = ('surge', 'breach', 'spray')          # nobody strolls through a flood or a falling wall
+STREET_LIQUID = ('surge', 'breach', 'spray', 'blaze')  # nobody strolls through a flood, a fire or a falling wall
 PASSERBY_COATS = ('#8a7a62', '#6f7f8c', '#8c5f56', '#77805c')
 
 

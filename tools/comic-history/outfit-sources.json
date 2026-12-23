@@ -189,5 +189,32 @@
     "says": "woollen drawstring trousers worn by Gauls, from above the knee to the ankle"
    }
   ]
- }
+ },
+  "monk-benedictine": {
+    "era": "about 600-1540: Benedictine monks, England and western Europe",
+    "sources": [
+      {"url": "https://www.chilworthbenedictines.com/the-design-of-a-benedictine-monk-s-habit-explained", "says": "black tunic with a belt, a hooded scapular resting on the shoulders over it, a cowl for choir"},
+      {"url": "https://en.wikipedia.org/wiki/Tonsure", "says": "the Latin Church's Roman tonsure shaved the top of the head so the hair grew in a crown"}
+    ]
+  },
+  "townsman-1666": {
+    "era": "about 1600-1700: English townsmen",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1660-1669/", "says": "short doublets, long loose coats, full breeches to the knee, collars over the shoulders, longer hair"},
+      {"url": "https://www.historic-uk.com/CultureUK/Tudor-Stuart-Fashion/", "says": "short unstiffened jacket, loose wide breeches, dark colours generally worn"}
+    ]
+  },
+  "townswoman-1666": {
+    "era": "about 1600-1700: English townswomen",
+    "sources": [
+      {"url": "https://www.historic-uk.com/CultureUK/Tudor-Stuart-Fashion/", "says": "ordinary women wore a close lace-trimmed cap"},
+      {"url": "https://en.wikipedia.org/wiki/Coiffe", "says": "plain white linen coifs tied under the chin, worn by all classes in England into the early seventeenth century"}
+    ]
+  },
+  "roman-civilian": {
+    "era": "Roman Republic and Empire: citizens, priests, senators",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Toga", "says": "a white wool toga worn over a tunic by adult male citizens; the bordered praetexta was the normal dress of most priests"}
+    ]
+  }
 }

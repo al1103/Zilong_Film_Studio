@@ -1580,13 +1580,16 @@ class Film:
             if len(self._poses) > 48:
                 self._poses.clear()
             pose, dx = pose_at(e['acts'], tp, e['puppet'].height, e['rest'], enter, leave, e['travel'], (e['seed'] % 97) / 9.0, talk)
-            if moving is not None:                       # legs and arms go while the feet travel
+            if moving is not None and not e.get('wings'):    # legs and arms go while the feet travel
                 gait = 'run' if any(a[1] == 'run' for a in e['acts'] if a[0] <= tp) else 'walk'
                 step = pose_at([(tp - moving, gait, None)], tp, e['puppet'].height, e['rest'])[0]
                 pose.update({k: step[k] for k in ('arms', 'legs', 'knees', 'lean', 'lift', 'bob', 'sway') if k in step})
             self._poses[key] = (*e['puppet'].draw(pose), dx, pose.get('lift', 0))
         sprite, feet, dx, lift = self._poses[key]
         height = 0.33 + 0.5 * min(1.0, lift / (0.28 * e['puppet'].height + 1e-6))
+        if e.get('wings'):
+            flying = moving is not None
+            motion.wings(ImageDraw.Draw(img), here[0] + dx, here[1], e['puppet'].height, tp, flying, S)
         paste_paper(img, sprite, (here[0] + dx - feet[0], here[1] - feet[1]), height)
 
     def draw_passers(self, img, panel, tp):
@@ -1726,10 +1729,13 @@ class Film:
                 (snowfall if self.brief['comic'].get('setting', {}).get('weather') == 'snow' and scenery_on(self.brief['comic']) else rain)(d, tp, e['seed'])
         if self.passers and flatcast.is_street(p) and not any(e['do'] in flatcast.STREET_LIQUID for e in mine):
             self.draw_passers(img, p, tp)
+        for e in mine:                           # fire in the houses burns behind the people
+            if e['do'] in motion.BEHIND and e['t'] <= tp < e.get('t_end', 1e9):
+                motion.draw(ImageDraw.Draw(img), e, tp - e['t'], (PW, PH), S)
         for e in puppets:                        # puppets stand on the map, under the cards
             self.draw_puppet(img, e, tp)
         for e in mine:
-            if e['do'] in motion.KINDS and e['t'] <= tp < e.get('t_end', 1e9):
+            if e['do'] in motion.KINDS and e['do'] not in motion.BEHIND and e['t'] <= tp < e.get('t_end', 1e9):
                 motion.draw(ImageDraw.Draw(img), e, tp - e['t'], (PW, PH), S)
         for e, landed in cards:
             kind = e['do']

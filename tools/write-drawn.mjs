@@ -67,6 +67,8 @@ export function storyPrompt(title, source, rules = loadRetentionRules()) {
     `- setting: the researched style for that time, or "": ${Object.entries(SETTING_YEARS).map(([k, [a, b]]) => `${k} (${a}..${b})`).join(', ')}.`,
     `- cast: 2 to 6 people with short ids. outfit by year: ${Object.entries(OUTFIT_YEARS).map(([k, [a, b]]) => `${k} (${a}..${b})`).join(', ')}.`,
     '- who: ids of at most 3 people seen in the beat; [] for a shot of the disaster alone.',
+    '- Monks wear monk-benedictine, townspeople townsman-/townswoman-, Roman citizens and priests roman-civilian: never put them in armour.',
+    '- effect: "geese" draws a flock on screen (alarmed in the twist or when mood is "shock"), "fire" burns the buildings behind, "fly" puts the first person in "who" on wings in the air (use place field or walls), "fall" drops them to the ground.',
     `- effect: what physically happens (${EFFECTS.join(', ')}). Use it in the beat where it happens.`,
     '- show: 1 to 3 things that pop up while the line is said, in the order they are said. kind "stamp" (a short label, at most 22 letters), "says" (a speech bubble, at most 16 letters, "who" = the speaker), "number" (value from the source, sub = what it counts), "clock" (text like 4:30, only if the source gives the time), "letter" (a written note, text = a few words), "calendar". Use "" and 0 for fields a kind does not need. At least two beats show a number, clock, letter or calendar.',
     '- missing: everything the story cannot be told without that the lists above cannot draw (an animal, a kind of dress such as a monk\'s habit, a machine, wings, an action such as flying). [] only if the picture can really show the story. Never leave something out to get through.',

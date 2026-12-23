@@ -80,6 +80,15 @@
    "sources": [
     {"url": "https://en.wikipedia.org/wiki/La_Haye_Sainte", "says": "a walled farmhouse compound in sandstone and red brick, much of it rebuilt in the 1700s"}
    ]
+  },
+  "london-1666": {
+   "says": "The City of London before the Great Fire, 1666: tall timber-framed houses whose upper floors project over narrow cobbled alleys. Plaster colours, tiles and window pattern are drawing choices.",
+   "house": "jetty", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "beams",
+   "street": "cobble", "walls": [[222, 206, 172], [206, 178, 140], [230, 218, 190]], "roof": [120, 82, 66], "trim": [88, 62, 46], "stone": [170, 150, 128],
+   "sources": [
+    {"url": "https://en.wikipedia.org/wiki/Fire_of_London", "says": "typical multi-storey timbered tenement houses had jetties (projecting upper floors); an overcrowded warren of narrow, winding, cobbled alleys"},
+    {"url": "https://www.nationalarchives.gov.uk/education/resources/great-fire-of-london-examine-the-evidence/jettied-buildings-helped-the-fire-spread/", "says": "timber-framed, jettied buildings lined both sides of narrow streets"}
+   ]
   }
  }
 }

@@ -807,12 +807,49 @@ def tea_table(c, x, y, w, h, env):
         d.chord((cx - w * 0.07, top - ph * 0.62, cx + w * 0.07, top + ph * 0.02), 0, 180, fill=(246, 242, 232), outline=INK, width=ln)
 
 
+def jetty(c, x, y, w, h, st, tint, env):
+    """A timber-framed house whose upper floors step out over the street (London before 1666)."""
+    rng, d, ln = c.rng, c.d, c.ln
+    wall = tuple(st['walls'][int(rng.integers(len(st['walls'])))])
+    if tint:
+        wall = mix(wall, tint, 0.25)
+    beam = tuple(st.get('trim', [88, 62, 46]))
+    roof = tuple(st.get('roof', [120, 82, 66]))
+    lit = env['lit']
+    c.shadow(x + w * 0.1, y + h * 0.01, w * 1.35, h * 0.10, 0.34)
+    bw = max(4, int(w * 0.04))
+    floors = ((0.0, 0.34, 0.40), (0.34, 0.62, 0.47), (0.62, 0.88, 0.54))   # bottom, top, half width (grows upwards)
+    for i, (a, b, half) in enumerate(floors):
+        x0, x1, y1, y0 = x - w * half, x + w * half, y - h * a, y - h * b
+        d.rectangle((x0, y0, x1, y1), fill=wall, outline=INK, width=ln)
+        for u in np.linspace(0, 1, 5):
+            d.line((x0 + (x1 - x0) * u, y0, x0 + (x1 - x0) * u, y1), fill=beam, width=bw)
+        for u in (0.0, 0.75):                        # braces in the end bays
+            a0, a1 = x0 + (x1 - x0) * u, x0 + (x1 - x0) * (u + 0.25)
+            d.line((a0, y1, a1, y0) if u else (a0, y0, a1, y1), fill=beam, width=max(3, bw - 2))
+        for yy in (y0, y1):
+            d.line((x0, yy, x1, yy), fill=beam, width=bw + 2)
+        if i:                                        # the overhang throws a shadow on the floor below
+            d.rectangle((x0 + w * 0.05, y1 + 2, x1 - w * 0.05, y1 + 2 + max(1.0, h * 0.025)), fill=dark(wall, 0.42))
+            for u in (0.375, 0.625):
+                window(c, x0 + (x1 - x0) * u, y1 - (y1 - y0) * 0.22, w * 0.17, (y1 - y0) * 0.56, lit, None, (3, 3), beam)
+    door(c, x - w * 0.14, y, w * 0.2, h * 0.2, dark(WOOD, 0.2), True)
+    window(c, x + w * 0.2, y - h * 0.09, w * 0.2, h * 0.11, lit, None, (3, 2), beam)
+    peak = y - h * 1.14
+    d.polygon([(x - w * 0.6, y - h * 0.88), (x, peak), (x + w * 0.6, y - h * 0.88)], fill=roof, outline=INK, width=ln)
+    d.polygon([(x - w * 0.4, y - h * 0.89), (x, peak + h * 0.07), (x + w * 0.4, y - h * 0.89)], fill=wall, outline=INK, width=ln)
+    d.line((x, peak + h * 0.07, x, y - h * 0.89), fill=beam, width=bw)
+
+
 def house(c, x, y, w, h, st, tint, env):
     """One building of the style, base at (x, y). tint: the colour of the side that holds it."""
     rng, d, ln = c.rng, c.d, c.ln
     kind = st.get('house', 'plain')
     if kind == 'terrace':
         terrace(c, x, y, w, h, st, tint, env)
+        return
+    if kind == 'jetty':
+        jetty(c, x, y, w, h, st, tint, env)
         return
     snow, lit = env['snow'], env['lit']
     wall = tuple(st.get('walls', [[222, 206, 176]])[int(rng.integers(len(st.get('walls', [0]))))])
@@ -985,7 +1022,7 @@ def far_town(c, hy, spots, st, env):
     wall = dark(wall, 0.08)
     roof = mix(tuple(st.get('roof', [168, 92, 68])), env['sky'], 0.42)
     hh = max(s[3] for s in spots)
-    steep = st.get('house') == 'timber'
+    steep = st.get('house') in ('timber', 'jetty')
     base = hy
     x = x0
     while x < x1:

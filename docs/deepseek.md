@@ -58,9 +58,13 @@ cứu, hoặc nhân vật chưa có trang phục (thầy tu không được mặ
 lỗi vặt (nhãn quá dài, tên lạ trong `who`) code tự sửa. Số và tên phải có trong nguồn. Cổng không kiểm được một câu
 nói đúng hay sai về con số đó, và không chấm được đẹp xấu: vẫn phải xem khung nháp.
 
-**Kho hình hiện có hạn chế** (đo 24/12, người viết thay DeepSeek): ba đề tài mới (ngỗng cứu Rome, thầy tu bay,
-đại hoả hoạn London) đều chưa dựng được: thiếu ngỗng, áo thầy tu, cảnh bay, bối cảnh 1666. Muốn làm hàng loạt phải
-vẽ thêm kho trước, hoặc chọn đề tài nằm trong kho (`PLACES`, `OUTFIT_YEARS`, `SETTING_YEARS` trong `tools/stage-brief.mjs`).
+**Kho hình** (bổ sung 24/12 sau khi ba đề tài thử bị thiếu hình): model viết một chữ, code vẽ.
+`effect` có thêm `geese` (đàn ngỗng), `fire` (cháy dãy nhà), `fly` và `fall` (người đeo cánh bay, rơi);
+`outfit` có thêm `monk-benedictine`, `townsman-1666`, `townswoman-1666`, `roman-civilian`; `setting` có
+`london-1666` (phố hẹp, nhà khung gỗ nhô tầng). Thầy tu bắt buộc mặc áo dòng. Ba đề tài thử (người viết thay
+DeepSeek, rồi sửa tay cho dùng hình mới) đã dàn được cảnh. Vẫn chưa có: nhà thờ lớn (St Paul), và những
+thứ ngoài `PLACES`, `OUTFIT_YEARS`, `SETTING_YEARS` trong `tools/stage-brief.mjs`. Đề tài cần hình ngoài kho
+thì dừng, vẽ thêm trước hoặc đổi đề tài.
 
 Chưa chạy với key DeepSeek thật.
 

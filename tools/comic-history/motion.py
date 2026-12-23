@@ -167,7 +167,7 @@ def breach(d, e, age, size, s):
     rx, ry = float(e.get('w', 0.11)) * PW * grow, float(e.get('h', 0.1)) * PH * grow
     edge = [(ox + math.cos(k / 16 * math.tau) * rx * (1 + 0.28 * (k % 2) + float(rng.uniform(-0.1, 0.1))),
              oy + math.sin(k / 16 * math.tau) * ry * (1 + 0.28 * (k % 2) + float(rng.uniform(-0.1, 0.1)))) for k in range(16)]
-    if grow > 0.05:
+    if grow > 0.05 and e.get('hole', True):              # "hole": false in the open air: bricks only
         d.polygon(edge, fill=(170, 178, 194))
         d.line(edge + edge[:2], fill=INK, width=int(7 * s), joint='curve')
     g = 1900 * s
@@ -181,7 +181,112 @@ def breach(d, e, age, size, s):
         _chunk(d, ox + math.cos(ang) * v * t, oy + math.sin(ang) * v * t + 0.5 * g * t * t, a0 + spin * t, 27 * s, 14 * s, BRICK, int(2.5 * s))
 
 
-KINDS = {'surge': surge, 'spray': spray, 'drip': drip, 'breach': breach}
+def _goose(d, x, y, face, age, phase, alarm, s):
+    """One goose, feet at (x, y). face 1 looks right. alarm: wings up, beak open."""
+    white, shade, orange = (248, 244, 232), (208, 202, 188), (228, 132, 44)
+    ln = max(2, int(4 * s))
+    bob = math.sin(age * (13 if alarm else 6) + phase)
+    hop = max(0.0, bob) * (26 if alarm else 5) * s
+    y -= hop
+
+    def p(dx, dy):
+        return (x + face * dx * s, y + dy * s)
+
+    for k, leg in enumerate((-14, 16)):
+        step = math.sin(age * 9 + phase + k * math.pi) * 8
+        d.line([p(leg, -40), p(leg + step, 0)], fill=orange, width=int(9 * s))
+        d.polygon([p(leg + step - 6, 0), p(leg + step + 24, 0), p(leg + step + 4, -9)], fill=orange, outline=INK)
+    d.polygon([p(-62, -62), p(-108, -104), p(-72, -42)], fill=white, outline=INK, width=ln)          # tail
+    d.ellipse([p(-76, -104) if face > 0 else p(56, -104), p(56, -32) if face > 0 else p(-76, -32)], fill=white, outline=INK, width=ln)
+    lift = (0.5 + 0.5 * math.sin(age * 17 + phase)) if alarm else 0.0
+    d.polygon([p(-52, -80), p(8, -90), p(-24 - 30 * lift, -52 - 130 * lift), p(-70 - 20 * lift, -58 - 70 * lift)], fill=shade, outline=INK, width=ln)
+    neck = [p(30, -78), p(52, -112), p(48 + 6 * bob, -148), p(58 + 8 * bob, -172)]
+    d.line(neck, fill=INK, width=int(30 * s), joint='curve')
+    d.line(neck, fill=white, width=int(22 * s), joint='curve')
+    hx, hy = 62 + 8 * bob, -178
+    d.ellipse([p(hx - 22, hy - 18) if face > 0 else p(hx + 22, hy - 18), p(hx + 22, hy + 18) if face > 0 else p(hx - 22, hy + 18)], fill=white, outline=INK, width=ln)
+    gape = 9 + 6 * math.sin(age * 21 + phase) if alarm else 0
+    d.polygon([p(hx + 17, hy - 8), p(hx + 54, hy - 2 - gape), p(hx + 18, hy + 2)], fill=orange, outline=INK)
+    d.polygon([p(hx + 17, hy + 4), p(hx + 48, hy + 6 + gape), p(hx + 16, hy + 10)], fill=orange, outline=INK)
+    d.ellipse([p(hx, hy - 9)[0] - 5 * s, p(hx, hy - 9)[1] - 5 * s, p(hx, hy - 9)[0] + 5 * s, p(hx, hy - 9)[1] + 5 * s], fill=INK)
+    if alarm and math.sin(age * 9 + phase) > -0.3:
+        for a in (-0.7, 0.0, 0.7):
+            x0, y0 = p(hx + 66, hy - 2)
+            d.line([(x0 + face * math.cos(a) * 6 * s, y0 + math.sin(a) * 26 * s), (x0 + face * math.cos(a) * 34 * s, y0 + math.sin(a) * 62 * s)], fill=INK, width=int(6 * s))
+
+
+def geese(d, e, age, size, s):
+    """A small flock walking in and, when "alarm" is set, beating its wings and honking."""
+    PW, PH = size
+    n = int(e.get('n', 4))
+    cx, cy = float(e['where'][0]) * PW, float(e['where'][1]) * PH
+    spread = float(e.get('spread', 0.62)) * PW
+    arrive = min(1.0, age / 0.7)
+    for k in range(n):
+        u = (k + 0.5) / n
+        face = 1 if u < 0.5 else -1
+        x = cx + (u - 0.5) * spread - face * (1 - arrive) * 0.35 * PW
+        x += math.sin(age * 1.3 + k * 2.1) * 14 * s
+        _goose(d, x, cy + (k % 2) * 46 * s, face, age, k * 1.9, bool(e.get('alarm')), 1.05 * s)
+
+
+def blaze(d, e, age, size, s):
+    """Fire running along a row of buildings: flames that grow and flicker, smoke and embers. Drawn behind the people."""
+    PW, PH = size
+    base = float(e['where'][1]) * PH
+    grow = 0.35 + 0.65 * min(1.0, age / float(e.get('dur', 2.2)))
+    tall = float(e.get('h', 0.2)) * PH * grow
+    rng = np.random.default_rng(e['seed'])
+    for k in range(9):                                           # smoke first, so the flames stand in front of it
+        born = float(rng.uniform(0, 1.6))
+        t = (age + born) % 2.4
+        x = float(rng.uniform(0.05, 0.95)) * PW + t * 40 * s
+        r = (46 + 60 * t) * s
+        d.ellipse((x - r, base - tall - t * 150 * s - r * 0.7, x + r, base - tall - t * 150 * s + r * 0.7), fill=(112, 104, 102))
+    for colour, scale, edge in (((214, 82, 40), 1.0, 5), ((244, 140, 48), 0.7, 0), ((254, 214, 92), 0.42, 0)):
+        for k in range(12):
+            # four clumps of three with gaps between them, so the buildings show through the fire
+            x = (0.07 + 0.285 * (k // 3) + 0.062 * (k % 3 - 1)) * PW
+            flick = 0.72 + 0.28 * math.sin(age * 11 + k * 2.3) * math.sin(age * 7 + k)
+            h = tall * scale * flick * (1.0 if k % 3 == 1 else 0.55) * (0.65 + 0.35 * ((k // 3 * 7) % 5) / 4)
+            half = PW / 19 * (0.6 + 0.4 * scale)
+            lean = math.sin(age * 5 + k) * half * 0.5
+            pts = [(x - half, base), (x - half * 0.8, base - h * 0.38), (x - half * 0.15 + lean * 0.4, base - h * 0.62),
+                   (x + lean, base - h), (x + half * 0.35 + lean * 0.3, base - h * 0.55), (x + half * 0.9, base - h * 0.34), (x + half, base)]
+            d.polygon(pts, fill=colour, outline=INK if edge else None, width=max(1, int(edge * s)))
+    for k in range(34):
+        t = (age * float(rng.uniform(0.5, 1.1)) + float(rng.uniform(0, 1.5))) % 1.5
+        x = float(rng.uniform(0, 1)) * PW + math.sin(t * 6 + k) * 30 * s + t * 90 * s
+        y = base - tall * 0.5 - t * 420 * s
+        r = 6 * s
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 196, 92))
+
+
+def wings(d, x, y, height, t, flying, s):
+    """Home-made wings on a person's arms and feet (cloth on a wooden frame; the shape is a drawing choice).
+    x, y: the feet. They beat while flying and hang while standing."""
+    cloth, frame = (236, 226, 200), (122, 88, 58)
+    beat = math.sin(t * 11) * 0.45 if flying else -0.25
+    for ax, ay, span in ((0.0, 0.56, 0.9), (0.0, 0.06, 0.34)):
+        for side in (-1, 1):
+            sx, sy = x + side * height * 0.1, y - height * ay
+            a = beat - 0.12
+            tip = (sx + side * math.cos(a) * height * span, sy - math.sin(a) * height * span)
+            pts = [(sx, sy - height * 0.05), tip]
+            for k in range(1, 6):                                # a scalloped lower edge
+                u = 1 - k / 6
+                px, py = sx + (tip[0] - sx) * u, sy + (tip[1] - sy) * u
+                drop = height * span * 0.36 * (0.5 + 0.5 * (1 - u))
+                pts += [(px + side * height * span * 0.06, py + drop * 0.62), (px, py + drop)]
+            pts.append((sx, sy + height * span * 0.22))
+            d.polygon(pts, fill=cloth, outline=INK, width=max(2, int(4 * s)))
+            d.line([(sx, sy - height * 0.04), tip], fill=frame, width=max(3, int(11 * s)))
+            for k in (2, 4, 6):
+                d.line([(sx, sy - height * 0.04), pts[k]], fill=frame, width=max(2, int(5 * s)))
+
+
+KINDS = {'surge': surge, 'spray': spray, 'drip': drip, 'breach': breach, 'geese': geese, 'blaze': blaze}
+BEHIND = ('blaze', 'breach')            # in the buildings: drawn before the puppets
 
 
 def draw(d, e, age, size, s):
