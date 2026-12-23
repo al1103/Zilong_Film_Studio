@@ -51,7 +51,9 @@ if ! node tools/research-brief.mjs "$SCRIPT" "$RESEARCH"; then
   RESEARCH=""
 fi
 
-for VARIANT in lemo shotcraft; do
+VARIANTS=$(node -e 'console.log((JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).variants || ["lemo", "shotcraft"]).join(" "))' "$SELECTION")
+OUTPUTS=()
+for VARIANT in $VARIANTS; do
   if [ "$VARIANT" = lemo ]; then
     PICKED_STYLE=$LEMO_STYLE
   else
@@ -82,8 +84,8 @@ for VARIANT in lemo shotcraft; do
   echo "[$VARIANT] renderer selection: $RENDERER_REASON"
   bash tools/render-composition.sh BriefVideo "$FRAMES" 94 "$RENDER_STYLE" "$PROPS"
   AUDIO="$AUDIO_TRACK" STYLE="$GRADE_STYLE" bash grade.sh "$FRAMES/element-%0${PAD}d.jpeg" "$OUTPUT"
+  OUTPUTS+=("$OUTPUT")
 done
 
-printf "\nĐã tạo hai bản để so sánh:\n"
-echo "  out/${NAME}-lemo-${LEMO_STYLE}.mp4"
-echo "  out/${NAME}-shotcraft-${SHOTCRAFT_STYLE}.mp4"
+printf "\nĐã tạo:\n"
+printf "  %s\n" "${OUTPUTS[@]}"

@@ -13,4 +13,6 @@
 
 Thông tin đăng nhập: `ant auth login` hoặc biến `ANTHROPIC_API_KEY`, hoặc `DEEPSEEK_API_KEY`. Không lưu key trong repo.
 
+Muốn AI gợi ý style trước rồi chỉ dựng style bạn chọn: [chon-style.md](chon-style.md) (`--style N|id`).
+
 Chỉ tạo brief: `npm run brief:title -- "<tiêu đề>" out/briefs/x.json`.

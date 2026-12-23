@@ -4,7 +4,9 @@
 // The result is checked by tools/analyze-brief.mjs; one corrected retry is
 // asked for if the analyzer rejects it.
 //
-// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--no-review]
+// Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--style N|id] [--no-review]
+// --style: a style id, or the number of a suggestion from tools/suggest-style.mjs for the same title
+// (its genre is used too when --genre is not given). The brief keeps it as pickedStyle.
 // After writing, the retention reviewer (tools/review-script.mjs) reads the brief, fixes the
 // weak lines it names and leaves its feedback in <out>.review.md. --no-review or REVIEW=0 skips it.
 // Credentials: `ant auth login`, ANTHROPIC_API_KEY or DEEPSEEK_API_KEY (tools/llm.mjs;
@@ -15,23 +17,15 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { CLAUDE_MODEL, makeClient } from './llm.mjs';
-import { narrationLanguage } from '../src/briefVideoUtils.js';
+import { narrationLanguage, slugify } from '../src/briefVideoUtils.js';
 import { BEAT_ROLES, GENRES, STORY_TAGS, checkBriefRetention, loadRetentionRules, promptRules, rulesFor } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export { slugify };
 export const DEFAULT_MODEL = CLAUDE_MODEL;
 
 function readJson(relative) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8'));
-}
-
-export function slugify(title) {
-  const slug = String(title)
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-    .slice(0, 48).replace(/-+$/g, '');
-  return slug || 'brief';
 }
 
 export function briefVocabulary() {
@@ -321,13 +315,28 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   };
   const beats = Number(flag('--beats') || 7);
   const language = flag('--lang');
-  const genre = flag('--genre') || process.env.GENRE || 'history';
+  const style = flag('--style');
+  const genreFlag = flag('--genre') || process.env.GENRE;
   const noReview = args.includes('--no-review') || process.env.REVIEW === '0';
   if (args.includes('--no-review')) args.splice(args.indexOf('--no-review'), 1);
   const [title, outArg] = args;
   if (!title) {
-    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--no-review]');
+    console.error('Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--style N|id] [--no-review]');
     process.exit(1);
+  }
+  // Checked before any AI call, so a typo in --style costs nothing.
+  let pickedStyle;
+  let genre = genreFlag || 'history';
+  if (style !== undefined) {
+    try {
+      const { readSuggestions, resolvePick } = await import('./suggest-style.mjs');
+      pickedStyle = resolvePick(style, title);
+      genre = genreFlag || readSuggestions(title)?.genre || genre;
+      console.error(`[brief] style: ${pickedStyle}, genre: ${genre}`);
+    } catch (error) {
+      console.error(`[brief] ${error.message}`);
+      process.exit(1);
+    }
   }
   const out = outArg || path.join('out', 'briefs', `${slugify(title)}.json`);
   const model = process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL;
@@ -346,6 +355,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           console.error(`[brief] review skipped: ${error.message}`);
         }
       }
+      if (pickedStyle) script = { ...script, pickedStyle };
       fs.mkdirSync(path.dirname(out), { recursive: true });
       fs.writeFileSync(out, `${JSON.stringify(script, null, 2)}\n`);
       console.log(out);
