@@ -59,6 +59,20 @@ if [ "${REVIEW:-1}" != 0 ] && ! { [ -f "$REVIEW_NOTE" ] && [ "$REVIEW_NOTE" -nt 
   fi
 fi
 
+# Collage look (owner 23/12: "Thêm vào studio", "config chuyển qua full"): a vertical history brief with no
+# look of its own, or with comic.look "collage", is built by make-collage.sh (paper cut-outs in 3D, docs/collage.md).
+WANT_LOOK=$(node -e '
+  const fs = require("fs");
+  const b = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  const c = JSON.parse(fs.readFileSync("opuscraft.config.json", "utf8")).comic || {};
+  const short = (b.format || "short") === "short";
+  console.log((b.comic || {}).look || ((b.genre || "history") === "history" && short ? c.historyLook || "" : ""));
+' "$BRIEF")
+if [ "$WANT_LOOK" = collage ]; then
+  export COLLAGE_BRIEF_IN=$BRIEF_IN
+  exec bash make-collage.sh "$BRIEF" ${2:+"$2"}
+fi
+
 # History stage (owner, Dec 18: "mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem"):
 # a history Short that is mostly map, has too few drawn scenes or close-ups, or goes more than
 # 4 s with nothing new stops here, before any narration or render (checkStage in
@@ -108,7 +122,7 @@ node -e '
   const fs = require("fs");
   const b = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
   const c = JSON.parse(fs.readFileSync("opuscraft.config.json", "utf8")).comic || {};
-  if (b.comic && !b.comic.look && (b.genre || "history") === "history" && c.historyLook) {
+  if (b.comic && !b.comic.look && (b.genre || "history") === "history" && c.historyLook && c.historyLook !== "collage") {
     b.comic.look = c.historyLook;
     fs.writeFileSync(process.argv[1], JSON.stringify(b, null, 1));
   }' "$NARRATED"

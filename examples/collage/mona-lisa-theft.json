@@ -1,0 +1,183 @@
+{
+ "name": "mona-lisa-theft",
+ "title": "The Day the Wall Was Empty",
+ "genre": "history",
+ "premise": "A workman takes the most watched painting in the Louvre and nobody asks where it went.",
+ "shape": "trap",
+ "spine": {
+  "who": "a workman in a white apron, alone inside the Louvre",
+  "wants": "to walk out with one small painting",
+  "against": "a locked door and a whole museum of guards",
+  "stakes": "if the door stays shut, he is caught holding the painting",
+  "turn": "a plumber opens the locked door for him",
+  "change": "the painting is gone for two years",
+  "question": "Will he get the painting past the locked door?",
+  "answer": "a plumber opens the door, and he walks out"
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "title": "Locked in",
+   "narration": "This workman has a painting in his hands, and the only door out is locked. If a guard comes down now, it's over.",
+   "ask": "Will he get out with it?",
+   "visualContext": {
+    "composition": "a man in a white apron seen from behind on a narrow service stair, a small wooden panel under his arm",
+    "action": "he pulls at a closed door"
+   },
+   "collage": {
+    "word": "LOCKED",
+    "pieces": [
+     {
+      "image": "door"
+     }
+    ]
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Paris, 1911",
+   "narration": "It's August 1911 in Paris. He spent the whole night hiding in a closet inside the Louvre, so that nobody would see him come out in the morning.",
+   "link": {
+    "how": "so",
+    "why": "a man with a painting has to leave unseen"
+   },
+   "ask": "What did he take?",
+   "visualContext": {
+    "composition": "a dark museum store room with a half open door",
+    "action": "a man slips out at dawn"
+   },
+   "collage": {
+    "word": "1911",
+    "pieces": [
+     {
+      "image": "closet"
+     }
+    ]
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Gone",
+   "narration": "In a white apron, like the staff wear, he lifts the Mona Lisa off the wall with ease. But the door on the stairs will not move.",
+   "link": {
+    "how": "but",
+    "why": "taking the painting was easy and leaving with it is not"
+   },
+   "ask": "Who can open that door?",
+   "visualContext": {
+    "composition": "the painting on the wall",
+    "action": "a hand rips it away"
+   },
+   "collage": {
+    "word": "GONE",
+    "tear": "painting",
+    "crowd": false
+   }
+  },
+  {
+   "role": "twist",
+   "title": "The plumber",
+   "narration": "He starts taking the handle apart. Then a plumber walks up, thinks this man works here, and opens the door for him.",
+   "link": {
+    "how": "but",
+    "why": "he had the painting and no way through the door"
+   },
+   "ask": "Who notices it is missing?",
+   "visualContext": {
+    "composition": "a plumber with pliers at the same door",
+    "action": "the door swings open"
+   },
+   "collage": {
+    "word": "PLUMBER",
+    "pieces": [
+     {
+      "image": "plumber"
+     },
+     {
+      "image": "door"
+     }
+    ]
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "A whole day",
+   "narration": "So he walks out into the street with the painting under his apron. For more than a day, nobody even asks where it is.",
+   "link": {
+    "how": "so",
+    "why": "the plumber opened the door and nobody stopped him"
+   },
+   "ask": "Does it ever come back?",
+   "visualContext": {
+    "composition": "an empty space between four iron hooks on a museum wall, a sleeping guard",
+    "action": "the guard does not wake"
+   },
+   "collage": {
+    "word": "26 HOURS",
+    "pieces": [
+     {
+      "image": "guard"
+     }
+    ]
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "The buyer",
+   "narration": "Two years later, he tries to sell it to an art dealer. The dealer takes one close look, and calls the police.",
+   "link": {
+    "how": "so",
+    "why": "a painting nobody can show has to be sold in secret"
+   },
+   "visualContext": {
+    "composition": "a wooden travelling trunk with a false bottom, a police cap beside it",
+    "action": "the lid lifts"
+   },
+   "collage": {
+    "word": "CAUGHT",
+    "pieces": [
+     {
+      "image": "trunk"
+     }
+    ],
+    "crowd": false
+   }
+  }
+ ],
+ "collage": {
+  "when": "Paris, 1911",
+  "images": {
+   "painting": {
+    "source": "Wikimedia Commons, Mona Lisa (C2RMF scan)",
+    "licence": "public domain",
+    "mask": "painting.mask.png",
+    "prompt": "Ảnh tư liệu: tải tranh Mona Lisa (public domain) từ Wikimedia Commons, không tạo bằng AI."
+   }
+  }
+ },
+ "publish": {
+  "title": "The Day the Wall Was Empty",
+  "description": "August 1911: a workman walks out of the Louvre with the Mona Lisa, and a plumber opens the door for him. Sources: History.com, The Heist That Made the Mona Lisa Famous; Smithsonian Magazine.",
+  "tags": [
+   "mona lisa",
+   "history",
+   "louvre",
+   "heist",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "LOCKED IN",
+    "at": 1.5
+   },
+   {
+    "text": "WHO HELPED?",
+    "at": 14
+   },
+   {
+    "text": "NOBODY ASKED",
+    "at": 22
+   }
+  ]
+ }
+}

@@ -32,6 +32,7 @@ này. Đây là phần luôn áp dụng; phần còn lại nằm trong `docs/rul
 | Việc | File |
 |---|---|
 | history, story (`make-comic.sh`) | `docs/rules/lich-su.md`, `docs/rules/noi-dung.md` |
+| lịch sử kiểu cắt giấy, mặc định (`make-collage.sh`) | `docs/collage.md` |
 | 100 ngày (`make-habit.sh`) | `docs/rules/habit.md`, `docs/rules/noi-dung.md` |
 | explainer, challenge | `docs/rules/explainer-challenge.md`, `docs/rules/noi-dung.md` |
 | phim dài 16:9 | `docs/rules/longform.md`, `docs/rules/lich-su.md` |
