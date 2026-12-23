@@ -1289,6 +1289,7 @@ class Film:
                 target = self.by_id[e['target']]
                 e['pieces'] = tear_pieces(target['sprite'], int(e.get('pieces', 3)), e['seed'], e.get('across', False))
         self.scissors = {k: scissors_sprite(k) for k in (4, 22)}
+        self.clear_heads()
         self.keep_safe()
         for e in self.events:                         # counters keep their centre while the number widens
             if e['do'] == 'counter':
@@ -1296,6 +1297,41 @@ class Film:
         self.world = self.build_world()
 
     SAFE_KINDS = ('number', 'stamp', 'title', 'prop', 'counter')
+
+    def clear_heads(self):
+        """A puppet stood further up the ground (above_caption) can reach a card that used to hang clear of it:
+        lift that card just over the head or the bubble, if there is free wall above."""
+        gap = 18 * S
+        def span(e):
+            return e['t'], e.get('t_end', self.end)
+
+        def together(a, b):
+            return a['panel'] == b['panel'] and max(span(a)[0], span(b)[0]) < min(span(a)[1], span(b)[1]) + 0.8   # still flying in or out
+
+        def box(e):
+            return e['xy'][0], e['xy'][1], e['xy'][0] + e['sprite'].width, e['xy'][1] + e['sprite'].height
+
+        def hit(a, b):
+            return a[0] < b[2] + gap and b[0] < a[2] + gap and a[1] < b[3] + gap and b[1] < a[3] + gap
+        solid = []
+        for e in self.events:
+            if e['do'] == 'bubble' and 'sprite' in e:
+                solid.append((e, box(e)))
+            elif e['do'] == 'puppet' and e.get('lifted'):
+                (x, y), h = e['xy'], e['puppet'].height
+                solid.append((e, (x - h * 0.2, y - h * 1.04, x + h * 0.2, y - h * 0.6)))
+        cards = [e for e in self.events if e['do'] in ('prop', 'number', 'counter', 'stamp') and 'sprite' in e]
+        for c in cards:
+            b = box(c)
+            tops = [q[1] for e, q in solid if together(c, e) and hit(b, q) and q[1] > b[1]]
+            if not tops:
+                continue
+            y = min(tops) - gap - c['sprite'].height
+            moved = (b[0], y, b[2], y + c['sprite'].height)
+            others = [e for e in self.events if e is not c and e['do'] in ('prop', 'number', 'counter', 'stamp', 'tag', 'slip', 'title') and 'sprite' in e]
+            if y >= PH * 0.09 and not any(together(c, e) and hit(moved, box(e)) and not hit(b, box(e)) for e in others):
+                c['xy'] = (c['xy'][0], y)
+                c['nudged'] = True
 
     def in_rail(self, e, right, rail):
         """Does the card run under the right button rail while it is read?"""
@@ -1462,7 +1498,9 @@ class Film:
             e.setdefault('size', 1500)
             e.setdefault('where', [0.5, 1.18])
         fx, fy = proj(e['where'])
+        stood = fy
         fy = self.above_caption(e, fy)
+        e['lifted'] = fy < stood
         e['xy'] = (fx, fy)
         face = e.get('face') or ('right' if fx < PW / 2 else 'left')
         height = float(e.get('size', 380 * (1.3 if self.brief['comic'].get('look') == 'page' else 1.0))) * S

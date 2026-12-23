@@ -136,6 +136,7 @@ A panel with `copyOf` repeats another panel, with that panel's paper already pas
   sky, cloud banks or stars, far ridges, trees and roofs, ground that fits its colour (snow, grass, earth, cobbles, boards,
   open water) and buildings, boats and tents of the time. `comic.setting` picks it:
   `{"style": "colonial-1776", "season": "winter", "weather": "snow"}`; a panel's own `setting` or a prop's `style` overrides.
+  A `boat` prop may say `"boat": "durham|ferry|galley|rowing"` (guns and horses crossed the Delaware on ferry flats, not in Durham boats).
   Styles and the web pages behind them: tools/comic-history/scene-styles.json (`colonial-1776`, `alsace-1500`,
   `england-1066`, `rome`, `constantinople-1453`, `belgium-1815`, neutral `plain`). For another time or place, research it
   and add a style with `sources`, or write `sources` [{url, says}] in `comic.setting`; tools/brief-gate.mjs stops a new brief

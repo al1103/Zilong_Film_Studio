@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { checkCoherence, coherenceProblems, isLegacy, isVietnamese, loadRetentionRules, storyFlow } from '../tools/retention-rules.mjs';
-import { pictureProblems, pictureProfile, storyProblems } from '../tools/brief-gate.mjs';
+import { pictureProblems, pictureProfile, storyProblems, settingProblems } from '../tools/brief-gate.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const spines = read('test/fixtures/spines.json');
@@ -133,4 +133,15 @@ test('every make script gates the story before its first slow step, and the pict
   }
   const full = { comic: '\npython3 tools/comic-history/render.py', habit: '\npython3 tools/comic-history/habit.py "$BRIEF"', blocky: '--frames "$a-$b"', blink: '--frames "$a-$b"', roblox: '--out "$WORK/frames"' };
   for (const [name, render] of Object.entries(full)) assert.ok(at(sh(name), '--frames "$WORK/') < at(sh(name), render), name);
+});
+
+test('history sets need a sourced time and place on a new brief', () => {
+  const panel = { id: 'town', kind: 'scene', props: [{ kind: 'house' }] };
+  const brief = (setting) => ({ genre: 'history', comic: { setting, panels: [panel, { id: 'sky', kind: 'scene', props: [{ kind: 'sun' }] }] } });
+  assert.equal(settingProblems(brief()).length, 1);
+  assert.equal(settingProblems(brief({ style: 'plain' })).length, 1);
+  assert.match(settingProblems(brief({ style: 'atlantis' }))[0], /không có bối cảnh/);
+  assert.deepEqual(settingProblems(brief({ style: 'rome' })), []);
+  assert.deepEqual(settingProblems(brief({ sources: [{ url: 'https://example.org/houses', says: 'low stone houses' }] })), []);
+  assert.deepEqual(settingProblems({ ...brief(), genre: 'story' }), []);
 });

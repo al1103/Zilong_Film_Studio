@@ -17,7 +17,28 @@ import { checkArc, checkCoherence, isLegacy, loadRetentionRules } from './retent
 
 export function storyProblems(brief, rules = loadRetentionRules()) {
   // A habit Short's struggle, turn and loop (checkArc) used to be scored only on the finished mp4.
-  return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : [])];
+  return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : []), ...settingProblems(brief)];
+}
+
+// History sets are drawn for a real time and place (owner 18/12: tra trên mạng trước khi vẽ; scenery.py 23/12): a scene
+// with buildings, boats, tents or walls names a sourced style, or brings its own sources.
+const DATED = ['house', 'hill-town', 'boat', 'ship', 'tent', 'wall', 'tower'];
+const stylesFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'comic-history', 'scene-styles.json');
+export function settingProblems(brief) {
+  if (!brief.comic?.panels || !['history', 'longform'].includes(brief.genre || 'history')) return [];
+  const { styles } = JSON.parse(fs.readFileSync(stylesFile, 'utf8'));
+  const issues = [];
+  for (const panel of brief.comic.panels) {
+    if (panel.kind !== 'scene' || panel.image) continue;
+    const dated = (panel.props || []).filter((p) => DATED.includes(p.kind));
+    if (!dated.length) continue;
+    const setting = { ...brief.comic.setting, ...panel.setting };
+    if (setting.style && !styles[setting.style]) { issues.push(`Cảnh "${panel.id}": không có bối cảnh "${setting.style}". Có: ${Object.keys(styles).join(', ')}.`); continue; }
+    const own = (setting.sources || []).some((x) => /^https?:\/\//.test(x.url || '') && x.says);
+    const sourced = styles[setting.style]?.sources?.length;
+    if (!own && !sourced) issues.push(`Cảnh "${panel.id}" có ${[...new Set(dated.map((p) => p.kind))].join(', ')} mà chưa rõ thời và nơi: ghi comic.setting.style (tools/comic-history/scene-styles.json) hoặc tra mạng rồi ghi comic.setting.sources.`);
+  }
+  return issues;
 }
 
 export function pictureProfile(brief) {

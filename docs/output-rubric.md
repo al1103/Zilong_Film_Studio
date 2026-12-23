@@ -32,7 +32,7 @@ Chạy `node tools/qa-video.mjs out/<video>.mp4` (thêm `--script <brief.json>`)
 | Thị trấn (`town`) | 21 | 8 | 15 |
 | Đếm số (`counter`) | 45 | 21 | 32 |
 | Blink | 35 | 24 | 30, chỉ cảnh báo (2 khung mẫu) |
-| Lịch sử, truyện giấy (`comic`) | 66 (preview), 44–66 (mp4 18/12) | đang nâng | 40, chỉ cảnh báo tới khi đo hình mới |
+| Lịch sử, truyện giấy (`comic`) | 63–69 (preview) | 31–36 (2 phim, 41 khung) | 45 |
 | Kinetic, gấp giấy 3D | chưa đo | chưa đo | chỉ in số đo |
 
 Mức ở `shotcraft/retention-rules.json` → `picture`; `warnOnly: true` là chỉ báo. Số "trống" nói cảnh có nhiều chi tiết hay không,

@@ -881,6 +881,20 @@ def boat(c, x, y, w, h, st, tint, env, big):
             d.polygon(seg + [(seg[-1 if s == 0 else 0][0], seg[-1 if s == 0 else 0][1] + h * 0.05)], fill=light(WOOD, 0.14), outline=INK, width=max(1, ln // 2))
         if env['snow']:
             snow_cap(c, up[8:18], h * 0.05)
+    elif kind == 'ferry':                            # a flat scow with a ramp at each end, hauled along a rope
+        top = y - h * 0.34
+        d.line((x - w * 0.9, top - h * 0.62, x + w * 0.9, top - h * 0.66), fill=(196, 180, 148), width=max(3, ln + 1))
+        for u in (-0.42, 0.42):
+            d.line((x + w * u, top, x + w * u, top - h * 0.66), fill=INK, width=max(7, int(h * 0.07)))
+            d.line((x + w * u, top, x + w * u, top - h * 0.66), fill=light(WOOD, 0.1), width=max(4, int(h * 0.045)))
+        for s in (-1, 1):
+            d.polygon([(x + s * w * 0.40, top), (x + s * w * 0.56, top - h * 0.16), (x + s * w * 0.58, top - h * 0.10), (x + s * w * 0.42, y - h * 0.02)], fill=light(WOOD, 0.12), outline=INK, width=ln)
+        d.polygon([(x - w * 0.42, top), (x + w * 0.42, top), (x + w * 0.38, y), (x - w * 0.38, y)], fill=hull, outline=INK, width=ln)
+        for v in (0.36, 0.68):
+            d.line((x - w * 0.40, top + (y - top) * v, x + w * 0.40, top + (y - top) * v), fill=dark(hull, 0.35), width=max(1, ln // 2 + 1))
+        d.line((x - w * 0.42, top + h * 0.03, x + w * 0.42, top + h * 0.03), fill=paint, width=max(5, int(h * 0.06)))
+        for k in range(9):
+            d.line((x + w * (-0.4 + 0.1 * k), top, x + w * (-0.4 + 0.1 * k), top + h * 0.05), fill=INK, width=max(1, ln // 2 + 1))
     elif kind == 'galley':                           # long and low, a raised stern, a row of oars, a lateen sail
         top = y - h * (0.2 if big else 0.34)
         mx, mt = x - w * 0.02, y - h * 1.0
@@ -1396,6 +1410,8 @@ def paint(size, panel, st, seed, project, old_setpiece, side_colour):
         tint = tuple(p['colour']) if p.get('colour') else side_colour(p['side']) if p.get('side') else None
         env = envs[-1] if split and x > c.w / 2 else envs[0]
         ps = {**st, **(STYLES.get(p.get('style'), {}))}
+        if p.get('boat'):
+            ps['boat'] = p['boat']
         if kind in LAND:                             # a house whose foot is in the river goes to the nearer bank
             for a, b in seas:
                 if a < y < b:

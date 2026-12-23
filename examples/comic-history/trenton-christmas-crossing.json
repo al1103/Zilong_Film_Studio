@@ -320,7 +320,7 @@
             "h": 0.05
           },
           {
-            "kind": "boat",
+            "kind": "boat", "boat": "ferry",
             "at": [
               0.36,
               0.72
