@@ -1881,7 +1881,7 @@ class Film:
             dy, alpha = -H * 0.12 * u * u, 1 - u
         im = img.resize((int(img.width * s), int(img.height * s)), Image.BICUBIC).convert('RGBA')
         im = im.rotate(angle, resample=Image.BICUBIC, expand=True)
-        x, y = int(W / 2 - im.width / 2), int(H * HOOK_Y + dy - im.height / 2)
+        x, y = int(W / 2 - im.width / 2), int(H * float(self.hook.get('y', HOOK_Y)) + dy - im.height / 2)
         a = im.getchannel('A').point(lambda v: int(v * alpha))
         sh = a.filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.5))
         out.paste((40, 30, 22), (x + 10, y + 14), sh)

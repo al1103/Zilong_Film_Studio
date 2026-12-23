@@ -135,5 +135,44 @@
     "sources": [
       {"url": "https://fashionhistory.fitnyc.edu/1510-1519/", "says": "German women 1510-1519: gowns with narrow sleeves and deep bodices over an embroidered chemise; hair covered by a fine linen veil (Steuchlein) tied at the nape over a padded support cap (Wulsthaube)"}
     ]
-  }
+  },
+ "gaul": {
+  "era": "Gaul, 1st century BC, a man of rank",
+  "sources": [
+   {
+    "url": "https://www.worldhistory.org/Celtic_Warriors/",
+    "says": "tunics, breeches and cloaks, cloaks often checked; long hair and moustaches; torcs of gold or bronze for people of rank; bronze or iron helmets, often conical with cheek pieces; mail only for the richer warriors"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Braccae",
+    "says": "woollen drawstring trousers worn by Gauls, from above the knee to the ankle"
+   }
+  ]
+ },
+ "gaul-warrior": {
+  "era": "Gaul, 1st century BC, an armed man",
+  "sources": [
+   {
+    "url": "https://www.worldhistory.org/Celtic_Warriors/",
+    "says": "tunics, breeches and cloaks, cloaks often checked; long hair and moustaches; torcs of gold or bronze for people of rank; bronze or iron helmets, often conical with cheek pieces; mail only for the richer warriors"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Braccae",
+    "says": "woollen drawstring trousers worn by Gauls, from above the knee to the ankle"
+   }
+  ]
+ },
+ "gaul-woman": {
+  "era": "Gaul, 1st century BC; the dress shape is a drawing choice, the checked wool cloak follows the source",
+  "sources": [
+   {
+    "url": "https://www.worldhistory.org/Celtic_Warriors/",
+    "says": "tunics, breeches and cloaks, cloaks often checked; long hair and moustaches; torcs of gold or bronze for people of rank; bronze or iron helmets, often conical with cheek pieces; mail only for the richer warriors"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Braccae",
+    "says": "woollen drawstring trousers worn by Gauls, from above the knee to the ankle"
+   }
+  ]
+ }
 }

@@ -43,6 +43,17 @@
     {"url": "https://larp.com/legioxx/tentcamp.html", "says": "a reconstructed Roman goatskin tent about ten feet square and five feet tall, made of small panels"}
    ]
   },
+  "gaul-52bc": {
+   "says": "Gaul and the siege of Alesia, 52 BC: Gallic houses of timber posts, woven rods and daub under thatch; town ramparts of stone facing with timber beam ends (murus gallicus); Roman siege works of earth bank, timber palisade with battlements and timber turrets, ditches and hidden stakes; leather army tents.",
+   "house": "thatch", "boat": "rowing", "ship": "square", "tent": "leather", "interior": "beams", "tower": "timber", "beams": true,
+   "walls": [[206, 184, 148], [190, 168, 132]], "roof": [180, 148, 90], "trim": [108, 80, 56], "stone": [178, 168, 148],
+   "sources": [
+    {"url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/7F*.html", "says": "ch. 72-73: trenches, a rampart and palisade 12 ft high with battlements, turrets every 80 ft, sharpened stumps, hidden stake pits called lilies, buried iron hooks"},
+    {"url": "https://en.wikipedia.org/wiki/Murus_gallicus", "says": "a frame of long timber beams filled with earth and rubble, large stones at the face"},
+    {"url": "https://www.ancient-history-sites.com/?p=132624", "says": "timber posts, woven rods and daub, roofs of reed or straw thatch"},
+    {"url": "https://larp.com/legioxx/tentcamp.html", "says": "a reconstructed Roman goatskin tent about ten feet square and five feet tall"}
+   ]
+  },
   "constantinople-1453": {
    "says": "Constantinople, 1453: walls of limestone with courses of brick, towers up to 20 m; galleys with one row of oars showing, a lateen sail and a spur at the bow.",
    "house": "roman", "boat": "galley", "ship": "galley", "tent": "canvas", "interior": "masonry",

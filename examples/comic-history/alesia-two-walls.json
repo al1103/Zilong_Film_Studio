@@ -1,0 +1,2172 @@
+{
+ "name": "alesia-two-walls",
+ "title": "Why Did Caesar Build Two Walls?",
+ "genre": "history",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "premise": "The general who walls in an army ends up walled in himself.",
+ "shape": "trap",
+ "spine": {
+  "who": "Vercingetorix, the Gaul on the hill",
+  "wants": "help to arrive before the food runs out",
+  "against": "Caesar's two walls and hunger",
+  "stakes": "if help fails, Gaul belongs to Rome and he is a prisoner",
+  "turn": "the Gauls arrive and Caesar is surrounded",
+  "change": "Caesar breaks the help and Vercingetorix gives himself up",
+  "question": "Can help save him before the food runs out?",
+  "answer": "help came but ran, and he gave himself up"
+ },
+ "comic": {
+  "look": "page",
+  "setting": {
+   "style": "gaul-52bc"
+  },
+  "legend": false,
+  "hook": {
+   "text": "30 days of food",
+   "until": 1.4,
+   "y": 0.27
+  },
+  "sides": {
+   "C": {
+    "name": "Gauls",
+    "instrument": "drum",
+    "puppet": {
+     "flat": {
+      "outfit": "gaul"
+     }
+    }
+   },
+   "D": {
+    "name": "Rome",
+    "instrument": "horn",
+    "puppet": {
+     "flat": {
+      "outfit": "roman"
+     }
+    }
+   }
+  },
+  "cast": {
+   "caesar": {
+    "side": "D",
+    "name": "Caesar",
+    "puppet": {
+     "flat": {
+      "figure": "julius-caesar"
+     }
+    }
+   },
+   "caesar_red": {
+    "side": "D",
+    "name": "Caesar",
+    "puppet": {
+     "flat": {
+      "figure": "julius-caesar",
+      "capeColour": "#d21f26",
+      "sources": [
+       {
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/7G%2A.html",
+        "says": "ch. 88: his coming was known by the colour of his cloak, the scarlet of a commander-in-chief"
+       }
+      ]
+     }
+    }
+   },
+   "warrior": {
+    "side": "C",
+    "name": "Gaul warrior",
+    "puppet": {
+     "flat": {
+      "outfit": "gaul-warrior"
+     }
+    }
+   },
+   "woman": {
+    "side": "C",
+    "name": "Townswoman",
+    "puppet": {
+     "flat": {
+      "outfit": "gaul-woman"
+     }
+    }
+   }
+  },
+  "credits": "Siege rings, rivers and the relief army's directions are diagrams, not a survey.",
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.5
+  },
+  "music": "mystery",
+  "panels": [
+   {
+    "id": "hill",
+    "kind": "scene",
+    "sky": [
+     148,
+     170,
+     200
+    ],
+    "ground": [
+     126,
+     140,
+     92
+    ],
+    "horizon": 0.56,
+    "props": [
+     {
+      "kind": "sun",
+      "at": [
+       0.84,
+       0.2
+      ],
+      "w": 0.1,
+      "h": 0.1
+     },
+     {
+      "kind": "hill",
+      "at": [
+       0.5,
+       0.57
+      ],
+      "w": 1.25,
+      "h": 0.14
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.3,
+       0.5
+      ],
+      "w": 0.17,
+      "h": 0.1
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.52,
+       0.47
+      ],
+      "w": 0.16,
+      "h": 0.095
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.73,
+       0.5
+      ],
+      "w": 0.16,
+      "h": 0.1
+     },
+     {
+      "kind": "wall",
+      "at": [
+       0.5,
+       0.585
+      ],
+      "w": 0.92,
+      "h": 0.075
+     },
+     {
+      "kind": "bush",
+      "at": [
+       0.08,
+       0.66
+      ],
+      "w": 0.12,
+      "h": 0.03
+     },
+     {
+      "kind": "bush",
+      "at": [
+       0.93,
+       0.68
+      ],
+      "w": 0.12,
+      "h": 0.03
+     },
+     {
+      "kind": "palisade",
+      "at": [
+       0.14,
+       0.72
+      ],
+      "w": 0.2,
+      "h": 0.07,
+      "side": "D"
+     },
+     {
+      "kind": "logs",
+      "at": [
+       0.82,
+       0.72
+      ],
+      "w": 0.18,
+      "h": 0.035
+     }
+    ]
+   },
+   {
+    "id": "night",
+    "kind": "scene",
+    "sky": [
+     52,
+     62,
+     100
+    ],
+    "ground": [
+     82,
+     92,
+     70
+    ],
+    "horizon": 0.56,
+    "props": [
+     {
+      "kind": "moon",
+      "at": [
+       0.78,
+       0.19
+      ],
+      "w": 0.1,
+      "h": 0.1
+     },
+     {
+      "kind": "hill",
+      "at": [
+       0.5,
+       0.57
+      ],
+      "w": 1.2,
+      "h": 0.09
+     },
+     {
+      "kind": "wall",
+      "at": [
+       0.2,
+       0.58
+      ],
+      "w": 0.36,
+      "h": 0.13
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.19,
+       0.46
+      ],
+      "w": 0.14,
+      "h": 0.08
+     },
+     {
+      "kind": "palisade",
+      "at": [
+       0.8,
+       0.62
+      ],
+      "w": 0.34,
+      "h": 0.1,
+      "side": "D"
+     },
+     {
+      "kind": "tower",
+      "at": [
+       0.93,
+       0.61
+      ],
+      "w": 0.12,
+      "h": 0.17,
+      "side": "D"
+     },
+     {
+      "kind": "fire",
+      "at": [
+       0.68,
+       0.7
+      ],
+      "w": 0.09,
+      "h": 0.06
+     },
+     {
+      "kind": "bush",
+      "at": [
+       0.45,
+       0.66
+      ],
+      "w": 0.13,
+      "h": 0.03
+     }
+    ]
+   },
+   {
+    "id": "works",
+    "kind": "scene",
+    "sky": [
+     182,
+     188,
+     196
+    ],
+    "ground": [
+     150,
+     126,
+     90
+    ],
+    "horizon": 0.52,
+    "props": [
+     {
+      "kind": "hill",
+      "at": [
+       0.5,
+       0.53
+      ],
+      "w": 0.8,
+      "h": 0.11
+     },
+     {
+      "kind": "wall",
+      "at": [
+       0.5,
+       0.455
+      ],
+      "w": 0.3,
+      "h": 0.035
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.5,
+       0.425
+      ],
+      "w": 0.09,
+      "h": 0.05
+     },
+     {
+      "kind": "palisade",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "w": 1.04,
+      "h": 0.095,
+      "side": "D"
+     },
+     {
+      "kind": "tower",
+      "at": [
+       0.17,
+       0.6
+      ],
+      "w": 0.15,
+      "h": 0.22,
+      "side": "D"
+     },
+     {
+      "kind": "tower",
+      "at": [
+       0.83,
+       0.6
+      ],
+      "w": 0.15,
+      "h": 0.22,
+      "side": "D"
+     },
+     {
+      "kind": "trench",
+      "at": [
+       0.5,
+       0.655
+      ],
+      "w": 1.04,
+      "h": 0.042
+     },
+     {
+      "kind": "stakes",
+      "at": [
+       0.5,
+       0.715
+      ],
+      "w": 0.96,
+      "h": 0.062
+     }
+    ]
+   },
+   {
+    "id": "between",
+    "kind": "scene",
+    "sky": [
+     150,
+     150,
+     158
+    ],
+    "ground": [
+     138,
+     122,
+     94
+    ],
+    "horizon": 0.5,
+    "props": [
+     {
+      "kind": "hill",
+      "at": [
+       0.28,
+       0.51
+      ],
+      "w": 0.75,
+      "h": 0.12
+     },
+     {
+      "kind": "wall",
+      "at": [
+       0.27,
+       0.47
+      ],
+      "w": 0.46,
+      "h": 0.075
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.2,
+       0.4
+      ],
+      "w": 0.11,
+      "h": 0.065
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.36,
+       0.4
+      ],
+      "w": 0.11,
+      "h": 0.065
+     },
+     {
+      "kind": "palisade",
+      "at": [
+       0.74,
+       0.66
+      ],
+      "w": 0.6,
+      "h": 0.13,
+      "side": "D"
+     },
+     {
+      "kind": "tower",
+      "at": [
+       0.9,
+       0.64
+      ],
+      "w": 0.14,
+      "h": 0.21,
+      "side": "D"
+     },
+     {
+      "kind": "trench",
+      "at": [
+       0.76,
+       0.71
+      ],
+      "w": 0.56,
+      "h": 0.025
+     },
+     {
+      "kind": "stakes",
+      "at": [
+       0.78,
+       0.755
+      ],
+      "w": 0.5,
+      "h": 0.035
+     },
+     {
+      "kind": "bush",
+      "at": [
+       0.06,
+       0.68
+      ],
+      "w": 0.12,
+      "h": 0.03
+     }
+    ]
+   },
+   {
+    "id": "map",
+    "kind": "field",
+    "center": [
+     4.5,
+     47.537
+    ],
+    "spanDeg": 0.17,
+    "rivers": [
+     [
+      [
+       4.43232,
+       47.54678
+      ],
+      [
+       4.47004,
+       47.54876
+      ],
+      [
+       4.49552,
+       47.54836
+      ],
+      [
+       4.50998,
+       47.54875
+      ],
+      [
+       4.53135,
+       47.54694
+      ],
+      [
+       4.57076,
+       47.54548
+      ]
+     ],
+     [
+      [
+       4.43498,
+       47.52092
+      ],
+      [
+       4.46953,
+       47.52406
+      ],
+      [
+       4.49518,
+       47.52477
+      ],
+      [
+       4.51145,
+       47.52589
+      ],
+      [
+       4.53501,
+       47.52834
+      ],
+      [
+       4.57115,
+       47.5302
+      ]
+     ]
+    ],
+    "villages": [
+     [
+      "Alesia",
+      [
+       4.5,
+       47.537
+      ],
+      14
+     ]
+    ],
+    "woods": [
+     [
+      [
+       4.52861,
+       47.57068
+      ],
+      [
+       4.54452,
+       47.57061
+      ],
+      [
+       4.52592,
+       47.5806
+      ],
+      [
+       4.51245,
+       47.57681
+      ]
+     ],
+     [
+      [
+       4.52293,
+       47.49843
+      ],
+      [
+       4.54045,
+       47.49774
+      ],
+      [
+       4.51411,
+       47.49188
+      ]
+     ]
+    ],
+    "placeNames": [
+     [
+      "Alesia",
+      38,
+      [
+       4.5,
+       47.54378
+      ]
+     ]
+    ],
+    "compass": [
+     880,
+     330
+    ],
+    "scaleBar": [
+     80,
+     1360
+    ]
+   },
+   {
+    "id": "battle",
+    "kind": "scene",
+    "sky": [
+     196,
+     128,
+     96
+    ],
+    "ground": [
+     120,
+     96,
+     76
+    ],
+    "horizon": 0.54,
+    "props": [
+     {
+      "kind": "sun",
+      "at": [
+       0.5,
+       0.53
+      ],
+      "w": 0.16,
+      "h": 0.1
+     },
+     {
+      "kind": "hill",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "w": 1.2,
+      "h": 0.08
+     },
+     {
+      "kind": "palisade",
+      "at": [
+       0.3,
+       0.62
+      ],
+      "w": 0.64,
+      "h": 0.12,
+      "side": "D"
+     },
+     {
+      "kind": "palisade",
+      "at": [
+       0.9,
+       0.62
+      ],
+      "w": 0.34,
+      "h": 0.08,
+      "side": "D"
+     },
+     {
+      "kind": "tower",
+      "at": [
+       0.64,
+       0.61
+      ],
+      "w": 0.16,
+      "h": 0.24,
+      "side": "D"
+     },
+     {
+      "kind": "fire",
+      "at": [
+       0.14,
+       0.53
+      ],
+      "w": 0.12,
+      "h": 0.09
+     },
+     {
+      "kind": "fire",
+      "at": [
+       0.86,
+       0.56
+      ],
+      "w": 0.1,
+      "h": 0.07
+     },
+     {
+      "kind": "trench",
+      "at": [
+       0.5,
+       0.67
+      ],
+      "w": 1.04,
+      "h": 0.03
+     },
+     {
+      "kind": "stakes",
+      "at": [
+       0.5,
+       0.725
+      ],
+      "w": 0.9,
+      "h": 0.04
+     }
+    ]
+   },
+   {
+    "id": "camp",
+    "kind": "scene",
+    "sky": [
+     206,
+     190,
+     170
+    ],
+    "ground": [
+     146,
+     132,
+     96
+    ],
+    "horizon": 0.55,
+    "props": [
+     {
+      "kind": "hill",
+      "at": [
+       0.5,
+       0.56
+      ],
+      "w": 0.9,
+      "h": 0.1
+     },
+     {
+      "kind": "wall",
+      "at": [
+       0.5,
+       0.475
+      ],
+      "w": 0.34,
+      "h": 0.035
+     },
+     {
+      "kind": "palisade",
+      "at": [
+       0.5,
+       0.585
+      ],
+      "w": 1.04,
+      "h": 0.055,
+      "side": "D"
+     },
+     {
+      "kind": "tent",
+      "at": [
+       0.17,
+       0.66
+      ],
+      "w": 0.22,
+      "h": 0.085,
+      "side": "D"
+     },
+     {
+      "kind": "tent",
+      "at": [
+       0.83,
+       0.66
+      ],
+      "w": 0.22,
+      "h": 0.085,
+      "side": "D"
+     },
+     {
+      "kind": "fire",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "w": 0.09,
+      "h": 0.055
+     },
+     {
+      "kind": "logs",
+      "at": [
+       0.5,
+       0.72
+      ],
+      "w": 0.15,
+      "h": 0.028
+     }
+    ]
+   }
+  ]
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "title": "30 days of food",
+   "narration": "This man is about to be walled in. He has food for thirty days.",
+   "ask": "Can he get help before the wall closes?",
+   "camera": {
+    "panel": "hill",
+    "enter": "punch",
+    "zoom": [
+     1.0,
+     1.14
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.53
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "where": [
+      0.34,
+      0.88
+     ],
+     "at": -1.0,
+     "act": "stand",
+     "side": "C",
+     "enter": "none",
+     "then": [
+      {
+       "at": 1.5,
+       "act": "shock"
+      }
+     ]
+    },
+    {
+     "do": "prop",
+     "object": "hourglass",
+     "where": [
+      0.72,
+      0.35
+     ],
+     "size": 230,
+     "at": 1.7,
+     "until": 3.4
+    },
+    {
+     "do": "bubble",
+     "side": "C",
+     "text": "THIRTY DAYS.",
+     "at": 3.0,
+     "until": 4.4
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "Bring everyone",
+   "narration": "In 52 BC, Julius Caesar has Vercingetorix stuck on a hill town in Gaul. So Vercingetorix sends riders into the night: bring everyone.",
+   "say": "In fifty two B C, Julius Caesar has Vercingetorix stuck on a hill town in Gaul. So Vercingetorix sends riders into the night: bring everyone.",
+   "link": {
+    "how": "so",
+    "why": "thirty days of food cannot save him without help"
+   },
+   "ask": "Can anyone reach him in time?",
+   "camera": {
+    "panel": "night",
+    "enter": "cut",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.53
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "tag",
+     "text": "Gaul, 52 BC",
+     "at": 0.2,
+     "until": 3.4
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.76,
+      0.87
+     ],
+     "at": 0.6,
+     "act": "point",
+     "who": "caesar",
+     "target": [
+      0.2,
+      0.56
+     ],
+     "until": 3.8,
+     "face": "left"
+    },
+    {
+     "do": "stamp",
+     "text": "Julius Caesar",
+     "where": [
+      0.6,
+      0.33
+     ],
+     "at": 1.3,
+     "size": 54,
+     "until": 3.2,
+     "light": true
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.26,
+      0.87
+     ],
+     "at": 3.3,
+     "act": "stand",
+     "side": "C",
+     "then": [
+      {
+       "at": 5.0,
+       "act": "point",
+       "target": [
+        0.98,
+        0.55
+       ]
+      }
+     ],
+     "face": "right"
+    },
+    {
+     "do": "stamp",
+     "text": "Vercingetorix",
+     "where": [
+      0.4,
+      0.33
+     ],
+     "at": 3.6,
+     "size": 54,
+     "until": 5.3,
+     "light": true
+    },
+    {
+     "do": "route",
+     "side": "C",
+     "style": "march",
+     "path": [
+      [
+       0.3,
+       0.64
+      ],
+      [
+       0.5,
+       0.67
+      ],
+      [
+       0.72,
+       0.74
+      ],
+      [
+       0.98,
+       0.74
+      ]
+     ],
+     "at": 5.2,
+     "until": 9.4
+    },
+    {
+     "do": "bubble",
+     "side": "C",
+     "text": "BRING EVERYONE!",
+     "at": 6.4,
+     "until": 8.6
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "Two walls",
+   "narration": "But Caesar is already digging. Ditches, hidden spikes, a wall with towers, ten miles round. Then he builds a second wall, facing outward.",
+   "link": {
+    "how": "but",
+    "why": "the riders are gone but Caesar is shutting the hill"
+   },
+   "ask": "Who is the second wall for?",
+   "camera": {
+    "panel": "works",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.14
+    ],
+    "focus": [
+     [
+      0.5,
+      0.55
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "where": [
+      0.24,
+      0.86
+     ],
+     "at": 0.2,
+     "act": "point",
+     "side": "D",
+     "target": [
+      0.8,
+      0.66
+     ],
+     "until": 3.6
+    },
+    {
+     "do": "stamp",
+     "text": "Ditches",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "size": 66,
+     "at": 1.6,
+     "until": 2.6
+    },
+    {
+     "do": "stamp",
+     "text": "Hidden spikes",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "size": 66,
+     "at": 2.7,
+     "until": 3.4
+    },
+    {
+     "do": "counter",
+     "from": 0,
+     "to": 10,
+     "suffix": " miles",
+     "sub": "of wall",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "at": 3.9,
+     "count": 1.2,
+     "until": 6.4
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.74,
+      0.87
+     ],
+     "at": 4.2,
+     "act": "stand",
+     "who": "caesar",
+     "face": "left",
+     "then": [
+      {
+       "at": 6.2,
+       "act": "point",
+       "target": [
+        0.02,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "A second wall",
+     "where": [
+      0.45,
+      0.32
+     ],
+     "at": 6.6,
+     "size": 56,
+     "until": 9.2
+    },
+    {
+     "do": "bubble",
+     "who": "caesar",
+     "text": "FACE OUT.",
+     "at": 7.4,
+     "until": 8.8
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "Shut out",
+   "narration": "Inside, the grain runs out. The town pushes its own families out of the gates. Caesar won't let them through either.",
+   "link": {
+    "how": "so",
+    "why": "the wall leaves no way to bring grain to the hill"
+   },
+   "ask": "Is help ever coming?",
+   "camera": {
+    "panel": "between",
+    "enter": "drop",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "focus": [
+     [
+      0.46,
+      0.52
+     ],
+     [
+      0.54,
+      0.55
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "prop",
+     "object": "calendar",
+     "text": "DAY/30",
+     "where": [
+      0.64,
+      0.3
+     ],
+     "size": 230,
+     "at": 0.3,
+     "until": 2.4
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.28,
+      0.85
+     ],
+     "at": 1.8,
+     "act": "stand",
+     "who": "woman",
+     "face": "right",
+     "then": [
+      {
+       "at": 4.2,
+       "act": "shock"
+      },
+      {
+       "at": 6.0,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Shut out",
+     "where": [
+      0.4,
+      0.3
+     ],
+     "size": 66,
+     "at": 2.6,
+     "until": 4.4
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.82,
+      0.85
+     ],
+     "at": 3.9,
+     "act": "stand",
+     "side": "D",
+     "face": "left",
+     "then": [
+      {
+       "at": 4.6,
+       "act": "angry"
+      }
+     ],
+     "until": 6.4
+    },
+    {
+     "do": "bubble",
+     "side": "D",
+     "text": "NO.",
+     "at": 4.8,
+     "until": 6.0
+    },
+    {
+     "do": "stamp",
+     "text": "No way through",
+     "where": [
+      0.45,
+      0.3
+     ],
+     "size": 62,
+     "at": 6.2
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "title": "Who is trapped",
+   "narration": "Then the hills fill with Gauls, a quarter of a million by Caesar's count. Now Caesar is the one surrounded.",
+   "say": "Then the hills fill with Gauls, a quarter of a million by Caesar's count. Now Caesar is the one surrounded.",
+   "link": {
+    "how": "but",
+    "why": "the families wait below while help appears behind Caesar"
+   },
+   "ask": "Which of his walls breaks first?",
+   "camera": {
+    "panel": "map",
+    "enter": "cut",
+    "zoom": [
+     1.06,
+     1.0
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "band",
+     "side": "D",
+     "path": [
+      [
+       4.53127,
+       47.537
+      ],
+      [
+       4.531,
+       47.53912
+      ],
+      [
+       4.5302,
+       47.54121
+      ],
+      [
+       4.52889,
+       47.54323
+      ],
+      [
+       4.52708,
+       47.54514
+      ],
+      [
+       4.52481,
+       47.54691
+      ],
+      [
+       4.52211,
+       47.54851
+      ],
+      [
+       4.51904,
+       47.54992
+      ],
+      [
+       4.51563,
+       47.5511
+      ],
+      [
+       4.51197,
+       47.55204
+      ],
+      [
+       4.50809,
+       47.55272
+      ],
+      [
+       4.50408,
+       47.55314
+      ],
+      [
+       4.5,
+       47.55328
+      ],
+      [
+       4.49592,
+       47.55314
+      ],
+      [
+       4.49191,
+       47.55272
+      ],
+      [
+       4.48803,
+       47.55204
+      ],
+      [
+       4.48437,
+       47.5511
+      ],
+      [
+       4.48096,
+       47.54992
+      ],
+      [
+       4.47789,
+       47.54851
+      ],
+      [
+       4.47519,
+       47.54691
+      ],
+      [
+       4.47292,
+       47.54514
+      ],
+      [
+       4.47111,
+       47.54323
+      ],
+      [
+       4.4698,
+       47.54121
+      ],
+      [
+       4.469,
+       47.53912
+      ],
+      [
+       4.46873,
+       47.537
+      ],
+      [
+       4.469,
+       47.53488
+      ],
+      [
+       4.4698,
+       47.53279
+      ],
+      [
+       4.47111,
+       47.53077
+      ],
+      [
+       4.47292,
+       47.52886
+      ],
+      [
+       4.47519,
+       47.52709
+      ],
+      [
+       4.47789,
+       47.52549
+      ],
+      [
+       4.48096,
+       47.52408
+      ],
+      [
+       4.48437,
+       47.5229
+      ],
+      [
+       4.48803,
+       47.52196
+      ],
+      [
+       4.49191,
+       47.52128
+      ],
+      [
+       4.49592,
+       47.52086
+      ],
+      [
+       4.5,
+       47.52072
+      ],
+      [
+       4.50408,
+       47.52086
+      ],
+      [
+       4.50809,
+       47.52128
+      ],
+      [
+       4.51197,
+       47.52196
+      ],
+      [
+       4.51563,
+       47.5229
+      ],
+      [
+       4.51904,
+       47.52408
+      ],
+      [
+       4.52211,
+       47.52549
+      ],
+      [
+       4.52481,
+       47.52709
+      ],
+      [
+       4.52708,
+       47.52886
+      ],
+      [
+       4.52889,
+       47.53077
+      ],
+      [
+       4.5302,
+       47.53279
+      ],
+      [
+       4.531,
+       47.53488
+      ],
+      [
+       4.53127,
+       47.537
+      ]
+     ],
+     "widthKm": 0.22,
+     "label": "",
+     "at": 0.1
+    },
+    {
+     "do": "band",
+     "side": "D",
+     "path": [
+      [
+       4.54458,
+       47.537
+      ],
+      [
+       4.54419,
+       47.54025
+      ],
+      [
+       4.54306,
+       47.54344
+      ],
+      [
+       4.54118,
+       47.54652
+      ],
+      [
+       4.5386,
+       47.54944
+      ],
+      [
+       4.53536,
+       47.55214
+      ],
+      [
+       4.53152,
+       47.55459
+      ],
+      [
+       4.52714,
+       47.55673
+      ],
+      [
+       4.52229,
+       47.55854
+      ],
+      [
+       4.51706,
+       47.55998
+      ],
+      [
+       4.51154,
+       47.56102
+      ],
+      [
+       4.50582,
+       47.56166
+      ],
+      [
+       4.5,
+       47.56187
+      ],
+      [
+       4.49418,
+       47.56166
+      ],
+      [
+       4.48846,
+       47.56102
+      ],
+      [
+       4.48294,
+       47.55998
+      ],
+      [
+       4.47771,
+       47.55854
+      ],
+      [
+       4.47286,
+       47.55673
+      ],
+      [
+       4.46848,
+       47.55459
+      ],
+      [
+       4.46464,
+       47.55214
+      ],
+      [
+       4.4614,
+       47.54944
+      ],
+      [
+       4.45882,
+       47.54652
+      ],
+      [
+       4.45694,
+       47.54344
+      ],
+      [
+       4.45581,
+       47.54025
+      ],
+      [
+       4.45542,
+       47.537
+      ],
+      [
+       4.45581,
+       47.53375
+      ],
+      [
+       4.45694,
+       47.53056
+      ],
+      [
+       4.45882,
+       47.52748
+      ],
+      [
+       4.4614,
+       47.52456
+      ],
+      [
+       4.46464,
+       47.52186
+      ],
+      [
+       4.46848,
+       47.51941
+      ],
+      [
+       4.47286,
+       47.51727
+      ],
+      [
+       4.47771,
+       47.51546
+      ],
+      [
+       4.48294,
+       47.51402
+      ],
+      [
+       4.48846,
+       47.51298
+      ],
+      [
+       4.49418,
+       47.51234
+      ],
+      [
+       4.5,
+       47.51213
+      ],
+      [
+       4.50582,
+       47.51234
+      ],
+      [
+       4.51154,
+       47.51298
+      ],
+      [
+       4.51706,
+       47.51402
+      ],
+      [
+       4.52229,
+       47.51546
+      ],
+      [
+       4.52714,
+       47.51727
+      ],
+      [
+       4.53152,
+       47.51941
+      ],
+      [
+       4.53536,
+       47.52186
+      ],
+      [
+       4.5386,
+       47.52456
+      ],
+      [
+       4.54118,
+       47.52748
+      ],
+      [
+       4.54306,
+       47.53056
+      ],
+      [
+       4.54419,
+       47.53375
+      ],
+      [
+       4.54458,
+       47.537
+      ]
+     ],
+     "widthKm": 0.22,
+     "label": "",
+     "at": 0.7
+    },
+    {
+     "do": "patch",
+     "poly": [
+      [
+       4.51331,
+       47.537
+      ],
+      [
+       4.51285,
+       47.53876
+      ],
+      [
+       4.51152,
+       47.54039
+      ],
+      [
+       4.50941,
+       47.5418
+      ],
+      [
+       4.50665,
+       47.54287
+      ],
+      [
+       4.50344,
+       47.54355
+      ],
+      [
+       4.5,
+       47.54378
+      ],
+      [
+       4.49656,
+       47.54355
+      ],
+      [
+       4.49335,
+       47.54287
+      ],
+      [
+       4.49059,
+       47.5418
+      ],
+      [
+       4.48848,
+       47.54039
+      ],
+      [
+       4.48715,
+       47.53876
+      ],
+      [
+       4.48669,
+       47.537
+      ],
+      [
+       4.48715,
+       47.53524
+      ],
+      [
+       4.48848,
+       47.53361
+      ],
+      [
+       4.49059,
+       47.5322
+      ],
+      [
+       4.49335,
+       47.53113
+      ],
+      [
+       4.49656,
+       47.53045
+      ],
+      [
+       4.5,
+       47.53022
+      ],
+      [
+       4.50344,
+       47.53045
+      ],
+      [
+       4.50665,
+       47.53113
+      ],
+      [
+       4.50941,
+       47.5322
+      ],
+      [
+       4.51152,
+       47.53361
+      ],
+      [
+       4.51285,
+       47.53524
+      ]
+     ],
+     "side": "C",
+     "label": "",
+     "at": 0.4
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      4.42948,
+      47.537
+     ],
+     "to": [
+      4.45077,
+      47.537
+     ],
+     "widthKm": 0.6,
+     "at": 1.6
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      4.45296,
+      47.56898
+     ],
+     "to": [
+      4.46801,
+      47.55874
+     ],
+     "widthKm": 0.6,
+     "at": 2.0
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      4.45296,
+      47.50502
+     ],
+     "to": [
+      4.46801,
+      47.51526
+     ],
+     "widthKm": 0.6,
+     "at": 2.4
+    },
+    {
+     "do": "number",
+     "text": "250,000",
+     "sub": "Gauls, by Caesar's count",
+     "compare": "about three full Wembley Stadiums",
+     "where": [
+      4.5,
+      47.57408
+     ],
+     "at": 2.6,
+     "until": 4.9
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      4.56121,
+      47.537
+     ],
+     "to": [
+      4.54923,
+      47.537
+     ],
+     "widthKm": 0.6,
+     "at": 3.6
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      4.54422,
+      47.56706
+     ],
+     "to": [
+      4.53293,
+      47.55938
+     ],
+     "widthKm": 0.6,
+     "at": 4.0
+    },
+    {
+     "do": "arrow",
+     "side": "C",
+     "from": [
+      4.54422,
+      47.50694
+     ],
+     "to": [
+      4.53293,
+      47.51462
+     ],
+     "widthKm": 0.6,
+     "at": 4.4
+    },
+    {
+     "do": "stamp",
+     "text": "Caesar is surrounded",
+     "where": [
+      4.5,
+      47.50082
+     ],
+     "at": 4.9,
+     "size": 56
+    },
+    {
+     "do": "puppet",
+     "where": [
+      4.46213,
+      47.53565
+     ],
+     "at": 5.2,
+     "act": "shock",
+     "who": "caesar",
+     "size": 260
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "The red cloak",
+   "narration": "Gauls hit both walls at once, and one camp starts to give way. So Caesar throws on his scarlet cloak, where every soldier can see it.",
+   "link": {
+    "how": "so",
+    "why": "surrounded on both sides, Caesar has no men left to spare"
+   },
+   "ask": "Can one red cloak hold the wall?",
+   "camera": {
+    "panel": "battle",
+    "enter": "whip",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": [
+     [
+      0.5,
+      0.55
+     ],
+     [
+      0.46,
+      0.52
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "where": [
+      0.2,
+      0.86
+     ],
+     "at": 0.1,
+     "act": "angry",
+     "who": "warrior",
+     "face": "right",
+     "until": 4.4,
+     "then": [
+      {
+       "at": 1.6,
+       "act": "point",
+       "target": [
+        0.6,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.78,
+      0.86
+     ],
+     "at": 0.5,
+     "act": "shock",
+     "side": "D",
+     "face": "left",
+     "until": 4.4
+    },
+    {
+     "do": "stamp",
+     "text": "Both walls at once",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "at": 1.0,
+     "size": 58,
+     "until": 2.8,
+     "light": true
+    },
+    {
+     "do": "blot",
+     "where": [
+      0.14,
+      0.5
+     ],
+     "radiusKm": 0.5,
+     "colour": "smoke",
+     "at": 2.4
+    },
+    {
+     "do": "stamp",
+     "text": "One camp gives way",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "size": 56,
+     "at": 2.9,
+     "until": 4.6,
+     "light": true
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.5,
+      0.87
+     ],
+     "at": 4.6,
+     "act": "point",
+     "who": "caesar_red",
+     "target": [
+      0.95,
+      0.5
+     ],
+     "then": [
+      {
+       "at": 6.8,
+       "act": "cheer"
+      }
+     ],
+     "size": 640
+    },
+    {
+     "do": "bubble",
+     "who": "caesar_red",
+     "text": "WITH ME!",
+     "at": 6.6,
+     "until": 8.4
+    },
+    {
+     "do": "stamp",
+     "text": "Seen by both armies",
+     "where": [
+      0.5,
+      0.26
+     ],
+     "size": 54,
+     "at": 8.6,
+     "light": true
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "title": "One parade",
+   "narration": "His horsemen strike the Gauls from behind, and the rescue army runs. Next day, Vercingetorix gives himself up. Rome kept him six years, paraded him once, then killed him.",
+   "link": {
+    "how": "so",
+    "why": "Caesar in his cloak brings horsemen around the Gauls"
+   },
+   "camera": {
+    "panel": "camp",
+    "enter": "slide",
+    "zoom": [
+     1.0,
+     1.16
+    ],
+    "focus": [
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.46,
+      0.56
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "stamp",
+     "text": "Rescue army runs",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "at": 0.6,
+     "size": 62,
+     "until": 2.6
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.8,
+      0.86
+     ],
+     "at": 0.3,
+     "act": "shock",
+     "who": "warrior",
+     "face": "right",
+     "until": 1.7
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.3,
+      0.86
+     ],
+     "at": 3.2,
+     "act": "stand",
+     "side": "C",
+     "face": "right"
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.74,
+      0.86
+     ],
+     "at": 3.6,
+     "act": "stand",
+     "who": "caesar",
+     "face": "left",
+     "until": 8.3
+    },
+    {
+     "do": "stamp",
+     "text": "Next day",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "size": 66,
+     "at": 3.4,
+     "until": 5.4
+    },
+    {
+     "do": "counter",
+     "from": 0,
+     "to": 6,
+     "sub": "years a prisoner in Rome",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "at": 6.2,
+     "count": 1.2,
+     "until": 8.8
+    },
+    {
+     "do": "stamp",
+     "text": "One parade",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "size": 62,
+     "at": 9.2
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "title": "Why Did Caesar Build Two Walls?",
+  "description": "52 BC, Alesia. Julius Caesar walls Vercingetorix in on a hill, then builds a second wall facing outward, and ends up besieged himself. Figures for the relief army are Caesar's own. Told as a paper comic, no narration; captions in the .srt.\n\nSources: Caesar, Gallic War 7.68-89; World History Encyclopedia, Battle of Alesia; Livius, Alesia.",
+  "tags": [
+   "alesia",
+   "julius caesar",
+   "vercingetorix",
+   "gaul",
+   "roman history",
+   "siege",
+   "history",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "30 days of food"
+   },
+   {
+    "text": "Now who's trapped?"
+   },
+   {
+    "text": "One red cloak"
+   }
+  ]
+ },
+ "series": {
+  "kind": "battle",
+  "era": "ancient",
+  "subject": "Gallic Wars",
+  "lang": "en"
+ }
+}
