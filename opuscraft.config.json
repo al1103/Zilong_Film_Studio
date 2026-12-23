@@ -63,6 +63,7 @@
     "engine": "EEVEE"
   },
   "habit": {
+    "detail": true,
     "formats": "shotcraft/habit-formats.json",
     "pickEachVideo": true,
     "noRepeat": {
