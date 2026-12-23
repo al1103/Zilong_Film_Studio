@@ -22,9 +22,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const py = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.py')).map((f) => `${dir}/${f}`);
 export const SOURCES = {
-  town: () => ['tools/blocky/kit.py', 'tools/blocky/faces.py', ...py('tools/town'), 'shotcraft/town-bible.json'],
-  counter: () => ['tools/blocky/kit.py', 'tools/blocky/faces.py', ...py('tools/counter'), 'shotcraft/counter-bible.json'],
-  blink: () => ['tools/blocky/kit.py', 'tools/blocky/faces.py', ...['kitchen', 'props', 'probe', 'faces'].map((f) => `tools/blink/${f}.py`), ...py('tools/blink/sets'), 'shotcraft/blink-bible.json', 'shotcraft/blink-props.json'],
+  town: () => ['tools/blocky/kit.py', 'tools/blocky/detail.py', 'tools/blocky/faces.py', ...py('tools/town'), 'shotcraft/town-bible.json'],
+  counter: () => ['tools/blocky/kit.py', 'tools/blocky/detail.py', 'tools/blocky/faces.py', ...py('tools/counter'), 'shotcraft/counter-bible.json'],
+  blink: () => ['tools/blocky/kit.py', 'tools/blocky/detail.py', 'tools/blocky/faces.py', ...['kitchen', 'props', 'probe', 'faces'].map((f) => `tools/blink/${f}.py`), ...py('tools/blink/sets'), 'shotcraft/blink-bible.json', 'shotcraft/blink-props.json'],
 };
 const FRAME = /^(\d{5}|shot-\d+)\.png$/;
 // Story notes in brief.town / brief.counter that no scene script reads.

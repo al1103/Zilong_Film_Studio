@@ -149,7 +149,7 @@ export function buildKit(spec, outDir, { facesDir } = {}) {
   fs.writeFileSync(path.join(outDir, 'HUONG-DAN.md'), guide(spec));
   if (facesDir && fs.existsSync(facesDir)) {
     fs.mkdirSync(path.join(outDir, 'faces'), { recursive: true });
-    for (const f of fs.readdirSync(facesDir).filter((f) => f.endsWith('.png'))) {
+    for (const f of fs.readdirSync(facesDir).filter((f) => f.endsWith('.png') && f !== 'crust.png')) {   // crust.png is the preview's lava, not a face
       fs.copyFileSync(path.join(facesDir, f), path.join(outDir, 'faces', f));
     }
   }

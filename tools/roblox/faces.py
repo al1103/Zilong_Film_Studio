@@ -3,6 +3,7 @@
 
 Writes determined.png, scared.png and happy.png: 512x512, transparent, black marks only,
 so the same files work as a Blender decal and as a Roblox Decal on the head's front face.
+Also crust.png: a seamless tile of cooling lava crust for tools/roblox/obby_short.py (lava_crust).
 """
 import os
 import sys
@@ -43,12 +44,48 @@ def happy(d):
     d.chord([200, 345, 312, 405], 0, 180, fill=(200, 70, 70, 255))
 
 
+def crust(n=1024, cells=24, seed=7):
+    """Seamless grey tile, value/3 stored as 0..1: thin bright cracks between uneven plates, soot over them."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32) * cells / n
+
+    def cloud(freqs, amp=0.55):                      # noise that wraps: sums of whole waves across the tile
+        out = np.zeros((n, n), np.float32)
+        for f in freqs:
+            for _ in range(7):
+                kx, ky = rng.integers(-f, f + 1, 2)
+                out += (amp / f ** 0.55) * np.sin(2 * np.pi * (kx * x + ky * y) / cells + rng.uniform(0, 6.283))
+        return out
+    x, y = x + 0.42 * cloud((3, 7, 13)), y + 0.42 * cloud((3, 7, 13))
+    cx, cy = rng.random((2, cells, cells)).astype(np.float32)
+    ix, iy = np.floor(x).astype(int), np.floor(y).astype(int)
+    best = []
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            j, i = iy + dy, ix + dx
+            vx, vy = i + cx[j % cells, i % cells] - x, j + cy[j % cells, i % cells] - y
+            best.append((vx, vy, vx * vx + vy * vy))
+    d = np.stack([b[2] for b in best])
+    k = d.argmin(0)[None]
+    nx, ny = (np.take_along_axis(np.stack([b[q] for b in best]), k, 0)[0] for q in (0, 1))
+    edge = np.full((n, n), 9.0, np.float32)
+    for vx, vy, _ in best:                           # distance to the nearest cell wall
+        ex, ey = vx - nx, vy - ny
+        ln = np.hypot(ex, ey)
+        edge = np.minimum(edge, np.where(ln > 1e-4, ((vx + nx) * ex + (vy + ny) * ey) / (2 * np.maximum(ln, 1e-4)), 9.0))
+    hot = np.interp(edge, (0.0, 0.10), (2.3, 0.62))
+    soot = np.interp(cloud((5, 11, 23, 60, 120, 200), 0.6), (-0.6, 0.7), (0.45, 1.25))
+    return Image.fromarray(np.clip(hot * soot / 3 * 255, 0, 255).astype(np.uint8))
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     for name, fn in (('determined', determined), ('scared', scared), ('happy', happy)):
         im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
         fn(ImageDraw.Draw(im))
         im.save(os.path.join(out, f'{name}.png'))
+    crust().save(os.path.join(out, 'crust.png'))
     print(f'[faces] {out}')
 
 

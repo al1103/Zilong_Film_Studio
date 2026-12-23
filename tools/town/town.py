@@ -89,7 +89,7 @@ def build_house(name, x, y_front, side, w, h, col, rng, shopfront=None):
     glass = mat('glass', (0.10, 0.16, 0.26), 0.06, spec=0.9, plain=True)   # real glazing: dark, glossy, reflects sky/lights
     frame = mat('frame', (0.97, 0.97, 0.95), 0.6)
     fy = y_front - side * 0.08
-    floors = int(h // 4.2)
+    floors, balconies = int(h // 4.2), []
     for fl in range(1, floors):
         z = fl * 4.2 + 1.8
         for k in range(2 if w > 7 else 1):
@@ -99,6 +99,7 @@ def build_house(name, x, y_front, side, w, h, col, rng, shopfront=None):
         if rng.random() < 0.6:
             box(f'{name}_balc{fl}', (w * 0.8, 1.3, 0.25), (x, y_front - side * 0.65, fl * 4.2), frame, bevel=0.05)
             box(f'{name}_rail{fl}', (w * 0.8, 0.12, 1.0), (x, y_front - side * 1.25, fl * 4.2 + 0.6), mat('rail', (0.2, 0.55, 0.4)), bevel=0.03)
+            balconies.append(fl)
     door = mat('door', (0.45, 0.28, 0.18), 0.6)
     if shopfront:
         box(f'{name}_shop', (w * 0.8, 0.3, 3.0), (x, fy, 1.6), glass, bevel=0.05)
@@ -106,6 +107,163 @@ def build_house(name, x, y_front, side, w, h, col, rng, shopfront=None):
             rot=(side * math.radians(-14), 0, 0))
     else:
         box(f'{name}_door', (1.8, 0.3, 3.0), (x, fy, 1.5), door, bevel=0.05)
+    if DT.on():
+        house_detail(name, x, y_front, side, w, h, col, shopfront, balconies)
+
+
+def house_detail(name, x, y_front, side, w, h, col, shopfront, balconies=()):
+    """What a plain block house lacks (owner 23/12 "Nâng cả ba loại"): plinth, floor bands, window bars, sills,
+    curtains and shutters, door panels, a step, a lamp, pots of plants, an air conditioner, a drain pipe,
+    balcony balusters, ridge tiles, an aerial. One mesh per house, its own seed (the town's rng is untouched)."""
+    r = random.Random(name)
+    white, green = mat('frame', (0.97, 0.97, 0.95), 0.6), mat('rail', (0.2, 0.55, 0.4))
+    dark = mat('ironwork', (0.16, 0.2, 0.22), 0.45)
+    mats = [white, green, mat('plinth', tuple(c * 0.72 for c in col), 0.85), dark, mat('acunit', (0.9, 0.9, 0.88), 0.5),
+            mat('terracotta', (0.72, 0.38, 0.24), 0.8), mat('plant', (0.28, 0.58, 0.26), 0.8),
+            mat('curtain', r.choice([(0.95, 0.88, 0.7), (0.85, 0.9, 0.95), (0.95, 0.78, 0.72)]), 0.8),
+            mat('doorpanel', (0.36, 0.21, 0.13), 0.6), mat('brass', (0.86, 0.72, 0.36), 0.28, metal=0.8),
+            mat('flower', r.choice([(0.95, 0.4, 0.5), (0.98, 0.75, 0.2), (0.9, 0.45, 0.85)]), 0.6), mat('roof', (0.82, 0.33, 0.2), 0.7),
+            mat('sconce', (1.0, 0.9, 0.65), 0.3, emit=0.8),
+            mat('railpanel', (0.13, 0.42, 0.30), 0.6)]
+    P = []
+
+    def add(size, dx, out, z, k, rot=(0, 0, 0)):      # out: distance in front of the wall
+        P.append((size, (dx, -side * out, z), k, rot))
+    add((w + 0.12, 0.18, 0.85), 0, 0.02, 0.42, 2)
+    for dx in (-w / 2 + 0.28, w / 2 - 0.28):
+        add((0.42, 0.14, h), dx, 0.02, h / 2, 0)                                       # corner pilasters
+    for fl in balconies:                                                                # rail: cap, posts, pressed panels, brackets
+        z, n, bw = fl * 4.2 + 0.6, max(4, round(w * 0.8 / 1.15)), w * 0.8
+        add((bw + 0.12, 0.24, 0.12), 0, 1.25, z + 0.54, 0)
+        for q in range(n + 1):
+            add((0.10, 0.17, 1.0), -bw / 2 + 0.05 + q * (bw - 0.1) / n, 1.26, z, 1)
+        for q in range(n):
+            cx = -bw / 2 + 0.05 + (q + 0.5) * (bw - 0.1) / n
+            add((bw / n - 0.32, 0.05, 0.62), cx, 1.305, z - 0.02, 13)
+            add((0.20, 0.06, 0.20), cx, 1.315, z - 0.02, 1, (0, 45, 0))
+        for dx in (-bw * 0.36, bw * 0.36):
+            add((0.18, 1.0, 0.16), dx, 0.55, z - 0.82, 0)
+    floors = int(h // 4.2)
+    for fl in range(1, floors):
+        add((w + 0.1, 0.24, 0.2), 0, 0.03, fl * 4.2 - 0.25, 0)
+        z = fl * 4.2 + 1.8
+        for k in range(2 if w > 7 else 1):
+            wx = (k - 0.5) * w * 0.45 if w > 7 else 0
+            add((2.2, 0.42, 0.14), wx, 0.2, z - 1.14, 0)                               # sill
+            add((0.09, 0.08, 1.8), wx, 0.28, z, 0)                                     # bars
+            add((1.5, 0.08, 0.09), wx, 0.28, z + 0.25, 0)
+            for s2 in (-1, 1):
+                add((0.34, 0.05, 1.72), wx + s2 * 0.56, 0.245, z, 7)                    # curtains
+                if k == 0 and s2 < 0 or k == 1 and s2 > 0:
+                    add((0.62, 0.12, 2.2), wx + s2 * 1.27, 0.16, z, 1)                  # shutters
+                    for q in range(7):
+                        add((0.5, 0.05, 0.05), wx + s2 * 1.27, 0.24, z - 0.9 + q * 0.3, 3)
+            if r.random() < 0.45:
+                add((1.7, 0.34, 0.3), wx, 0.42, z - 0.95, 5)                            # flower box
+                for q in range(6):
+                    add((0.34, 0.34, 0.34), wx - 0.7 + q * 0.28, 0.44, z - 0.72 + 0.08 * (q % 2), 6, (20 * q, 10, 35 * q))
+                    if q % 2:
+                        add((0.16, 0.16, 0.16), wx - 0.7 + q * 0.28, 0.6, z - 0.56, 10, (30, 20 * q, 10))
+    if not shopfront:
+        for dx in (-0.42, 0.42):
+            for z, hh in ((0.8, 0.95), (2.05, 1.2)):
+                add((0.62, 0.08, hh), dx, 0.24, z, 8)
+        add((0.12, 0.14, 0.12), 0.68, 0.32, 1.45, 9)
+        add((2.2, 0.16, 0.16), 0, 0.22, 3.08, 0)
+        for dx in (-1.02, 1.02):
+            add((0.16, 0.16, 3.0), dx, 0.22, 1.5, 0)
+        add((2.4, 0.9, 0.2), 0, 0.5, 0.1, 2)
+        add((0.26, 0.26, 0.4), 1.5, 0.28, 2.7, 12)
+        add((0.7, 0.05, 0.36), -1.55, 0.14, 2.6, 4)
+        for dx in (-2.2, 2.3):
+            if r.random() < 0.75:
+                add((0.62, 0.62, 0.55), dx, 0.65, 0.28, 5)
+                for q in range(6):
+                    a = q * 1.05
+                    add((0.16, 0.6, 0.16), dx + 0.22 * math.cos(a), 0.65 + 0.22 * math.sin(a), 0.85 + 0.1 * (q % 3), 6,
+                        (50, 0, math.degrees(a)))
+                add((0.5, 0.5, 0.5), dx, 0.65, 0.78, 6, (20, 30, 15))
+    else:
+        for q in range(5):
+            add((0.1, 0.08, 3.0), (q - 2) * w * 0.19, 0.26, 1.6, 0)
+        add((w * 0.8, 0.08, 0.1), 0, 0.26, 2.3, 0)
+        add((w * 0.82, 0.3, 0.5), 0, 0.2, 0.3, 2)
+    ux = r.choice((-1, 1)) * (w / 2 - 0.62)
+    add((0.15, 0.15, h), ux, 0.18, h / 2, 4)                                            # drain pipe
+    for q in range(int(h // 2.1)):
+        add((0.26, 0.2, 0.08), ux, 0.18, 1.0 + q * 2.1, 3)
+    if floors > 1:
+        fl = r.randrange(1, floors)
+        add((1.05, 0.6, 0.72), 0, 0.42, fl * 4.2 + 3.35, 4)                              # air conditioner
+        for q in range(4):
+            add((0.6, 0.05, 0.05), -0.14, 0.74, fl * 4.2 + 3.15 + q * 0.13, 3)
+    add((w + 0.7, 0.42, 0.3), 0, -5.0, h + 2.55, 11)                                     # ridge
+    if r.random() < 0.5:
+        add((0.07, 0.07, 2.2), w * 0.28, -4.0, h + 3.0, 3)
+        for q in range(4):
+            add((0.9 - q * 0.15, 0.05, 0.05), w * 0.28, -4.0, h + 3.4 + q * 0.2, 3)
+    DT.multibox(f'{name}_detail', P, mats, loc=(x, y_front, 0), bevel=0.02)
+
+
+def street_detail():
+    """Kerbs, drain covers, fallen leaves under the banyan, sagging cables between the lamp posts."""
+    r = random.Random(23)
+    kerb, iron = mat('step', (0.78, 0.76, 0.74), 0.8), mat('drain', (0.2, 0.21, 0.24), 0.5)
+    leafs = [mat('fall1', (0.80, 0.62, 0.26), 0.8), mat('fall2', (0.46, 0.58, 0.28), 0.8)]
+    P = [((150, 0.5, 0.16), (0, y, 0.05), 0) for y in (-17.4, 17.4)]
+    for x in range(-60, 61, 15):
+        for y in (-16.7, 16.7):
+            P.append(((1.5, 0.8, 0.05), (x, y, 0.02), 1))
+            P += [((0.1, 0.7, 0.03), (x - 0.6 + q * 0.2, y, 0.05), 0) for q in range(7)]
+    for _ in range(170):
+        a, d = r.uniform(0, 2 * math.pi), r.uniform(2.5, 16)
+        s = r.uniform(0.16, 0.3)
+        P.append(((s * 1.6, s, 0.03), (d * math.cos(a), d * math.sin(a), 0.085), r.choice((2, 3)), (r.uniform(-8, 8), r.uniform(-8, 8), r.uniform(0, 180))))
+    DT.multibox('street_detail', P, [kerb, iron, *leafs], bevel=0)
+    # cables: a shallow parabola of short straight pieces, thin and dark, above the actors
+    C, xs = [], (-58, -34, PLACES['pho'][0] + 1.5, 34, 58)
+    for y in (12.0, -12.0):
+        for a, b in zip(sorted(xs), sorted(xs)[1:]):
+            for dz, sag in ((7.75, 0.9), (7.5, 1.25)):
+                n = 12
+                pts = [(a + (b - a) * k / n, dz - sag * (1 - (2 * k / n - 1) ** 2)) for k in range(n + 1)]
+                for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+                    C.append(((math.hypot(x1 - x0, z1 - z0) + 0.02, 0.035, 0.035), ((x0 + x1) / 2, y, (z0 + z1) / 2), 0,
+                              (0, -math.degrees(math.atan2(z1 - z0, x1 - x0)), 0)))
+    DT.no_shadow(DT.multibox('cables', C, [mat('cable', (0.14, 0.15, 0.18), 0.6)], bevel=0))
+
+
+def cart_detail(x, y):
+    """The noodle cart: tin top, panelled sides, a hatch, wheels, a glass case of herbs, bowls, a pot lid."""
+    mats = [mat('trim', (0.80, 0.82, 0.84), 0.35, metal=0.7), mat('cartpanel', (0.86, 0.30, 0.24), 0.6), mat('ironwork', (0.16, 0.2, 0.22), 0.45),
+            mat('plant', (0.28, 0.58, 0.26), 0.8), mat('bowl', (0.93, 0.95, 0.98), 0.3), mat('bowlrim', (0.22, 0.42, 0.72), 0.4),
+            mat('wood_d', (0.42, 0.27, 0.16), 0.7)]
+    P = [((3.6, 2.0, 0.12), (0, 0, 1.33), 0), ((3.5, 1.9, 0.22), (0, 0, -1.15), 2)]
+    for s in (-1, 1):
+        P += [((1.0, 0.06, 1.5), (dx, s * 0.92, 0.12), 1) for dx in (-1.1, 0.0, 1.1)] + [((1.02, 0.05, 0.08), (dx, s * 0.94, -0.42), 2) for dx in (-1.1, 0, 1.1)]
+        P += [((0.06, 1.4, 1.5), (s * 1.72, 0, 0.12), 1), ((0.16, 0.08, 0.16), (0.36, s * 0.97, 0.3), 0)]
+        P += [((0.62, 0.16, 0.62), (dx, s * 0.95, -1.0), 2, (0, a, 0)) for dx in (-1.05, 1.05) for a in (0, 45)]
+        P += [((0.07, 0.07, 0.95), (0.55 + dx, s * 0.75, 1.86), 0) for dx in (0.0, 1.05)]
+    P += [((1.2, 1.65, 0.08), (1.07, 0, 2.36), 0), ((1.1, 1.5, 0.1), (1.07, 0, 1.45), 6)]
+    for q in range(5):
+        P.append(((0.3, 0.26, 0.26), (0.7 + 0.19 * q, 0.4 * math.sin(q * 2.1), 1.62), 3, (20 * q, 15, 40 * q)))
+    for q in range(4):
+        P += [((0.5, 0.5, 0.11), (0.12, -0.55, 1.46 + 0.13 * q), 4), ((0.53, 0.53, 0.03), (0.12, -0.55, 1.52 + 0.13 * q), 5)]
+    P += [((1.3, 1.3, 0.08), (-0.7, 0, 2.53), 0, (0, 0, 22)), ((0.3, 0.12, 0.14), (-0.7, 0, 2.62), 2)]
+    DT.multibox('cart_detail', P, mats, loc=(x, y, 1.3), bevel=0.02)
+
+
+def leaf_clumps(parent, size, m, seed):
+    """Small leaf blocks standing out of a crown block, so its outline is not a clean cube."""
+    r = random.Random(seed)
+    P = []
+    for _ in range(34):
+        ax, sg = r.randrange(3), r.choice((-1, 1))
+        c = [r.uniform(-0.46, 0.46) * size[i] for i in range(3)]
+        c[ax] = sg * size[ax] * 0.47
+        s = r.uniform(0.5, 1.15)
+        P.append(((s, s * r.uniform(0.7, 1.1), s * 0.6), tuple(c), 0, tuple(r.uniform(-40, 40) for _ in range(3))))
+    return DT.multibox(f'{parent.name}_leaves', P, [m], parent, bevel=0.08)
 
 
 def build_town(rng):
@@ -120,10 +278,10 @@ def build_town(rng):
     # bake the scale into the mesh: brick_mat reads object coordinates, and on an unscaled 1x1 plane
     # the whole street was a single giant brick (flat mauve ground on every street/bus shot)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    st.data.materials.append(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.90, 0.82, 0.78), 0.35))
+    st.data.materials.append(DT.surface(brick_mat('street', (0.86, 0.62, 0.6), (0.8, 0.55, 0.55), (0.90, 0.82, 0.78), 0.35), 'paving'))
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=17.5, depth=0.12, location=(0, 0, 0.0))
     pl = bpy.context.active_object
-    pl.data.materials.append(brick_mat('plaza', (0.96, 0.7, 0.68), (0.9, 0.62, 0.62), (0.90, 0.80, 0.77), 0.45))
+    pl.data.materials.append(DT.surface(brick_mat('plaza', (0.96, 0.7, 0.68), (0.9, 0.62, 0.62), (0.90, 0.80, 0.77), 0.45), 'paving'))
     ring('paint_ring', 11.5, 0.22, 0.07, mat('paint', (0.98, 0.98, 0.96), 0.5), flat=0.15)
 
     # banyan
@@ -142,6 +300,10 @@ def build_town(rng):
         s = rng.uniform(3.5, 6.0)
         W['canopy'].append(None)
         W['canopy'][-1] = box(f'canopy{k}', (s, s, s * 0.7), (r * math.cos(a), r * math.sin(a), rng.uniform(10.5, 14.5)), leaf[k % 3], bevel=0.5)
+        if DT.on():
+            leaf_clumps(W['canopy'][-1], (s, s, s * 0.7), leaf[(k + 1) % 3], k)
+    if DT.on():
+        street_detail()
     # string lights (shown in some shots)
     bulbs = []
     for k in range(40):
@@ -279,6 +441,8 @@ def build_rest(W, rng, red):
     px, py = PLACES['pho']
     box('pho_cart', (3.4, 1.8, 2.6), (px - 1.5, py + 1.0, 1.3), mat('cart', (0.95, 0.95, 0.9), 0.6), bevel=0.12)
     cyl('pho_pot', 0.8, 1.2, (px - 2.2, py + 1.0, 3.2), mat('pot', (0.7, 0.7, 0.72), 0.3), 16)
+    if DT.on():
+        cart_detail(px - 1.5, py + 1.0)
     W['lamps'] = []
     lampm = mat('lampbulb', (1.0, 0.9, 0.6), 0.3, emit=1.0)
     for lx2 in (-58, -34, 34, PLACES['pho'][0] + 1.5, 58):
@@ -921,7 +1085,7 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
     for bl in W['bulbs']:
         set_hidden(bl, not props.get('lights') or shot['cam'].get('size') == 'top')
     for c in W['canopy'] + W.get('branches', []):
-        c.hide_render = shot['cam'].get('size') == 'top'  # from above the tree would hide the ring
+        set_hidden(c, shot['cam'].get('size') == 'top')  # from above the tree would hide the ring
     # loudspeaker waves
     for k, w in enumerate(W['waves']):
         if props.get('loa_wave'):

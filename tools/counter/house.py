@@ -53,7 +53,70 @@ def tile_mat():
     ck.inputs['Scale'].default_value = 0.6
     nt.links.new(tc.outputs['Object'], ck.inputs['Vector'])
     nt.links.new(ck.outputs['Color'], b.inputs['Base Color'])
+    if DT.on():            # grout lines on the same grid, and glaze that is not one flat shine
+        t = DT.Tree(m)
+        br = t.new('ShaderNodeTexBrick', Scale=0.6)
+        br.offset = 0.0
+        for k, v in (('Color1', 1.02), ('Color2', 0.93), ('Mortar', 0.62)):
+            br.inputs[k].default_value = (v, v, v, 1)
+        br.inputs['Mortar Size'].default_value = 0.022
+        br.inputs['Mortar Smooth'].default_value = 0.4
+        br.inputs['Brick Width'].default_value = br.inputs['Row Height'].default_value = 1.0
+        t.link(t.obj, br.inputs['Vector'])
+        t.tint(br.outputs['Color'])
+        g = t.noise(1.3, None, 3.0, 0.6)
+        t.tint(t.remap(g, 0.35, 0.7, 0.93, 1.03))
+        t.rough(t.remap(g, 0.3, 0.7, 0.22, 0.45))
     return m
+
+
+def kitchen_detail(sx, sy, fx, fy, wx):
+    """Panelled walls, cabinet doors, glazed tiles over the counter, hanging tools, pictures, curtains
+    (owner 23/12 "Nâng cả ba loại"). One mesh; nothing stands where an actor or a story prop goes."""
+    cab = tuple(c * 0.90 for c in (0.55, 0.78, 0.74))
+    mats = [mat('trim', (0.42, 0.74, 0.7), 0.6), mat('panel', (0.93, 0.86, 0.72), 0.7), mat('cabdoor', cab, 0.5),
+            mat('steel', (0.7, 0.72, 0.75), 0.35, metal=0.7), mat('walltile', (0.93, 0.96, 0.95), 0.25), mat('walltile2', (0.62, 0.82, 0.8), 0.25),
+            mat('curtain_k', (0.98, 0.78, 0.5), 0.8), mat('wood_d', (0.45, 0.28, 0.15), 0.6), mat('artpaper', (0.98, 0.95, 0.86), 0.7),
+            mat('art1', (0.95, 0.6, 0.35), 0.7), mat('art2', (0.42, 0.66, 0.85), 0.7), mat('art3', (0.45, 0.7, 0.42), 0.7),
+            mat('grout', (0.80, 0.78, 0.72), 0.8)]
+    P = []
+    # wainscot: boards and a cap on the back and left walls, a cornice under the ceiling
+    y, x = 5.97, -7.97
+    P += [((16.4, 0.12, 0.16), (0, y - 0.02, 2.95), 0), ((0.12, 12.4, 0.16), (x + 0.02, 0, 2.95), 0),
+          ((16.4, 0.3, 0.3), (0, y, 8.85), 0), ((0.3, 12.6, 0.3), (x, 0, 8.85), 0), ((0.3, 12.6, 0.5), (x, 0, 0.25), 0)]
+    P += [((0.62, 0.07, 2.4), (-7.9 + 0.68 * k, y, 1.72), 1) for k in range(24)]
+    P += [((0.07, 0.62, 2.4), (x, -5.9 + 0.68 * k, 1.72), 1) for k in range(18)]
+    # counter front: doors, drawers, handles
+    cy = sy + 0.05
+    for k in range(4):
+        cx = sx - 0.4 - 2.2 + k * 1.47
+        P += [((1.32, 0.08, 1.75), (cx, cy - 0.02, 1.15), 2), ((1.0, 0.05, 1.4), (cx, cy - 0.06, 1.15), 0),
+              ((1.32, 0.08, 0.55), (cx, cy - 0.02, 2.42), 2), ((0.5, 0.1, 0.07), (cx, cy - 0.12, 2.42), 3),
+              ((0.07, 0.1, 0.45), (cx + (0.42 if k % 2 == 0 else -0.42), cy - 0.12, 1.6), 3)]
+    # glazed tiles between the counter and the shelf
+    x0, x1 = sx - 3.4, min(sx + 2.5, wx - 2.35)
+    P.append(((x1 - x0, 0.05, 2.9), ((x0 + x1) / 2, y - 0.04, 4.55), 12))
+    n = int((x1 - x0) / 0.5)
+    for i in range(n):
+        for j in range(5):
+            P.append(((0.46, 0.06, 0.52), (x0 + 0.25 + i * 0.5, y - 0.06, 3.38 + j * 0.57), 5 if (i + 2 * j) % 5 == 0 else 4))
+    # rail with a ladle, a spatula and a sieve
+    P.append(((2.6, 0.06, 0.06), (sx + 0.9, y - 0.2, 5.6), 3))
+    for k, (hw, hh) in enumerate(((0.34, 0.3), (0.3, 0.45), (0.44, 0.4))):
+        hx = sx + 0.1 + k * 0.8
+        P += [((0.06, 0.06, 0.95), (hx, y - 0.22, 5.1), 3), ((hw, 0.14, hh), (hx, y - 0.22, 4.52), 3)]
+    # fridge: door seams, feet, a vent
+    P += [((2.1, 0.05, 0.05), (fx, fy - 0.02, 0.62), 3)] + [((1.7, 0.05, 0.05), (fx, fy - 0.02, 0.2 + 0.1 * q), 3) for q in range(4)]
+    # curtains gathered at the sides of the window
+    P += [((4.9, 0.12, 0.12), (wx, 5.62, 6.5), 7)]
+    for s in (-1, 1):
+        P += [((0.2, 0.2 + 0.08 * (q % 2), 3.3), (wx + s * (1.72 + q * 0.17), 5.62, 4.85), 6) for q in range(4)]
+    # pictures on the left wall: a child's drawings (shapes only, no words)
+    for k, (py, pz) in enumerate(((-2.4, 5.2), (0.2, 5.5), (2.6, 5.1))):
+        P += [((0.12, 1.7, 1.35), (x + 0.02, py, pz), 7), ((0.06, 1.45, 1.1), (x + 0.08, py, pz), 8),
+              ((0.05, 1.45, 0.35), (x + 0.10, py, pz - 0.37), 11), ((0.05, 0.4, 0.4), (x + 0.10, py + 0.35, pz + 0.2), 9),
+              ((0.05, 0.5, 0.45), (x + 0.11, py - 0.3, pz - 0.08), 10)]
+    DT.multibox('kitchen_detail', P, mats, bevel=0.02)
 
 
 # ---------------------------------------------------------------- the house
@@ -115,7 +178,12 @@ def build_house():
         box(f'magnet{k}', (0.3, 0.1, 0.3), (fx + dx, fy - 0.03, dz), mat(f'mag{k}', c, 0.4), bevel=0.05)
     lc = tuple(BIBLE['series']['letterColor'])
     W['letter'] = text('letter', LETTER, (fx + 0.75, fy - 0.12, 2.15), 0.62, lc, extrude=0.08, emit=0.6)
+    if DT.on():
+        kitchen_detail(sx, sy, fx, fy, wx)
     # table, chairs
+    if DT.on():
+        for dx, dy, sz in ((0, 1.2, (3.6, 0.1, 0.32)), (0, -1.2, (3.6, 0.1, 0.32)), (1.9, 0, (0.1, 2.2, 0.32)), (-1.9, 0, (0.1, 2.2, 0.32))):
+            box(f'apron{dx}{dy}', sz, (dx, dy, TABLE_Z - 0.36), wood_d, bevel=0.02)
     box('table_top', (4.2, 2.8, 0.2), (0, 0, TABLE_Z - 0.1), wood, bevel=0.05)
     for dx in (-1.85, 1.85):
         for dy in (-1.15, 1.15):
