@@ -22,10 +22,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLAUDE_MODEL, makeClient as llmClient } from './llm.mjs';
 import { loadQualityConfig } from './quality-config.mjs';
-import { checkBriefRetention, checkOpening, checkVisual, genreOf, loadRetentionRules, promptRules, wordCount } from './retention-rules.mjs';
+import { checkBriefRetention, checkOpening, checkVisual, coherenceProblems, genreOf, loadRetentionRules, promptRules, wordCount } from './retention-rules.mjs';
 
 export const DEFAULT_MODEL = CLAUDE_MODEL;
-export const AREAS = ['idea', 'hook', 'opening', 'escalation', 'twist', 'ending', 'clarity'];
+export const AREAS = ['idea', 'hook', 'opening', 'escalation', 'twist', 'ending', 'clarity', 'coherence'];
 export const TEXT_FIELDS = ['narration', 'title', 'hook', 'premise', 'publishTitle', 'thumbnail'];
 const FIELDS = [...TEXT_FIELDS, 'events'];
 
@@ -37,13 +37,14 @@ const AREA_TEXT = {
   twist: 'one real reversal at the right point that changes what the viewer thought',
   ending: 'the payoff lands in a short line that loops back to the hook (or, for a story, recasts the opening)',
   clarity: 'short plain spoken sentences a viewer gets on one hearing; numbers made tangible; no jargon',
+  coherence: 'one story told in order: the same person or thing wants the same thing from start to end, every beat happens because of (so) or against (but) the one before, nobody and nothing important appears from nowhere, and the question the hook opens gets a real answer at the end; read the beats aloud joined with "so" or "but", and if only "and then" fits anywhere, score under 8',
 };
 
 const textOf = (value) => (typeof value === 'string' ? value : value?.text) || '';
 
 // What the pipeline's own checks already found (the reviewer must fix these too).
 export function pipelineChecks(script, allRules = loadRetentionRules()) {
-  return [...checkBriefRetention(script, allRules), ...checkVisual(script, allRules), ...checkOpening(script, allRules)];
+  return [...checkBriefRetention(script, allRules), ...checkVisual(script, allRules), ...checkOpening(script, allRules), ...coherenceProblems(script, allRules)];
 }
 
 export function reviewSchema() {
@@ -51,11 +52,17 @@ export function reviewSchema() {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['verdict', 'scores', 'dropOff', 'fixes'],
+    required: ['verdict', 'scores', 'dropOff', 'weakLink', 'fixes'],
     properties: {
       verdict: { type: 'string', enum: ['pass', 'revise'] },
       scores: { type: 'object', additionalProperties: false, required: AREAS, properties: scores },
       dropOff: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['beat', 'why'],
+        properties: { beat: { type: 'integer' }, why: { type: 'string' } },
+      },
+      weakLink: {
         type: 'object',
         additionalProperties: false,
         required: ['beat', 'why'],
@@ -116,6 +123,7 @@ export function scriptForReview(script) {
       role: beat.role,
       ...(beat.story ? { story: beat.story } : {}),
       ...(beat.scene ? { scene: beat.scene } : {}),
+      ...(beat.link ? { follows: `${beat.link.how}: ${beat.link.why}` } : {}),
       title: beat.title,
       narration: beat.narration,
       shows: (beat.events || []).map((e) => `${e.do}${e.text ? ` "${e.text}"` : ''}${e.side ? ` side ${e.side}` : ''}${e.act ? ` ${e.act}` : ''} @${e.at ?? 0}s`)
@@ -128,6 +136,7 @@ export function scriptForReview(script) {
     title: script.title,
     genre: genreOf(script),
     ...(script.premise ? { premise: script.premise } : {}),
+    ...(script.spine ? { spine: script.spine } : {}),
     ...(script.comic ? { hookCard: textOf(script.comic.hook) || null, sides: Object.fromEntries(Object.entries(script.comic.sides || {}).map(([k, v]) => [k, v.name])) } : {}),
     beats,
     ...(script.publish ? { publish: { title: script.publish.title, thumbnails: (script.publish.thumbnails || []).map(textOf) } } : {}),
@@ -153,6 +162,8 @@ export function buildReviewPrompt(script, { allRules = loadRetentionRules(), che
     ...AREAS.map((area) => `- ${area}: ${AREA_TEXT[area]}`),
     '',
     'dropOff: the beat number where a viewer is most likely to leave, and why, in one sentence.',
+    '',
+    `weakLink: the beat that follows least from what came before it, and what is missing between them, in one ${feedback} sentence.`,
     '',
     'fixes: one entry per weak spot, most damaging first, at most 8. Point at the exact place:',
     '- beat: the beat number (1-based), or 0 for something that belongs to the whole video (hook card, premise, publish title, thumbnail).',
@@ -257,7 +268,7 @@ export async function reviewScript(script, { client, model = DEFAULT_MODEL, lang
   const fixes = (raw.fixes || []).filter((fix) => FIELDS.includes(fix.field)).slice(0, 8);
   const low = AREAS.filter((area) => scores[area] < min);
   const pass = low.length === 0 && checks.length === 0;
-  return { pass, scores, low, dropOff: raw.dropOff || null, fixes, checks };
+  return { pass, scores, low, dropOff: raw.dropOff || null, weakLink: raw.weakLink || null, fixes, checks };
 }
 
 export async function reviseScript(script, review, { client, model = DEFAULT_MODEL } = {}) {
@@ -300,6 +311,7 @@ export function reviewReport(result, { name = '' } = {}) {
     lines.push(`## Lượt ${i + 1}: ${review.pass ? 'đạt' : 'cần sửa'}`, '');
     lines.push(AREAS.map((area) => `${area} ${review.scores[area]}/10`).join(' · '), '');
     if (review.dropOff?.beat) lines.push(`Người xem dễ bỏ đi nhất ở beat ${review.dropOff.beat}: ${review.dropOff.why}`, '');
+    if (review.weakLink?.beat) lines.push(`Chỗ nối yếu nhất trong truyện là beat ${review.weakLink.beat}: ${review.weakLink.why}`, '');
     for (const check of review.checks) lines.push(`- Kiểm tra tự động: ${check}`);
     for (const fix of review.fixes) {
       const where = fix.beat ? `Beat ${fix.beat}, ${FIELD_VI[fix.field] || fix.field}` : `${FIELD_VI[fix.field] || fix.field}${fix.field === 'thumbnail' ? ` ${fix.index + 1}` : ''}`;

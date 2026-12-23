@@ -6,10 +6,10 @@ bước duyệt trước khi dựng bản đầy đủ: duyệt mô tả hình (
 (`preview/sheet.jpg`, trước đây là `LOOK_APPROVED=1`).
 
 Nó tách riêng với `video-reviewer` để không ai tự chấm bài của mình: reviewer chấm 10 mục và đề xuất sửa; approver
-đọc bảng chấm đó như lời khai, tự kiểm lại 7 cổng cứng trên khung hình đủ cỡ, rồi ghi **DUYỆT** hoặc **TỪ CHỐI**.
+đọc bảng chấm đó như lời khai, tự kiểm lại 8 cổng cứng trên khung hình đủ cỡ, rồi ghi **DUYỆT** hoặc **TỪ CHỐI**.
 Mặc định là TỪ CHỐI: chỉ duyệt khi mọi cổng qua và nó tự thấy bằng chứng.
 
-## Bảy cổng cứng
+## Tám cổng cứng
 
 1. Có bảng chấm của `video-reviewer` cho đúng bản này.
 2. Mười mục đều ≥ 8 (bản xem trước chưa có tiếng thì để Âm thanh cho bản cuối).
@@ -18,7 +18,9 @@ Mặc định là TỪ CHỐI: chỉ duyệt khi mọi cổng qua và nó tự t
    khung bị cờ (khung trống, lưới vỡ, cháy trắng, chữ đè mặt hay tiêu đề biểu đồ, sai cỡ, khung 0 tối).
 5. Không lặp (`variety-check`, `series-check`, tình huống lúc khó và bối cảnh khác video cùng loạt và gần đây).
 6. Nguồn: mọi số và câu "how" có trong `.facts.md`; lịch sử qua `flatcast.py --check`.
-7. Luật máy của repo qua (`tools/retention-rules.mjs`; bản cuối thêm `qa-video.mjs`, `policy-check.mjs`).
+7. Mạch truyện và chi tiết hình (chủ repo 23/12): `node tools/brief-gate.mjs BRIEF` và `--frames PREVIEW_DIR` đều đạt, và tự kể
+   lại được phim trong một câu.
+8. Luật máy của repo qua (`tools/retention-rules.mjs`; bản cuối thêm `qa-video.mjs`, `policy-check.mjs`).
 
 ## Quy trình
 

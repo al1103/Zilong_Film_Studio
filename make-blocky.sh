@@ -35,6 +35,8 @@ esac
 WORK=$OUT/.work
 mkdir -p "$WORK/frames" "$WORK/prev"
 
+# Story gate (owner 23/12: "cốt truyện phải hay mạch lạc"): stops a new brief with no spine or loose links.
+node tools/brief-gate.mjs "$BRIEF"
 node "tools/$FMT/episode.mjs" "$BRIEF" --write "$WORK/tl.json" --beats "$OUT/beats.md"
 python3 tools/blocky/faces.py "$WORK/faces"
 # Frames belong to one brief + scene code + quality (tools/render-cache.mjs): an unchanged preview is not
@@ -53,6 +55,8 @@ else
 fi
 python3 tools/blocky/sheet.py "$WORK/tl.json" "$WORK/prev" "$OUT/sheet.jpg"
 mkdir -p "$OUT/preview" && cp "$WORK"/prev/shot-*.png "$OUT/sheet.jpg" "$OUT/preview/"
+# Picture gate (owner 23/12: "chất lượng phải tốt"): bare or burnt-out shots stop here, approved or not.
+node tools/brief-gate.mjs "$BRIEF" --frames "$WORK/prev"
 APPROVED=${LOOK_APPROVED:-0}
 if [ "$APPROVED" != 1 ] && [ -f "$OUT/approval.md" ] && node tools/approval-check.mjs "$OUT/approval.md" "$OUT/preview"; then
   APPROVED=1

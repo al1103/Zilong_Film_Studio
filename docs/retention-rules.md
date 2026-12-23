@@ -168,6 +168,35 @@ ngày cuối, mỗi mốc có event `calendar`; một beat có `total`; `tone` t
 lơ, reward vàng); HUD DAY x/N luôn trên hình; 30–60 s; kết quay về ngày 1. `checkChallenge` kiểm các điều
 này. Chỉ học định dạng, không chép nhân vật, nhạc hay tiêu đề kênh mẫu; không hứa thay đổi cơ thể.
 
+## Xương sống và móc nối (mọi thể loại, bắt buộc từ 23/12)
+
+Chủ repo 23/12: "nâng cấp cơ mà sau này các video sau này cũng phải tuân theo nguyên tắc mà chất lượng phải tốt. và cốt
+truyện phải hay mạch lạc". Brief mới ghi truyện ra trước khi viết lời:
+
+```json
+"spine": {
+  "who": "Washington's army",            "wants": "a win before the enlistments end",
+  "against": "an icy river and a storm", "turn": "the Hessians were worn out, not drunk",
+  "change": "men about to go home sign on again",
+  "question": "why would a losing army attack on Christmas night?",
+  "answer": "crossing the icy river kept the army alive"
+},
+"beats": [ { "role": "hook", ... },
+  { "link": { "how": "but", "why": "the army that attacks has almost no men left" }, ... } ]
+```
+
+- `how`: `so` (vì thế), `but` (nhưng), `then` (và rồi). `then` tối đa 1 lần mỗi 10 nhịp, không dùng cho cú lật.
+- `why` nhắc tới điều đã có ở nhịp trước, viết bằng ngôn ngữ của lời đọc. Town, counter, blink: ghi `link` ở câu đầu của mỗi
+  nhịp. Habit và roblox (chữ ngắn trên hình): chỉ cần `spine`; habit thêm `checkArc` ngay từ đây.
+
+`checkCoherence` chặn khi: thiếu `spine` hoặc `link`; hook không mở ra `question`; đoạn kết không nói tới `answer`; nhân vật
+chính không có ở nửa đầu; `turn` không có trong lời của nhịp twist; `why` không dính gì phần trước; tên riêng mới xuất hiện ở
+đoạn kết; hai nhịp kể cùng một ý (≥ 70% từ trùng). Máy chỉ so từ, nên dùng lại từ khoá của lời; truyện có **hay** không là việc
+của mục `coherence` trong `review-script` (≥ 8, chỉ ra chỗ nối yếu nhất), `video-reviewer` và `video-approver`.
+
+Chạy: `node tools/brief-gate.mjs brief.json`. Mọi `make-*.sh` dựng từ brief gọi nó trước lời đọc và Blender; `studio.mjs gate`
+không cho A2, A5 đạt khi trượt. Brief trước 23/12 (`shotcraft/legacy-briefs.json`) chỉ cảnh báo; không thêm brief mới vào đó.
+
 ## Mạch truyện (challenge và habit, QA mục `arc`)
 
 Chủ repo 17/12: video 100 ngày đạt QA 10/10 mà "cách kể truyện có vẻ không hay", vì QA chỉ đếm hook,

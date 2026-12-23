@@ -23,6 +23,9 @@ Trường bạn sở hữu: `name`, `title`, `genre`, lời/chữ của từng b
 
 - `node -e` gọi `checkBriefRetention` và luật riêng của thể loại từ `tools/retention-rules.mjs`
   (`checkStage`, `checkStory`, `checkExplainer`, `checkChallenge`, `checkArc`, `checkHabit`).
+- `node tools/brief-gate.mjs <brief>` phải in "mạch truyện: đạt". Viết `spine` (who, wants, against, turn, change,
+  question, answer) trước, rồi mới viết từng nhịp; mỗi nhịp sau nhịp đầu có `link` { how: so | but | then, why }
+  (truyện theo câu như town, counter, blink: ghi ở câu đầu của mỗi nhịp). Cách viết: `docs/retention-rules.md`.
 - `node tools/series-check.mjs` với các brief cùng loạt: không trùng lời ≥ 8 từ.
 - `node tools/review-script.mjs <brief> --fix <out>` khi có khoá API; không có thì ghi "chưa chạy".
 - Mọi số trong lời có trong `.facts.md`. Câu nào không có khung vẽ được thì cắt.

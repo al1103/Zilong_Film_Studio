@@ -30,7 +30,7 @@ kết luận để phiên chính giao việc tiếp. Bạn không gọi agent kh
 | A10 | `studio-a10-qc` | kiểm cuối như người xem lần đầu, trả lỗi đúng agent |
 
 Hai agent chấm đã có được dùng lại ở cổng, không làm thêm bản sao: `video-reviewer` (chấm 10 mục) và
-`video-approver` (7 cổng cứng, `approval.md`). Cổng A8 cần cả hai DUYỆT trên bản xem trước trước khi dựng bản
+`video-approver` (8 cổng cứng, `approval.md`). Cổng A8 cần cả hai DUYỆT trên bản xem trước trước khi dựng bản
 đầy đủ; cổng A10 cần cả hai trên bản cuối cộng chữ ký của `studio-a10-qc`.
 
 ## Nhận dự án

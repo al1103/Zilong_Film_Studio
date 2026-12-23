@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JUDGES, ORDER, agentPrompt, loadStudio, profileFor, intake, readyAgents, recordGate, renderMarkdown, rulesOf } from '../tools/studio.mjs';
@@ -143,4 +145,18 @@ test('luật luôn nạp (AGENTS.md + CLAUDE.md) dưới 8 KB, và mọi file n�
   for (const f of ['CLAUDE.md', 'CODEBUDDY.md']) assert.match(fs.readFileSync(path.join(root, f), 'utf8'), /^@AGENTS\.md\r?$/m, f);
   for (const [, f] of core.matchAll(/`((?:docs|tools|shotcraft)\/[\w./-]+\.\w+)`/g)) assert.ok(fs.existsSync(path.join(root, f)), f);
   for (const f of fs.readdirSync(path.join(root, 'docs/rules'))) assert.ok(core.includes(`docs/rules/${f}`), `AGENTS.md phải trỏ tới docs/rules/${f}`);
+});
+
+test('A2 không đạt khi mạch truyện của brief mới trượt; brief cũ vẫn qua', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-gate-'));
+  const run = (...args) => spawnSync('node', ['tools/studio.mjs', ...args], { encoding: 'utf8', cwd: root });
+  assert.equal(run('intake', dir, '--genre', 'story').status, 0);
+  const three = ['--done', 'xong', '--measure', 'đo', '--blocked', 'không'];
+  assert.equal(run('gate', dir, 'A1', 'pass', ...three).status, 0);
+  const brief = path.join(dir, 'b.json');
+  fs.writeFileSync(brief, JSON.stringify({ ...read('examples/town/chai-nhua.json'), name: 'truyen-moi' }));
+  const loose = run('gate', dir, 'A2', 'pass', ...three, '--brief', brief);
+  assert.equal(loose.status, 1);
+  assert.match(loose.stderr, /mạch truyện trượt/);
+  assert.equal(run('gate', dir, 'A2', 'pass', ...three, '--brief', 'examples/town/chai-nhua.json').status, 0);
 });

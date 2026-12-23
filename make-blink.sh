@@ -25,6 +25,8 @@ JOBS=${BLINK_JOBS:-$(cfg jobs 2)}
 WORK=$OUT/.work
 mkdir -p "$WORK/frames" "$WORK/prev" "$WORK/prevc"
 
+# Story gate (owner 23/12: "cốt truyện phải hay mạch lạc"): stops a new brief with no spine or loose links.
+node tools/brief-gate.mjs "$BRIEF"
 node tools/blink/episode.mjs "$BRIEF" --write "$WORK/tl.json" --beats "$OUT/beats.md"
 python3 tools/blink/faces.py "$WORK/faces"
 rm -f "$WORK/letters.json" "$WORK/overlap.json"   # Blender exits 0 on a Python error: never read an old probe
@@ -37,6 +39,8 @@ python3 tools/blocky/sheet.py "$WORK/tl.json" "$WORK/prevc" "$OUT/sheet.jpg"
 if ! python3 tools/blink/probe.py "$WORK" --min "$(node -e 'console.log((JSON.parse(require("fs").readFileSync("opuscraft.config.json")).blink||{}).letterMin??1.5)')"; then
   [ "${LETTER_CHECK:-1}" = 0 ] || { echo "[make-blink] gold letter check failed: $WORK/letters.json (sheet: $OUT/sheet.jpg)"; exit 1; }
 fi
+# Picture gate (owner 23/12: "chất lượng phải tốt")
+node tools/brief-gate.mjs "$BRIEF" --frames "$WORK/prev"
 if [ "${LOOK_APPROVED:-0}" != 1 ]; then
   echo "[make-blink] look sheet $OUT/sheet.jpg + $OUT/beats.md: video-reviewer + video-approver, then LOOK_APPROVED=1"
   exit 0

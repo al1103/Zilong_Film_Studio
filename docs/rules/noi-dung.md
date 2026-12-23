@@ -12,6 +12,13 @@ A2, A5 và video-reviewer đọc cùng file luật của thể loại. Số li�
   **Từ 18/12 (tự dựng không chờ):** không dừng chờ ảnh. Agent chọn tờ nhân vật có sẵn hoặc nhân vật vẽ bằng code
   (flatcast, walker, khối R6) cho bản giao, và để `prompts.json` trong thư mục dự án để chủ repo thay khi muốn.
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
+- **Hai cổng bắt buộc cho mọi video mới** (chủ repo 23/12: "nâng cấp cơ mà sau này các video sau này cũng phải tuân theo nguyên
+  tắc mà chất lượng phải tốt. và cốt truyện phải hay mạch lạc"): `tools/brief-gate.mjs`, mọi `make-*.sh` dựng từ brief tự gọi.
+  1. **Cốt truyện hay, mạch lạc**, trước lời đọc và Blender: brief có `spine` (ai muốn gì, gì cản, lật ra sao, đổi gì, câu hỏi của
+     hook và câu trả lời) và mỗi nhịp có `link` vì thế / nhưng. Chi tiết: docs/retention-rules.md, "Xương sống và móc nối".
+  2. **Hình đủ chi tiết**, trên khung xem trước, trước bản đầy đủ: không mảng phẳng trống lớn, không cháy sáng. Mức từng loại:
+     docs/output-rubric.md, "Chi tiết hình".
+  Trượt thì sửa kịch bản hoặc cảnh, không hạ mức. Video và brief trước 23/12 (`shotcraft/legacy-briefs.json`) chỉ cảnh báo.
 - **Kể cuốn hút nhất, tò mò từ khung đầu, hình đẹp nhất** cho mọi video (chủ repo 17/12): mở bằng câu hỏi
   hoặc kết quả, leo thang, twist mạnh, khung cuối khớp khung đầu. Chi tiết docs/retention-rules.md.
 
@@ -47,7 +54,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   mục (≥8 mỗi mục), kể cả chất lượng hình (`python3 tools/frame-quality.py`), ghi bằng chứng + cách sửa, kết luận
   ĐĂNG/SỬA. Chạy sau bản xem trước và trước khi đăng. Chi tiết: [docs/video-reviewer.md](../video-reviewer.md).
 - **Agent tự duyệt** (chủ repo 18/12: "có 1 con agent nữa tự duyệt"): subagent `video-approver`
-  (`.claude/agents/video-approver.md`) chạy sau `video-reviewer`, tự kiểm lại 7 cổng cứng (10 mục ≥8, không lỗi chặn,
+  (`.claude/agents/video-approver.md`) chạy sau `video-reviewer`, tự kiểm lại 8 cổng cứng (10 mục ≥8, không lỗi chặn,
   khung đủ cỡ, không lặp, nguồn, luật máy), ghi `approval.md` DUYỆT/TỪ CHỐI; TỪ CHỐI thì sửa và chạy lại, tối đa 3
   vòng rồi đạo diễn tự chọn cách sửa tốt nhất (18/12). Thay chủ repo ở bước duyệt mô tả hình, mạch kể và bản xem trước;
   `make-habit.sh` đọc `approval.md` qua `tools/approval-check.mjs` (mã băm khớp khung hiện tại). Vẫn là việc của chủ

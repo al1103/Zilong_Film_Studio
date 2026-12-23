@@ -1,0 +1,98 @@
+#!/usr/bin/env node
+// brief-gate.mjs — hai cổng bắt buộc cho mọi video sau 23/12 (chủ repo: "sau này các video sau này cũng phải tuân
+// theo nguyên tắc mà chất lượng phải tốt. và cốt truyện phải hay mạch lạc"). Chạy trước bước tốn thời gian:
+//
+//   node tools/brief-gate.mjs BRIEF.json                    mạch truyện (checkCoherence), trước lời đọc và Blender
+//   node tools/brief-gate.mjs BRIEF.json --frames DIR       chi tiết hình trên khung xem trước, trước bản đầy đủ
+//        [--profile habit|comic|kinetic|town|counter|blink|roblox]
+//
+// Thoát 0: qua. Thoát 1: trượt, in ra chỗ cần sửa. Thoát 2: không đo được. Brief trong shotcraft/legacy-briefs.json
+// (viết trước luật) chỉ cảnh báo. Mức nằm ở shotcraft/retention-rules.json: "coherence" và "picture".
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { checkArc, checkCoherence, isLegacy, loadRetentionRules } from './retention-rules.mjs';
+
+export function storyProblems(brief, rules = loadRetentionRules()) {
+  // A habit Short's struggle, turn and loop (checkArc) used to be scored only on the finished mp4.
+  return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : [])];
+}
+
+export function pictureProfile(brief) {
+  if (brief.habit) return 'habit';
+  if (['town', 'counter', 'blink'].includes(brief.format)) return brief.format;
+  if (brief.look === 'roblox') return 'roblox';
+  return ['kinetic', '3d'].includes(brief.comic?.look) ? 'kinetic' : 'comic';
+}
+
+// rows: tools/frame-quality.py's numbers. One plain frame can be a choice (a title card); a plain set is not.
+export function pictureProblems(rows, profile, rules = loadRetentionRules()) {
+  const limit = rules.picture?.[profile] || {};
+  const issues = [];
+  if (!rows.length) return ['Không có khung xem trước nào để đo.'];
+  const mean = (key) => rows.reduce((sum, r) => sum + r[key], 0) / rows.length;
+  const say = (r) => `${path.basename(r.file)} ${r.empty}%`;
+  if (limit.emptyMean != null && mean('empty') > limit.emptyMean) {
+    const worst = [...rows].sort((a, b) => b.empty - a.empty).slice(0, 4);
+    issues.push(`Cảnh còn trống: trung bình ${mean('empty').toFixed(0)}% khung là mảng phẳng (tối đa ${limit.emptyMean}%). Trống nhất: ${worst.map(say).join(', ')}. Thêm lớp nền, vân bề mặt, đồ vật.`);
+  }
+  if (limit.emptyFrame != null) {
+    const bare = rows.filter((r) => r.empty > limit.emptyFrame);
+    if (bare.length > rows.length / 4) issues.push(`${bare.length}/${rows.length} khung trống quá ${limit.emptyFrame}%: ${bare.slice(0, 6).map(say).join(', ')}.`);
+  }
+  if (limit.burntMean != null && mean('burnt') > limit.burntMean) issues.push(`Cháy sáng: trung bình ${mean('burnt').toFixed(0)}% khung mất chi tiết vì quá sáng (tối đa ${limit.burntMean}%). Hạ đèn, giảm phát sáng.`);
+  if (limit.burntFrame != null) {
+    const burnt = rows.filter((r) => r.burnt > limit.burntFrame);
+    if (burnt.length) issues.push(`Khung cháy sáng: ${burnt.slice(0, 6).map((r) => `${path.basename(r.file)} ${r.burnt}%`).join(', ')} (tối đa ${limit.burntFrame}%).`);
+  }
+  return issues;
+}
+
+export function measureFrames(dir) {
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'brief-gate-')), 'q.json');
+  try {
+    const run = spawnSync('python3', [path.join(path.dirname(fileURLToPath(import.meta.url)), 'frame-quality.py'), dir, '--json', out], { encoding: 'utf8' });
+    if (run.status !== 0) throw new Error(run.stderr.trim() || 'frame-quality.py lỗi');
+    return JSON.parse(fs.readFileSync(out, 'utf8')).rows;
+  } finally {
+    fs.rmSync(path.dirname(out), { recursive: true, force: true });
+  }
+}
+
+function main(argv) {
+  const args = argv.slice(2);
+  const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
+  const frames = opt('--frames');
+  const forced = opt('--profile');
+  if (args.length !== 1) {
+    console.error('Dùng: node tools/brief-gate.mjs BRIEF.json [--frames THƯ_MỤC [--profile tên]]');
+    return 2;
+  }
+  const brief = JSON.parse(fs.readFileSync(args[0], 'utf8'));
+  const rules = loadRetentionRules();
+  const label = frames ? 'chi tiết hình' : 'mạch truyện';
+  let issues;
+  let soft = isLegacy(brief) ? 'brief viết trước luật 23/12' : '';
+  let measured = '';
+  if (frames) {
+    const profile = forced || pictureProfile(brief);
+    if (!rules.picture?.[profile]) { console.error(`[gate] không có mức cho "${profile}" trong retention-rules.json`); return 2; }
+    const rows = measureFrames(frames);
+    issues = pictureProblems(rows, profile, rules);
+    const mean = (key) => (rows.reduce((sum, r) => sum + r[key], 0) / rows.length).toFixed(0);
+    if (rows.length) measured = ` (${profile}, ${rows.length} khung: trống ${mean('empty')}%, cháy ${mean('burnt')}%)`;
+    if (rules.picture[profile].warnOnly) soft ||= `mức của "${profile}" mới là cảnh báo`;
+  } else issues = storyProblems(brief, rules);
+  if (!issues.length) { console.error(`[gate] ${label}: đạt${measured}`); return 0; }
+  console.error(`[gate] ${label}: ${soft ? 'CẢNH BÁO' : 'TRƯỢT'}${measured}`);
+  for (const issue of issues) console.error(`  - ${issue}`);
+  if (soft) { console.error(`  Vẫn dựng: ${soft}.`); return 0; }
+  console.error(`  Dừng trước khi dựng. Luật: ${frames ? 'docs/output-rubric.md (Chi tiết hình)' : 'docs/retention-rules.md (Xương sống và móc nối)'}.`);
+  return 1;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try { process.exitCode = main(process.argv); } catch (error) { console.error(`[gate] không chấm được: ${error.message}`); process.exitCode = 2; }
+}

@@ -25,7 +25,7 @@ Mọi dự án video đi qua đạo diễn và được chia cho agent. Không p
 | A10 | `studio-a10-qc` | A8, A9, A0 | `qc.md` | đọc `video-reviewer` + `video-approver`, so số với facts |
 
 Hai agent chấm có từ PR #67 được dùng lại ở cổng, không nhân bản: `video-reviewer` chấm 10 mục (≥ 8 mỗi mục),
-`video-approver` kiểm 7 cổng cứng và ghi `approval.md`. Cổng A8: cả hai DUYỆT bản xem trước rồi mới dựng bản đầy
+`video-approver` kiểm 8 cổng cứng và ghi `approval.md`. Cổng A8: cả hai DUYỆT bản xem trước rồi mới dựng bản đầy
 đủ (`approval-check.mjs` khớp mã băm). Cổng A10: cả hai trên bản cuối, cộng A10 ký.
 
 ```

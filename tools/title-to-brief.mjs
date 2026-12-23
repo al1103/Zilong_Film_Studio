@@ -18,7 +18,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { CLAUDE_MODEL, makeClient } from './llm.mjs';
 import { narrationLanguage, slugify } from '../src/briefVideoUtils.js';
-import { BEAT_ROLES, GENRES, STORY_TAGS, checkBriefRetention, loadRetentionRules, promptRules, rulesFor } from './retention-rules.mjs';
+import { BEAT_ROLES, GENRES, LINKS, SPINE, STORY_TAGS, checkBriefRetention, checkCoherence, loadRetentionRules, promptRules, rulesFor } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export { slugify };
@@ -45,9 +45,15 @@ export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {
   const schema = {
     type: 'object',
     additionalProperties: false,
-    required: ['premise', 'brief', 'beats', 'publish'],
+    required: ['premise', 'spine', 'brief', 'beats', 'publish'],
     properties: {
       premise: text,
+      spine: {
+        type: 'object',
+        additionalProperties: false,
+        required: SPINE,
+        properties: Object.fromEntries(SPINE.map((key) => [key, text])),
+      },
       publish: {
         type: 'object',
         additionalProperties: false,
@@ -69,10 +75,16 @@ export function briefSchema(vocab = briefVocabulary(), { genre = 'history' } = {
         items: {
           type: 'object',
           additionalProperties: false,
-          required: ['role', 'story', 'title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
+          required: ['role', 'story', 'link', 'title', 'narration', 'focus', 'categories', 'researchQuery', 'imageQuery', 'visualContext'],
           properties: {
             role: { type: 'string', enum: BEAT_ROLES },
             story: { type: 'string', enum: ['none', ...STORY_TAGS] },
+            link: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['how', 'why'],
+              properties: { how: { type: 'string', enum: ['none', ...LINKS] }, why: text },
+            },
             title: text,
             narration: text,
             focus: list,
@@ -155,7 +167,10 @@ export function buildPrompt(title, { beats = 7, language, genre = 'history', rul
     '',
     `premise: the video's one rule or paradox as a plain statement of fact, one sentence of at most ${rules.story?.premiseMaxWords || 20} words, in ${spoken}; the hook states it.`,
     '',
+    `spine: the whole story in seven short lines in ${spoken}, written before the beats, each 2 to 25 words: who (the one person, group or thing the story follows; named in the first half), wants (what they are after), against (what stands in the way), turn (the twist), change (what is different at the end), question (what the hook makes the viewer ask) and answer (what the last beat says to it). The narration must really say these things, in the same key words.`,
+    '',
     `For each beat:`,
+    '- link: how the beat follows from what came before: "so" (it happens because of it), "but" (it goes against it) or "then" (only later in time; at most once in the video, never for the twist), and why: one short clause in the narration\'s language that names the earlier thing it follows from. "none" and "" for beat 1 only. If only "then" fits, the beat does not belong: change it or cut it. Never tell the same idea twice, and never bring in a new name in the last beat.',
     `- role: "hook" for beat 1, "payoff" for the last beat, exactly one "twist" between ${rules.twist.at[0] * 100}% and ${rules.twist.at[1] * 100}% of the narration, and "reveal" for the rest.`,
     story
       ? `- story: "proof" for the one early beat (before the twist) that proves the premise with a small concrete example, "human" for the later beat where a person has to live with the consequence, "none" for the rest.`
@@ -201,6 +216,7 @@ export function toScript(title, generated, { genre = 'history' } = {}) {
     id: `${String(index + 1).padStart(2, '0')}-${slugify(beat.title).slice(0, 32)}`,
     ...(beat.role ? { role: beat.role } : {}),
     ...(STORY_TAGS.includes(beat.story) ? { story: beat.story } : {}),
+    ...(LINKS.includes(beat.link?.how) ? { link: { how: beat.link.how, why: String(beat.link.why || '').trim() } } : {}),
     ...(Number.isInteger(beat.step) && beat.step > 0 ? { step: beat.step } : {}),
     ...(beat.ask && String(beat.ask).trim() ? { ask: String(beat.ask).trim() } : {}),
     ...(beat.test === true ? { test: true } : {}),
@@ -221,6 +237,7 @@ export function toScript(title, generated, { genre = 'history' } = {}) {
     title,
     genre: GENRES.includes(genre) ? genre : 'history',
     ...(generated.premise ? { premise: generated.premise.trim() } : {}),
+    ...(generated.spine ? { spine: Object.fromEntries(SPINE.map((key) => [key, String(generated.spine[key] || '').trim()])) } : {}),
     ...(generated.explainer ? { explainer: { object: generated.explainer.object.trim(), steps: generated.explainer.steps.map((step) => step.trim()) } } : {}),
     ...(generated.challenge ? { challenge: { daily: generated.challenge.daily.trim(), days: generated.challenge.days } } : {}),
     brief: { ...generated.brief, rhythm: 'vo', shot: 4, format: '9:16', vertical: true },
@@ -291,7 +308,7 @@ export async function generateBrief(title, { client, model = DEFAULT_MODEL, beat
         lastError = `Expected about ${beats} beats, got ${generated.beats?.length ?? 0}.`;
       } else {
         const script = toScript(title, generated, { genre });
-        lastError = validateScript(script) || checkBriefRetention(script).join('\n');
+        lastError = validateScript(script) || [...checkBriefRetention(script), ...checkCoherence(script)].join('\n');
         if (!lastError) return script;
       }
     }

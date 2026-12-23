@@ -36,6 +36,9 @@ export COMIC_FORMAT=$(node -e 'console.log(JSON.parse(require("fs").readFileSync
 export BACKDROPS=${BACKDROPS:-$(cd "$(dirname "$BRIEF")" && pwd)}
 echo "[comic] format: $COMIC_FORMAT"
 
+# Story gate (owner 23/12: "cốt truyện phải hay mạch lạc"): stops a new brief with no spine or loose links.
+node tools/brief-gate.mjs "$BRIEF"
+
 # Retention review (tools/review-script.mjs): a second model reads the script as a
 # scrolling viewer would, names the beat and line that lose them, and rewrites only
 # those lines. Feedback lands in out/<name>.review.md. Skipped with REVIEW=0, when the
@@ -112,7 +115,15 @@ node -e '
 LOOK=$(node -e 'console.log((JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).comic || {}).look || "paper")' "$NARRATED")
 echo "[comic] look: $LOOK"
 GRADE_STYLE=comic-history
+# Picture gate (owner 23/12: "chất lượng phải tốt"): a frame every 2.5 s is drawn and measured first;
+# bare scenes stop here, before the full render (tools/brief-gate.mjs --frames, limits in retention-rules.json "picture").
+look_gate() {   # the renderer and its arguments, output folder left as "$WORK/look"
+  rm -rf "$WORK/look" && mkdir -p "$WORK/look"
+  "$@" --every 75
+  node tools/brief-gate.mjs "$BRIEF" --frames "$WORK/look/frames"
+}
 if [ "$LOOK" = kinetic ]; then
+  look_gate python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK/look"
   python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK"
   GRADE_STYLE=kinetic
 elif [ "$LOOK" = 3d ]; then
@@ -185,6 +196,7 @@ if [ "$CHARACTERS" = "flat" ]; then
     echo "[comic] flat characters failed; going on without them" >&2
   fi
 fi
+look_gate python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK/look" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
 python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
 fi
 python3 tools/comic-history/audio.py "$WORK/timeline.json" "$TRACK" "$WORK/mix-raw.wav"
