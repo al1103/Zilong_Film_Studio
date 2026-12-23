@@ -965,6 +965,18 @@ def grade_dark(img):
 
 # ------------------------------------------------------------------ the film
 PROP_TEXT = {'letter': 0.085, 'coin': 0.32, 'cannonball': 0.13, 'calendar': 0.13, 'crate': 0.14}   # printed text size per prop width
+# A ticking number shows values that are not true ("$3.0 million" for a $7.2 million sale) until it lands, so the
+# tick is short however long the brief asks for (owner 23/12: low trust).
+COUNTER_DELAY = 0.3
+COUNTER_MAX = 0.6
+
+
+def counter_progress(age, count=None):
+    """0..1 through a counter that appeared `age` seconds ago; "count" may only shorten the tick."""
+    seconds = max(0.1, min(COUNTER_MAX, float(count if count is not None else COUNTER_MAX)))
+    return min(1.0, max(0.0, (age - COUNTER_DELAY) / seconds))
+
+
 CARD_KINDS = {'tag', 'slip', 'number', 'pin', 'stamp', 'title', 'prop', 'counter', 'bubble'}
 SLAP_SHAKE = {'tag': 3, 'pin': 6, 'patch': 6, 'band': 7, 'arrow': 8, 'stamp': 9, 'number': 0, 'title': 3}
 
@@ -1663,7 +1675,7 @@ class Film:
         for e, landed in cards:
             kind = e['do']
             if kind == 'counter':
-                u = 1.0 if landed else min(1.0, max(0.0, (tp - e['t'] - 0.3) / max(0.1, float(e.get('count', 1.6)))))
+                u = 1.0 if landed else counter_progress(tp - e['t'], e.get('count'))
                 spr = e['sprites'][round(ease(u) * (len(e['sprites']) - 1))]
                 e = dict(e, sprite=spr, xy=(e['centre'][0] - spr.width / 2, e['centre'][1] - spr.height / 2))
             end = e.get('t_end')

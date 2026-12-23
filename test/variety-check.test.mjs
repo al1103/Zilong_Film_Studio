@@ -42,8 +42,9 @@ test('the same inside, shot list or colour as a recent video fails; a different 
   assert.match(issues, /100% the same/);
   assert.match(issues, /Same habit kind \(jog\) and colour \(teal\)/);
   const stairs = brief('stairs-a', 'stairs', [
-    inside('knee', 0, { orbit: 30 }), inside('muscle', 0, { path: 'slide' }), inside('bone', 0, { path: 'crane' }),
-    inside('knee', 1, { path: 'spiral' }), inside('bone', 1), inside('muscle', 1, { path: 'top' }),
+    { text: 'DAY 1 / OR DAY 100?', scene: 'split' }, inside('knee', 0, { orbit: 30 }), { text: 'UP', scene: 'street' },
+    inside('muscle', 0, { path: 'slide' }), inside('bone', 0, { path: 'crane' }), { text: 'FOOT', scene: 'feet' },
+    inside('knee', 1, { path: 'spiral' }), inside('bone', 1), { text: 'BOTH', scene: 'split' }, inside('muscle', 1, { path: 'top' }),
   ], { sound: 'clock', format: 'versus' });
   assert.deepEqual(checkVariety(stairs, { recent: [jog] }), []);
   assert.ok(similarity(fingerprint(stairs).seq, fingerprint(jog).seq) < 0.6);

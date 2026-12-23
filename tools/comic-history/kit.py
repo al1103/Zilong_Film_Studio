@@ -227,7 +227,9 @@ def upload_section(brief, timeline, text):
              f'- Music and sound: {music}',
              '- Made for kids: No',
              '- Paid promotion: No',
-             '- Upload the no-voice cut with your own voice; never the narrated reference (machine voice)']
+             '- Upload the no-voice cut with your own voice; never the narrated reference (machine voice)',
+             '- Before uploading, add one thing only you would say (your view or experience) to the voice-over and the pinned comment',
+             '- Watch it next to your last three uploads: if it looks or sounds like the same video again, do not upload it']
     if HEALTH_WORDS.search(text):
         lines.append('- Health: keep "not medical advice" in the description; every number must be in the .facts.md')
     return '\n'.join(lines) + '\n'

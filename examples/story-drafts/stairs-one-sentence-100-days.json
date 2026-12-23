@@ -19,7 +19,7 @@
  },
  "publish": {
   "title": "5 Floors a Day. Can You Still Talk?",
-  "description": "One test, 100 days: climb five floors, then say one sentence. The CDC uses talking as a simple measure of effort: in vigorous activity you cannot say more than a few words without pausing for a breath. In a small study (24 inactive young adults, 2019), climbing three flights three times a day, three days a week, for six weeks gave a modest rise in fitness. The walker is a drawn character, not a study result, and this is not medical advice. Ask a doctor first if you have a health condition.",
+  "description": "One test, 100 days: climb five floors, then say one sentence. The CDC uses talking as a simple measure of effort: in vigorous activity you cannot say more than a few words without pausing for a breath. In a small study (24 inactive young adults, 2019), climbing three flights three times a day, three days a week, for six weeks gave a modest rise in fitness. The walker is a drawn character, not a study result, and this is not medical advice. Ask a doctor first if you have a health condition. Sources: CDC, Measuring Physical Activity Intensity; Jenkins et al., 2019 (PubMed 30649897).",
   "tags": [
    "100 days",
    "stairs",
@@ -141,7 +141,7 @@
     "see": "Calendar card with day 7 crossed off, white flash on the cut."
    },
    {
-    "text": "BONES / FEEL IT.",
+    "text": "SHINS / SPEAK UP.",
     "scene": "body3d",
     "set": "bone",
     "state": 0.2,
