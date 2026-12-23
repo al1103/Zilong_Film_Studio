@@ -1,0 +1,1287 @@
+{
+ "name": "london-beer-flood-1814",
+ "title": "His Boss Said No Harm",
+ "genre": "history",
+ "style": "comic-history",
+ "brief": {
+  "rhythm": "vo",
+  "format": "9:16",
+  "orientation": "vertical",
+  "style": "comic-history",
+  "shot": 1
+ },
+ "premise": "One slipped iron ring that nobody hurried to mend.",
+ "shape": "clock",
+ "spine": {
+  "who": "George Crick, the brewery clerk",
+  "wants": "the slipped ring mended",
+  "against": "a boss who sees no harm",
+  "stakes": "if the ring matters, the families behind the brewery are in the way of the beer",
+  "turn": "the note is still in his hand when the tank bursts",
+  "change": "a harmless ring ends with eight dead and no one to blame",
+  "question": "Will anyone fix the ring in time?",
+  "answer": "no: the tank bursts, and the brewery pays the families nothing"
+ },
+ "comic": {
+  "look": "page",
+  "setting": {
+   "style": "london-1814"
+  },
+  "legend": false,
+  "hook": {
+   "text": "It slipped",
+   "until": 1.3,
+   "y": 0.2
+  },
+  "sides": {
+   "A": {
+    "name": "Jury",
+    "instrument": "drum",
+    "puppet": {
+     "flat": {
+      "outfit": "clerk-1814"
+     }
+    }
+   },
+   "B": {
+    "name": "Boss",
+    "instrument": "horn",
+    "puppet": {
+     "flat": {
+      "outfit": "clerk-1814"
+     }
+    }
+   },
+   "C": {
+    "name": "Brewery",
+    "instrument": "drum",
+    "puppet": {
+     "flat": {
+      "outfit": "clerk-1814"
+     }
+    }
+   },
+   "D": {
+    "name": "Families",
+    "instrument": "horn",
+    "puppet": {
+     "flat": {
+      "outfit": "woman-1814"
+     }
+    }
+   }
+  },
+  "cast": {
+   "crick": {
+    "side": "C",
+    "name": "George Crick",
+    "puppet": {
+     "flat": {
+      "outfit": "clerk-1814"
+     }
+    }
+   },
+   "boss": {
+    "side": "B",
+    "name": "Boss",
+    "puppet": {
+     "flat": {
+      "outfit": "clerk-1814",
+      "hat": "top-hat",
+      "beard": "none",
+      "age": "old",
+      "hairColour": "#8d857d",
+      "sources": [
+       {
+        "url": "https://fashionhistory.fitnyc.edu/1810-1819/",
+        "says": "top hat the favoured men's headwear; tailcoats, waistcoats and cravats"
+       }
+      ]
+     }
+    }
+   },
+   "girl": {
+    "side": "D",
+    "name": "Girl",
+    "puppet": {
+     "flat": {
+      "outfit": "woman-1814",
+      "hat": "none",
+      "hair": "long",
+      "collar": "lace",
+      "coat": "#8c6fa8",
+      "sources": [
+       {
+        "url": "https://fashionhistory.fitnyc.edu/1810-1819/",
+        "says": "top hat the favoured men's headwear; tailcoats, waistcoats and cravats"
+       }
+      ]
+     }
+    }
+   },
+   "mother": {
+    "side": "D",
+    "name": "Mother",
+    "puppet": {
+     "flat": {
+      "outfit": "woman-1814"
+     }
+    }
+   },
+   "juror2": {
+    "side": "B",
+    "name": "Juror",
+    "puppet": {
+     "flat": {
+      "outfit": "clerk-1814",
+      "hair": "bald",
+      "beard": "sideburns",
+      "sources": [
+       {
+        "url": "https://fashionhistory.fitnyc.edu/1810-1819/",
+        "says": "top hat the favoured men's headwear; tailcoats, waistcoats and cravats"
+       }
+      ]
+     }
+    }
+   },
+   "juror": {
+    "side": "A",
+    "name": "Juror",
+    "puppet": {
+     "flat": {
+      "outfit": "clerk-1814"
+     }
+    }
+   }
+  },
+  "credits": "Faces are not portraits; the note's wording and the rooms are drawn, not recorded.",
+  "ending": {
+   "do": "pullback",
+   "at": -0.2,
+   "hold": 0.5
+  },
+  "music": "mystery",
+  "panels": [
+   {
+    "id": "vat",
+    "kind": "scene",
+    "indoor": true,
+    "sky": [
+     170,
+     116,
+     96
+    ],
+    "ground": [
+     132,
+     108,
+     86
+    ],
+    "horizon": 0.66,
+    "props": [
+     {
+      "kind": "vat",
+      "at": [
+       0.52,
+       0.715
+      ],
+      "w": 0.62,
+      "h": 0.47,
+      "slipped": true
+     }
+    ]
+   },
+   {
+    "id": "office",
+    "kind": "scene",
+    "indoor": true,
+    "sky": [
+     206,
+     184,
+     150
+    ],
+    "ground": [
+     138,
+     108,
+     80
+    ],
+    "horizon": 0.62,
+    "setting": {
+     "interior": "panels"
+    },
+    "props": [
+     {
+      "kind": "window",
+      "at": [
+       0.24,
+       0.4
+      ],
+      "w": 0.26,
+      "h": 0.17
+     },
+     {
+      "kind": "shelf",
+      "at": [
+       0.84,
+       0.64
+      ],
+      "w": 0.22,
+      "h": 0.24
+     },
+     {
+      "kind": "desk",
+      "at": [
+       0.5,
+       0.73
+      ],
+      "w": 0.36,
+      "h": 0.1
+     }
+    ]
+   },
+   {
+    "id": "street",
+    "kind": "scene",
+    "sky": [
+     172,
+     176,
+     190
+    ],
+    "ground": [
+     126,
+     114,
+     104
+    ],
+    "horizon": 0.55,
+    "props": [
+     {
+      "kind": "wall",
+      "at": [
+       0.5,
+       0.535
+      ],
+      "w": 1.1,
+      "h": 0.2
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.14,
+       0.63
+      ],
+      "w": 0.27,
+      "h": 0.17
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.42,
+       0.6
+      ],
+      "w": 0.24,
+      "h": 0.14
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.86,
+       0.64
+      ],
+      "w": 0.28,
+      "h": 0.18
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "kind": "scene",
+    "indoor": true,
+    "sky": [
+     150,
+     112,
+     92
+    ],
+    "ground": [
+     112,
+     90,
+     72
+    ],
+    "horizon": 0.62,
+    "props": [
+     {
+      "kind": "window",
+      "at": [
+       0.2,
+       0.36
+      ],
+      "w": 0.22,
+      "h": 0.12
+     },
+     {
+      "kind": "shelf",
+      "at": [
+       0.86,
+       0.62
+      ],
+      "w": 0.2,
+      "h": 0.2
+     },
+     {
+      "kind": "tea",
+      "at": [
+       0.5,
+       0.71
+      ],
+      "w": 0.3,
+      "h": 0.07
+     }
+    ]
+   },
+   {
+    "id": "burst",
+    "kind": "scene",
+    "indoor": true,
+    "sky": [
+     156,
+     100,
+     84
+    ],
+    "ground": [
+     118,
+     92,
+     72
+    ],
+    "horizon": 0.66,
+    "props": [
+     {
+      "kind": "vat",
+      "at": [
+       0.5,
+       0.715
+      ],
+      "w": 0.66,
+      "h": 0.47,
+      "burst": true
+     }
+    ]
+   },
+   {
+    "id": "flood",
+    "kind": "scene",
+    "sky": [
+     126,
+     128,
+     146
+    ],
+    "ground": [
+     110,
+     98,
+     90
+    ],
+    "horizon": 0.55,
+    "props": [
+     {
+      "kind": "wall",
+      "at": [
+       0.5,
+       0.535
+      ],
+      "w": 1.1,
+      "h": 0.2
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.14,
+       0.63
+      ],
+      "w": 0.27,
+      "h": 0.17
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.42,
+       0.6
+      ],
+      "w": 0.24,
+      "h": 0.14
+     },
+     {
+      "kind": "house",
+      "at": [
+       0.86,
+       0.64
+      ],
+      "w": 0.28,
+      "h": 0.18
+     }
+    ]
+   },
+   {
+    "id": "room",
+    "kind": "scene",
+    "indoor": true,
+    "sky": [
+     190,
+     176,
+     156
+    ],
+    "ground": [
+     124,
+     100,
+     78
+    ],
+    "horizon": 0.62,
+    "setting": {
+     "interior": "panels"
+    },
+    "props": [
+     {
+      "kind": "window",
+      "at": [
+       0.76,
+       0.4
+      ],
+      "w": 0.24,
+      "h": 0.16
+     },
+     {
+      "kind": "shelf",
+      "at": [
+       0.14,
+       0.64
+      ],
+      "w": 0.2,
+      "h": 0.22
+     },
+     {
+      "kind": "desk",
+      "at": [
+       0.5,
+       0.73
+      ],
+      "w": 0.44,
+      "h": 0.1
+     }
+    ]
+   }
+  ]
+ },
+ "beats": [
+  {
+   "role": "hook",
+   "title": "It slipped",
+   "narration": "This London clerk just saw an iron ring slip. It holds a giant tank of beer together.",
+   "ask": "Will anyone fix the ring?",
+   "camera": {
+    "panel": "vat",
+    "enter": "punch",
+    "zoom": [
+     1.0,
+     1.18
+    ],
+    "focus": [
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.58,
+      0.55
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "where": [
+      0.28,
+      0.89
+     ],
+     "at": -1.0,
+     "who": "crick",
+     "act": "shock",
+     "face": "right",
+     "enter": "none",
+     "size": 660,
+     "until": 4.6,
+     "then": [
+      {
+       "at": 1.7,
+       "act": "point",
+       "target": [
+        0.66,
+        0.55
+       ]
+      }
+     ]
+    },
+    {
+     "do": "tag",
+     "text": "London, 1814",
+     "at": 0.3,
+     "until": 3.6
+    },
+    {
+     "do": "bubble",
+     "who": "crick",
+     "text": "IT SLIPPED!",
+     "at": 2.0,
+     "until": 3.4
+    },
+    {
+     "do": "stamp",
+     "text": "One iron ring",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 3.9,
+     "size": 84,
+     "until": 5.0
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "No harm",
+   "narration": "So on this Monday in 1814, George Crick tells his boss. Rings slip here two or three times a year. No harm will come of it, the boss says. Just write a note.",
+   "link": {
+    "how": "so",
+    "why": "the ring on the tank has slipped and someone must be told"
+   },
+   "ask": "Is the boss right?",
+   "camera": {
+    "panel": "office",
+    "enter": "cut",
+    "zoom": [
+     1.02,
+     1.16
+    ],
+    "focus": [
+     [
+      0.5,
+      0.56
+     ],
+     [
+      0.5,
+      0.56
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "where": [
+      -0.1,
+      0.89
+     ],
+     "at": 0.0,
+     "who": "crick",
+     "act": "stand",
+     "face": "right",
+     "enter": "none",
+     "size": 620,
+     "move": [
+      {
+       "at": 0.0,
+       "to": [
+        0.26,
+        0.89
+       ],
+       "dur": 0.8
+      }
+     ],
+     "then": [
+      {
+       "at": 1.1,
+       "act": "point",
+       "target": [
+        0.7,
+        0.55
+       ]
+      },
+      {
+       "at": 3.2,
+       "act": "worry"
+      },
+      {
+       "at": 8.0,
+       "act": "stand"
+      }
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "George Crick",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 0.6,
+     "size": 80,
+     "until": 2.6
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.74,
+      0.89
+     ],
+     "at": 1.4,
+     "who": "boss",
+     "act": "stand",
+     "face": "left",
+     "size": 620,
+     "then": [
+      {
+       "at": 3.0,
+       "act": "shrug"
+      },
+      {
+       "at": 7.8,
+       "act": "point",
+       "target": [
+        0.4,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "do": "counter",
+     "from": 1,
+     "to": 3,
+     "suffix": " a year",
+     "sub": "rings slip",
+     "where": [
+      0.5,
+      0.29
+     ],
+     "at": 3.0,
+     "count": 0.6,
+     "until": 5.2
+    },
+    {
+     "do": "bubble",
+     "who": "boss",
+     "text": "NO HARM.",
+     "at": 5.4,
+     "until": 7.0
+    },
+    {
+     "do": "bubble",
+     "who": "boss",
+     "text": "WRITE A NOTE.",
+     "at": 7.3
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "Next door",
+   "narration": "But right behind the brewery is a crowded, poor street. Some families live down in the cellars.",
+   "link": {
+    "how": "but",
+    "why": "the boss sees no harm, yet the brewery backs onto people's homes"
+   },
+   "ask": "Who is down there?",
+   "camera": {
+    "panel": "street",
+    "enter": "cut",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "focus": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      0.56
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "stamp",
+     "text": "New Street",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "at": 0.3,
+     "size": 96,
+     "until": 2.6
+    },
+    {
+     "do": "puppet",
+     "where": [
+      1.15,
+      0.885
+     ],
+     "at": 0.2,
+     "who": "mother",
+     "act": "stand",
+     "face": "left",
+     "enter": "none",
+     "size": 600,
+     "move": [
+      {
+       "at": 0.2,
+       "to": [
+        0.72,
+        0.885
+       ],
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Cellar homes",
+     "where": [
+      0.5,
+      0.3
+     ],
+     "at": 2.9,
+     "size": 90
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "Tea",
+   "narration": "A little girl is at home, having tea with her mother.",
+   "link": {
+    "how": "so",
+    "why": "families live in the homes on that street"
+   },
+   "ask": "What if the ring matters?",
+   "camera": {
+    "panel": "home",
+    "enter": "cut",
+    "zoom": [
+     1.04,
+     1.18
+    ],
+    "focus": [
+     [
+      0.5,
+      0.56
+     ],
+     [
+      0.5,
+      0.58
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "where": [
+      0.73,
+      0.885
+     ],
+     "at": 0.0,
+     "who": "mother",
+     "act": "stand",
+     "face": "left",
+     "enter": "none",
+     "size": 640,
+     "then": [
+      {
+       "at": 1.0,
+       "act": "point",
+       "target": [
+        0.5,
+        0.62
+       ]
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.27,
+      0.885
+     ],
+     "at": 0.0,
+     "who": "girl",
+     "act": "stand",
+     "face": "right",
+     "enter": "none",
+     "size": 430,
+     "then": [
+      {
+       "at": 1.5,
+       "act": "cheer"
+      },
+      {
+       "at": 2.6,
+       "act": "stand"
+      }
+     ]
+    },
+    {
+     "do": "prop",
+     "object": "clock",
+     "text": "5:00",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "size": 300,
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "Still in his hand",
+   "narration": "Behind that ring sit about a million pints. An hour goes by. Crick finishes the note, and it is still in his hand.",
+   "link": {
+    "how": "so",
+    "why": "the tank behind those homes is still waiting on one note about the ring"
+   },
+   "ask": "Will the note get there in time?",
+   "camera": {
+    "panel": "vat",
+    "enter": "cut",
+    "zoom": [
+     1.08,
+     1.34
+    ],
+    "focus": [
+     [
+      0.52,
+      0.52
+     ],
+     [
+      0.46,
+      0.6
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "counter",
+     "from": 0,
+     "to": 1000000,
+     "sub": "pints behind one ring",
+     "where": [
+      0.5,
+      0.27
+     ],
+     "at": 0.1,
+     "count": 0.6,
+     "until": 2.7
+    },
+    {
+     "do": "prop",
+     "object": "clock",
+     "text": "5:30",
+     "where": [
+      0.68,
+      0.32
+     ],
+     "size": 320,
+     "at": 2.6,
+     "until": 3.7
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.3,
+      0.89
+     ],
+     "at": 2.9,
+     "who": "crick",
+     "act": "stand",
+     "face": "right",
+     "size": 700,
+     "then": [
+      {
+       "at": 5.4,
+       "act": "worry"
+      },
+      {
+       "at": 6.6,
+       "act": "shock"
+      }
+     ]
+    },
+    {
+     "do": "prop",
+     "object": "letter",
+     "text": "A note about/the ring on/the vat",
+     "where": [
+      0.66,
+      0.4
+     ],
+     "size": 440,
+     "at": 4.4
+    }
+   ]
+  },
+  {
+   "role": "twist",
+   "title": "Burst",
+   "narration": "The tank bursts. It breaks the tap off the tank beside it and smashes through a brick wall.",
+   "link": {
+    "how": "so",
+    "why": "the ring that held the tank was never mended and the note never left his hand"
+   },
+   "ask": "Who is in the way?",
+   "camera": {
+    "panel": "burst",
+    "enter": "punch",
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "focus": [
+     [
+      0.5,
+      0.54
+     ],
+     [
+      0.46,
+      0.6
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "spray",
+     "where": [
+      0.53,
+      0.52
+     ],
+     "at": 0.0,
+     "dur": 3.6,
+     "power": 1.3
+    },
+    {
+     "do": "stamp",
+     "text": "BURST!",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 0.1,
+     "size": 150,
+     "until": 1.5,
+     "shake": 18
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.24,
+      0.9
+     ],
+     "at": 0.0,
+     "who": "crick",
+     "act": "shock",
+     "face": "left",
+     "enter": "none",
+     "size": 620,
+     "move": [
+      {
+       "at": 0.8,
+       "to": [
+        -0.35,
+        0.9
+       ],
+       "dur": 1.3
+      }
+     ],
+     "then": [
+      {
+       "at": 0.8,
+       "act": "run"
+      }
+     ]
+    },
+    {
+     "do": "surge",
+     "level": 0.7,
+     "from": "right",
+     "crest": 0.14,
+     "dur": 1.5,
+     "at": 0.5,
+     "shake": 12
+    },
+    {
+     "do": "stamp",
+     "text": "A second tank leaks",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 2.6,
+     "size": 84,
+     "until": 3.4
+    },
+    {
+     "do": "breach",
+     "where": [
+      0.17,
+      0.43
+     ],
+     "at": 3.4,
+     "shake": 20
+    },
+    {
+     "do": "stamp",
+     "text": "Wall goes down",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 4.2,
+     "size": 90,
+     "shake": 16
+    }
+   ]
+  },
+  {
+   "role": "reveal",
+   "title": "The wave",
+   "narration": "A fifteen-foot wave hits the street. Every brewery worker lives. Eight women and children die.",
+   "link": {
+    "how": "so",
+    "why": "the tank has broken the wall between the beer and the homes"
+   },
+   "ask": "Who will pay for them?",
+   "camera": {
+    "panel": "flood",
+    "enter": "punch",
+    "zoom": [
+     1.02,
+     1.16
+    ],
+    "focus": [
+     [
+      0.5,
+      0.56
+     ],
+     [
+      0.46,
+      0.6
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "spray",
+     "where": [
+      0.85,
+      0.52
+     ],
+     "at": 0.0,
+     "dur": 0.9,
+     "power": 1.4
+    },
+    {
+     "do": "surge",
+     "level": 0.66,
+     "from": "right",
+     "crest": 0.23,
+     "dur": 2.0,
+     "at": 0.0,
+     "debris": 28,
+     "shake": 16
+    },
+    {
+     "do": "stamp",
+     "text": "15 feet high",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 0.3,
+     "size": 100,
+     "until": 2.4
+    },
+    {
+     "do": "tag",
+     "text": "17 October 1814",
+     "at": 1.4,
+     "until": 4.0
+    },
+    {
+     "do": "counter",
+     "from": 0,
+     "to": 8,
+     "sub": "women and children",
+     "where": [
+      0.5,
+      0.29
+     ],
+     "at": 3.6,
+     "count": 0.6
+    }
+   ]
+  },
+  {
+   "role": "payoff",
+   "title": "Tax back",
+   "narration": "A jury calls it an accident. The brewery pays the families nothing. Then it gets its beer tax back.",
+   "link": {
+    "how": "so",
+    "why": "eight people are dead and the brewery has to answer to a jury"
+   },
+   "camera": {
+    "panel": "room",
+    "enter": "slide",
+    "zoom": [
+     1.02,
+     1.18
+    ],
+    "focus": [
+     [
+      0.5,
+      0.55
+     ],
+     [
+      0.55,
+      0.58
+     ]
+    ]
+   },
+   "events": [
+    {
+     "do": "puppet",
+     "where": [
+      0.13,
+      0.84
+     ],
+     "at": 0.1,
+     "who": "juror2",
+     "act": "stand",
+     "face": "right",
+     "size": 540,
+     "then": [
+      {
+       "at": 2.2,
+       "act": "shrug"
+      }
+     ]
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.27,
+      0.89
+     ],
+     "at": 0.1,
+     "who": "juror",
+     "act": "stand",
+     "face": "right",
+     "size": 620,
+     "then": [
+      {
+       "at": 0.8,
+       "act": "point",
+       "target": [
+        0.6,
+        0.6
+       ]
+      },
+      {
+       "at": 2.6,
+       "act": "slump"
+      }
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Accident",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 0.6,
+     "size": 120,
+     "until": 1.7
+    },
+    {
+     "do": "puppet",
+     "where": [
+      0.76,
+      0.89
+     ],
+     "at": 1.6,
+     "who": "boss",
+     "act": "stand",
+     "face": "left",
+     "size": 620,
+     "then": [
+      {
+       "at": 4.6,
+       "act": "shrug"
+      }
+     ]
+    },
+    {
+     "do": "stamp",
+     "text": "Families: nothing",
+     "where": [
+      0.5,
+      0.28
+     ],
+     "at": 2.5,
+     "size": 84,
+     "until": 3.5
+    },
+    {
+     "do": "counter",
+     "from": 1000,
+     "to": 7250,
+     "prefix": "about £",
+     "sub": "tax back to the brewery",
+     "where": [
+      0.5,
+      0.29
+     ],
+     "at": 3.7,
+     "count": 0.6
+    }
+   ]
+  }
+ ],
+ "publish": {
+  "title": "His Boss Said No Harm. One Hour Later...",
+  "description": "London, 17 October 1814. A storehouse clerk sees an iron hoop slip on a giant porter vat and is told no harm will come of it. Told as a paper comic, no narration; captions in the .srt.\n\nSources: Wikipedia, London Beer Flood; HISTORY, London Beer Flood; G. Crick's account (Exeter Flying Post, 27 October 1814, as quoted by the Barclay Perkins blog).",
+  "tags": [
+   "london beer flood",
+   "1814",
+   "regency london",
+   "brewery",
+   "true story",
+   "history",
+   "shorts"
+  ],
+  "thumbnails": [
+   {
+    "text": "Iron ring slip"
+   },
+   {
+    "text": "A million pints"
+   },
+   {
+    "text": "One iron ring"
+   }
+  ]
+ },
+ "series": {
+  "kind": "curiosity",
+  "era": "modern",
+  "subject": "London",
+  "lang": "en"
+ }
+}

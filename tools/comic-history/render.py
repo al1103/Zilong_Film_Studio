@@ -56,6 +56,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from puppet import Puppet, has_rig, pose_at  # noqa: E402
 import histprops  # noqa: E402
+import motion  # noqa: E402
 import scenery  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,7 +79,7 @@ RED = (200, 70, 58)                        # scissors handles only
 BRASS = (217, 177, 88)
 CARD = (245, 233, 196)
 FIELD = (226, 216, 182)
-BLOTS = {'mud': (139, 112, 78), 'smoke': (150, 146, 140), 'water': (140, 178, 190), 'fire': (196, 128, 70)}
+BLOTS = {'mud': (139, 112, 78), 'beer': (188, 112, 38), 'smoke': (150, 146, 140), 'water': (140, 178, 190), 'fire': (196, 128, 70)}
 NEIGHBOURS = [(214, 196, 156), (206, 184, 140), (196, 186, 160), (200, 184, 160)]
 
 FONTS = os.path.join(HERE, 'fonts')
@@ -94,7 +95,7 @@ LABEL_SCALE = 1.2
 LABEL_MIN = 30
 HALO = 0.09                                 # halo width as a share of the font size
 CAPTION_Y = 0.745 if FORMAT != 'long' else 0.86   # caption centre: above the phone's bottom 20%; low centre in 16:9
-CAPTION_SIZE = 56
+CAPTION_SIZE = 68
 CAPTION_CLEAR = 0.04                        # cards end this far above the caption centre
 # Frame 0 of a Short (docs/retention-rules.md, Khung mở đầu): the film opens already
 # inside the first panel with a punch-in, a shake and a big bright hook card centred
@@ -647,7 +648,7 @@ def year_tag(text, seed):
     return card((w, 150), draw, seed)
 
 
-def slip(text, seed, size=44):
+def slip(text, seed, size=54):
     face = NUM_B if is_numeric(text) and len(text) < 12 else NUM_I if is_numeric(text) else SC
     f = font(face, size)
 
@@ -659,18 +660,18 @@ def slip(text, seed, size=44):
 def big_number(text, sub, seed, compare=None):
     """A big number card; 'compare' adds one everyday scale line under it
     (docs/retention-rules.md: every big number gets a comparison)."""
-    f = font(NUM_B, 92)
-    fc = font(NUM_I, 34)
-    base = 160 if sub else 130
-    h_ = base + (62 if compare else 0)
-    sub_w = text_width(sub.upper(), font(SC, 26), 0.18, 26) / S if sub else 0   # the sub line never runs off the card
+    f = font(NUM_B, 118)
+    fc = font(NUM_I, 44)
+    base = 206 if sub else 160
+    h_ = base + (72 if compare else 0)
+    sub_w = text_width(sub.upper(), font(SC, 42), 0.08, 42) / S if sub else 0   # the sub line never runs off the card
     w_ = max(text_width(text, f) / S, 220, sub_w, (text_width(compare, fc) / S + 30) if compare else 0) + 70
 
     def draw(d, w, h):
         top = base * S
         d.text((w / 2, top * 0.40), text, font=f, fill=INK, anchor='mm')
         if sub:
-            tracked(d, sub.upper(), (w / 2, top * 0.80), 26, track=0.18)
+            tracked(d, sub.upper(), (w / 2, top * 0.79), 42, track=0.08)
         if compare:
             d.line((w * 0.1, top + 4 * S, w * 0.9, top + 4 * S), fill=INK, width=int(2 * S))
             d.text((w / 2, top + 32 * S), compare, font=fc, fill=INK, anchor='mm')
@@ -678,17 +679,22 @@ def big_number(text, sub, seed, compare=None):
 
 
 def stamp_sprite(text, size=66, light=False):
+    """A rubber stamp on its own slip of paper, so it reads over a busy, detailed scene on a phone."""
+    size = max(size, 72)
     f = font(SC, size)
     tw = text_width(text, f)
-    w, h = int(tw + 60 * S), int(size * S * 1.5)
-    img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    while tw > W * 0.74 * S and size > 56:
+        size -= 4
+        f = font(SC, size)
+        tw = text_width(text, f)
+    w, h = int(tw + 64 * S), int(size * S * 1.55)
+    paper, ink = ((44, 34, 30), (248, 236, 208)) if light else ((246, 234, 204), (132, 34, 28))
+    img = Image.new('RGBA', (w, h), paper + (238,))
     d = ImageDraw.Draw(img)
-    ink = (244, 232, 204) if light else (58, 40, 30)      # cream ink for a night or dark panel
-    d.rectangle((4 * S, 4 * S, w - 4 * S, h - 4 * S), outline=ink + (255,), width=int(5 * S))
-    d.text((w / 2, h / 2), text, font=f, fill=ink + (255,), anchor='mm')
-    a = np.asarray(img.split()[3], np.float32) * (np.random.default_rng(9).random((h, w)) > 0.18)   # dry ink
-    img.putalpha(Image.fromarray(a.astype(np.uint8)))
-    return img.rotate(-6, expand=True, resample=Image.BICUBIC)
+    d.rectangle((0, 0, w - 1, h - 1), outline=INK + (255,), width=int(3 * S))
+    d.rectangle((7 * S, 7 * S, w - 7 * S, h - 7 * S), outline=ink + (255,), width=int(5 * S))
+    d.text((w / 2, h / 2), text, font=f, fill=ink + (255,), anchor='mm', stroke_width=max(1, int(1.2 * S)), stroke_fill=ink + (255,))
+    return img.rotate(-5, expand=True, resample=Image.BICUBIC)
 
 
 def pin_sprite(label, seed, left=False):
@@ -738,7 +744,7 @@ def wrap_words(text, f, max_w):
     return lines + ([line] if line else [])
 
 
-def bubble_sprite(text, box, mouth, size=60, seed=0):
+def bubble_sprite(text, box, mouth, size=68, seed=0):
     """A speech bubble (STYLE.md §4): an opaque card with an ink border, the shout in one heavy face,
     and a tail that grows from the bubble edge toward the speaker's mouth. box = (x, y, w, h) of the
     body in panel px, mouth = (x, y) in panel px. Returns the sprite and its top-left in panel px."""
@@ -793,7 +799,7 @@ def bubble_sprite(text, box, mouth, size=60, seed=0):
     return textured(img, seed, 0.35), (ox, oy)
 
 
-def bubble_box(text, size=60):
+def bubble_box(text, size=68):
     f = font(SHOUT, size)
     lines = wrap_words(text, f, 560 * S)
     lw = max(text_width(l, f) for l in lines)
@@ -970,7 +976,7 @@ def grade_dark(img):
 
 
 # ------------------------------------------------------------------ the film
-PROP_TEXT = {'letter': 0.085, 'coin': 0.32, 'cannonball': 0.13, 'calendar': 0.13, 'crate': 0.14}   # printed text size per prop width
+PROP_TEXT = {'letter': 0.115, 'coin': 0.32, 'cannonball': 0.13, 'calendar': 0.13, 'crate': 0.14}   # printed text size per prop width
 # A ticking number shows values that are not true ("$3.0 million" for a $7.2 million sale) until it lands, so the
 # tick is short however long the brief asks for (owner 23/12: low trust).
 COUNTER_DELAY = 0.3
@@ -1241,7 +1247,7 @@ class Film:
             if kind == 'tag':
                 e['sprite'] = year_tag(e['text'], e['seed'])
                 slots[e['panel']] = [e['sprite'].height]
-                e['xy'] = (80 * S, 100 * S)
+                e['xy'] = (130 * S, 190 * S)          # inside the view when the camera is pushed in
             elif kind == 'slip':
                 e['sprite'] = slip(e['text'], e['seed'])
                 stack = slots.setdefault(e['panel'], [])
@@ -1540,6 +1546,12 @@ class Film:
         e['hop'] = e.get('enter', 'hop') == 'hop'
         e['rest'] = rest
         e['travel'] = -pup.sign * PW * 0.45
+        e['moves'], at_ = [], (fx, fy)                # "move": [{"at": s, "to": [x, y], "dur": s}] walks or runs there
+        for m in e.get('move', []):
+            tx, ty = proj(m['to'])
+            ty = self.above_caption(e, ty)            # a walk ends clear of the caption, as a standing puppet does
+            e['moves'].append((self.B[e['beat']] + float(m['at']), float(m.get('dur', 1.0)), at_, (tx, ty)))
+            at_ = (tx, ty)
 
     _poses = {}
 
@@ -1549,14 +1561,25 @@ class Film:
         if tp < e['t'] - (0.8 if e['hop'] else 0) or (leave is not None and tp >= leave + 0.8):
             return
         key = (id(e), tp)
+        here, moving = e['xy'], None
+        for t0, dur, a, b in e['moves']:
+            if tp >= t0:
+                u = min(1.0, (tp - t0) / dur)
+                here = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+                moving = tp - t0 if u < 1 else None
+        talk = any(b['do'] == 'bubble' and b['panel'] == e['panel'] and rig_key(b) == rig_key(e)
+                   and b['t'] <= tp < min(b['t'] + 1.3, b.get('t_end', 1e9)) for b in self.events)
         if key not in self._poses:
             if len(self._poses) > 48:
                 self._poses.clear()
-            pose, dx = pose_at(e['acts'], tp, e['puppet'].height, e['rest'], enter, leave, e['travel'])
+            pose, dx = pose_at(e['acts'], tp, e['puppet'].height, e['rest'], enter, leave, e['travel'], (e['seed'] % 97) / 9.0, talk)
+            if moving is not None:                       # legs and arms go while the feet travel
+                run = pose_at([(tp - moving, 'run', None)], tp, e['puppet'].height, e['rest'])[0]
+                pose.update({k: run[k] for k in ('arms', 'legs', 'lean', 'lift')})
             self._poses[key] = (*e['puppet'].draw(pose), dx, pose.get('lift', 0))
         sprite, feet, dx, lift = self._poses[key]
         height = 0.33 + 0.5 * min(1.0, lift / (0.28 * e['puppet'].height + 1e-6))
-        paste_paper(img, sprite, (e['xy'][0] + dx - feet[0], e['xy'][1] - feet[1]), height)
+        paste_paper(img, sprite, (here[0] + dx - feet[0], here[1] - feet[1]), height)
 
     def shape(self, e, proj):
         kind = e['do']
@@ -1678,6 +1701,9 @@ class Film:
                 (snowfall if self.brief['comic'].get('setting', {}).get('weather') == 'snow' and scenery_on(self.brief['comic']) else rain)(d, tp, e['seed'])
         for e in puppets:                        # puppets stand on the map, under the cards
             self.draw_puppet(img, e, tp)
+        for e in mine:
+            if e['do'] in motion.KINDS and e['t'] <= tp < e.get('t_end', 1e9):
+                motion.draw(ImageDraw.Draw(img), e, tp - e['t'], (PW, PH), S)
         for e, landed in cards:
             kind = e['do']
             if kind == 'counter':
@@ -1808,11 +1834,11 @@ class Film:
             if a <= t < b:
                 if text not in self._caps:
                     size = CAPTION_SIZE
-                    f = ImageFont.truetype(os.path.join(FONTS, NUM_R), size)
+                    f = ImageFont.truetype(os.path.join(FONTS, NUM_B), size)
                     tw = ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f)
                     while tw + 72 > W * 0.86 and size > 40:      # one line, never wider than the safe width
                         size -= 2
-                        f = ImageFont.truetype(os.path.join(FONTS, NUM_R), size)
+                        f = ImageFont.truetype(os.path.join(FONTS, NUM_B), size)
                         tw = ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f)
                     bh = int(size * 1.9)
                     img = Image.new('RGB', (int(tw + 72), bh), CARD)

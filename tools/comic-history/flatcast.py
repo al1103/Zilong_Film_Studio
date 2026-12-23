@@ -21,7 +21,7 @@ Brief: comic.sides.<k>.puppet (or comic.cast.<k>.puppet) = {"flat": {
     "outfit": "napoleonic"               a period preset (OUTFITS below)
     and any key to override either:
     "hat":  none|cap|hood|helmet|turban|fez|tricorne|bicorne|shako|wide-brim|crown|
-            crest-helmet|kepi|top-hat|bowler|nasal-helmet|laurel|flatcap|bork|widow-crown|mitre|veil
+            crest-helmet|kepi|top-hat|bowler|nasal-helmet|laurel|flatcap|bork|widow-crown|mitre|veil|mobcap
     "hair": short|wig-long|queue|long|bald|updo|fringe|curly   "hairColour": "#RRGGBB"
     "beard": none|full|goatee|mustache|curled|thin|chin|sideburns (true = full)
     "coat", "coat2" (lapels, cuffs, collar), "lapelColour" (lapels only), "vest", "trim", "skin", "hatColour",
@@ -65,7 +65,7 @@ GOLD = (222, 178, 74)
 STEEL = (160, 166, 176)
 BLACKHAT = (38, 34, 42)
 K = 4                       # parts are drawn at K x and kept large: puppet.py scales them down
-HEADS = ('calm', 'angry', 'happy', 'shocked')
+HEADS = ('calm', 'angry', 'happy', 'shocked', 'worried')
 
 # Period presets. Colours left out follow the side; a figure or the brief can override any key.
 OUTFITS = {
@@ -116,6 +116,10 @@ OUTFITS = {
                          'buttons': 'none', 'legs': 'hose', 'belt': True},
     'townswoman-1518':  {'hair': 'updo', 'hat': 'veil', 'coatLength': 'dress', 'collar': 'plain',
                          'buttons': 'none', 'belt': False},
+    'clerk-1814':       {'hair': 'short', 'beard': 'sideburns', 'hat': 'none', 'collar': 'cravat', 'coatLength': 'long',
+                         'vest': (206, 178, 124), 'lapels': True, 'belt': False, 'legs': 'boots', 'legsColour': (196, 176, 140)},
+    'woman-1814':       {'hair': 'updo', 'hat': 'mobcap', 'coatLength': 'dress', 'collar': 'kerchief', 'buttons': 'none',
+                         'belt': False},
     'gaul':             {'hair': 'long', 'beard': 'mustache', 'hat': 'none', 'coatLength': 'tunic', 'collar': 'none',
                          'buttons': 'none', 'belt': True, 'legs': 'trousers', 'legsColour': (112, 96, 76),
                          'cape': True, 'capeColour': (96, 120, 84), 'check': True, 'torc': True},
@@ -131,11 +135,11 @@ HAT_COLOURS = {'turban': (244, 240, 230), 'helmet': (150, 154, 162), 'fez': (178
                'crown': GOLD, 'crest-helmet': STEEL, 'top-hat': BLACKHAT, 'bowler': BLACKHAT,
                'nasal-helmet': STEEL, 'laurel': (104, 146, 74), 'flatcap': BLACKHAT, 'bork': (244, 240, 230),
                'widow-crown': (226, 229, 236), 'mitre': GOLD, 'veil': WHITE,
-               'gaul-helmet': (184, 140, 76)}
+               'gaul-helmet': (184, 140, 76), 'mobcap': WHITE}
 # How far a hat's band sits below the crown pin, so it rests on the brow and not on top of the head.
 HAT_DROP = {'tricorne': 12, 'bicorne': 16, 'shako': 14, 'wide-brim': 16, 'crown': 10, 'crest-helmet': 6,
             'kepi': 12, 'top-hat': 14, 'bowler': 14, 'nasal-helmet': 8, 'laurel': 16, 'flatcap': 12, 'bork': 12,
-            'widow-crown': 18, 'mitre': 12, 'veil': 18, 'gaul-helmet': 8}
+            'widow-crown': 18, 'mitre': 12, 'veil': 18, 'gaul-helmet': 8, 'mobcap': 20}
 BEARD_NAMES = ('none', 'full', 'goatee', 'mustache', 'curled', 'thin', 'chin', 'sideburns')
 
 
@@ -304,74 +308,112 @@ def beard_of(d, look):
             d.line(S(cx + sx * 3, my - 4, cx + sx * 15, my - 3), fill=col, width=3 * K)
 
 
-def head(look, mood):
-    """A round head with whites in the eyes, a nose, brows and a mouth that say the mood,
-    the hair and beard of the period. Hats are their own part, except a hood."""
+def head(look, mood, blink=False, talk=False):
+    """A round head with a face that reads on a phone: large eyes with a coloured iris and lids, thick brows,
+    a shaped nose and a mouth that say the mood, a cel shade down one side, the hair and beard of the period.
+    blink and talk give the extra frames puppet.py swaps in. Hats are their own part, except a hood."""
     img, d = canvas(170, 200)
     skin = look['skin']
     cx, cy, r = HCX, HCY, HR
     hat = look['hat']
+    woman = look.get('coat_len') == 'dress'
     if hat == 'hood':                                    # a fur-lined parka hood around the face
         d.ellipse(S(cx - r - 14, cy - r - 16, cx + r + 14, cy + r + 10), fill=look['coat'], outline=INK, width=outline_w())
         d.ellipse(S(cx - r - 4, cy - r - 6, cx + r + 4, cy + r + 2), fill=(236, 228, 214), outline=INK, width=2 * K)
     else:
         hair_back(d, look)
-        for sx in (-1, 1):                               # ears
+        for sx in (-1, 1):                               # ears with an inner curl
             x = cx + sx * (r - 1)
-            d.ellipse(S(x - 8, cy - 6, x + 8, cy + 16), fill=skin, outline=INK, width=2 * K)
+            d.ellipse(S(x - 9, cy - 6, x + 9, cy + 17), fill=skin, outline=INK, width=2 * K)
+            d.arc(S(x - 4 + sx * 2, cy - 1, x + 4 + sx * 2, cy + 11), 90 - sx * 90, 270 - sx * 90, fill=deeper(skin, 0.35), width=2 * K)
     d.ellipse(S(cx - r, cy - r, cx + r, cy + r), fill=skin, outline=INK, width=outline_w())
+    shade_col = deeper(skin, 0.13)                       # a crescent of shade on the far cheek and under the hair
+    outer = [(cx + math.cos(math.radians(t)) * (r - 3), cy + math.sin(math.radians(t)) * (r - 3)) for t in range(-58, 101, 8)]
+    inner = [(cx - 4 + math.cos(math.radians(t)) * (r - 6), cy - 5 + math.sin(math.radians(t)) * (r - 5)) for t in range(96, -55, -8)]
+    d.polygon(S(*[c for p in outer + inner for c in p]), fill=shade_col)
     if hat != 'hood':
         hair_front(d, look)
     beard_of(d, look)
-    ey = cy + 2
+    ey = cy + 3
+    iris = look.get('iris') or ((74, 108, 150) if sum(skin) > 520 else (92, 62, 40))
+    brow = look['hair_col'] if look['hair'] not in ('wig-long', 'queue') else deeper(look['hair_col'], 0.5)
+    if look['hair_col'][0] > 200:
+        brow = (110, 96, 84)
     for sx in (-1, 1):
-        x = cx + sx * 16
-        if mood == 'happy':                              # smiling eyes
-            d.arc(S(x - 8, ey - 4, x + 8, ey + 10), 200, 340, fill=INK, width=4 * K)
+        x = cx + sx * 17
+        w, h = {'shocked': (11.5, 13.5), 'worried': (10, 11.5), 'angry': (10, 9.5)}.get(mood, (10, 11))
+        if blink:
+            d.arc(S(x - w, ey - 7, x + w, ey + 5), 20, 160, fill=INK, width=4 * K)
+        elif mood == 'happy':                            # smiling eyes
+            d.arc(S(x - 10, ey - 5, x + 10, ey + 12), 200, 340, fill=INK, width=5 * K)
         else:
-            w, h = (9, 11) if mood == 'shocked' else (7.5, 9)
-            d.ellipse(S(x - w, ey - h, x + w, ey + h), fill=(255, 255, 255), outline=INK, width=2 * K)
-            pr = 3.2 if mood == 'shocked' else 4.6
-            px = x + 2
-            d.ellipse(S(px - pr, ey - pr + 1, px + pr, ey + pr + 1), fill=INK)
-            d.ellipse(S(px - 1, ey - 3, px + 1.4, ey - 0.6), fill=(255, 255, 255))
+            d.ellipse(S(x - w, ey - h, x + w, ey + h), fill=(255, 253, 248), outline=INK, width=2 * K)
+            ir = 4.6 if mood == 'shocked' else 6.6
+            px, py = x + 1.5, ey + (0 if mood == 'shocked' else 1.5)
+            d.ellipse(S(px - ir, py - ir, px + ir, py + ir), fill=iris, outline=deeper(iris, 0.4), width=K)
+            pr = ir * 0.56
+            d.ellipse(S(px - pr, py - pr, px + pr, py + pr), fill=INK)
+            d.ellipse(S(px - 4.2, py - 5, px - 0.6, py - 1.4), fill=(255, 255, 255))
+            d.ellipse(S(px + 1.4, py + 1.6, px + 3.4, py + 3.6), fill=(255, 255, 255))
+            d.arc(S(x - w - 0.5, ey - h - 0.5, x + w + 0.5, ey + h + 0.5), 195, 345, fill=INK, width=4 * K)   # upper lid
+            if woman:
+                for k, (ox, oy) in enumerate(((w - 1, -h * 0.55), (w + 1, -h * 0.25))):
+                    d.line(S(x + sx * ox, ey + oy, x + sx * (ox + 6), ey + oy - 3), fill=INK, width=2 * K)
             if mood == 'angry':                          # a lid cut across the top
-                d.polygon(S(x - w - 1, ey - h - 1, x + w + 1, ey - h - 1, x + w + 1, ey - h + 3 + (6 if sx < 0 else 0),
-                            x - w - 1, ey - h + 3 + (6 if sx > 0 else 0)), fill=skin)
-        brow = look['hair_col'] if look['hair'] not in ('wig-long', 'queue') else deeper(look['hair_col'], 0.5)
-        if look['hair_col'][0] > 200:
-            brow = (110, 96, 84)
+                d.polygon(S(x - w - 2, ey - h - 3, x + w + 2, ey - h - 3, x + w + 2, ey - h + 3 + (7 if sx < 0 else 0),
+                            x - w - 2, ey - h + 3 + (7 if sx > 0 else 0)), fill=skin)
+                d.line(S(x - w, ey - h + 3 + (7 if sx > 0 else 0), x + w, ey - h + 3 + (7 if sx < 0 else 0)), fill=INK, width=3 * K)
+        bw = 3 * K if woman else 6 * K
         if mood == 'angry':
-            d.line(S(x - 10 * sx, ey - 9, x + 10 * sx, ey - 19), fill=brow, width=5 * K)   # inner ends down
+            d.line(S(x - 12 * sx, ey - 10, x + 11 * sx, ey - 22), fill=brow, width=bw + K)   # inner ends down
+        elif mood == 'worried':
+            d.line(S(x - 11 * sx, ey - 22, x + 11 * sx, ey - 15), fill=brow, width=bw, joint='curve')   # inner ends up
         elif mood == 'shocked':
-            d.arc(S(x - 10, ey - 26, x + 10, ey - 12), 200, 340, fill=brow, width=4 * K)
+            d.arc(S(x - 11, ey - 29, x + 11, ey - 14), 200, 340, fill=brow, width=bw)
         elif mood == 'happy':
-            d.arc(S(x - 10, ey - 22, x + 10, ey - 10), 200, 340, fill=brow, width=4 * K)
+            d.arc(S(x - 11, ey - 24, x + 11, ey - 10), 200, 340, fill=brow, width=bw)
         else:
-            d.line(S(x - 9, ey - 16, x + 9, ey - 17), fill=brow, width=4 * K)
-    d.ellipse(S(cx - 3, ey + 6, cx + 9, ey + 17), fill=deeper(skin, 0.1), outline=INK, width=2 * K)   # nose
-    my = cy + 24
+            d.arc(S(x - 12, ey - 19, x + 12, ey - 7), 215, 325, fill=brow, width=bw)
+    d.line(S(cx + 2, ey + 4, cx + 7, ey + 14, cx + 1, ey + 16), fill=deeper(skin, 0.42), width=3 * K, joint='curve')   # nose
+    if look.get('old'):                                  # lines of age by the mouth and under the eyes
+        for sx in (-1, 1):
+            d.arc(S(cx + sx * 17 - 9, ey + 6, cx + sx * 17 + 9, ey + 17), 30, 150, fill=deeper(skin, 0.3), width=K)
+            d.line(S(cx + sx * 14, ey + 14, cx + sx * 19, ey + 25), fill=deeper(skin, 0.3), width=2 * K)
+    my = cy + 25
     beard_full = look['beard'] == 'full'
     mouth_ink = INK if not beard_full else (250, 240, 230)
-    if mood == 'happy':
-        d.chord(S(cx - 15, my - 10, cx + 15, my + 13), 0, 180, fill=(140, 48, 50), outline=mouth_ink, width=3 * K)
-        d.chord(S(cx - 10, my + 4, cx + 10, my + 14), 180, 360, fill=(220, 120, 120))
+    lip = (178, 86, 82) if woman else (140, 74, 66)
+    red, teeth, tongue = (120, 40, 44), (252, 248, 240), (214, 112, 112)
+    if talk:
+        o = 10 if mood in ('shocked', 'angry') else 8
+        d.ellipse(S(cx - 9, my - 3, cx + 9, my + o + 2), fill=red, outline=mouth_ink, width=3 * K)
+        d.chord(S(cx - 6, my + 3, cx + 6, my + o + 2), 0, 180, fill=tongue)
+    elif mood == 'happy':
+        d.chord(S(cx - 17, my - 12, cx + 17, my + 14), 0, 180, fill=red, outline=mouth_ink, width=3 * K)
+        d.rectangle(S(cx - 13, my + 2, cx + 13, my + 5), fill=teeth)
+        d.chord(S(cx - 10, my + 6, cx + 10, my + 16), 180, 360, fill=tongue)
     elif mood == 'shocked':
-        d.ellipse(S(cx - 8, my - 4, cx + 8, my + 14), fill=(140, 48, 50), outline=mouth_ink, width=3 * K)
+        d.ellipse(S(cx - 10, my - 4, cx + 10, my + 17), fill=red, outline=mouth_ink, width=3 * K)
+        d.chord(S(cx - 7, my - 2, cx + 7, my + 6), 180, 360, fill=teeth)
     elif mood == 'angry':
-        d.line(S(cx - 13, my + 7, cx, my + 2, cx + 13, my + 7), fill=mouth_ink, width=4 * K, joint='curve')
+        d.chord(S(cx - 14, my - 1, cx + 14, my + 16), 180, 360, fill=teeth, outline=mouth_ink, width=3 * K)
+        d.line(S(cx - 13, my + 7.5, cx + 13, my + 7.5), fill=mouth_ink, width=2 * K)
+    elif mood == 'worried':
+        d.line(S(cx - 11, my + 8, cx - 5, my + 3, cx + 1, my + 6, cx + 11, my + 3), fill=mouth_ink, width=3 * K, joint='curve')
     else:
-        d.arc(S(cx - 11, my - 4, cx + 11, my + 8), 20, 160, fill=mouth_ink, width=4 * K)
+        d.arc(S(cx - 12, my - 8, cx + 12, my + 7), 25, 155, fill=mouth_ink, width=4 * K)
+        d.arc(S(cx - 6, my + 5, cx + 6, my + 12), 20, 160, fill=lip, width=2 * K)
     if not beard_full and look['beard'] != 'chin':      # cheeks: a soft blush that reads at phone size
         for sx in (-1, 1):
-            x = cx + sx * 28
-            d.ellipse(S(x - 7, my - 9, x + 7, my - 2), fill=lighter((214, 110, 100), 0.25))
+            x = cx + sx * 30
+            d.ellipse(S(x - 8, my - 11, x + 8, my - 2), fill=lighter((214, 104, 92), 0.28))
+            for k in range(3):
+                d.line(S(x - 5 + k * 5, my - 4, x - 2 + k * 5, my - 9), fill=(206, 110, 100), width=K)
     crown_y = cy - r - 12 if hat == 'hood' else cy - r
     pins = {'neck': [cx * K, (cy + r - 2) * K], 'crown': [cx * K, (crown_y + 0.14 * 2 * r) * K]}
     return img, pins
 
 
-# ---------------------------------------------------------------- hats
 def hat_part(look):
     """A hat as its own part. Its base pin sits on the head's crown pin, which is 12 units
     under the top of the head; the head is 88 wide."""
@@ -503,6 +545,12 @@ def hat_part(look):
         for sx in (-1, 1):                               # the veil falls past the ears to the nape
             poly(d, [(cx + sx * 54, hy - 10), (cx + sx * 40, hy - 10), (cx + sx * 42, hy + 60), (cx + sx * 60, hy + 54)],
                  col, 2)
+    elif hat == 'mobcap':                                # a gathered linen day cap with a frilled edge and a ribbon
+        d.chord(S(cx - 54, hy - 62, cx + 54, hy + 34), 180, 360, fill=col, outline=INK, width=outline_w())
+        for i in range(-5, 6):
+            x, yy = cx + i * 11, hy - 8 + abs(i) * 2.2
+            d.ellipse(S(x - 8, yy - 7, x + 8, yy + 7), fill=col, outline=INK, width=2 * K)
+        d.rounded_rectangle(S(cx - 46, hy - 24, cx + 46, hy - 15), 4 * K, fill=look['coat'], outline=INK, width=2 * K)
     elif hat == 'widow-crown':                           # a white widow's cap with a small diamond crown on top
         d.chord(S(cx - 50, hy - 46, cx + 50, hy + 30), 180, 360, fill=WHITE, outline=INK, width=outline_w())
         for sx in (-1, 1):                               # lappets falling behind the ears
@@ -871,6 +919,8 @@ def look_of(key, spec, n):
         'legs_col': hexcol(flat.get('legsColour'), TROUSERS),
         'stockings': hexcol(flat.get('stockings'), WHITE),
         'heel': hexcol(flat.get('heel'), None) if flat.get('heel') else None,
+        'old': flat.get('age') == 'old',
+        'iris': hexcol(flat.get('eyeColour'), None) if flat.get('eyeColour') else None,
     }
 
 
@@ -889,6 +939,8 @@ def build(key, spec, out_dir, n=0):
     index = {'sheet': 'flatcast', 'flat': True, 'parts': {}, 'missing': []}
     for mood in HEADS:
         save(out_dir, f'head_{mood}', head(look, mood), index)
+        save(out_dir, f'head_{mood}_blink', head(look, mood, blink=True), index)
+        save(out_dir, f'head_{mood}_talk', head(look, mood, talk=True), index)
     h = hat_part(look)
     if h:
         save(out_dir, 'hat', h, index)

@@ -63,6 +63,16 @@
     {"url": "https://en.wikipedia.org/wiki/Galley", "says": "late medieval war galleys: length to breadth about 8 to 1, some 25 pairs of oars, lateen sails, a spur at the bow"}
    ]
   },
+  "london-1814": {
+   "says": "St Giles and the Horse Shoe Brewery, London, 1814: poor brick terraces with party walls above the roofline and lived-in cellars on a cobbled cul-de-sac; a tall wooden porter vat bound with iron hoops; a high brick brewery wall. Window pattern and colours are drawing choices.",
+   "house": "terrace", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "masonry", "street": "cobble",
+   "walls": [[176, 112, 88], [158, 104, 86], [188, 140, 104]], "roof": [92, 88, 96], "trim": [236, 228, 208], "stone": [178, 110, 88],
+   "sources": [
+    {"url": "https://en.wikipedia.org/wiki/London_Beer_Flood", "says": "wooden vat 22 ft tall bound with iron hoops of about 700 lb; a brick rear wall 25 ft high; New Street, a cul-de-sac in the St Giles rookery slum, with people living in cellars"},
+    {"url": "https://en.wikipedia.org/wiki/Terraced_houses_in_the_United_Kingdom", "says": "London brick terraces; the 1774 Building Act made party walls stand above the roofline"},
+    {"url": "https://www.ucl.ac.uk/bloomsbury-project/streets/dyott_street.htm", "says": "an 1815 Act calls the houses round Dyott Street for the most part poor and mean and in a very decayed state"}
+   ]
+  },
   "belgium-1815": {
    "says": "Brabant farm, 1815: walled farm buildings of sandstone and red brick; the limewash worn off the brick is a drawing choice.",
    "house": "farm", "boat": "rowing", "ship": "square", "tent": "canvas", "interior": "beams",
