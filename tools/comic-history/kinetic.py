@@ -49,8 +49,8 @@ The picture, 1080x1920 at 30 fps:
     next ones small and grey;
   - the challenge lane (docs/challenge.md), when the brief has "challenge":
     a live HUD top left, "DAY x/N" over the running count ("challenge.per" times
-    the day, in "challenge.unit"), counting up to each beat's "day" and back to
-    day 1 in the closing pull back; "calendar" crosses the days off a grid of N
+    the day, in "challenge.unit"), counting up to each beat's "day" and staying
+    there to the end (no loop back to day 1); "calendar" crosses the days off a grid of N
     with red X marks up to its "day" ({"do": "calendar", "day": 30, "at": 0.3,
     "until": 2.4}), milestone days outlined in gold; "curve" draws a line chart
     that grows point by point ({"do": "curve", "points": [[3500, 100, "100%"],
@@ -408,9 +408,6 @@ class Film:
             if t < a:
                 break
             val = d0 + (d1 - d0) * ease((t - a) / (b - a))
-        if self.pull and t > self.pull[0] + 0.3:      # the loop: back to day one
-            u = ease((t - self.pull[0] - 0.3) / 0.9)
-            val = val + (1 - val) * u
         return max(1, int(round(val)))
 
     def fold_plan(self):

@@ -64,8 +64,8 @@ Khuôn dựng (cấu trúc, cách mở, cách kết, nhịp lịch, tỉ lệ c�
 
 | `habit.format` | Mở | Giữa | Kết | HUD / chữ / cắt |
 |---|---|---|---|---|
-| `rewind` | bên trong ngày 100 + câu hỏi, shot 2 tua về ngày 1 | đếm ngày lên, 4–6 tờ lịch | chia đôi gần cuối, shot cuối quay lại cảnh shot 1 bằng câu hỏi | hộp / giữa / chớp trắng |
-| `versus` | chia đôi ngày 1 và ngày 100, hỏi đâu là ngày 100 | từng cặp ngày 1 / ngày 100 (phố, chân, cơ quan), 0–2 tờ lịch | chia đôi trả lời, không hỏi | dải trên / trái / lia ngang |
+| `rewind` | bên trong ngày 100 + câu hỏi, shot 2 tua về ngày 1 | đếm ngày lên, 4–6 tờ lịch | chia đôi gần cuối, shot cuối là hình mới (không quay về shot 1) | hộp / giữa / chớp trắng |
+| `versus` | chia đôi ngày 1 và ngày 100, hỏi đâu là ngày 100 | từng cặp ngày 1 / ngày 100 (phố, chân, cơ quan), 0–2 tờ lịch | chia đôi trả lời gần cuối, câu chốt trên hình mới | dải trên / trái / lia ngang |
 | `checkpoints` | người đi ngày 1 hỏi "đến ngày 100 thì sao?" | mỗi tờ lịch là một trạm, ngay sau là cận cảnh 3D ở mốc đó | chia đôi gần cuối, câu chốt | vòng tròn / băng màu / nhiễu glitch |
 | `inside-out` | lặn thẳng vào cơ quan ngày 1 | 45–70% shot ở bên trong, tối đa 5 cảnh trong liền nhau | bay ra khỏi ngực ra phố ngày 100 (`cam: emerge`) | dải trên / giữa / mở tròn |
 | `myth` | nêu lời đồn thành câu hỏi ("10 MIN / DOES NOTHING?") | biểu đồ bằng chứng ở giữa video | phán quyết, tone `reward` | vòng tròn / trái / chớp trắng |
@@ -85,7 +85,7 @@ node tools/variety-check.mjs --pick
 ```
 
 rồi ghi `"sound"` và `"format"` vào `habit`, viết shot list theo bảng trên. QA (`checkLook`, `checkHabit`,
-`checkArc`) đọc khuôn: chỉ `rewind` bắt shot cuối quay lại shot 1 bằng câu hỏi; `versus` cho ngày 1 và ngày 100
+`checkArc`) đọc khuôn: không khuôn nào quay về shot 1 ở cuối; `versus` cho ngày 1 và ngày 100
 xen nhau và lộ cơ thể ngày 100 sớm; `inside-out` cho ở trong người 5 cảnh liền.
 
 ## Brief
@@ -269,13 +269,13 @@ cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuy
 5. **Màu kể chuyện:** ngày 1 xám lạnh và hơi tối, đổi dần sang vàng ấm, sáng hơn ở ngày 100 theo số ngày của shot (tự động), nên khung đầu mở bằng kết quả cũng sáng.
 6. **Âm thanh nhịp tim theo ngày:** tiếng tim khớp nhạc 140 BPM: ngày 1 nhanh và yếu (mỗi phách), ngày 100
    chậm và mạnh (mỗi 2 phách), to hơn ở cảnh tim. Nghe được thay đổi kể cả khi không đọc chữ.
-7. **Kết nối vòng:** shot cuối là đúng cảnh và góc máy của shot 1 (tim ngày 100, orbit ngược chiều để khung cuối
-   trùng khung đầu) với câu hỏi kéo bình luận viết riêng cho video (chỉ khuôn `rewind`; "WHICH ... / IS YOURS?" đã dùng quá nhiều, bị chặn); nhạc dừng gắt để lặp liền.
+7. **Không kết vòng** (chủ repo 23/12: "Bỏ đoạn kết lặp"): shot cuối không lặp lại cảnh, cơ quan và ngày của shot 1; kết bằng
+   một hình mới (`tools/brief-gate.mjs` chặn).
 8. **Gợi ý nâng cấp:** mỗi lần gửi duyệt kèm 3–5 gợi ý chưa dùng (docs/retention-rules.md).
 
 QA mục `look` kiểm tra tự động (`checkCamera` trong tools/retention-rules.mjs): kiểu camera hợp lệ, `dive`
 ngay trước cận cảnh 3D đầu tiên sau đoạn tua, ≥4 kiểu, không 3 shot liền cùng kiểu (trừ khi có lịch ngày xen giữa),
-ít nhất một orbit; shot cuối cùng cảnh và set với shot 1, chữ cuối có "?". Mở bằng kết quả chỉ hợp lệ khi shot 2
+ít nhất một orbit. Mở bằng kết quả chỉ hợp lệ khi shot 2
 có `"rewind": true`.
 
 ### Cách chạy

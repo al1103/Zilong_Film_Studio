@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { linesOf, loadCorpus, normalize, templateProblems } from '../tools/sameness.mjs';
-import { sourceProblems, storyProblems } from '../tools/brief-gate.mjs';
+import { loopProblems, sourceProblems, storyProblems } from '../tools/brief-gate.mjs';
 import { checkVariety } from '../tools/variety-check.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -60,4 +60,13 @@ test('counters land within a second, whatever the brief asks', () => {
   const run = spawnSync('python3', ['-c', 'import sys; sys.path.insert(0, "tools/comic-history"); import render as r; print(r.counter_progress(0.9), r.counter_progress(0.9, 3.0), r.counter_progress(0.2))'], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   assert.equal(run.stdout.trim(), '1.0 1.0 0.0');
+});
+
+test('a 100-day video may not end on the picture it opened with, in any format', () => {
+  const old = read('examples/comic-history/jogging-100-days.json');
+  assert.match(loopProblems(old)[0], /quay về cảnh đầu \(body3d lung ngày 100\)/);
+  assert.match(storyProblems({ ...old, name: 'new-video' }).join('\n'), /quay về cảnh đầu/);
+  assert.deepEqual(loopProblems(read('examples/story-drafts/stairs-one-sentence-100-days.json')), []);
+  const formats = read('shotcraft/habit-formats.json').formats;
+  for (const [name, f] of Object.entries(formats)) assert.ok(!/loop|split-answer/.test(f.ending) && f.split !== 'first-last', name);
 });

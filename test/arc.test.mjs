@@ -13,7 +13,7 @@ test('the story arc is required for habit and challenge Shorts only', () => {
   assert.equal(rulesFor('history').arc.required, false);
 });
 
-test('the body-change brief has a struggle, a late turn and an ending that loops', () => {
+test('the body-change brief has a struggle, a late turn and needs no loop back', () => {
   assert.deepEqual(checkArc(body), []);
 });
 
@@ -21,7 +21,6 @@ test('the first 11-minute walk brief counts right but tells no story', () => {
   const issues = checkArc(read('brisk-walk-11-min-100-days')).join(' ');
   assert.match(issues, /Struggle: the last hard moment/);
   assert.match(issues, /Turn: .* move it to 50%–88%/);
-  assert.match(issues, /Ending: the last shot should loop back/);
   assert.match(issues, /4 body views in a row from shot 11/);
 });
 
@@ -36,7 +35,7 @@ test('inside views with no walker moment before them are caught', () => {
 
 test('QA fails the arc area when one piece is missing', () => {
   const b = structuredClone(body);
-  b.habit.shots[b.habit.shots.length - 1].text = 'NEW YOU.';
+  b.habit.shots.forEach((s) => { if (s.tone === 'pain') s.tone = 'neutral'; });   // no struggle left
   const m = { duration: 21, hasAudio: true, loudnessLufs: -14, avgLuma: 90, width: 1080, height: 1920 };
   const good = scoreMeasurements(m, body, { genre: 'habit', style: 'habit' });
   const bad = scoreMeasurements(m, b, { genre: 'habit', style: 'habit' });

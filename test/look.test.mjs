@@ -64,13 +64,13 @@ test('a curious opening and 3D close-ups that read at once', () => {
   assert.match(issues, /The vessel is not shown both early/);
 });
 
-test('an opening on the result needs the rewind, and the end loops back to it', () => {
+test('an opening on the result needs the rewind, and the end need not loop back to it', () => {
   const b = structuredClone(body);
   b.habit.shots[1].rewind = false;
   b.habit.shots.pop();
   const issues = checkLook(b).join(' ');
   assert.match(issues, /Shot 1 shows the changed inside too early/);
-  assert.match(issues, /Loop: end on the same scene as shot 1/);
+  assert.doesNotMatch(issues, /Loop:/);
 });
 
 test('3D camera: a dive into the first close-up, mixed moves, an orbit', () => {

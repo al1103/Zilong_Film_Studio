@@ -19,7 +19,19 @@ import { templateProblems } from './sameness.mjs';
 export function storyProblems(brief, rules = loadRetentionRules()) {
   // A habit Short's struggle, turn and loop (checkArc) used to be scored only on the finished mp4.
   return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : []), ...settingProblems(brief),
-    ...templateProblems(brief, rules), ...sourceProblems(brief)];
+    ...templateProblems(brief, rules), ...sourceProblems(brief), ...loopProblems(brief)];
+}
+
+// A 100-day video does not end where it began (owner 23/12: "Bỏ đoạn kết lặp"): the last shot shows something
+// the first one did not.
+export function loopProblems(brief) {
+  const shots = brief.habit?.shots || [];
+  if (shots.length < 3) return [];
+  // the same picture = the same scene, organ and day (a shot without "day" stays on the day before it)
+  let day = 1;
+  const keys = shots.map((s) => { day = Number(s.day ?? day); return [s.scene || 'street', s.set, `ngày ${day}`].filter(Boolean).join(' '); });
+  if (keys[0] !== keys.at(-1)) return [];
+  return [`Đoạn kết quay về cảnh đầu (${keys[0]}): kết bằng một cảnh khác, có điều mới.`];
 }
 
 // A viewer (and a YouTube reviewer) must be able to check a factual video: its description names where the facts
