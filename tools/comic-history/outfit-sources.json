@@ -1,264 +1,156 @@
 {
- "_note": "The web pages each OUTFITS preset in flatcast.py was checked against (owner, Dec 18: 'mỗi lần vẽ về lịch sử thì phải tìm hiểu thông tin trên mạng trước khi vẽ'). 'era' says when the outfit fits; use it only for a story in that era, or set the keys yourself in the brief with puppet.flat.sources. Colours not named here follow the side's map colour on purpose (one fixed colour per side).",
- "baroque-noble": {
-  "era": "about 1650-1715, French and European courts",
-  "sources": [
-   {
-    "url": "https://fashionhistory.fitnyc.edu/1701-hyacinthe-rigaud-louis-xiv/",
-    "says": "full-bottomed periwig; lace cravat tied at the throat; red-heeled square-toed shoes; a hat usually carried under the arm"
-   }
-  ]
- },
- "baroque-soldier": {
-  "era": "about 1600-1680: Thirty Years' War, English Civil War",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Buff_coat",
-    "says": "leather buff coat, tan or buff, worn by cavalry and officers about 1600 to the 1680s, used extensively in the Thirty Years' War and the English Civil War"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Ruff_(clothing)",
-    "says": "the ruff went out of fashion by the mid-17th century (Philip IV banned it in 1621); falling collars followed"
-   }
-  ]
- },
- "tricorne-soldier": {
-  "era": "about 1690-1795: 18th-century armies and the American Revolution",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Tricorne",
-    "says": "popular in Europe through the 18th century in military and naval uniforms and common civilian dress; declined at the century's end"
-   },
-   {
-    "url": "https://www.si.edu/object/george-washingtons-uniform:nmah_434863",
-    "says": "Continental Army blue and buff; waistcoat and knee breeches"
-   }
-  ]
- },
- "napoleonic": {
-  "era": "1806-1815 line infantry (the shako replaced the bicorne from 1800 on)",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Shako",
-    "says": "French line infantry shako adopted February 1806, replacing the light bicorne; British stovepipe shako from about 1799, Belgic shako from 1812"
-   }
-  ]
- },
- "kepi-soldier": {
-  "era": "about 1840-1914: French army, American Civil War (Union blue, Confederate grey or butternut)",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Kepi",
-    "says": "from the 1830s casquette d'Afrique; standard French headdress by 1900, red crowns and dark blue bands for infantry; Union McClellan cap, Confederate kepi usually grey or butternut"
-   }
-  ]
- },
- "ww1": {
-  "era": "1915-1918, British Empire and (from late 1917) US troops",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Brodie_helmet",
-    "says": "introduced September 1915; shallow circular crown with a wide brim (soup-bowl); later finished in matte khaki"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Puttee",
-    "says": "puttees worn by most armies during or shortly before World War I; British khaki service uniform 1902-1938"
-   }
-  ]
- },
- "clerk-1814": {
-  "era": "about 1800-1820, Britain: a clerk or tradesman",
-  "sources": [
-   {
-    "url": "https://fashionhistory.fitnyc.edu/1810-1819/",
-    "says": "men wore tailcoats, waistcoats cut straight across, high shirt collars with tied cravats; pantaloons by day tucked into boots"
-   },
-   {
-    "url": "https://janeaustensworld.com/2013/06/21/regency-fashion-mens-breeches-pantaloons-and-trousers/",
-    "says": "tradesmen wore breeches of leather or coarse cloth; trousers were worn by working men"
-   }
-  ]
- },
- "woman-1814": {
-  "era": "about 1800-1820, Britain: a working or married woman at home",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Mobcap",
-    "says": "gathered linen cap with a frilled brim and often a ribbon band, worn indoors mainly by married women in the 18th and early 19th centuries"
-   },
-   {
-    "url": "https://fashionhistory.fitnyc.edu/1810-1819/",
-    "says": "high-waisted gowns dominant"
-   },
-   {
-    "url": "https://agreeabletyrant.dar.org/gallery/1800-1810/work-dress/",
-    "says": "working women wore kerchiefs at the neck and aprons; caps kept hair clean"
-   }
-  ]
- },
- "roman": {
-  "era": "late Republic, 1st century BC (Caesar's legions)",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Roman_military_personal_equipment",
-    "says": "mail (lorica hamata) standard for heavy infantry from the Republic on; segmented armour only from about 9 BC; Montefortino then Coolus helmets; caligae; wool tunics; sagum cloak fastened with a fibula"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Coolus_helmet",
-    "says": "popular in the 1st century BC, with a crest knob"
-   }
-  ]
- },
- "medieval": {
-  "era": "late 9th to mid 13th century (Normans at Hastings, early crusades)",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Nasal_helmet",
-    "says": "appeared throughout Western Europe late in the 9th century, used to at least c. 1250; early ones conical; worn over a mail coif; linked to William the Conqueror at Hastings"
-   }
-  ]
- },
- "viking": {
-  "era": "Viking Age, about 790-1066",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Horned_helmet",
-    "says": "Vikings probably did not wear horned helmets; the link is a modern association from the 1800s; surviving helmets have no horns"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Nasal_helmet",
-    "says": "conical nasal helmets from the late 9th century"
-   }
-  ]
- },
- "king": {
-  "era": "a generic crowned ruler for ceremonies, any century; prefer a figure or a sourced look for a named king",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Ermine_(tincture)",
-    "says": "ermine linings of coronation cloaks, usually reserved for royalty and high-ranking peers"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Mantle_(royal_garment)",
-    "says": "mantles worn by emperors, kings and queens as a symbol of authority, fur-lined"
-   }
-  ]
- },
- "queen": {
-  "era": "a generic crowned queen for ceremonies; prefer a figure or a sourced look for a named queen",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Ermine_(tincture)",
-    "says": "ermine linings of coronation cloaks, usually reserved for royalty"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Mantle_(royal_garment)",
-    "says": "mantles worn by kings and queens"
-   }
-  ]
- },
- "lady-1800s": {
-  "era": "1850s-1860s",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/1850s_in_Western_fashion",
-    "says": "skirts widened over petticoats and hoops, the steel cage crinoline from 1856; hair parted in the middle with a bun or low chignon at the back"
-   }
-  ]
- },
- "civilian-1800s": {
-  "era": "1850s-1860s",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/1850s_in_Western_fashion",
-    "says": "fitted frock coats over lapelled waistcoats; neckties tied in a bow; full-length trousers; tall top hats growing toward the stovepipe; beards and sideburns very popular from the 1850s"
-   }
-  ]
- },
- "gentleman-1900s": {
-  "era": "1900s",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/1900s_in_Western_fashion",
-    "says": "sack or lounge suit with matching waistcoat; stiff bowler hats with lounge suits; moustaches often curled; very tall stiff collars; white bow ties for evening"
-   }
-  ]
- },
- "tudor": {
-  "era": "about 1509-1550, Henry VIII's court (no ruff: ruffs are mostly Elizabethan)",
-  "sources": [
-   {
-    "url": "https://rct.uk/collection/404438/henry-viii-1491-1547",
-    "says": "black bonnet with jewels and a white ostrich feather; doublet and jerkin; fur-lined gown; padded wide shoulders"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Ruff_(clothing)",
-    "says": "ruffs from the mid-16th century, only modest ones in the 1530s, large in the Elizabethan era"
-   }
-  ]
- },
- "ottoman": {
-  "era": "Ottoman janissaries, 15th-18th century (Constantinople 1453, Vienna 1683)",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Janissary",
-    "says": "janissaries wore special hats called börk, with a holder for a spoon at the front; in training forbidden to wear beards, only a moustache, at least until the 18th century; corps colours blue, red and green"
-   }
-  ]
- },
- "sailor": {
-  "era": "from 1857 (Royal Navy working rig) into the 20th century",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Sailor_suit",
-    "says": "flap collar, the most recognizable item; bell-bottomed trousers that roll up for scrubbing decks; first introduced in 1857"
-   }
-  ]
- },
- "arctic": {
-  "era": "Arctic peoples and travellers, any period",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Parka",
-    "says": "a hooded coat often lined with fur, a staple of Inuit clothing, made from caribou or seal skin, reaching the thighs or knees"
-   }
-  ]
- },
- "hessian-grenadier": {
-  "era": "1776-1783: Hessian troops in the American Revolution (Rall's grenadiers and fusiliers at Trenton)",
-  "sources": [
-   {
-    "url": "https://www.amrevmuseum.org/hessians-and-the-10-crucial-days-discovery-cart",
-    "says": "Hessian soldiers typically wore blue coats decorated with lace and colourful trim; brass-plated caps made in Hesse-Cassel in the 1770s were used by Colonel Johann Rall's Grenadier Regiment"
-   },
-   {
-    "url": "https://si.edu/object/hessian-miter-cap%3Anmah_433169",
-    "says": "mitre cap, Hessian fusilier, Battle of Trenton: cloth body with brass fittings and a cap plate (Fusilier Regiment von Knyphausen)"
-   },
-   {
-    "url": "https://www.battlefields.org/learn/articles/hessians-auxiliaries",
-    "says": "unlike the red-coated British, Hessians typically wore coats of blue or green; grenadiers wore tall gold mitre caps"
-   }
-  ]
- },
- "townsfolk-1518": {
-  "era": "about 1500-1525, German-speaking towns (Strasbourg, Nuremberg)",
-  "sources": [
-   {
-    "url": "https://fashionhistory.fitnyc.edu/1510-1519/",
-    "says": "German men 1510-1519: white linen shirts, doublets with wide square necklines and full sleeves, hose, a black bonnet with a wide brim over bobbed hair, round or splayed-toe shoes"
-   }
-  ]
- },
- "townswoman-1518": {
-  "era": "about 1500-1525, German-speaking towns (Strasbourg, Nuremberg)",
-  "sources": [
-   {
-    "url": "https://fashionhistory.fitnyc.edu/1510-1519/",
-    "says": "German women 1510-1519: gowns with narrow sleeves and deep bodices over an embroidered chemise; hair covered by a fine linen veil (Steuchlein) tied at the nape over a padded support cap (Wulsthaube)"
-   }
-  ]
- },
+  "_note": "The web pages each OUTFITS preset in flatcast.py was checked against (owner, Dec 18: 'mỗi lần vẽ về lịch sử thì phải tìm hiểu thông tin trên mạng trước khi vẽ'). 'era' says when the outfit fits; use it only for a story in that era, or set the keys yourself in the brief with puppet.flat.sources. Colours not named here follow the side's map colour on purpose (one fixed colour per side).",
+  "baroque-noble": {
+    "era": "about 1650-1715, French and European courts",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1701-hyacinthe-rigaud-louis-xiv/", "says": "full-bottomed periwig; lace cravat tied at the throat; red-heeled square-toed shoes; a hat usually carried under the arm"}
+    ]
+  },
+  "baroque-soldier": {
+    "era": "about 1600-1680: Thirty Years' War, English Civil War",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Buff_coat", "says": "leather buff coat, tan or buff, worn by cavalry and officers about 1600 to the 1680s, used extensively in the Thirty Years' War and the English Civil War"},
+      {"url": "https://en.wikipedia.org/wiki/Ruff_(clothing)", "says": "the ruff went out of fashion by the mid-17th century (Philip IV banned it in 1621); falling collars followed"}
+    ]
+  },
+  "tricorne-soldier": {
+    "era": "about 1690-1795: 18th-century armies and the American Revolution",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Tricorne", "says": "popular in Europe through the 18th century in military and naval uniforms and common civilian dress; declined at the century's end"},
+      {"url": "https://www.si.edu/object/george-washingtons-uniform:nmah_434863", "says": "Continental Army blue and buff; waistcoat and knee breeches"}
+    ]
+  },
+  "napoleonic": {
+    "era": "1806-1815 line infantry (the shako replaced the bicorne from 1800 on)",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Shako", "says": "French line infantry shako adopted February 1806, replacing the light bicorne; British stovepipe shako from about 1799, Belgic shako from 1812"}
+    ]
+  },
+  "kepi-soldier": {
+    "era": "about 1840-1914: French army, American Civil War (Union blue, Confederate grey or butternut)",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Kepi", "says": "from the 1830s casquette d'Afrique; standard French headdress by 1900, red crowns and dark blue bands for infantry; Union McClellan cap, Confederate kepi usually grey or butternut"}
+    ]
+  },
+  "ww1": {
+    "era": "1915-1918, British Empire and (from late 1917) US troops",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Brodie_helmet", "says": "introduced September 1915; shallow circular crown with a wide brim (soup-bowl); later finished in matte khaki"},
+      {"url": "https://en.wikipedia.org/wiki/Puttee", "says": "puttees worn by most armies during or shortly before World War I; British khaki service uniform 1902-1938"}
+    ]
+  },
+  "clerk-1814": {
+    "era": "about 1800-1820, Britain: a clerk or tradesman",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1810-1819/", "says": "men wore tailcoats, waistcoats cut straight across, high shirt collars with tied cravats; pantaloons by day tucked into boots"},
+      {"url": "https://janeaustensworld.com/2013/06/21/regency-fashion-mens-breeches-pantaloons-and-trousers/", "says": "tradesmen wore breeches of leather or coarse cloth; trousers were worn by working men"}
+    ]
+  },
+  "woman-1814": {
+    "era": "about 1800-1820, Britain: a working or married woman at home",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Mobcap", "says": "gathered linen cap with a frilled brim and often a ribbon band, worn indoors mainly by married women in the 18th and early 19th centuries"},
+      {"url": "https://fashionhistory.fitnyc.edu/1810-1819/", "says": "high-waisted gowns dominant"},
+      {"url": "https://agreeabletyrant.dar.org/gallery/1800-1810/work-dress/", "says": "working women wore kerchiefs at the neck and aprons; caps kept hair clean"}
+    ]
+  },
+  "roman": {
+    "era": "late Republic, 1st century BC (Caesar's legions)",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Roman_military_personal_equipment", "says": "mail (lorica hamata) standard for heavy infantry from the Republic on; segmented armour only from about 9 BC; Montefortino then Coolus helmets; caligae; wool tunics; sagum cloak fastened with a fibula"},
+      {"url": "https://en.wikipedia.org/wiki/Coolus_helmet", "says": "popular in the 1st century BC, with a crest knob"}
+    ]
+  },
+  "medieval": {
+    "era": "late 9th to mid 13th century (Normans at Hastings, early crusades)",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Nasal_helmet", "says": "appeared throughout Western Europe late in the 9th century, used to at least c. 1250; early ones conical; worn over a mail coif; linked to William the Conqueror at Hastings"}
+    ]
+  },
+  "viking": {
+    "era": "Viking Age, about 790-1066",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Horned_helmet", "says": "Vikings probably did not wear horned helmets; the link is a modern association from the 1800s; surviving helmets have no horns"},
+      {"url": "https://en.wikipedia.org/wiki/Nasal_helmet", "says": "conical nasal helmets from the late 9th century"}
+    ]
+  },
+  "king": {
+    "era": "a generic crowned ruler for ceremonies, any century; prefer a figure or a sourced look for a named king",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Ermine_(tincture)", "says": "ermine linings of coronation cloaks, usually reserved for royalty and high-ranking peers"},
+      {"url": "https://en.wikipedia.org/wiki/Mantle_(royal_garment)", "says": "mantles worn by emperors, kings and queens as a symbol of authority, fur-lined"}
+    ]
+  },
+  "queen": {
+    "era": "a generic crowned queen for ceremonies; prefer a figure or a sourced look for a named queen",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Ermine_(tincture)", "says": "ermine linings of coronation cloaks, usually reserved for royalty"},
+      {"url": "https://en.wikipedia.org/wiki/Mantle_(royal_garment)", "says": "mantles worn by kings and queens"}
+    ]
+  },
+  "lady-1800s": {
+    "era": "1850s-1860s",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/1850s_in_Western_fashion", "says": "skirts widened over petticoats and hoops, the steel cage crinoline from 1856; hair parted in the middle with a bun or low chignon at the back"}
+    ]
+  },
+  "civilian-1800s": {
+    "era": "1850s-1860s",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/1850s_in_Western_fashion", "says": "fitted frock coats over lapelled waistcoats; neckties tied in a bow; full-length trousers; tall top hats growing toward the stovepipe; beards and sideburns very popular from the 1850s"}
+    ]
+  },
+  "gentleman-1900s": {
+    "era": "1900s",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/1900s_in_Western_fashion", "says": "sack or lounge suit with matching waistcoat; stiff bowler hats with lounge suits; moustaches often curled; very tall stiff collars; white bow ties for evening"}
+    ]
+  },
+  "tudor": {
+    "era": "about 1509-1550, Henry VIII's court (no ruff: ruffs are mostly Elizabethan)",
+    "sources": [
+      {"url": "https://rct.uk/collection/404438/henry-viii-1491-1547", "says": "black bonnet with jewels and a white ostrich feather; doublet and jerkin; fur-lined gown; padded wide shoulders"},
+      {"url": "https://en.wikipedia.org/wiki/Ruff_(clothing)", "says": "ruffs from the mid-16th century, only modest ones in the 1530s, large in the Elizabethan era"}
+    ]
+  },
+  "ottoman": {
+    "era": "Ottoman janissaries, 15th-18th century (Constantinople 1453, Vienna 1683)",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Janissary", "says": "janissaries wore special hats called börk, with a holder for a spoon at the front; in training forbidden to wear beards, only a moustache, at least until the 18th century; corps colours blue, red and green"}
+    ]
+  },
+  "sailor": {
+    "era": "from 1857 (Royal Navy working rig) into the 20th century",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Sailor_suit", "says": "flap collar, the most recognizable item; bell-bottomed trousers that roll up for scrubbing decks; first introduced in 1857"}
+    ]
+  },
+  "arctic": {
+    "era": "Arctic peoples and travellers, any period",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Parka", "says": "a hooded coat often lined with fur, a staple of Inuit clothing, made from caribou or seal skin, reaching the thighs or knees"}
+    ]
+  },
+  "hessian-grenadier": {
+    "era": "1776-1783: Hessian troops in the American Revolution (Rall's grenadiers and fusiliers at Trenton)",
+    "sources": [
+      {"url": "https://www.amrevmuseum.org/hessians-and-the-10-crucial-days-discovery-cart", "says": "Hessian soldiers typically wore blue coats decorated with lace and colourful trim; brass-plated caps made in Hesse-Cassel in the 1770s were used by Colonel Johann Rall's Grenadier Regiment"},
+      {"url": "https://si.edu/object/hessian-miter-cap%3Anmah_433169", "says": "mitre cap, Hessian fusilier, Battle of Trenton: cloth body with brass fittings and a cap plate (Fusilier Regiment von Knyphausen)"},
+      {"url": "https://www.battlefields.org/learn/articles/hessians-auxiliaries", "says": "unlike the red-coated British, Hessians typically wore coats of blue or green; grenadiers wore tall gold mitre caps"}
+    ]
+  },
+  "townsfolk-1518": {
+    "era": "about 1500-1525, German-speaking towns (Strasbourg, Nuremberg)",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1510-1519/", "says": "German men 1510-1519: white linen shirts, doublets with wide square necklines and full sleeves, hose, a black bonnet with a wide brim over bobbed hair, round or splayed-toe shoes"}
+    ]
+  },
+  "townswoman-1518": {
+    "era": "about 1500-1525, German-speaking towns (Strasbourg, Nuremberg)",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1510-1519/", "says": "German women 1510-1519: gowns with narrow sleeves and deep bodices over an embroidered chemise; hair covered by a fine linen veil (Steuchlein) tied at the nape over a padded support cap (Wulsthaube)"}
+    ]
+  },
  "gaul": {
   "era": "Gaul, 1st century BC, a man of rank",
   "sources": [
@@ -298,52 +190,31 @@
    }
   ]
  },
- "monk-benedictine": {
-  "era": "about 600-1540: Benedictine monks, England and western Europe",
-  "sources": [
-   {
-    "url": "https://www.chilworthbenedictines.com/the-design-of-a-benedictine-monk-s-habit-explained",
-    "says": "black tunic with a belt, a hooded scapular resting on the shoulders over it, a cowl for choir"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Tonsure",
-    "says": "the Latin Church's Roman tonsure shaved the top of the head so the hair grew in a crown"
-   }
-  ]
- },
- "townsman-1666": {
-  "era": "about 1600-1700: English townsmen",
-  "sources": [
-   {
-    "url": "https://fashionhistory.fitnyc.edu/1660-1669/",
-    "says": "short doublets, long loose coats, full breeches to the knee, collars over the shoulders, longer hair"
-   },
-   {
-    "url": "https://www.historic-uk.com/CultureUK/Tudor-Stuart-Fashion/",
-    "says": "short unstiffened jacket, loose wide breeches, dark colours generally worn"
-   }
-  ]
- },
- "townswoman-1666": {
-  "era": "about 1600-1700: English townswomen",
-  "sources": [
-   {
-    "url": "https://www.historic-uk.com/CultureUK/Tudor-Stuart-Fashion/",
-    "says": "ordinary women wore a close lace-trimmed cap"
-   },
-   {
-    "url": "https://en.wikipedia.org/wiki/Coiffe",
-    "says": "plain white linen coifs tied under the chin, worn by all classes in England into the early seventeenth century"
-   }
-  ]
- },
- "roman-civilian": {
-  "era": "Roman Republic and Empire: citizens, priests, senators",
-  "sources": [
-   {
-    "url": "https://en.wikipedia.org/wiki/Toga",
-    "says": "a white wool toga worn over a tunic by adult male citizens; the bordered praetexta was the normal dress of most priests"
-   }
-  ]
- }
+  "monk-benedictine": {
+    "era": "about 600-1540: Benedictine monks, England and western Europe",
+    "sources": [
+      {"url": "https://www.chilworthbenedictines.com/the-design-of-a-benedictine-monk-s-habit-explained", "says": "black tunic with a belt, a hooded scapular resting on the shoulders over it, a cowl for choir"},
+      {"url": "https://en.wikipedia.org/wiki/Tonsure", "says": "the Latin Church's Roman tonsure shaved the top of the head so the hair grew in a crown"}
+    ]
+  },
+  "townsman-1666": {
+    "era": "about 1600-1700: English townsmen",
+    "sources": [
+      {"url": "https://fashionhistory.fitnyc.edu/1660-1669/", "says": "short doublets, long loose coats, full breeches to the knee, collars over the shoulders, longer hair"},
+      {"url": "https://www.historic-uk.com/CultureUK/Tudor-Stuart-Fashion/", "says": "short unstiffened jacket, loose wide breeches, dark colours generally worn"}
+    ]
+  },
+  "townswoman-1666": {
+    "era": "about 1600-1700: English townswomen",
+    "sources": [
+      {"url": "https://www.historic-uk.com/CultureUK/Tudor-Stuart-Fashion/", "says": "ordinary women wore a close lace-trimmed cap"},
+      {"url": "https://en.wikipedia.org/wiki/Coiffe", "says": "plain white linen coifs tied under the chin, worn by all classes in England into the early seventeenth century"}
+    ]
+  },
+  "roman-civilian": {
+    "era": "Roman Republic and Empire: citizens, priests, senators",
+    "sources": [
+      {"url": "https://en.wikipedia.org/wiki/Toga", "says": "a white wool toga worn over a tunic by adult male citizens; the bordered praetexta was the normal dress of most priests"}
+    ]
+  }
 }
