@@ -24,7 +24,7 @@ không dùng để giao.
 |---|---|---|---|---|
 | 1 | Mở sổ studio, chia việc A0–A10 | `node tools/studio.mjs intake <thư mục> --genre G`, rồi `next` | có `studio.json`; mỗi cổng ghi bằng `gate` | BẠN |
 | 2 | Tra cứu trên mạng, ghi nguồn | viết `<tên>.facts.md` cạnh brief | mọi số, tên, sự kiện có nguồn | MÁY chỉ kiểm có file; đúng sai là BẠN |
-| 3 | Viết brief | viết tay, `node tools/title-to-brief.mjs "<tiêu đề>"`, hoặc `node tools/write-drawn.mjs` (`docs/deepseek.md`) | có `shape`, `spine`, `link`, `ask`; `publish.description` có "Sources:" | MÁY (bước 4) |
+| 3 | Viết brief | viết tay, `node tools/title-to-brief.mjs "<tiêu đề>"`, hoặc `node tools/write-drawn.mjs` (`docs/deepseek.md`) | có `shape`, `spine`, `link`, `ask`; `publish.description` có "Sources:". Viết tay thì viết **hai bản từ hai góc kể**, rồi `node tools/review-script.mjs --duel a.json b.json` chọn (không có key thì nhờ một agent khác chỉ đọc lời) | MÁY (bước 4); chọn bản: hai tool tự làm, viết tay là BẠN |
 | 4 | Cổng cốt truyện | `node tools/brief-gate.mjs <brief>` (100 ngày thêm `node tools/variety-check.mjs <brief>`) | thoát 0 | MÁY |
 | 5 | Người lạ đọc 12 giây đầu | `node tools/review-script.mjs <brief> --fix <out>` | thoát 0 | BẠN: `make-comic.sh` chạy hộ nhưng vẫn dựng khi còn góp ý hoặc thiếu key |
 | 6 | Đủ ảnh và nhân vật | cắt giấy: `python3 tools/collage/build.py assets <brief>` | thiếu ảnh thì đưa prompt cho chủ repo và chờ | MÁY dừng khi thiếu ảnh hoặc nguồn trang phục |

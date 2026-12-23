@@ -700,6 +700,8 @@ export function checkHold(script, allRules = loadRetentionRules(), { units = sto
   const closing = [...ideas(lastSentence(units[last].text))];
   if (closing.length >= 2 && share(closing, ideas(units[0].text)) >= (hold.endingEcho ?? 0.75)) issues.push(`Câu cuối chỉ đọc lại câu mở ("${lastSentence(units[last].text)}"): kết bằng một chi tiết mới, có thật.`);
 
+  issues.push(...checkTalk(script, hold.talk, { units, vi, film, genre: genreOf(script) }));
+
   // 5. A new comic history Short opens on people in a place, not on a map.
   const comic = script.comic;
   if (comic?.panels?.length && genreOf(script) === 'history' && !['kinetic', '3d'].includes(comic.look) && script.format !== 'long') {
@@ -707,6 +709,19 @@ export function checkHold(script, allRules = loadRetentionRules(), { units = sto
     const kind = (id) => { const p = byId[id] || comic.panels[0]; return (p.copyOf ? byId[p.copyOf]?.kind : p.kind) || 'atlas'; };
     if (kind(script.beats[0].camera?.panel) !== 'scene') issues.push('Khung 0 là bản đồ: mở bằng cảnh có người đang gặp chuyện (panel "scene"), bản đồ để sau.');
   }
+  return issues;
+}
+
+// At least two turns, and beats that do not all start on "So" or "But"
+// (docs/references/hoc-kenh-lon.md: counts from one-minute stories of three big channels, and a blind test of our own).
+export function checkTalk(script, talk, { units = storyUnits(script), vi = false, film = false, genre = genreOf(script) } = {}) {
+  if (!talk || film || !['history', 'story'].includes(genre) || !script?.beats?.length || (talk.before || []).includes(script.name)) return [];
+  const issues = [];
+  const joined = units.slice(1).filter((u) => /^["'“‘]?(so|but|and so)\b/i.test(plainText(u.text)));
+  if (!vi && units.length > 3 && joined.length / (units.length - 1) > talk.joinStart) issues.push(`${joined.length}/${units.length - 1} nhịp mở bằng "So" hoặc "But": nghe như khuôn. Nhân quả nằm trong chuyện ("link"), câu mở nhịp thì đổi cách.`);
+  const buts = units.filter((u) => u.link?.how === 'but').length;
+  if (units.length > 4 && units.slice(1).every((u) => u.link?.how) && buts < talk.minButs) issues.push(`Chỉ có ${buts} lần "but": truyện cần ít nhất ${talk.minButs} lần đổi hướng.`);
+
   return issues;
 }
 

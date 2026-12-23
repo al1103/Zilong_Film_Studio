@@ -10,6 +10,7 @@
 //   node tools/review-script.mjs brief.json                    review only, prints the feedback
 //   node tools/review-script.mjs brief.json --fix out.json     review, fix the named spots, review again
 //        [--rounds N] [--report out.review.md] [--lang vi|en]
+//   node tools/review-script.mjs --duel a.json b.json          which of two versions a stranger would finish (words only)
 //
 // Exit 0: the brief passes. Exit 1: it still needs work (the feedback says where).
 // Exit 2: the review could not run (no Claude or DeepSeek credentials, network); the brief is untouched.
@@ -39,8 +40,8 @@ const AREA_TEXT = {
   opening: 'second 0 to 12: by second 5 a person is on screen, we know what they are trying to do and that it is about to go wrong; from 5 to 12 it gets worse for them. A sentence that only gives the date, the place or a definition there, or a picture that is only a map, scores 4 or less',
   escalation: 'after every beat the viewer waits for something specific, and it is worse than what they waited for before; no beat could be skipped without loss',
   twist: 'one real reversal that overturns what the viewer was led to believe, not hinted at earlier',
-  ending: 'the question is answered and the last line adds a new, concrete, true detail; an ending that repeats the first line or sums up scores 5 or less',
-  clarity: 'short plain spoken sentences a viewer gets on one hearing; numbers made tangible; no jargon',
+  ending: 'the question is answered and the last sentence itself is a new, concrete, true detail, best when something seen earlier turns out to have decided it; an ending that repeats the first line, comments or sums up scores 5 or less',
+  clarity: 'short plain spoken sentences a viewer gets on one hearing; numbers made tangible; no jargon. Beats that all start with "So" or "But", a date, place and full name packed into one line, or sentences that only comment or cite a source score 5 or less',
   coherence: 'one story told in order: the same person or thing wants the same thing from start to end, every beat happens because of (so) or against (but) the one before, nobody and nothing important appears from nowhere, and the question the hook opens gets a real answer at the end; read the beats aloud joined with "so" or "but", and if only "and then" fits anywhere, score under 8',
 };
 
@@ -356,6 +357,39 @@ export async function coldRead(script, { client, model = DEFAULT_MODEL, lang = '
   return typeof raw?.stay5 === 'boolean' ? raw : null;
 }
 
+// Two finished scripts of the same true story, words only: no title, plan or scores, nothing that says which one the
+// writer preferred. Which story is told decides more than how its lines are polished: in our blind tests three
+// independent readers chose the same script in 19 of 25 pairs (docs/references/hoc-kenh-lon.md).
+export function buildDuelPrompt(a, b) {
+  const words = (script) => (script.beats || []).map((beat) => String(beat.narration || '').trim()).join('\n\n');
+  return [
+    'Two narration scripts for the same one-minute vertical video. Imagine each read aloud once by one person, on a phone, to someone who has already swiped forty videos away.',
+    '',
+    `### Script A\n${words(a)}`,
+    '',
+    `### Script B\n${words(b)}`,
+    '',
+    'better: "A" or "B", the one that person is more likely to watch to the very end. Judge the story they wait for (who, what is about to go wrong, what is kept back, how the ending lands), not the vocabulary or the length, and never the order you read them in.',
+    'why: the one reason, in a short sentence that quotes a few words.',
+    'loser: the moment in the other script where they would leave, quoted.',
+  ].join('\n');
+}
+
+export function duelSchema() {
+  const text = { type: 'string' };
+  return { type: 'object', additionalProperties: false, required: ['better', 'why', 'loser'], properties: { better: { type: 'string', enum: ['A', 'B'] }, why: text, loser: text } };
+}
+
+// 0 = the first script, 1 = the second, null = no clear winner. Asked twice with the order swapped, so that reading
+// one of them first decides nothing.
+export async function duel(first, second, { client, model = DEFAULT_MODEL } = {}) {
+  client = await makeClient(client);
+  const one = await ask(client, model, duelSchema(), STRANGER, buildDuelPrompt(first, second));
+  const two = await ask(client, model, duelSchema(), STRANGER, buildDuelPrompt(second, first));
+  const picks = [one.better === 'B' ? 1 : 0, two.better === 'B' ? 0 : 1];
+  return { winner: picks[0] === picks[1] ? picks[0] : null, why: one.why, loser: one.loser };
+}
+
 // One review. The verdict is decided here, not by the model alone: every score
 // at the pass mark, no pipeline check left, and the stranger still watching at 5 and 12 seconds.
 export async function reviewScript(script, { client, model = DEFAULT_MODEL, lang = 'vi', allRules = loadRetentionRules(), min = loadQualityConfig().qa.minScore, cold: useCold = true } = {}) {
@@ -443,13 +477,20 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const [, value] = args.splice(i, 2);
     return value;
   };
+  if (args[0] === '--duel') {
+    const [a, b] = args.slice(1, 3).map((file) => JSON.parse(fs.readFileSync(file, 'utf8')));
+    await duel(a, b, { model: process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL }).then(({ winner, why, loser }) => {
+      console.log(winner === null ? `ngang nhau (đổi thứ tự thì đổi ý): ${args[1]}, ${args[2]}` : `${args[1 + winner]}\n  vì: ${why}\n  bản kia mất người ở: ${loser}`);
+      process.exit(0);
+    }).catch((error) => { console.error(`[review] could not run the choice: ${error.message}`); process.exit(2); });
+  }
   const fixOut = flag('--fix');
   const report = flag('--report');
   const rounds = Number(flag('--rounds') || 2);
   const lang = flag('--lang') || process.env.REVIEW_LANG || 'vi';
   const [briefPath] = args;
   if (!briefPath) {
-    console.error('Usage: node tools/review-script.mjs <brief.json> [--fix out.json] [--rounds N] [--report out.md] [--lang vi|en]');
+    console.error('Usage: node tools/review-script.mjs --duel a.json b.json | <brief.json> [--fix out.json] [--rounds N] [--report out.md] [--lang vi|en]');
     process.exit(2);
   }
   const script = JSON.parse(fs.readFileSync(briefPath, 'utf8'));

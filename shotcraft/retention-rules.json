@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
@@ -82,11 +82,11 @@
   },
   "promptRules": [
     "THE FIRST FIVE SECONDS decide it: by second 5 the viewer must see one person or group, know what they are trying to do and what is about to go wrong. Open in the middle of the action, in the present tense. No date, place, definition or scoreboard gets a sentence of its own there, and no map, calendar or empty title page fills the screen.",
-    "KEEP THE ANSWER: the first line opens one question and never says how it ends. If the best fact is the result (who won, how long it took, the trick that worked), it belongs near the end; open on the moment before it. Test: could a stranger guess the ending from the first line? Then rewrite the first line.",
+    "KEEP THE ANSWER: the first line opens one question and never says how it ends. If the best fact is the result (who won, how long it took, the trick that worked), it belongs near the end; open on the moment before it. Keep it back by leaving it out, never by blurring it: if the trainers use rat poison say \"rat poison\", not \"a medicine\"; a shock like that belongs in the middle. Test: could a stranger guess the ending from the first line? Then rewrite the first line.",
     "QUESTION CHAIN: every beat but the last leaves the viewer waiting for one specific thing (its \"ask\", a question). A beat may answer the last question only by opening a worse one. If a viewer could leave after a beat and miss nothing, that beat is in the wrong place or should go.",
     "ONE PERSON WITH SOMETHING TO LOSE: tell it through someone, and say early what they lose if it fails (\"stakes\"). Facts happen to them or because of them; a fact that changes nothing they are waiting for is cut, however interesting.",
     "BACKGROUND ONLY WHEN IT IS NEEDED: the year, the place and who is who come as a few words inside a sentence where something happens, at the moment the story needs them. Never a beat that only explains, and never backstory just before the moment they are waiting for.",
-    "THE ENDING PAYS WITH SOMETHING NEW: answer the question, then stop within one or two sentences, on the detail that makes the viewer see the opening differently. That detail is understood at once with no explaining, and it is at least as big as the question was; nothing comes after it. Never read the first line again as the last line.",
+    "THE ENDING PAYS WITH SOMETHING NEW: answer the question, then stop within one or two sentences, on the detail that makes the viewer see the opening differently. That detail is understood at once with no explaining, and it is at least as big as the question was; nothing comes after it: the last sentence itself carries the last new fact, and it is strongest when something the viewer already saw (a flag, a chain, a burn) turns out to have decided it. Do not stop early in the story to explain that thing. Never read the first line again as the last line.",
     "Plain words, one hearing. Tense, hopeful or funny holds better than sad or solemn. Never add a feeling, a quote or a detail the sources do not give to make it tenser.",
     "The picture is already moving under the first word: the first beat's camera and action start at frame one.",
     "Frame 0 is the thumbnail of the feed: it already shows a bright, coloured picture (the person the story follows, in the middle of it; never an empty page or a dark fade-in), a big hook card of 2 to 5 words centred in the safe zone (in a comic brief: comic.hook), motion and a sound hit from the first frame, and the first caption line from 0 s.",
@@ -278,7 +278,7 @@
         "The year and the place are heard by the end of beat 3, as words inside an action (\"In August 1896, Khalid makes himself sultan of Zanzibar\"), and shown as a small tag on the picture.",
         "After the hook, 4 to 6 beats, each caused by the one before and each raising what can be lost. Something goes against the person by beat 3 (its link is \"but\"). Beats differ in length: short when it is tense, longer only where the viewer is waiting for the answer.",
         "One twist beat, wherever this story really turns (between 45% and 85% of the narration). It overturns something the viewer was led to believe, and the hook does not mention it.",
-        "The last beat answers the hook's question and ends on a new, true, concrete detail in at most 12 words (what it cost, who paid, what is left of it). Emotion or a joke is welcome when the facts carry it.",
+        "The last beat answers the hook's question and ends on a new, true, concrete detail in at most 14 words (what it cost, who paid, what is left of it). Emotion or a joke is welcome when the facts carry it.",
         "Stay with the person and the place: the camera keeps moving inside a shot, cuts are hard between beats, and something visible changes every 2 to 5 seconds (a new object, a reaction, a zoom, a label).",
         "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
         "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact.",
@@ -728,6 +728,12 @@
     "firstButBy": 3,
     "habitTests": 3,
     "habitLastTestFrom": 0.65,
+    "talk": {
+      "why": "Counted 24/12 in 25 one-minute stories of three big channels (docs/references/hoc-kenh-lon.md): 23 turn at least twice. Six of six blind readers named beats that all start on So or But as a template. Long sentences and a required planted object were tried and did not win; they are not rules.",
+      "minButs": 2,
+      "joinStart": 0.5,
+      "before": ["alesia-two-walls", "london-beer-flood-1814", "mona-lisa-theft"]
+    },
     "stock": {
       "habit": [
         "WORTH IT",

@@ -38,8 +38,8 @@ Claude giữ nguyên. Số liệu về model lấy từ tài liệu chính thứ
   là `deepseek-flash` (tài liệu chính thức ghi bản đang chạy là 1214, không có tên để khoá riêng bản đó).
 - Muốn quay lại Claude: `llm.provider` `"claude"`, hoặc `"auto"` (có đăng nhập Claude thì dùng Claude).
 - Ép một lần: `OPUSCRAFT_PROVIDER=deepseek` hoặc `claude`. Ép luôn: `llm.provider` trong `opuscraft.config.json`.
-- Một tiêu đề gọi AI khoảng 4 đến 20 lần (dàn ý, viết, đọc lạnh, chấm, sửa; nhiều nhất khi phải viết dàn ý thứ hai). Muốn rẻ hơn:
-  `PLAN=0`, `RETHINK=0`, `REVIEW_ROUNDS=1`.
+- Một tiêu đề gọi AI khoảng 9 đến 22 lần (dàn ý, viết hai kịch bản, đọc lạnh, chấm, sửa, chọn mù). Muốn rẻ hơn: `DUEL=0` (chỉ viết bản
+  thứ hai khi bản đầu hỏng ở truyện), `PLAN=0`, `RETHINK=0`, `REVIEW_ROUNDS=1`.
 - `node tools/llm.mjs usage` cho biết đã tốn bao nhiêu token và bao nhiêu lần lấy lại kết quả cũ.
 
 ## Làm phim lịch sử vẽ bằng code từ đề tài (`write-drawn`)
@@ -55,6 +55,7 @@ REVIEW=0 bash make-comic.sh out/briefs/his-boss-said-no-harm.json               
 
 Dừng ngay, không tốn lượt gọi nữa, khi: hình không kể được truyện (model ghi `missing`), thời đó chưa có bối cảnh đã tra
 cứu, hoặc nhân vật chưa có trang phục (thầy tu không được mặc giáp). Trượt cổng khác thì gửi lỗi cho model sửa, tối đa 3 lần;
+Tool viết hai truyện từ hai góc khác nhau rồi cho một người đọc mù chọn (`DUEL=0` để viết một);
 lỗi vặt (nhãn quá dài, tên lạ trong `who`) code tự sửa. Số và tên phải có trong nguồn. Cổng không kiểm được một câu
 nói đúng hay sai về con số đó, và không chấm được đẹp xấu: vẫn phải xem khung nháp.
 

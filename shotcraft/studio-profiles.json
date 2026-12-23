@@ -38,7 +38,7 @@
       "length": "43–65 s (retention-rules.json), hiểu được trong lần xem đầu",
       "rhythm": "cắt 2–4 s, bản đồ ≤ 40%, nghịch lý thấy được trên bản đồ, nguyên nhân trước kết quả",
       "voice": "bản không lời + .srt, chủ repo tự thu giọng tiếng Anh; giọng máy ~185 từ/phút chỉ để căn nhịp",
-      "structure": "hook ≤ 10 từ, 4–6 nhịp leo thang, twist 45–85%, câu kết ≤ 12 từ là chi tiết mới",
+      "structure": "hook ≤ 10 từ, 4–6 nhịp leo thang, twist 45–85%, câu kết ≤ 14 từ là chi tiết mới",
       "packaging": "kit.py: .kit.md + 3 thumbnail chữ to, không clickbait",
       "pipeline": "bash make-comic.sh <brief.json>",
       "rules": ["docs/rules/lich-su.md"],

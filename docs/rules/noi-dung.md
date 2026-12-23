@@ -13,8 +13,8 @@ A2, A5 và video-reviewer đọc cùng file luật của thể loại. Số li�
   (flatcast, walker, khối R6) cho bản giao, và để `prompts.json` trong thư mục dự án để chủ repo thay khi muốn.
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
 - **Cốt truyện giữ người xem là việc số một** (chủ repo 23/12: "cái tôi muôn nhát là cốt truyện để giữ chân ngừoi xem"):
-  5 giây đầu có một người và chuyện sắp hỏng; không lộ kết quả; mỗi nhịp để lại một câu hỏi; kết bằng chi tiết mới. Viết 3 dàn ý
-  rồi mới viết lời. Đọc docs/retention-rules.md, "Cốt truyện giữ người xem". Có số YouTube mới thì nhập vào
+  5 giây đầu có một người và chuyện sắp hỏng; không lộ kết quả; mỗi nhịp để lại một câu hỏi; kết bằng chi tiết mới. Viết 3 dàn ý,
+  viết lời trọn hai bản từ hai góc kể, rồi để một người chỉ đọc lời chọn (`review-script.mjs --duel a.json b.json`). Đọc docs/retention-rules.md, "Cốt truyện giữ người xem". Có số YouTube mới thì nhập vào
   `tools/youtube-stats.mjs` (docs/so-lieu-youtube.md); số của kênh là riêng tư, không đưa vào git.
 - **Hai cổng bắt buộc cho mọi video mới** (chủ repo 23/12: "nâng cấp cơ mà sau này các video sau này cũng phải tuân theo nguyên
   tắc mà chất lượng phải tốt. và cốt truyện phải hay mạch lạc"): `tools/brief-gate.mjs`, mọi `make-*.sh` dựng từ brief tự gọi.
