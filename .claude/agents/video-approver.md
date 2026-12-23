@@ -44,7 +44,8 @@ riêng với `video-reviewer` để không ai tự chấm bài của mình. Tr�
    (`flatcast.py --check BRIEF` qua); dòng "khác ở đâu" đúng với brief hiện tại.
 7. **Mạch truyện và chi tiết hình (chủ repo 23/12):** tự chạy `node tools/brief-gate.mjs BRIEF` và `... --frames
    PREVIEW_DIR`, cả hai phải "đạt" (brief cũ hoặc mức mới là cảnh báo thì tự xem và nói rõ). Rồi tự kể lại phim trong
-   một câu từ khung hình và lời, không nhìn `spine`; không kể được, hoặc khác `spine`, là TỪ CHỐI.
+   một câu từ khung hình và lời, không nhìn `spine`; không kể được, hoặc khác `spine`, là TỪ CHỐI. Trước đó đọc lạnh riêng lời và hình 12 giây đầu: không thấy ai để
+   theo dõi, hoặc đã biết kết quả, là TỪ CHỐI.
 8. **Luật máy của repo qua:** `checkBriefRetention`, `checkArc`, `checkLook`, `checkHabit`, `checkOpening`,
    `checkVisual` từ `tools/retention-rules.mjs` (theo thể loại); bản cuối thêm `qa-video.mjs` và `policy-check.mjs`.
 

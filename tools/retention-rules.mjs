@@ -2,7 +2,7 @@
 // (docs/retention-rules.md). Values live in shotcraft/retention-rules.json;
 // title-to-brief puts them in its prompt, checkBriefRetention checks a brief,
 // and qa-video scores a finished video against them.
-import { formatRules } from './habit-format.mjs';
+import { bpmOf, formatRules } from './habit-format.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,7 +82,7 @@ export function checkBriefRetention(script, allRules = loadRetentionRules()) {
     const end = start + words[twists[0]] / total;
     const [from, to] = rules.twist.at;
     if (end < from || start > to) {
-      issues.push(`The twist (beat ${twists[0] + 1}) sits at ${Math.round(start * 100)}–${Math.round(end * 100)}% of the narration; move it to ${from * 100}–${to * 100}%.`);
+      issues.push(`The twist (beat ${twists[0] + 1}) sits at ${Math.round(start * 100)}–${Math.round(end * 100)}% of the narration; move it to ${Math.round(from * 100)}–${Math.round(to * 100)}%.`);
     }
   }
 
@@ -516,8 +516,8 @@ export function checkStage(script, allRules = loadRetentionRules()) {
 // few words on screen (habit, roblox shot lists) need only the spine. Briefs from before the rule are listed in
 // shotcraft/legacy-briefs.json: they only warn.
 export const LINKS = ['so', 'but', 'then'];
-export const SPINE = ['who', 'wants', 'against', 'turn', 'change', 'question', 'answer'];
-const SPINE_VI = { who: 'nhân vật chính', wants: 'muốn gì', against: 'cái gì cản', turn: 'cú lật', change: 'cuối cùng đổi gì', question: 'câu hỏi mà hook mở ra', answer: 'câu trả lời ở cuối' };
+export const SPINE = ['who', 'wants', 'against', 'stakes', 'turn', 'change', 'question', 'answer'];
+const SPINE_VI = { who: 'nhân vật chính', wants: 'muốn gì', against: 'cái gì cản', stakes: 'thua thì mất gì', turn: 'cú lật', change: 'cuối cùng đổi gì', question: 'câu hỏi mà hook mở ra', answer: 'câu trả lời ở cuối' };
 const VI_LETTERS = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/giu;
 const VI_STOP = new Set(('và là của có không một những các cho với thì mà được đã đang sẽ này kia đó đây ở trong ngoài ra vào lên xuống đi lại khi nào ai gì '
   + 'cũng chỉ rất như để vì nên nhưng rồi bị người tôi bạn nó họ mình cả mỗi từ đến tới theo thế vậy sao hơn nhất nữa còn vẫn hay hoặc nếu bao nhiêu chưa phải sau trước giờ lúc '
@@ -538,12 +538,12 @@ const shares = (a, b) => [...a].some((w) => b.has(w));
 
 // The story in order: beats, or the "beat" groups of a line-by-line format (town, counter, blink).
 export function storyUnits(script) {
-  if (script?.beats?.length) return script.beats.map((b, i) => ({ name: `beat ${i + 1}`, role: b.role, link: b.link, text: plainText(b.narration || b.say || '') }));
+  if (script?.beats?.length) return script.beats.map((b, i) => ({ name: `beat ${i + 1}`, role: b.role, link: b.link, ask: b.ask, text: plainText(b.narration || b.say || '') }));
   const units = [];
   for (const line of script?.lines || []) {
     const last = units.at(-1);
-    if (last && last.beat === line.beat) { last.text += ` ${plainText(line.text)}`; last.link ||= line.link; } else {
-      units.push({ name: `nhịp "${line.beat}"`, beat: line.beat, role: ['twist', 'lat'].includes(line.beat) ? 'twist' : line.role, link: line.link, text: plainText(line.text) });
+    if (last && last.beat === line.beat) { last.text += ` ${plainText(line.text)}`; last.link ||= line.link; last.ask ||= line.ask; } else {
+      units.push({ name: `nhịp "${line.beat}"`, beat: line.beat, role: ['twist', 'lat'].includes(line.beat) ? 'twist' : line.role, link: line.link, ask: line.ask, text: plainText(line.text) });
     }
   }
   return units;
@@ -593,6 +593,7 @@ export function checkCoherence(script, allRules = loadRetentionRules()) {
     if (!shares(ideas(spine.answer), ending)) issues.push(`Lời hứa của hook chưa được trả: đoạn kết không nói tới "${spine.answer}".`);
     if (spine.question && ![...ideas(spine.answer)].some((w) => !ideas(spine.question).has(w))) issues.push('spine.answer chỉ lặp lại câu hỏi; ghi câu trả lời thật.');
   }
+  issues.push(...checkHold(script, allRules, { units, vi, shots }));
   if (shots) return issues;
 
   const half = units.slice(0, Math.max(2, Math.ceil(units.length / 2))).map((u) => u.text).join(' ');
@@ -620,6 +621,119 @@ export function checkCoherence(script, allRules = loadRetentionRules()) {
   if (!buts && thens + buts < units.length - 1 && !issues.some((x) => x.includes('chưa nối'))) issues.push('Không có chỗ nào "nhưng": truyện chưa gặp trở ngại nào.');
 
   issues.push(...storyFlow(script, units, vi, rule));
+  return issues;
+}
+
+// Giữ người xem (chủ repo 23/12: "cái tôi muôn nhát là cốt truyện để giữ chân ngừoi xem", docs/retention-rules.md
+// "Cốt truyện giữ người xem"). checkCoherence asks whether the story holds together; this asks whether it gives a
+// reason to stay. On zanzibar-38-minutes, once published, viewers left fastest at 4-12 s, where the
+// script had told the result and then explained the setting. Each check is one of those breaks: the hook tells the
+// ending, the seconds after it explain, nothing is left open, nothing goes wrong, the last line reads the first one
+// again, or the words are the channel's stock phrases. Whether the story is good stays with the reviewer.
+const PERSON = /\b(he|she|they|his|her|hers|their|them|him|you|your|we|our|i|my|me|one man|one woman|nobody|someone)\b/i;
+const PERSON_VI = /(^|[^\p{L}])(tôi|mình|anh|chị|cô|chú|bác|ông|bà|em|nó|họ|cậu|bạn|con|ai)(?=$|[^\p{L}])/iu;
+export function checkHold(script, allRules = loadRetentionRules(), { units = storyUnits(script), vi = isVietnamese(units.map((u) => u.text).join(' ')), shots = null } = {}) {
+  const hold = allRules.hold || {};
+  const issues = [];
+  const spine = script?.spine || {};
+  const ideas = (text) => ideaWords(text, vi);
+  const share = (part, whole) => (part.length ? part.filter((w) => whole.has(w)).length / part.length : 0);
+  const asked = ideas(spine.question || '');
+  const names = ideas(spine.who || '');
+  const card = [script?.comic?.hook?.text ?? script?.comic?.hook].filter((x) => typeof x === 'string').join(' ');
+  const hook = ideas(`${card} ${shots ? units.slice(0, 2).map((u) => u.text).join(' ') : units[0]?.text || ''}`);
+
+  // 1. The hook opens the question and keeps the answer and the twist to itself.
+  for (const [key, what] of [['answer', 'đáp án'], ['turn', 'cú lật']]) {
+    const own = [...ideas(spine[key] || '')].filter((w) => !asked.has(w) && !names.has(w));
+    if (own.length >= 2 && share(own, hook) >= (hold.giveaway ?? 0.6)) issues.push(`Hook lộ ${what}: câu mở đã nói "${spine[key]}". Mở ở khoảnh khắc ngay trước đó và để dành điều này.`);
+  }
+  const from = units.findIndex((u) => u.role === 'twist');
+  if (!shots && from > 0) {
+    for (const sentence of plainText(units[0].text).split(/(?<=[.!?…])\s+/)) {
+      const told = [...ideas(sentence)].filter((w) => !names.has(w));
+      const same = (u) => told.filter((w) => ideas(u.text).has(w));
+      const later = units.slice(from, -1).find((u) => same(u).length >= 3 && share(told, ideas(u.text)) >= (hold.giveaway ?? 0.6));
+      if (later) { issues.push(`Hook kể trước kết quả của ${later.name} ("${sentence}", trùng: ${same(later).join(', ')}): để tới lúc đó mới nói.`); break; }
+    }
+  }
+  const stock = hold.stock?.[script?.habit ? 'habit' : script?.format === 'town' ? 'town' : genreOf(script)] || [];
+  for (const u of units) {
+    const hit = stock.map((x) => u.text.match(new RegExp(x, 'iu'))).find(Boolean);
+    if (hit) issues.push(`${u.name} dùng câu khuôn "${hit[0]}" mà nhiều video trước đã dùng: viết câu chỉ đúng với video này.`);
+  }
+  if (script?.shape && allRules.shapes && !allRules.shapes[script.shape]) issues.push(`shape "${script.shape}" không có; chọn: ${Object.keys(allRules.shapes).join(', ')}.`);
+
+  if (script?.habit?.shots) { issues.push(...holdHabit(script, hold)); return issues; }
+  if (shots) return issues;
+
+  // 2. Every beat but the last leaves one thing open. (A 16:9 film of up to 80 beats keeps its own act structure.)
+  const film = script?.format === 'long' || genreOf(script) === 'longform';
+  const last = units.length - 1;
+  const seen = new Map();
+  const silent = [];
+  units.forEach((u, i) => {
+    const ask = String(u.ask || '').trim();
+    if (i === last) { if (ask) issues.push(`${u.name} là đoạn kết: trả lời câu hỏi, bỏ "ask".`); return; }
+    if (genreOf(script) !== 'explainer' && !film && !/[?？]$/.test(ask)) { silent.push(u.name); return; }
+    const key = [...ideas(ask)].sort().join(' ');
+    if (key && seen.has(key)) issues.push(`${u.name} vẫn treo đúng câu hỏi của ${seen.get(key)}: nhịp này chưa làm chuyện căng thêm.`);
+    seen.set(key, u.name);
+  });
+  if (silent.length) issues.push(`Không để lại câu hỏi nào: ${silent.join(', ')}. Thêm "ask" (điều người xem đang chờ biết, kết bằng "?"); không nghĩ ra thì nhịp đó thừa hoặc nằm sai chỗ.`);
+
+  if (!script?.beats?.length) return issues;
+  const seconds = rulesFor(genreOf(script), allRules).length?.seconds?.[1];
+  const most = Math.round((seconds || 0) / 60 * 200);
+  const words = units.reduce((n, u) => n + wordCount(u.text), 0);
+  if (most && !vi && !film && words > most * 1.05) issues.push(`Lời dài ${words} từ, quá ${seconds} giây (tối đa khoảng ${most} từ): cắt nhịp không ai đang chờ.`);
+  const explains = genreOf(script) === 'explainer';           // its "who" is the object in hand
+
+  // 3. The seconds right after the hook stay with the person; the trouble starts by beat 3.
+  const person = (text) => (vi ? PERSON_VI : PERSON).test(text) || shares(names, ideas(text));
+  if (!explains && !person(units[1].text)) issues.push(`${units[1].name} chỉ giải thích (nơi, năm, định nghĩa), không có ${spine.who || 'nhân vật'}: đây là chỗ người xem bỏ đi nhiều nhất. Cho họ làm gì đó, gài năm và nơi vào giữa câu.`);
+  if (!explains && !shares(names, ideas(`${units[0].text} ${units[1].text}`)) && !person(units[0].text)) issues.push(`Hai nhịp đầu chưa có ai để theo dõi: đưa "${spine.who}" vào ngay.`);
+  const by = hold.firstButBy ?? 3;
+  if (!explains && !film && units.slice(1).every((u) => u.link?.how) && !units.slice(1, by).some((u) => u.link.how === 'but')) issues.push(`Tới nhịp ${by} vẫn chưa có gì cản ("but"): rắc rối phải đến sớm.`);
+
+  // 4. The last line brings something the first one did not say.
+  const closing = [...ideas(lastSentence(units[last].text))];
+  if (closing.length >= 2 && share(closing, ideas(units[0].text)) >= (hold.endingEcho ?? 0.75)) issues.push(`Câu cuối chỉ đọc lại câu mở ("${lastSentence(units[last].text)}"): kết bằng một chi tiết mới, có thật.`);
+
+  // 5. A new comic history Short opens on people in a place, not on a map.
+  const comic = script.comic;
+  if (comic?.panels?.length && genreOf(script) === 'history' && !['kinetic', '3d'].includes(comic.look) && script.format !== 'long') {
+    const byId = Object.fromEntries(comic.panels.map((p) => [p.id, p]));
+    const kind = (id) => { const p = byId[id] || comic.panels[0]; return (p.copyOf ? byId[p.copyOf]?.kind : p.kind) || 'atlas'; };
+    if (kind(script.beats[0].camera?.panel) !== 'scene') issues.push('Khung 0 là bản đồ: mở bằng cảnh có người đang gặp chuyện (panel "scene"), bản đồ để sau.');
+  }
+  return issues;
+}
+
+// A 100-day Short has 20 seconds and four words a shot: its story is one test that keeps coming back.
+function holdHabit(script, hold) {
+  const issues = [];
+  const { shots, daily = '', days } = script.habit;
+  const beat = 60 / bpmOf(script);
+  const at = [];
+  const total = shots.reduce((t, s) => { at.push(t); return t + (Number(s.beats) || 2) * beat; }, 0);
+  const unit = /^(minut|second|hour|day|time|flight|about|slow)$/;
+  const action = [...keyWords(daily)].filter((w) => !/^\d/.test(w) && !unit.test(w));
+  const first = keyWords(shots.slice(0, 2).map((s) => String(s.text || '').replace(/\//g, ' ')).join(' '));
+  if (action.length && !action.some((w) => first.has(w))) issues.push(`Hai shot đầu chưa nói đang làm việc gì ("${shots[0].text}"): người lạ không hiểu. Gọi tên thói quen (${action.join(', ')}).`);
+  const early = shots.findIndex((s, i) => s.scene === 'calendar' && at[i] < (hold.openingSeconds ?? 5));
+  if (early >= 0) issues.push(`Shot ${early + 1} là tờ lịch ở giây ${at[early].toFixed(1)}: ${hold.openingSeconds ?? 5} giây đầu phải có người và phép thử, chưa phải lịch.`);
+  let day = 1;
+  const tests = shots.map((s, i) => { if (s.day !== undefined) day = Number(s.day); return { i, day, test: s.test === true }; }).filter((t) => t.test);
+  const need = hold.habitTests ?? 3;
+  const on = new Set(tests.map((t) => t.day));
+  if (on.size < need) issues.push(`Thiếu phép thử lặp lại: đánh dấu "test": true ở shot nhân vật thử cùng một việc nhỏ vào ít nhất ${need} ngày khác nhau (đang có ${on.size}). Đó là điều người xem chờ.`);
+  else {
+    if (at[tests[0].i] >= (hold.openingSeconds ?? 5)) issues.push(`Phép thử đầu tiên ở giây ${at[tests[0].i].toFixed(1)}: cho nó vào trong ${hold.openingSeconds ?? 5} giây đầu.`);
+    const end = tests.at(-1);
+    if (at[end.i] / total < (hold.habitLastTestFrom ?? 0.65)) issues.push(`Kết quả phép thử cuối đến quá sớm (${Math.round((at[end.i] / total) * 100)}% video): để dành tới sau ${Math.round((hold.habitLastTestFrom ?? 0.65) * 100)}%.`);
+    if (days && end.day !== Number(days)) issues.push(`Phép thử cuối ở ngày ${end.day}: phải là ngày ${days}.`);
+  }
   return issues;
 }
 
@@ -685,7 +799,7 @@ export function checkArc(script, rules = rulesFor(genreOf(script))) {
   if (pains.length < need) {
     issues.push(`Struggle: show the character having a hard time at least ${need} times (tone "pain"; found ${pains.length}).`);
   } else if (starts[lastPain] < (arc.dipFrom ?? 0.35)) {
-    issues.push(`Struggle: the last hard moment is at ${pct(starts[lastPain])}; add a low point later (a day they almost quit) from ${pct(arc.dipFrom ?? 0.35)} on, not only in the hook.`);
+    issues.push(`Struggle: the last hard moment is at ${pct(starts[lastPain])}; add a low point later (a try that fails again) from ${pct(arc.dipFrom ?? 0.35)} on, not only in the hook.`);
   }
 
   const turn = units.findIndex((unit, i) => i > lastPain && ['mechanism', 'reward'].includes(unit.tone));
@@ -697,7 +811,8 @@ export function checkArc(script, rules = rulesFor(genreOf(script))) {
 
   const hook = keyWords(units.slice(0, habit ? 2 : 1).map((unit) => unit.text).join(' '));
   const end = keyWords(habit ? units[units.length - 1].text : lastSentence(units[units.length - 1].text));
-  if (hook.size && ![...end].some((word) => hook.has(word))) {
+  // (since 23/12 only the "rewind" format still loops in words; elsewhere it made every video end on "... WORTH IT")
+  if (habit && formatRules(script).loop && hook.size && ![...end].some((word) => hook.has(word))) {
     issues.push(`Ending: the last ${what.toLowerCase()} should loop back to the hook; repeat one of its words (${[...hook].slice(0, 4).join(', ')}).`);
   }
 

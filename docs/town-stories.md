@@ -6,6 +6,11 @@ thị trấn, nhân vật, luật và lời của riêng mình. Không chép nh�
 câu chữ, tiêu đề hay luật của kênh mẫu; `shotcraft/town-bible.json` → `avoid` liệt kê những thứ phải tránh
 và bộ kiểm chặn khi brief đụng vào. Không logo hay tên Roblox trong hình, tiêu đề, thumbnail.
 
+**Cốt truyện (23/12, chủ repo "cái tôi muôn nhát là cốt truyện để giữ chân ngừoi xem"):** 23/31 tập cũ mở bằng "ba điều lạ", người đầu tiên
+chỉ xuất hiện ở khoảng 18% video. Tập mới: nhịp `canh-bao` cho thấy **ngay một người đang vướng luật** (tới giây 5 biết họ định làm gì và
+sắp hỏng chuyện gì), không liệt kê ví dụ; câu đầu của mỗi nhịp có `link` và `ask`; không dùng câu khuôn (`hold.stock.town` trong
+`shotcraft/retention-rules.json`). Bảy nhịp và khung thời gian giữ nguyên.
+
 Khuôn thứ hai dùng chung bộ dựng: [counter-stories.md](counter-stories.md).
 
 ## Dựng

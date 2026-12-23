@@ -1,0 +1,122 @@
+{
+ "name": "constantinople-chain",
+ "title": "One Chain Against a Navy",
+ "genre": "history",
+ "draft": "Kịch bản chữ, chưa có hình. Sự thật: constantinople-chain.facts.md",
+ "premise": "The chain that protected Constantinople never broke, and it did not matter.",
+ "shape": "trap",
+ "spine": {
+  "who": "the defenders of Constantinople, behind one iron chain",
+  "wants": "to keep the enemy navy out of the harbour",
+  "against": "Sultan Mehmed's army and fleet",
+  "stakes": "if ships get inside the harbour, there are not enough men for every wall",
+  "turn": "about seventy warships come over the hill, behind the chain",
+  "change": "the defenders must spread out and the land walls fall",
+  "question": "Will the chain hold?",
+  "answer": "the chain held to the end, and nobody ever had to break it"
+ },
+ "hookCard": "WILL IT HOLD?",
+ "beats": [
+  {
+   "role": "hook",
+   "title": "Will it hold?",
+   "narration": "These men are watching one iron chain. It's keeping a whole navy out.",
+   "ask": "Will the chain hold?",
+   "visualContext": {
+    "composition": "three defenders on a harbour tower, the chain stretched across the water below, warships beyond it",
+    "action": "a ship noses up to the chain, the chain lifts and tightens, the men lean out to look"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Too few men",
+   "narration": "It's April 1453, and there are too few defenders for every wall of Constantinople. With the harbour closed, almost everyone can guard the land side.",
+   "link": {
+    "how": "so",
+    "why": "the men need that chain because they are so few"
+   },
+   "ask": "What if a ship gets past it?",
+   "visualContext": {
+    "composition": "the city walls from inside, gaps between the men",
+    "action": "men run from the harbour wall to the land wall and fill the gaps"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Four ships get through",
+   "narration": "Then, good news. Four ships bringing help fight their way through the whole enemy fleet and into the harbour. Sultan Mehmed is furious. His navy can't even stop four ships.",
+   "link": {
+    "how": "but",
+    "why": "the enemy navy looked strong enough to close the sea"
+   },
+   "ask": "What will he do about it?",
+   "visualContext": {
+    "composition": "four sails among many oars, the tower cheering",
+    "action": "the four break out of the ring; cut to Mehmed on the shore"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Logs and grease",
+   "narration": "So he stops trying to get through the chain. Across the harbour, behind a hill, his men start laying a road of logs and covering it with grease.",
+   "link": {
+    "how": "so",
+    "why": "his navy cannot force its way in"
+   },
+   "ask": "A road for what?",
+   "visualContext": {
+    "composition": "night, a hillside, men with logs and buckets",
+    "action": "log after log drops into place, going up and over the hill"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "Over the hill",
+   "narration": "But the defenders are watching the chain. And one morning, there are about seventy warships behind it. They came over the hill.",
+   "link": {
+    "how": "but",
+    "why": "the defenders watch the water and the ships come by land"
+   },
+   "ask": "Who guards the harbour now?",
+   "visualContext": {
+    "composition": "the same three men on the tower, from behind",
+    "action": "one of them slowly turns round; the camera follows his look to the ships sliding down the slope"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Not enough men",
+   "narration": "So now the harbour wall needs men too, and they can only come from the land walls. That's where the big cannons have been firing for weeks.",
+   "link": {
+    "how": "so",
+    "why": "ships behind the chain can attack the harbour wall"
+   },
+   "ask": "How long can so few men hold both?",
+   "visualContext": {
+    "composition": "the land wall with gaps again, dust",
+    "action": "two men leave the wall; a cannonball lands where they stood"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "It held",
+   "narration": "On May 29, the land walls fall, and the city with them. And the chain? It held to the end. Nobody ever had to break it.",
+   "link": {
+    "how": "so",
+    "why": "the land walls were left with too few defenders"
+   },
+   "visualContext": {
+    "composition": "the chain across quiet water, the city smoking behind it",
+    "action": "the camera slides along the whole chain, link by link, unbroken"
+   }
+  }
+ ],
+ "publish": {
+  "title": "One Chain Against a Navy",
+  "thumbnails": [
+   "WILL IT HOLD?",
+   "LOOK BEHIND YOU",
+   "IT NEVER BROKE"
+  ]
+ }
+}

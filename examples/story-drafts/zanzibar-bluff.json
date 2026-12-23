@@ -1,0 +1,122 @@
+{
+ "name": "zanzibar-bluff",
+ "title": "He Thought Five Warships Were Bluffing",
+ "genre": "history",
+ "draft": "Kịch bản chữ, chưa có hình. Sự thật: zanzibar-bluff.facts.md",
+ "premise": "The shortest war in history began because one man was sure the other side was bluffing.",
+ "shape": "bluff",
+ "spine": {
+  "who": "Khalid, a prince who has just taken the throne of Zanzibar",
+  "wants": "to stay in the palace as sultan",
+  "against": "five British warships and a nine o'clock deadline",
+  "stakes": "if he walks away again, the throne is gone",
+  "turn": "they weren't bluffing, and the shells start at nine oh two",
+  "change": "Khalid is gone and his own supporters pay",
+  "question": "Are the warships bluffing?",
+  "answer": "Khalid loses the shortest war in history, and his supporters get the bill for the shells"
+ },
+ "hookCard": "THEY'RE BLUFFING",
+ "beats": [
+  {
+   "role": "hook",
+   "title": "They're bluffing",
+   "narration": "Five warships are aimed at this man's palace. He thinks they're bluffing.",
+   "ask": "Is he right?",
+   "visualContext": {
+    "composition": "Khalid in the palace window, calm, the grey hulls of five ships filling the harbour behind him",
+    "action": "he looks at the ships and turns back to his table; the nearest gun swings towards us"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Out by nine",
+   "narration": "It's August 1896, the old sultan of Zanzibar is dead, and Khalid has moved into the palace and taken the throne. Britain wants him out by nine in the morning.",
+   "link": {
+    "how": "so",
+    "why": "Khalid has moved into the palace the warships are aimed at"
+   },
+   "ask": "Will he get out in time?",
+   "visualContext": {
+    "composition": "a palace hall, Khalid on the seat, a letter on the table",
+    "action": "a hand puts the letter down; a clock behind him starts to run"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Not this time",
+   "narration": "But he's heard British threats before. Three years ago he wanted this same throne, got one warning, and walked away. Walk away again, and the throne is gone.",
+   "link": {
+    "how": "but",
+    "why": "Khalid has already walked away from one British threat"
+   },
+   "ask": "So what does he do this time?",
+   "visualContext": {
+    "composition": "then and now, split: a younger Khalid leaving by the door, today Khalid sitting still",
+    "action": "the younger one walks out of frame, the older one does not move"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "His answer",
+   "narration": "So he fills the palace with armed men, points his cannons at the harbour, and sends back an answer: we do not believe you would open fire on us.",
+   "link": {
+    "how": "so",
+    "why": "he will not walk away from the throne again"
+   },
+   "ask": "What if they do?",
+   "visualContext": {
+    "composition": "cannons in the palace yard, men behind them, the ships small on the horizon",
+    "action": "the letter goes out, the cannons roll into place one by one"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Five minutes left",
+   "narration": "But at five to nine, the British ships get a signal: prepare for action. The flag over the palace is still flying. Five minutes left.",
+   "link": {
+    "how": "but",
+    "why": "his answer said the ships would never open fire"
+   },
+   "ask": "Will either side give in?",
+   "visualContext": {
+    "composition": "close on a clock, 8:55, the palace flag behind it",
+    "action": "the minute hand moves, gun covers come off"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "They weren't bluffing",
+   "narration": "Nine oh two. They weren't bluffing. The first shots knock out one of his cannons. His royal yacht fires back, and it's sunk. Around five hundred of his people are killed or wounded.",
+   "link": {
+    "how": "but",
+    "why": "the clock runs out and the bluff was real"
+   },
+   "ask": "How long can he hold out?",
+   "visualContext": {
+    "composition": "the yard from the side, smoke, the yacht going down in the harbour",
+    "action": "one flash, the cannon tips over; cut to the yacht leaning and sinking"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "The bill",
+   "narration": "Before ten o'clock the flag is down and Khalid is gone. It's called the shortest war in history: about thirty eight minutes. And his supporters? They got the bill for the shells.",
+   "link": {
+    "how": "so",
+    "why": "his palace is wrecked and nothing protects the flag"
+   },
+   "visualContext": {
+    "composition": "an empty hall, a long bill on the table",
+    "action": "a hand slides the bill across to a man left behind"
+   }
+  }
+ ],
+ "publish": {
+  "title": "He Thought Five Warships Were Bluffing",
+  "thumbnails": [
+   "THEY'RE BLUFFING",
+   "5 MINUTES LEFT",
+   "WHO PAYS?"
+  ]
+ }
+}

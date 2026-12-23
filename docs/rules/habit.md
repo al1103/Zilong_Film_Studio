@@ -2,6 +2,10 @@
 
 Đọc khi dựng bằng make-habit.sh. Lời chủ repo giữ nguyên văn.
 
+- **Một phép thử lặp lại là cốt truyện (23/12, chủ repo "cái tôi muôn nhát là cốt truyện để giữ chân ngừoi xem"):** 15/20 brief cũ
+  kết bằng "WORTH IT", 14/20 có "QUIT", ba video liền nhau có 5 giây đầu giống hệt. Từ nay: hai shot đầu gọi tên việc đang làm;
+  trong 5 giây đầu bắt đầu một phép thử nhỏ mà ngày 1 làm hỏng (leo 5 tầng rồi nói một câu); thử lại ở ít nhất 3 ngày
+  (`"test": true`), lần cuối ở ngày cuối; không lịch trong 5 giây đầu; không câu khuôn. `brief-gate` chặn.
 - **Nền có chi tiết (23/12, chủ repo "Nâng cả ba loại" khi hỏi "chất lượng render ra đã chi tiêt hay chưa"):** `habit.detail: true`
   trong opuscraft.config.json là mặc định; `HABIT_DETAIL=0` vẽ lại nền phẳng cũ cho một lần chạy. Phố nhiều lớp, cầu thang có
   gạch, lịch treo tường trên bàn, biểu đồ trong phòng tối có sàn, cảnh 3D trong cơ thể có vân mô và không cháy trắng ở ngày
@@ -46,4 +50,4 @@
   cơ thể, màu xám lạnh sang vàng ấm, tiếng tim theo ngày, khung cuối khớp khung đầu + câu hỏi. Chi tiết docs/habit.md.
   Code: `tools/comic-history/walker3d.py` (Blender) + `walker3dsprite.py`, `make-habit.sh` tự dựng; QA `checkCamera`.
   Dáng `gait` run/climb và cảnh cầu thang (18/12, video hằng ngày): `jogging-100-days`, `stairs-100-days`.
-- **Mạch truyện (17/12, chủ repo "Thêm mục chấm truyện"):** Short challenge/habit qua QA mục `arc` (`checkArc`): nhân vật vật lộn ≥2 lần với một lúc suýt bỏ từ 35%, twist 55–78%, câu cuối lặp từ của hook, mỗi chuỗi cảnh bên trong đi sau cảnh walker (≤3 liền). Viết beat list; `video-reviewer` chấm, `video-approver` duyệt mạch kể trước khi render 3D (18/12, thay bước chờ chủ repo). Mẫu: `examples/comic-history/body-change-100-days.json`.
+- **Mạch truyện (17/12, chủ repo "Thêm mục chấm truyện"):** Short challenge/habit qua QA mục `arc` (`checkArc`): nhân vật vật lộn ≥2 lần, lúc khó cuối từ 35%, twist 50–88%, mỗi chuỗi cảnh bên trong đi sau cảnh walker (≤3 liền). Viết beat list; `video-reviewer` chấm, `video-approver` duyệt mạch kể trước khi render 3D (18/12, thay bước chờ chủ repo). Mẫu: `examples/story-drafts/stairs-one-sentence-100-days.json`.

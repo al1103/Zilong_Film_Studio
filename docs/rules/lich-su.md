@@ -29,9 +29,9 @@
 - Hình chọn bằng `comic.look`: `paper` (mặc định, bản đồ giấy) hoặc `kinetic` (chữ động + đồ hoạ thông tin trên nền màu phẳng, cho chủ đề khoa học/con số không cần bản đồ; `tools/comic-history/kinetic.py`, nhạc hợp là `pulse`). Chủ repo muốn thử style khác ngoài lịch sử (16/12); video đầu: `examples/comic-history/paper-fold-moon.json`.
 - `comic.look` `3d`: cùng phim gấp giấy nhưng dựng cảnh 3D thật bằng Blender (`tools/comic-history/fold3d.py`), chữ và số ghép lên trên. Chậm: ~4 giây/khung trên CPU, một Short ~1,5 giờ. Chủ repo hỏi sao không làm 3D (16/12); ví dụ `examples/comic-history/paper-fold-moon-3d.json`. Mặc định vẫn là `paper`.
 - **`history`** (mặc định, lịch sử và địa lý): kể theo kênh lịch sử (OverSimplified, GeoGlobeTales).
-  Hook trong 3 giây, bản đồ chuyển động ngay, 4–6 nhịp leo thang, twist ở 60–75%, kết bằng câu
-  chốt ≤12 từ quay về hook, 43–65 giây. Sự thật trước hết; cảm xúc chỉ sau khi sự thật đã rõ.
-- **`story`** (truyện hư cấu): kể theo phong cách "Ở cái làng này". Hook nói tiền đề như sự thật,
+  Mở bằng một người đang gặp chuyện (cảnh vẽ, không phải bản đồ), chưa nói kết quả, 4–6 nhịp leo thang, twist ở 45–85%,
+  kết bằng chi tiết mới ≤12 từ, 43–65 giây (130–200 từ). Sự thật trước hết; cảm xúc chỉ sau khi sự thật đã rõ.
+- **`story`** (truyện hư cấu): kể theo phong cách "Ở cái làng này". Hook nói tiền đề như sự thật, tới giây 5 có một người vướng vào nó,
   một tiền đề mỗi video (`premise`), ví dụ nhỏ trước (`"story": "proof"`), rồi một con người chịu
   hậu quả (`"story": "human"`), hài trước cảm xúc sau, kết bằng câu cảm xúc ≤12 từ, dàn nhân vật
   quay lại, 43 giây đến 3 phút. Không sao chép làng, nhân vật hay luật của kênh khác.

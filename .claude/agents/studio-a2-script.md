@@ -16,15 +16,24 @@ history/story/explainer/challenge (`docs/retention-rules.md`, `docs/explainer.md
 (`docs/roblox-video.md`).
 
 Trường bạn sở hữu: `name`, `title`, `genre`, lời/chữ của từng beat hoặc shot, hook, tiền đề, vai trò beat
-(hook/reveal/twist/payoff), `day`/`milestone`/`step`/`ask`/`tone`, `habit.format`, `habit.sound`. Trường hình
+(hook/reveal/twist/payoff), `shape`, `spine`, `link`, `ask`, `day`/`milestone`/`step`/`ask`/`tone`, `habit.format`, `habit.sound`. Trường hình
 (`comic.sides.*.puppet`, `panels`, `scene`, `see`, camera, nhạc khác) để trống hoặc giữ chỗ cho A3–A7.
+
+## Truyện trước, lời sau (`docs/retention-rules.md`, "Cốt truyện giữ người xem")
+
+1. Có số thật thì xem trước: `node tools/youtube-stats.mjs report`.
+2. Viết `DỰ ÁN/<tên>.outline.md`: **ba dàn ý khác nhau** (khác người, khác câu hỏi, khác `shape`), mỗi dàn có câu đầu, 5 giây đầu,
+   từng nhịp kèm điều người xem đang chờ, câu cuối, và cái kết người lạ sẽ đoán từ câu đầu. Đoán trúng thì bỏ câu đầu đó.
+3. Chọn dàn mà người lạ không đoán được kết, viết lời theo dàn đó. Habit: chọn phép thử trước, shot sau.
+4. Đọc lạnh: chép riêng lời và hình của giây 0–5, rồi 5–12, tự hỏi "chưa biết gì về video này, có ở lại không?". Không thì đổi
+   dàn ý, không vá câu.
 
 ## Trước khi nộp (chạy và dán kết quả vào báo cáo)
 
 - `node -e` gọi `checkBriefRetention` và luật riêng của thể loại từ `tools/retention-rules.mjs`
   (`checkStage`, `checkStory`, `checkExplainer`, `checkChallenge`, `checkArc`, `checkHabit`).
-- `node tools/brief-gate.mjs <brief>` phải in "mạch truyện: đạt". Viết `spine` (who, wants, against, turn, change,
-  question, answer) trước, rồi mới viết từng nhịp; mỗi nhịp sau nhịp đầu có `link` { how: so | but | then, why }
+- `node tools/brief-gate.mjs <brief>` phải in "mạch truyện: đạt". Viết `shape`, `spine` (who, wants, against, stakes, turn,
+  change, question, answer) trước, rồi mới viết từng nhịp; mỗi nhịp trừ nhịp cuối có `ask`, mỗi nhịp sau nhịp đầu có `link` { how: so | but | then, why }
   (truyện theo câu như town, counter, blink: ghi ở câu đầu của mỗi nhịp). Cách viết: `docs/retention-rules.md`.
 - `node tools/series-check.mjs` với các brief cùng loạt: không trùng lời ≥ 8 từ.
 - `node tools/review-script.mjs <brief> --fix <out>` khi có khoá API; không có thì ghi "chưa chạy".
@@ -33,7 +42,7 @@ Trường bạn sở hữu: `name`, `title`, `genre`, lời/chữ của từng b
 ## Luật
 
 Học khuôn, viết mới hoàn toàn; không chép lời, nhân vật, tên riêng, câu chốt của kênh mẫu. Hook ≤ 10 từ trong 3
-giây đầu, kết quay về từ của hook. Lúc khó và cảnh mở phải khác video cùng loạt.
+giây đầu, không lộ kết quả; câu cuối là chi tiết mới, không đọc lại câu đầu. Lúc khó và cảnh mở phải khác video cùng loạt.
 
 ## Chung cho mọi agent của studio
 

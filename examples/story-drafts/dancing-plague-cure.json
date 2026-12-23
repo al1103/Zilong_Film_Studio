@@ -1,0 +1,122 @@
+{
+ "name": "dancing-plague-cure",
+ "title": "The City That Hired a Band to Stop the Dancing",
+ "genre": "history",
+ "draft": "Kịch bản chữ, chưa có hình. Sự thật: dancing-plague-cure.facts.md",
+ "premise": "A city tried to cure a dancing sickness by ordering more dancing.",
+ "shape": "backfire",
+ "spine": {
+  "who": "the city of Strasbourg, and one woman who will not stop dancing",
+  "wants": "the dancing to stop",
+  "against": "doctors who say the only cure is more dancing",
+  "stakes": "people are dancing until they collapse",
+  "turn": "the music pulls more people in, up to four hundred dancers",
+  "change": "the city bans its own cure",
+  "question": "What will make her stop dancing?",
+  "answer": "it ended in September, after the city had hired the band itself"
+ },
+ "hookCard": "SHE CAN'T STOP",
+ "beats": [
+  {
+   "role": "hook",
+   "title": "She can't stop",
+   "narration": "She has been dancing in this street for days. She can't stop.",
+   "ask": "What is wrong with her?",
+   "visualContext": {
+    "composition": "one woman dancing alone in a narrow street, neighbours at the doors",
+    "action": "she never stops moving for the whole shot"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "It spreads",
+   "narration": "And now it's spreading. It's July 1518 in Strasbourg, and within days more than thirty people are dancing with her until they collapse. So the city asks its doctors for a cure.",
+   "link": {
+    "how": "so",
+    "why": "people see her dancing in the street and start dancing too"
+   },
+   "ask": "Do the doctors know what to do?",
+   "visualContext": {
+    "composition": "the same street, dancers added one after another",
+    "action": "each new dancer steps in from a doorway; one goes down and gets up"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Doctor's orders",
+   "narration": "But the doctors don't say rest. They say the only cure is more dancing. Let them dance it out.",
+   "link": {
+    "how": "but",
+    "why": "the city asked for a cure and gets more of the sickness"
+   },
+   "ask": "Will the city really do that?",
+   "visualContext": {
+    "composition": "a doctor and two councilmen at a table, dancers through the window",
+    "action": "the doctor writes one word; the councilmen look at each other"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "The city hires a band",
+   "narration": "So the city opens its guild halls, hires musicians, and brings in strong men to hold up the dancers who can't stand anymore.",
+   "link": {
+    "how": "so",
+    "why": "the doctors ordered more dancing"
+   },
+   "ask": "Does the cure work?",
+   "visualContext": {
+    "composition": "a hall with a drummer and a piper, a strong man holding a dancer under the arms",
+    "action": "the drum starts, the held dancer's feet keep going"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "Up to 400",
+   "narration": "But music makes people want to dance. More and more join in. By August, some accounts count up to four hundred dancers.",
+   "link": {
+    "how": "but",
+    "why": "the band was hired to end the dancing"
+   },
+   "ask": "How does a city undo that?",
+   "visualContext": {
+    "composition": "the hall from above, full to the walls, people climbing in",
+    "action": "the crowd fills the frame from the edges to the middle"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "No more music",
+   "narration": "So the city bans its own cure. No dancing in public. No music at all. And the last dancers are sent out of town, to pray at a saint's shrine.",
+   "link": {
+    "how": "so",
+    "why": "the music made the dancing worse"
+   },
+   "ask": "Does that end it?",
+   "visualContext": {
+    "composition": "a drum with a cloth tied over it, a cart waiting at the gate",
+    "action": "a hand takes the drumsticks away; the cart rolls off with the dancers still moving"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "It stops",
+   "narration": "In September, it stops. People still argue about what started it. But everyone knows who hired the band.",
+   "link": {
+    "how": "so",
+    "why": "the music is gone and the last dancers have left the city"
+   },
+   "visualContext": {
+    "composition": "the empty street from the first shot",
+    "action": "the drummer walks through and tips his hat to the town hall"
+   }
+  }
+ ],
+ "publish": {
+  "title": "The City That Hired a Band to Stop the Dancing",
+  "thumbnails": [
+   "SHE CAN'T STOP",
+   "THE WRONG CURE",
+   "WHO HIRED THEM?"
+  ]
+ }
+}

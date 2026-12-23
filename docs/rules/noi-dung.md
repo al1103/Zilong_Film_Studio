@@ -12,15 +12,19 @@ A2, A5 và video-reviewer đọc cùng file luật của thể loại. Số li�
   **Từ 18/12 (tự dựng không chờ):** không dừng chờ ảnh. Agent chọn tờ nhân vật có sẵn hoặc nhân vật vẽ bằng code
   (flatcast, walker, khối R6) cho bản giao, và để `prompts.json` trong thư mục dự án để chủ repo thay khi muốn.
   Không vẽ mặt người thật, cờ hay biểu tượng chính trị.
+- **Cốt truyện giữ người xem là việc số một** (chủ repo 23/12: "cái tôi muôn nhát là cốt truyện để giữ chân ngừoi xem"):
+  5 giây đầu có một người và chuyện sắp hỏng; không lộ kết quả; mỗi nhịp để lại một câu hỏi; kết bằng chi tiết mới. Viết 3 dàn ý
+  rồi mới viết lời. Đọc docs/retention-rules.md, "Cốt truyện giữ người xem". Có số YouTube mới thì nhập vào
+  `tools/youtube-stats.mjs` (docs/so-lieu-youtube.md); số của kênh là riêng tư, không đưa vào git.
 - **Hai cổng bắt buộc cho mọi video mới** (chủ repo 23/12: "nâng cấp cơ mà sau này các video sau này cũng phải tuân theo nguyên
   tắc mà chất lượng phải tốt. và cốt truyện phải hay mạch lạc"): `tools/brief-gate.mjs`, mọi `make-*.sh` dựng từ brief tự gọi.
-  1. **Cốt truyện hay, mạch lạc**, trước lời đọc và Blender: brief có `spine` (ai muốn gì, gì cản, lật ra sao, đổi gì, câu hỏi của
-     hook và câu trả lời) và mỗi nhịp có `link` vì thế / nhưng. Chi tiết: docs/retention-rules.md, "Xương sống và móc nối".
+  1. **Cốt truyện hay, mạch lạc**, trước lời đọc và Blender: brief có `shape`, `spine` (ai muốn gì, gì cản, thua thì mất gì, lật ra sao, đổi gì,
+     câu hỏi của hook và câu trả lời), mỗi nhịp có `link` vì thế / nhưng và `ask`. Chi tiết: docs/retention-rules.md, "Xương sống và móc nối".
   2. **Hình đủ chi tiết**, trên khung xem trước, trước bản đầy đủ: không mảng phẳng trống lớn, không cháy sáng. Mức từng loại:
      docs/output-rubric.md, "Chi tiết hình".
   Trượt thì sửa kịch bản hoặc cảnh, không hạ mức. Video và brief trước 23/12 (`shotcraft/legacy-briefs.json`) chỉ cảnh báo.
 - **Kể cuốn hút nhất, tò mò từ khung đầu, hình đẹp nhất** cho mọi video (chủ repo 17/12): mở bằng câu hỏi
-  hoặc kết quả, leo thang, twist mạnh, khung cuối khớp khung đầu. Chi tiết docs/retention-rules.md.
+  chưa lộ đáp án, leo thang, twist mạnh. Chi tiết docs/retention-rules.md.
 
 Một bộ quy tắc duy nhất: [docs/retention-rules.md](../retention-rules.md), số liệu trong
 `shotcraft/retention-rules.json`, kiểm bằng `tools/retention-rules.mjs`, `tools/qa-video.mjs`
@@ -60,7 +64,7 @@ và `tools/series-check.mjs`. Viết brief hay chấm video thì đọc file đ�
   `make-habit.sh` đọc `approval.md` qua `tools/approval-check.mjs` (mã băm khớp khung hiện tại). Vẫn là việc của chủ
   repo: tải lên YouTube, việc tốn tiền, tài khoản/bảo mật, xoá không lấy lại được. Chi tiết: [docs/video-approver.md](../video-approver.md).
 - **Agent review kịch bản** (chủ repo, 16/12): `node tools/review-script.mjs brief.json --fix out.json`
-  chấm kịch bản có giữ chân người xem không, chỉ đúng beat và câu yếu, rồi sửa đúng chỗ đó và chấm lại.
+  cho người lạ đọc 12 giây đầu, chấm kịch bản có giữ chân người xem không, chỉ đúng beat và câu yếu, sửa rồi chấm lại.
   Tự chạy sau `title-to-brief` và trong `make-comic.sh`; báo cáo `.review.md`; tắt bằng `REVIEW=0`.
 - **Ba loại kẹt view** (chủ repo 17/12 "đọc và làm theo"): theo [docs/view-jail.md](../view-jail.md).
   Không chép kịch bản viral, không đăng cùng một kịch bản hai lần trên một kênh (bản 2D và 3D gấp giấy chỉ

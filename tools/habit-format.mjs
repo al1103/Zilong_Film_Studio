@@ -97,13 +97,13 @@ export function checkFormat(brief, table = loadFormats()) {
   // the ending
   if (f.ending === 'loop-question') {
     if (first.scene !== last.scene || (first.set || '') !== (last.set || '')) issues.push(`${tag}: end on the same scene as shot 1 (${first.scene}${first.set ? ` ${first.set}` : ''}), so it loops.`);
-    if (!asks(last) || !/\?/.test(String(last.text))) issues.push(`${tag}: the last shot asks the viewer something ("WHICH HEART / IS YOURS?").`);
+    if (!asks(last) || !/\?/.test(String(last.text))) issues.push(`${tag}: the last shot asks the viewer something only this video can ask.`);
   } else if (f.ending === 'split-answer') {
     if (last.scene !== 'split' || /\?/.test(String(last.text))) issues.push(`${tag}: end on the split with the answer, not a question ("RIGHT: DAY ${days}.").`);
   } else if (f.ending === 'emerge') {
     if (!WALKER.has(last.scene || 'street') || last.cam !== 'emerge' || Number(last.day ?? days) < days) issues.push(`${tag}: the last shot flies out of the chest onto the day-${days} street ("cam": "emerge").`);
   } else if (f.ending === 'punchline' || f.ending === 'verdict') {
-    if (/\?/.test(String(last.text))) issues.push(`${tag}: end on a statement, not a question (${f.ending === 'verdict' ? '"MYTH: BUSTED."' : '"10 MINUTES. / WORTH IT."'}).`);
+    if (/\?/.test(String(last.text))) issues.push(`${tag}: end on a statement, not a question (${f.ending === 'verdict' ? '"MYTH: BUSTED."' : '"LIFT\'S BROKEN. / STILL FINE."'}).`);
     if (f.ending === 'verdict' && last.tone !== 'reward') issues.push(`${tag}: the verdict is tone "reward".`);
   }
 

@@ -248,7 +248,7 @@ trước/sau. Code: `tools/comic-history/backdrop.py`, `Scenes`/`stairs` trong f
   nhãn ở 0,405H; không có chữ nào dưới 80% chiều cao.
 - Khoa học trung thực: biểu đồ ghi "linked", tên nghiên cứu ở mô tả, không hứa chữa bệnh hay thay đổi
   cơ thể; bảng nguồn ở `<brief>.facts.md`.
-- QA: 15–25 giây, không chấm lời đọc/khoảng lặng (không có giọng), chấm `story` bằng `checkHabit` và `arc` (mạch truyện: vật lộn, lúc suýt bỏ, twist 55–78%, kết quay lại hook, cảnh bên trong đi sau cảnh walker; xem docs/retention-rules.md).
+- QA: 15–25 giây, không chấm lời đọc/khoảng lặng (không có giọng), chấm `story` bằng `checkHabit` và `arc` (mạch truyện: vật lộn, twist 50–88%, phép thử lặp lại, cảnh bên trong đi sau cảnh walker; xem docs/retention-rules.md).
 
 ## Video 100 ngày 3D: nhân vật, camera và năm kỹ thuật (chủ repo 17/12)
 
@@ -270,7 +270,7 @@ cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuy
 6. **Âm thanh nhịp tim theo ngày:** tiếng tim khớp nhạc 140 BPM: ngày 1 nhanh và yếu (mỗi phách), ngày 100
    chậm và mạnh (mỗi 2 phách), to hơn ở cảnh tim. Nghe được thay đổi kể cả khi không đọc chữ.
 7. **Kết nối vòng:** shot cuối là đúng cảnh và góc máy của shot 1 (tim ngày 100, orbit ngược chiều để khung cuối
-   trùng khung đầu) với câu hỏi kéo bình luận ("WHICH HEART / IS YOURS?"), dùng lại từ của hook; nhạc dừng gắt để lặp liền.
+   trùng khung đầu) với câu hỏi kéo bình luận viết riêng cho video (chỉ khuôn `rewind`; "WHICH ... / IS YOURS?" đã dùng quá nhiều, bị chặn); nhạc dừng gắt để lặp liền.
 8. **Gợi ý nâng cấp:** mỗi lần gửi duyệt kèm 3–5 gợi ý chưa dùng (docs/retention-rules.md).
 
 QA mục `look` kiểm tra tự động (`checkCamera` trong tools/retention-rules.mjs): kiểu camera hợp lệ, `dive`

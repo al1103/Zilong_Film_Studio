@@ -52,6 +52,12 @@ export function checkSeries(briefs, rules = loadRetentionRules()) {
       issues.push(`${a.name} and ${b.name} are both ${b.era} ${b.kind}s: change the era or the kind between them.`);
     }
   }
+  // Same way of telling twice in a row reads as the same video (docs/retention-rules.md "Cốt truyện giữ người xem").
+  for (let i = 1; i < briefs.length; i += 1) {
+    if (briefs[i].shape && briefs[i].shape === briefs[i - 1].shape && briefs[i].shape !== 'same-test') {
+      issues.push(`${items[i - 1].name} and ${items[i].name} are both told as "${briefs[i].shape}": pick another shape (shotcraft/retention-rules.json "shapes").`);
+    }
+  }
   let run = 1;
   for (let i = 1; i < items.length; i += 1) {
     const both = alternates(briefs[i]) && alternates(briefs[i - 1]);   // a Blink chapter is not part of a run

@@ -2,6 +2,8 @@
 
 Đọc khi dựng bằng make-blocky.sh, make-roblox.sh hoặc make-blink.sh. Lời chủ repo giữ nguyên văn.
 
+- **Cốt truyện giữ người xem** (chủ repo 23/12): mở bằng một người đang vướng luật, không liệt kê ví dụ; câu đầu mỗi nhịp có `link` và
+  `ask`; không câu khuôn. docs/retention-rules.md, "Cốt truyện giữ người xem".
 - **Bản giao truyện khối (Roblox) (chủ repo 18/12):** mỗi video một bản `<tên>-no-voice.mp4` **không lời và không nhạc**,
   âm thanh chỉ gồm tiếng nền (ambience), tiếng động tay chân (foley) và hiệu ứng (hard SFX), kèm `.srt`; chủ repo tự lồng
   tiếng sau. Mặc định `blocky.music: false` trong `opuscraft.config.json` (`--music` để bật lại cho một lần).
