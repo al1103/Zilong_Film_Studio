@@ -52,6 +52,28 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() els
 SUBJECTS = os.path.join(HERE, '..', '..', 'shotcraft', 'body-subjects.json')
 
 
+def detail_on():
+    """habit.detail (opuscraft.config.json, owner 23/12 "Nâng cả ba loại"), HABIT_DETAIL=0/1 for one run:
+    textured tissue, a tissue backdrop in place of black, and day-100 light that keeps its surface."""
+    v = os.environ.get('HABIT_DETAIL', '')
+    if v != '':
+        return v not in ('0', 'false', 'off')
+    try:
+        with open(os.path.join(HERE, '..', '..', 'opuscraft.config.json'), encoding='utf-8') as fh:
+            return bool(json.load(fh).get('habit', {}).get('detail', True))
+    except (OSError, ValueError):
+        return True
+
+
+DETAIL = detail_on()
+GLOW_MAX = 1.5                      # with detail on, no surface emits more than this: past it AgX goes white
+
+
+def cap(v, most=GLOW_MAX):
+    """A glow strength, squeezed softly under `most` when detail is on (0.4 stays 0.33, 7 becomes 1.4)."""
+    return most * (1 - math.exp(-v / most)) if DETAIL and v > 0 else v
+
+
 def flag(name, default=None):
     if name in ARGV:
         k = ARGV.index(name)
@@ -181,7 +203,9 @@ def reset():
             break
         except TypeError:
             continue
-    vs.exposure = 0.2
+    vs.exposure = 0.05 if DETAIL else 0.2
+    if DETAIL and hasattr(ee, 'bloom_intensity'):
+        ee.bloom_intensity = 0.05
     wd = bpy.data.worlds.new('inside')
     sc.world = wd
     wd.use_nodes = True
@@ -250,6 +274,109 @@ def link_input(nt, src, p, names):
         if n in p.inputs:
             nt.links.new(src, p.inputs[n])
             return
+
+
+def surface(nt, p, col, coords, grain=26.0, vein=None, vein_scale=2.2, vein_fac=0.5, bump=0.35, deep=0.62):
+    """Close-up skin for an organ (detail on): cloudy tone, fine grain in the bump, and thin branching
+    vessels under the surface in the colour `vein`. `col` is the base colour socket."""
+    if not DETAIL:
+        return
+    big = nt.nodes.new('ShaderNodeTexNoise')
+    big.inputs['Scale'].default_value = grain * 0.12
+    big.inputs['Detail'].default_value = 3.0
+    fine = nt.nodes.new('ShaderNodeTexNoise')
+    fine.inputs['Scale'].default_value = grain
+    fine.inputs['Detail'].default_value = 5.0
+    fine.inputs['Roughness'].default_value = 0.62
+    for n in (big, fine):
+        nt.links.new(coords, n.inputs['Vector'])
+    tone = math_node(nt, 'ADD', math_node(nt, 'MULTIPLY', big.outputs['Fac'], 0.62),
+                     math_node(nt, 'MULTIPLY', fine.outputs['Fac'], 0.38))
+    ramp = nt.nodes.new('ShaderNodeMapRange')
+    ramp.inputs['From Min'].default_value, ramp.inputs['From Max'].default_value = 0.36, 0.64
+    ramp.inputs['To Min'].default_value, ramp.inputs['To Max'].default_value = deep, 1.0
+    nt.links.new(tone, ramp.inputs['Value'])
+    mul = nt.nodes.new('ShaderNodeMix')
+    mul.data_type, mul.blend_type = 'RGBA', 'MULTIPLY'
+    mul.inputs['Factor'].default_value = 1.0
+    nt.links.new(col, mul.inputs['A'])
+    nt.links.new(ramp.outputs['Result'], mul.inputs['B'])
+    res = mul.outputs['Result']
+    height = fine.outputs['Fac']
+    if vein:
+        warp = nt.nodes.new('ShaderNodeMix')                # wavy coordinates, so vessels wander
+        warp.data_type = 'RGBA'
+        warp.inputs['Factor'].default_value = 0.14
+        nt.links.new(coords, warp.inputs['A'])
+        nt.links.new(big.outputs['Color'], warp.inputs['B'])
+        vor = nt.nodes.new('ShaderNodeTexVoronoi')
+        vor.feature = 'DISTANCE_TO_EDGE'
+        vor.inputs['Scale'].default_value = vein_scale
+        nt.links.new(warp.outputs['Result'], vor.inputs['Vector'])
+        line = nt.nodes.new('ShaderNodeMapRange')
+        line.interpolation_type = 'SMOOTHSTEP'
+        line.inputs['From Min'].default_value, line.inputs['From Max'].default_value = 0.012, 0.05
+        line.inputs['To Min'].default_value, line.inputs['To Max'].default_value = vein_fac, 0.0
+        nt.links.new(vor.outputs['Distance'], line.inputs['Value'])
+        res = mix_rgb(nt, line.outputs['Result'], res, vein)
+        height = math_node(nt, 'ADD', height, math_node(nt, 'MULTIPLY', line.outputs['Result'], 0.5))
+    link_input(nt, res, p, ['Base Color'])
+    bm = nt.nodes.new('ShaderNodeBump')
+    bm.inputs['Strength'].default_value = bump
+    bm.inputs['Distance'].default_value = 0.05
+    nt.links.new(height, bm.inputs['Height'])
+    link_input(nt, bm.outputs[0], p, ['Normal'])
+
+
+BACKS = {}                          # set name -> its tissue backdrop (detail on)
+
+
+def tissue_back(name, coll, m, day1, day100):
+    """A wall of out-of-focus tissue that stays behind the subject whatever way the camera turns
+    (detail on): soft cells and strands in the set's own colours, lit in the middle, dark at the rim."""
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    grad = nt.nodes.new('ShaderNodeTexGradient')
+    grad.gradient_type = 'SPHERICAL'
+    nt.links.new(tc.outputs['Object'], grad.inputs['Vector'])
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.name = 'shift'
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    noise = nt.nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value = 3.4
+    noise.inputs['Detail'].default_value = 4.0
+    noise.inputs['Distortion'].default_value = 1.2
+    vor = nt.nodes.new('ShaderNodeTexVoronoi')
+    vor.feature = 'F1'
+    vor.inputs['Scale'].default_value = 9.0
+    for n in (noise, vor):
+        nt.links.new(mp.outputs[0], n.inputs['Vector'])
+    warm = value(nt, 'warm', 0.0)
+    col = mix_rgb(nt, warm.outputs[0], day1, acc(day100))
+    cells = math_node(nt, 'POWER', math_node(nt, 'SUBTRACT', 1.0, vor.outputs['Distance']), 2.0)
+    pat = math_node(nt, 'MULTIPLY', math_node(nt, 'POWER', noise.outputs['Fac'], 1.6), math_node(nt, 'ADD', cells, 0.45))
+    lit = math_node(nt, 'ADD', math_node(nt, 'MULTIPLY', math_node(nt, 'POWER', grad.outputs['Fac'], 1.5), 2.6), 0.14)
+    em = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(col, em.inputs['Color'])
+    nt.links.new(math_node(nt, 'MULTIPLY', pat, lit), em.inputs['Strength'])
+    nt.links.new(em.outputs[0], out.inputs[0])
+    bm = bmesh.new()
+    bmesh.ops.create_circle(bm, cap_ends=True, segments=64, radius=1.0)
+    o = obj_from_bm(name, bm, m, coll, smooth=False)
+    return o
+
+
+def follow(o, cam, dist=17.0):
+    """Stand the backdrop squarely behind the view; the pattern slides a little as the camera turns."""
+    m = cam.rotation_euler.to_matrix()
+    o.location = cam.location + m @ Vector((0, 0, -dist))
+    o.rotation_euler = cam.rotation_euler
+    e = cam.rotation_euler
+    k = 11.0 * max(1.0, 46.0 / cam.data.lens)           # a wide lens sees more of the wall
+    o.scale = (k, k, k)
+    o.active_material.node_tree.nodes['shift'].inputs['Location'].default_value = (-0.55 * e.z, 0.55 * e.x, 0.0)
 
 
 def obj_from_bm(name, bm, mat, coll, smooth=True):
@@ -368,6 +495,11 @@ def motes(name, center, spread, n, coll, color, seed):
 
 
 def glow_disc(name, loc, size, coll, day1=(0.30, 0.03, 0.05, 1), day100=(0.42, 0.22, 0.04, 1)):
+    if DETAIL:
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        BACKS[name.split('-')[0]] = tissue_back(name, coll, m, day1, day100)
+        return m
     m, nt, out = nodes_mat(name)
     tc = nt.nodes.new('ShaderNodeTexCoord')
     grad = nt.nodes.new('ShaderNodeTexGradient')
@@ -507,6 +639,9 @@ class Heart:
         self.backdrop(coll)
 
     def backdrop(self, coll):
+        if DETAIL:
+            self.back = glow_disc('heart-back', self.c, 12, coll)
+            return
         m, nt, out = nodes_mat('heart-back')
         tc = nt.nodes.new('ShaderNodeTexCoord')
         grad = nt.nodes.new('ShaderNodeTexGradient')
@@ -557,6 +692,8 @@ class Heart:
         bump.inputs['Strength'].default_value = 0.25
         nt.links.new(noise.outputs['Fac'], bump.inputs['Height'])
         link_input(nt, bump.outputs[0], p, ['Normal'])
+        surface(nt, p, mul.outputs['Result'], tc.outputs['Object'], grain=20.0, vein=(0.20, 0.012, 0.03, 1),
+                vein_scale=2.6, vein_fac=0.55, bump=0.45)
         # a rim of light that turns gold on day 100
         lw = nt.nodes.new('ShaderNodeLayerWeight')
         lw.inputs['Blend'].default_value = 0.35
@@ -601,7 +738,7 @@ class Heart:
         for mat, glow in ((self.mat, lerp(0.6, 2.2, state) * (0.6 + 0.6 * squeeze)),
                           (self.cor, lerp(0.15, 5.5, state) * (0.55 + 0.7 * squeeze))):
             mat.node_tree.nodes['warm'].outputs[0].default_value = state
-            mat.node_tree.nodes['glow'].outputs[0].default_value = glow
+            mat.node_tree.nodes['glow'].outputs[0].default_value = cap(glow, 0.42 if mat is self.cor else 0.9)
         self.back.node_tree.nodes['warm'].outputs[0].default_value = state
         self.rim.data.color = rim_color(state)
         self.rim.data.energy = lerp(650, 900, state) * (1 + 0.25 * squeeze)
@@ -791,11 +928,11 @@ class Vessel:
             o.scale = [o['size']] * 3
         nt = self.wall_mat.node_tree
         nt.nodes['warm'].outputs[0].default_value = state
-        nt.nodes['glow'].outputs[0].default_value = lerp(0.0, 1.6, state) * (0.75 + 0.25 * math.sin(t * 9))
+        nt.nodes['glow'].outputs[0].default_value = cap(lerp(0.0, 1.6, state) * (0.75 + 0.25 * math.sin(t * 9)), 1.1)
         nt.nodes['flowmap'].inputs['Location'].default_value = (0, -0.15 * t * (1 + state), 0)
         cn = self.cell_mat.node_tree
         cn.nodes['warm'].outputs[0].default_value = state
-        cn.nodes['glow'].outputs[0].default_value = lerp(0.2, 1.4, state)
+        cn.nodes['glow'].outputs[0].default_value = cap(lerp(0.2, 1.4, state))
 
 
 # ------------------------------------------------------------------ the leg muscle
@@ -907,7 +1044,7 @@ class Muscle:
         self.root.scale = (1 - con, 1 + con * 0.8, 1 + con * 0.8)
         nt = self.mat.node_tree
         nt.nodes['warm'].outputs[0].default_value = state
-        nt.nodes['glow'].outputs[0].default_value = lerp(0.6, 5.0, state)
+        nt.nodes['glow'].outputs[0].default_value = cap(lerp(0.6, 5.0, state), 0.62)
         nt.nodes['base_glow'].outputs[0].default_value = lerp(0.0, 0.25, state)
         self.back.node_tree.nodes['warm'].outputs[0].default_value = state
         nt.nodes['phase'].outputs[0].default_value = -t * lerp(0.25, 1.1, state)
@@ -1005,9 +1142,11 @@ def meta_mesh(name, elements, coll, res=0.05):
     return me
 
 
-def tissue_material(name, day1, day100, rough=0.35, sss=0.3, noise_scale=6.0, emit_day100=None):
+def tissue_material(name, day1, day100, rough=0.35, sss=0.3, noise_scale=6.0, emit_day100=None, skin=None):
     """Organ surface: day-1 colour to day-100 colour ("warm"), a facing rim that glows ("glow")
     in the day-100 emission colour, and the object's colour (red channel) as a per-object pulse."""
+    if DETAIL:                                             # room above the base colour for highlights and grain
+        day100 = tuple(v * k for v, k in zip(day100[:3], (0.86, 0.76, 0.70))) + (1,)
     m, nt, out = nodes_mat(name)
     p = principled(nt, out)
     tc = nt.nodes.new('ShaderNodeTexCoord')
@@ -1033,6 +1172,7 @@ def tissue_material(name, day1, day100, rough=0.35, sss=0.3, noise_scale=6.0, em
     bump.inputs['Strength'].default_value = 0.2
     nt.links.new(noise.outputs['Fac'], bump.inputs['Height'])
     link_input(nt, bump.outputs[0], p, ['Normal'])
+    surface(nt, p, mul.outputs['Result'], tc.outputs['Object'], **(skin or {}))
     lw = nt.nodes.new('ShaderNodeLayerWeight')
     lw.inputs['Blend'].default_value = 0.4
     rim = math_node(nt, 'POWER', lw.outputs['Facing'], 2.5)
@@ -1050,7 +1190,7 @@ def tissue_material(name, day1, day100, rough=0.35, sss=0.3, noise_scale=6.0, em
 
 def set_mat(m, **vals):
     for k, v in vals.items():
-        m.node_tree.nodes[k].outputs[0].default_value = v
+        m.node_tree.nodes[k].outputs[0].default_value = cap(v) if k == 'glow' else v
 
 
 def lights_for(obj, name, c, coll, target, key=480, rim=700):
@@ -1067,9 +1207,11 @@ class Lung:
         coll.objects.link(self.root)
         self.root.location = c
         self.mat = tissue_material('airway', (0.55, 0.32, 0.34, 1), (0.85, 0.48, 0.5, 1), rough=0.3, sss=0.35,
-                                   noise_scale=9.0)
+                                   noise_scale=9.0,
+                                    skin=dict(vein=(0.42, 0.05, 0.09, 1), vein_scale=2.0, vein_fac=0.55))
         self.sac_mat = tissue_material('air-sac', (0.5, 0.22, 0.26, 1), (0.95, 0.45, 0.48, 1), rough=0.28, sss=0.5,
-                                       noise_scale=4.0)
+                                       noise_scale=4.0,
+                                    skin=dict(grain=9.0, vein=(0.50, 0.03, 0.07, 1), vein_scale=2.4, vein_fac=0.65, bump=0.3))
         rnd = random.Random(31)
         self.tips = []
         count = [0]
@@ -1162,9 +1304,11 @@ class Knee:
         coll.objects.link(self.root)
         self.root.location = c
         self.bone = tissue_material('knee-bone', (0.62, 0.58, 0.52, 1), (0.9, 0.84, 0.72, 1), rough=0.42, sss=0.15,
-                                    noise_scale=5.0)
+                                    noise_scale=5.0,
+                                    skin=dict(grain=34.0, vein=(0.36, 0.20, 0.13, 1), vein_scale=1.5, vein_fac=0.32, bump=0.55, deep=0.5))
         self.cart = tissue_material('cartilage', (0.55, 0.62, 0.72, 1), (0.78, 0.88, 0.95, 1), rough=0.12, sss=0.4,
-                                    noise_scale=12.0)
+                                    noise_scale=12.0,
+                                    skin=dict(grain=18.0, bump=0.2, deep=0.78))
         self.tendon = tissue_material('knee-tendon', (0.75, 0.7, 0.62, 1), (0.95, 0.9, 0.8, 1), rough=0.25, sss=0.2,
                                       noise_scale=14.0, emit_day100=acc((1.0, 0.75, 0.3, 1)))
         bone_me = lambda me: (me.materials.append(self.bone), me)[1]
@@ -1213,6 +1357,15 @@ class Knee:
         for o in (self.quad_t, self.pat_t):
             coll.objects.link(o)
             o.parent = self.root
+        self.caps = []
+        if DETAIL:                                        # where a tendon is anchored: a rounded end, not a cut rod
+            ball = ball_mesh('tendon-end', 2)
+            ball.materials.append(self.tendon)
+            for k in range(4):
+                o = bpy.data.objects.new(f'tendon-end{k}', ball)
+                coll.objects.link(o)
+                o.parent = self.root
+                self.caps.append(o)
         # the thigh muscle above the kneecap: fibres that fire on the step
         self.fmat = Muscle.fibre_material(self)
         rnd = random.Random(17)
@@ -1270,6 +1423,10 @@ class Knee:
         place_rod(self.quad_t, quad, pat + Vector((0, 0.02, 0.3)), 0.11)
         tub = Matrix.Rotation(bend, 3, 'X') @ Vector((0, -0.42, -0.86))
         place_rod(self.pat_t, pat + rot @ Vector((0, 0.02, -0.3)), tub, 0.095)
+        ends = (quad, pat + Vector((0, 0.02, 0.3)), pat + rot @ Vector((0, 0.02, -0.3)), tub)
+        for o, at, r in zip(self.caps, ends, (0.112, 0.112, 0.097, 0.097)):
+            o.location = at
+            o.scale = (r, r, r * 1.25)
         load = 0.5 - 0.5 * math.cos(2 * math.pi * ph)        # 1 = knee bent and loaded, 0 = let go
         for o in self.fluid:
             seen = 1.0 if o['day1'] else state
@@ -1285,7 +1442,7 @@ class Knee:
         set_mat(self.tendon, warm=state, glow=lerp(1.6, 1.2, state))
         nt = self.fmat.node_tree
         nt.nodes['warm'].outputs[0].default_value = state
-        nt.nodes['glow'].outputs[0].default_value = lerp(0.4, 5.0, state)
+        nt.nodes['glow'].outputs[0].default_value = cap(lerp(0.4, 5.0, state), 0.62)
         nt.nodes['base_glow'].outputs[0].default_value = lerp(0.0, 0.2, state)
         nt.nodes['phase'].outputs[0].default_value = -t * lerp(0.25, 1.2, state)
         self.back.node_tree.nodes['warm'].outputs[0].default_value = state
@@ -1309,7 +1466,8 @@ class Bone:
         self.root.location = c
         self.root.rotation_euler = (0, math.radians(-8), math.radians(14))
         self.shell = tissue_material('cortex', (0.55, 0.52, 0.48, 1), (0.88, 0.82, 0.7, 1), rough=0.55, sss=0.1,
-                                     noise_scale=3.0)
+                                     noise_scale=3.0,
+                                    skin=dict(grain=30.0, vein=(0.36, 0.20, 0.13, 1), vein_scale=1.4, vein_fac=0.35, bump=0.6, deep=0.48))
         self.strut = self.strut_material()
         bm = bmesh.new()                                  # the hard outer wall, cut open at the front
         rings, seg = [], 40
@@ -1376,6 +1534,10 @@ class Bone:
         p = principled(nt, out)
         warm = value(nt, 'warm', 0.0)
         link_input(nt, mix_rgb(nt, warm.outputs[0], (0.5, 0.48, 0.45, 1), (0.9, 0.85, 0.74, 1)), p, ['Base Color'])
+        if DETAIL:
+            tc = nt.nodes.new('ShaderNodeTexCoord')
+            surface(nt, p, mix_rgb(nt, warm.outputs[0], (0.5, 0.48, 0.45, 1), (0.74, 0.62, 0.48, 1)), tc.outputs['Object'],
+                    grain=5.0, bump=0.5, deep=0.45)
         set_input(p, ['Roughness'], 0.4)
         set_input(p, ['Subsurface Weight', 'Subsurface'], 0.2)
         info = nt.nodes.new('ShaderNodeObjectInfo')
@@ -1401,6 +1563,8 @@ class Bone:
             k = thick * (1 + 0.12 * hit)
             o.scale = (b[0] * k, b[1] * k, b[2] if b[2] != b[0] else b[2] * k)
         set_mat(self.strut, warm=state, glow=lerp(0.5, 7.0, state))
+        if DETAIL:                                        # the signal colours the struts, their bone still shows
+            self.strut.node_tree.nodes['glow'].outputs[0].default_value = lerp(0.35, 0.62, state)
         set_mat(self.shell, warm=state, glow=lerp(0.05, 0.6, state))
         self.inner.data.energy = lerp(40, 160, state)
         self.inner.data.color = rim_color(state)
@@ -1522,9 +1686,11 @@ class Gut:
         coll.objects.link(self.root)
         self.root.location = c
         self.stomach_mat = tissue_material('stomach-wall', (0.42, 0.14, 0.14, 1), (0.82, 0.4, 0.26, 1),
-                                           rough=0.32, sss=0.45, noise_scale=5.0)
+                                           rough=0.32, sss=0.45, noise_scale=5.0,
+                                    skin=dict(vein=(0.36, 0.05, 0.07, 1), vein_scale=2.0, vein_fac=0.5))
         self.gut_mat = tissue_material('gut-wall', (0.38, 0.12, 0.14, 1), (0.85, 0.44, 0.28, 1),
-                                       rough=0.34, sss=0.4, noise_scale=7.0)
+                                       rough=0.34, sss=0.4, noise_scale=7.0,
+                                    skin=dict(vein=(0.36, 0.05, 0.07, 1), vein_scale=2.6, vein_fac=0.5))
         # stomach pouch
         s_ctrl = [Vector((x, y, z)) for x, y, z in (
             (-0.35, 0.20, 2.10), (0.02, 0.26, 1.98), (0.30, 0.30, 1.60), (0.55, 0.30, 1.05),
@@ -1709,6 +1875,10 @@ def main():
         for k, cl in colls.items():
             cl.hide_render = k != name
         sets[name].pose(t, lt, s, state)
+        if name in BACKS:
+            follow(BACKS[name], sets[name].cam)
+        if DETAIL and hasattr(sets[name], 'rim'):       # the bright day-100 rim must not eat the edge
+            sets[name].rim.data.energy *= lerp(1.0, 0.62, state) if name in ('heart', 'lung') else 1.0
         sc.camera = sets[name].cam
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)

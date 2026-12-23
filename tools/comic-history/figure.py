@@ -34,9 +34,10 @@ import math
 import os
 import random
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 import actions as ACT
+import backdrop as BACK
 
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 _FONTS = {}
@@ -320,8 +321,19 @@ SKY_PATH = (((150, 170, 215), (252, 214, 196)), SKIES['day'], ((64, 52, 128), (2
 
 
 class Scenes:
-    def __init__(self):
+    def __init__(self, detail=False):
         self._cache = {}
+        self.detail = detail                        # the richer sets of backdrop.py (habit.detail, owner 23/12)
+
+    def city(self, out, name, horizon, scroll, rise=0):
+        """The town behind a scene, `scroll` pixels gone past."""
+        if self.detail:
+            BACK.city(out, name, horizon, scroll, rise)
+            return
+        city = self._skyline(name, horizon)
+        off = int(scroll) % city.width
+        out.alpha_composite(city, (-off, rise))
+        out.alpha_composite(city, (city.width - off, rise))
 
     def _sky(self, name):
         key = ('sky', name)
@@ -418,16 +430,19 @@ class Scenes:
             out.alpha_composite(s2)
         speed = stride_length(mood, gname) * hf / cyc if walk else 0.0
         dist = speed * t
-        city = self._skyline(names[-1] if u > 0.5 else names[0], horizon)
-        off = int(dist * 0.12) % city.width
+        kind = names[-1] if u > 0.5 else names[0]
         rise = int(min(0.12 * H, dist * 0.04)) if gname == 'climb' else 0   # the city sinks as we climb
-        out.alpha_composite(city, (-off, rise))
-        out.alpha_composite(city, (city.width - off, rise))
+        if self.detail:
+            BACK.sky(out, kind, t, dist)
+        self.city(out, kind, horizon, dist * 0.12, rise)
         d = ImageDraw.Draw(out)
-        night = names[-1 if u > 0.5 else 0] != 'day'
+        night = kind != 'day'
         lamps_on = night and (len(names) == 1 or u > 0.6)
         if gname == 'climb':
-            self.stairs(out, t, hf, foot_y, wx, night, walk, cyc)
+            if self.detail:
+                hill = BACK.hillside(kind)
+                BACK.slide(out, hill, dist * 0.2, horizon + rise - 70)
+            self.stairs(out, t, hf, foot_y, wx, night, walk, cyc, kind)
             if p.get('dim'):
                 out.alpha_composite(Image.new('RGBA', (W, H), (8, 8, 18, int(255 * float(p['dim'])))))
                 return {}
@@ -437,6 +452,26 @@ class Scenes:
             if rain:
                 self.rain(out, t, foot_y)
             return marks
+        if self.detail:
+            BACK.street(out, t, kind, dist, hf, foot_y, lamps_on, self._glow(240, (255, 200, 120)), hf / (0.34 * H))
+        else:
+            self._flat_ground(out, d, dist, hf, foot_y, night, lamps_on)
+        if p.get('dim'):
+            out.alpha_composite(Image.new('RGBA', (W, H), (8, 8, 18, int(255 * float(p['dim'])))))
+            return {}
+        # the walker's shadow: a squashed dark ellipse under the feet
+        sh = Image.new('RGBA', (int(hf * 0.7), int(hf * 0.09)), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).ellipse((0, 0, sh.width - 1, sh.height - 1), fill=(0, 0, 0, 110))
+        out.alpha_composite(sh, (int(wx - sh.width / 2), int(foot_y - sh.height / 2 + 4)))
+        phase = (t / cyc) if walk else 0.0
+        self.ghost(out, t, p, wx, foot_y, hf, walk, gname, cyc)
+        marks = walker(out, wx, foot_y, hf, phase, mood, walk, hair=p.get('hair'), sweat_t=t, gait=gname)
+        if rain:
+            self.rain(out, t, foot_y)
+        return marks
+
+    def _flat_ground(self, out, d, dist, hf, foot_y, night, lamps_on):
+        """The plain pavement, kerb, road and lamp posts (habit.detail off, and the other genres)."""
         pave_top = int(foot_y - 0.07 * hf)
         pave = (58, 58, 74) if night else (150, 150, 160)
         road = (30, 30, 42) if night else (90, 90, 100)
@@ -463,19 +498,6 @@ class Scenes:
                 pool = Image.new('RGBA', (500, 120), (0, 0, 0, 0))
                 ImageDraw.Draw(pool).ellipse((0, 0, 500, 120), fill=(255, 200, 120, 46))
                 out.alpha_composite(pool, (int(lx + 77 - 250), int(foot_y - 50)))
-        if p.get('dim'):
-            out.alpha_composite(Image.new('RGBA', (W, H), (8, 8, 18, int(255 * float(p['dim'])))))
-            return {}
-        # the walker's shadow: a squashed dark ellipse under the feet
-        sh = Image.new('RGBA', (int(hf * 0.7), int(hf * 0.09)), (0, 0, 0, 0))
-        ImageDraw.Draw(sh).ellipse((0, 0, sh.width - 1, sh.height - 1), fill=(0, 0, 0, 110))
-        out.alpha_composite(sh, (int(wx - sh.width / 2), int(foot_y - sh.height / 2 + 4)))
-        phase = (t / cyc) if walk else 0.0
-        self.ghost(out, t, p, wx, foot_y, hf, walk, gname, cyc)
-        marks = walker(out, wx, foot_y, hf, phase, mood, walk, hair=p.get('hair'), sweat_t=t, gait=gname)
-        if rain:
-            self.rain(out, t, foot_y)
-        return marks
 
     def ghost(self, out, t, p, wx, foot_y, hf, walk, gname, cyc):
         """Day 1 as a faint ghost a step behind the day-100 walker (p["ghost"], habit upgrade
@@ -489,7 +511,7 @@ class Scenes:
         phase = (t / cyc + 0.37) if walk else 0.0
         walker(out, wx - dx, gy, hf, phase, 'tired', walk, alpha=0.36, sweat_t=t, gait=gname)
 
-    def stairs(self, out, t, hf, foot_y, wx, night, walk=True, cyc=1.2):
+    def stairs(self, out, t, hf, foot_y, wx, night, walk=True, cyc=1.2, kind='day'):
         """Outdoor concrete steps going up to the right, moving back and down under the climber's
         planted feet (STAIRS from the 3D sprites), with a rail and a soft top face for the 3/4 view."""
         S = STAIRS
@@ -515,6 +537,8 @@ class Scenes:
             poly += [P(x0, z), P(x0 + S['tread'], z)]
         poly += [(poly[-1][0], H + 10), (poly[0][0], H + 10)]
         d.polygon(poly, fill=side)
+        if self.detail:
+            self._stair_wall(layer, P, ph, poly, side, k_px, kind)
         for k in ks:
             z = S['rise'] * k - 2 * S['rise'] * ph
             x0 = S['riser'] - S['tread'] + S['tread'] * k - 2 * S['tread'] * ph
@@ -525,8 +549,24 @@ class Scenes:
             d.polygon([(a[0], a[1] - depth * 0.55), (b[0], b[1] - depth * 0.55), (b[0], b[1] + depth * 0.45),
                        (a[0], a[1] + depth * 0.45)], fill=top)
             d.line([(a[0], a[1] + depth * 0.45), (b[0], b[1] + depth * 0.45)], fill=nose, width=max(3, int(0.012 * k_px)))
+            if self.detail:                      # a grip strip near the nose, the shade under it, wear on the tread
+                g = depth * 0.30
+                d.line([(a[0] + 0.02 * k_px, a[1] + g), (b[0] - 0.01 * k_px, b[1] + g)], fill=mix(top, side, 0.45), width=max(2, int(0.008 * k_px)))
+                d.line([(a[0], a[1] + depth * 0.45 + 0.012 * k_px), (b[0], b[1] + depth * 0.45 + 0.012 * k_px)],
+                       fill=mix(side, (0, 0, 0), 0.30), width=max(2, int(0.009 * k_px)))
+                d.line([(a[0], a[1] - depth * 0.5), (b[0], b[1] - depth * 0.5)], fill=mix(top, side, 0.55), width=max(2, int(0.01 * k_px)))
         # handrail on the far side: posts every two steps, a rail parallel to the flight
         rail_h = 0.55
+        steel = (60, 64, 80)
+        if self.detail:                          # thin balusters and a lower rail between the posts
+            for q in range(-48, 51):
+                xq = S['riser'] - S['tread'] * 0.5 + S['tread'] * (q / 3) - 2 * S['tread'] * ph
+                zq = (xq - S['riser'] + S['tread'] * 0.5) / S['tread'] * S['rise']
+                p0, p1 = P(xq, zq + 0.07), P(xq, zq + rail_h)
+                if -20 < p0[0] < W + 20:
+                    d.line([(p0[0], p0[1] - depth * 0.5), (p1[0], p1[1] - depth * 0.5)], fill=steel + (125,), width=max(3, int(0.008 * k_px)))
+            lo = [P(x, (x - S['riser'] + S['tread'] * 0.5) / S['tread'] * S['rise'] + 0.07) for x in (-3.0, 3.0)]
+            d.line([(x, y - depth * 0.5) for x, y in lo], fill=steel, width=max(4, int(0.014 * k_px)))
         for k in range(-16, 17, 2):
             z = S['rise'] * k - 2 * S['rise'] * ph
             x0 = S['riser'] - S['tread'] * 0.5 + S['tread'] * k - 2 * S['tread'] * ph
@@ -535,7 +575,52 @@ class Scenes:
         ra = P(-3.0, -3.0 * S['rise'] / S['tread'] + rail_h)
         rb = P(3.0, 3.0 * S['rise'] / S['tread'] + rail_h)
         d.line([(ra[0], ra[1] - depth * 0.5), (rb[0], rb[1] - depth * 0.5)], fill=(60, 64, 80), width=max(10, int(0.03 * k_px)))
+        if self.detail:                          # light along the top of the hand rail
+            e = 0.010 * k_px
+            d.line([(ra[0], ra[1] - depth * 0.5 - e), (rb[0], rb[1] - depth * 0.5 - e)], fill=mix(steel, (255, 255, 255), 0.38), width=max(3, int(0.007 * k_px)))
         out.alpha_composite(layer)
+
+    def _stair_wall(self, layer, P, ph, poly, side, k_px, kind):
+        """The mass under the flight: stone courses with staggered joints and rough concrete, all
+        repeating every two steps like the flight itself, so it moves with the steps and never jumps."""
+        S = STAIRS
+        tr, rs = S['tread'], S['rise']
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        dark, lite = mix(side, (0, 0, 0), 0.26), mix(side, (255, 255, 255), 0.12)
+        w1 = max(3, int(0.009 * k_px))
+        x_off, z_off = -2 * tr * ph, -2 * rs * ph
+        for j in range(-34, 18):                 # courses one step high; joints two treads apart
+            z = rs * j + z_off
+            (xa, ya), (xb, yb) = P(-4.0, z), P(4.0, z)
+            if max(ya, yb) < -40 or min(ya, yb) > H + 200:
+                continue
+            d.line([(xa, ya), (xb, yb)], fill=dark, width=w1)
+            d.line([(xa, ya + w1), (xb, yb + w1)], fill=lite, width=max(2, w1 // 2))
+            for q in range(-14, 15):
+                x = tr * (2 * q + (j % 2)) + x_off
+                a, b = P(x, z), P(x, z + rs)
+                if -20 < a[0] < W + 20:
+                    d.line([a, b], fill=dark, width=w1)
+        a, b = 2 * tr * k_px * S['sx'], 2 * rs * k_px
+        tile = BACK.concrete(kind, a, b)
+        ox, oy = P(0.0, 0.0)                     # whole tiles per cycle, so the end meets the start exactly
+        ox, oy = ox - ph * tile.width, oy + ph * tile.height
+        x = (ox % tile.width) - tile.width
+        while x < W:
+            y = (oy % tile.height) - tile.height
+            while y < H:
+                BACK._paste(img, tile, x, y)
+                y += tile.height
+            x += tile.width
+        shade_ = BACK.cached(('stairshade', kind), lambda: BACK.ramp((0, 0, 0), (0, 0, 0), H))
+        shade_ = shade_.copy()
+        shade_.putalpha(Image.linear_gradient('L').resize((W, H)).point(lambda v: int(max(0, v - 90) * 0.55)))
+        img.alpha_composite(shade_)
+        mask = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(mask).polygon(poly, fill=255)
+        img.putalpha(ImageChops.multiply(img.split()[3], mask))
+        layer.alpha_composite(img)
 
     def rain(self, out, t, ground):
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
