@@ -32,7 +32,17 @@ const STOPWORDS = new Set([
   'rat', 'hon', 'nhat', 'cai', 'viet', 'ban', 'nguoi',
 ]);
 
-const normalizeText = (value) => String(value ?? '')
+// The scorers compare every style with every keyword, so the same few thousand strings come back
+// hundreds of times: these pure helpers remember their answers.
+const remember = (fn) => {
+  const known = new Map();
+  return (key) => {
+    if (!known.has(key)) known.set(key, fn(key));
+    return known.get(key);
+  };
+};
+
+const normalizeText = remember((value) => String(value ?? '')
   .normalize('NFKD')
   .replace(/[\u0300-\u036f]/g, '')
   .replace(/đ/g, 'd')
@@ -40,7 +50,7 @@ const normalizeText = (value) => String(value ?? '')
   .toLowerCase()
   .replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ')
   .replace(/\s+/g, ' ')
-  .trim();
+  .trim());
 
 const tokensOf = (value) => normalizeText(value)
   .split(' ')
@@ -48,11 +58,13 @@ const tokensOf = (value) => normalizeText(value)
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+const wordPattern = remember((normalized) => new RegExp(`(?:^|[^a-z0-9])${escapeRegex(normalized)}(?:[^a-z0-9]|$)`));
+
 const phraseIn = (source, keyword) => {
   const normalizedKeyword = normalizeText(keyword);
   if (!normalizedKeyword) return false;
   if (!/[a-z]/.test(normalizedKeyword)) return source.includes(normalizedKeyword);
-  return new RegExp(`(?:^|[^a-z0-9])${escapeRegex(normalizedKeyword)}(?:[^a-z0-9]|$)`).test(source);
+  return wordPattern(normalizedKeyword).test(source);
 };
 
 const CONCEPTS = [
@@ -72,11 +84,11 @@ const CONCEPTS = [
 
 const UNSAFE_ALIASES = new Set(['on', 'hat', 'song', 'mo', 've', 'ban', 'co', 'do', 'ra', 'vao', 'mot', 'no']);
 
-const isSafeAlias = (alias) => {
+const isSafeAlias = remember((alias) => {
   const normalized = normalizeText(alias);
   if (!normalized || UNSAFE_ALIASES.has(normalized)) return false;
   return normalized.length >= 3 || /\d/.test(normalized) || /[\u4e00-\u9fff]/.test(normalized);
-};
+});
 
 const safeTerms = (terms) => terms.filter(isSafeAlias);
 
@@ -84,9 +96,9 @@ const FOCUS_NORMALIZED = Object.fromEntries(
   Object.entries(FOCUS).map(([key, values]) => [normalizeText(key), values])
 );
 
-const conceptFor = (term) => CONCEPTS.find((terms) =>
+const conceptFor = remember((term) => CONCEPTS.find((terms) =>
   safeTerms(terms).some((candidate) => phraseIn(normalizeText(term), candidate))
-);
+));
 
 const textOf = (style) =>
   [style.summary, style.use, style.description, style.label].filter(Boolean).join(' ');

@@ -4,7 +4,7 @@
 
 **Bất kể dùng model nào (Claude, WorkBuddy, Codex, model khác), mọi dự án video trong repo này đều PHẢI đi qua bộ studio-agent. Không được tự làm trọn một video một mình.**
 
-- Đọc trước: `docs/studio-agents.md`, `CLAUDE.md` (mục "Luôn chia việc cho agent"), `.claude/agents/*.md`.
+- Đọc trước: `AGENTS.md` (luật chung, có bảng "đọc gì cho việc gì"), rồi chỉ file `docs/rules/` của việc đang làm. Chạy bằng DeepSeek: `docs/deepseek.md`.
 - Phiên chính đóng vai **đạo diễn**: mở sổ bằng `node tools/studio.mjs intake <thư mục> --brief|--genre [--dimension 3d]`.
 - Gọi đúng vai: `studio-a0-facts` … `studio-a10-qc`; `video-reviewer` + `video-approver` ở cổng A8 và A10.
 - Ghi cổng bằng `node tools/studio.mjs gate <dir> <A0..A10> pass|fail --done "..." --measure "..." --blocked "..." [--to A2]`.
@@ -16,8 +16,8 @@
 ### Lỗi đã từng mắc (21/12/2026) — không lặp lại
 
 - Đã clone/merge/render/sửa brief/SRT và dùng **một agent generic** để phản biện kịch bản, **không mở sổ studio, không chạy A0–A10, không dùng `video-reviewer`/`video-approver`**.
-- Lý do kỹ thuật từng gặp: thể thức `town` chưa có profile trong `shotcraft/studio-profiles.json`; `profileFor` trả `story` → pipeline `make-comic.sh` (sai, phải `make-blocky.sh`). Cách đúng: A1 đo ≥3 mẫu, thêm profile `town`, đạo diễn soát, rồi mới `intake`.
-- Công cụ Agent có thể không expose tên `studio-a2-script`...; khi đó **đọc file `.claude/agents/<tên>.md` và giao đúng vai cho agent generic**, không được bỏ qua cổng.
+- Lý do kỹ thuật từng gặp: thể thức `town` chưa có profile nên `intake` chọn `make-comic.sh`. Đã sửa 23/12: `town` và `counter` có hồ sơ riêng, dựng bằng `make-blocky.sh`.
+- Công cụ Agent có thể không expose tên `studio-a2-script`...; khi đó **chạy `node tools/studio.mjs prompt <thư mục> A2` và giao nguyên đề bài in ra cho agent generic**, không được bỏ qua cổng.
 
 ## Thói quen khác của chủ repo
 

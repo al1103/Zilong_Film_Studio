@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { measureVideo, scoreMeasurements } from '../tools/qa-video.mjs';
+import { measureCached, measureVideo, scoreMeasurements } from '../tools/qa-video.mjs';
 
 test('silent, dark video fails audio and brightness', () => {
   const result = scoreMeasurements({ hasAudio: false, avgLuma: 9, blackSegments: [], freezeSegments: [] });
@@ -122,4 +122,26 @@ test('picture layer: long still frames and puppets too small at feed size lower 
   assert.equal(bad.scores.visual, 6);
   assert.match(bad.notes.visual, /still for 4.5s at 10.0s/);
   assert.equal(scoreMeasurements(m, null, {}).scores.visual, undefined, 'no picture check without a comic brief or layout');
+});
+
+test('the fast brightness pass agrees with the full frame, and a measured file is not decoded twice', { skip: spawnSync('ffmpeg', ['-version']).status !== 0 }, () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'opuscraft-qa-cache-'));
+  try {
+    const file = path.join(directory, 'clip.mp4');
+    const dir = path.join(directory, 'cache');
+    const make = (source) => assert.equal(spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', source, '-pix_fmt', 'yuv420p', file]).status, 0);
+    make('testsrc2=s=540x960:d=1');
+    const measured = measureCached(file, { dir });
+    const full = spawnSync('ffmpeg', ['-hide_banner', '-i', file, '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const lumas = [...full.matchAll(/YAVG=([0-9.]+)/g)].map((m) => Number(m[1]));
+    assert.ok(Math.abs(measured.avgLuma - lumas.reduce((a, b) => a + b, 0) / lumas.length) < 0.15);
+    const [entry] = readdirSync(dir);
+    writeFileSync(path.join(dir, entry), JSON.stringify({ ...measured, avgLuma: 1 }));
+    assert.equal(measureCached(file, { dir }).avgLuma, 1, 'read from the cache');
+    assert.notEqual(measureCached(file, { dir, fresh: true }).avgLuma, 1, '--fresh measures again');
+    make('color=c=gray:s=540x960:d=1');
+    assert.notEqual(measureCached(file, { dir }).avgLuma, measured.avgLuma, 'a new render under the same name is a new file');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

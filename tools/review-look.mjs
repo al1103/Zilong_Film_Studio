@@ -5,16 +5,16 @@
 // and checks them against those lines:
 //   1. code: the look plan (checkLook), each frame's brightness, and for a day-100
 //      body3d shot a clear pixel difference from the same set on day 1;
-//   2. agent: a second Claude looks at each frame beside its "see" line and scores
+//   2. agent: a second model that can see pictures looks at each frame beside its "see" line and scores
 //      how well it matches (0-10), naming what is off.
 //
 //   node tools/review-look.mjs BRIEF.json PREVIEW_DIR [--report OUT.look.md] [--no-agent]
 //
 // Exit 0: passes, render the whole video. Exit 1: fails (the report says which shot).
-// Exit 2: the code checks pass but the agent could not run (no Claude credentials,
+// Exit 2: the code checks pass but the agent could not run (no Claude or DeepSeek credentials,
 // network): a person looks at PREVIEW_DIR/sheet.jpg and the report, and the full
 // render waits for their OK (make-habit.sh: LOOK_APPROVED=1).
-// Credentials: `ant auth login` or ANTHROPIC_API_KEY, read by the SDK; OPUSCRAFT_MODEL
+// Credentials: `ant auth login`, ANTHROPIC_API_KEY or DEEPSEEK_API_KEY (tools/llm.mjs); OPUSCRAFT_MODEL
 // overrides the model.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +22,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadQualityConfig } from './quality-config.mjs';
 import { checkLook, genreOf, rulesFor } from './retention-rules.mjs';
+import { makeClient } from './llm.mjs';
 import { DEFAULT_MODEL, responseText } from './review-script.mjs';
 
 const LOOKER = 'You check frames of a short vertical video before it is rendered in full. For each frame you get the line that says what it must show. You are strict about what is visibly there: the character pose, the camera, the light and any body change the line names. You do not judge taste, only whether the frame shows what the line says and reads at a glance on a phone. Two things weigh most: the opening frames must make a viewer curious about what happens inside the body without showing it yet, and every 3D close-up inside the body must be understood at once: a clear organ label, one idea, and the day-1 against day-100 difference plain to see.';
@@ -71,10 +72,7 @@ export function buildContent(brief, measured) {
 }
 
 export async function agentReview(brief, measured, { client, model = process.env.OPUSCRAFT_MODEL || DEFAULT_MODEL } = {}) {
-  if (!client) {
-    const { default: Anthropic } = await import('@anthropic-ai/sdk');
-    client = new Anthropic();
-  }
+  client ||= await makeClient({ task: 'review-look', cache: true });
   const message = await client.beta.messages.stream({
     model,
     max_tokens: 16000,

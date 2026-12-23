@@ -46,7 +46,11 @@ FRAMES=$(node -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1])
 PER=$(( (FRAMES + JOBS - 1) / JOBS ))
 pids=()
 [ "${REUSE_FRAMES:-0}" = 1 ] && JOBS=0   # REUSE_FRAMES=1: frames already rendered, only redo sound, mux, QA
-[ "$JOBS" -gt 0 ] && rm -rf "$WORK/probe"
+if [ "$JOBS" -gt 0 ]; then
+  rm -rf "$WORK/probe"
+  # frames of an older brief, set or quality are dropped, not kept (tools/render-cache.mjs)
+  node tools/render-cache.mjs begin "$WORK/frames" "$(node tools/render-cache.mjs key blink "$WORK/tl.json" "$RES" "$SAMPLES")"
+fi
 for ((j = 0; j < JOBS; j++)); do
   a=$(( j * PER )); b=$(( a + PER - 1 )); [ $b -ge "$FRAMES" ] && b=$(( FRAMES - 1 ))
   blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline "$WORK/tl.json" --faces "$WORK/faces" \

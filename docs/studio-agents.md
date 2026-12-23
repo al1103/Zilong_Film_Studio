@@ -39,7 +39,7 @@ A0 và A1 chạy song song. A2 chờ cả hai (lịch sử: A2 không viết khi
 
 ## Cách chạy
 
-Phiên Claude chính là đạo diễn: nó mở sổ, gọi agent bằng công cụ Agent (`subagent_type` là tên agent), soát cổng
+Phiên chính là đạo diễn: nó mở sổ, gọi agent bằng công cụ Agent (`subagent_type` là tên agent), soát cổng
 và ghi sổ. Subagent không gọi được subagent, nên agent `studio-director` chỉ dùng khi muốn một lượt soát cổng độc
 lập (nhận dự án, hoặc kết luận một cổng), còn việc gọi agent luôn do phiên chính.
 
@@ -47,6 +47,7 @@ lập (nhận dự án, hoặc kết luận một cổng), còn việc gọi age
 node tools/studio.mjs profiles                                    # các hồ sơ thể loại
 node tools/studio.mjs intake /mnt/project-files/out/studio/<tên> --genre history --title "..."
 node tools/studio.mjs next  /mnt/project-files/out/studio/<tên>   # agent chạy được ngay + checklist
+node tools/studio.mjs prompt /mnt/project-files/out/studio/<tên> A1  # đề bài trọn vẹn, khi công cụ không gọi agent theo tên
 node tools/studio.mjs gate  /mnt/project-files/out/studio/<tên> A1 pass \
   --done "..." --measure "..." --blocked "không"
 node tools/studio.mjs gate  ... A10 fail --to A5 --done "..." --measure "..." --blocked "..."
@@ -104,6 +105,8 @@ khớp chúng vào khuôn dựng có sẵn và thêm hai thể loại riêng c�
 | `challenge` | riêng repo | challenge | 2D / 2D | `make-comic.sh` (kinetic.shots) | bắt buộc |
 | `habit` | riêng repo (100 ngày) | habit | 3D / 3D | `make-habit.sh` | bắt buộc (số sức khoẻ) |
 | `roblox` | 4.5 trailer game | story + `look: roblox` | 3D / 3D | `make-roblox.sh` | khi có sự thật thật |
+| `town` | riêng repo ("Ở thị trấn này...") | story + `format: town` | 3D / 3D | `make-blocky.sh` | khi có sự thật thật |
+| `counter` | riêng repo (truyện có bộ đếm) | story + `format: counter` | 3D / 3D | `make-blocky.sh` | khi có sự thật thật |
 | `product-ad` | 4.6 quảng cáo | chưa có | 2D / 2D, 3D | chưa có | khi có sự thật thật |
 
 Chi tiết từng hồ sơ (khung, độ dài, nhịp, giọng, cấu trúc, đóng gói) ở `shotcraft/studio-profiles.json`; số đo
@@ -133,7 +136,7 @@ và bối cảnh, nên đạo diễn chỉ đổi khi chiều cũ không thể �
 | A7 trộn nhạc + tiếng động vào bản giao | file giao chỉ có ambience, foley, hard SFX; nhạc là stem riêng `music-stem.wav` | chủ repo 18/12, `delivery` trong `opuscraft.config.json` |
 | giọng nam tài liệu tiếng Anh cho Short bản đồ | `.srt` tiếng Anh, chủ repo thu | như trên |
 | thumbnail clickbait | thumbnail đúng phim, chữ không lặp tiêu đề | `docs/youtube-policy.md` |
-| nhạc có giấy phép cho trailer game | nhạc và tiếng động tự làm bằng code | `CLAUDE.md` mục chính sách YouTube |
+| nhạc có giấy phép cho trailer game | nhạc và tiếng động tự làm bằng code | `docs/rules/youtube.md` |
 | A3 vẽ nhân vật | tờ có sẵn hoặc vẽ bằng code (flat, walker, khối R6) cho bản giao; prompt để sẵn trong thư mục dự án | chủ repo 18/12: dựng không chờ chủ repo |
 | A8 giấu 5 chữ vàng, A9 trò chơi chữ | chỉ cho hồ sơ truyện trẻ em khi brief muốn | không phải luật chung của kênh |
 | A1 tải video mẫu | hồ sơ đã đo thì dùng số đã lưu; video mới chỉ từ file chủ repo đưa | không tải lại, tôn trọng quyền |

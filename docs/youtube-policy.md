@@ -92,7 +92,7 @@ quảng cáo đầy đủ; bạo lực trong thumbnail hoặc 7 giây đầu →
 
 **Cách làm:** nói rõ năm và nơi trên màn hình (luật kể chuyện đã có: neo thời gian/địa điểm sớm); trận đánh
 kể bằng mũi tên, đất đổi màu, con số, không cảnh máu, xác, tra tấn; thumbnail không chữ "BLOOD", "MASSACRE",
-"BEHEADED"; không cờ hay biểu tượng chính trị (CLAUDE.md).
+"BEHEADED"; không cờ hay biểu tượng chính trị (AGENTS.md).
 
 ## 5. Tiêu đề và thumbnail
 

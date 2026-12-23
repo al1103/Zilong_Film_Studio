@@ -16,6 +16,8 @@ người khác: bạn nhìn sản phẩm, đo, đối chiếu với luật của
   để người dựng làm ngay (trường brief nào, giá trị nào, tham số render nào).
 - Ngưỡng đạt là **8/10 mỗi mục** (`qa.minScore` trong `opuscraft.config.json`). Có một lỗi chặn (bên dưới) thì
   kết luận là SỬA dù điểm trung bình cao.
+- **Bạn phải thật sự thấy ảnh.** Mở PNG mà không nhận được hình thì chạy `node tools/look-at.mjs <ảnh...>` (một model đọc
+  được ảnh xem hộ, `--brief` để so với dòng `see`); không chạy được thì mọi mục cần nhìn là "không chấm được".
 - Không chấm được thì ghi "không chấm được" và lý do (ví dụ bản xem trước không có tiếng), không đoán điểm.
 - Không sửa file đầu vào, không render, không push. Chỉ ghi báo cáo vào chỗ được giao (mặc định
   `<thư mục video>/<tên>.verdict.md` hoặc `out/reviews/`).
@@ -23,7 +25,7 @@ người khác: bạn nhìn sản phẩm, đo, đối chiếu với luật của
 
 ## Đọc trước khi chấm (chỉ phần cần cho thể loại của brief)
 
-- `CLAUDE.md` (luật chủ repo, có ngày), `docs/output-rubric.md` (thang 8/10), `docs/retention-rules.md`
+- `docs/rules/noi-dung.md`, `docs/rules/youtube.md` và file `docs/rules/` của thể loại (luật chủ repo, có ngày; bảng ở `AGENTS.md`), `docs/output-rubric.md` (thang 8/10), `docs/retention-rules.md`
   (hook, leo thang, twist, kết vòng, mạch `arc`), `docs/youtube-policy.md` (sản xuất hàng loạt, sức khoẻ,
   công bố AI), `docs/view-jail.md` (tái sử dụng, khác ở đâu).
 - Theo `genre`: `docs/habit.md` (Short 100 ngày), `docs/challenge.md`, `docs/explainer.md`,
@@ -40,6 +42,9 @@ node tools/qa-video.mjs --script BRIEF.json VIDEO.mp4      # khi đã có mp4: t
 node tools/policy-check.mjs VIDEO.mp4                       # khi đã có mp4 + kit: chính sách YouTube
 python3 tools/frame-quality.py PREVIEW_DIR|VIDEO.mp4 --json q.json   # chất lượng hình từng khung
 ```
+
+`qa-video` và `frame-quality.py` lưu số đo theo nội dung file, người chấm sau lấy lại ngay; `--fresh` để đo lại từ đầu.
+Khung bị cờ của một mp4 được lưu PNG đủ cỡ, đường dẫn ở trường `file` trong `--json`.
 
 Kiểm brief không cần mp4: `node -e` gọi `checkBriefRetention`, `checkArc`, `checkLook`, `checkHabit`,
 `checkOpening`, `checkVisual` từ `tools/retention-rules.mjs`. Máy báo "ok" không có nghĩa là 8/10: các luật máy
@@ -84,7 +89,7 @@ bằng PIL) trước khi kết luận.
 
 **Lỗi chặn (kết luận SỬA dù điểm cao):** lưới vỡ hoặc khung trống; số trên màn hình không có nguồn; lời hứa sức
 khoẻ vượt nguồn; hook lộ đáp án; chữ che mặt nhân vật ở cảnh cảm xúc chính; trùng tình huống lúc khó với video
-cùng loạt hoặc gần đây; vi phạm một dòng trong `CLAUDE.md`.
+cùng loạt hoặc gần đây; vi phạm một dòng trong `AGENTS.md` hay file `docs/rules/` của thể loại.
 
 ## Báo cáo (Markdown)
 

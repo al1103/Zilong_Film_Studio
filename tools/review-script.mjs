@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// review-script.mjs — the retention reviewer: a second Claude reads a finished
+// review-script.mjs — the retention reviewer: a second model reads a finished
 // brief the way a viewer scrolling the feed would, scores it against the house
 // retention rules (docs/retention-rules.md), points at the exact beat and field
 // that loses the viewer, and (with --fix) has the writer rewrite only those
@@ -10,8 +10,8 @@
 //        [--rounds N] [--report out.review.md] [--lang vi|en]
 //
 // Exit 0: the brief passes. Exit 1: it still needs work (the feedback says where).
-// Exit 2: the review could not run (no Claude credentials, network); the brief is untouched.
-// Credentials: `ant auth login` or ANTHROPIC_API_KEY, read by the SDK. OPUSCRAFT_MODEL
+// Exit 2: the review could not run (no Claude or DeepSeek credentials, network); the brief is untouched.
+// Credentials: `ant auth login`, ANTHROPIC_API_KEY or DEEPSEEK_API_KEY (tools/llm.mjs). OPUSCRAFT_MODEL
 // overrides the model; REVIEW_LANG sets the feedback language (vi by default).
 //
 // Only text is rewritten: a beat's narration or title, the comic hook card, the
@@ -20,10 +20,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CLAUDE_MODEL, makeClient as llmClient } from './llm.mjs';
 import { loadQualityConfig } from './quality-config.mjs';
 import { checkBriefRetention, checkOpening, checkVisual, genreOf, loadRetentionRules, promptRules, wordCount } from './retention-rules.mjs';
 
-export const DEFAULT_MODEL = 'claude-opus-5-5';
+export const DEFAULT_MODEL = CLAUDE_MODEL;
 export const AREAS = ['idea', 'hook', 'opening', 'escalation', 'twist', 'ending', 'clarity'];
 export const TEXT_FIELDS = ['narration', 'title', 'hook', 'premise', 'publishTitle', 'thumbnail'];
 const FIELDS = [...TEXT_FIELDS, 'events'];
@@ -222,7 +223,7 @@ export function applyPatches(script, patches) {
 export function responseText(message) {
   if (message.stop_reason === 'refusal') {
     const why = message.stop_details?.explanation || message.stop_details?.category || 'no reason given';
-    throw new Error(`Claude declined to review this script (${why}).`);
+    throw new Error(`The model declined to review this script (${why}).`);
   }
   if (message.stop_reason === 'max_tokens') throw new Error('The review was cut off at the token limit.');
   return message.content.filter((block) => block.type === 'text').map((block) => block.text).join('');
@@ -244,11 +245,7 @@ async function ask(client, model, schema, system, prompt) {
 const REVIEWER = 'You are the retention editor for a channel of short history and story videos. You review scripts before they are animated and point at the exact line that loses the viewer. You are strict and concrete, and you never change facts.';
 const WRITER = 'You revise short-video scripts. You change only the spots you are given and keep every fact.';
 
-async function makeClient(client) {
-  if (client) return client;
-  const { default: Anthropic } = await import('@anthropic-ai/sdk');
-  return new Anthropic();
-}
+const makeClient = (client) => client || llmClient({ task: 'review-script', cache: true });
 
 // One review. The verdict is decided here, not by the model alone: every score
 // at the pass mark and no pipeline check left.

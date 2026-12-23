@@ -36,11 +36,11 @@ export COMIC_FORMAT=$(node -e 'console.log(JSON.parse(require("fs").readFileSync
 export BACKDROPS=${BACKDROPS:-$(cd "$(dirname "$BRIEF")" && pwd)}
 echo "[comic] format: $COMIC_FORMAT"
 
-# Retention review (tools/review-script.mjs): a second Claude reads the script as a
+# Retention review (tools/review-script.mjs): a second model reads the script as a
 # scrolling viewer would, names the beat and line that lose them, and rewrites only
 # those lines. Feedback lands in out/<name>.review.md. Skipped with REVIEW=0, when the
 # brief already has a newer <brief>.review.md beside it (title-to-brief reviewed it), or
-# when no Claude credentials are set (the original brief is used, with a warning).
+# when no Claude or DeepSeek credentials are set (the original brief is used, with a warning).
 REVIEW_NOTE="${BRIEF%.json}.review.md"
 if [ "${REVIEW:-1}" != 0 ] && ! { [ -f "$REVIEW_NOTE" ] && [ "$REVIEW_NOTE" -nt "$BRIEF" ]; }; then
   set +e
@@ -48,7 +48,7 @@ if [ "${REVIEW:-1}" != 0 ] && ! { [ -f "$REVIEW_NOTE" ] && [ "$REVIEW_NOTE" -nt 
   STATUS=$?
   set -e
   if [ "$STATUS" = 2 ]; then
-    echo "[comic] script review could not run (no Claude credentials?); using the brief as written" >&2
+    echo "[comic] script review could not run (no Claude or DeepSeek credentials?); using the brief as written" >&2
   else
     [ "$STATUS" = 1 ] && echo "[comic] the reviewer still has notes; see out/${NAME}.review.md" >&2
     if [ "$STATUS" = 1 ] && [ "${REVIEW_STRICT:-0}" = 1 ]; then exit 1; fi

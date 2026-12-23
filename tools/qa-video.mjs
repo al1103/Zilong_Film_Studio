@@ -2,6 +2,7 @@
 // qa-video.mjs — measure a rendered video against docs/output-rubric.md and
 // fail when an automatically measurable criterion scores below the target.
 import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +10,7 @@ import { loadQualityConfig } from './quality-config.mjs';
 import { narrationGaps } from '../src/briefVideoUtils.js';
 import { checkArc, checkBriefRetention, checkLook, checkFeedLegibility, checkOpening, checkOpeningFrames, checkScenes, checkStage, checkVisual, genreOf, loadRetentionRules, rulesFor, wordCount } from './retention-rules.mjs';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALL_RULES = loadRetentionRules();
 
 // The pass mark: qa.minScore in opuscraft.config.json (8), or OPUSCRAFT_QA_MIN.
@@ -236,7 +238,9 @@ export function measureVideo(file) {
   const picture = (info.streams || []).find((stream) => stream.codec_type === 'video') || {};
 
   const video = run(['-i', file, '-an', '-vf',
-    'signalstats,metadata=print:key=lavfi.signalstats.YAVG,blackdetect=d=0.1:pix_th=0.06,freezedetect=n=0.001:d=1',
+    // black and freeze runs on the full frame; the average brightness on a quarter-size copy (within 0.1/255 of
+    // the full frame, and signalstats is nine tenths of the time of this pass)
+    'blackdetect=d=0.1:pix_th=0.06,freezedetect=n=0.001:d=1,scale=iw/4:ih/4:flags=area+accurate_rnd,signalstats,metadata=print:key=lavfi.signalstats.YAVG',
     '-f', 'null', '-']);
   const lumas = [...video.matchAll(/lavfi\.signalstats\.YAVG=([0-9.]+)/g)].map((match) => Number(match[1]));
   const avgLuma = lumas.length ? lumas.reduce((sum, value) => sum + value, 0) / lumas.length : 0;
@@ -264,8 +268,23 @@ export function measureVideo(file) {
     hasAudio, loudnessLufs, speechStart, avgLuma, blackSegments, freezeSegments, opening };
 }
 
+// The measurements of a file, kept in .cache/measure by content (and by this script's): A8, video-reviewer,
+// video-approver and A10 each run QA on the same mp4. Scores are always computed fresh from the brief and rules.
+export function measureCached(file, { dir = process.env.QA_CACHE_DIR || path.join(ROOT, '.cache', 'measure'), fresh = false } = {}) {
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(fileURLToPath(import.meta.url))).update(JSON.stringify(ALL_RULES.opening || {})).update(fs.readFileSync(file)).digest('hex');
+  const saved = path.join(dir, `${hash}.json`);
+  if (!fresh) {
+    try { return { ...JSON.parse(fs.readFileSync(saved, 'utf8')), file }; } catch { /* not measured yet */ }
+  }
+  const measured = measureVideo(file);
+  try { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(saved, JSON.stringify(measured)); } catch { /* the cache is optional */ }
+  return measured;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
+  const fresh = args.includes('--fresh');
+  if (fresh) args.splice(args.indexOf('--fresh'), 1);
   const scriptAt = args.indexOf('--script');
   const script = scriptAt === -1 ? null : JSON.parse(fs.readFileSync(args.splice(scriptAt, 2)[1], 'utf8'));
   const styleAt = args.indexOf('--style');
@@ -278,7 +297,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const kitBase = kitAt === -1 ? undefined : args.splice(kitAt, 2)[1];
   const files = args;
   if (!files.length) {
-    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform|explainer|challenge|habit] [--style name] [--layout timeline.json] [--kit OUT_BASE] <video.mp4> [...more.mp4]');
+    console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform|explainer|challenge|habit] [--style name] [--layout timeline.json] [--kit OUT_BASE] [--fresh] <video.mp4> [...more.mp4]');
     process.exit(1);
   }
   let failed = false;
@@ -289,7 +308,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       continue;
     }
     const kit = kitBase === undefined ? undefined : readKit(kitBase === 'auto' ? file.replace(/\.mp4$/, '') : kitBase);
-    const result = scoreMeasurements(measureVideo(file), script, { style, genre, layout, kit });
+    const result = scoreMeasurements(measureCached(file, { fresh }), script, { style, genre, layout, kit });
     console.log(`\n${file}: ${result.pass ? 'PASS' : `FAIL (${result.failing.join(', ')})`}`);
     for (const [key, score] of Object.entries(result.scores)) {
       console.log(`  ${score >= TARGET_SCORE ? '✓' : '✗'} ${key.padEnd(10)} ${score.toFixed(1)}/10  ${result.notes[key]}`);

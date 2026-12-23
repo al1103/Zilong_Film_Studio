@@ -44,11 +44,11 @@ và model GLTF/CAD. Hướng dẫn gốc nằm ở `shotcraft/lemo-opuscar/style
 ### Chỉ cần tiêu đề
 
 ```bash
-ant auth login            # hoặc export ANTHROPIC_API_KEY=...
+ant auth login            # hoặc export ANTHROPIC_API_KEY=..., hoặc DEEPSEEK_API_KEY=... (docs/deepseek.md)
 npm run make:title -- "Chiến dịch Điện Biên Phủ"
 ```
 
-Claude viết brief (beat, lời dẫn, từ khoá tìm ảnh, ghi chú khung hình) vào
+Claude hoặc DeepSeek viết brief (beat, lời dẫn, từ khoá tìm ảnh, ghi chú khung hình) vào
 `out/briefs/<slug>.json`, rồi `make:brief` dựng lồng tiếng, phụ đề, render và grade.
 Cuối cùng `npm run qa` chấm từng video theo `docs/output-rubric.md`; lệnh trả lỗi nếu
 tiêu chí nào dưới 8/10. Chi tiết ở `docs/title-to-video.md`.

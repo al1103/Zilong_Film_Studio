@@ -1,0 +1,70 @@
+# Chạy studio bằng DeepSeek
+
+Chủ repo 23/12: "tối ưu hệ thông sao phù hợp với cả chạy deepseek". Cả quy trình chạy được bằng DeepSeek; cách chạy bằng
+Claude giữ nguyên. Số liệu về model lấy từ tài liệu chính thức của DeepSeek, xem ngày 23/12/2026.
+
+## Bật trong 3 bước
+
+1. Lấy key ở platform.deepseek.com, đặt trong terminal của máy bạn, không dán vào chat hay file trong repo:
+   Git Bash `export DEEPSEEK_API_KEY=...`, PowerShell `setx DEEPSEEK_API_KEY "..."` rồi mở terminal mới.
+2. Thử: `node tools/llm.mjs ping`. Dòng `JSON ok, pictures ok` là dùng được (tốn vài trăm token).
+3. Mở repo bằng một trong các công cụ dưới đây và giao việc như thường.
+
+| Công cụ | Cách chạy | Luật nạp từ | Agent A0–A10 |
+|---|---|---|---|
+| Claude Code + DeepSeek | `bash tools/claude-deepseek.sh` | `CLAUDE.md` → `AGENTS.md` | gọi theo tên như với Claude |
+| WorkBuddy / CodeBuddy | chọn DeepSeek Flash (khai báo bên dưới) | `CODEBUDDY.md` → `AGENTS.md` | `node tools/studio.mjs prompt <thư mục> A2` |
+| DeepSeek Harness | `npx @deepseek-ai/dsh web` ở thư mục repo, key nhập ở Settings → Models | tự nạp `AGENTS.md` | như trên |
+| Codex hay công cụ khác đọc `AGENTS.md` | như thường | `AGENTS.md` | như trên |
+
+`prompt` ghép vai, dự án, file luật cần đọc, checklist cổng và lần trượt gần nhất thành một đề bài, nên công cụ không gọi
+được agent theo tên vẫn đi đủ 11 khâu và hai lượt chấm riêng.
+
+**WorkBuddy / CodeBuddy:** thêm vào `.codebuddy/models.json` ở thư mục người dùng (lưu UTF-8 không BOM, rồi mở lại ứng dụng):
+
+```json
+{ "models": [{ "id": "deepseek-flash", "name": "DeepSeek Flash", "vendor": "DeepSeek",
+  "url": "https://api.deepseek.com/v1/chat/completions", "apiKey": "${DEEPSEEK_API_KEY}",
+  "maxInputTokens": 128000, "maxOutputTokens": 8192, "supportsToolCall": true, "supportsImages": true }] }
+```
+
+`supportsImages` phải là `true`, không thì người chấm không thấy khung hình.
+
+## Các bước AI trong repo chọn model thế nào
+
+`title-to-brief`, `review-script`, `review-look` và `look-at` đi qua `tools/llm.mjs`. Xem đang dùng gì: `node tools/llm.mjs which`.
+
+- Có thông tin đăng nhập Claude (biến môi trường hoặc `ant auth login`) thì vẫn dùng Claude, kể cả khi có thêm key DeepSeek.
+- Chỉ có `DEEPSEEK_API_KEY`, hoặc đang ở trong `claude-deepseek.sh`, thì dùng DeepSeek.
+- Ép một lần: `OPUSCRAFT_PROVIDER=deepseek` hoặc `claude`. Ép luôn: `llm.provider` trong `opuscraft.config.json`.
+- `node tools/llm.mjs usage` cho biết đã tốn bao nhiêu token và bao nhiêu lần lấy lại kết quả cũ.
+
+## Chọn model nào
+
+Mặc định mọi vai là **`deepseek-flash`**: đọc được ảnh, 1M token ngữ cảnh, và DeepSeek khuyên dùng cho việc mới.
+
+| | `deepseek-flash` | `deepseek-v4-pro` |
+|---|---|---|
+| Đọc ảnh | có | không |
+| Đầu vào chưa có trong bộ nhớ đệm, mỗi 1M token (giờ thấp / cao điểm) | $0.15 / $0.30 | $0.66 / $1.32 |
+| Đầu vào đã có trong bộ nhớ đệm | $0.003 / $0.006 | $0.022 / $0.044 |
+| Đầu ra | $0.60 / $1.20 | $1.98 / $3.96 |
+
+Giờ cao điểm là 8–11 giờ và 13–17 giờ Việt Nam, thứ Hai đến thứ Sáu; việc không gấp chạy ngoài giờ đó rẻ một nửa.
+
+## Chỗ DeepSeek kém hơn và repo xử lý ra sao
+
+| DeepSeek | Repo làm |
+|---|---|
+| API không ép câu trả lời đúng khuôn JSON; có khi trả về trống | `llm.mjs` gửi khuôn trong đề bài, tự kiểm từng trường, trả lại lỗi cụ thể để sửa tối đa 2 lần; vẫn sai thì dừng, không cho qua cổng |
+| `deepseek-v4-pro` không thấy ảnh, API lặng lẽ bỏ ảnh | ảnh luôn gửi tới `deepseek-flash`; agent không thấy ảnh dùng `node tools/look-at.mjs`; không chạy được thì ghi "không chấm được" và cổng không qua |
+| Máy chủ đông có thể ngắt giữa chừng | tự thử lại tối đa 4 lần, chờ lâu dần; key sai hoặc hết tiền thì báo ngay |
+| WorkBuddy khai báo 128K ngữ cảnh, đầu ra 8K | luật luôn nạp còn khoảng 1.300 token, mỗi agent chỉ đọc file luật của khâu mình; brief dài thì ghi từng phần |
+| Bộ lọc nội dung có thể chặn chủ đề chiến tranh, chính trị | báo là lỗi "declined", không tính là điểm; đổi `OPUSCRAFT_PROVIDER=claude` cho bước đó |
+| Không vẽ được ảnh | như cũ: nhân vật vẽ bằng code, hoặc prompt cho chủ repo |
+
+Chưa đo được: chất lượng kịch bản và độ khắt khe khi chấm của DeepSeek so với Claude. Lần đầu nên cho cả hai chấm cùng
+một brief đã biết điểm rồi so.
+
+Nguồn: api-docs.deepseek.com (Models & Pricing, Vision, Anthropic API, JSON Output, Claude Code, WorkBuddy) và
+github.com/deepseek-ai/deepseek-harness (`agent-instructions`).

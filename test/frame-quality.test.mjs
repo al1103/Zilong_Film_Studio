@@ -69,3 +69,21 @@ Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)).convert('RGB').save(d + '/s
   assert.ok(rows[1].flags.some((f) => f.startsWith('compression blocks')), rows[1].flags.join('; '));
   fs.rmSync(dir, { recursive: true });
 });
+
+test('frame-quality on a video: same numbers from the cache, flagged frames kept as full-size PNGs', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fq-video-'));
+  const file = path.join(dir, 'v.mp4');
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=c=gray:s=270x480:d=1:r=10', '-f', 'lavfi', '-i', 'testsrc2=s=270x480:d=1:r=10', '-filter_complex', '[0:v][1:v]concat=n=2:v=1[v]', '-map', '[v]', '-pix_fmt', 'yuv420p', file]);
+  const env = { ...process.env, FRAME_QUALITY_CACHE: path.join(dir, 'cache') };
+  const run = (name) => {
+    execFileSync('python3', [TOOL, file, '--width', '270', '--height', '480', '--json', path.join(dir, name)], { env });
+    return JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+  };
+  const first = run('a.json');
+  assert.equal(first.frames, 4);
+  assert.match(first.rows[0].flags.join(' '), /blank or solid/);
+  assert.ok(fs.existsSync(first.rows[0].file), 'the reviewer can open the flagged frame');
+  assert.deepEqual(run('b.json'), first);
+  assert.equal(fs.readdirSync(path.join(dir, 'cache')).length, 1);
+  fs.rmSync(dir, { recursive: true });
+});
