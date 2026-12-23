@@ -28,6 +28,7 @@ function told(id) {
 const gate = (brief, ...args) => {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gate-')), 'b.json');
   fs.writeFileSync(file, JSON.stringify(brief));
+  fs.writeFileSync(file.replace(/\.json$/, '.facts.md'), 'sources');   // the story gate is what these tests measure
   return spawnSync('node', ['tools/brief-gate.mjs', file, ...args], { encoding: 'utf8' });
 };
 

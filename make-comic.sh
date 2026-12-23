@@ -240,3 +240,5 @@ fi
 # The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
 FINAL="$OUT"; [ -f "${OUT%.mp4}-no-voice.mp4" ] && FINAL="${OUT%.mp4}-no-voice.mp4"
 python3 tools/render-check.py "$FINAL" --brief "$BRIEF" --layout "$WORK/timeline.json" --write "${OUT%.mp4}.render-check.md"
+# Delivery set complete (docs/quy-trinh.md): a missing file or a failed report stops here.
+node tools/giao-check.mjs "$FINAL" --brief "$BRIEF_IN"

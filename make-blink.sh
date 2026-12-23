@@ -74,4 +74,6 @@ FACTS="${BRIEF%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=
 node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "$OUT/$NAME.policy.md" "$OUT/$NAME"
 # The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
 python3 tools/render-check.py "$OUT/$NAME-no-voice.mp4" --brief "$BRIEF" --write "$OUT/$NAME.render-check.md"
+# Delivery set complete (docs/quy-trinh.md): a missing file or a failed report stops here.
+node tools/giao-check.mjs "$OUT/$NAME-no-voice.mp4" --brief "$BRIEF"
 echo "[make-blink] $OUT"

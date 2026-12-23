@@ -1,0 +1,45 @@
+# Quy trình làm một video: đi đúng thứ tự, không bỏ bước
+
+Chủ repo 24/12: "xong tất cả task thì push lên git để model khác đọc là hiểu phải qua các bước như thế". Model nào (Claude,
+DeepSeek, Codex, WorkBuddy) cũng làm theo trang này. Trượt bước nào thì sửa rồi chạy lại bước đó; không hạ mức, không
+thêm vào `shotcraft/legacy-briefs.json`, không dùng `STAGE_CHECK=0` hay `LOOK_APPROVED=1` để vượt cổng.
+
+**MÁY** = script tự dừng khi trượt. **BẠN** = không có gì chặn, model phải tự làm và ghi vào báo cáo.
+
+## Chọn khuôn dựng
+
+| Loại video | Lệnh dựng | Luật đọc thêm |
+|---|---|---|
+| lịch sử dọc (mặc định cắt giấy) | `bash make-comic.sh <brief>` (tự sang `make-collage.sh`) | `docs/rules/lich-su.md`, `docs/collage.md` |
+| phim vẽ, truyện, explainer, challenge, phim dài | `bash make-comic.sh <brief>` | `docs/rules/` theo thể loại |
+| 100 ngày | `bash make-habit.sh <brief>` | `docs/rules/habit.md` |
+| truyện khối, Blink, Roblox | `make-blocky.sh`, `make-blink.sh`, `make-roblox.sh` | `docs/rules/khoi.md` |
+
+Mọi loại đọc thêm `docs/rules/noi-dung.md`. `make-title.sh` và `make-brief.sh` không ra `.srt`, kit, thumbnail nên
+không dùng để giao.
+
+## Các bước
+
+| # | Việc | Lệnh | Đạt khi | Ai giữ |
+|---|---|---|---|---|
+| 1 | Mở sổ studio, chia việc A0–A10 | `node tools/studio.mjs intake <thư mục> --genre G`, rồi `next` | có `studio.json`; mỗi cổng ghi bằng `gate` | BẠN |
+| 2 | Tra cứu trên mạng, ghi nguồn | viết `<tên>.facts.md` cạnh brief | mọi số, tên, sự kiện có nguồn | MÁY chỉ kiểm có file; đúng sai là BẠN |
+| 3 | Viết brief | viết tay, `node tools/title-to-brief.mjs "<tiêu đề>"`, hoặc `node tools/write-drawn.mjs` (`docs/deepseek.md`) | có `shape`, `spine`, `link`, `ask`; `publish.description` có "Sources:" | MÁY (bước 4) |
+| 4 | Cổng cốt truyện | `node tools/brief-gate.mjs <brief>` (100 ngày thêm `node tools/variety-check.mjs <brief>`) | thoát 0 | MÁY |
+| 5 | Người lạ đọc 12 giây đầu | `node tools/review-script.mjs <brief> --fix <out>` | thoát 0 | BẠN: `make-comic.sh` chạy hộ nhưng vẫn dựng khi còn góp ý hoặc thiếu key |
+| 6 | Đủ ảnh và nhân vật | cắt giấy: `python3 tools/collage/build.py assets <brief>` | thiếu ảnh thì đưa prompt cho chủ repo và chờ | MÁY dừng khi thiếu ảnh hoặc nguồn trang phục |
+| 7 | Dựng xem trước | `PREVIEW_ONLY=1 bash make-comic.sh <brief>` (hoặc `make-habit.sh`) | cổng hình đạt | MÁY |
+| 8 | **Nhìn** khung xem trước | agent `video-reviewer` rồi `video-approver`; model không đọc ảnh: `node tools/look-at.mjs <ảnh...>` | `approval.md` DUYỆT | 100 ngày, khối, Blink: MÁY. Phim vẽ, cắt giấy: BẠN |
+| 9 | Dựng đầy đủ | lệnh ở bảng trên | `qa-video`, `policy-check`, `render-check`, `giao-check` đạt | MÁY (cắt giấy không chạy `qa-video`) |
+| 10 | Chấm bản cuối, so với video trước | `docs/output-rubric.md`; ghép khung hai video | mỗi mục ≥ 8, hơn video trước; không chấm được thì ghi rõ | BẠN |
+| 11 | Giao | mp4 không lời + `.srt` + kit + 3 thumbnail, dưới 100 MB | `node tools/giao-check.mjs <mp4> --brief <brief>` thoát 0 | MÁY (bước 9 đã gọi) |
+| 12 | Gợi ý nâng cấp, lưu luật mới | `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md` | `npm test` xanh, push và merge; không đưa video lên git | BẠN |
+| 13 | Tải lên YouTube | | chỉ chủ repo làm | chủ repo |
+
+## Chỗ dễ nhầm
+
+- `make-blocky.sh` và `make-blink.sh` chưa được duyệt thì dừng nhưng vẫn **thoát 0**: đọc dòng in ra, đừng tưởng đã dựng xong.
+- `make-habit.sh` thoát 3 nghĩa là chờ duyệt ở bước 8.
+- `make-roblox.sh` không dừng chờ duyệt: tự xem khung trong thư mục work trước khi giao.
+- Bản `.mp4` không có đuôi `-no-voice` của `make-comic.sh` là giọng máy, không giao.
+- Chạy bằng DeepSeek: thử `node tools/llm.mjs ping` trước; không có key thì bước 3, 5, 8 không chạy được, ghi rõ, đừng coi là đạt.

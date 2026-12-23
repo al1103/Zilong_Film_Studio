@@ -18,7 +18,7 @@ BRIEF_IN=${COLLAGE_BRIEF_IN:-$BRIEF}   # brief gốc: .facts.md và thư mục �
 BESIDE="$(dirname "$BRIEF_IN")/${NAME}-assets"
 if [ -z "${COLLAGE_ASSETS:-}" ] && [ -d "$BESIDE" ]; then export COLLAGE_ASSETS=$BESIDE; fi
 export GATE_LOOK=collage                                  # luật tay nghề cho phim vẽ con rối không áp ở đây
-node tools/brief-gate.mjs "$BRIEF"                       # cổng cốt truyện
+GATE_BRIEF_IN=$BRIEF_IN node tools/brief-gate.mjs "$BRIEF"  # cổng cốt truyện và .facts.md
 python3 tools/collage/build.py prepare "$BRIEF" "$WORK"  # thiếu ảnh: in prompt rồi dừng
 
 RENDERER=${COLLAGE_RENDERER:-}
@@ -48,6 +48,8 @@ fi
 shoot "$WORK/look/frames" still "$(node -e 'const e=+process.argv[1];const t=[];for(let s=0.8;s<e;s+=2.5)t.push(s.toFixed(2));console.log(t.join(" "))' "$END")"
 for f in "$WORK"/look/frames/*.jpg; do ffmpeg -v error -y -i "$f" "${f%.jpg}.png"; done   # frame-quality đọc PNG
 node tools/brief-gate.mjs "$BRIEF" --frames "$WORK/look/frames"
+# Như make-comic.sh: PREVIEW_ONLY=1 dừng ở khung xem trước, không dựng cả phim.
+if [ "${PREVIEW_ONLY:-0}" = 1 ]; then echo "[collage] khung xem trước: $WORK/look/frames"; exit 0; fi
 
 WORKERS=${COLLAGE_WORKERS:-$([ "$RENDERER" = qt ] && echo 4 || echo 2)}
 echo "[collage] dựng ${END}s bằng $RENDERER, $WORKERS tiến trình"
@@ -69,4 +71,5 @@ python3 tools/comic-history/kit.py "$BRIEF" "$WORK/timeline.json" "$OUT" >&2
 FACTS="${BRIEF_IN%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=""
 node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "${OUT%.mp4}.policy.md" "$OUT"
 python3 tools/render-check.py "$OUT" --brief "$BRIEF" --layout "$WORK/timeline.json" --write "${OUT%.mp4}.render-check.md"
+node tools/giao-check.mjs "$OUT" --brief "$BRIEF_IN"
 echo "[collage] xong: $OUT"
