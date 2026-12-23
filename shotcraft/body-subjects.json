@@ -198,6 +198,7 @@
   "variety": {
     "recentVideos": 6,
     "maxShotSimilarity": 0.6,
+    "sceneOrder": { "recent": 4, "max": 0.75 },
     "minPaths": 3,
     "note": "Compared with the last recentVideos 100-day videos (variety-log.jsonl beside the daily folder, written by make-habit.sh after each render) and any --recent briefs: fail when the lead set and the set list are the same, the shot list (scene, set, camera move) is 60% or more the same, the same lead shows the same day-100 changes, or the same habit kind reuses the same accent."
   }

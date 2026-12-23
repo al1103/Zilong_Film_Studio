@@ -73,6 +73,7 @@ export function fingerprint(brief, table = loadSubjects()) {
     sets: [...new Set(inside.map((s) => s.set || 'heart'))].sort(),
     changes: [...new Set(late.filter((s) => (s.set || 'heart') === (inside[0]?.set || 'heart')).flatMap((s) => [].concat(s.change || [])))].sort(),
     seq: shots.map((s) => `${s.scene}:${s.scene === 'body3d' ? s.set || 'heart' : ''}:${cameraOf(s)}`),
+    scenes: shots.map((s) => s.scene || 'street'),
     sound: soundName(brief),
     format: formatName(brief),
   };
@@ -131,13 +132,21 @@ export function checkMechanism(brief, facts) {
 }
 
 // Rule 2: not too close to a recent video.
-export function compare(mine, other, table = loadSubjects()) {
+export function compare(mine, other, table = loadSubjects(), age = 0) {
   const issues = [];
   const max = table.variety?.maxShotSimilarity ?? 0.6;
   const who = other.name || 'a recent video';
   if (mine.lead === other.lead && same(mine.sets, other.sets)) issues.push(`Same inside as "${who}": opens on the ${mine.lead} and shows ${mine.sets.join(', ')}. Open on another organ or change the organs.`);
   const sim = similarity(mine.seq, other.seq);
   if (sim >= max) issues.push(`Shot list is ${Math.round(sim * 100)}% the same as "${who}" (scene, organ, camera): change the order, organs or camera paths below ${Math.round(max * 100)}%.`);
+  // The order of scenes alone (owner 23/12, AI slop): another organ and another camera do not make walk, jog and
+  // stairs different videos when a viewer sees street, street, body, calendar ... in the same places.
+  const order = table.variety?.sceneOrder;
+  const theirs = other.scenes || other.seq.map((s) => s.split(':')[0]);
+  if (order && age < order.recent) {
+    const alike = similarity(mine.scenes, theirs);
+    if (alike >= order.max) issues.push(`Scene order is ${Math.round(alike * 100)}% the same as "${who}" (ignoring organ and camera): a viewer sees one template. Move scenes around or pick another habit.format; keep it below ${Math.round(order.max * 100)}%.`);
+  }
   if (mine.lead === other.lead && mine.changes.length && same(mine.changes, other.changes)) issues.push(`Same day-100 change on the same organ as "${who}" (${mine.lead}: ${mine.changes.join(', ')}).`);
   if (mine.kind === other.kind && mine.accent === other.accent) issues.push(`Same habit kind (${mine.kind}) and colour (${mine.accent}) as "${who}": set "habit.accent" to another colour.`);
   return issues;
@@ -179,7 +188,7 @@ export function checkVariety(brief, { recent = [], log = [] } = {}, table = load
   if (!applies(brief)) return [];
   const mine = fingerprint(brief, table);
   const others = [...log, ...recent.map((b) => fingerprint(b, table))].filter((o) => o.name !== mine.name);
-  return [...checkSubjects(brief, table), ...others.flatMap((o) => compare(mine, o, table)),
+  return [...checkSubjects(brief, table), ...others.flatMap((o, i) => compare(mine, o, table, others.length - 1 - i)),
     ...checkSoundFormat(mine, others)];
 }
 

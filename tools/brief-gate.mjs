@@ -14,10 +14,20 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { checkArc, checkCoherence, isLegacy, loadRetentionRules } from './retention-rules.mjs';
+import { templateProblems } from './sameness.mjs';
 
 export function storyProblems(brief, rules = loadRetentionRules()) {
   // A habit Short's struggle, turn and loop (checkArc) used to be scored only on the finished mp4.
-  return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : []), ...settingProblems(brief)];
+  return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : []), ...settingProblems(brief),
+    ...templateProblems(brief, rules), ...sourceProblems(brief)];
+}
+
+// A viewer (and a YouTube reviewer) must be able to check a factual video: its description names where the facts
+// come from. Fiction (town tales, comics of genre "story") is exempt.
+export function sourceProblems(brief) {
+  const factual = brief.habit?.shots || ['history', 'longform', 'explainer'].includes(brief.genre || (brief.comic?.panels ? 'history' : ''));
+  if (!factual || /\bsources?\s*:\s*\S/i.test(brief.publish?.description || '')) return [];
+  return ['Mô tả chưa nêu nguồn: thêm dòng "Sources: ..." (tên trang, sách hoặc nghiên cứu trong .facts.md) vào "publish.description".'];
 }
 
 // History sets are drawn for a real time and place (owner 18/12: tra trên mạng trước khi vẽ; scenery.py 23/12): a scene

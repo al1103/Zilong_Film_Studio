@@ -7,6 +7,9 @@ chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, d�
 
 - **Không sản xuất hàng loạt:** mỗi video một ý, góc kể, cảnh mở, twist riêng; không lặp mạch "suýt bỏ ngày 40"
   ở mọi video 100 ngày; nhạc khác nhau giữa các video (`habit.music` tự chọn theo tên brief, xen kẽ `comic.music`).
+- **Cổng "làm bằng khuôn" (chủ repo 23/12: "cải thiện để khong bị dính"):** `brief-gate.mjs` chạy `tools/sameness.mjs` (câu
+  trùng video cũ) và đòi "Sources:" trong mô tả; `variety-check.mjs` so thứ tự cảnh. Trượt thì viết lại, không đổi vài chữ
+  cho qua, không thêm vào danh sách brief cũ.
 - **Công bố AI:** kit ghi câu trả lời cho mục AI use (hoạt hình vẽ bằng code: No). Có ảnh/video AI trông thật về
   người, nơi, sự kiện thật thì đặt `publish.realistic: true` để kit ghi Yes.
 - **Sức khoẻ:** mọi số có trong `.facts.md` (kể cả số tự tính), không hứa chữa/bảo đảm, không xưng bác sĩ,

@@ -685,6 +685,15 @@
     ],
     "realMedia": "T8"
   },
+  "sameness": {
+    "doc": "docs/youtube-policy.md mục 1 (chủ repo 23/12: không để bị coi là làm bằng khuôn). So lời của brief mới với mọi brief trong examples/ (tools/sameness.mjs). signature = câu mở/câu chào cố định của một loạt, YouTube cho phép.",
+    "maxShare": 0.15,
+    "minShared": 3,
+    "lineVideos": 3,
+    "phraseWords": 5,
+    "phraseVideos": 3,
+    "signature": ["ở thị trấn này", "đăng ký kênh nhé", "not medical advice"]
+  },
   "hold": {
     "doc": "docs/retention-rules.md (Cốt truyện giữ người xem, chủ repo 23/12)",
     "why": "Owner, Dec 23: \"cái tôi muôn nhát là cốt truyện để giữ chân ngừoi xem\". On the published Short zanzibar-38-minutes viewers left fastest between seconds 4 and 12, where the script had already told the result and stopped on a map.",

@@ -51,6 +51,25 @@ trên nhiều video, mỗi video đọc một kịch bản AI.**
 - Nhịp đăng: 4 video/ngày trên **một** kênh là nhiều. Nên chia theo kênh (100 ngày một kênh, lịch sử một kênh)
   và ưu tiên chất lượng hơn số lượng.
 
+### Đọc lại 23/12 và cổng chặn "làm bằng khuôn"
+
+Chủ repo 23/12: "sao dể không bị ai slop , low effort , low trust score", "cải thiện để khong bị dính". YouTube không công bố
+"điểm tin cậy" nào; thứ có thật là các chính sách ở trang này. Trang YPP hiện gom hai nhóm không được kiếm tiền liên quan:
+**nội dung chung chung/lặp lại** (khuôn, nhân vật cùng tình huống cùng kết cục, slideshow ít lời kể) và **nội dung gây khó chịu,
+không mạch truyện**. Được phép: intro/outro giống nhau nếu phần thân khác hẳn.
+
+Đối chiếu video đã làm: các bản 100 ngày đi bộ, chạy, cầu thang 18/12 giống nhau 89–96% về thứ tự cảnh và 10–12/27 câu chữ
+trùng nguyên văn; `variety-check` cũ không bắt được vì so cả cơ quan và góc máy. Từ 23/12, trước khi dựng:
+
+- `tools/sameness.mjs` (trong `brief-gate.mjs`): trượt khi quá 15% số câu trùng một video đã có, khi một câu đã nằm trong
+  3 video, hoặc một cụm 5 từ đã nằm trong 3 video. Câu chào cố định của loạt khai ở `retention-rules.json` "sameness".
+- `variety-check.mjs`: trượt khi thứ tự cảnh (bỏ qua cơ quan, góc máy) giống từ 75% một trong 4 video 100 ngày gần nhất.
+- `brief-gate.mjs`: video về sự kiện thật hoặc sức khoẻ phải có "Sources:" trong mô tả.
+- Số đếm chạy trên hình tới đích trong dưới 1 giây (trước đó hiện số sai như "$3.0 million" khá lâu).
+
+Cổng không thay được phần chỉ chủ repo làm: thu giọng của mình, thêm ý kiến hoặc trải nghiệm riêng, và không đăng hai video
+trông như một.
+
 ## 2. Công bố AI (altered or synthetic content)
 
 **Luật:** phải chọn "Có" ở mục **AI use** khi tải lên nếu nội dung **trông thật** và: làm người thật nói/làm
