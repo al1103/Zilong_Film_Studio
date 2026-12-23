@@ -37,3 +37,7 @@ out/action3d/
 out/styles/
 # Số liệu YouTube của kênh là riêng tư, repo thì công khai (tools/youtube-stats.mjs)
 data/youtube-stats*.json
+# Collage film builds (make-collage.sh)
+out/*-collage/
+out/*-collage.*
+out/*-collage-thumb-*

@@ -36,6 +36,11 @@ export COMIC_FORMAT=$(node -e 'console.log(JSON.parse(require("fs").readFileSync
 export BACKDROPS=${BACKDROPS:-$(cd "$(dirname "$BRIEF")" && pwd)}
 echo "[comic] format: $COMIC_FORMAT"
 
+# Which renderer builds this brief (tools/collage/look.mjs). Collage films have their own picture gates, so the
+# drawn-puppet craft rules of the story gate are told to step aside.
+WANT_LOOK=$(node tools/collage/look.mjs "$BRIEF")
+if [ "$WANT_LOOK" = collage ]; then export GATE_LOOK=collage; fi
+
 # Story gate (owner 23/12: "cốt truyện phải hay mạch lạc"): stops a new brief with no spine or loose links.
 node tools/brief-gate.mjs "$BRIEF"
 
@@ -57,6 +62,13 @@ if [ "${REVIEW:-1}" != 0 ] && ! { [ -f "$REVIEW_NOTE" ] && [ "$REVIEW_NOTE" -nt 
     if [ "$STATUS" = 1 ] && [ "${REVIEW_STRICT:-0}" = 1 ]; then exit 1; fi
     BRIEF=$WORK/brief.reviewed.json
   fi
+fi
+
+# Collage look (owner 23/12: "Thêm vào studio", "config chuyển qua full"): a vertical history brief with no
+# look of its own, or with comic.look "collage", is built by make-collage.sh (paper cut-outs in 3D, docs/collage.md).
+if [ "$WANT_LOOK" = collage ]; then
+  export COLLAGE_BRIEF_IN=$BRIEF_IN
+  exec bash make-collage.sh "$BRIEF" ${2:+"$2"}
 fi
 
 # History stage (owner, Dec 18: "mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem"):
@@ -109,7 +121,7 @@ node -e '
   const b = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
   const c = JSON.parse(fs.readFileSync("opuscraft.config.json", "utf8")).comic || {};
   if (b.comic && !b.comic.look && (b.genre || "history") === "history" && c.historyLook) {
-    b.comic.look = c.historyLook;
+    b.comic.look = c.historyLook === "collage" ? "page" : c.historyLook;   // only drawn films get here
     fs.writeFileSync(process.argv[1], JSON.stringify(b, null, 1));
   }' "$NARRATED"
 LOOK=$(node -e 'console.log((JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).comic || {}).look || "paper")' "$NARRATED")

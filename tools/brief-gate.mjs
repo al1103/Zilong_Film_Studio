@@ -28,7 +28,8 @@ export function storyProblems(brief, rules = loadRetentionRules()) {
 // retention-rules.json "craft"; films made before the rule are listed there.
 export function craftProblems(brief, rules = loadRetentionRules()) {
   const craft = rules.craft;
-  if (!craft || !brief.comic?.panels || ['kinetic', '3d'].includes(brief.comic.look) || craft.before.includes(brief.name)) return [];
+  // collage films have their own gates (tools/collage/build.py); these rules are about drawn puppets
+  if (!craft || !brief.comic?.panels || ['kinetic', '3d', 'collage'].includes(brief.comic.look || process.env.GATE_LOOK) || craft.before.includes(brief.name)) return [];
   const beats = brief.beats || [];
   const events = beats.flatMap((b) => b.events || []);
   if (!events.some((e) => e.do === 'puppet')) return [];

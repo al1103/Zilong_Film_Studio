@@ -51,7 +51,8 @@
   },
   "comic": {
     "characters": "flat",
-    "historyLook": "page",
+    "historyLook": "collage",
+    "drawnFilms": ["cannae", "constantinople-ships-over-hill", "diomede-tomorrow-island", "hastings", "midway", "pheasant-island", "point-nemo", "waterloo", "zanzibar-38-minutes"],
     "detail": true
   },
   "roblox": {
