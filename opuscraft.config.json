@@ -51,7 +51,8 @@
   },
   "comic": {
     "characters": "flat",
-    "historyLook": "page"
+    "historyLook": "page",
+    "detail": true
   },
   "roblox": {
     "res": [

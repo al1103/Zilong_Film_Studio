@@ -132,6 +132,16 @@ A panel with `copyOf` repeats another panel, with that panel's paper already pas
   `sea`, `chain`, `logs`, `cannon`, `sun`, `moon`, `fire`; a prop may take `side` (its colour) or `colour`.
   `split` {left: {label, sky, ground}, right: {...}} shows then | now side by side with a label on each half.
   The side key is shown on map panels only.
+  **Detailed stage** (tools/comic-history/scenery.py, on by default: `comic.detail`): the same props drawn with a graded
+  sky, cloud banks or stars, far ridges, trees and roofs, ground that fits its colour (snow, grass, earth, cobbles, boards,
+  open water) and buildings, boats and tents of the time. `comic.setting` picks it:
+  `{"style": "colonial-1776", "season": "winter", "weather": "snow"}`; a panel's own `setting` or a prop's `style` overrides.
+  Styles and the web pages behind them: tools/comic-history/scene-styles.json (`colonial-1776`, `alsace-1500`,
+  `england-1066`, `rome`, `constantinople-1453`, `belgium-1815`, neutral `plain`). For another time or place, research it
+  and add a style with `sources`, or write `sources` [{url, says}] in `comic.setting`; tools/brief-gate.mjs stops a new brief
+  whose sets have neither. `weather: "snow"` turns the `rain` event into falling snow. On these scenes a puppet's feet
+  stand just above the caption, so the caption no longer covers its body. A house whose foot falls in a `sea` band moves
+  to the nearer bank. `COMIC_DETAIL=0` draws the old flat stage for one run. Cost: about 1 s once per scene panel, nothing per frame.
 - **field** (a battlefield drawn as a paper map): `rivers`, `woods`, `roads`
   {path, width}, `ridges` {path, slope}, `villages` [name, at, n], `farms`,
   `placeNames`, `water`.

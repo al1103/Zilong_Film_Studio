@@ -14,6 +14,11 @@
   napoleon, washington, lincoln, julius-caesar, queen-victoria, henry-viii), nhận ra qua trang phục, tóc, mũ,
   không vẽ chân dung. Khi viết brief lịch sử: câu chuyện có vua/tướng có thật thì dùng `figure`, còn lại
   dùng `outfit` của quân/dân phe đó năm đó. Xem tất cả: `python3 tools/comic-history/flatcast.py --gallery <thư mục>`.
+- **Cảnh lịch sử đủ chi tiết, đúng thời (chủ repo 23/12: "Nâng cả ba loại"):** cảnh `scene` vẽ bằng
+  `tools/comic-history/scenery.py` (`comic.detail: true`): trời nhiều lớp, núi và cây xa, vân tuyết, cỏ, đá lát, sàn gỗ,
+  nước có bóng, nhà, thuyền, lều đúng thời. Brief mới có nhà, thuyền, lều, tường thì ghi `comic.setting.style` (bảng có nguồn ở
+  `scene-styles.json`) hoặc tra mạng rồi ghi `comic.setting.sources`; `tools/brief-gate.mjs` chặn khi thiếu. Nền luôn nhạt
+  hơn nhân vật, không vẽ người, cờ, chữ. Chi tiết docs/comic-history.md.
 - **Lịch sử bớt bản đồ (chủ repo 18/12: "mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem"):** bản đồ
   chỉ là mỏ neo ngắn; phần lớn video ở cảnh vẽ (tường, tàu, trại...), một người sống trong hậu quả (puppet
   `close`), đồ vật cận cảnh (`prop`), số đếm chạy (`counter`), chia đôi thì xưa/nay (`split`), cắt mỗi 2–4 giây,

@@ -56,6 +56,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from puppet import Puppet, has_rig, pose_at  # noqa: E402
 import histprops  # noqa: E402
+import scenery  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
@@ -104,6 +105,7 @@ HOOK_SIZE = 150                             # hook text size in screen px; shrin
 HOOK_MIN = 96
 HOOK_MAX_WORDS = 5
 PUNCH = 0.45                                # seconds of the opening punch-in
+DETAIL = json.load(open(os.path.join(HERE, '..', '..', 'opuscraft.config.json'), encoding='utf-8')).get('comic', {}).get('detail', True)
 PUNCH_ZOOM = 1.14                           # frame 0 starts this much tighter, then settles
 
 
@@ -503,7 +505,25 @@ def backdrop_path(name, brief_dir):
     return None
 
 
-def build_scene(panel, proj, seed, brief_dir=None):
+def scenery_on(comic):
+    return comic.get('detail', DETAIL) and os.environ.get('COMIC_DETAIL', '1') != '0'
+
+
+def split_labels(d, split):
+    """The divider of a then | now panel and a printed label on each half."""
+    if split:
+        d.rectangle((PW / 2 - 7 * S, 0, PW / 2 + 7 * S, PH), fill=INK)
+        for half, cx in (('left', PW * 0.25), ('right', PW * 0.75)):
+            label = str(split.get(half, {}).get('label', '')).upper()
+            if label:
+                f = font(NUM_B, 74)
+                tw = text_width(label, f)
+                box = (cx - tw / 2 - 30 * S, PH * 0.17, cx + tw / 2 + 30 * S, PH * 0.17 + 110 * S)
+                d.rectangle(box, fill=CARD, outline=INK, width=int(4 * S))
+                d.text((cx, (box[1] + box[3]) / 2), label, font=f, fill=INK, anchor='mm')
+
+
+def build_scene(panel, proj, seed, brief_dir=None, comic=None):
     """A flat stage: the user's backdrop picture if there is one, else flat colour, a ground strip and props.
     Props are setting only (fence, wheat, water, bush, hill, desk, screen, shelf, window); characters are
     always the user's puppets, never drawn here."""
@@ -520,6 +540,15 @@ def build_scene(panel, proj, seed, brief_dir=None):
     sky = tuple(panel.get('sky', WALL if indoor else SKY))
     ground = tuple(panel.get('ground', (150, 112, 78) if indoor else GROUND))
     horizon = float(panel.get('horizon', 0.78 if indoor else 0.6))
+    comic = comic or {}
+    if scenery_on(comic):
+        # The detailed stage (scenery.py, owner 23/12 "Nâng cả ba loại"): same props, same places.
+        img, unknown = scenery.paint((PW, PH), {**panel, 'sky': sky, 'ground': ground, 'horizon': horizon}, scenery.setting_of(comic, panel),
+                                     seed, proj, histprops.setpiece, side_colour)
+        for kind in unknown:
+            print(f"[comic-history] unknown scene prop {kind!r} on panel {panel['id']}", file=sys.stderr)
+        split_labels(ImageDraw.Draw(img), panel.get('split'))
+        return textured(img, seed, 0.35)
     img = Image.new('RGB', (PW, PH), sky)
     d = ImageDraw.Draw(img)
     hy = horizon * PH
@@ -582,16 +611,7 @@ def build_scene(panel, proj, seed, brief_dir=None):
         elif not histprops.setpiece(d, kind, x, y, w, h, line, rng,
                                     prop.get('colour') or (side_colour(prop['side']) if prop.get('side') else None)):
             print(f"[comic-history] unknown scene prop {kind!r} on panel {panel['id']}", file=sys.stderr)
-    if split:                                     # the divider and a printed label on each half
-        d.rectangle((PW / 2 - 7 * S, 0, PW / 2 + 7 * S, PH), fill=INK)
-        for half, cx in (('left', PW * 0.25), ('right', PW * 0.75)):
-            label = str(split.get(half, {}).get('label', '')).upper()
-            if label:
-                f = font(NUM_B, 74)
-                tw = text_width(label, f)
-                box = (cx - tw / 2 - 30 * S, PH * 0.17, cx + tw / 2 + 30 * S, PH * 0.17 + 110 * S)
-                d.rectangle(box, fill=CARD, outline=INK, width=int(4 * S))
-                d.text((cx, (box[1] + box[3]) / 2), label, font=f, fill=INK, anchor='mm')
+    split_labels(d, split)
     return textured(img, seed)
 
 
@@ -923,6 +943,18 @@ def rain(d, tp, seed, density=150):
         d.line([(x, y), (x + L * 0.35, y + L)], fill=(60, 70, 84), width=max(1, int(2.2 * S)))
 
 
+def snowfall(d, tp, seed, density=230):
+    """Falling snow in three depths, blown sideways; the setting's weather decides rain or snow."""
+    rng = np.random.default_rng(seed)
+    for k in range(density):
+        z = rng.choice([0.45, 0.7, 1.0], p=[0.5, 0.33, 0.17])
+        x0, y0, sway = rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0, math.tau)
+        x = ((x0 - tp * 0.10 * z + 0.012 * math.sin(tp * 2.2 + sway)) % 1.0) * PW
+        y = ((y0 + tp * 0.26 * z) % 1.0) * PH
+        r = 5.5 * z * S
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(244, 248, 252))
+
+
 def grade_dark(img):
     """A serious panel: darker and colder, no new colours (STYLE.md §3)."""
     a = np.asarray(img, np.float32)
@@ -1177,7 +1209,7 @@ class Film:
             proj = self.proj[pid]
             kind = p.get('kind', 'atlas')
             if kind == 'scene':
-                self.statics[pid] = build_scene(p, proj, 20 + n, self.brief.get('_dir'))
+                self.statics[pid] = build_scene(p, proj, 20 + n, self.brief.get('_dir'), self.brief['comic'])
             else:
                 self.statics[pid] = build_atlas(p, proj, self.region, 20 + n) if kind == 'atlas' else build_field(p, proj, 20 + n)
         for pid in self.order:
@@ -1411,12 +1443,26 @@ class Film:
             else:
                 carried(img, top, (x, y), t, tp, t_land, 420, DIRS['up'], False)
 
+    def above_caption(self, e, fy):
+        """On a detailed scene the caption used to sit across the puppet's body: stand it further up the
+        ground, feet just above the caption, when the ground there reaches that far (owner 23/12)."""
+        panel = self.panels[e['panel']]
+        panel = self.panels[panel['copyOf']] if panel.get('copyOf') else panel
+        comic = self.brief['comic']
+        if e.get('close') or FORMAT != 'short' or panel.get('kind') != 'scene' or not scenery_on(comic):
+            return fy
+        line = PH * (0.5 + (CAPTION_Y - 0.034 - 0.5) / S)
+        horizon = float(panel.get('horizon', 0.78 if panel.get('indoor') else 0.6)) * PH
+        shore = max([PH * (float(p.get('at', [0.5, 0])[1]) + 0.012) for p in panel.get('props', []) if p['kind'] == 'sea' and float(p.get('at', [0.5, 0])[1]) * PH < fy] or [0])
+        return max(line, horizon + PH * 0.045, shore) if fy > line else fy      # on the bank, never in the water
+
     def rig_puppet(self, e, proj):
         """A puppet event: feet at 'where', acts over time, hops in at 'at' and out at 'until'."""
         if e.get('close'):                     # a close-up: the puppet fills the panel, feet below the frame
             e.setdefault('size', 1500)
             e.setdefault('where', [0.5, 1.18])
         fx, fy = proj(e['where'])
+        fy = self.above_caption(e, fy)
         e['xy'] = (fx, fy)
         face = e.get('face') or ('right' if fx < PW / 2 else 'left')
         height = float(e.get('size', 380 * (1.3 if self.brief['comic'].get('look') == 'page' else 1.0))) * S
@@ -1573,7 +1619,7 @@ class Film:
             elif kind == 'stack':
                 self.draw_stack(img, e, t, tp, landed)
             elif kind == 'rain' and not landed and e['t'] <= tp <= e.get('t_end', e['t'] + 2):
-                rain(d, tp, e['seed'])
+                (snowfall if self.brief['comic'].get('setting', {}).get('weather') == 'snow' and scenery_on(self.brief['comic']) else rain)(d, tp, e['seed'])
         for e in puppets:                        # puppets stand on the map, under the cards
             self.draw_puppet(img, e, tp)
         for e, landed in cards:

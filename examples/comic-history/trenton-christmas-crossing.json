@@ -43,6 +43,7 @@
   },
   "comic": {
     "look": "page",
+    "setting": {"style": "colonial-1776", "season": "winter", "weather": "snow"},
     "legend": false,
     "hook": {
       "text": "Losing army attacks",
