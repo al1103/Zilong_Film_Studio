@@ -67,7 +67,7 @@ def mat(name, color, rough=0.45, emit=0.0, emit_color=None):
     return m
 
 
-def lava_mat():
+def lava_mat(crust=''):
     m = bpy.data.materials.new('lava')
     m.use_nodes = True
     nt = m.node_tree
@@ -100,59 +100,47 @@ def lava_mat():
     nt.links.new(mix.outputs[0], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
     em.inputs['Strength'].default_value = 3.0
-    if DT.on():
-        lava_crust(nt, mp, ramp, em)
+    if DT.on() and os.path.exists(crust):
+        lava_crust(nt, mp, ramp, em, crust)
     nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
     m['mapping'] = mp.name
     return m
 
 
-def lava_crust(nt, mp, ramp, em):
-    """Cooling crust on the plates: a second net of fine cracks, soot, and pools that run hotter or duller,
-    so the lava reads as rock on melt instead of one flat cell pattern. Scrolls with the lava's own mapping."""
-    def add(kind, vec=True, **inputs):
-        n = nt.nodes.new(kind)
-        for k, v in inputs.items():
-            n.inputs[k.replace('_', ' ')].default_value = v
-        if vec:
-            nt.links.new(mp.outputs['Vector'], n.inputs['Vector'])
-        return n
-
+def lava_crust(nt, mp, ramp, em, picture):
+    """Cooling crust on the plates: a second net of fine cracks and soot (crust.png, a seamless tile drawn by
+    tools/roblox/faces.py) and pools that run hotter or duller, so the lava reads as rock on melt instead of one
+    flat cell pattern. A picture and not more noise nodes: the sea fills half of every frame, a texture costs a
+    fraction of a procedural net, and its mipmaps keep the far cracks from shimmering."""
     def ranged(out, a, b, c, d):
         n = nt.nodes.new('ShaderNodeMapRange')
         for k, v in (('From Min', a), ('From Max', b), ('To Min', c), ('To Max', d)):
             n.inputs[k].default_value = v
         nt.links.new(out, n.inputs['Value'])
         return n.outputs['Result']
-
-    def mul(a, b):
-        n = nt.nodes.new('ShaderNodeMath')
-        n.operation = 'MULTIPLY'
-        nt.links.new(a, n.inputs[0])
-        nt.links.new(b, n.inputs[1])
-        return n.outputs[0]
-    warp = add('ShaderNodeTexNoise', Scale=0.7, Detail=3.0)
-    fine = nt.nodes.new('ShaderNodeTexVoronoi')
-    fine.feature = 'DISTANCE_TO_EDGE'
-    fine.inputs['Scale'].default_value = 0.75
-    mix = nt.nodes.new('ShaderNodeVectorMath')
-    mix.operation = 'MULTIPLY_ADD'
-    mix.inputs[1].default_value = (0.9, 0.9, 0.9)
-    nt.links.new(warp.outputs['Color'], mix.inputs[0])
-    nt.links.new(mp.outputs['Vector'], mix.inputs[2])
-    nt.links.new(mix.outputs[0], fine.inputs['Vector'])
-    crack = ranged(fine.outputs['Distance'], 0.0, 0.09, 2.3, 0.62)                    # thin hot lines, darker plates
-    soot = ranged(add('ShaderNodeTexNoise', Scale=1.6, Detail=5.0, Roughness=0.7).outputs['Fac'], 0.35, 0.68, 0.45, 1.25)
-    pools = ranged(add('ShaderNodeTexNoise', Scale=0.035, Detail=2.0).outputs['Fac'], 0.35, 0.65, 0.55, 1.25)
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = bpy.data.images.load(picture)
+    tex.image.colorspace_settings.name = 'Non-Color'
+    size = nt.nodes.new('ShaderNodeVectorMath')
+    size.operation = 'SCALE'
+    size.inputs['Scale'].default_value = 1 / CRUST_TILE
+    nt.links.new(mp.outputs['Vector'], size.inputs[0])
+    nt.links.new(size.outputs[0], tex.inputs['Vector'])
+    pool = nt.nodes.new('ShaderNodeTexNoise')
+    pool.noise_dimensions = '2D'
+    pool.inputs['Scale'].default_value = 0.035
+    pool.inputs['Detail'].default_value = 0.0
+    nt.links.new(mp.outputs['Vector'], pool.inputs['Vector'])
+    pools = ranged(pool.outputs['Fac'], 0.35, 0.65, 0.55, 1.25)
     plate = ranged(ramp.outputs['Color'], 0.12, 0.95, 1.0, 0.0)                        # 1 on the crust, 0 in the bright melt
     k = nt.nodes.new('ShaderNodeMix')
     k.inputs[2].default_value = 1.0
     nt.links.new(plate, k.inputs[0])
-    nt.links.new(mul(crack, soot), k.inputs[3])
+    nt.links.new(ranged(tex.outputs['Color'], 0.0, 1.0, 0.0, 3.0), k.inputs[3])        # the tile holds 0..3 as 0..1
     st = nt.nodes.new('ShaderNodeMath')
     st.operation = 'MULTIPLY'
-    st.inputs[1].default_value = 3.0
-    nt.links.new(mul(k.outputs[0], pools), st.inputs[0])
+    nt.links.new(ranged(k.outputs[0], 0.0, 3.0, 0.0, 7.6), st.inputs[0])
+    nt.links.new(pools, st.inputs[1])
     nt.links.new(st.outputs[0], em.inputs['Strength'])
 
 
@@ -175,6 +163,7 @@ def basalt_mat():
 
 # ---------------------------------------------------------------- set dressing (LOOK_DETAIL)
 LAVA_Z = -9.0
+CRUST_TILE = 32.0          # studs one crust.png covers
 EMBERS = 70
 
 
@@ -214,39 +203,116 @@ def checkpoint_detail(plat, w, d, h):
     return DT.multibox('checkpoint_detail', P, [stone_d, yellow, black, steel, teal, rock], plat, bevel=0.03)
 
 
+def soft_mat(name, color, alpha):
+    """Smoke and cloud: one flat colour that thins out toward the edge of each puff. Every puff has the same
+    colour, so the order they are drawn in never shows."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    if hasattr(m, 'blend_method'):
+        m.blend_method = 'BLEND'
+        m.show_transparent_back = False
+    nt = m.node_tree
+    nt.nodes.clear()
+    out, mix = nt.nodes.new('ShaderNodeOutputMaterial'), nt.nodes.new('ShaderNodeMixShader')
+    clear, em, face = nt.nodes.new('ShaderNodeBsdfTransparent'), nt.nodes.new('ShaderNodeEmission'), nt.nodes.new('ShaderNodeLayerWeight')
+    em.inputs['Color'].default_value = (*color, 1)
+    face.inputs['Blend'].default_value = 0.5
+    k = nt.nodes.new('ShaderNodeMapRange')                # Facing: 0 in the middle of a puff, 1 at its rim
+    k.interpolation_type = 'SMOOTHSTEP'
+    for n, v in (('From Min', 0.95), ('From Max', 0.15), ('To Min', 0.0), ('To Max', alpha)):
+        k.inputs[n].default_value = v
+    nt.links.new(face.outputs['Facing'], k.inputs['Value'])
+    nt.links.new(k.outputs['Result'], mix.inputs[0])
+    nt.links.new(clear.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    return m
+
+
+def puffs(name, balls, m):
+    """balls: [(centre, (rx, ry, rz))] as one smooth mesh."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=1)
+    proto = bpy.context.active_object
+    v0, f0 = [v.co.copy() for v in proto.data.vertices], [tuple(p.vertices) for p in proto.data.polygons]
+    bpy.data.objects.remove(proto, do_unlink=True)
+    V, F = [], []
+    for c, r in balls:
+        n = len(V)
+        V += [(c[0] + q.x * r[0], c[1] + q.y * r[1], c[2] + q.z * r[2]) for q in v0]
+        F += [tuple(n + i for i in f) for f in f0]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(V, [], F)
+    me.polygons.foreach_set('use_smooth', [True] * len(F))
+    me.materials.append(m)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    return DT.no_shadow(o)
+
+
+def volcano(name, x, y, size, facing, mats, r):
+    """A mountain of columns, like a block world's: a concave cone, terraces broken by noise, gullies, a rim higher
+    on one side round a lit crater, and lava that runs down from its low side. facing: degrees toward the course."""
+    n, cell = 25, size * 1.9 / 25
+    top, step = size * 0.86, cell * 0.62
+    ph = [r.uniform(0, 6.28) for _ in range(6)]
+    low = math.radians(facing + r.uniform(-25, 25))
+    runs = [(low, 0.95), (low + r.uniform(0.6, 0.9), 0.62), (low - r.uniform(0.7, 1.0), 0.45)]    # angle at the rim, how far down
+    P = []
+    for i in range(n):
+        for j in range(n):
+            px, py = (i - n // 2) * cell, (j - n // 2) * cell
+            d, a = math.hypot(px, py) / (size * 0.95), math.atan2(py, px)
+            d *= 1 + 0.10 * math.sin(3 * a + ph[0]) + 0.05 * math.sin(7 * a + ph[1])
+            if d > 1:
+                continue
+            h = top * (1 - d) ** 1.45 * (1 + 0.07 * math.sin(9 * a + ph[2] + 5 * d))
+            h += cell * r.uniform(-0.45, 0.45)
+            rim = 0.19
+            floor = top * (1 - rim) ** 1.45
+            glow = 0
+            if d < rim * 0.72:
+                h, glow = floor * 0.90, 1
+            elif d < rim * 1.25:
+                h = floor * (1.05 + 0.13 * math.cos(a - low + math.pi)) + cell * r.uniform(0, 0.3)
+            for ra, reach in runs:
+                bend = ra + 0.35 * math.sin(d * 9 + ph[3]) * d
+                off = abs((a - bend + math.pi) % (2 * math.pi) - math.pi) * d * size * 0.95
+                if rim * 0.6 < d < reach and off < cell * 0.52:
+                    glow, h = 1, h - cell * 0.35
+            h = max(step, round(h / step) * step)
+            k = 1 if glow else (2 if (h / step) % 5 < 1 or r.random() < 0.18 else 0)
+            P.append(((cell, cell, h), (px, py, h / 2), k))
+    return DT.no_shadow(DT.multibox(name, P, mats, loc=(x, y, LAVA_Z - 0.5), bevel=0, rot=(0, 0, math.radians(r.uniform(-12, 12)))))
+
+
 def horizon():
-    """What stands behind the course: basalt in the lava, volcanoes with a lit crater, drifting smoke blocks and
-    broken islands. The haze in the compositor takes their contrast down, so the runner stays the clearest shape."""
+    """What stands behind the course: basalt in the lava, volcanoes with a lit crater and lava runs, soft smoke
+    and evening cloud, broken islands. The haze in the compositor takes their contrast down, so the runner stays
+    the clearest shape."""
     rock = basalt_mat()
     lane = lambda x, y, s: abs(y - (0 if x < 20 else 1)) < 9 + s * 2 and x > -40
     DT.rocks('rocks_near', 34, (-60, 130, -46, 60), LAVA_Z, rock, 5, (1.6, 4.6), lane)
     DT.rocks('rocks_far', 40, (-190, 260, -190, 190), LAVA_Z, rock, 9, (6, 15), lambda x, y, s: abs(y) < 45 and -70 < x < 140 or abs(y) < 18)
     r = random.Random(12)
-    hill, glow = mat('volcano', (0.10, 0.045, 0.075), 0.95), mat('crater', (1.0, 0.35, 0.06), 0.5, emit=4.0)
-    smoke = mat('smoke', (0.40, 0.19, 0.31), 1.0, emit=0.16, emit_color=(0.7, 0.3, 0.42))
-    for k, (ang, dist, size) in enumerate([(12, 250, 58), (-16, 285, 74), (62, 190, 46), (98, 230, 64), (128, 200, 44), (160, 240, 70), (-150, 250, 60), (-60, 230, 55)]):
+    hill, ledge = mat('volcano', (0.085, 0.035, 0.065), 0.95), mat('ledge', (0.17, 0.075, 0.11), 0.95)
+    glow = mat('crater', (1.0, 0.26, 0.03), 0.6, emit=1.05)
+    smoke, cloud = [], []
+    for k, (ang, dist, size) in enumerate([(12, 250, 66), (-16, 285, 84), (62, 200, 52), (98, 230, 68), (128, 205, 50), (160, 240, 74), (-150, 250, 64), (-60, 230, 58)]):
         x, y = 40 + dist * math.cos(math.radians(ang)), dist * math.sin(math.radians(ang))
-        # a stepped cone of blocks: the same language as everything else in the set
-        P, n = [], 7
-        for q in range(n):
-            f = 1 - q / n * 0.80
-            P.append(((size * f * r.uniform(1.25, 1.4), size * f * r.uniform(1.25, 1.4), size * 0.13), (0, 0, size * 0.115 * (q + 0.5)), 0, (0, 0, r.uniform(-14, 14) + 11 * q)))
-        P.append(((size * 0.2, size * 0.2, size * 0.03), (0, 0, size * 0.115 * n + size * 0.02), 1, (0, 0, 20)))
-        for q in range(5):                                                                # a lava run down the side that faces the course
-            a = math.radians(ang + 180 + 14 * math.sin(q * 1.7))
-            rad = size * (0.20 + 0.115 * q)
-            P.append(((size * 0.05, size * 0.05, size * 0.12), (rad * math.cos(a), rad * math.sin(a), size * 0.115 * (n - 0.6 - q)), 1, (0, 0, ang)))
-        DT.no_shadow(DT.multibox(f'volcano{k}', P, [hill, glow], loc=(x, y, LAVA_Z - 1), bevel=0.8))
-        puffs = [((size * (0.14 + 0.028 * q),) * 2 + (size * (0.10 + 0.018 * q),), (size * 0.09 * q + r.uniform(-1, 1), size * 0.05 * q, size * (0.92 + 0.15 * q)), 0,
-                  (0, 0, r.uniform(0, 90))) for q in range(6)]
-        DT.no_shadow(DT.multibox(f'plume{k}', puffs, [smoke], loc=(x, y, LAVA_Z), bevel=1.5))
-    clouds = []
-    for k in range(20):
-        a, d, z = r.uniform(0, 2 * math.pi), r.uniform(140, 240), r.uniform(38, 92)
-        for q in range(3):
-            s = r.uniform(12, 26)
-            clouds.append(((s, s * 0.6, s * 0.22), (40 + d * math.cos(a) + r.uniform(-14, 14), d * math.sin(a) + r.uniform(-14, 14), z + r.uniform(-2, 3)), 0, (0, 0, math.degrees(a) + 90)))
-    DT.no_shadow(DT.multibox('clouds', clouds, [smoke], bevel=1.6))
+        volcano(f'volcano{k}', x, y, size, ang + 180, [hill, glow, ledge], r)
+        for q in (i * 0.55 for i in range(14)):            # a plume that leans with the wind and opens as it rises
+            w = size * (0.10 + 0.035 * q)
+            smoke.append(((x + size * (0.012 * q * q + r.uniform(-0.03, 0.03)), y + size * (0.05 * q + r.uniform(-0.03, 0.03)), LAVA_Z + size * (0.70 + 0.115 * q)),
+                          (w, w, w * r.uniform(0.85, 1.1))))
+    puffs('plumes', smoke, soft_mat('smoke', (0.20, 0.08, 0.16), 0.42))
+    for k in range(13):
+        a, d, z = r.uniform(0, 2 * math.pi), r.uniform(170, 260), r.uniform(48, 105)
+        s, tx, ty = r.uniform(16, 27), -math.sin(a), math.cos(a)
+        for q in range(5):
+            u = (q - 2) * 0.62
+            f = 1 - 0.13 * abs(q - 2)
+            cloud.append(((40 + d * math.cos(a) + tx * s * u, d * math.sin(a) + ty * s * u, z + s * r.uniform(-0.05, 0.08)), (s * 0.62 * f, s * 0.62 * f, s * r.uniform(0.15, 0.22) * f)))
+    puffs('clouds', cloud, soft_mat('cloud', (0.72, 0.30, 0.36), 0.5))
     # broken islands, off the line of the course
     isl, top = DT.surface(mat('island', (0.16, 0.10, 0.14), 0.9), 'stone'), mat('island_top', (0.30, 0.20, 0.26), 0.9)
     P = []
@@ -534,7 +600,7 @@ def build(faces_dir, res, samples, engine):
         st.inputs['Scale'].default_value = (1.6, 1.6, 11.0)
         nz = nt.nodes.new('ShaderNodeTexNoise')
         nz.inputs['Scale'].default_value = 1.7
-        nz.inputs['Detail'].default_value = 5.0
+        nz.inputs['Detail'].default_value = 1.5
         add = nt.nodes.new('ShaderNodeMath')
         add.operation = 'MULTIPLY_ADD'
         add.inputs[1].default_value = -0.42
@@ -551,7 +617,7 @@ def build(faces_dir, res, samples, engine):
     # lava sea
     bpy.ops.mesh.primitive_plane_add(size=600, location=(60, 0, -9))
     lava = bpy.context.active_object
-    lava.data.materials.append(lava_mat())
+    lava.data.materials.append(lava_mat(os.path.join(faces_dir, 'crust.png')))
 
     # light: cool key from above, warm fill from the lava
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), math.radians(-25), math.radians(-30)))
@@ -565,6 +631,8 @@ def build(faces_dir, res, samples, engine):
     fill.data.size = 30
     fill.data.color = (1.0, 0.45, 0.15)
     fill.rotation_euler = (math.pi, 0, 0)
+    if DT.on():            # skin and sleeves went past white, so hands and cloth had no shape: a little less light on them
+        sun.data.energy, fill.data.energy = 2.5, 3300
 
     tiles = []
     for i, x in enumerate(TILE_X):

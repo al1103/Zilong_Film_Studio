@@ -120,18 +120,21 @@ Trước đó nhân vật, tường, cửa đều là khối một màu. Look �
 - **Vật liệu theo tên (`kit.py` → `FINISHES`):** áo cotton, quần denim, tóc sợi, da, balo nylon, nón lá, gỗ (vân chạy theo cạnh dài
   nhất của tấm: `DT.along_grain`), ngói, tán lá, tường vôi có vệt mưa và chân tường sẫm, kim loại, đá. Tên không có trong bảng thì
   giữ nhựa trơn: màn hình, giấy, biển chữ, đèn, khuôn mặt. Vật liệu mới muốn có vân thì thêm tên vào bảng.
-- **Người (`DT.dress`):** giày có đế, gấu quần, đường may, túi, thắt lưng, cổ áo, nút, ngón tay. Màu suy từ `colors` trong bible,
+- **Người (`DT.dress`):** giày có đế, gấu quần, đường may, túi, thắt lưng, cổ áo, nút, ngón tay. Đế giày luôn là cao su sẫm:
+  người ngồi duỗi chân thì đế quay về máy, đế sáng sẽ thành mảng lớn át khuôn mặt. Màu suy từ `colors` trong bible,
   mặt và món đồ nhận diện không đổi. Ai mặc tạp dề, hoodie, áo mưa, váy thì bỏ phần bị che.
 - **Thị trấn (`house_detail`, `street_detail`, `leaf_clumps`):** chân tường, gờ tầng, song và bậu cửa, cửa chớp, rèm, chậu hoa, cửa
-  pa-nô, máy lạnh, ống nước, nóc ngói, ăng-ten, bó vỉa, nắp cống, lá rụng, dây điện giữa các cột đèn. Seed riêng theo tên nhà nên
+  pa-nô, máy lạnh, ống nước, nóc ngói, ăng-ten, bó vỉa, nắp cống, lá rụng, dây điện giữa các cột đèn;
+  lan can có tay vịn, trụ, pa-nô; xe phở có mặt tôn, vách, bánh, tủ rau, chồng bát (`cart_detail`); gạch đường sứt, ố (`paving`). Seed riêng theo tên nhà nên
   bố cục thị trấn (rng cũ) không đổi.
 - **Bếp nhà Bin (`kitchen_detail`):** ốp tường, tủ có cánh và tay nắm, gạch men, đồ bếp treo, rèm, tranh, mạch gạch sàn.
 - **Không nhấp nháy, không moiré:** hoa văn tính theo toạ độ vật thể và seed cố định; sợi vải mờ dần theo khoảng cách máy quay.
+  Đo 10 khung liền ở 360×640: độ sáng từng ô 16 px lệch khỏi trung bình hai khung kề 0,15 → 0,24 (town), 2,5 → 3,2 (Roblox, máy đang chạy theo).
 - **Sửa lỗi:** `build_grade` rẽ nhầm sang nhánh Blender 5.x trên Blender 4.x (`scene.node_tree` là `None` tới khi bật
   `use_nodes`), nên town/counter dừng với `AttributeError` trên Ubuntu 24.04 (Blender 4.0.2, cũng là máy GitHub). Nay kiểm bằng
   `compositing_node_group`.
-- **Đo (máy cloud 4 nhân, Blender 4.0.2, không GPU, giây CPU mỗi khung, 720×1280, 8 mẫu):** town 14,0 → 17,3 (+23%), counter 1280×720
-  10,7 → 11,5 (+8%). Town ở 540×960: 11,5 → 14,6.
+- **Đo (máy cloud 4 nhân, Blender 4.0.2, không GPU, giây CPU mỗi khung, 720×1280, 8 mẫu):** town 13,6 → 16,4 (+20%), counter 1280×720
+  12,7 → 14,3 (+13%). Town ở 540×960: khoảng 14,9.
   GitHub vẫn giữ 540×960: tập 88 s (2.655 khung) ước tính 2,7 giờ ở 540×960 và 3,2 giờ ở 720×1280 nếu 4 nhân chạy trọn vẹn và
   nhanh bằng máy đã đo; máy GitHub chưa đo nên chưa đủ chắc để tăng dưới hạn 340 phút.
 

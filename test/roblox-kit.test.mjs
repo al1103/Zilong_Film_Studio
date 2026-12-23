@@ -71,3 +71,11 @@ test('the kit never asks for a Roblox cookie or key', () => {
     assert.ok(!/HttpService|GetAsync|PostAsync/.test(src), `${f} makes no web calls`);
   }
 });
+
+test('the lava crust picture stays in the preview: the Studio kit only copies faces', () => {
+  const faces = fs.mkdtempSync(path.join(os.tmpdir(), 'faces-'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'kit-'));
+  for (const f of ['happy.png', 'crust.png']) fs.writeFileSync(path.join(faces, f), 'x');
+  buildKit(spec, out, { facesDir: faces });
+  assert.deepEqual(fs.readdirSync(path.join(out, 'faces')), ['happy.png']);
+});

@@ -30,11 +30,14 @@ cùng khuôn mặt; thêm:
 
 - **Nhân vật:** vân vải, quần denim, cổ áo, nút, thắt lưng, giày có đế, ngón tay, đường chỉ mũ, tóc dưới mũ.
 - **Ô gạch và bệ:** viền, rãnh, bu lông, khe hông, giá đỡ; bệ đích lát đá, vạch vàng đen ở mép trượt, tấm ốp có đinh, cột xuống dung nham, đèn góc.
-- **Dung nham:** vỏ nguội nứt nhỏ, muội, vùng nóng nguội; đá bazan có chân phát sáng; tàn lửa bay (chỉ theo giờ hành động).
-- **Chân trời:** núi lửa bậc khối, cột khói, mây, đảo vỡ, trời có dải mây. Sương ở compositor hạ tương phản để nhân vật rõ nhất;
+- **Dung nham:** vỏ nguội nứt nhỏ và muội từ `crust.png` (ô lát liền mạch 1024 px, `faces.py` vẽ mỗi lần dựng; ảnh rẻ hơn node
+  nhiễu và không lấp lánh ở xa), vùng nóng nguội; đá bazan có chân phát sáng; tàn lửa bay (chỉ theo giờ hành động).
+- **Chân trời:** núi lửa bằng cột khối (`volcano`: sườn lõm, bậc vỡ, miệng sáng, 3 dòng dung nham quay về đường chạy), khói và mây mềm (`puffs`), đảo vỡ, trời có dải mây. Sương ở compositor hạ tương phản để nhân vật rõ nhất;
   tàn lửa không bao giờ nằm giữa máy quay và nhân vật.
 
-Đo ở 720×1280, 32 mẫu: 17,1 → 25,9 giây CPU mỗi khung (+51%). Tắt: `LOOK_DETAIL=0`.
+- **Ánh sáng:** nắng 3.2 → 2.5, đèn hắt từ dung nham 6000 → 3300, vì da và tay áo cháy trắng nên mất hình bàn tay, nếp vải.
+
+Đo ở 720×1280, 32 mẫu: 16,3 → 22,0 giây CPU mỗi khung (+36%). Tắt: `LOOK_DETAIL=0`.
 Bộ kit Studio chưa có phần trang trí này: nó chỉ ở bản xem trước Blender.
 
 ## Spec

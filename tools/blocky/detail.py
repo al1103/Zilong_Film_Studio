@@ -285,7 +285,16 @@ def enamel(t):
     t.rough(t.remap(s, 0.3, 0.7, 0.26, 0.5))
 
 
-FINISH = dict(cotton=cotton, denim=denim, knit=knit, hair=hair, skin=skin, nylon=nylon, straw=straw, wood=wood,
+def paving(t):
+    """Street brick on top of its own pattern: each brick a little worn, stains, dust along the joints, pits."""
+    k = t.near(26, 80)
+    chip = t.noise(5.0, None, 3.0, 0.7)
+    t.tint(t.fade(t.remap(chip, 0.36, 0.60, 0.80, 1.05), k, 0.97))
+    t.tint(t.remap(t.noise(0.23, None, 2.0, 0.6), 0.36, 0.62, 0.84, 1.05))              # damp and dusty areas
+    t.bump(t.fade(chip, k), 0.35, 0.06)
+
+
+FINISH = dict(paving=paving, cotton=cotton, denim=denim, knit=knit, hair=hair, skin=skin, nylon=nylon, straw=straw, wood=wood,
               bark=bark, leaves=leaves, grass=grass, plaster=plaster, roof=roof, metal=metal, stone=stone, enamel=enamel)
 
 
@@ -383,23 +392,25 @@ def dress(name, torso, arms, legs, colors, mk, front=True, belt=True, pocket=Tru
     dark_s = mk('trim_s', shade(shirt, 0.72), 0.75, None)
     dark_p = mk('trim_p', shade(pants, 0.62 if luma(pants) > 0.16 else 1.9), 0.75, None)
     sh = shoes or ((0.93, 0.92, 0.88) if luma(pants) < 0.42 else (0.30, 0.24, 0.22))
-    shoe, sole = mk('shoe', sh, 0.5, None), mk('sole', (0.90, 0.89, 0.85) if luma(sh) < 0.6 else (0.62, 0.60, 0.57), 0.7, None)
+    # soles are dark rubber: with the legs out (sitting, falling) they face the camera and a light sole would
+    # be the brightest thing in the frame, in front of the lap and below the face
+    shoe, sole, tread = mk('shoe', sh, 0.5, None), mk('sole', (0.17, 0.16, 0.17), 0.85, None), mk('tread', (0.10, 0.095, 0.10), 0.9, None)
     lace = mk('lace', shade(sh, 0.55) if luma(sh) > 0.5 else (0.92, 0.9, 0.86), 0.7, None)
     nail = mk('crease', shade(skn, 0.80), 0.6, None)
     leather, brass = mk('belt', (0.22, 0.13, 0.08), 0.45, None), mk('buckle', (0.86, 0.72, 0.36), 0.28, None)
     out = []
-    P = [((1.12, 1.06, 0.36), (0.05, 0, -0.80), 0),                       # upper
-         ((0.34, 0.92, 0.22), (0.56, 0, -0.85), 0),                       # toe cap past the leg
-         ((1.36, 1.10, 0.11), (0.11, 0, -0.955), 1),                      # sole (its underside is the lowest face)
-         ((0.03, 0.34, 0.05), (0.62, 0, -0.665), 2), ((0.03, 0.34, 0.05), (0.62, 0, -0.735), 2),
-         ((1.05, 1.05, 0.09), (0, 0, -0.565), 3),                          # trouser hem
-         ((0.03, 0.035, 1.5), (0, 0.505, 0.22), 3), ((0.03, 0.035, 1.5), (0, -0.505, 0.22), 3)]  # side seams
-    P += [((0.07, 0.80, 0.02), (x, 0, -1.012), 2) for x in (-0.38, -0.14, 0.10, 0.34, 0.58)]  # tread
     for s, leg in legs.items():
         y = 1 if s == 'l' else -1
+        o = 0.03 * y              # out past the trouser on the outside, short of it on the inside: two shoes, not one block
+        P = [((1.14, 1.0, 0.36), (0.04, o, -0.80), 0), ((0.32, 0.88, 0.22), (0.55, o, -0.85), 0),          # upper, toe cap past the leg
+             ((0.78, 1.02, 0.10), (0.38, o, -0.955), 1), ((0.44, 1.0, 0.10), (-0.34, o, -0.955), 1),       # sole: forefoot and heel
+             ((0.03, 0.34, 0.05), (0.62, 0, -0.665), 2), ((0.03, 0.34, 0.05), (0.62, 0, -0.735), 2),       # laces
+             ((1.06, 1.06, 0.09), (0, 0, -0.565), 3),                                                      # trouser hem
+             ((0.03, 0.035, 1.5), (0, 0.505, 0.22), 3), ((0.03, 0.035, 1.5), (0, -0.505, 0.22), 3)]        # side seams
+        P += [((0.05, 0.66, 0.012), (x, o, -1.006), 4) for x in (-0.40, -0.26, 0.16, 0.30, 0.44, 0.58)]    # tread, tone on tone
         pockets = [((0.36, 0.03, 0.05), (0.18, 0.507 * y, 0.62), 3, (0, 28, 0)), ((0.03, 0.42, 0.04), (-0.505, 0, 0.62), 3),
                   ((0.03, 0.04, 0.42), (-0.505, 0.21, 0.42), 3), ((0.03, 0.04, 0.42), (-0.505, -0.21, 0.42), 3)]
-        out.append(multibox(f'{name}_shoe_{s}', P + pockets, [shoe, sole, lace, dark_p], leg, bevel=0.03))
+        out.append(multibox(f'{name}_shoe_{s}', P + pockets, [shoe, sole, lace, dark_p, tread], leg, bevel=0.03))
     bot = -arm_len / 2
     for s, arm in arms.items():
         inn = -1 if s == 'l' else 1
