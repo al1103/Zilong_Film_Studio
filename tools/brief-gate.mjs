@@ -40,6 +40,13 @@ export function craftProblems(brief, rules = loadRetentionRules()) {
       issues.push(`Nhịp ${i + 1} (cú lật): phải có hành động thật (chạy, đi, ${craft.motion.join(', ')}), không chỉ chữ đóng dấu.`);
     }
   });
+  if (brief.comic.extras === false) {                       // the renderer's passers-by are off: the brief fills its streets
+    const streets = new Set((brief.comic.panels || []).filter((p) => p.kind === 'scene' && !p.indoor && (p.props || []).filter((x) => ['house', 'hill-town'].includes(x.kind)).length >= 2).map((p) => p.id));
+    beats.forEach((beat, i) => {
+      const people = (beat.events || []).filter((e) => e.do === 'puppet').length;
+      if (streets.has(beat.camera?.panel) && people < 2 && !(beat.events || []).some((e) => craft.motion.includes(e.do))) issues.push(`Nhịp ${i + 1}: phố vắng (comic.extras đang tắt): thêm người hoặc bỏ "extras": false.`);
+    });
+  }
   const close = events.filter((e) => e.do === 'puppet' && (e.close || Number(e.size) >= craft.faceSize)).length;
   if (close < craft.faceShots) issues.push(`Mặt nhân vật nhỏ trên điện thoại: cần ít nhất ${craft.faceShots} lần nhân vật cỡ lớn ("size" >= ${craft.faceSize} hoặc "close": true), mới có ${close}.`);
   for (const e of events) {

@@ -933,6 +933,18 @@ def save(out_dir, role, part, index):
                             'pins': {k: [round(v[0], 1), round(v[1], 1)] for k, v in pins.items()}}
 
 
+def limb_colours(look):
+    """What puppet.py needs to draw a drawn character's arms and legs as soft, bending limbs."""
+    bare = look['arms'] == 'bare'
+    kind = look['legs']
+    lower = {'boots': BOOTS, 'breeches': look['stockings'], 'bare': look['skin'], 'puttees': deeper(look['legs_col'], 0.15)}.get(kind)
+    cuff = look['coat2'] if look['cuffs'] == 'wide' else look['trim'] if look['cuffs'] == 'lace' else lighter(look['coat'], 0.4)
+    return {'sleeve': list(look['coat']), 'fore': list(look['skin'] if bare else deeper(look['coat'], 0.06)),
+            'cuff': None if bare else list(cuff), 'skin': list(look['skin']),
+            'leg': list(look['skin'] if kind == 'bare' else look['legs_col']), 'lower': list(lower) if lower else None,
+            'shoe': list((110, 72, 44) if kind == 'bare' else BOOTS)}
+
+
 def build(key, spec, out_dir, n=0):
     os.makedirs(out_dir, exist_ok=True)
     look = look_of(key, spec, n)
@@ -948,6 +960,7 @@ def build(key, spec, out_dir, n=0):
     save(out_dir, 'upper_arm', upper_arm(look), index)
     save(out_dir, 'forearm', forearm(look), index)
     save(out_dir, 'leg', leg(look), index)
+    index['limbs'] = limb_colours(look)
     json.dump(index, open(os.path.join(out_dir, 'index.json'), 'w'), indent=1)
     return index
 
@@ -962,6 +975,34 @@ def wanted(brief):
     for k, v in comic.get('cast', {}).items():
         if v.get('puppet'):
             out.append((k, dict(v, side=v.get('side', 'D'))))
+    return out
+
+
+STREET_LIQUID = ('surge', 'breach', 'spray')          # nobody strolls through a flood or a falling wall
+PASSERBY_COATS = ('#8a7a62', '#6f7f8c', '#8c5f56', '#77805c')
+
+
+def is_street(panel):
+    """A drawn scene outdoors with at least two houses."""
+    return (panel.get('kind') == 'scene' and not panel.get('indoor') and not panel.get('image') and not panel.get('split')
+            and sum(p.get('kind') in ('house', 'hill-town') for p in panel.get('props', [])) >= 2)
+
+
+def passersby(brief):
+    """Extra walkers for the film's streets (owner 23/12: an empty street looks unfinished). They wear the outfits
+    this film's sides already wear, so they need no research of their own; comic.extras false turns them off."""
+    comic = brief.get('comic', {})
+    if comic.get('extras') is False or not any(is_street(p) for p in comic.get('panels', [])):
+        return []
+    looks = []
+    for key, spec in wanted(brief):
+        flat = (spec.get('puppet') or {}).get('flat') or {}
+        if flat.get('outfit') and not flat.get('figure') and flat['outfit'] not in [f['outfit'] for f, _ in looks]:
+            looks.append(({'outfit': flat['outfit']}, spec.get('side', key)))
+    out = []
+    for i in range(4 if looks else 0):
+        flat, side = looks[i % len(looks)]
+        out.append((f'passer{i + 1}', {'side': side, 'puppet': {'flat': dict(flat, coat=PASSERBY_COATS[i])}}))
     return out
 
 
@@ -1045,6 +1086,9 @@ def main(argv):
         if k in skip:
             continue
         build(k, spec, os.path.join(out, k), n)
+        made.append(k)
+    for n, (k, spec) in enumerate(passersby(brief)):
+        build(k, spec, os.path.join(out, k), n + 1)
         made.append(k)
     if '--sheet' in argv and made:
         contact(out, made)

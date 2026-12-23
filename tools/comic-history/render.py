@@ -55,6 +55,7 @@ from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from puppet import Puppet, has_rig, pose_at  # noqa: E402
+import flatcast  # noqa: E402
 import histprops  # noqa: E402
 import motion  # noqa: E402
 import scenery  # noqa: E402
@@ -1002,6 +1003,9 @@ class Film:
                 if has_rig(os.path.join(puppets, key)):
                     self.rigs[key] = os.path.join(puppets, key)
         comic = brief['comic']
+        self.passers = [os.path.join(puppets, f'passer{i}') for i in range(1, 5)] if puppets and comic.get('extras') is not False else []
+        self.passers = [d for d in self.passers if has_rig(d)]
+        self._passer_puppets = {}
         beats = brief['beats']
         starts, frame = [], 0                 # beats start on whole frames, as in src/briefVideoUtils.js
         for beat in beats:
@@ -1574,12 +1578,30 @@ class Film:
                 self._poses.clear()
             pose, dx = pose_at(e['acts'], tp, e['puppet'].height, e['rest'], enter, leave, e['travel'], (e['seed'] % 97) / 9.0, talk)
             if moving is not None:                       # legs and arms go while the feet travel
-                run = pose_at([(tp - moving, 'run', None)], tp, e['puppet'].height, e['rest'])[0]
-                pose.update({k: run[k] for k in ('arms', 'legs', 'lean', 'lift')})
+                gait = 'run' if any(a[1] == 'run' for a in e['acts'] if a[0] <= tp) else 'walk'
+                step = pose_at([(tp - moving, gait, None)], tp, e['puppet'].height, e['rest'])[0]
+                pose.update({k: step[k] for k in ('arms', 'legs', 'knees', 'lean', 'lift', 'bob', 'sway') if k in step})
             self._poses[key] = (*e['puppet'].draw(pose), dx, pose.get('lift', 0))
         sprite, feet, dx, lift = self._poses[key]
         height = 0.33 + 0.5 * min(1.0, lift / (0.28 * e['puppet'].height + 1e-6))
         paste_paper(img, sprite, (here[0] + dx - feet[0], here[1] - feet[1]), height)
+
+    def draw_passers(self, img, panel, tp):
+        """Small people going about their day behind the story, so a street is never empty."""
+        feet_y = (float(panel['horizon']) + 0.118) * PH
+        haze = tuple(int(v) for v in panel['sky'])
+        for i, rig in enumerate(self.passers):
+            face = 'right' if i % 2 == 0 else 'left'
+            key = (rig, face)
+            if key not in self._passer_puppets:
+                self._passer_puppets[key] = Puppet(rig, (300 + 26 * (i % 3)) * S, face)
+            pup = self._passer_puppets[key]
+            speed = 0.042 if face == 'right' else -0.031                 # two each way, spaced, so they do not bunch
+            x = (((0.02, 0.34, 0.67, 0.99)[i % 4] + speed * tp) % 1.3 - 0.15) * PW
+            pose = pose_at([(0.0, 'walk', None)], tp + 0.37 * i, pup.height, (pup.sign * pup.height * 0.3, -pup.height * 0.1), phase=i * 1.7)[0]
+            sprite, feet = pup.draw(pose)
+            far = Image.blend(sprite.convert('RGB'), Image.new('RGB', sprite.size, haze), 0.12)   # a little further off
+            img.paste(far, (round(x - feet[0]), round(feet_y + 14 * S * (i % 3) - feet[1])), sprite.split()[3])
 
     def shape(self, e, proj):
         kind = e['do']
@@ -1699,6 +1721,8 @@ class Film:
                 self.draw_stack(img, e, t, tp, landed)
             elif kind == 'rain' and not landed and e['t'] <= tp <= e.get('t_end', e['t'] + 2):
                 (snowfall if self.brief['comic'].get('setting', {}).get('weather') == 'snow' and scenery_on(self.brief['comic']) else rain)(d, tp, e['seed'])
+        if self.passers and flatcast.is_street(p) and not any(e['do'] in flatcast.STREET_LIQUID for e in mine):
+            self.draw_passers(img, p, tp)
         for e in puppets:                        # puppets stand on the map, under the cards
             self.draw_puppet(img, e, tp)
         for e in mine:
@@ -1713,7 +1737,8 @@ class Film:
             end = e.get('t_end')
             if end is not None and tp >= end:
                 # 'until': the card is lifted off the way it came, then gone
-                if tp < end + 0.6 and not landed and kind != 'bubble':      # a bubble just goes
+                taken = any(o is not e and o['do'] in ('stamp', 'number', 'counter', 'title') and end - 0.05 <= o['t'] <= tp for o, _ in cards)
+                if tp < end + 0.6 and not landed and kind != 'bubble' and not taken:      # a bubble just goes; so does a card whose place is taken
                     carried(img, e['sprite'], e['xy'], t, e['t'] - (tp - end), e['t'], 650, DIRS['up'], False)
                 continue
             if kind == 'bubble':
