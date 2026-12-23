@@ -113,8 +113,11 @@ class Plan:
         self.up = {k: on for k in UPGRADES}
         self.up.update(h.get('upgrades', {}))
         self.accent = set_accent(brief)   # the habit's own colour (shotcraft/body-subjects.json, 18/12)
+        # this video's part of town and day tracker (owner 23/12: no looping pictures)
+        self.place, self.tracker, seed = BACK.pick_look(brief)
+        BACK.set_look(self.place, seed)
         self.shots = []
-        t, day = 0.0, 1
+        t, day, calendars = 0.0, 1, 0
         for k, s in enumerate(h['shots']):
             s = dict(s)
             day = int(s.get('day', day))
@@ -123,6 +126,9 @@ class Plan:
             s['dur'] = float(s.get('beats', 2)) * self.beat
             s['t_end'] = t + s['dur']
             s['index'] = k
+            if s.get('scene') == 'calendar':     # which tracker, and every second one close on today
+                s['tracker'], s['close'] = self.tracker, calendars % 2 == 1
+                calendars += 1
             t = s['t_end']
             self.shots.append(s)
         self.end = t
@@ -562,8 +568,54 @@ class Inside:
         return tag(out, p.get('label', 'BRAIN'), TAG_Y * H, col)
 
     # a paper calendar of N days, crossed off with red X's
+    def trail(self, out, lt, p, a, b, days, shape):
+        """The other two day trackers: a winding path of dots, or a ring of ticks. Returns where today is."""
+        d = ImageDraw.Draw(out)
+        span = max(0.3, float(p.get('until', 0.75)) * float(p.get('dur', 0.85)))
+        new = max(1, b - a)
+        spots = []
+        for n in range(days):
+            if shape == 'path':                     # snake: left to right, then back, ten a row
+                row, col = n // 10, n % 10
+                col = col if row % 2 == 0 else 9 - col
+                rows = max(1, (days - 1) // 10)
+                x = 0.14 * W + col * 0.08 * W + 0.012 * W * math.sin(n * 0.9)
+                y = 0.42 * H + row * (0.40 * H / rows) + 0.008 * H * math.sin(n * 0.7)
+            else:
+                ang = -math.pi / 2 + 2 * math.pi * n / days
+                x, y = W / 2 + math.cos(ang) * 0.36 * W, 0.62 * H + math.sin(ang) * 0.36 * W
+            spots.append((x, y))
+        if shape == 'path':
+            d.line(spots, fill=(120, 130, 160), width=8, joint='curve')
+        for n, (x, y) in enumerate(spots, start=1):
+            done = 1.0 if n <= a else (ease((lt - span * (n - a - 1) / new) / max(0.05, span / new * 2)) if n <= b else 0.0)
+            col = tuple(int(lerp(u, v, done)) for u, v in zip((74, 82, 110), ACCENT))
+            if shape == 'path':
+                r = 17 + 7 * done
+                d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=INK, width=4)
+            else:
+                ang = -math.pi / 2 + 2 * math.pi * (n - 1) / days
+                k = 1.07 + 0.08 * done
+                d.line((x, y, W / 2 + (x - W / 2) * k, 0.62 * H + (y - 0.62 * H) * k), fill=col, width=13)
+        x, y = spots[max(0, min(days, b) - 1)]
+        d.ellipse((x - 34, y - 34, x + 34, y + 34), outline=GOLD, width=9)
+        if shape == 'ring':
+            d.text((W / 2, 0.60 * H), str(b), font=font(BLACK, 190), fill=WHITE, anchor='mm')
+            d.text((W / 2, 0.67 * H), f'OF {days}', font=font(BOLD, 48), fill=(190, 195, 215), anchor='mm')
+        return x, y
+
     def calendar(self, out, t, lt, p, days=100):
         a, b = int(p.get('from', 0)), int(p.get('upto', 1))
+        if p.get('tracker') in ('path', 'ring'):
+            prog = min(1.0, max(0.0, (p.get('day', 1) - 1) / max(1, days - 1)))
+            if self.detail:                                  # the same wall and desk, another tracker on it
+                out.alpha_composite(BACK.room(prog))
+                BACK._paste(out, BACK.desk(prog), 0, H - 330)
+                out.alpha_composite(BACK.board())
+            else:
+                out.alpha_composite(self.bg((20, 30, 52), (8, 10, 22)) if p['tracker'] == 'path' else self.bg((34, 22, 48), (12, 8, 20)))
+            x, y = self.trail(out, lt, p, a, b, days, p['tracker'])
+            return x / W, y / H
         side = 0.80 * W
         x0, y0 = (W - side) / 2, 0.415 * H
         cell = side / 10
@@ -574,7 +626,7 @@ class Inside:
             BACK._paste(out, sheet, x0 - gx, y0 - gy)
             self.crosses(out, lt, p, a, b, x0, y0, cell)
             BACK._paste(out, BACK.desk(prog), 0, H - 330)
-            return None
+            return (x0 + ((b - 1) % 10 + 0.5) * cell) / W, (y0 + ((b - 1) // 10 + 0.5) * cell) / H
         out.alpha_composite(self.bg((54, 40, 34), (26, 18, 16)))
         d = ImageDraw.Draw(out)
         d.rectangle((x0 - 30 + 14, y0 - 96 + 14, x0 + side + 30 + 14, y0 + side + 30 + 14), fill=(0, 0, 0, 120))
@@ -585,7 +637,7 @@ class Inside:
             d.line((x0 + k * cell, y0, x0 + k * cell, y0 + side), fill=(180, 170, 150), width=3)
             d.line((x0, y0 + k * cell, x0 + side, y0 + k * cell), fill=(180, 170, 150), width=3)
         self.crosses(out, lt, p, a, b, x0, y0, cell)
-        return None
+        return (x0 + ((b - 1) % 10 + 0.5) * cell) / W, (y0 + ((b - 1) // 10 + 0.5) * cell) / H
 
     def crosses(self, out, lt, p, a, b, x0, y0, cell):
         """The red X's drawn one after another, and the gold box on today."""
@@ -670,7 +722,13 @@ def draw_set(out, s, t, lt, plan):
         if scene == 'calendar':
             p.setdefault('from', s['prev_day'] if s['prev_day'] != s['day'] else s['day'] - 1)
             p.setdefault('upto', s['day'])
-            fn(layer, t, lt, p, plan.days)
+            today = fn(layer, t, lt, p, plan.days)
+            if p.get('close') and today:          # the same tracker again: come in close on today
+                z = 1.75
+                cw, ch = W / z, H / z
+                x0 = min(max(0, today[0] * W - cw / 2), W - cw)
+                y0 = min(max(0, today[1] * H - ch * 0.62), H - ch)
+                layer = layer.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
         else:
             fn(layer, t, lt, p)
     else:

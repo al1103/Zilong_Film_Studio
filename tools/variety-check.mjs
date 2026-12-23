@@ -59,6 +59,18 @@ export function habitKind(brief, table = loadSubjects()) {
 const body3d = (brief) => (brief?.habit?.shots || []).filter((s) => s.scene === 'body3d');
 export const applies = (brief) => Number(brief?.habit?.days) >= 100 && brief?.habit?.look !== '2d' && body3d(brief).length > 0;
 
+// The part of town and the day tracker, chosen the same way as tools/comic-history/backdrop.py pick_look().
+export const PLACES = ['shops', 'park', 'river', 'houses'];
+export const TRACKERS = ['wall', 'path', 'ring'];
+export function lookOf(brief) {
+  const h = brief?.habit || {};
+  const total = [...String(brief?.name || '')].reduce((sum, c) => sum + c.codePointAt(0), 0);
+  return {
+    place: PLACES.includes(h.place) ? h.place : PLACES[total % PLACES.length],
+    tracker: TRACKERS.includes(h.tracker) ? h.tracker : TRACKERS[total % TRACKERS.length],
+  };
+}
+
 export function fingerprint(brief, table = loadSubjects()) {
   const kind = habitKind(brief, table);
   const row = table.habits?.[kind] || table.other || {};
@@ -76,6 +88,7 @@ export function fingerprint(brief, table = loadSubjects()) {
     scenes: shots.map((s) => s.scene || 'street'),
     sound: soundName(brief),
     format: formatName(brief),
+    ...lookOf(brief),
   };
 }
 
@@ -179,6 +192,11 @@ export function checkSoundFormat(mine, others, formats = loadFormats()) {
   if (hitS.length) issues.push(`Same sound "${mine.sound}" as "${hitS[hitS.length - 1].name}" (one of the last ${v.recentSounds ?? 3} 100-day videos): set "habit.sound" to another profile (node tools/variety-check.mjs --pick).`);
   const hitF = lastN(v.recentFormats ?? 2).filter((o) => format(o) === mine.format);
   if (hitF.length) issues.push(`Same format "${mine.format}" as "${hitF[hitF.length - 1].name}" (one of the last ${v.recentFormats ?? 2} 100-day videos): set "habit.format" to another one and rebuild the shot list for it.`);
+  // Owner 23/12, "không loop": nor the same street or day tracker again. Videos logged before had the defaults.
+  for (const [key, keep, fallback, all] of [['place', 2, 'shops', PLACES], ['tracker', 1, 'wall', TRACKERS]]) {
+    const hit = mine[key] && lastN(keep).filter((o) => (o[key] || fallback) === mine[key]);
+    if (hit?.length) issues.push(`Same ${key} "${mine[key]}" as "${hit[hit.length - 1].name}": set "habit.${key}" to one of ${all.filter((x) => !lastN(keep).some((o) => (o[key] || fallback) === x)).join(', ')}.`);
+  }
   const hitP = lastN(v.recentPairs ?? 6).filter((o) => sound(o) === mine.sound && format(o) === mine.format);
   if (hitP.length && !hitS.length && !hitF.length) issues.push(`Same sound and format (${mine.sound} + ${mine.format}) as "${hitP[hitP.length - 1].name}": change one of them.`);
   return issues;

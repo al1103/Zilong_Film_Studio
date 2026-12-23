@@ -223,3 +223,6 @@ fi
 if node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).parts ? 0 : 1)' "$BRIEF"; then
   bash tools/comic-history/parts.sh "$BRIEF" "$WORK" "$OUT"
 fi
+# The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
+FINAL="$OUT"; [ -f "${OUT%.mp4}-no-voice.mp4" ] && FINAL="${OUT%.mp4}-no-voice.mp4"
+python3 tools/render-check.py "$FINAL" --brief "$BRIEF" --layout "$WORK/timeline.json" --write "${OUT%.mp4}.render-check.md"

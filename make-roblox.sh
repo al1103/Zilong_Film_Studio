@@ -45,4 +45,6 @@ python3 tools/roblox/compose.py "$SPEC" "$WORK/frames" "$WORK/mix14.wav" "$OUT"
 node tools/roblox/studio-kit.mjs "$SPEC" "$OUT/studio-kit" --faces "$WORK/faces"
 node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$NAME.mp4" | tee "$OUT/qa.txt"
 node tools/policy-check.mjs --write "$OUT/$NAME.policy.md" "$OUT/$NAME.mp4"
+# The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
+python3 tools/render-check.py "$OUT/$NAME.mp4" --brief "$SPEC" --write "$OUT/$NAME.render-check.md"
 echo "[make-roblox] $OUT"

@@ -118,5 +118,7 @@ node tools/qa-video.mjs --script "$BRIEF" --genre habit --style habit --layout "
 # claims, honest thumbnails, context on screen, variety against recent videos. Fails the run on a FAIL.
 FACTS="${BRIEF%.json}.facts.md"; [ -f "$FACTS" ] || FACTS=""
 node tools/policy-check.mjs ${FACTS:+--facts "$FACTS"} --write "${OUT%.mp4}.policy.md" "$OUT"
+# The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
+python3 tools/render-check.py "$OUT" --brief "$BRIEF" --layout "$WORK/timeline.json" --write "${OUT%.mp4}.render-check.md"
 # Remember this video so the next 100-day brief is checked against it (tools/variety-check.mjs).
 node tools/variety-check.mjs --log "$BRIEF"

@@ -19,3 +19,5 @@ format=rgb24,split=3[base][h1][h2];
     noise=alls=4:allf=t+u,
     format=yuv420p[v]" \
   -map "[v]" -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -movflags +faststart -r 30 "out/shazam-cards.mp4"
+# The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
+python3 tools/render-check.py out/shazam-cards.mp4

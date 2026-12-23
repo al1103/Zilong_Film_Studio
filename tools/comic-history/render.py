@@ -523,6 +523,12 @@ def split_labels(d, split):
                 d.text((cx, (box[1] + box[3]) / 2), label, font=f, fill=INK, anchor='mm')
 
 
+def look_offset(brief):
+    """Each video draws its own clouds, trees and ground (owner 23/12: no looping pictures): the panel seeds
+    move with the brief's name, so two films of the same setting are not the same painting."""
+    return sum(map(ord, str(brief.get('name', '')))) % 997 * 13
+
+
 def build_scene(panel, proj, seed, brief_dir=None, comic=None):
     """A flat stage: the user's backdrop picture if there is one, else flat colour, a ground strip and props.
     Props are setting only (fence, wheat, water, bush, hill, desk, screen, shelf, window); characters are
@@ -1221,7 +1227,7 @@ class Film:
             proj = self.proj[pid]
             kind = p.get('kind', 'atlas')
             if kind == 'scene':
-                self.statics[pid] = build_scene(p, proj, 20 + n, self.brief.get('_dir'), self.brief['comic'])
+                self.statics[pid] = build_scene(p, proj, 20 + n + look_offset(self.brief), self.brief.get('_dir'), self.brief['comic'])
             else:
                 self.statics[pid] = build_atlas(p, proj, self.region, 20 + n) if kind == 'atlas' else build_field(p, proj, 20 + n)
         for pid in self.order:
