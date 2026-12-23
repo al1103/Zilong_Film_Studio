@@ -47,4 +47,6 @@ node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$N
 node tools/policy-check.mjs --write "$OUT/$NAME.policy.md" "$OUT/$NAME.mp4"
 # The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
 python3 tools/render-check.py "$OUT/$NAME.mp4" --brief "$SPEC" --write "$OUT/$NAME.render-check.md"
+# Delivery set complete (docs/quy-trinh.md): a missing file or a failed report stops here.
+node tools/giao-check.mjs "$OUT/$NAME.mp4" --brief "$SPEC"
 echo "[make-roblox] $OUT"

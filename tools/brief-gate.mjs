@@ -77,6 +77,13 @@ export function sourceProblems(brief) {
   return ['Mô tả chưa nêu nguồn: thêm dòng "Sources: ..." (tên trang, sách hoặc nghiên cứu trong .facts.md) vào "publish.description".'];
 }
 
+// Rule 5 (AGENTS.md): every number and event of a factual film has its source in <brief>.facts.md beside the brief.
+export function factsProblems(brief, briefPath) {
+  const factual = brief.habit?.shots || ['history', 'longform', 'explainer'].includes(brief.genre || (brief.comic?.panels ? 'history' : ''));
+  if (!factual || fs.existsSync(briefPath.replace(/\.json$/, '.facts.md'))) return [];
+  return [`Thiếu ${path.basename(briefPath).replace(/\.json$/, '.facts.md')} cạnh brief: tra cứu và ghi nguồn cho mọi số, tên, sự kiện trước khi dựng.`];
+}
+
 // History sets are drawn for a real time and place (owner 18/12: tra trên mạng trước khi vẽ; scenery.py 23/12): a scene
 // with buildings, boats, tents or walls names a sourced style, or brings its own sources.
 const DATED = ['house', 'vat', 'flood', 'hill-town', 'boat', 'ship', 'tent', 'wall', 'tower', 'palisade', 'trench', 'stakes'];
@@ -162,7 +169,10 @@ function main(argv) {
     const mean = (key) => (rows.reduce((sum, r) => sum + r[key], 0) / rows.length).toFixed(0);
     if (rows.length) measured = ` (${profile}, ${rows.length} khung: trống ${mean('empty')}%, cháy ${mean('burnt')}%)`;
     if (rules.picture[profile].warnOnly) soft ||= `mức của "${profile}" mới là cảnh báo`;
-  } else issues = storyProblems(brief, rules);
+  } else {
+    // GATE_BRIEF_IN: the brief as given, when the one checked is a reviewed copy in a work folder
+    issues = [...storyProblems(brief, rules), ...factsProblems(brief, process.env.GATE_BRIEF_IN || args[0])];
+  }
   if (!issues.length) { console.error(`[gate] ${label}: đạt${measured}`); return 0; }
   console.error(`[gate] ${label}: ${soft ? 'CẢNH BÁO' : 'TRƯỢT'}${measured}`);
   for (const issue of issues) console.error(`  - ${issue}`);
