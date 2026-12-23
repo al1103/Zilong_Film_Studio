@@ -18,6 +18,22 @@ Chấm trên file .mp4 cuối cùng, xem trên điện thoại (9:16, 1080×1920
 
 Chạy `node tools/qa-video.mjs out/<video>.mp4` (thêm `--script <brief.json>`) để đo các mục 1, 3, 5, 5b tự động; lệnh trả về lỗi khi một mục dưới 8.
 
+## Kiểm file đã dựng (bắt buộc trước khi giao, chủ repo 23/12)
+
+`tools/render-check.py` đọc chính file mp4; mọi `make-*.sh` gọi ở bước cuối và ghi `<tên>.render-check.md`. Lời chủ repo:
+"cải thiện workflow để sau render video không bị", "cải thiện workflow và hình ảnh để không loop".
+
+| Mục | Trượt khi (`retention-rules.json` → `render`) |
+|---|---|
+| đứng yên | một đoạn hơn 3 giây không đổi, hoặc tổng hơn 25% |
+| trống | mức "picture" của thể loại cộng 5 (mp4 nén làm cảnh đọc ra trống hơn), hoặc quá 1/4 khung trống |
+| lặp trong video | hơn 20% khung chiếu lại hình đã hiện ít nhất 4 giây trước |
+| bản sao | hơn 35% khung gần trùng một video đã làm (thư viện: `VIDEO_LIBRARY`, `/mnt/project-files/opuscraft`, `out/`) |
+| chữ nhỏ | cỡ chữ bộ dựng ghi trong timeline dưới 30px; không có timeline thì không đo |
+
+Trượt thì sửa brief hoặc cảnh rồi dựng lại, không giao file đó, không hạ mức. Nó không đọc được chữ trên hình và không
+chấm đẹp xấu: người xem khung thật vẫn cần.
+
 ## Chi tiết hình (bắt buộc trước khi dựng đủ, chủ repo 23/12)
 
 `node tools/brief-gate.mjs brief.json --frames <khung xem trước>` đo bằng `tools/frame-quality.py`:

@@ -40,6 +40,31 @@ def enabled(env=None):
         return True
 
 
+# Owner 23/12, "cải thiện workflow và hình ảnh để không loop": every 100-day video showed the same street and the
+# same calendar. A video now has a place and a tracker ("habit.place", "habit.tracker", else picked from its name),
+# and the place's own seed, so two "shops" videos do not get the same row of shops either.
+PLACES = ('shops', 'park', 'river', 'houses')
+TRACKERS = ('wall', 'path', 'ring')
+_LOOK = {'place': 'shops', 'seed': 0}
+
+
+def pick_look(brief):
+    """(place, tracker, seed) of a brief. tools/variety-check.mjs makes the same choice."""
+    h = brief.get('habit', {})
+    total = sum(map(ord, str(brief.get('name', ''))))
+    place = h.get('place') if h.get('place') in PLACES else PLACES[total % len(PLACES)]
+    tracker = h.get('tracker') if h.get('tracker') in TRACKERS else TRACKERS[total % len(TRACKERS)]
+    return place, tracker, total % 9973
+
+
+def set_look(place, seed):
+    _LOOK.update(place=place, seed=int(seed))
+
+
+def look_key():
+    return _LOOK['place'], _LOOK['seed']
+
+
 def mix(a, b, u):
     return tuple(int(round(a[k] + (b[k] - a[k]) * u)) for k in range(3))
 
@@ -346,7 +371,7 @@ def far_city(kind):
     def make():
         c = TIMES[kind]
         r = Ring(int(1.6 * W), SKY_H, 1)
-        rnd = random.Random(31)
+        rnd = random.Random(31 + _LOOK['seed'])
         x = 0
         while x < r.w - 60:
             w = rnd.randint(64, 130)
@@ -370,14 +395,83 @@ def far_city(kind):
                         r.rect(wx, fy, wx + 7, fy + 10, mix(col, c['lit'], 0.6) if on else shade(col, -0.09))
             x += w - rnd.randint(0, 8)
         return haze(r.done(0.9), c['air'], 0.12, 0.72)
-    return cached(('far', kind), make)
+    return cached(('far', kind, look_key()), make)
+
+
+def _gable(r, rnd, x, w, h, base, c, s, night):
+    """A low house with a pitched roof, two windows and a door."""
+    wall = rnd.choice(c['walls'])
+    y = base - h
+    r.rect(x, y, x + w, base, wall)
+    r.poly([(x - 14 * s, y + 4), (x + w / 2, y - rnd.uniform(56, 92) * s), (x + w + 14 * s, y + 4)],
+           shade(rnd.choice(c['walls']), -0.22))
+    warm = c['lit'] or (244, 232, 204)
+    for q in (0.18, 0.62):
+        on = night and rnd.random() < 0.5
+        r.rect(x + q * w, y + h * 0.22, x + (q + 0.2) * w, y + h * 0.50, warm if on else mix(wall, c['glass'], 0.6))
+    r.rect(x + 0.41 * w, base - h * 0.38, x + 0.57 * w, base, shade(wall, -0.3), 3)
+
+
+def near_park(kind):
+    """A tree line in place of the near buildings."""
+    def make():
+        c = TIMES[kind]
+        r = Ring(2 * W, SKY_H)
+        rnd = random.Random(53 + _LOOK['seed'])
+        x = 0
+        while x < r.w - 150:
+            _tree(r, rnd, x + 75, SKY_H - rnd.uniform(0, 60), rnd.uniform(1.5, 2.6),
+                  shade(c['leaf'], rnd.uniform(-0.12, 0.10)), shade(c['ink'], 0.1))
+            x += rnd.uniform(90, 190)
+        r.rect(0, SKY_H - 90, r.w, SKY_H, shade(c['leaf'], -0.16))
+        return haze(r.done(0.8), c['air'], 0.0, 0.34)
+    return cached(('nearpark', kind, look_key()), make)
+
+
+def near_river(kind):
+    """Water up to the horizon with light on it; the far town stands on the other bank."""
+    def make():
+        c = TIMES[kind]
+        r = Ring(2 * W, SKY_H)
+        rnd = random.Random(59 + _LOOK['seed'])
+        top = SKY_H - int(0.13 * H)
+        water = mix(c['glass'], c['air'], 0.25)
+        r.rect(0, top, r.w, SKY_H, water)
+        r.rect(0, top, r.w, top + 12, shade(water, -0.22))
+        light = c['lit'] or (255, 248, 226)
+        for _ in range(230):
+            y = rnd.uniform(top + 20, SKY_H - 6)
+            x = rnd.uniform(0, r.w - 90)
+            r.rect(x, y, x + rnd.uniform(24, 80), y + 3, mix(water, light, rnd.uniform(0.2, 0.55)))
+        return r.done(0.7)
+    return cached(('nearriver', kind, look_key()), make)
+
+
+def near_houses(kind):
+    def make():
+        c = TIMES[kind]
+        r = Ring(2 * W, SKY_H)
+        rnd = random.Random(67 + _LOOK['seed'])
+        x = 20
+        while x < r.w - 280:
+            w = rnd.uniform(170, 260)
+            _gable(r, rnd, x, w, H * rnd.uniform(0.09, 0.14), SKY_H, c, 1.0, c['lit'] is not None)
+            x += w + rnd.uniform(30, 90)
+            if rnd.random() < 0.4:
+                _tree(r, rnd, x - 30, SKY_H, rnd.uniform(1.2, 1.7), shade(c['leaf'], rnd.uniform(-0.08, 0.08)), shade(c['ink'], 0.1))
+                x += 40
+        return haze(r.done(0.6), c['air'], 0.0, 0.40)
+    return cached(('nearhouses', kind, look_key()), make)
+
+
+NEAR = {'park': near_park, 'river': near_river, 'houses': near_houses}
 
 
 def near_city(kind):
     def make():
         c = TIMES[kind]
         r = Ring(2 * W, SKY_H)
-        rnd = random.Random(7)
+        rnd = random.Random(7 + _LOOK['seed'])
         x = 0
         while x < r.w - 40:
             w = rnd.randint(130, 236)
@@ -387,14 +481,14 @@ def near_city(kind):
             _block(r, rnd, x, w, h, SKY_H, c, shade(c['near'], rnd.uniform(-0.07, 0.10)), c['lit'])
             x += w + rnd.choice((0, 0, 6, 26))
         return haze(r.done(0.6), c['air'], 0.0, 0.42)
-    return cached(('near', kind), make)
+    return cached(('near', kind, look_key()), make)
 
 
 def city(out, kind, horizon, scroll, rise=0):
     """The two far layers of the town, the back one slower."""
     y = horizon - SKY_H + rise
     slide(out, far_city(kind), scroll * 0.55, y)
-    slide(out, near_city(kind), scroll, y)
+    slide(out, NEAR.get(_LOOK['place'], near_city)(kind), scroll, y)
 
 
 def _tree(r, rnd, x, base, s, leaf, trunk):
@@ -484,6 +578,60 @@ def _shop(r, rnd, x, w, h, base, c, s, night):
                    shade(c['leaf'], 0.06 * (a % 3)))
 
 
+def row_behind(kind, s=1.0, blur=0.9):
+    """What stands right behind the pavement in this video's place (shops() is the town-centre one)."""
+    place = _LOOK['place']
+    if place == 'shops':
+        return shops(kind, s, blur)
+
+    def make():
+        c = TIMES[kind]
+        night = c['lit'] is not None
+        h = int(330 * s)
+        r = Ring(int(max(2.4 * W, 1500 * s)), h, 2 if s <= 1.2 else 1)
+        rnd = random.Random(71 + _LOOK['seed'])
+        base = h - 1
+        x = 0
+        if place == 'park':                         # hedge, trees and a bench now and then
+            while x < r.w - 180 * s:
+                g = rnd.uniform(120, 240) * s
+                for q in range(int(g // (18 * s))):
+                    r.oval(x + q * 18 * s, base - rnd.uniform(52, 70) * s, x + q * 18 * s + 34 * s, base - 8 * s,
+                           shade(c['leaf'], rnd.uniform(-0.14, 0.06)))
+                _tree(r, rnd, x + g * 0.5, base - 14 * s, rnd.uniform(0.9, 1.35) * s,
+                      shade(c['leaf'], rnd.uniform(-0.08, 0.10)), shade(c['ink'], 0.1))
+                x += g
+                if rnd.random() < 0.35 and x < r.w - 180 * s:
+                    wood = shade(c['walls'][0], -0.35)
+                    for yy in (58, 40):
+                        r.rect(x + 14 * s, base - yy * s, x + 134 * s, base - (yy - 10) * s, wood, 3)
+                    for xx in (26, 118):
+                        r.rect(x + xx * s, base - 32 * s, x + (xx + 7) * s, base, shade(c['ink'], 0.1))
+                    x += 160 * s
+        elif place == 'river':                      # a railing: the water shows through
+            rail = shade(c['ink'], 0.16)
+            step = 74 * s
+            r.rect(0, base - 118 * s, r.w, base - 106 * s, rail)
+            r.rect(0, base - 66 * s, r.w, base - 60 * s, rail)
+            r.rect(0, base - 14 * s, r.w, base, shade(c['pave'], -0.16))
+            for q in range(int(r.w // step)):
+                r.rect(q * step, base - 126 * s, q * step + 9 * s, base, rail)
+                if q % 7 == 3:
+                    r.oval(q * step - 6 * s, base - 144 * s, q * step + 15 * s, base - 124 * s, shade(rail, 0.12))
+        else:                                       # houses behind a picket fence
+            while x < r.w - 300 * s:
+                w = rnd.uniform(200, 270) * s
+                _gable(r, rnd, x + 24 * s, w - 48 * s, rnd.uniform(150, 215) * s, base, c, s, night)
+                x += w + rnd.uniform(10, 60) * s
+            for q in range(int(r.w // (30 * s))):
+                px = q * 30 * s
+                r.poly([(px, base - 56 * s), (px + 8 * s, base - 68 * s), (px + 16 * s, base - 56 * s)], shade(c['walls'][0], 0.14))
+                r.rect(px, base - 56 * s, px + 16 * s, base, shade(c['walls'][0], 0.14))
+        im = haze(r.done(blur), c['air'], 0.30, 0.16)
+        return haze(im, c['pave'], 0.0, 0.12)
+    return cached(('row', place, kind, round(s, 2), blur, _LOOK['seed']), make)
+
+
 def shops(kind, s=1.0, blur=0.9):
     """The row behind the pavement: shops, trees, a garden wall with a hedge, a bench. Returns the strip; its foot
     is the back edge of the pavement."""
@@ -492,7 +640,7 @@ def shops(kind, s=1.0, blur=0.9):
         night = c['lit'] is not None
         h = int(330 * s)
         r = Ring(int(max(2.4 * W, 1500 * s)), h, 2 if s <= 1.2 else 1)
-        rnd = random.Random(12)
+        rnd = random.Random(12 + _LOOK['seed'])
         base = h - 1
         x, k = 0, 0
         while x < r.w - 40 * s:
@@ -518,7 +666,7 @@ def shops(kind, s=1.0, blur=0.9):
             k += 1
         im = haze(r.done(blur), c['air'], 0.30, 0.16)
         return haze(im, c['pave'], 0.0, 0.12)
-    return cached(('shops', kind, round(s, 2), blur), make)
+    return cached(('shops', kind, round(s, 2), blur, _LOOK['seed']), make)
 
 
 # ------------------------------------------------------------------ the ground
@@ -709,7 +857,7 @@ def street(out, t, kind, dist, hf, foot_y, lamps_on, glow, near):
     curb = int(foot_y + 0.05 * H)
     tile = max(60, int(0.28 * hf))
     s = min(2.1, max(0.86, near))
-    row = shops(kind, s, 0.9 if near < 1.5 else 5.0)
+    row = row_behind(kind, s, 0.9 if near < 1.5 else 5.0)
     slide(out, row, dist * 0.46, pave_top - row.height + 2)
     # the pavement and all that stands on it move together, exactly with the planted foot
     slide(out, pavement(kind, tile, curb - pave_top), dist, pave_top)
@@ -786,7 +934,7 @@ def hillside(kind):
         c = TIMES[kind]
         w, h = int(1.8 * W), int(0.46 * H)
         r = Ring(w, h, 1)
-        rnd = random.Random(41)
+        rnd = random.Random(41 + _LOOK['seed'])
         r.rect(0, 120, w, h, shade(c['leaf'], -0.10))
         for row in range(7):
             y = 84 + row * 104
@@ -799,7 +947,7 @@ def hillside(kind):
                 r.oval(xx - q, yy - q * 0.8, xx + q * 0.9, yy + q * 0.6, shade(col, tone))
                 r.oval(xx - q * 0.7, yy - q * 0.72, xx + q * 0.3, yy + q * 0.05, shade(col, tone + 0.08))
         return r.done(2.0)
-    return cached(('hill', kind), make)
+    return cached(('hill', kind, look_key()), make)
 
 
 def concrete(kind, a, b):
@@ -916,6 +1064,28 @@ def desk(prog):
         r.rect(914, b - 108, 1040, b - 86, shade(pot, 0.08), 5)
         return r.done().crop((0, 0, W, h))
     return cached(('desk', f), make)
+
+
+def board():
+    """A dark pinboard with a grain of pin holes, under the path and ring day trackers."""
+    def make():
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        box = (int(0.07 * W), int(0.385 * H), int(0.93 * W), int(0.845 * H))
+        d.rounded_rectangle((box[0] + 16, box[1] + 18, box[2] + 16, box[3] + 18), 34, fill=(0, 0, 0, 120))
+        d.rounded_rectangle(box, 34, fill=(30, 36, 58, 255), outline=(150, 118, 84, 255), width=14)
+        rnd = random.Random(83 + _LOOK['seed'])
+        for y in range(box[1] + 34, box[3] - 24, 30):
+            for x in range(box[0] + 34, box[2] - 24, 30):
+                tone = rnd.randint(-14, 20)
+                d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(52 + tone, 60 + tone, 88 + tone, 255))
+        # cork grain, so the board is a surface and not a flat card (brief-gate "picture")
+        grain = np.random.RandomState(89 + _LOOK['seed']).normal(0, 7, (H // 3, W // 3)).astype(np.float32)
+        grain = np.asarray(Image.fromarray(grain, 'F').resize((W, H), Image.BILINEAR))[..., None]
+        px = np.asarray(im).astype(np.float32)
+        px[..., :3] += grain
+        return Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), 'RGBA')
+    return cached(('board', _LOOK['seed']), make)
 
 
 def calendar_sheet(days, side, head, prog, font):

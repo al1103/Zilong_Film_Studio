@@ -88,4 +88,6 @@ bash tools/comic-history/loudness.sh "$WORK/mix.wav" "$WORK/mix14.wav" -14
 python3 tools/blocky/compose.py "$WORK/tl.json" "$WORK/frames" "$WORK/mix14.wav" "$OUT" --step "$STEP"
 node tools/qa-video.mjs --genre story --style roblox --kit "$OUT/$NAME" "$OUT/$NAME-no-voice.mp4" | tee "$OUT/qa.txt"
 node tools/policy-check.mjs --write "$OUT/$NAME.policy.md" "$OUT/$NAME"
+# The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
+python3 tools/render-check.py "$OUT/$NAME-no-voice.mp4" --brief "$BRIEF" --write "$OUT/$NAME.render-check.md"
 echo "[make-blocky] $OUT"

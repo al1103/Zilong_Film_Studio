@@ -685,6 +685,18 @@
     ],
     "realMedia": "T8"
   },
+  "render": {
+    "doc": "docs/output-rubric.md (Kiểm file đã dựng). Chủ repo 23/12: không để video ra bị đứng hình, trống, lặp. Đo ở 2 khung/giây; hiệu chỉnh trên các video đã làm.",
+    "staticDiff": 2.0,
+    "staticRun": 3.0,
+    "staticShare": 0.25,
+    "repeatBits": 32,
+    "repeatGap": 4,
+    "repeatShare": 0.2,
+    "copyShare": 0.35,
+    "encodeMargin": 5,
+    "minTextPx": 30
+  },
   "sameness": {
     "doc": "docs/youtube-policy.md mục 1 (chủ repo 23/12: không để bị coi là làm bằng khuôn). So lời của brief mới với mọi brief trong examples/ (tools/sameness.mjs). signature = câu mở/câu chào cố định của một loạt, YouTube cho phép.",
     "maxShare": 0.15,

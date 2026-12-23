@@ -89,5 +89,10 @@ for VARIANT in $VARIANTS; do
   OUTPUTS+=("$OUTPUT")
 done
 
+# The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
+for OUTPUT in "${OUTPUTS[@]}"; do
+  python3 tools/render-check.py "$OUTPUT" --write "${OUTPUT%.mp4}.render-check.md"
+done
+
 printf "\nĐã tạo:\n"
 printf "  %s\n" "${OUTPUTS[@]}"

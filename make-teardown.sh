@@ -9,3 +9,5 @@ bash tools/render-composition.sh ShazamTeardown out/td-frames 92
 
 echo "[2/2] grade + encode -> out/shazam-teardown.mp4"
 ./grade-teardown.sh
+# The finished file itself (owner 23/12): static, empty, looping or copied pictures and tiny text stop the delivery.
+python3 tools/render-check.py out/shazam-teardown.mp4

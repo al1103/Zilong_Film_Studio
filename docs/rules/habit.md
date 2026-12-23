@@ -1,4 +1,7 @@
 # Luật: Video 100 ngày (genre habit)
+- **Không lặp hình (chủ repo 23/12: "không loop"):** `habit.place` = `shops` | `park` | `river` | `houses`, `habit.tracker` =
+  `wall` | `path` | `ring` (bỏ trống thì chọn theo tên brief). `variety-check` chặn trùng khu phố của 2 video gần nhất và
+  kiểu lịch của video trước. Tờ lịch thứ hai, thứ tư trong một video tự vào cận cảnh ngày hôm đó.
 
 Đọc khi dựng bằng make-habit.sh. Lời chủ repo giữ nguyên văn.
 

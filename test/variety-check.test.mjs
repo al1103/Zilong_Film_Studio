@@ -45,7 +45,7 @@ test('the same inside, shot list or colour as a recent video fails; a different 
     { text: 'DAY 1 / OR DAY 100?', scene: 'split' }, inside('knee', 0, { orbit: 30 }), { text: 'UP', scene: 'street' },
     inside('muscle', 0, { path: 'slide' }), inside('bone', 0, { path: 'crane' }), { text: 'FOOT', scene: 'feet' },
     inside('knee', 1, { path: 'spiral' }), inside('bone', 1), { text: 'BOTH', scene: 'split' }, inside('muscle', 1, { path: 'top' }),
-  ], { sound: 'clock', format: 'versus' });
+  ], { sound: 'clock', format: 'versus', place: 'park', tracker: 'ring' });
   assert.deepEqual(checkVariety(stairs, { recent: [jog] }), []);
   assert.ok(similarity(fingerprint(stairs).seq, fingerprint(jog).seq) < 0.6);
 });
