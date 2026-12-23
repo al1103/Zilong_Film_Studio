@@ -32,7 +32,7 @@ Claude giữ nguyên. Số liệu về model lấy từ tài liệu chính thứ
 
 ## Các bước AI trong repo chọn model thế nào
 
-`title-to-brief`, `review-script`, `review-look` và `look-at` đi qua `tools/llm.mjs`. Xem đang dùng gì: `node tools/llm.mjs which`.
+`suggest-style` ([AI chọn style](chon-style.md)), `title-to-brief`, `review-script`, `review-look` và `look-at` đi qua `tools/llm.mjs`. Xem đang dùng gì: `node tools/llm.mjs which`.
 
 - Có thông tin đăng nhập Claude (biến môi trường hoặc `ant auth login`) thì vẫn dùng Claude, kể cả khi có thêm key DeepSeek.
 - Chỉ có `DEEPSEEK_API_KEY`, hoặc đang ở trong `claude-deepseek.sh`, thì dùng DeepSeek.

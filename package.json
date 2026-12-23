@@ -19,6 +19,7 @@
     "shot:build": "node tools/build-shot-library.mjs",
     "shot:style": "node tools/pick-style.mjs",
     "style:list": "node tools/resolve-style.mjs --list",
+    "style:suggest": "node tools/suggest-style.mjs",
     "shot:dual": "node tools/pick-dual-style.mjs"
   },
   "license": "MIT",

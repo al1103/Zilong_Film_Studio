@@ -4,7 +4,7 @@ import { ThreeCanvas } from '@remotion/three';
 import { Scene } from './Scene.jsx';
 import { SCENE_FRAME_COUNT } from './sceneConfig.js';
 import { getStylePreset } from './stylePresets.js';
-import { findActiveBeat, getContainedImageSize, getSceneOverlayText, isHistoricalBrief, mapBeatFrameToSceneFrame } from './briefVideoUtils.js';
+import { findActiveBeat, getContainedImageSize, getSceneOverlayText, fitsBlueprintSheet, isHistoricalBrief, mapBeatFrameToSceneFrame } from './briefVideoUtils.js';
 import { BlueprintFilm, BraceExpandFilm } from './BriefNativeStyles.jsx';
 import { BriefHistoricalScene } from './BriefHistoricalScene.jsx';
 import { BriefBlenderFilm } from './BriefBlenderFilm.jsx';
@@ -172,7 +172,8 @@ const BriefFilmBody = ({ script, style, variant, pickedStyle, theme: themeProp, 
   const beatResearch = research?.beats?.[beat.id] || null;
   const researchImage = beatResearch?.image || null;
   const isGeneratedImage = researchImage?.kind === 'generated';
-  const historical = isHistoricalBrief(script);
+  // A style the owner picked (script.pickedStyle) is drawn as picked, never replaced by the diorama.
+  const historical = !script.pickedStyle && isHistoricalBrief(script);
 
   if (historical && rendererBackend === 'blender' && blenderScenes) {
     return <BriefBlenderFilm script={script} blenderScenes={blenderScenes} />;
@@ -193,7 +194,7 @@ const BriefFilmBody = ({ script, style, variant, pickedStyle, theme: themeProp, 
     );
   }
 
-  if (pickedStyle === 'blueprint') {
+  if (pickedStyle === 'blueprint' && fitsBlueprintSheet(script)) {
     return (
       <BlueprintFilm
         script={script}

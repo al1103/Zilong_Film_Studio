@@ -6,9 +6,10 @@ import { createShotcraftScorer } from './style-scoring.mjs';
 import { buildLemoCatalog } from './lemo-catalog.mjs';
 import { resolveStyle } from './resolve-style.mjs';
 import { validateTheme } from '../src/lemoThemes.js';
-import { briefBeatId, getBriefMetadata, isHistoricalBrief } from '../src/briefVideoUtils.js';
+import { briefBeatId, fitsBlueprintSheet, getBriefMetadata, isHistoricalBrief } from '../src/briefVideoUtils.js';
 import { chooseRenderMode } from '../src/renderMode.js';
 import { isApprovedSourceUrl } from './research-brief.mjs';
+import { GENRES } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [scriptPath, outputPath = 'out/brief-style-selection.json'] = process.argv.slice(2);
@@ -31,7 +32,8 @@ if (!script || typeof script !== 'object' || !Array.isArray(script.beats) || scr
   fail('Brief must be a JSON object with a non-empty beats array.');
 }
 if (!/^[a-z0-9][a-z0-9_-]*$/i.test(script.name || '')) fail('Brief name must contain only letters, numbers, _ or -.');
-if (script.genre !== undefined && !['history', 'story', 'longform'].includes(script.genre)) fail('Brief field "genre" must be history, story or longform.');
+if (script.genre !== undefined && !GENRES.includes(script.genre)) fail(`Brief field "genre" must be one of: ${GENRES.join(', ')}.`);
+if (script.pickedStyle !== undefined && typeof script.pickedStyle !== 'string') fail('Brief field "pickedStyle" must be a style id.');
 
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'shotcraft/catalog.json'), 'utf8'));
 const library = JSON.parse(fs.readFileSync(path.join(ROOT, 'shotcraft/library.json'), 'utf8'));
@@ -74,6 +76,8 @@ const BEAT_FIELDS = new Set([
   'id', 'title', 'summary', 'narration', 'description', 'focus', 'categories',
   'durationSeconds', 'shotSeconds', 'narrationSeconds', 'subject', 'archetype', 'energy', 'rhythm', 'shot', 'vertical',
   'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement', 'visualContext', 'role', 'story',
+  // explainer (docs/explainer.md) and challenge (docs/challenge.md)
+  'step', 'ask', 'test', 'day', 'milestone', 'total', 'tone',
 ]);
 script.beats.forEach((beat, index) => {
   const label = `Beat ${index + 1}`;
@@ -174,7 +178,9 @@ for (const beat of beats) {
 
 // Historical briefs always render as a content-derived 3D diorama, even when
 // a native DOM style (Blueprint / Brace Expand) wins the semantic score.
-const historical = isHistoricalBrief({ ...script, beats });
+// A style the owner picked (script.pickedStyle, from tools/suggest-style.mjs) is drawn as picked.
+const pickedStyle = script.pickedStyle || '';
+const historical = !pickedStyle && isHistoricalBrief({ ...script, beats });
 
 const lemoCatalog = buildLemoCatalog();
 const lemoScorer = createShotcraftScorer(lemoCatalog);
@@ -219,7 +225,11 @@ const lemoScores = lemoCatalog
   .map((style) => ({ ...style, ...aggregate(style, lemoScorer) }))
   .sort(rankScores);
 
-const lemoWinner = lemoScores[0];
+const pickedLemo = lemoScores.find((style) => style.id === pickedStyle);
+if (pickedStyle && !pickedLemo && pickedStyle !== 'brace-expand') {
+  fail(`Picked style "${pickedStyle}" cannot be drawn; use a Lemo id (npm run style:list) or brace-expand.`);
+}
+const lemoWinner = pickedLemo || lemoScores[0];
 if (!lemoWinner) fail('Lemo catalog returned no candidates.');
 if (!fs.existsSync(path.join(ROOT, lemoWinner.guide))) {
   fail(`Winning Lemo guide does not exist: ${lemoWinner.guide}`);
@@ -250,11 +260,11 @@ const familyForAdapter = (adapter) => {
   return 'screen-type';
 };
 
-const shotcraftWinner = shotcraftScores[0];
+const shotcraftWinner = shotcraftScores.find((style) => style.id === pickedStyle) || shotcraftScores[0];
 const shotcraftNative = !historical && shotcraftWinner.id === 'brace-expand';
 const shotcraftAdapter = shotcraftNative ? shotcraftWinner.id : renderAdapterFor(shotcraftWinner);
 const shotcraftGrade = shotcraftNative ? 'dark-keynote' : shotcraftAdapter;
-const lemoNative = !historical && lemoWinner.id === 'blueprint';
+const lemoNative = !historical && lemoWinner.id === 'blueprint' && fitsBlueprintSheet({ ...script, beats });
 const forceHistoricalThree = (decision) => historical && decision.mode !== '3d'
   ? {
     ...decision,
@@ -282,6 +292,9 @@ const result = {
   scriptName: script.name,
   brief,
   beatCount: beats.length,
+  // What make-brief.sh renders: both libraries to compare, or only the style that was picked.
+  ...(pickedStyle ? { pickedStyle } : {}),
+  variants: !pickedStyle ? ['lemo', 'shotcraft'] : [pickedLemo ? 'lemo' : 'shotcraft'],
   video: getBriefMetadata({ ...script, brief: { ...script.brief, ...brief }, beats }),
   lemo: {
     id: lemoWinner.id,
@@ -335,6 +348,7 @@ const lines = [
   `# Style selection — ${script.name}`,
   '',
   `Brief: ${brief.subject} · ${brief.archetype} · ${brief.energy} · ${brief.rhythm} · ${beats.length} beat(s)`,
+  ...(pickedStyle ? ['', `Picked by hand: **${pickedStyle}**. Only this style is rendered.`] : []),
   '',
   '## Lemo-Opuscar winner',
   '',
@@ -377,4 +391,5 @@ fs.writeFileSync(jsonOut, JSON.stringify(result, null, 2) + '\n');
 fs.writeFileSync(reportOut, lines.join('\n') + '\n');
 console.log(`Lemo: ${result.lemo.id} (${result.lemo.score.toFixed(2)}; mode ${result.lemo.renderMode.mode}; matches ${result.lemo.matchedTermCount}; ties ${result.lemo.tieCount})`);
 console.log(`Shotcraft: ${result.shotcraft.id} (${result.shotcraft.score.toFixed(2)}; adapter ${result.shotcraft.renderAdapter}; mode ${result.shotcraft.renderMode.mode})`);
+if (pickedStyle) console.log(`Picked: ${pickedStyle} (only this style is rendered)`);
 console.log(`Wrote ${path.relative(ROOT, jsonOut)} and ${path.relative(ROOT, reportOut)}`);

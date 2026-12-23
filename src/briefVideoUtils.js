@@ -20,6 +20,16 @@ export function getBriefMetadata(script, fps = 30) {
   };
 }
 
+// File-safe name for a title; Vietnamese marks are dropped.
+export function slugify(title) {
+  const slug = String(title)
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    .slice(0, 48).replace(/-+$/g, '');
+  return slug || 'brief';
+}
+
 export function getContainedImageSize(imageWidth, imageHeight, maxWidth, maxHeight) {
   const validSourceSize = Number.isFinite(imageWidth) && imageWidth > 0
     && Number.isFinite(imageHeight) && imageHeight > 0;
@@ -154,6 +164,12 @@ export function isHistoricalBrief(script) {
   const text = normalizeText(scriptTerms(script).join(' '));
   if (!hasAnyTerm(text, HISTORY_TERMS)) return false;
   return hasAnyTerm(text, HISTORY_CONTEXT_TERMS) || PRE_2000_YEAR.test(text);
+}
+
+// The native blueprint sheet is a drawing of one battle: its labels (Mường Thanh, 13/3, 7/5,
+// Geneva) are part of the picture. On any other topic it would state facts the brief never made.
+export function fitsBlueprintSheet(script) {
+  return phraseIn(normalizeText(scriptTerms(script).join(' ')), 'dien bien phu');
 }
 
 const detectSetting = (source) => {

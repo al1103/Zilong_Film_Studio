@@ -32,6 +32,7 @@ này. Đây là phần luôn áp dụng; phần còn lại nằm trong `docs/rul
 | explainer, challenge | `docs/rules/explainer-challenge.md`, `docs/rules/noi-dung.md` |
 | phim dài 16:9 | `docs/rules/longform.md`, `docs/rules/lich-su.md` |
 | truyện khối, Roblox, Blink | `docs/rules/khoi.md` |
+| chủ đề mới, chưa biết chọn style nào | `docs/chon-style.md` (`npm run style:suggest -- "<chủ đề>"`) |
 | tiếng, `.srt`, kit, giao file | `docs/rules/giao-file.md` |
 | tiêu đề, thumbnail, đăng | `docs/rules/youtube.md` |
 | sửa code, GitHub Actions | `docs/rules/pipeline.md` |

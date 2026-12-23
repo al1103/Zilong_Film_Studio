@@ -48,6 +48,9 @@ ant auth login            # hoặc export ANTHROPIC_API_KEY=..., hoặc DEEPSEEK
 npm run make:title -- "Chiến dịch Điện Biên Phủ"
 ```
 
+Chưa biết chọn style nào: `npm run style:suggest -- "<chủ đề>"` để AI xếp hạng, rồi thêm `--style 1` vào lệnh trên
+(`docs/chon-style.md`).
+
 Claude hoặc DeepSeek viết brief (beat, lời dẫn, từ khoá tìm ảnh, ghi chú khung hình) vào
 `out/briefs/<slug>.json`, rồi `make:brief` dựng lồng tiếng, phụ đề, render và grade.
 Cuối cùng `npm run qa` chấm từng video theo `docs/output-rubric.md`; lệnh trả lỗi nếu
