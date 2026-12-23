@@ -93,3 +93,21 @@ test('GitHub renders only briefs with a committed approval that says DUYỆT', a
   assert.match(pw, /queue\.mjs preview/);
   assert.match(pw, /LOOK_APPROVED: '0'/);
 });
+
+test('every surface finish a block scene asks for exists, and detail stays still and switchable', () => {
+  const src = (rel) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+  const kit = src('tools/blocky/kit.py');
+  const detail = src('tools/blocky/detail.py');
+  const made = new Set([...detail.match(/^FINISH = dict\(([\s\S]*?)\)$/m)[1].matchAll(/(\w+)=/g)].map((m) => m[1]));
+  const asked = [...kit.match(/^FINISHES = \{([\s\S]*?)^\}/m)[1].matchAll(/'(\w+)': \(/g)].map((m) => m[1]);
+  assert.ok(asked.length > 10);
+  for (const kind of asked) assert.ok(made.has(kind), `detail.py has no finish "${kind}"`);
+  // patterns depend on object coordinates and fixed seeds only, so nothing crawls between frames
+  assert.doesNotMatch(detail, /import time|random\.(random|uniform|choice)\(|frame_current/);
+  assert.match(detail, /LOOK_DETAIL/);
+  // a change to the shared detail makes cached frames stale
+  const cache = src('tools/render-cache.mjs');
+  assert.equal(cache.match(/tools\/blocky\/detail\.py/g).length, 3);
+  // Blender 4.x (the GitHub runners) has no compositing_node_group: the grade must ask for it by name
+  assert.match(kit, /if not hasattr\(sc, 'compositing_node_group'\)/);
+});

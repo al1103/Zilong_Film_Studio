@@ -216,6 +216,27 @@ Lời trên màn hình vẫn trung thực: "linked"/"có liên quan", không h�
 Thử: `examples/body3d/body-100-days-3d-test.json` (8 shot, ~7 giây, chỉ là đoạn thử nên
 không qua luật 18–30 shot).
 
+## Nền có chi tiết (`habit.detail`, chủ repo 23/12: "Nâng cả ba loại")
+
+Mặc định bật (`habit.detail: true` trong opuscraft.config.json); `HABIT_DETAIL=0` vẽ lại nền phẳng cũ cho một lần chạy, để so
+trước/sau. Code: `tools/comic-history/backdrop.py`, `Scenes`/`stairs` trong figure.py, `surface`/`tissue_back` trong body3d.py.
+
+- **Phố (street, feet, split, và đường đạp xe):** mây trôi, mặt trời, dãy nhà xa mờ, dãy nhà gần có bể nước, ăng ten, ban
+  công, cửa sổ; hàng quán có mái hiên, cây, tường rào; vỉa hè lát gạch, bó vỉa, mặt đường có vạch và nắp cống, ghế, thùng
+  rác, bồn hoa; cỏ mờ sát ống kính. Trời mưa: mặt đất ướt phản chiếu. Cận chân: hàng quán to và mờ hơn (tiêu cự).
+- **Cầu thang:** tường gạch, song lan can, gờ chống trượt, lặp đúng theo chu kỳ bước nên không giật.
+- **Lịch:** treo bằng dây trên tường có nắng cửa sổ, gáy lò xo, số ngày nhỏ trong ô, bàn có sách, cốc, bình nước, cây. Phòng ấm
+  dần theo ngày. **Biểu đồ:** cột khối trên sàn bóng, lưới và trục không ghi số (số thật chỉ ở nhãn và `source`).
+- **Cảnh 3D trong cơ thể:** vân mô, mạch nhỏ dưới bề mặt, xương có hạt, phía sau là mô mờ thay cho nền đen; độ phát sáng ngày
+  100 bị chặn (`cap`, `GLOW_MAX`) nên không cháy trắng mà vẫn sáng hơn ngày 1.
+- **Giữ khi sửa tiếp:** nền không có viền mực, nhạt dần về màu trời, luôn kém nổi hơn nhân vật, HUD và chữ; không chữ, logo hay cờ
+  trên biển hiệu; mỗi lớp vẽ một lần từ hạt giống cố định rồi chỉ trượt ngang (dải khép vòng) nên không nhấp nháy. Nhân vật
+  không đổi. `test/habit-detail.test.mjs` kiểm các điều này.
+- **Tốc độ (đo 23/12, một nhân CPU, 50 khung mỗi brief):** khung 2D 0,24 → 0,29 s (slow-breathing) và 0,27 → 0,32 s (stairs),
+  thêm khoảng 4 s dựng lớp một lần mỗi tiến trình. Plate 3D tốn thêm khoảng 20–40% CPU khi dựng bằng CPU. Bù lại `habit.py`
+  đặt numpy một luồng mỗi tiến trình: trên máy cloud bó 2 nhân, `grade()` từ 0,47 s còn 0,02 s một khung.
+- Plate cũ trong `WORK/plates` được giữ lại (`--skip-existing`): đổi `habit.detail` thì xoá thư mục đó để không lẫn hai kiểu hình.
+
 ## Luật (shotcraft/retention-rules.json, genre `habit`)
 
 - Hook trong 2 shot đầu: việc nhỏ có số và số ngày, tối đa 8 chữ, khung 0 sáng.

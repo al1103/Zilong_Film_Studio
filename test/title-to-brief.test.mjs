@@ -13,12 +13,14 @@ const beat = (title, categories, role, narration) => ({
   visualContext: { composition: 'valley fills the frame', action: 'smoke rises', camera: 'slow push in', props: ['trench'] },
 });
 
+const link = (how, why) => ({ link: { how, why } });
 const good = {
+  spine: { who: 'the valley garrison', wants: 'to hold the fortress', against: 'the hills around it', turn: 'the siege closes in', change: 'the garrison gave up', question: 'Why did a valley fortress lose?', answer: 'the garrison gave up after fifty six days' },
   brief: { subject: 'text', archetype: 'story', energy: 'mid' },
   beats: [
     beat('The valley', ['opening'], 'hook', 'Why did a valley fortress lose to the hills? Here is how it went.'),
-    beat('The siege', ['camera'], 'twist'),
-    beat('The end', ['outro'], 'payoff', 'The garrison gave up after fifty six days. Would you have held the valley?'),
+    { ...beat('The siege', ['camera'], 'twist'), ...link('but', 'the fortress sat below the hills') },
+    { ...beat('The end', ['outro'], 'payoff', 'The garrison gave up after fifty six days. Would you have held the valley?'), ...link('so', 'the siege never let the fortress breathe') },
   ],
 };
 
@@ -146,4 +148,20 @@ test('prompt rules follow the genre', () => {
 
 test('generateBrief rejects an unknown genre', async () => {
   await assert.rejects(generateBrief('x', { client: fakeClient([]), genre: 'poem', log: () => {} }), /Unknown genre/);
+});
+
+test('the brief carries its spine and links, and a story that does not hold together is sent back', async () => {
+  const schema = briefSchema();
+  assert.ok(schema.required.includes('spine'));
+  assert.ok(schema.properties.beats.items.required.includes('link'));
+  assert.match(buildPrompt('How rockets land'), /spine: the whole story in seven short lines/);
+  const loose = structuredClone(good);
+  loose.beats[2].link = { how: 'then', why: 'and so on' };
+  delete loose.spine.answer;
+  const client = fakeClient([message(loose), message(good)]);
+  const script = await generateBrief('Điện Biên Phủ', { client, log: () => {} });
+  assert.match(client.calls[1].messages[0].content, /spine" cần answer/);
+  assert.equal(script.spine.who, 'the valley garrison');
+  assert.deepEqual(script.beats[1].link, { how: 'but', why: 'the fortress sat below the hills' });
+  assert.equal('link' in script.beats[0], false);
 });

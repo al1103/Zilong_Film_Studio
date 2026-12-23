@@ -77,7 +77,7 @@ const BEAT_FIELDS = new Set([
   'durationSeconds', 'shotSeconds', 'narrationSeconds', 'subject', 'archetype', 'energy', 'rhythm', 'shot', 'vertical',
   'researchQuery', 'researchQueryVi', 'imageQuery', 'imageQueryVi', 'sourceIds', 'supplement', 'visualContext', 'role', 'story',
   // explainer (docs/explainer.md) and challenge (docs/challenge.md)
-  'step', 'ask', 'test', 'day', 'milestone', 'total', 'tone',
+  'link', 'step', 'ask', 'test', 'day', 'milestone', 'total', 'tone',
 ]);
 script.beats.forEach((beat, index) => {
   const label = `Beat ${index + 1}`;

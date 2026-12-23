@@ -48,11 +48,17 @@ import sys
 import wave
 from multiprocessing import Pool, Process
 
-import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
+# One BLAS thread per worker, set before numpy loads: the pool already fills every core, and numpy's own
+# threads only fight over them (grade()'s matmul: 0.47 s a frame that way on 2 cores, 0.02 s with one; 23/12).
+for _k in ('OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'OMP_NUM_THREADS'):
+    os.environ.setdefault(_k, '1')
+
+import numpy as np  # noqa: E402
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import backdrop as BACK  # noqa: E402  (the detailed sets, habit.detail, owner 23/12)
 import figure as FIG  # noqa: E402
 import habitstyle as HS  # noqa: E402  (habit.sound / habit.format / habit.layout, owner 18/12)
 
@@ -388,8 +394,9 @@ def draw_hud(out, plan, s, t, report):
 
 # ------------------------------------------------------------------ inside views
 class Inside:
-    def __init__(self):
+    def __init__(self, detail=False):
         self.cache = {}
+        self.detail = detail
 
     def bg(self, top, bot):
         key = ('bg', top, bot)
@@ -556,12 +563,20 @@ class Inside:
 
     # a paper calendar of N days, crossed off with red X's
     def calendar(self, out, t, lt, p, days=100):
-        out.alpha_composite(self.bg((54, 40, 34), (26, 18, 16)))
-        d = ImageDraw.Draw(out)
         a, b = int(p.get('from', 0)), int(p.get('upto', 1))
         side = 0.80 * W
         x0, y0 = (W - side) / 2, 0.415 * H
         cell = side / 10
+        if self.detail:                                     # hung on a wall over a desk (backdrop.py)
+            prog = min(1.0, max(0.0, (p.get('day', 1) - 1) / max(1, days - 1)))
+            out.alpha_composite(BACK.room(prog))
+            sheet, gx, gy = BACK.calendar_sheet(days, side, 96, prog, font)
+            BACK._paste(out, sheet, x0 - gx, y0 - gy)
+            self.crosses(out, lt, p, a, b, x0, y0, cell)
+            BACK._paste(out, BACK.desk(prog), 0, H - 330)
+            return None
+        out.alpha_composite(self.bg((54, 40, 34), (26, 18, 16)))
+        d = ImageDraw.Draw(out)
         d.rectangle((x0 - 30 + 14, y0 - 96 + 14, x0 + side + 30 + 14, y0 + side + 30 + 14), fill=(0, 0, 0, 120))
         d.rectangle((x0 - 30, y0 - 96, x0 + side + 30, y0 + side + 30), fill=(246, 238, 222), outline=INK, width=6)
         d.rectangle((x0 - 30, y0 - 96, x0 + side + 30, y0 - 20), fill=(220, 60, 60), outline=INK, width=6)
@@ -569,6 +584,12 @@ class Inside:
         for k in range(11):
             d.line((x0 + k * cell, y0, x0 + k * cell, y0 + side), fill=(180, 170, 150), width=3)
             d.line((x0, y0 + k * cell, x0 + side, y0 + k * cell), fill=(180, 170, 150), width=3)
+        self.crosses(out, lt, p, a, b, x0, y0, cell)
+        return None
+
+    def crosses(self, out, lt, p, a, b, x0, y0, cell):
+        """The red X's drawn one after another, and the gold box on today."""
+        d = ImageDraw.Draw(out)
         new = max(1, b - a)
         span = max(0.3, float(p.get('until', 0.75)) * float(p.get('dur', 0.85)))
         for n in range(1, b + 1):
@@ -587,11 +608,10 @@ class Inside:
             cx = x0 + ((n - 1) % 10 + 0.5) * cell
             cy = y0 + ((n - 1) // 10 + 0.5) * cell
             d.rectangle((cx - cell / 2, cy - cell / 2, cx + cell / 2, cy + cell / 2), outline=GOLD, width=8)
-        return None
 
     # two bars: the risk with no activity against the risk with the habit
     def bars(self, out, t, lt, p):
-        out.alpha_composite(self.bg((12, 16, 36), (6, 8, 18)))
+        out.alpha_composite(BACK.studio(ACCENT) if self.detail else self.bg((12, 16, 36), (6, 8, 18)))
         d = ImageDraw.Draw(out)
         tag(out, p.get('title', 'RISK OF EARLY DEATH'), 0.385 * H, WHITE, 40)
         base_y, top = 0.70 * H, 0.47 * H
@@ -605,6 +625,11 @@ class Inside:
         right = lerp(low, 1.0, u) if rise else lerp(1.0, 1 - drop, u)
         for k, (x, frac) in enumerate(((0.32 * W, low if rise else 1.0), (0.68 * W, right))):
             h = full * frac
+            if self.detail:
+                BACK.bar(out, x, base_y, h, 210, cols[k], glow=1.0 if k else 0.0)
+                d = ImageDraw.Draw(out)
+                d.text((x, base_y + 48), names[k], font=font(BOLD, 40), fill=WHITE, anchor='mm', stroke_width=5, stroke_fill=INK)
+                continue
             d.rounded_rectangle((x - 110 + 10, base_y - h + 10, x + 110 + 10, base_y + 10), 18, fill=(0, 0, 0, 120))
             d.rounded_rectangle((x - 110, base_y - h, x + 110, base_y), 18, fill=cols[k], outline=INK, width=6)
             d.text((x, base_y + 44), names[k], font=font(BOLD, 40), fill=WHITE, anchor='mm')
@@ -620,8 +645,9 @@ class Inside:
 
 
 # ------------------------------------------------------------------ frames
-SCENES = FIG.Scenes()
-INSIDE = Inside()
+DETAIL = BACK.enabled()             # habit.detail in opuscraft.config.json, HABIT_DETAIL=0/1 for one run
+SCENES = FIG.Scenes(DETAIL)
+INSIDE = Inside(DETAIL)
 
 
 def draw_set(out, s, t, lt, plan):

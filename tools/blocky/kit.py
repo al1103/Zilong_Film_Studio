@@ -9,10 +9,14 @@ or another channel.
 import math
 import os
 
+import sys
+
 import bpy
 from mathutils import Euler, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import detail as DT  # noqa: E402  surfaces and small parts shared by every blocky scene
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 FONT = os.path.join(ROOT, 'tools', 'comic-history', 'fonts', 'Inter-Black.otf')
 EXPRESSIONS = ['calm', 'happy', 'shock', 'scared', 'angry', 'sad', 'sleepy', 'cry', 'sly', 'blush', 'sweat']
@@ -29,6 +33,23 @@ def lerp(a, b, t):
 
 # ---------------------------------------------------------------- materials and meshes
 _mats = {}
+# Which finish (tools/blocky/detail.py) a material gets, by its name. A name that is not here stays the
+# clean toy plastic it was: screens, paper, signs, lamps, faces and everything a viewer has to read.
+FINISHES = {
+    'cotton': ('shirt', 'hood', 'apron', 'dress', 'ins_shirt'), 'denim': ('pants',), 'hair': ('hair',), 'skin': ('skin',),
+    'nylon': ('backpack', 'raincoat', 'bag', 'bagflap', 'cap'), 'straw': ('nonla',), 'knit': ('scarf',),
+    'wood': ('wood', 'wood_d', 'door', 'desk', 'counter', 'crate', 'floorwood', 'yard_wood', 'yard_wood_d', 'umbpole', 'kitestick'),
+    'bark': ('bark', 'yard_bark'), 'leaves': ('leaf1', 'leaf2', 'leaf3', 'yard_leaf1', 'yard_leaf2', 'yard_leaf3', 'plant'),
+    'grass': ('grass', 'hill1', 'hill2', 'dirt', 'yard_grass', 'yard_grass2', 'yard_grass_far', 'yard_hill0', 'yard_hill1'),
+    'plaster': ('wall', 'school', 'gate', 'boardwall', 'plinth'), 'roof': ('roof', 'yard_roof'),
+    'metal': ('pole', 'pot', 'iron', 'chain', 'steel'), 'stone': ('stone', 'yard_stone', 'step', 'terracotta'),
+    'enamel': ('stoolred', 'stoolblue', 'bus', 'cart', 'cabinet', 'horn', 'rail', 'frame', 'trim'),
+}
+FINISH_OF = {n: k for k, names in FINISHES.items() for n in names}
+
+
+def finish_of(name):
+    return FINISH_OF.get(name) or ('plaster' if name.startswith('wall(') else None)
 
 
 def lin(c):
@@ -38,7 +59,7 @@ def lin(c):
 
 
 def flag(name, default=1):
-    """Experiment/rollback switch: LOOK_RT=0, LOOK_MAT=0, LOOK_DOF=0, LOOK_GRAIN=0 turn a realism pass off."""
+    """Experiment/rollback switch: LOOK_RT=0, LOOK_MAT=0, LOOK_DOF=0, LOOK_GRAIN=0, LOOK_DETAIL=0 turn a pass off."""
     return int(os.environ.get(name, str(default))) != 0
 
 
@@ -81,6 +102,11 @@ def mat(name, color, rough=0.55, emit=0.0, emit_color=None, metal=0.0, spec=None
         bp.inputs['Distance'].default_value = 0.035
         nt.links.new(nz.outputs['Fac'], bp.inputs['Height'])
         nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    kind = None if emit or plain else finish_of(name)
+    if kind == 'wood':
+        m['grain'] = 1          # the grain runs along each board: box() picks the variant (DT.along_grain)
+    else:
+        DT.surface(m, kind)
     _mats[key] = m
     return m
 
@@ -162,7 +188,7 @@ def stripe_mat(name, c1, c2, scale=6.0):
     nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
     nt.links.new(w.outputs['Fac'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
-    return m
+    return DT.surface(m, 'cotton')
 
 
 def box(name, size, loc=(0, 0, 0), material=None, parent=None, bevel=0.1, rot=(0, 0, 0)):
@@ -184,7 +210,7 @@ def box(name, size, loc=(0, 0, 0), material=None, parent=None, bevel=0.1, rot=(0
     for p in me.polygons:
         p.use_smooth = False
     if material:
-        me.materials.append(material)
+        me.materials.append(DT.along_grain(material, size))
     if parent:
         o.parent = parent
     return o
@@ -338,6 +364,14 @@ class Person:
             self.leg[side] = hp
         for item in look.get('wear', []):
             self.wear(item, look, hair)
+        # shoes, cuffs, collar, seams, thumbs (tools/blocky/detail.py); what someone wears over the
+        # shirt hides the parts under it
+        over = set(look.get('wear', []))
+        parts = {o.name.split('.')[0]: o for g in (self.torso, *self.arm.values(), *self.leg.values()) for o in (g, *g.children)}
+        DT.dress(name, self.torso, {s: parts[f'{name}_arm_{s}'] for s in 'lr'}, {s: parts[f'{name}_leg_{s}'] for s in 'lr'}, c,
+                 lambda n, col, rough, _: mat(n, col, rough, metal=0.8 if n == 'buckle' else 0.0),
+                 front=not over & {'apron', 'hoodie', 'raincoat', 'dress'}, belt=not over & {'apron', 'hoodie', 'raincoat', 'dress'},
+                 pocket=not over & {'backpack'})
 
     # --- what makes each one readable in one frame
     def wear(self, item, look, hair):
@@ -575,7 +609,9 @@ def act(do, t, phase=0.0, seat=SEAT, clock=None, amp=1.0, walk_phase=None):
 def build_grade(sc):
     # Blender <= 4.x keeps the compositor on scene.node_tree; Blender 5.x moved it to a node group
     # (scene.compositing_node_group) with a Group Output and ShaderNodeMix instead of MixRGB.
-    if getattr(sc, 'node_tree', None) is not None:
+    # In 4.x scene.node_tree is None until use_nodes is on, so ask for the 5.x property instead: checking
+    # node_tree sent Blender 4.0 (Ubuntu, GitHub runners) down the 5.x path and it stopped with an AttributeError.
+    if not hasattr(sc, 'compositing_node_group'):
         sc.use_nodes = True
         ct = sc.node_tree
         ct.nodes.clear()

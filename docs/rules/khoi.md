@@ -51,6 +51,13 @@
   mặt theo hướng đi, dùng đồng hồ tuyệt đối để nhịp không bị bật lại khi cắt; `actor_phase` theo id; đám đông không khai
   báo `look` thì nhìn nhân vật đầu shot. `house.py` cũng có bóng chạm đất. Chi tiết docs/town-stories.md mục "Mượt hơn +
   khung khớp hơn".
+- **Chi tiết bề mặt và cảnh (23/12, chủ repo "Nâng cả ba loại"):** `tools/blocky/detail.py` dùng chung cho `town`, `counter`,
+  Blink và `make-roblox.sh`: vải, tóc, vân gỗ, ngói, lá, tường, kim loại (vật liệu trong `kit.py` nhận theo **tên**, bảng
+  `FINISHES`); giày, cổ áo, nút, túi, đường may, ngón tay (`DT.dress`, không đụng khuôn mặt và màu trong bible); nhà có cửa chớp,
+  chậu hoa, máy lạnh, dây điện; bếp nhà Bin có gạch men, tủ, rèm, tranh; dung nham có vỏ nứt, núi lửa, đảo vỡ. Quy tắc khi thêm:
+  gom nhiều khối nhỏ vào **một** lưới (`DT.multibox`), seed cố định, hoa văn mịn phải mờ dần theo khoảng cách
+  (`Tree.near`), không đặt gì giữa máy quay và nhân vật, chi tiết mảnh không đổ bóng (`DT.no_shadow`). Tắt để so sánh:
+  `LOOK_DETAIL=0`. Chi tiết và số đo: docs/town-stories.md mục "Chi tiết bề mặt", docs/roblox-video.md.
 - **Truyện khối dựng trên GitHub (18/12, tự quyết vì 30 tập mỗi dạng):** `.github/workflows/blocky-render.yml` dựng song song
   mỗi brief một máy (repo công khai, miễn phí). Chỉ brief có `<brief>.approval.md` ghi "Kết luận: DUYỆT" mới dựng
   (`tools/blocky/queue.mjs`); thêm brief vào `render-queue/blocky.txt` rồi push. Chi tiết docs/town-stories.md.

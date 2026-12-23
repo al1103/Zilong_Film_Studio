@@ -19,6 +19,8 @@ case "$WORK" in
   *) WORK="$(pwd -W 2>/dev/null || pwd)/$WORK" ;;
 esac
 mkdir -p "$WORK" "$(dirname "$OUT")"
+# Story gate (owner 23/12: "cốt truyện phải hay mạch lạc"): stops a new brief with no spine or loose links.
+node tools/brief-gate.mjs "$BRIEF"
 # Variety check (repo owner 18/12: "100 day nó giống đang bị lặp lại về hình ảnh cơ và máu"):
 # the 3D close-ups show what this habit really trains (shotcraft/body-subjects.json) and must
 # not repeat the last few 100-day videos (VARIETY_LOG). Runs before Blender; nothing is rendered on a FAIL.
@@ -78,6 +80,8 @@ if [ -n "$ACTIONS" ]; then
     --sets "$ACTIONS" --samples "${ACTION_SPRITE_SAMPLES:-4}" --skip-existing > "$ACTION3D/render.log" 2>&1
 fi
 python3 tools/comic-history/habit.py --preview "$BRIEF" "$WORK/preview"
+# Picture gate (owner 23/12: "chất lượng phải tốt"): bare or burnt-out shots stop here.
+node tools/brief-gate.mjs "$BRIEF" --frames "$WORK/preview"
 set +e
 node tools/review-look.mjs "$BRIEF" "$WORK/preview" --report "$WORK/look.md" > /dev/null
 LOOK=$?

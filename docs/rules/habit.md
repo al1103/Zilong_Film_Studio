@@ -2,6 +2,11 @@
 
 Đọc khi dựng bằng make-habit.sh. Lời chủ repo giữ nguyên văn.
 
+- **Nền có chi tiết (23/12, chủ repo "Nâng cả ba loại" khi hỏi "chất lượng render ra đã chi tiêt hay chưa"):** `habit.detail: true`
+  trong opuscraft.config.json là mặc định; `HABIT_DETAIL=0` vẽ lại nền phẳng cũ cho một lần chạy. Phố nhiều lớp, cầu thang có
+  gạch, lịch treo tường trên bàn, biểu đồ trong phòng tối có sàn, cảnh 3D trong cơ thể có vân mô và không cháy trắng ở ngày
+  100. Nền luôn nhạt hơn nhân vật, HUD và chữ; nhân vật giữ nguyên bản vẽ của chủ repo; biển hiệu không có chữ. Code:
+  `tools/comic-history/backdrop.py`. Chỉ áp dụng cho video dựng sau, không dựng lại video cũ. Chi tiết docs/habit.md.
 - **Video 100 ngày: 5 nâng cấp mặc định (18/12):** tiếng bước chân theo ngày, đồng hồ 11:00 đếm ngược, chia đôi màn
   hình ở đoạn kết, hạt sáng vàng vào ngực, trời đổi theo tiến độ. Tắt từng cái bằng `habit.upgrades`. Chi tiết docs/habit.md.
   Con chính tự chọn thêm 3 cái từ con gợi ý (18/12): hơi thở theo ngày (`breath`), ngắt nhạc một phách trước ngày 100

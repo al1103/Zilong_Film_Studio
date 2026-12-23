@@ -18,7 +18,18 @@ ENGINE=${ROBLOX_ENGINE:-$(cfg engine EEVEE)}
 WORK=$OUT/.work
 mkdir -p "$WORK/frames"
 
+# Story gate (owner 23/12: "cốt truyện phải hay mạch lạc"): stops a new brief with no spine or loose links.
+node tools/brief-gate.mjs "$SPEC"
 python3 tools/roblox/faces.py "$WORK/faces"
+# Picture gate (owner 23/12: "chất lượng phải tốt"): the middle frame of every shot first; bare or burnt-out
+# shots stop here, before the full render.
+rm -rf "$WORK/prev" && mkdir -p "$WORK/prev"
+for f in $(node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1]));for(const x of s.shots)console.log(Math.floor((x.start+x.end)/2*(s.fps||30)))' "$SPEC"); do
+  # shellcheck disable=SC2086
+  blender -b --factory-startup --python tools/roblox/obby_short.py -- --spec "$SPEC" --faces "$WORK/faces" \
+    --out "$WORK/prev" --res $RES --samples "$SAMPLES" --engine "$ENGINE" --frames "$f-$f" > "$WORK/preview.log" 2>&1
+done
+node tools/brief-gate.mjs "$SPEC" --frames "$WORK/prev"
 # shellcheck disable=SC2086
 blender -b --factory-startup --python tools/roblox/obby_short.py -- --spec "$SPEC" --faces "$WORK/faces" \
   --out "$WORK/frames" --res $RES --samples "$SAMPLES" --engine "$ENGINE" ${ROBLOX_FRAMES:+--frames $ROBLOX_FRAMES} \

@@ -182,10 +182,7 @@ def _sky(scenes, out, p):
 
 
 def _city(scenes, out, name, horizon, scroll):
-    city = scenes._skyline(name, horizon)
-    off = int(scroll) % city.width
-    out.alpha_composite(city, (-off, 0))
-    out.alpha_composite(city, (city.width - off, 0))
+    scenes.city(out, name, horizon, scroll)
 
 
 def _warm_glow(out, x, y, r, col=GOLD, strength=0.8):
@@ -687,6 +684,10 @@ def draw_bike(scenes, out, t, lt, p):
     dh.polygon(pts, fill=hcol + (255,))
     out.alpha_composite(hills)
     _city(scenes, out, sky, horizon, scroll * 0.18)
+    if scenes.detail:                               # shops and trees along the road, where bare sky showed
+        import backdrop as BACK
+        row = BACK.shops(sky)
+        BACK.slide(out, row, scroll * 0.42, 0.717 * H - row.height)
     layer, d = _start()
     # sun glow and disk
     if sky in ('day', 'dusk'):

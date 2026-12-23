@@ -40,7 +40,7 @@ async function fakeDeepSeek(replies) {
   return { seen, baseUrl, client: (extra) => deepseekClient({ key: 'sk-test', config: { ...config.deepseek, baseUrl }, wait: async () => {}, ...extra }), close: () => new Promise((r) => { server.close(r); }) };
 }
 
-const review = { verdict: 'pass', scores: Object.fromEntries(AREAS.map((a) => [a, 9])), dropOff: { beat: 1, why: 'ổn' }, fixes: [] };
+const review = { verdict: 'pass', scores: Object.fromEntries(AREAS.map((a) => [a, 9])), dropOff: { beat: 1, why: 'ổn' }, weakLink: { beat: 2, why: 'ổn' }, fixes: [] };
 
 test('Claude stays the default; DeepSeek needs its key or an explicit choice', () => {
   assert.equal(choose({}).provider, 'claude');

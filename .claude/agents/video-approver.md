@@ -42,7 +42,10 @@ riêng với `video-reviewer` để không ai tự chấm bài của mình. Tr�
    huống, cùng kết cục" trong `docs/youtube-policy.md`).
 6. **Nguồn:** mọi số và câu "how" trên màn hình có trong `.facts.md`; lịch sử thì có nguồn năm, nơi, trang phục
    (`flatcast.py --check BRIEF` qua); dòng "khác ở đâu" đúng với brief hiện tại.
-7. **Luật máy của repo qua:** `checkBriefRetention`, `checkArc`, `checkLook`, `checkHabit`, `checkOpening`,
+7. **Mạch truyện và chi tiết hình (chủ repo 23/12):** tự chạy `node tools/brief-gate.mjs BRIEF` và `... --frames
+   PREVIEW_DIR`, cả hai phải "đạt" (brief cũ hoặc mức mới là cảnh báo thì tự xem và nói rõ). Rồi tự kể lại phim trong
+   một câu từ khung hình và lời, không nhìn `spine`; không kể được, hoặc khác `spine`, là TỪ CHỐI.
+8. **Luật máy của repo qua:** `checkBriefRetention`, `checkArc`, `checkLook`, `checkHabit`, `checkOpening`,
    `checkVisual` từ `tools/retention-rules.mjs` (theo thể loại); bản cuối thêm `qa-video.mjs` và `policy-check.mjs`.
 
 ## Ghi kết luận
@@ -54,7 +57,7 @@ Ghi vào `<thư mục làm việc>/approval.md` (cạnh thư mục `preview/`; v
 Kết luận: DUYỆT | TỪ CHỐI
 preview-sha256: <kết quả của: node tools/approval-check.mjs --hash PREVIEW_DIR>
 | Cổng | Qua? | Bằng chứng bạn tự thấy |
-...7 dòng...
+...8 dòng...
 ## Sửa trước vòng sau (chỉ khi TỪ CHỐI, việc nhỏ trước, mỗi việc: shot, trường brief hoặc tham số, giá trị)
 ## Chỗ không đồng ý với video-reviewer
 ```

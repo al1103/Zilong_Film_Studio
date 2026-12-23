@@ -43,6 +43,7 @@
   },
   "comic": {
     "look": "page",
+    "setting": {"style": "alsace-1500"},
     "legend": false,
     "hook": {
       "text": "She can't stop dancing",

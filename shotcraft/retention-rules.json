@@ -588,6 +588,23 @@
       }
     }
   },
+  "coherence": {
+    "doc": "docs/retention-rules.md (Xương sống và móc nối, chủ repo 23/12)",
+    "spineWords": [2, 25],
+    "whyMinWords": 3,
+    "beatsPerThen": 10,
+    "repeatShare": 0.7
+  },
+  "picture": {
+    "doc": "docs/output-rubric.md (Chi tiết hình). empty = % khung là mảng phẳng lớn, đo trên khung xem trước PNG; burnt = % khung cháy sáng phẳng. emptyMean chấm cả bộ khung, emptyFrame chấm từng khung (quá 1/4 số khung vượt là trượt). warnOnly: chỉ báo, chưa đủ mẫu để chặn.",
+    "comic": { "emptyMean": 45, "emptyFrame": 60 },
+    "kinetic": { "warnOnly": true },
+    "habit": { "emptyMean": 30, "emptyFrame": 60, "burntFrame": 20 },
+    "roblox": { "emptyMean": 35, "emptyFrame": 55, "burntMean": 12 },
+    "town": { "emptyMean": 15, "emptyFrame": 35 },
+    "counter": { "emptyMean": 32, "emptyFrame": 50 },
+    "blink": { "emptyMean": 30, "emptyFrame": 50, "warnOnly": true }
+  },
   "stage": {
     "doc": "docs/retention-rules.md (Sân khấu lịch sử: bớt bản đồ, chủ repo 18/12)",
     "why": "Owner, Dec 18: \"mỗi bản đồ và mũi tên không gây hứng thú giữ chân người xem\". A history Short uses the map as a short anchor and spends most of its time in drawn places (a wall, ships, a camp), on one person living the consequence, and on close-up objects.",

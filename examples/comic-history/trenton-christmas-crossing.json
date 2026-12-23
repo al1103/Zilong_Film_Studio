@@ -43,6 +43,7 @@
   },
   "comic": {
     "look": "page",
+    "setting": {"style": "colonial-1776", "season": "winter", "weather": "snow"},
     "legend": false,
     "hook": {
       "text": "Losing army attacks",
@@ -319,7 +320,7 @@
             "h": 0.05
           },
           {
-            "kind": "boat",
+            "kind": "boat", "boat": "ferry",
             "at": [
               0.36,
               0.72

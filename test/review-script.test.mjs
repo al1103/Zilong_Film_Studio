@@ -123,3 +123,12 @@ test('without --fix the loop only reviews, and a refusal is an error', async () 
   await assert.rejects(reviewScript(cannae, { client: refusing }), /declined/);
   assert.match(buildRevisePrompt(cannae, weak), /change nothing else/i);
 });
+
+test('coherence is scored like the other areas and the weakest link reaches the report', async () => {
+  const loose = { ...strong, scores: scores(9, { coherence: 6 }), weakLink: { beat: 4, why: 'Không rõ vì sao họ vượt sông.' } };
+  const review = await reviewScript(cannae, { client: fakeClient([loose]) });
+  assert.equal(review.pass, false);
+  assert.deepEqual(review.low, ['coherence']);
+  assert.match(reviewReport({ reviews: [review], pass: false }), /Chỗ nối yếu nhất trong truyện là beat 4: Không rõ/);
+  assert.match(pipelineChecks({ ...cannae, name: 'new-video' }).join(' '), /xương sống/);
+});

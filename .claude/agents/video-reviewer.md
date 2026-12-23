@@ -58,13 +58,17 @@ bằng PIL) trước khi kết luận.
 
 1. **Hook và khung mở đầu:** khung 0 tự kéo người đang lướt (câu hỏi hoặc kết quả, 2–5 từ chữ to, sáng ≥ 100/255,
    chuyển động ngay); hook không tự lộ đáp án; 3 giây đầu không đứng hình.
-2. **Mạch truyện:** vật lộn ≥ 2 lần, lúc suýt bỏ từ 35%, twist 55–78%, kết quay về từ của hook, khung cuối khớp
+2. **Mạch truyện** (chủ repo 23/12: "cốt truyện phải hay mạch lạc"): kể lại phim trong một câu (ai muốn gì, gì cản, lật ra
+   sao, cuối cùng đổi gì); đọc nối các nhịp bằng "vì thế"/"nhưng", chỗ nào chỉ nối được bằng "rồi" là dưới 8, ghi rõ chỗ
+   nối yếu nhất; câu hỏi của hook phải được trả lời thật; `node tools/brief-gate.mjs BRIEF` đạt. Thêm: vật lộn ≥ 2 lần, lúc suýt bỏ từ 35%, twist 55–78%, kết quay về từ của hook, khung cuối khớp
    khung đầu khi khuôn yêu cầu. Lúc khó phải là của riêng video này, không phải khuôn chung của loạt.
 3. **Nhịp và giữ chân:** một ý mỗi shot, cắt 0,8–2 s (habit) hoặc 2–4 s (lịch sử), cảnh bên trong đi sau cảnh
    nhân vật, không quãng nào thiếu thứ mới.
 4. **Chất lượng hình ảnh** (chủ repo 18/12: "chấm cả chất lượng hình ảnh"). Chấm từng ý rồi lấy điểm thấp nhất
    có trọng lượng, ghi shot cụ thể:
    - độ phân giải và độ nét (1080×1920 hoặc 1920×1080; chủ thể nét ở dải giữa);
+   - chi tiết cảnh (chủ repo 23/12: "chất lượng phải tốt"): nền có lớp, bề mặt có vân, không mảng phẳng trống lớn;
+     `node tools/brief-gate.mjs BRIEF --frames PREVIEW_DIR` đạt;
    - răng cưa, nhiễu, khối nén, banding;
    - ánh sáng và chất lượng render (cháy sáng, đen bệt, vật liệu, bóng);
    - màu và tương phản (màu ngày 1/ngày 100 đúng brief, màu kể chuyện, chữ không cùng màu nền);
