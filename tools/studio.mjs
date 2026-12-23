@@ -8,6 +8,10 @@
 //   node tools/studio.mjs gate <thư mục> <A0..A10> pass|fail --done "..." --measure "..." --blocked "..." [--to A2] [--brief B.json]
 //   node tools/studio.mjs decide <thư mục> "<quyết định của đạo diễn hoặc chủ repo>"
 //   node tools/studio.mjs status <thư mục>
+//   node tools/studio.mjs prompt <thư mục> <A0..A10|video-reviewer|video-approver>   # đề bài trọn vẹn cho agent chung
+//
+// "prompt" dành cho công cụ không gọi được agent theo tên (WorkBuddy, DeepSeek Harness, Codex...): nó ghép vai trong
+// .claude/agents/, dự án, file luật cần đọc, checklist cổng và lần trượt gần nhất thành một đề bài.
 //
 // Trạng thái nằm ở <thư mục>/studio.json; studio.md được viết lại sau mỗi lệnh để người đọc.
 import fs from 'node:fs';
@@ -74,6 +78,50 @@ export function intake({ name, title, brief, briefPath, genre, profile, dimensio
     decisions: [],
     gates,
   };
+}
+
+export const JUDGES = ['video-reviewer', 'video-approver'];
+
+// File luật (docs/rules/) một agent cần cho hồ sơ này: luật của khâu, cộng luật của thể loại khi khâu cần.
+export function rulesOf(state, agent, studio = loadStudio()) {
+  const genre = studio.profiles[state.profile].rules ?? [];
+  if (JUDGES.includes(agent)) return [...new Set([...genre, ...['noi-dung', 'youtube', 'giao-file'].map((r) => `docs/rules/${r}.md`)])];
+  const a = studio.agents[agent];
+  return [...new Set([...(a.genreRules ? genre : []), ...(a.rules ?? [])])];
+}
+
+const checksOf = (state, agent, studio) => [...studio.gates[agent], ...(studio.profiles[state.profile].checks?.[agent] ?? [])];
+
+// Đề bài trọn vẹn của một vai, để giao cho agent chung hoặc tự làm lần lượt khi không có agent con.
+export function agentPrompt(state, agent, dir, studio = loadStudio()) {
+  const judge = JUDGES.includes(agent);
+  if (!judge && !ORDER.includes(agent)) throw new Error(`Không có agent ${agent}. Có: ${[...ORDER, ...JUDGES].join(', ')}.`);
+  if (!judge) {
+    if (state.gates[agent].status === 'skipped') throw new Error(`${agent} được bỏ qua trong dự án này.`);
+    const missing = studio.agents[agent].needs.filter((n) => !done(state, n));
+    if (missing.length) throw new Error(`${agent} chưa được chạy: còn chờ cổng ${missing.join(', ')}.`);
+  }
+  const name = judge ? agent : studio.agents[agent].name;
+  const role = fs.readFileSync(path.join(ROOT, '.claude', 'agents', `${name}.md`), 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, '').trim();
+  const p = studio.profiles[state.profile];
+  const lines = [
+    `Bạn nhận đúng một vai trong studio: ${name}. Chỉ làm việc của vai này, rồi dừng và báo cáo.`,
+    '',
+    '## Dự án',
+    `- Repo (chạy mọi lệnh từ đây): ${ROOT}`,
+    `- Thư mục dự án (\`DỰ ÁN\`): ${path.resolve(dir)}`,
+    `- Tên: ${state.title || state.name}; hồ sơ ${state.profile} (${p.label}); ${state.dimension.toUpperCase()}; khung ${Array.isArray(p.frame) ? p.frame.join('×') : p.frame}; ${p.length}`,
+    `- Brief: ${state.brief ?? 'chưa có (A2 viết)'}; dựng bằng: ${state.pipeline ?? 'chưa có khuôn dựng'}`,
+    '',
+    '## Đọc trước, và chỉ những file này trừ khi vai nói thêm',
+    ...['AGENTS.md', ...rulesOf(state, agent, studio)].map((f) => `- ${f}`),
+  ];
+  if (!judge) lines.push('', '## Checklist cổng (mỗi dòng là đạt hoặc trượt)', ...checksOf(state, agent, studio).map((c) => `- [ ] ${c}`));
+  const back = ORDER.flatMap((a) => state.gates[a].log.filter((e) => e.verdict === 'fail' && e.to === agent).map((e) => ({ a, ...e }))).sort((x, y) => x.at.localeCompare(y.at)).at(-1);
+  if (back) lines.push('', `## Lần trượt gần nhất trả về cho bạn (cổng ${back.a})`, `- ${back.done}`, `- Số đo: ${back.measure}`, `- Vướng: ${back.blocked}`);
+  if (state.decisions.length) lines.push('', '## Đã chốt, không bàn lại', ...state.decisions.map((d) => `- ${d.text}`));
+  lines.push('', '## Vai của bạn', '', role);
+  return `${lines.join('\n')}\n`;
 }
 
 const done = (state, a) => ['pass', 'skipped'].includes(state.gates[a].status);
@@ -209,11 +257,17 @@ function main(argv) {
     if (state.needsOwner) console.log(`Cần chủ repo quyết: ${state.needsOwner}`);
     if (state.directorDecides) console.log(`Đạo diễn tự quyết: ${state.directorDecides}`);
     for (const a of ready) {
-      const extra = studio.profiles[state.profile].checks?.[a] ?? [];
       console.log(`${a} ${studio.agents[a].name}: ${studio.agents[a].job} → ${studio.agents[a].output}`);
-      for (const c of [...studio.gates[a], ...extra]) console.log(`   [ ] ${c}`);
+      const rules = rulesOf(state, a, studio);
+      if (rules.length) console.log(`   Đọc: ${rules.join(', ')}`);
+      for (const c of checksOf(state, a, studio)) console.log(`   [ ] ${c}`);
     }
     if (!ready.length) console.log('Không còn agent nào chạy được.');
+    return;
+  }
+  if (cmd === 'prompt') {
+    if (!rest[1]) throw new Error(`Thiếu tên agent: ${[...ORDER, ...JUDGES].join(', ')}.`);
+    process.stdout.write(agentPrompt(load(dir), rest[1], dir, studio));
     return;
   }
   if (cmd === 'gate') {
@@ -243,7 +297,7 @@ function main(argv) {
     console.log(renderMarkdown(load(dir), studio));
     return;
   }
-  throw new Error('Lệnh: profiles | intake | next | gate | decide | status (xem đầu file tools/studio.mjs).');
+  throw new Error('Lệnh: profiles | intake | next | prompt | gate | decide | status (xem đầu file tools/studio.mjs).');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

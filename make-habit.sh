@@ -25,8 +25,8 @@ mkdir -p "$WORK" "$(dirname "$OUT")"
 # Stops before Blender on repeats: organs/opening (body-subjects), sound (last 3), format (last 2), and a shot list off its format (shotcraft/habit-formats.json).
 node tools/variety-check.mjs "$BRIEF" ${RECENT_BRIEFS:+--recent "$RECENT_BRIEFS"}
 # Look check first (docs/habit.md): one frame per shot, checked against each shot's
-# "see" by tools/review-look.mjs (code checks, then a Claude reviewer). The full
-# render runs only when it passes; without Claude credentials the video-approver
+# "see" by tools/review-look.mjs (code checks, then an AI reviewer that sees pictures). The full
+# render runs only when it passes; without Claude or DeepSeek credentials the video-approver
 # agent writes $WORK/approval.md (or a person reruns with LOOK_APPROVED=1).
 export PLATES=${PLATES:-$WORK/plates}
 if grep -q '"body3d"' "$BRIEF"; then
@@ -83,7 +83,7 @@ node tools/review-look.mjs "$BRIEF" "$WORK/preview" --report "$WORK/look.md" > /
 LOOK=$?
 set -e
 if [ "$LOOK" = 1 ]; then echo "look check failed: see $WORK/look.md" >&2; exit 1; fi
-# Without Claude credentials the video-approver agent (docs/video-approver.md) looks
+# Without Claude or DeepSeek credentials the video-approver agent (docs/video-approver.md) looks
 # instead of a person: its DUYỆT in $WORK/approval.md counts only for these exact frames.
 if [ "$LOOK" != 0 ] && [ "${LOOK_APPROVED:-}" != 1 ] && [ -f "$WORK/approval.md" ] \
    && node tools/approval-check.mjs "$WORK/approval.md" "$WORK/preview"; then LOOK_APPROVED=1; fi

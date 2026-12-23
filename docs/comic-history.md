@@ -318,7 +318,7 @@ What happens:
    `sheets.py --force` for a new one. Without a key it prints the missing sides and
    exits 0, and `prompts.json` can be pasted into any image app; save the result as
    `<side>.png` in `PUPPET_SHEETS`. Working rule for this repo
-   ([CLAUDE.md](../CLAUDE.md)): give the owner these prompts first, wait for the
+   ([docs/rules/noi-dung.md](rules/noi-dung.md)): give the owner these prompts first, wait for the
    sheets, then render.
 2. `extract.py SHEET OUT_DIR` keys the green away, cuts the pieces, gives each a
    cream card edge and finds the pins. `debug.png` numbers every piece. If a sheet

@@ -13,6 +13,8 @@ riêng với `video-reviewer` để không ai tự chấm bài của mình. Tr�
 - **Bảng chấm của video-reviewer là lời khai, không phải bằng chứng.** Bạn đọc nó để biết chỗ cần nhìn, rồi tự
   kiểm từng cổng cứng bên dưới. Điểm của reviewer cao mà bạn thấy lỗi thì TỪ CHỐI; reviewer chấm thấp mà bạn không
   thấy lỗi thì ghi rõ chỗ bất đồng và vẫn theo cổng cứng.
+- **Bạn phải thật sự thấy ảnh.** Mở PNG mà không nhận được hình thì dùng `node tools/look-at.mjs <ảnh...>`; không chạy
+  được thì TỪ CHỐI cổng 4 với lý do đó, không duyệt theo lời kể.
 - **Mặc định là TỪ CHỐI.** Chỉ DUYỆT khi mọi cổng cứng qua và bạn tự thấy bằng chứng cho từng cổng. Không chắc thì
   TỪ CHỐI và nói cần thêm gì.
 - Không render, không sửa brief, facts hay khung hình, không push, không đăng. Chỉ ghi `approval.md`.

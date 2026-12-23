@@ -1,19 +1,19 @@
 {
   "version": 1,
   "doc": "docs/studio-agents.md",
-  "note": "Chủ repo 18/12: 'đọc và setting vào repo luôn luôn chia việc cho agent'. Hồ sơ sản phẩm theo thể loại cho đạo diễn điều phối (studio-director). Một dự án nạp đúng một hồ sơ. Luật trong CLAUDE.md và retention-rules.json thắng bản prompt gốc khi khác nhau.",
+  "note": "Chủ repo 18/12: 'đọc và setting vào repo luôn luôn chia việc cho agent'. Hồ sơ sản phẩm theo thể loại cho đạo diễn điều phối (studio-director). Một dự án nạp đúng một hồ sơ. Luật trong AGENTS.md, docs/rules/ và retention-rules.json thắng bản prompt gốc khi khác nhau.",
   "agents": {
-    "A0": { "name": "studio-a0-facts", "job": "Sự thật và nguồn", "needs": [], "output": "<tên>.facts.md" },
+    "A0": { "name": "studio-a0-facts", "job": "Sự thật và nguồn", "needs": [], "output": "<tên>.facts.md", "genreRules": true },
     "A1": { "name": "studio-a1-reference", "job": "Đo video mẫu", "needs": [], "output": "reference.md" },
-    "A2": { "name": "studio-a2-script", "job": "Kịch bản thành brief", "needs": ["A0", "A1"], "output": "<tên>.json" },
-    "A3": { "name": "studio-a3-characters", "job": "Nhân vật", "needs": ["A2"], "output": "characters.md" },
-    "A4": { "name": "studio-a4-sets", "job": "Bối cảnh và đạo cụ", "needs": ["A2", "A3"], "output": "sets.md" },
-    "A5": { "name": "studio-a5-storyboard", "job": "Bảng shot", "needs": ["A2", "A3", "A4"], "output": "shots trong brief + storyboard.md" },
-    "A6": { "name": "studio-a6-captions", "job": "Lời, chữ và .srt", "needs": ["A5"], "output": "captions.md" },
-    "A7": { "name": "studio-a7-sound", "job": "Nhạc, tiếng động, loudness", "needs": ["A5", "A6"], "output": "sound.md" },
-    "A8": { "name": "studio-a8-render", "job": "Dựng bản xem trước và bản đầy đủ", "needs": ["A3", "A4", "A5", "A6", "A7"], "output": "bản không lời (ambience + foley + hard SFX, không nhạc) + .srt + render.md" },
-    "A9": { "name": "studio-a9-packaging", "job": "Kit đăng và 3 thumbnail", "needs": ["A8"], "output": "<tên>.kit.md + 3 thumbnail" },
-    "A10": { "name": "studio-a10-qc", "job": "Kiểm cuối như người xem lần đầu", "needs": ["A8", "A9"], "output": "qc.md" }
+    "A2": { "name": "studio-a2-script", "job": "Kịch bản thành brief", "needs": ["A0", "A1"], "output": "<tên>.json", "genreRules": true, "rules": ["docs/rules/noi-dung.md"] },
+    "A3": { "name": "studio-a3-characters", "job": "Nhân vật", "needs": ["A2"], "output": "characters.md", "genreRules": true },
+    "A4": { "name": "studio-a4-sets", "job": "Bối cảnh và đạo cụ", "needs": ["A2", "A3"], "output": "sets.md", "genreRules": true },
+    "A5": { "name": "studio-a5-storyboard", "job": "Bảng shot", "needs": ["A2", "A3", "A4"], "output": "shots trong brief + storyboard.md", "genreRules": true, "rules": ["docs/rules/noi-dung.md"] },
+    "A6": { "name": "studio-a6-captions", "job": "Lời, chữ và .srt", "needs": ["A5"], "output": "captions.md", "rules": ["docs/rules/giao-file.md"] },
+    "A7": { "name": "studio-a7-sound", "job": "Nhạc, tiếng động, loudness", "needs": ["A5", "A6"], "output": "sound.md", "rules": ["docs/rules/giao-file.md"] },
+    "A8": { "name": "studio-a8-render", "job": "Dựng bản xem trước và bản đầy đủ", "needs": ["A3", "A4", "A5", "A6", "A7"], "output": "bản không lời (ambience + foley + hard SFX, không nhạc) + .srt + render.md", "genreRules": true, "rules": ["docs/rules/giao-file.md"] },
+    "A9": { "name": "studio-a9-packaging", "job": "Kit đăng và 3 thumbnail", "needs": ["A8"], "output": "<tên>.kit.md + 3 thumbnail", "rules": ["docs/rules/youtube.md", "docs/rules/giao-file.md"] },
+    "A10": { "name": "studio-a10-qc", "job": "Kiểm cuối như người xem lần đầu", "needs": ["A8", "A9"], "output": "qc.md", "rules": ["docs/rules/youtube.md", "docs/rules/giao-file.md"] }
   },
   "gates": {
     "A0": ["Mọi số, năm, nơi, tên người sẽ lên phim có nguồn trong .facts.md (kể cả số tự tính)", "Chỗ nguồn vênh nhau ghi rõ số đã chọn và lý do; chỗ là truyền thuyết hoặc còn tranh cãi ghi rõ", "Có danh sách điều phim không được nói", "Lịch sử: trang phục, người, nơi có nguồn để flatcast.py --check qua sau này", "Dòng 'khác ở đâu' so với video gần nhất cùng kênh"],
@@ -41,6 +41,7 @@
       "structure": "hook ≤ 10 từ, 4–6 nhịp leo thang, twist 60–75%, câu kết ≤ 12 từ quay về hook",
       "packaging": "kit.py: .kit.md + 3 thumbnail chữ to, không clickbait",
       "pipeline": "bash make-comic.sh <brief.json>",
+      "rules": ["docs/rules/lich-su.md"],
       "docs": ["docs/comic-history.md", "docs/retention-rules.md", "docs/youtube-policy.md"],
       "a0": "required",
       "checks": {
@@ -62,6 +63,7 @@
       "structure": "hook tiền đề ≤ 10 từ, 4–8 nhịp tăng giá của luật, twist 45–85%, câu cảm xúc ≤ 12 từ",
       "packaging": "kit.py; mô tả ghi là truyện hư cấu",
       "pipeline": "bash make-comic.sh <brief.json>",
+      "rules": ["docs/rules/lich-su.md"],
       "docs": ["docs/retention-rules.md", "docs/comic-history.md"],
       "a0": "if-real-facts",
       "checks": { "A2": ["checkBriefRetention", "checkStory", "node tools/review-script.mjs <brief> --fix <out>"] }
@@ -78,6 +80,7 @@
       "structure": "nghịch lý trung thực, bước cuối là twist nói giới hạn thật, kết quay về vật",
       "packaging": "kit.py; nguồn từng số trong mô tả",
       "pipeline": "bash make-comic.sh <brief.json>",
+      "rules": ["docs/rules/explainer-challenge.md"],
       "docs": ["docs/explainer.md", "docs/retention-rules.md"],
       "a0": "required",
       "checks": { "A2": ["checkBriefRetention", "checkExplainer"], "A5": ["checkVisual", "checkOpening"] }
@@ -94,6 +97,7 @@
       "structure": "hook trên bản đồ trong phút đầu, các act, thẻ tiêu đề cuối chương, kết T8",
       "packaging": "kit.py, thumbnail 1280×720, mô tả có chương",
       "pipeline": "bash make-comic.sh <brief.json>",
+      "rules": ["docs/rules/longform.md", "docs/rules/lich-su.md"],
       "docs": ["docs/longform.md"],
       "a0": "required",
       "checks": { "A2": ["checkBriefRetention"], "A3": ["python3 tools/comic-history/flatcast.py --check <brief>"] }
@@ -110,6 +114,7 @@
       "structure": "lời hứa nhỏ có số, đau và cơ chế trước phần thưởng, twist kiểm bằng chứng, kết về ngày 1",
       "packaging": "kit.py; not medical advice",
       "pipeline": "WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-comic.sh <brief.json>",
+      "rules": ["docs/rules/explainer-challenge.md"],
       "docs": ["docs/challenge.md"],
       "a0": "required",
       "checks": { "A2": ["checkBriefRetention", "checkChallenge", "checkArc"] }
@@ -126,6 +131,7 @@
       "structure": "hook → shock → grind → payoff → dừng gắt lặp về ngày 1, theo habit.format",
       "packaging": "kit.py; not medical advice",
       "pipeline": "WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker bash make-habit.sh <brief.json>",
+      "rules": ["docs/rules/habit.md"],
       "docs": ["docs/habit.md"],
       "a0": "required",
       "checks": {
@@ -147,6 +153,7 @@
       "structure": "một tiền đề, một cú lật",
       "packaging": "kit, 3 thumbnail; không logo hay tài sản Roblox",
       "pipeline": "bash make-roblox.sh <spec.json>",
+      "rules": ["docs/rules/khoi.md"],
       "docs": ["docs/roblox-video.md", "docs/roblox.md"],
       "a0": "if-real-facts",
       "checks": { "A8": ["node tools/qa-video.mjs --genre story --style roblox"] }
@@ -167,6 +174,42 @@
       "a0": "if-real-facts",
       "status": "chưa có khuôn dựng trong repo: A1 đo ≥ 3 video mẫu, đạo diễn đề xuất khuôn dựng, chủ repo quyết có làm không",
       "checks": {}
+    },
+    "town": {
+      "label": "Truyện khối \"Ở thị trấn này...\", một luật lạ",
+      "promptProfile": "repo",
+      "genre": "story",
+      "match": { "format": "town" },
+      "dimension": { "default": "3d", "allowed": ["3d"], "note": "Blender khối R6, chủ repo 18/12" },
+      "frame": [1080, 1920],
+      "length": "60–100 s (town.duration trong config; brief được khai khoảng riêng)",
+      "rhythm": "7 nhịp luat → chot đúng cửa sổ, shot ≤ 3,2 s (cứng 4,6 s), nhịp đọc 3,6–5,2 âm tiết/s",
+      "voice": "bản không lời + .srt tiếng Việt, một người kể",
+      "structure": "luật ≤ 10 từ thấy được trong một khung, ≥ 5 cách lách, ≥ 3 manh mối gieo trong nửa đầu, lật 55–80%, câu cuối lặp từ câu đầu",
+      "packaging": "tools/blocky/compose.py (kit, 3 thumbnail); không logo hay chữ Roblox",
+      "pipeline": "bash make-blocky.sh <brief.json>",
+      "rules": ["docs/rules/khoi.md"],
+      "docs": ["docs/town-stories.md", "docs/town-series.md"],
+      "a0": "if-real-facts",
+      "checks": { "A2": ["node tools/town/episode.mjs <brief>"], "A8": ["node tools/qa-video.mjs --genre story --style roblox"] }
+    },
+    "counter": {
+      "label": "Truyện khối có bộ đếm, chia chương 16:9",
+      "promptProfile": "repo",
+      "genre": "story",
+      "match": { "format": "counter" },
+      "dimension": { "default": "3d", "allowed": ["3d"], "note": "Blender khối R6, chủ repo 18/12" },
+      "frame": [1920, 1080],
+      "length": "35–150 s mỗi chương (counter.chapterDuration trong config)",
+      "rhythm": "lần đầu cơ chế xảy ra trước 15 s, 3 lần trong phút đầu, trung bình 2–4 s mỗi hình, cứng 5,5 s",
+      "voice": "bản không lời + .srt tiếng Việt, mỗi người nói một màu phụ đề",
+      "structure": "một cơ chế, mỗi lần xảy ra một con số đổi: HUD + thiết bị + cảnh so sánh cỡ; mỗi chương giấu một chữ vàng",
+      "packaging": "tools/blocky/compose.py (kit, 3 thumbnail); không logo hay chữ Roblox",
+      "pipeline": "bash make-blocky.sh <brief.json>",
+      "rules": ["docs/rules/khoi.md"],
+      "docs": ["docs/counter-stories.md"],
+      "a0": "if-real-facts",
+      "checks": { "A2": ["node tools/counter/episode.mjs <brief>"], "A8": ["node tools/qa-video.mjs --genre story --style roblox"] }
     },
     "blink": {
       "label": "Every Time I BLINK: English kids story channel, age counter, chapters",
@@ -189,6 +232,7 @@
       "structure": "hook ≤ 5 từ, luật một câu, leo thang theo tuổi, chữ vàng YOUNG giấu mỗi chương, chương kết bằng câu nhử sang chương sau",
       "packaging": "tools/blink/compose.py (kit tiếng Anh, 3 thumbnail); không logo/chữ Roblox",
       "pipeline": "bash make-blink.sh <brief.json>",
+      "rules": ["docs/rules/khoi.md"],
       "docs": [
         "docs/blink.md",
         "docs/retention-rules.md"

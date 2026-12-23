@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ORDER, loadStudio, profileFor, intake, readyAgents, recordGate, renderMarkdown } from '../tools/studio.mjs';
+import { JUDGES, ORDER, agentPrompt, loadStudio, profileFor, intake, readyAgents, recordGate, renderMarkdown, rulesOf } from '../tools/studio.mjs';
 import { GENRES } from '../tools/retention-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -96,4 +96,51 @@ test('afterMaxRounds "owner" vẫn dừng hỏi chủ repo khi cấu hình đặ
 
 test('hồ sơ chưa có khuôn dựng thì cần chủ repo quyết ngay từ đầu', () => {
   assert.match(intake({ profile: 'product-ad' }).needsOwner, /chủ repo/);
+});
+
+test('format town và counter có hồ sơ riêng, dựng bằng make-blocky.sh (không rơi về make-comic.sh)', () => {
+  for (const [file, id] of [['examples/town/ghe-cua-ba.json', 'town'], ['examples/counter/bin-chuong-1.json', 'counter']]) {
+    const s = intake({ brief: read(file) });
+    assert.equal(s.profile, id);
+    assert.match(s.pipeline, /make-blocky\.sh/);
+    assert.equal(s.dimension, '3d');
+  }
+  assert.equal(profileFor({ genre: 'story' }), 'story', 'genre story vẫn là truyện 2D');
+});
+
+test('mỗi agent được chỉ đúng file luật cần đọc, và file có thật', () => {
+  for (const id of Object.keys(studio.profiles)) {
+    const s = intake({ profile: id });
+    for (const a of [...ORDER, ...JUDGES]) {
+      for (const f of rulesOf(s, a)) assert.ok(fs.existsSync(path.join(root, f)), `${id} ${a}: ${f}`);
+    }
+  }
+  const s = intake({ genre: 'history' });
+  assert.deepEqual(rulesOf(s, 'A2'), ['docs/rules/lich-su.md', 'docs/rules/noi-dung.md']);
+  assert.deepEqual(rulesOf(s, 'A7'), ['docs/rules/giao-file.md'], 'khâu tiếng không phải đọc luật lịch sử');
+});
+
+test('prompt in đề bài trọn vẹn cho công cụ không gọi được agent theo tên', () => {
+  const s = intake({ name: 'x', genre: 'history', title: 'Trận thử' });
+  const a0 = agentPrompt(s, 'A0', 'out/studio/x');
+  assert.match(a0, /studio-a0-facts/);
+  assert.match(a0, /docs\/rules\/lich-su\.md/);
+  assert.match(a0, /- \[ \] /);
+  assert.ok(a0.includes(path.resolve('out/studio/x')));
+  assert.doesNotMatch(a0, /^description:/m, 'không kèm phần khai báo của Claude Code');
+  assert.throws(() => agentPrompt(s, 'A2', '.'), /chờ cổng A0, A1/);
+  assert.throws(() => agentPrompt(s, 'A99', '.'), /Không có agent/);
+  recordGate(s, 'A0', 'fail', { ...report, blocked: 'thiếu nguồn năm 1866' });
+  assert.match(agentPrompt(s, 'A0', '.'), /Lần trượt gần nhất[\s\S]*thiếu nguồn năm 1866/);
+  assert.match(agentPrompt(s, 'video-approver', '.'), /Cổng cứng/);
+});
+
+// Phần nạp vào mọi phiên và mọi agent con phải gọn: 39 KB trước 23/12, giờ khoảng 5 KB. Thêm luật chi tiết vào docs/rules/.
+test('luật luôn nạp (AGENTS.md + CLAUDE.md) dưới 8 KB, và mọi file nó trỏ tới có thật', () => {
+  const core = fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8');
+  const size = Buffer.byteLength(core) + fs.statSync(path.join(root, 'CLAUDE.md')).size;
+  assert.ok(size < 8192, `${size} byte: chuyển phần chi tiết sang docs/rules/`);
+  for (const f of ['CLAUDE.md', 'CODEBUDDY.md']) assert.match(fs.readFileSync(path.join(root, f), 'utf8'), /^@AGENTS\.md\r?$/m, f);
+  for (const [, f] of core.matchAll(/`((?:docs|tools|shotcraft)\/[\w./-]+\.\w+)`/g)) assert.ok(fs.existsSync(path.join(root, f)), f);
+  for (const f of fs.readdirSync(path.join(root, 'docs/rules'))) assert.ok(core.includes(`docs/rules/${f}`), `AGENTS.md phải trỏ tới docs/rules/${f}`);
 });

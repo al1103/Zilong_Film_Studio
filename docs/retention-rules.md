@@ -1,7 +1,7 @@
 # Bộ quy tắc video
 
 Đây là nguồn quy tắc duy nhất. Brief writer (`tools/title-to-brief.mjs`), bộ kiểm brief
-(`tools/retention-rules.mjs`), QA (`tools/qa-video.mjs`) và [CLAUDE.md](../CLAUDE.md) đều trỏ về đây.
+(`tools/retention-rules.mjs`), QA (`tools/qa-video.mjs`) và [AGENTS.md](../AGENTS.md) đều trỏ về đây.
 Các con số máy đọc được nằm trong `shotcraft/retention-rules.json`.
 
 ## Bốn thể loại

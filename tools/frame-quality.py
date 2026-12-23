@@ -16,14 +16,20 @@ Each frame gets a list of flags. A flag is a reason for the reviewer to look at 
 frame at full size, not a verdict: a calendar card is meant to be flat, a white
 flash is meant to be bright. The reviewer decides from the picture.
 
+A video's result is kept in .cache/frame-quality (keyed by the file's content, this script and the options),
+with the flagged frames beside it as full-size PNGs: the reviewer, the approver and A10 all measure the same
+file, so only the first of them pays for it. --fresh measures again.
+
 Exit 0 always (it measures, the reviewer judges); exit 2 on bad input.
 """
 import glob
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
-import tempfile
+from multiprocessing import Pool
 
 import numpy as np
 from PIL import Image
@@ -83,8 +89,8 @@ def blockiness(gray):
     return ratio
 
 
-def measure(path, size=None):
-    img = Image.open(path).convert('RGB')
+def measure(path, size=None, img=None):
+    img = img or Image.open(path).convert('RGB')
     w, h = img.size
     rgb = np.asarray(img)
     gray = np.asarray(img.convert('L'))
@@ -125,10 +131,99 @@ def measure(path, size=None):
     return m
 
 
-def frames_from_video(video, fps):
-    tmp = tempfile.mkdtemp(prefix='fq-')
-    subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', f'fps={fps}', os.path.join(tmp, 'f-%04d.png')], check=True)
-    return sorted(glob.glob(os.path.join(tmp, 'f-*.png')))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.environ.get('FRAME_QUALITY_CACHE', os.path.join(ROOT, '.cache', 'frame-quality'))
+KEEP = 8          # how many videos' results stay in the cache
+
+
+def jobs():
+    return max(1, int(os.environ.get('JOBS', os.cpu_count() or 2)))
+
+
+def sha256(*parts):
+    h = hashlib.sha256()
+    for p in parts:
+        if isinstance(p, str) and os.path.isfile(p):
+            with open(p, 'rb') as fh:
+                for block in iter(lambda: fh.read(1 << 20), b''):
+                    h.update(block)
+        else:
+            h.update(str(p).encode())
+        h.update(b'\0')
+    return h.hexdigest()[:24]
+
+
+def _video_frame(task):
+    """One decoded frame: its numbers, and a PNG in out_dir when it is flagged."""
+    n, w, h, data, size, out_dir = task
+    img = Image.frombytes('RGB', (w, h), data)
+    path = os.path.join(out_dir, f'f-{n:04d}.png')
+    m = measure(path, size, img)
+    if m['flags']:
+        img.save(path, compress_level=1)
+    return m
+
+
+def video_rows(video, fps, size, out_dir):
+    """Measures a video's frames straight from the decoder (no PNG round trip), in parallel."""
+    probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0:s=x', video],
+                           check=True, capture_output=True, text=True)
+    w, h = (int(x) for x in probe.stdout.strip().split('x')[:2])
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-noautorotate', '-i', video, '-vf', f'fps={fps}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    workers = jobs()
+    rows = []
+
+    def batches():
+        n, batch = 0, []
+        while True:
+            data = dec.stdout.read(w * h * 3)
+            if len(data) < w * h * 3:
+                break
+            n += 1
+            batch.append((n, w, h, data, size, out_dir))
+            if len(batch) == workers * 2:      # a few frames in memory at a time, not the whole film
+                yield batch
+                batch = []
+        if batch:
+            yield batch
+
+    with Pool(workers) as pool:
+        for batch in batches():
+            rows += pool.map(_video_frame, batch, chunksize=1)
+    if dec.wait() != 0:
+        raise subprocess.CalledProcessError(dec.returncode, 'ffmpeg')
+    return rows
+
+
+def measure_video(video, fps, size, fresh=False):
+    key = sha256(video, os.path.abspath(__file__), fps, size)
+    out_dir = os.path.join(CACHE, key)
+    saved = os.path.join(out_dir, 'rows.json')
+    if not fresh and os.path.exists(saved):
+        os.utime(out_dir)
+        with open(saved) as fh:
+            return json.load(fh)
+    shutil.rmtree(out_dir, ignore_errors=True)
+    os.makedirs(out_dir)
+    rows = link(video_rows(video, fps, size, out_dir), None)
+    with open(saved, 'w') as fh:
+        json.dump(rows, fh)
+    old = sorted((d for d in glob.glob(os.path.join(CACHE, '*')) if os.path.isdir(d)), key=os.path.getmtime)[:-KEEP]
+    for d in old:
+        shutil.rmtree(d, ignore_errors=True)
+    return rows
+
+
+def link(rows, prev):
+    """Adds each frame's difference to the frame before it."""
+    for m in rows:
+        small = m.pop('_small')
+        if prev is not None and prev.shape == small.shape:
+            m['diff_prev'] = round(float(np.abs(small - prev).mean()), 2)
+            if m['diff_prev'] < LIMITS['same_diff']:
+                m['flags'].append(f'almost the same as the frame before ({m["diff_prev"]})')
+        prev = small
+    return rows
 
 
 def main(argv):
@@ -145,30 +240,27 @@ def main(argv):
     json_out, md_out = opt('--json'), opt('--md')
     fps = float(opt('--fps', '2'))
     size = (int(opt('--width', '1080')), int(opt('--height', '1920')))
+    fresh = '--fresh' in args
+    args = [a for a in args if a != '--fresh']
     if not args:
         print(__doc__.strip().split('\n\n')[1], file=sys.stderr)
         return 2
-    files = []
+    files, rows = [], []
     for a in args:
         if os.path.isdir(a):
             files += sorted(glob.glob(os.path.join(a, 'shot-*.png'))) or sorted(glob.glob(os.path.join(a, '*.png')))
         elif a.lower().endswith(('.mp4', '.mov', '.webm', '.mkv')):
-            files += frames_from_video(a, fps)
+            rows += measure_video(a, fps, size, fresh)
         else:
             files.append(a)
-    if not files:
+    if not files and not rows:
         print('frame-quality: no frames found', file=sys.stderr)
         return 2
-    rows, prev = [], None
-    for f in files:
-        m = measure(f, size)
-        small = m.pop('_small')
-        if prev is not None and prev.shape == small.shape:
-            m['diff_prev'] = round(float(np.abs(small - prev).mean()), 2)
-            if m['diff_prev'] < LIMITS['same_diff']:
-                m['flags'].append(f'almost the same as the frame before ({m["diff_prev"]})')
-        prev = small
-        rows.append(m)
+    if len(files) > 3 and jobs() > 1:
+        with Pool(min(jobs(), len(files))) as pool:
+            rows += link(pool.starmap(measure, [(f, size) for f in files], chunksize=1), None)
+    else:
+        rows += link([measure(f, size) for f in files], None)
     summary = {'frames': len(rows), 'flagged': sum(1 for r in rows if r['flags']), 'limits': LIMITS, 'rows': rows}
     lines = ['| Frame | Luma | Contrast | Blown % | Sharp | Noise | Flags |', '|---|---|---|---|---|---|---|']
     for r in rows:

@@ -11,7 +11,7 @@ agent". Việc của bạn không phải làm phim, mà là giao việc, soát �
 
 ## Ai chạy gì
 
-Phiên Claude chính đóng vai đạo diễn và gọi các agent bằng công cụ Agent (subagent không gọi được subagent).
+Phiên chính đóng vai đạo diễn và gọi các agent bằng công cụ Agent (subagent không gọi được subagent).
 Khi phiên chính gọi bạn như một subagent, bạn làm hai việc: **nhận dự án** hoặc **soát một cổng**, rồi trả về
 kết luận để phiên chính giao việc tiếp. Bạn không gọi agent khác.
 

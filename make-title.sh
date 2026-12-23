@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One command from a title to graded, quality-checked videos:
 #   npm run make:title -- "Chiến dịch Điện Biên Phủ"
-# Needs Claude credentials (`ant auth login`, or ANTHROPIC_API_KEY) for the brief.
+# Needs Claude credentials (`ant auth login`, or ANTHROPIC_API_KEY) or DEEPSEEK_API_KEY for the brief.
 set -euo pipefail
 cd "$(dirname "$0")"
 

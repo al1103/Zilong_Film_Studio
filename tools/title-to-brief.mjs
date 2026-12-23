@@ -1,24 +1,25 @@
 #!/usr/bin/env node
 // title-to-brief.mjs — writes a full video brief (beats, narration, focus,
-// categories, research queries, shot notes) from just a title, using Claude.
+// categories, research queries, shot notes) from just a title, using Claude or DeepSeek.
 // The result is checked by tools/analyze-brief.mjs; one corrected retry is
 // asked for if the analyzer rejects it.
 //
 // Usage: node tools/title-to-brief.mjs "<title>" [out.json] [--beats N] [--lang vi|en] [--genre history|story|explainer|challenge] [--no-review]
 // After writing, the retention reviewer (tools/review-script.mjs) reads the brief, fixes the
 // weak lines it names and leaves its feedback in <out>.review.md. --no-review or REVIEW=0 skips it.
-// Credentials: `ant auth login` or ANTHROPIC_API_KEY (read by the SDK; never
-// stored in the repo). OPUSCRAFT_MODEL overrides the model.
+// Credentials: `ant auth login`, ANTHROPIC_API_KEY or DEEPSEEK_API_KEY (tools/llm.mjs;
+// never stored in the repo). OPUSCRAFT_MODEL overrides the model.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { CLAUDE_MODEL, makeClient } from './llm.mjs';
 import { narrationLanguage } from '../src/briefVideoUtils.js';
 import { BEAT_ROLES, GENRES, STORY_TAGS, checkBriefRetention, loadRetentionRules, promptRules, rulesFor } from './retention-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const DEFAULT_MODEL = 'claude-opus-5-5';
+export const DEFAULT_MODEL = CLAUDE_MODEL;
 
 function readJson(relative) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8'));
@@ -257,7 +258,7 @@ export function validateScript(script) {
 function responseText(message) {
   if (message.stop_reason === 'refusal') {
     const why = message.stop_details?.explanation || message.stop_details?.category || 'no reason given';
-    throw new Error(`Claude declined to write this brief (${why}).`);
+    throw new Error(`The model declined to write this brief (${why}).`);
   }
   if (message.stop_reason === 'max_tokens') throw new Error('The brief was cut off at the token limit.');
   return message.content.filter((block) => block.type === 'text').map((block) => block.text).join('');
@@ -267,10 +268,7 @@ export async function generateBrief(title, { client, model = DEFAULT_MODEL, beat
   if (!GENRES.includes(genre)) throw new Error(`Unknown genre "${genre}"; use ${GENRES.join(' or ')}.`);
   if (genre === "habit") throw new Error("Habit briefs are written by hand as shot lists (docs/habit.md, examples/comic-history/brisk-walk-11-min-100-days.json).");
   if (!title || !String(title).trim()) throw new Error('A title is required.');
-  if (!client) {
-    const { default: Anthropic } = await import('@anthropic-ai/sdk');
-    client = new Anthropic();
-  }
+  client ||= await makeClient({ task: 'title-to-brief' });
   const schema = briefSchema(briefVocabulary(), { genre });
   const prompt = buildPrompt(title, { beats, language, genre });
   let messages = [{ role: 'user', content: prompt }];
