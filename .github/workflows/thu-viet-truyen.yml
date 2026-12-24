@@ -1,0 +1,38 @@
+name: thu-viet-truyen
+# Viết thử một truyện bằng DeepSeek-V4.1-Flash-1214 qua deploy.com trên máy GitHub, chỉ chạy khi bấm tay.
+# Cần secret DEPLOY_API_KEY do chủ repo tự thêm; kết quả in trong log (repo công khai). Xem docs/deepseek.md.
+on:
+  workflow_dispatch:
+    inputs:
+      title: { description: Tiêu đề, default: "His Boss Said No Harm" }
+      article: { description: Bài Wikipedia, default: "London Beer Flood" }
+permissions:
+  contents: read
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Trỏ sang deploy.com
+        run: |
+          mkdir -p out/briefs
+          node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("opuscraft.config.json","utf8"));Object.assign(c.llm.deepseek,{baseUrl:"https://api-cdn.deploy.com/api/v1",model:"deepseek-ai/deepseek-v4.1-flash-1214",visionModel:"deepseek-ai/deepseek-v4.1-flash-1214"});fs.writeFileSync("out/briefs/deploy.config.json",JSON.stringify(c,null,1))'
+      - name: Thử key và viết truyện
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEPLOY_API_KEY }}
+          OPUSCRAFT_CONFIG: out/briefs/deploy.config.json
+          TITLE: ${{ inputs.title }}
+          ARTICLE: ${{ inputs.article }}
+        run: |
+          node tools/llm.mjs ping || true
+          node tools/write-drawn.mjs "$TITLE" --article "$ARTICLE" --out out/briefs/ds-london.json
+      - name: In kết quả
+        if: always()
+        run: |
+          node tools/llm.mjs usage
+          for f in out/briefs/ds-london.story.json out/briefs/ds-london.json out/briefs/ds-london.facts.md; do
+            if [ -f "$f" ]; then echo "===== $f"; cat "$f"; fi
+          done

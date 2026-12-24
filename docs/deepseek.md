@@ -69,6 +69,10 @@ thì dừng, vẽ thêm trước hoặc đổi đề tài.
 
 Chưa chạy với key DeepSeek thật.
 
+**Chạy thử qua deploy.com trên GitHub** (workflow `thu-viet-truyen`, chỉ chạy tay): chủ repo tự thêm secret
+`DEPLOY_API_KEY` (Settings → Secrets and variables → Actions), không dán key vào chat hay file. Workflow viết một truyện
+rồi in `story.json`, brief và facts trong log; repo công khai nên ai cũng đọc được log.
+
 ## Chọn model nào
 
 Mặc định mọi vai là **`deepseek-flash`**: đọc được ảnh, 1M token ngữ cảnh, và DeepSeek khuyên dùng cho việc mới.
