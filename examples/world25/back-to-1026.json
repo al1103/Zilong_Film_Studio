@@ -1,0 +1,139 @@
+{
+ "name": "back-to-1026",
+ "title": "She Bet Her Cow on a Boy From the Future",
+ "genre": "story",
+ "look": "world25",
+ "draft": "Kịch bản chữ, chưa có hình.",
+ "premise": "A healer answers with her only cow for a strange boy who talks nonsense.",
+ "shape": "trap",
+ "spine": {
+  "who": "a village healer with one cow and a sick girl",
+  "wants": "to keep her cow, because the milk goes into the medicine for her girl",
+  "against": "a boy whose words nobody understands",
+  "stakes": "if he does anything wrong, the village takes the cow and the milk",
+  "turn": "he warns them with the words water and sick, and with the rat in his hand it looks like poison",
+  "change": "the healer loses the cow, the medicine and the well",
+  "question": "Was she right to answer for a boy who talks nonsense?",
+  "answer": "the cow is gone, and it stands in the stream her girl now drinks from"
+ },
+ "hookCard": "MY ONLY COW",
+ "beats": [
+  {
+   "role": "hook",
+   "title": "The bet",
+   "narration": "I bet my cow on a boy who talks nonsense. If he does anything wrong, the village takes her. My sick girl's medicine needs her milk.",
+   "ask": "Why would she bet on him?",
+   "visualContext": {
+    "composition": "a woman in a headscarf holding a cow by a rope, the boy in orange beside them, a ring of neighbours staring",
+    "action": "she slaps the cow's side like a deal; the boy waves at everyone"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Somebody to stir",
+   "narration": "He came out of the trees in 1026, silent, holding a glowing stone. A quiet stranger is a thief, unless someone speaks for him. I needed someone to stir the medicine, so I spoke up.",
+   "link": {
+    "how": "so",
+    "why": "she bet on a boy who talks nonsense, and this is the reason"
+   },
+   "ask": "Can he do one simple job?",
+   "visualContext": {
+    "composition": "edge of the wood, the boy in orange with his phone glowing in his hand, two men with staffs; the healer with a dripping spoon, her cow behind her",
+    "action": "the men close in; she steps between, points at the cow, and hands him the spoon"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Boil",
+   "story": "proof",
+   "narration": "He looks in the pot and yells: boil! Boil? I check his neck. I check behind his ears. No boils. The pot's bubbling the whole time.",
+   "link": {
+    "how": "but",
+    "why": "she only needed someone to stir the medicine"
+   },
+   "ask": "What is he trying to say?",
+   "visualContext": {
+    "composition": "inside by the fire in the middle of the floor, the healer folding down the boy's ear, the pot steaming between them",
+    "action": "he points at the pot, she turns his head the other way and looks again"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "The rat",
+   "narration": "Then he pulls up the well bucket, and there's a dead rat inside. He lifts it by the tail.",
+   "link": {
+    "how": "but",
+    "why": "his yelling was harmless while he only had the pot to stir"
+   },
+   "ask": "What will they think he is doing?",
+   "visualContext": {
+    "composition": "the well on the green, the boy holding a small limp rat by the tail, the bucket at his feet, neighbours with pails coming round the corner",
+    "action": "he turns with the rat still in his hand; the first neighbour stops walking"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "Two words",
+   "narration": "Everyone comes for water. He won't let them drink. Finally he says two words we know. Water. Sick. They look at the rat. Somebody yells: poison!",
+   "link": {
+    "how": "so",
+    "why": "he is still holding the dead rat from the well bucket"
+   },
+   "ask": "Will they believe the healer?",
+   "visualContext": {
+    "composition": "close on the boy with one arm around the bucket, then the row of faces, the healer the only one not backing off",
+    "action": "he points at the water, then at his belly; eyes go to the rat; one arm shoots out to point at him"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "You would say that",
+   "story": "human",
+   "narration": "I say the rat was already there. They say I'd say anything to keep my cow. By noon she's gone, and he's locked in a barn.",
+   "link": {
+    "how": "so",
+    "why": "they saw the boy holding the rat over the bucket"
+   },
+   "ask": "What about her sick girl?",
+   "visualContext": {
+    "composition": "the healer in her yard with an empty rope post, the cow's back going down the lane, a barn door with a bar across it",
+    "action": "the rope slides out of her hand; the bar drops"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "The stream",
+   "narration": "No milk, no medicine. Nobody dares use the well, so we drink from the stream. From the barn, he's still yelling: boil! My girl fills her cup. Just above her, my cow's standing in the same stream. She lifts her tail.",
+   "link": {
+    "how": "so",
+    "why": "the cow is gone and everyone thinks the well is poisoned"
+   },
+   "visualContext": {
+    "composition": "the stream below the village, the girl about to dip her cup, the barn far behind",
+    "action": "the cup touches the water; the view moves upstream to the cow, knee deep; her tail goes up; stop before anyone drinks"
+   }
+  }
+ ],
+ "publish": {
+  "title": "She Bet Her Cow on a Boy From the Future",
+  "description": "Fiction: a what-if story. A boy with a phone lands in an English village in 1026, and the healer has to answer for him. The people, the bet and the rat are invented; the law about strangers, the need for someone to answer for you, the milk and bark remedy and the Old English words are from old texts. The remedy is shown as history, not medical advice. Sources: Attenborough, The Laws of the Earliest English Kings; Liebermann, Gesetze der Angelsachsen (II Cnut 20, 35); Cockayne, Leechdoms vol. II (Bald's Leechbook, book II, 65); Wiktionary (boil, water, sick); CDC, How to Make Water Safe in an Emergency.",
+  "thumbnails": [
+   "MY ONLY COW",
+   "BOIL! BOIL!",
+   "WHO DID IT?"
+  ]
+ },
+ "whatif": {
+  "knows": "that water can carry sickness and should be boiled",
+  "needs": "to stop people drinking from a well with a dead rat in it, in words they do not understand",
+  "backfires": "he pulls out the rat and warns them, and the only words that get through, water and sick, make him look like a poisoner",
+  "pays": "the healer loses her cow and the milk for her girl, he is locked in a barn, and everyone drinks from the stream",
+  "duel": "bản kia theo cậu áo cam, thua 1–2: luật im lặng của vỏ cây xuất hiện muộn, cảnh cuối khó hiểu"
+ },
+ "series": {
+  "kind": "curiosity",
+  "era": "medieval",
+  "subject": "England 1026",
+  "lang": "en"
+ }
+}
