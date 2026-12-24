@@ -20,7 +20,7 @@ Mọi dự án video đi qua đạo diễn và được chia cho agent. Không p
 | A5 | `studio-a5-storyboard` | brief, A3, A4 | `storyboard.md` + `see`, camera, sự kiện | `checkVisual`, `checkOpening`, `checkLook`, `checkCamera` |
 | A6 | `studio-a6-captions` | A5 | `captions.md` | `narration.*` trong config, `narrate-brief.mjs` (chỉ căn nhịp) |
 | A7 | `studio-a7-sound` | A5, A6 | `sound.md` | `comic.music`, `habit.sound`, ebur128, `qa-video` |
-| A8 | `studio-a8-render` | A3–A7 | video + `render.md` | `make-comic.sh`, `make-habit.sh`, `make-roblox.sh`, `frame-quality.py`, `qa-video` |
+| A8 | `studio-a8-render` | A3–A7 | video + `render.md` | `make-*.sh` của hồ sơ, `frame-quality.py`, `qa-video` |
 | A9 | `studio-a9-packaging` | A8 | `<tên>.kit.md`, 3 thumbnail, `.policy.md` | `kit.py`, `policy-check.mjs` |
 | A10 | `studio-a10-qc` | A8, A9, A0 | `qc.md` | đọc `video-reviewer` + `video-approver`, so số với facts |
 
@@ -68,13 +68,9 @@ Checklist chung của mỗi cổng ở `gates` trong `shotcraft/studio-profiles.
 - **Không ai sửa bài của người khác.** Đạo diễn, `video-reviewer`, `video-approver` và A10 chỉ viết báo cáo; agent
   chịu lỗi sửa file của chính nó. Vòng sửa 3 lần của `video-approver` cũng theo luật này: người duyệt ghi lỗi,
   agent sở hữu sửa, rồi chấm lại.
-- **Quá 3 vòng ở một agent** (`studio.maxFixRounds`) thì đạo diễn tự quyết (chủ repo 18/12: "tự suy nghĩ cái nào
-  hơn thay vì hỏi tôi"; `studio.afterMaxRounds: "director"`): sổ ghi "Đạo diễn tự quyết", đạo diễn chọn cách sửa tốt
-  nhất (đổi hướng, đổi phương án, bỏ chi tiết gây lỗi), ghi bằng `node tools/studio.mjs decide <thư mục> "..."` rồi
-  chạy lại agent đó. Không hạ ngưỡng chấm để qua. Đặt `afterMaxRounds: "owner"` thì quay về hỏi chủ repo.
-- **Tự dựng không chờ** (chủ repo 18/12: "tự duyệt chọn phương án tốt nhất trong đống và render không cần sự can
-  thiệp của tôi"): khi `video-approver` DUYỆT, A8 dựng bản đầy đủ ngay (kể cả 3D lâu), A10 kiểm, rồi đạo diễn push và
-  merge khi CI qua.
+- **Quá 3 vòng ở một agent** (`studio.maxFixRounds`) thì đạo diễn tự chọn cách sửa tốt nhất (đổi hướng, đổi phương án, bỏ chi tiết
+  gây lỗi), ghi bằng `node tools/studio.mjs decide <thư mục> "..."` rồi chạy lại agent đó, không hạ ngưỡng. `video-approver` DUYỆT
+  thì A8 dựng bản đầy đủ ngay. Lời chủ repo: [rules/lam-viec.md](rules/lam-viec.md), "Tự quyết".
 
 ## Ai sở hữu trường nào trong brief
 
@@ -94,11 +90,11 @@ A6 không sửa brief (lời là của A2); nó soát `.srt` khớp nhịp. A8 k
 ## Hồ sơ thể loại
 
 Một dự án nạp đúng một hồ sơ; không trộn luật của thể loại này vào thể loại khác. Bản prompt có 6 thể loại; repo
-khớp chúng vào khuôn dựng có sẵn và thêm hai thể loại riêng của repo.
+khớp chúng vào khuôn dựng có sẵn và thêm các thể loại riêng của repo.
 
 | Hồ sơ | Prompt | `genre` brief | Chiều mặc định / cho phép | Khuôn dựng | A0 |
 |---|---|---|---|---|---|
-| `history` | 4.2 Short bản đồ | history | 2D / 2D, 3D | `make-comic.sh` (look page) | bắt buộc |
+| `history` | 4.2 Short bản đồ | history | 2D / 2D, 3D | `make-comic.sh` (tự sang `make-collage.sh`, look cắt giấy) | bắt buộc |
 | `story` | 4.1 truyện có cơ chế | story | 2D / 2D, 3D | `make-comic.sh` | khi có sự thật thật |
 | `explainer` | 4.3 cơ chế ẩn | explainer | 2D / 2D, 3D | `make-comic.sh` (kinetic) | bắt buộc |
 | `longform` | 4.4 phim tài liệu dài | longform | 2D / 2D | `make-comic.sh` | bắt buộc |
@@ -107,6 +103,7 @@ khớp chúng vào khuôn dựng có sẵn và thêm hai thể loại riêng c�
 | `roblox` | 4.5 trailer game | story + `look: roblox` | 3D / 3D | `make-roblox.sh` | khi có sự thật thật |
 | `town` | riêng repo ("Ở thị trấn này...") | story + `format: town` | 3D / 3D | `make-blocky.sh` | khi có sự thật thật |
 | `counter` | riêng repo (truyện có bộ đếm) | story + `format: counter` | 3D / 3D | `make-blocky.sh` | khi có sự thật thật |
+| `blink` | 4.1 (kênh Blink) | story (`--profile blink`) | 3D / 3D | `make-blink.sh` | khi có sự thật thật |
 | `product-ad` | 4.6 quảng cáo | chưa có | 2D / 2D, 3D | chưa có | khi có sự thật thật |
 
 Chi tiết từng hồ sơ (khung, độ dài, nhịp, giọng, cấu trúc, đóng gói) ở `shotcraft/studio-profiles.json`; số đo
@@ -137,7 +134,7 @@ và bối cảnh, nên đạo diễn chỉ đổi khi chiều cũ không thể �
 | giọng nam tài liệu tiếng Anh cho Short bản đồ | `.srt` tiếng Anh, chủ repo thu | như trên |
 | thumbnail clickbait | thumbnail đúng phim, chữ không lặp tiêu đề | `docs/youtube-policy.md` |
 | nhạc có giấy phép cho trailer game | nhạc và tiếng động tự làm bằng code | `docs/rules/youtube.md` |
-| A3 vẽ nhân vật | tờ có sẵn hoặc vẽ bằng code (flat, walker, khối R6) cho bản giao; prompt để sẵn trong thư mục dự án | chủ repo 18/12: dựng không chờ chủ repo |
+| A3 vẽ nhân vật | tờ có sẵn hoặc vẽ bằng code (flat, walker, khối R6) cho bản giao; prompt để sẵn trong thư mục dự án; chỉ khuôn cắt giấy dừng chờ ảnh | chủ repo 18/12: dựng không chờ chủ repo; 23/12: cắt giấy |
 | A8 giấu 5 chữ vàng, A9 trò chơi chữ | chỉ cho hồ sơ truyện trẻ em khi brief muốn | không phải luật chung của kênh |
 | A1 tải video mẫu | hồ sơ đã đo thì dùng số đã lưu; video mới chỉ từ file chủ repo đưa | không tải lại, tôn trọng quyền |
 | ~3 s mỗi đổi hình | theo hồ sơ: habit ~0,85 s, challenge 1–2 s, lịch sử 2–4 s | đo từ video mẫu của từng thể loại |

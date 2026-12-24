@@ -17,7 +17,7 @@ Khuôn thứ hai dùng chung bộ dựng: [counter-stories.md](counter-stories.m
 
 ```bash
 bash make-blocky.sh examples/town/ghe-cua-ba.json          # dừng ở ảnh duyệt
-LOOK_APPROVED=1 bash make-blocky.sh examples/town/ghe-cua-ba.json
+bash make-blocky.sh examples/town/ghe-cua-ba.json   # chạy lại sau khi có approval.md DUYỆT: dựng đủ
 ```
 
 1. `node tools/town/episode.mjs brief.json --write tl.json --beats beats.md`: kiểm và căn giờ.
@@ -144,6 +144,13 @@ Trước đó nhân vật, tường, cửa đều là khối một màu. Look �
   12,7 → 14,3 (+13%). Town ở 540×960: khoảng 14,9.
   GitHub vẫn giữ 540×960: tập 88 s (2.655 khung) ước tính 2,7 giờ ở 540×960 và 3,2 giờ ở 720×1280 nếu 4 nhân chạy trọn vẹn và
   nhanh bằng máy đã đo; máy GitHub chưa đo nên chưa đủ chắc để tăng dưới hạn 340 phút.
+
+### Tốc độ (24/12, chủ repo "tối ưu quy trình tại làm lâu thế")
+
+Xem trước chạy `blocky.jobs` tiến trình, chỉ cảnh đổi mới dựng lại, `compose.py` chạy nhiều luồng (`COMPOSE_JOBS`). Đo trên máy
+cloud 4 nhân, tập 79 s: xem trước 36 cảnh 463 s xuống 261 s, sửa một cảnh 463 s xuống 25 s, ghép 240 khung 88 s xuống 48 s.
+Dựng đầy đủ không nhanh hơn: 4 tiến trình (7,8 s/khung) đã là tốt nhất (1 tiến trình 13,8, 2 là 10,5). Giảm `blocky.samples`
+8 xuống 4 còn 5,9 s/khung: chưa đổi, chờ chủ repo.
 
 ## Dựng trên GitHub (18/12, tự quyết)
 

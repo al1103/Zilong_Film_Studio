@@ -1,22 +1,23 @@
 # Opuscraft – tiêu chí chấm video output (mục tiêu: mỗi mục ≥ 8/10)
 
-Chấm trên file .mp4 cuối cùng, xem trên điện thoại (9:16, 1080×1920) hoặc 16:9 (1280×720).
+Chấm trên file giao (bản không lời, không nhạc), xem trên điện thoại (9:16, 1080×1920) hoặc 16:9 (1920×1080). Ngưỡng từng thể
+loại nằm ở `shotcraft/retention-rules.json` và `opuscraft.config.json` → `qa`; bảng này nói ý nghĩa.
 
-| # | Tiêu chí | 8/10 nghĩa là | Cách đo tự động |
-|---|---|---|---|
-| 1 | Âm thanh & lời dẫn | Có giọng đọc theo `narration` + nhạc nền nhỏ, khớp hình; loudness −14 LUFS (±1) | ffprobe có audio stream; ffmpeg `ebur128` |
-| 2 | Chữ dễ đọc | Tiêu đề ≥ 6% chiều rộng, phụ đề ≥ 4.5%; tương phản ≥ 4.5:1; không bị hình đè | đo font trong code + kiểm tra khung hình |
-| 3 | Sáng & rõ | Độ sáng TB (Y) 35–90/255; không đoạn đen > 0.5s ngoài fade; không vật thể bị cắt mép vô lý | `signalstats`, `blackdetect` |
-| 4 | Bố cục 9:16 | Dùng ≥ 70% khung; chữ nằm trong vùng an toàn (tránh 8% trên, 20% dưới, 12% phải) | đo vị trí chữ trong code |
-| 5 | Nhịp & chuyển động | Hook trong 2s đầu; không khung đứng yên > 1.5s; mỗi beat có chuyển động | `freezedetect` |
-| 6 | Nội dung khớp chủ đề | Hình minh hoạ đúng nội dung từng beat, có thông tin ngoài tiêu đề | review người + kiểm tra research/beat |
-| 5b | Giữ chân (docs/retention-rules.md) | Giọng bắt đầu trong 1s, 3s đầu không đứng hình; brief có hook ≤10 từ, twist ở 60–75%, câu hỏi kết; 180–200 từ/phút | `silencedetect`, `freezedetect`, `--script` |
-| 5c | Mạch truyện (`arc`, challenge và habit) | Nhân vật vật lộn ≥2 lần, có một lúc suýt bỏ từ 35% trở đi; một biến chuyển rõ (cảnh mechanism/reward đầu tiên sau lúc khó cuối) ở 55–78%; câu cuối lặp một từ của hook; mỗi chuỗi cảnh bên trong cơ thể đi ngay sau một cảnh walker, tối đa 3 cảnh liền | `checkArc` trên brief (`--script`); thiếu một ý là dưới 8 |
-| 5e | Mạch lạc (`coherence`, mọi thể loại, chủ repo 23/12) | Một câu chuyện: có `spine`, mỗi nhịp nối với nhịp trước bằng "vì thế" hoặc "nhưng", câu hỏi của hook được trả lời ở cuối | `tools/brief-gate.mjs` trước khi dựng; `qa-video` trên mp4; brief cũ không chấm |
-| 5d | Hình đúng mô tả (`look`, habit) | Mỗi shot có `see`; đầu gây tò mò; cắt lớp 3D có nhãn và so sánh ngày 1/100; cơ thể ngày 100 hiện ra với thay đổi có nguồn; 100 ngày dùng 3D; khung xem trước khớp mô tả (agent ≥8, hoặc `video-approver` DUYỆT, hoặc chủ repo duyệt) | `checkLook` + `tools/review-look.mjs` trước render |
-| 7 | Render ổn định | `make:brief` chạy hết không lỗi trên máy sạch; test pass; có smoke test render | CI + test |
+| Mục (`qa-video`) | 8/10 nghĩa là | Ai đo |
+|---|---|---|
+| âm thanh (`audio`) | chỉ ambience, foley, hard SFX, không giọng, không nhạc; −14 LUFS ±1; có tiếng từ 0 s, không lặng chết | `ebur128`; loại tiếng thì A7 và A10 nghe |
+| sáng (`brightness`) | độ sáng trung bình trong dải của style (`qa.brightness`); không đoạn đen > 0,5 s | `signalstats`, `blackdetect` |
+| nhịp (`pacing`) | không khung đứng yên ≥ 1,5 s; mỗi nhịp có chuyển động | `freezedetect` |
+| mở đầu (`hook`, `opening`) | 3 s đầu không đứng hình; khung 0 sáng, đầy hình, chữ to; `.srt` từ 0 s | đo khung 0; 0,25; 1 s |
+| truyện (`story`, `speech`, `length`) | đúng luật thể loại: hook ≤ 10 từ không lộ kết quả, twist đúng khoảng, độ dài, từ/phút theo lời trong brief | `checkBriefRetention` (`--script`) |
+| mạch lạc (`coherence`) | một câu chuyện: có `spine`, nhịp nối bằng "vì thế" hoặc "nhưng", câu hỏi của hook được trả lời | `brief-gate` và `qa-video`; brief cũ không chấm |
+| mạch vật lộn (`arc`: challenge, habit) | vật lộn ≥ 2 lần, lúc khó cuối từ 35%, chuyển biến ở 50–88%, cảnh bên trong đi sau cảnh nhân vật, tối đa 3 cảnh liền (khuôn `inside-out`: 5) | `checkArc` |
+| hình đúng mô tả (`look`: habit) | mỗi shot có `see`; cận cảnh 3D có nhãn; ngày 100 cho thấy thay đổi có nguồn; khung xem trước khớp mô tả | `checkLook`, `review-look`, hoặc `video-approver` |
+| bố cục và chữ (`layout`, `visual`) | chữ và nhân vật đọc được ở cỡ feed, tương phản ≥ 4,5:1, không bị hình đè; tránh 20% dưới và cột nút phải; một điểm nhìn mỗi khung | báo cáo `layout` trong timeline |
+| bộ giao (`kit`) | `.srt`, kit, 3 thumbnail | `qa-video --kit`, `giao-check` |
+| hình khớp nội dung, đẹp, đúng sự thật | hình minh hoạ đúng điều đang nói; không lỗi render; số có nguồn | `video-reviewer`, A10: máy không đo được |
 
-Chạy `node tools/qa-video.mjs out/<video>.mp4` (thêm `--script <brief.json>`) để đo các mục 1, 3, 5, 5b tự động; lệnh trả về lỗi khi một mục dưới 8.
+Chạy `node tools/qa-video.mjs out/<video>.mp4` (thêm `--script <brief.json>`) để đo tự động; lệnh trả về lỗi khi một mục dưới 8.
 
 ## Kiểm file đã dựng (bắt buộc trước khi giao, chủ repo 23/12)
 

@@ -124,7 +124,7 @@ export function checkBriefRetention(script, allRules = loadRetentionRules()) {
 // The "challenge" genre (docs/challenge.md, from the 100-day Shorts analysis): the
 // hook promises a small daily action and a number of days, the beats count the days
 // up ("day" on each beat) through 2-4 milestones to the last day, one beat shows the
-// running total, and the ending loops back to day one.
+// running total, and the count stays on the last day (owner 23/12: no loop ending).
 export function checkChallenge(script, challenge = {}) {
   const beats = script?.beats || [];
   const issues = [];
@@ -152,7 +152,7 @@ export function checkChallenge(script, challenge = {}) {
   let last = 0;
   for (const { i, day } of dayed) {
     if (day < last) {
-      issues.push(`Beat ${i + 1} goes back to day ${day} after day ${last}: the counter only moves forward (the loop back to day 1 is the ending's last line).`);
+      issues.push(`Beat ${i + 1} goes back to day ${day} after day ${last}: the counter only moves forward and stays on the last day.`);
       break;
     }
     last = day;

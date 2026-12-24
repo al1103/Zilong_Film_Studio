@@ -5,7 +5,8 @@
 #   1. check the chapter (tools/blink/episode.mjs): timing, blinks, counter insert + scale shot, letters, beats.md
 #   2. faces, one preview frame per shot, HUD + captions on top, labelled look sheet (sheet.jpg); probes:
 #      the gold letter must read on screen >= 1.5 s (letters.json, else exit 1), close actors (overlap.json)
-#      -> stops here until the look is approved (video-reviewer + video-approver, or LOOK_APPROVED=1)
+#      -> stops here until the look is approved: video-reviewer, then video-approver writes <out>/approval.md
+#         (DUYỆT + hash of the current preview, tools/approval-check.mjs), or the owner sets LOOK_APPROVED=1
 #   3. full render "on twos" in BLINK_JOBS parallel Blender processes
 #   4. sound in code: ambience + foley + hard SFX, no music, no voice (owner 18/12: the owner dubs the voice
 #      from the .srt), stems/ beside it; -14 LUFS +-0.5, true peak <= -1 dBTP (tools/blink/loudness.py, checked
@@ -41,8 +42,13 @@ if ! python3 tools/blink/probe.py "$WORK" --min "$(node -e 'console.log((JSON.pa
 fi
 # Picture gate (owner 23/12: "chất lượng phải tốt")
 node tools/brief-gate.mjs "$BRIEF" --frames "$WORK/prev"
-if [ "${LOOK_APPROVED:-0}" != 1 ]; then
-  echo "[make-blink] look sheet $OUT/sheet.jpg + $OUT/beats.md: video-reviewer + video-approver, then LOOK_APPROVED=1"
+rm -rf "$OUT/preview" && mkdir -p "$OUT/preview" && cp "$WORK"/prevc/shot-*.png "$OUT/sheet.jpg" "$OUT/preview/"
+APPROVED=${LOOK_APPROVED:-0}
+if [ "$APPROVED" != 1 ] && [ -f "$OUT/approval.md" ] && node tools/approval-check.mjs "$OUT/approval.md" "$OUT/preview"; then
+  APPROVED=1
+fi
+if [ "$APPROVED" != 1 ]; then
+  echo "[make-blink] chạy video-reviewer rồi video-approver trên $OUT/preview + $OUT/beats.md (ghi $OUT/approval.md), rồi chạy lại"
   exit 0
 fi
 

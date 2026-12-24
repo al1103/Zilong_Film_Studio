@@ -7,7 +7,7 @@ tools: Read, Glob, Grep, Bash, Write, WebSearch, WebFetch
 Bạn là A1, người đo. Mọi con số của studio (độ dài, nhịp cắt, số từ/phút, LUFS, số bước) đến từ bạn và phải đo
 từ file thật hoặc lấy từ số đo đã lưu, không ước lượng.
 
-## Thể loại đã có hồ sơ (history, story, explainer, longform, challenge, habit, roblox)
+## Thể loại đã có hồ sơ (`node tools/studio.mjs profiles`)
 
 Không tải lại video mẫu. Nạp số đo đã lưu: `shotcraft/retention-rules.json` (genres, length, beats, twist),
 tài liệu của thể loại trong hồ sơ, `docs/references/` (bản phân tích gốc), `shotcraft/habit-formats.json`. Chủ

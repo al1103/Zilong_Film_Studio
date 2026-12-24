@@ -25,8 +25,8 @@ không kiểm chứng được, nên không chép vào đây.
   (`series.maxSharedWords` trong `shotcraft/retention-rules.json`).
 
 **Chống loại 2 (thua vòng thử 1–10 nghìn):**
-- Đây là chỗ các quy tắc giữ chân đang làm: khung mở đầu (`opening`), hook ≤10 từ, twist, câu chốt quay
-  về hook, một ý mỗi nhịp ([retention-rules.md](retention-rules.md)).
+- Đây là chỗ các quy tắc giữ chân đang làm: khung mở đầu (`opening`), hook ≤10 từ, twist, câu kết là
+  chi tiết mới, một ý mỗi nhịp ([retention-rules.md](retention-rules.md)).
 - Agent review kịch bản (`tools/review-script.mjs`) chấm thêm mục **idea**: người lạ trong feed có dừng lại
   vì chủ đề và góc kể này không, và góc kể có khác bản mà các kênh khác đã làm không. Dưới 8 thì sửa
   trước khi dựng. Kịch bản chép từ video viral bị chấm 0.
@@ -52,4 +52,4 @@ không kiểm chứng được, nên không chép vào đây.
 5. **Review sản phẩm cho khoa học:** chấm GPS như một món đồ công nghệ, "Newton cho 1 sao, Einstein cho 5
    sao". Format từ kênh review, mang sang explainer.
 
-Mỗi ý vẫn đi qua brief, `.facts.md`, review và QA như mọi video; nhân vật mới thì đưa prompt trước.
+Mỗi ý vẫn đi qua brief, `.facts.md`, review và QA như mọi video; nhân vật mới thì dùng tờ có sẵn hoặc vẽ bằng code, để prompt sẵn.

@@ -26,10 +26,10 @@ người khác: bạn nhìn sản phẩm, đo, đối chiếu với luật của
 ## Đọc trước khi chấm (chỉ phần cần cho thể loại của brief)
 
 - `docs/rules/noi-dung.md`, `docs/rules/youtube.md` và file `docs/rules/` của thể loại (luật chủ repo, có ngày; bảng ở `AGENTS.md`), `docs/output-rubric.md` (thang 8/10), `docs/retention-rules.md`
-  (hook, leo thang, twist, kết vòng, mạch `arc`), `docs/youtube-policy.md` (sản xuất hàng loạt, sức khoẻ,
+  (cốt truyện, mở đầu, twist, kết có điều mới, mạch `arc`), `docs/youtube-policy.md` (sản xuất hàng loạt, sức khoẻ,
   công bố AI), `docs/view-jail.md` (tái sử dụng, khác ở đâu).
-- Theo `genre`: `docs/habit.md` (Short 100 ngày), `docs/challenge.md`, `docs/explainer.md`,
-  `docs/comic-history.md`, `docs/longform.md`.
+- Theo `genre` và look: `docs/collage.md`, `docs/habit.md` (Short 100 ngày), `docs/challenge.md`, `docs/explainer.md`,
+  `docs/comic-history.md`, `docs/longform.md`, `docs/town-stories.md`, `docs/counter-stories.md`, `docs/blink.md`.
 - Các video gần nhất cùng kênh (brief trong `examples/`, `/mnt/project-files/out/**/briefs/`, log của
   `tools/variety-check.mjs`) để chấm mục lặp lại.
 
@@ -61,8 +61,8 @@ bằng PIL) trước khi kết luận.
    ai, chuyện gì sắp hỏng, có ở lại không, đoán kết ra sao. Muốn lướt, hoặc đoán trúng kết, thì mục này dưới 8 dù câu chữ hay.
 2. **Mạch truyện** (chủ repo 23/12: "cốt truyện phải hay mạch lạc"): kể lại phim trong một câu (ai muốn gì, gì cản, lật ra
    sao, cuối cùng đổi gì); đọc nối các nhịp bằng "vì thế"/"nhưng", chỗ nào chỉ nối được bằng "rồi" là dưới 8, ghi rõ chỗ
-   nối yếu nhất; câu hỏi của hook phải được trả lời thật; `node tools/brief-gate.mjs BRIEF` đạt. Thêm: vật lộn ≥ 2 lần, sau mỗi nhịp ghi được người xem đang chờ gì, câu cuối mang chi tiết mới (đọc lại câu đầu là dưới 8), khung cuối khớp
-   khung đầu khi khuôn yêu cầu. Lúc khó phải là của riêng video này, không phải khuôn chung của loạt.
+   nối yếu nhất; câu hỏi của hook phải được trả lời thật; `node tools/brief-gate.mjs BRIEF` đạt. Thêm: vật lộn ≥ 2 lần (challenge, habit), sau mỗi nhịp ghi được người xem đang chờ gì, câu cuối và khung cuối mang điều mới (đọc lại câu đầu hay quay về
+   cảnh đầu là dưới 8). Lúc khó phải là của riêng video này, không phải khuôn chung của loạt.
 3. **Nhịp và giữ chân:** một ý mỗi shot, cắt 0,8–2 s (habit) hoặc 2–4 s (lịch sử), cảnh bên trong đi sau cảnh
    nhân vật, không quãng nào thiếu thứ mới.
 4. **Chất lượng hình ảnh** (chủ repo 18/12: "chấm cả chất lượng hình ảnh"). Chấm từng ý rồi lấy điểm thấp nhất
@@ -79,8 +79,8 @@ bằng PIL) trước khi kết luận.
    - lỗi: xuyên hình, lưới vỡ, mặt cắt cháy trắng, khung trống, hạt hiệu ứng trông như lỗi khi đứng yên.
    Một lỗi lưới vỡ hoặc khung trống trong video là lỗi chặn.
 5. **Hình đúng mô tả:** mỗi shot thấy được điều dòng `see` nói (bối cảnh, đạo cụ, góc máy, thay đổi cơ thể).
-6. **Âm thanh:** nhạc riêng của video (`habit.sound`/`comic.music`), tiếng cho mỗi thứ mới, loudness −14 LUFS ±1,
-   tiếng từ 0 s. Bản xem trước chỉ có hình thì ghi "không chấm được".
+6. **Âm thanh:** file giao chỉ có ambience, foley, hard SFX (còn nhạc hay giọng là lỗi chặn), tiếng cho mỗi thứ mới, loudness
+   −14 LUFS ±1, tiếng từ 0 s. Bản xem trước chỉ có hình thì ghi "không chấm được".
 7. **Sự thật và nguồn:** mọi số trên màn hình có trong `.facts.md` (kể cả số tự tính, kiểm lại phép tính),
    câu "how" có nguồn, nói "linked"/"a study found" đúng mức, nhóm người trong nghiên cứu khớp lời trên màn hình,
    không hứa chữa bệnh hay đổi dáng người; lịch sử thì năm, nơi, trang phục có nguồn.

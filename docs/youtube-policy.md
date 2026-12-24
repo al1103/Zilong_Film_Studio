@@ -43,11 +43,11 @@ trên nhiều video, mỗi video đọc một kịch bản AI.**
 **Cách làm:**
 - Mỗi video một ý riêng: khác thói quen chưa đủ, phải khác góc kể, khác cảnh mở, khác twist, khác câu chốt.
   `.facts.md` giữ dòng "Khác ở đâu" (docs/view-jail.md).
-- Đổi mạch 100 ngày: không phải video nào cũng "suýt bỏ ngày 40"; thay chỗ khó (trời mưa, chấn thương nhẹ,
+- Mạch 100 ngày: lúc khó là của riêng thói quen đó, không "suýt bỏ ngày 40" chung chung; thay chỗ khó (trời mưa, chấn thương nhẹ,
   bận việc, ngày nghỉ), thay kết (bất ngờ ở chỗ khác ngoài tim).
 - Xen kẽ `comic.music` giữa các video lịch sử; không để ba video liền nhau cùng một bản.
 - Giọng là của chủ repo (thu theo `.srt`): đây là "góc nhìn riêng" mà YPP cần. **Không đăng bản giọng máy**
-  (`-narrated-reference.mp4`).
+  (file `.mp4` không có đuôi `-no-voice` của `make-comic.sh`).
 - Nhịp dựng: 1 video/ngày (chủ repo 23/12), xen kẽ lịch sử và 100 ngày. Nên chia theo kênh (100 ngày một kênh,
   lịch sử một kênh) và ưu tiên chất lượng hơn số lượng.
 
@@ -170,7 +170,7 @@ quảng cáo thường.
 ## 8. Việc chủ repo tự làm trên YouTube
 
 - Khi tải lên: mục **AI use** chọn theo dòng đầu của `## YouTube upload` trong `.kit.md` (hiện tại: No);
-  **Made for kids: No**; **Paid promotion: No**.
+  **Made for kids: No** (trừ truyện `town`, `counter`, Blink viết cho trẻ em: chủ kênh tự chọn theo kit); **Paid promotion: No**.
 - Dán mô tả nguyên văn từ kit (giữ "not medical advice" và nguồn).
 - Thu giọng của mình lên bản không lời; không đăng bản giọng máy.
 - Nếu nhận cảnh cáo: làm khoá đào tạo chính sách để cảnh cáo hết sau 90 ngày.

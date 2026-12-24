@@ -5,8 +5,7 @@ A9, A10 và người chấm đọc; mọi video phải qua. Lời chủ repo gi�
 Chi tiết và checklist: [docs/youtube-policy.md](../youtube-policy.md). `node tools/policy-check.mjs <video.mp4>`
 chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, dừng khi FAIL). Những điều phải giữ:
 
-- **Không sản xuất hàng loạt:** mỗi video một ý, góc kể, cảnh mở, twist riêng; không lặp mạch "suýt bỏ ngày 40"
-  ở mọi video 100 ngày; nhạc khác nhau giữa các video (`habit.music` tự chọn theo tên brief, xen kẽ `comic.music`).
+- **Không sản xuất hàng loạt:** mỗi video một ý, góc kể, cảnh mở, twist riêng; nhạc khác nhau giữa các video.
 - **Cổng "làm bằng khuôn" (chủ repo 23/12: "cải thiện để khong bị dính"):** `brief-gate.mjs` chạy `tools/sameness.mjs` (câu
   trùng video cũ) và đòi "Sources:" trong mô tả; `variety-check.mjs` so thứ tự cảnh. Trượt thì viết lại, không đổi vài chữ
   cho qua, không thêm vào danh sách brief cũ.
@@ -18,4 +17,4 @@ chấm kit (make-habit.sh, make-comic.sh tự chạy, ghi `<tên>.policy.md`, d�
   mô tả có "not medical advice", cận cảnh cơ thể không máu me.
 - **Lịch sử:** năm và nơi nằm trên màn hình; không cảnh máu, xác, tra tấn; thumbnail không chữ bạo lực.
 - **Tiêu đề/thumbnail đúng với phim**, không clickbait; nhạc và tiếng động tự làm bằng code, không nhạc thương mại.
-- Không đăng bản giọng máy (`-narrated-reference.mp4`); chủ repo tự chọn AI use, Made for kids: No khi tải lên.
+- Không đăng bản giọng máy. Khi tải lên, chủ repo chọn AI use theo kit; Made for kids: No, trừ `town`, `counter`, Blink (chủ kênh tự chọn, COPPA).

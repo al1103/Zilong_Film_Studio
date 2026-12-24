@@ -63,7 +63,7 @@ preview-sha256: <kết quả của: node tools/approval-check.mjs --hash PREVIEW
 ## Chỗ không đồng ý với video-reviewer
 ```
 
-Dòng `Kết luận:` và `preview-sha256:` phải đúng dạng trên: `make-habit.sh` đọc chúng qua
+Dòng `Kết luận:` và `preview-sha256:` phải đúng dạng trên: `make-habit.sh`, `make-blocky.sh`, `make-blink.sh` đọc chúng qua
 `tools/approval-check.mjs` và chỉ coi DUYỆT là duyệt khi mã băm khớp đúng các khung hiện tại. Dựng lại bản xem
 trước là phải duyệt lại.
 

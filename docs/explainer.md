@@ -1,8 +1,7 @@
 # Thể loại `explainer`: vật cầm tay + chuỗi câu hỏi mở rộng
 
-Thể loại thứ tư, cho video khoa học và cơ chế ẩn (công nghệ, đồ vật hằng ngày, "vì sao nó chạy
-được"). Brief ghi `"genre": "explainer"`; các mặc định khác của repo không đổi (`history` vẫn là
-mặc định, look `paper`, nhạc `march`). Hợp với look `kinetic` và nhạc `pulse`.
+Cho video khoa học và cơ chế ẩn (công nghệ, đồ vật hằng ngày, "vì sao nó chạy
+được"). Brief ghi `"genre": "explainer"`. Hợp với look `kinetic` và nhạc `pulse`.
 
 Nguồn nền: bản phân tích cấu trúc video "I Ate Lab-Grown Chicken" (mục 10 và 11) trong
 `/mnt/project-files/opuscraft/references/mrbeast-lab-grown-chicken-phan-tich-chi-tiet.md`. Chỉ học
@@ -28,7 +27,7 @@ Số liệu máy đọc nằm trong `genres.explainer` của `shotcraft/retentio
    quả cạnh nhau trong một khung (`test: true`, event `versus`) để người xem tự đoán trước khi lộ.
    Phép thử đứng trước hoặc tại twist.
 6. **Trả thưởng bằng kết quả kiểm chứng được**, không bằng lời khẳng định, rồi câu chốt ngắn
-   quay về vật cầm tay ở đầu (Shorts loop về hook).
+   quay về vật cầm tay ở đầu, nhìn nó khác đi, không lặp lại câu hook.
 
 ## Hình ảnh và lời
 
@@ -48,7 +47,7 @@ Số liệu máy đọc nằm trong `genres.explainer` của `shotcraft/retentio
 - **Bản đồ lịch sử/địa lý (10.4):** "vật cầm tay" là một khối quân, con dấu đóng xuống bản đồ,
   cánh cổng, đường biên phát sáng; đổi chương bằng thu nhỏ bản đồ + tên địa điểm lớn; so sánh hai
   đạo quân hai màu cạnh nhau kèm số lớn; thước tỉ lệ bằng thành phố quen trước số km; zoom vào điểm
-  xung đột ở giữa, thu ra toàn cảnh ở kết để loop. Các luật này đã khớp tầng hình ảnh của
+  xung đột ở giữa, thu ra toàn cảnh ở kết. Các luật này đã khớp tầng hình ảnh của
   `history`; brief lịch sử không cần đổi genre.
 - **Cơ chế ẩn/công nghệ (10.5):** dùng nguyên thể loại này: ba lớp cơ chế đánh số, mỗi lớp một
   ẩn dụ vật thể, lớp cuối đảo ngược hiểu lầm; phép thử đặt hai kết quả cạnh nhau.
@@ -89,7 +88,7 @@ xong có dấu tick; bước sau xám. Layout check trong `timeline.json` kiểm
 - Trả lời xong có mở câu hỏi lớn hơn, trừ đoạn kết?
 - So sánh nằm trong một khung? Tỉ lệ bằng vật quen trước con số?
 - Chữ trên hình chỉ neo tên/số? Phụ đề cháy còn?
-- Kết đối xứng với mở đầu, câu cuối loop về vật/hook?
+- Kết quay về vật cầm tay với một điều mới, không đọc lại câu đầu?
 
 Video đầu: `examples/comic-history/gps-einstein.json` ("Your Phone's GPS Only Works Because of
 Einstein", sự thật đã kiểm trong `gps-einstein.facts.md`).

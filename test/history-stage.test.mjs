@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { checkStage, loadRetentionRules } from '../tools/retention-rules.mjs';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const load = (name) => JSON.parse(fs.readFileSync(path.join(root, 'examples/comic-history', `${name}.json`), 'utf8'));
 const say = (n) => Array.from({ length: n }, (_, k) => `word${k}`).join(' ');
 

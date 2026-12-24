@@ -25,7 +25,7 @@ test('mỗi agent A0–A10 và đạo diễn có file agent, và gọi đúng t�
   const names = ['studio-director', ...ORDER.map((a) => studio.agents[a].name)];
   for (const n of names) {
     const file = path.join(root, '.claude/agents', `${n}.md`);
-    const text = fs.readFileSync(file, 'utf8');
+    const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
     assert.match(text, new RegExp(`^---\\nname: ${n}\\n`), n);
     assert.match(text, /\ndescription: .+\n/, n);
   }

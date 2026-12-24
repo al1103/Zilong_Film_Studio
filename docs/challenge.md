@@ -2,7 +2,7 @@
 
 Chủ repo, 17/12: "học thêm 1 nghách làm video chủ đề 100 ngày", kèm bản phân tích kênh 100 ngày
 (lưu ở `/mnt/project-files/opuscraft/references/ironpep1-100-ngay-phan-tich.md`, không đưa vào repo).
-Đây là **tùy chọn**: brief phải ghi `"genre": "challenge"`. Thể loại khác và mặc định không đổi.
+Brief phải ghi `"genre": "challenge"`.
 
 ## Vì sao định dạng này giữ người xem
 
@@ -13,7 +13,7 @@ view cao gấp khoảng 5 lần video cùng kênh không có con số thử thá
 2. **Bộ đếm luôn trên màn hình** (DAY x/N và tổng đang cộng dồn): mắt luôn có một con số đang chạy.
 3. **Mốc ngày** (14/21/30 hoặc 30/60/100) như cột mốc trò chơi: cùng một cảnh, trạng thái mới.
 4. **Tổng lớn cuối cùng** (một triệu bước, 1.500 lần) là phần thưởng của việc xem hết.
-5. **Kết quay vòng** về ngày 1, nên video tự lặp.
+5. **Một phép thử nhỏ lặp lại** ở các mốc: người xem chờ xem ngày cuối có làm được không.
 
 ## Quy tắc (shotcraft/retention-rules.json, `genres.challenge`)
 
@@ -28,8 +28,8 @@ view cao gấp khoảng 5 lần video cùng kênh không có con số thử thá
 | `tone` (mỗi beat) | `pain` (khó ở đâu), `mechanism` (vì sao có tác dụng, hoặc có thật không), `reward` (phần thưởng). Phụ đề beat đó đổi màu: đỏ, xanh lơ, vàng; không ghi là trắng. |
 
 Thêm: 4–7 beat giữa hook và kết, 30–60 giây, twist kiểm tra lời hứa bằng bằng chứng thật (con số từ đâu
-ra, lợi ích có thật không, dừng tăng ở đâu). Kết kiểu "same X, new Y" hoặc chốt bằng tổng, câu cuối lặp từ
-khoá của hook. `checkChallenge` trong `tools/retention-rules.mjs` kiểm các điều này.
+ra, lợi ích có thật không, dừng tăng ở đâu). Kết bằng kết quả của phép thử hoặc bằng
+tổng tính ra đời thường, không kiểu "same X, new Y". `checkChallenge` trong `tools/retention-rules.mjs` kiểm các điều này.
 
 ## Hình (look kinetic, `tools/comic-history/kinetic.py`)
 
@@ -94,7 +94,7 @@ xuất hàng loạt video thử thách gần giống nhau (nguy cơ bị coi là
 `examples/comic-history/steps-100-days.json` ("10,000 Steps a Day for 100 Days"): máy đếm bước ở giây 0,
 100 phút đi bộ mỗi ngày (pain), lịch ngày 30, lịch ngày 100 và một triệu bước ≈ 800 km (reward), twist
 "10.000 là tên một máy đếm bước Nhật năm 1965", biểu đồ Lancet 2022 phẳng lại ở 6–8 nghìn (60+) và 8–10
-nghìn (dưới 60), kết "Same ten thousand steps, new reason". Nguồn ở `steps-100-days.facts.md`.
+nghìn (dưới 60). Câu kết của bản này có trước luật 23/12, đừng học theo. Nguồn ở `steps-100-days.facts.md`.
 
 `examples/comic-history/steps-100-days-walk.json`: cùng lời, bản cảnh động có walker (phố đêm + ô đếm,
 bàn chân, nhìn xuyên, mưa, đường marathon 19 cờ, phim 1965 + máy đếm, người đi trên biểu đồ, ngày 1 | ngày

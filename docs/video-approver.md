@@ -38,7 +38,7 @@ Trong Claude Code ở thư mục repo:
 > dùng video-approver duyệt out/100-days/work/jog-7-min (bảng chấm ở out/reviews/...)
 ```
 
-`make-habit.sh` coi `$WORK/approval.md` là duyệt khi `node tools/approval-check.mjs "$WORK/approval.md"
+`make-habit.sh` (cũng như `make-blocky.sh`, `make-blink.sh` với `<out>/approval.md`) coi `$WORK/approval.md` là duyệt khi `node tools/approval-check.mjs "$WORK/approval.md"
 "$WORK/preview"` trả 0: có dòng `Kết luận: DUYỆT` và dòng `preview-sha256:` khớp mã băm các `shot-NN.png` +
 `sheet.jpg` hiện tại. Dựng lại bản xem trước thì mã băm đổi, phải duyệt lại. `LOOK_APPROVED=1` vẫn dùng được khi
 chủ repo tự duyệt.

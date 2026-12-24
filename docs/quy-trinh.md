@@ -56,7 +56,8 @@ không dùng để giao.
   sai hình thì đổi câu hoặc vẽ thêm.
 
 - `make-blocky.sh` và `make-blink.sh` chưa được duyệt thì dừng nhưng vẫn **thoát 0**: đọc dòng in ra, đừng tưởng đã dựng xong.
+  Có `<out>/approval.md` DUYỆT khớp mã băm thì chạy lại đúng lệnh đó.
 - `make-habit.sh` thoát 3 nghĩa là chờ duyệt ở bước 8.
 - `make-roblox.sh` không dừng chờ duyệt: tự xem khung trong thư mục work trước khi giao.
-- Bản `.mp4` không có đuôi `-no-voice` của `make-comic.sh` là giọng máy, không giao.
+- File nào là file giao: `docs/rules/giao-file.md`.
 - Chạy bằng DeepSeek: thử `node tools/llm.mjs ping` trước; không có key thì bước 3, 5, 8 không chạy được, ghi rõ, đừng coi là đạt.
