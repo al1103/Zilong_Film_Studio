@@ -13,6 +13,7 @@ thêm vào `shotcraft/legacy-briefs.json`, không dùng `STAGE_CHECK=0` hay `LOO
 | lịch sử dọc (mặc định cắt giấy) | `bash make-comic.sh <brief>` (tự sang `make-collage.sh`) | `docs/rules/lich-su.md`, `docs/collage.md` |
 | phim vẽ, truyện, explainer, challenge, phim dài | `bash make-comic.sh <brief>` | `docs/rules/` theo thể loại |
 | 100 ngày | `bash make-habit.sh <brief>` | `docs/rules/habit.md` |
+| cảnh 3D, bóng thật, nhân vật tờ rối (mới có công cụ dựng cảnh, chưa đủ bộ giao) | `python3 tools/scene3d/run.py <thư mục phim> --sheet <png>` | `docs/scene3d.md` |
 | truyện khối, Blink, Roblox | `make-blocky.sh`, `make-blink.sh`, `make-roblox.sh` | `docs/rules/khoi.md` |
 
 Mọi loại đọc thêm `docs/rules/noi-dung.md`. `make-title.sh` và `make-brief.sh` không ra `.srt`, kit, thumbnail nên
