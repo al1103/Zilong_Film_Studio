@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { factsProblems } from './brief-gate.mjs';
 import { isLegacy } from './retention-rules.mjs';
+import { loadOriginality } from './sameness.mjs';
 
 export const MAX_BYTES = 100 * 1000 * 1000;
 
@@ -39,6 +40,17 @@ export function deliveryProblems(video, briefPath) {
   return issues;
 }
 
+// What only the channel owner can add, and what a YouTube reviewer looks for in an AI-made video (opuscraft.config.json
+// "originality"). A reminder, never a block: with ownerTake "require" the story gate blocks earlier.
+export function ownerReminders(briefPath, config = loadOriginality()) {
+  if (!config.ownerTake) return [];
+  const take = briefPath ? String(JSON.parse(fs.readFileSync(briefPath, 'utf8')).publish?.take || '').trim() : '';
+  return [
+    'Trước khi đăng, việc chỉ chủ kênh làm được: tự thu giọng theo .srt (không đăng bản giọng máy).',
+    take ? `Nhớ nói góc riêng của bạn: "${take}"` : 'Thêm một câu ý kiến hoặc trải nghiệm của chính bạn vào lời thu (và vào "publish.take" nếu muốn lưu).',
+  ];
+}
+
 function main(argv) {
   const args = argv.slice(2);
   const i = args.indexOf('--brief');
@@ -51,6 +63,7 @@ function main(argv) {
   if (!issues.length) {
     console.log(`[giao] đủ bộ giao: ${args[0]}`);
     console.log('[giao] máy không chấm được đẹp/hay: còn chấm 10 mục và so với video trước (docs/quy-trinh.md, bước 9).');
+    for (const line of ownerReminders(brief)) console.log(`[giao] ${line}`);
     return 0;
   }
   console.error(`[giao] CHƯA GIAO ĐƯỢC: ${args[0]}`);
