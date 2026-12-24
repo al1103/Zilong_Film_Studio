@@ -4,7 +4,7 @@
 (`tools/retention-rules.mjs`), QA (`tools/qa-video.mjs`) và [AGENTS.md](../AGENTS.md) đều trỏ về đây.
 Các con số máy đọc được nằm trong `shotcraft/retention-rules.json`.
 
-## Bốn thể loại
+## Sáu thể loại
 
 Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc theo trường này.
 
@@ -12,9 +12,10 @@ Mỗi brief có trường `genre`. Brief writer và QA chọn bộ quy tắc the
 |---|---|---|---|---|
 | `history` (mặc định) | Lịch sử, địa lý, trận đánh, biên giới | Kênh lịch sử: OverSimplified, GeoGlobeTales | 43–65 s | Trả lời câu hỏi của hook, câu cuối ≤14 từ là chi tiết mới |
 | `story` | Truyện hư cấu | Phong cách truyện "Ở cái làng này" | 43 s–3 phút, chỉ dài khi hậu quả cần | Một câu cảm xúc ≤12 từ |
-| `longform` | Phim lịch sử dài 16:9 | Bản đồ giải thích + rối giấy, cảnh T1–T8 ([longform.md](longform.md)) | 5–25 phút | Câu chốt, không cần quay vòng |
+| `longform` | Phim lịch sử dài 16:9 | Bản đồ giải thích + rối giấy, cảnh T1–T8 ([longform.md](longform.md)) | 5–25 phút | Câu chốt |
 | `explainer` | Khoa học, cơ chế ẩn, công nghệ | Vật cầm tay + chuỗi câu hỏi mở rộng, 3–5 bước đánh số, phép thử nhìn thấy ([explainer.md](explainer.md)) | 43–65 s | Quay về vật cầm tay, nhìn nó khác đi |
 | `challenge` | Thử thách N ngày (một việc nhỏ mỗi ngày) | Lời hứa nhỏ có số, bộ đếm DAY x/N luôn trên hình, 2–4 mốc ngày có lịch gạch X, tổng cộng dồn, twist kiểm tra bằng chứng ([challenge.md](challenge.md)) | 30–60 s | Kết quả của phép thử, hoặc tổng tính ra đời thường |
+| `habit` | Short "N ngày" bằng chữ, không lời | Một phép thử lặp lại, 18–30 shot, cảnh 3D trong cơ thể ([habit.md](habit.md)) | 15–25 s | Hình mới, không quay về shot 1 |
 
 Brief không có `genre` được tính là `history`; bốn phim comic mẫu đều ghi rõ `"genre": "history"`.
 Tạo brief truyện: `node tools/title-to-brief.mjs "<tiêu đề>" --genre story` (hoặc `GENRE=story bash make-title.sh ...`); brief giải thích: `--genre explainer`; thử thách N ngày: `--genre challenge`.
@@ -265,8 +266,7 @@ rồi "lưu quy tắc này lại". Áp cho mọi thể loại, trên các quy t�
 
 1. **Khung đầu là một câu hỏi người xem muốn biết đáp án,** và đáp án chưa lộ (xem "Cốt truyện giữ người xem").
 2. **Leo thang rõ:** mỗi nhịp sau phải lớn hơn hoặc khó hơn nhịp trước; một twist mạnh.
-3. **Kết vòng bằng hình** (khung cuối khớp khung đầu) chỉ khi hợp và không phải video 100 ngày: 100 ngày không quay về cảnh
-   đầu (chủ repo 23/12: "Bỏ đoạn kết lặp").
+3. **Kết có điều mới**, không quay lại cảnh đầu hay câu đầu (chủ repo 23/12: "Bỏ đoạn kết lặp").
 4. **Hình đẹp nhất có thể:** 3D khi chủ đề là cơ thể hay vật thể, camera luôn chuyển động có chủ đích, màu kể
    chuyện (xem [habit.md](habit.md)). Chữ không bao giờ chuyển động theo camera.
 5. **Gợi ý nâng cấp mỗi video (bắt buộc):** chủ repo 17/12: "vậy tại sao không gợi ý mấy cái đó cho tôi đến khi

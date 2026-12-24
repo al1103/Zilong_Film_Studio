@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { checkFormat, formatRules, loadFormats, pickNext, secondsOf } from '../tools/habit-format.mjs';
 import { checkSoundFormat, checkVariety, fingerprint } from '../tools/variety-check.mjs';
@@ -91,7 +93,7 @@ test('variety fingerprints carry the sound and format, and habit.py uses the pro
   assert.equal(fp.format, 'rewind');
   const b = { ...structuredClone(jog), habit: { ...structuredClone(jog.habit), sound: 'clock' } };
   delete b.habit.bpm;
-  const tmp = `${fs.mkdtempSync('/tmp/hf-')}/b.json`;
+  const tmp = `${fs.mkdtempSync(path.join(os.tmpdir(), 'hf-'))}/b.json`;
   fs.writeFileSync(tmp, JSON.stringify(b));
   const bpm = execFileSync('python3', ['tools/comic-history/habitstyle.py', tmp], { cwd: new URL('..', import.meta.url) }).toString().trim();
   assert.equal(Number(bpm), 128);

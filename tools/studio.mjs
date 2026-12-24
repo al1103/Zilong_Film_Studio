@@ -104,7 +104,7 @@ export function agentPrompt(state, agent, dir, studio = loadStudio()) {
     if (missing.length) throw new Error(`${agent} chưa được chạy: còn chờ cổng ${missing.join(', ')}.`);
   }
   const name = judge ? agent : studio.agents[agent].name;
-  const role = fs.readFileSync(path.join(ROOT, '.claude', 'agents', `${name}.md`), 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, '').trim();
+  const role = fs.readFileSync(path.join(ROOT, '.claude', 'agents', `${name}.md`), 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n+/, '').trim();
   const p = studio.profiles[state.profile];
   const lines = [
     `Bạn nhận đúng một vai trong studio: ${name}. Chỉ làm việc của vai này, rồi dừng và báo cáo.`,

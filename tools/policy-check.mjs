@@ -29,7 +29,8 @@ export function isHealthKit(kit) {
   return /\b\d+\s+days?\b/i.test(kit.title) || /\b(health|fitness|exercise|habit|100 days|workout)\b/i.test(kit.tags);
 }
 
-export function parseKit(md) {
+export function parseKit(source) {
+  const md = source.replace(/\r\n/g, '\n');   // Python writes CRLF on Windows
   const section = (name) => {
     const m = md.match(new RegExp(`## ${name}\\n([\\s\\S]*?)(?=\\n## |$)`));
     return m ? m[1].trim() : '';

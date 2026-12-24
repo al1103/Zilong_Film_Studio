@@ -32,7 +32,7 @@ kênh mẫu (danh sách `avoid` trong bible, bộ kiểm chặn). Không logo ha
 
 ```bash
 bash make-blink.sh examples/blink/blink-ch1.json            # kiểm, bản xem trước, sheet.jpg rồi dừng
-LOOK_APPROVED=1 bash make-blink.sh examples/blink/blink-ch1.json   # dựng đủ, nhạc, phụ đề, kit
+bash make-blink.sh examples/blink/blink-ch1.json            # chạy lại sau khi video-approver ghi <out>/approval.md DUYỆT: dựng đủ
 blender -b --factory-startup --python tools/blink/kitchen.py -- --timeline tl.json --faces F --out D --lineup
 ```
 

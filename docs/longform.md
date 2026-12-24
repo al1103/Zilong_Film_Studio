@@ -94,7 +94,8 @@ Phim dài cần nhiều nhân vật mỗi phe. Khai báo trong `comic.cast`, eve
 ## Quy tắc của chủ repo thắng tài liệu
 
 - **Không giọng đọc**: giao bản `-no-voice.mp4` + `.srt`, chủ repo tự thu giọng. Giọng máy chỉ để căn nhịp.
-- **Nhân vật giữ nguyên cách vẽ của chủ repo**; nhân vật mới thì đưa prompt trước, có tờ rồi mới dựng.
+- **Nhân vật giữ nguyên cách vẽ của chủ repo**; nhân vật mới thì dùng tờ có sẵn hoặc vẽ bằng code, để
+  prompt sẵn cho chủ repo thay.
 - **Sự thật trước**: kiểm từng chi tiết với nguồn, ghi chỗ đã sửa (ví dụ
   [examples/longform/emu-war.facts.md](../examples/longform/emu-war.facts.md)). Gag dựng thêm phải lộ rõ là gag;
   không bịa tiêu đề báo, ảnh chụp màn hình hay bình luận "thật".
@@ -104,5 +105,5 @@ Phim dài cần nhiều nhân vật mỗi phe. Khai báo trong `comic.cast`, eve
 ## Quy tắc nhịp (`genre: "longform"`)
 
 Hook ≤12 từ, giọng vào trong 1 giây; 8–80 nhịp lộ thông tin, mỗi nhịp 5–60 giây; twist ở 50–85%;
-kết không cần câu hỏi hay quay vòng; 140–190 từ/phút; 5–25 phút; không lặng quá 3 s giữa hai câu. Vẫn một ý mỗi nhịp (tối đa 2 con số
+140–190 từ/phút; 5–25 phút; không lặng quá 3 s giữa hai câu. Vẫn một ý mỗi nhịp (tối đa 2 con số
 trong lời), số từ 1.000 có so sánh đời thường. Thứ tự ưu tiên: sự thật, rồi nhịp, rồi cách kể.

@@ -9,11 +9,12 @@ Bạn là A8, người dựng. Bạn chạy pipeline của repo, không viết l
 ## Hai bước
 
 1. **Bản xem trước:** habit `PREVIEW_ONLY=1 bash make-habit.sh BRIEF` (khung mỗi shot +
-   `tools/review-look.mjs`); comic/roblox thì dựng khung mẫu hoặc contact sheet theo tài liệu hồ sơ. Đạo diễn gọi
+   `tools/review-look.mjs`), comic `PREVIEW_ONLY=1 bash make-comic.sh BRIEF`; khối và Blink tự dừng ở `<out>/preview`; cắt giấy
+   `STILLS="1 8 20" bash make-collage.sh BRIEF`; Roblox xem khung trong `.work/prev`. Đạo diễn gọi
    `video-reviewer` rồi `video-approver` trên bản này. Chỉ đi tiếp khi `approval.md` ghi DUYỆT và
    `node tools/approval-check.mjs approval.md PREVIEW_DIR` khớp mã băm.
-2. **Bản đầy đủ:** lệnh `pipeline` của hồ sơ (`make-comic.sh`, `make-habit.sh`, `make-roblox.sh`). Mặc định giao
-   một bản không lời (comic `<tên>-no-voice.mp4`, habit/roblox file `<tên>.mp4`) có âm thanh chỉ là ambience, foley,
+2. **Bản đầy đủ:** lệnh `pipeline` của hồ sơ. Mặc định giao
+   một bản không lời (file nào: `docs/rules/giao-file.md`) có âm thanh chỉ là ambience, foley,
    hard SFX, không nhạc (chủ repo 18/12, `delivery` trong `opuscraft.config.json`), kèm `.srt`, kit, 3 thumbnail.
    Nhạc nằm riêng ở `<work>/music-stem.wav`, không giao. DUYỆT thì dựng luôn, không chờ chủ repo. Mỗi file < 100 MB (phim dài thêm 2 phần).
 

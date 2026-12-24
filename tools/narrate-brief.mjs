@@ -86,12 +86,14 @@ function synthesize({ text, lang, ttsCommand, dir, stem, flite = fliteSettings()
     }
     input = ['-i', rawFile];
   } else {
-    if (/['\\:]/.test(textFile)) throw new Error(`Unsupported characters in audio path ${textFile}`);
-    input = ['-f', 'lavfi', '-i', `flite=textfile='${textFile}':voice=${flite.voice}`];
+    // the filter can't take ":" or a backslash (every Windows path has both): name the file relative to ffmpeg's folder
+    const name = path.basename(textFile);
+    if (/['\\:]/.test(name)) throw new Error(`Unsupported characters in audio path ${textFile}`);
+    input = ['-f', 'lavfi', '-i', `flite=textfile='${name}':voice=${flite.voice}`];
   }
   const trim = 'silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=-1:stop_threshold=-50dB:stop_duration=0.3';
   const tempo = !ttsCommand && flite.tempo !== 1 ? `,atempo=${flite.tempo}` : '';
-  run('ffmpeg', ['-y', '-loglevel', 'error', ...input, '-af', trim + tempo, '-ar', String(SAMPLE_RATE), '-ac', '1', speechFile]);
+  run('ffmpeg', ['-y', '-loglevel', 'error', ...input, '-af', trim + tempo, '-ar', String(SAMPLE_RATE), '-ac', '1', path.resolve(speechFile)], ttsCommand ? {} : { cwd: dir });
   fs.rmSync(rawFile, { force: true });
   return speechFile;
 }

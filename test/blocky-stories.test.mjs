@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { sylOf, syllables, chunkLine } from '../tools/blocky/timeline.mjs';
 import * as town from '../tools/town/episode.mjs';
 import * as counter from '../tools/counter/episode.mjs';
@@ -73,7 +75,7 @@ test('the bibles keep nothing that identifies another channel', () => {
 
 test('GitHub renders only briefs with a committed approval that says DUYỆT', async () => {
   const q = await import('../tools/blocky/queue.mjs');
-  const dir = fs.mkdtempSync('/tmp/q-');
+  const dir = path.relative('.', fs.mkdtempSync(path.join(os.tmpdir(), 'q-'))).replaceAll('\\', '/');   // no drive letter: the queue refuses ":"
   const brief = `${dir}/thu.json`;
   fs.writeFileSync(brief, JSON.stringify({ format: 'town', name: 'thu' }));
   assert.match(q.status(brief).why, /chưa duyệt/);

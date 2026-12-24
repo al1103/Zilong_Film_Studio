@@ -5,8 +5,8 @@
 works, gold for the reward), a HUD with the day and a session clock, and a set
 behind it: the walker on the street, an x-ray, a close look inside the body
 (blood vessel, leg muscle, brain), a crossed-off calendar, a bar chart, or day 1
-against day 100. The track is our own 140 BPM loop with a hard stop, so the
-video loops back to day 1.
+against day 100. The track is our own (habit.sound sets the tempo) and lives in
+the music stem; the last shot is a new picture, not shot 1 again.
 
 Learned from the format of a 100-day Short (references/ironpep-cold-shower/):
 only the format. The character is the owner's (WALKER_SHEETS=<dir with

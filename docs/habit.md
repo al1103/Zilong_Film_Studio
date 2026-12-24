@@ -12,7 +12,7 @@ WALKER_SHEETS=/mnt/project-files/opuscraft/puppet-sheets/steps-walker \
   bash make-habit.sh examples/comic-history/brisk-walk-11-min-100-days.json out/brisk-walk-11-min-100-days.mp4
 ```
 
-`tools/comic-history/habit.py` vẽ khung hình và tự làm nhạc 140 BPM, rồi `loudness.sh` (-14 LUFS),
+`tools/comic-history/habit.py` vẽ khung hình và tự làm nhạc, tiếng động theo `habit.sound`, rồi `loudness.sh` (-14 LUFS),
 `grade.sh STYLE=kinetic`, `kit.py` (.srt từ chữ của các shot, .kit.md, 3 thumbnail từ khung sạch) và
 `tools/qa-video.mjs --genre habit`. Khoảng 1,5 phút cho 21 giây trên 4 CPU.
 Không có `WALKER_SHEETS` thì dùng nhân vật vẽ bằng code (figure.py).
@@ -92,7 +92,7 @@ xen nhau và lộ cơ thể ngày 100 sớm; `inside-out` cho ở trong người
 
 Viết tay (title-to-brief không sinh được loại này). Xem ví dụ `examples/comic-history/brisk-walk-11-min-100-days.json`.
 
-- `habit.daily`, `habit.days`, `habit.session` (giây của một lần tập, cho đồng hồ), `habit.bpm` (140).
+- `habit.daily`, `habit.days`, `habit.session` (giây của một lần tập, cho đồng hồ), `habit.sound`, `habit.format`.
 - `habit.shots`: 18–30 shot, mỗi shot:
   - `text`: 1–4 chữ hoa, `/` để xuống dòng.
   - `tone`: `neutral` trắng, `pain` đỏ (có rung), `mechanism` xanh, `reward` vàng.
@@ -126,9 +126,9 @@ rồi mới render, có sự khác biệt cơ thể thì biểu diễn vào hìn
 2. **Chấm trước khi render đầy đủ:** `make-habit.sh` tự render một khung giữa mỗi shot (`habit.py --preview`,
    plate 3D dùng lại cho bản đầy đủ), rồi `node tools/review-look.mjs <brief> <preview>`:
    - code: `checkLook` + độ sáng từng khung + khung ngày 100 phải khác rõ khung ngày 1 cùng bộ phận;
-   - agent: một Claude xem từng khung cạnh dòng `see`, chấm 0–10, mọi shot phải ≥8.
-   Không có khoá Claude (máy cloud này): `video-reviewer` chấm bản xem trước, `video-approver` duyệt và ghi
-   `approval.md` (mã băm khớp khung hiện tại), rồi chạy lại; chủ repo vẫn có thể tự duyệt bằng `LOOK_APPROVED=1`. `PREVIEW_ONLY=1` dừng sau bước chấm. Giữ `look.md` cạnh brief (`<brief>.look.md`).
+   - agent: một model đọc được ảnh xem từng khung cạnh dòng `see`, chấm 0–10, mọi shot phải ≥8.
+   Không có key AI: `video-reviewer` chấm bản xem trước, `video-approver` duyệt và ghi
+   `approval.md` (mã băm khớp khung hiện tại), rồi chạy lại (`LOOK_APPROVED=1` chỉ dành cho chủ repo). `PREVIEW_ONLY=1` dừng sau bước chấm. Giữ `look.md` cạnh brief (`<brief>.look.md`).
 3. **Thay đổi cơ thể vẽ ra ở cuối:** sau ngày cuối phải có shot cho thấy cơ thể ngày 100 (split hai dáng đi,
    body3d ở state 1 hoặc morph) với `"change"` chỉ lấy từ danh sách có nguồn: posture, stride, breathing,
    heart, vessel, muscle-endurance. Không vẽ hay ghi chân to, cơ to, sáu múi, giảm cân khi không có nguồn
@@ -239,9 +239,9 @@ trước/sau. Code: `tools/comic-history/backdrop.py`, `Scenes`/`stairs` trong f
 
 ## Luật (shotcraft/retention-rules.json, genre `habit`)
 
-- Hook trong 2 shot đầu: việc nhỏ có số và số ngày, tối đa 8 chữ, khung 0 sáng.
-- Khung truyện: HOOK → SHOCK (cái khó ngày 1) → GRIND (mốc ngày 1, 7, 30, 60 bằng lịch gạch X, xen
-  cảnh bỏ cuộc rồi quay lại) → PAYOFF (bằng chứng, tổng, "SAME X." / "NEW YOU.") → nhạc dừng gắt để lặp về ngày 1.
+- Hai shot đầu gọi tên việc đang làm; phép thử bắt đầu trong 5 giây đầu, không tờ lịch ở đó, khung 0 sáng.
+- Khung truyện: HOOK (phép thử, ngày 1 hỏng) → GRIND (thử lại ở các mốc, xen cảnh bên trong giải thích vì sao khá hơn hay
+  kém đi) → PAYOFF (kết quả lần thử ngày cuối, bằng chứng) → một hình mới. Cách mở, giữa, kết theo `habit.format`.
 - Ít nhất 3 cảnh bên trong cơ thể (x-ray, vessel, muscle, brain, bars), có cả tone `pain` và `reward`,
   một shot tổng cộng dồn.
 - HUD luôn ở trên cùng (DAY x/N + thanh ngày bên trái, đồng hồ bên phải); chữ to ngay dưới HUD,
@@ -253,7 +253,7 @@ trước/sau. Code: `tools/comic-history/backdrop.py`, `Scenes`/`stairs` trong f
 ## Video 100 ngày 3D: nhân vật, camera và năm kỹ thuật (chủ repo 17/12)
 
 Chủ repo: "dựng 3d và chuyển sang 100day", "nếu đổi góc quay thì có gây tò mò thêm không kiểu di cam", chọn "tất"
-cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuyện". Mặc định cho mọi video 100 ngày:
+cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuyện". Mặc định cho mọi video 100 ngày, trừ mục 3:
 
 1. **Nhân vật 3D:** walker dựng bằng Blender theo đúng bản vẽ của chủ repo (băng đô đỏ, áo kem, quần xanh đậm,
    giày cam, tất trắng), tô kiểu hoạt hình có viền mực. Ngày 1 lom khom bước ngắn, ngày 100 đứng thẳng bước dài,
@@ -262,16 +262,15 @@ cho năm kỹ thuật dưới đây, rồi "lưu hết quy tắc vừa nói chuy
    `pan-left`/`pan-right`, `tilt-up`/`tilt-down`, `dive` (lao vào ngực nhân vật, khung chuyển đỏ), `emerge`
    (từ trong ngực kéo ra), `still`; cận cảnh 3D dùng `orbit` (độ xoay) và `push`. Không quá 2 shot liền cùng
    một kiểu, ít nhất 4 kiểu trong một video, ít nhất một lần xoay quanh bộ phận (orbit ≥25°). Chữ đứng yên.
-3. **Mở bằng kết quả rồi tua về:** shot 1 là trái tim ngày 100 đang sáng với câu hỏi ("11 MIN. / THIS HEART?"),
+3. **Mở bằng kết quả rồi tua về (chỉ khuôn `rewind`):** shot 1 là trái tim ngày 100 đang sáng với câu hỏi ("11 MIN. / THIS HEART?"),
    shot 2 `"rewind": true` tua ngược về ngày 1. Người xem ở lại để biết chuyện gì xảy ra.
 4. **Một cú máy liền xuyên vào cơ thể:** cảnh phố → `dive` vào ngực → tim → mạch máu → cơ chân → `emerge` ra
    thấy nhân vật đi, nối bằng `"through": true` (cuối shot bay xuyên vào shot sau) thay vì cắt cứng.
 5. **Màu kể chuyện:** ngày 1 xám lạnh và hơi tối, đổi dần sang vàng ấm, sáng hơn ở ngày 100 theo số ngày của shot (tự động), nên khung đầu mở bằng kết quả cũng sáng.
-6. **Âm thanh nhịp tim theo ngày:** tiếng tim khớp nhạc 140 BPM: ngày 1 nhanh và yếu (mỗi phách), ngày 100
+6. **Âm thanh nhịp tim theo ngày:** tiếng tim khớp tempo của `habit.sound`: ngày 1 nhanh và yếu (mỗi phách), ngày 100
    chậm và mạnh (mỗi 2 phách), to hơn ở cảnh tim. Nghe được thay đổi kể cả khi không đọc chữ.
 7. **Không kết vòng** (chủ repo 23/12: "Bỏ đoạn kết lặp"): shot cuối không lặp lại cảnh, cơ quan và ngày của shot 1; kết bằng
    một hình mới (`tools/brief-gate.mjs` chặn).
-8. **Gợi ý nâng cấp:** mỗi lần gửi duyệt kèm 3–5 gợi ý chưa dùng (docs/retention-rules.md).
 
 QA mục `look` kiểm tra tự động (`checkCamera` trong tools/retention-rules.mjs): kiểu camera hợp lệ, `dive`
 ngay trước cận cảnh 3D đầu tiên sau đoạn tua, ≥4 kiểu, không 3 shot liền cùng kiểu (trừ khi có lịch ngày xen giữa),
@@ -327,14 +326,8 @@ như năm cái trên; khoá tắt: `breath`, `drop`, `ghost`.
 8. **Bóng mờ ngày 1** (`ghost`, figure.py `ghost()`): ở cảnh phố ngày 100 (trừ shot lao vào), bóng mờ dáng mệt của
    ngày 1 đi lùi sau một bước, để so sánh ngay trong một khung.
 
-## Gợi ý nâng cấp: con gợi ý đề xuất, con chính tự quyết (chủ repo 18/12)
+## Gợi ý nâng cấp
 
-Chủ repo: "sau sẽ là 1 con gợi ý nâng cấp và con chính sẽ quyết định thay tôi đẩy config này lên git ko đẩy video lên".
-
-- `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md` liệt kê 3–5 nâng cấp brief chưa dùng (được gì,
-  đánh đổi gì) và đánh dấu "Chọn" cho mục không thêm độ dài, không cần ảnh mới, không thêm số liệu mới.
-- Con chính (Claude đang làm video) tự quyết thay chủ repo: làm các mục "Chọn", lưu thành config mặc định (code, docs,
-  brief mẫu), chạy test rồi tự push và merge. Mục cần ảnh mới vẫn phải gửi prompt cho chủ repo trước; mục thêm thời
-  lượng hay số liệu chỉ làm khi vẫn trong giới hạn và có nguồn.
-- **Không bao giờ đẩy video lên git** (mp4, khung hình, plate): `.gitignore` chặn `*.mp4`. Video để ở thư mục project.
-- Báo chủ repo một dòng: đã chọn gì, vì sao, PR số mấy.
+`node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md` liệt kê 3–5 nâng cấp chưa dùng và đánh dấu "Chọn" cho mục
+không thêm độ dài, không cần ảnh mới, không thêm số liệu mới. Con chính tự làm các mục "Chọn" ([rules/lam-viec.md](rules/lam-viec.md),
+"Tự quyết"); mục thêm thời lượng hay số liệu chỉ làm khi vẫn trong giới hạn và có nguồn.

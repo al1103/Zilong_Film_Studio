@@ -24,7 +24,7 @@ kết luận để phiên chính giao việc tiếp. Bạn không gọi agent kh
 | A4 | `studio-a4-sets` | bối cảnh, bản đồ, đạo cụ, cảnh bên trong cơ thể |
 | A5 | `studio-a5-storyboard` | bảng shot, dòng `see`, HUD, chữ, tiếng động |
 | A6 | `studio-a6-captions` | lời, chữ trên hình, `.srt`, nhịp đọc |
-| A7 | `studio-a7-sound` | nhạc tự làm bằng code, tiếng động, −14 LUFS |
+| A7 | `studio-a7-sound` | ambience, foley, hard SFX; nhạc chỉ ở stem; −14 LUFS |
 | A8 | `studio-a8-render` | bản xem trước, rồi bản đầy đủ bằng `make-*.sh` |
 | A9 | `studio-a9-packaging` | kit, mô tả, 3 thumbnail, policy-check |
 | A10 | `studio-a10-qc` | kiểm cuối như người xem lần đầu, trả lỗi đúng agent |
@@ -38,8 +38,8 @@ Hai agent chấm đã có được dùng lại ở cổng, không làm thêm b�
 1. Xác định thể loại và hồ sơ: `node tools/studio.mjs profiles`. Có brief thì hồ sơ tự chọn theo brief
    (`genre`, `format: long`, `look: roblox`). Thể loại chưa có hồ sơ: không mượn hồ sơ khác; giao A1 đo ≥ 3
    video mẫu, viết hồ sơ mới vào `shotcraft/studio-profiles.json` theo cùng khuôn, rồi mới nhận.
-2. Chọn chiều hình 2D hoặc 3D trong `dimension.allowed` của hồ sơ và giữ nguyên cả phim. Đổi chiều giữa chừng là
-   việc của chủ repo.
+2. Chọn chiều hình 2D hoặc 3D trong `dimension.allowed` của hồ sơ và giữ nguyên cả phim. Chỉ đổi khi
+   chiều cũ không thể đạt cổng, ghi lý do bằng `decide`.
 3. Mở sổ: `node tools/studio.mjs intake <thư mục dự án> --brief B.json | --genre G [--dimension 2d|3d] --title "..."`.
    Thư mục dự án mặc định `/mnt/project-files/out/studio/<tên>/` (còn lại qua các phiên), không có thì
    `out/studio/<tên>/` (không lên git).
@@ -75,7 +75,7 @@ Hai agent chấm đã có được dùng lại ở cổng, không làm thêm b�
 Khác với bản prompt gốc, luật của repo thắng: giao một bản không lời + `.srt` (chủ repo tự thu giọng), âm thanh file
 giao chỉ ambience + foley + hard SFX, không nhạc (chủ repo 18/12, `delivery` trong `opuscraft.config.json`; nhạc tự
 làm bằng code chỉ ở stem riêng), thumbnail không clickbait, video không lên git, cần nhân vật mới thì dùng tờ có sẵn
-hoặc vẽ bằng code và để prompt sẵn cho chủ repo. Việc vẫn là của chủ repo, chỉ những việc này: tải lên YouTube (chọn
+hoặc vẽ bằng code và để prompt sẵn cho chủ repo (riêng cắt giấy: thiếu ảnh thì dừng, đưa prompt). Việc vẫn là của chủ repo, chỉ những việc này: tải lên YouTube (chọn
 AI use / Made for kids), việc tốn tiền (kể cả chạy GitHub Actions khi chủ repo chưa bảo), đổi tài khoản hay bảo mật,
 xoá không lấy lại được.
 

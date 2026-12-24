@@ -111,13 +111,13 @@ export function scoreMeasurements(m, script, options = {}) {
     notes.look = issues.length ? issues.join(' ') : 'look plan: every shot described, curious opening, labelled 3D comparisons, day-100 body shown';
   }
 
-  // Story arc: a struggle, one turn in the twist window, an ending that loops
-  // to the hook, inside views tied to the walker (checkArc). Each gap costs 3,
+  // Story arc: a struggle, one turn in the twist window, inside views tied to
+  // the walker (checkArc). Each gap costs 3,
   // so one missing piece fails the area.
   if (RULES.arc?.required && (script?.habit?.shots || script?.beats?.length)) {
     const issues = checkArc(script, RULES);
     scores.arc = clampScore(10 - issues.length * 3);
-    notes.arc = issues.length ? issues.join(' ') : 'story arc: struggle, a late low point, a turn in the twist window, the ending loops to the hook';
+    notes.arc = issues.length ? issues.join(' ') : 'story arc: struggle, a late low point, a turn in the twist window, inside views tied to the walker';
   }
 
   // Coherence (owner 23/12, "cốt truyện phải hay mạch lạc"): one spine, every beat linked to the one before.
@@ -228,7 +228,7 @@ export function readKit(base) {
   const srt = /\d\d:\d\d:\d\d,\d{3} --> /.test(srtText);
   const first = srtText.match(/(\d\d):(\d\d):(\d\d),(\d{3}) --> /);
   const srtStart = first ? Number(first[1]) * 3600 + Number(first[2]) * 60 + Number(first[3]) + Number(first[4]) / 1000 : null;
-  const text = fs.existsSync(`${base}.kit.md`) && /## Title\n\S/.test(fs.readFileSync(`${base}.kit.md`, 'utf8'));
+  const text = fs.existsSync(`${base}.kit.md`) && /## Title\r?\n\S/.test(fs.readFileSync(`${base}.kit.md`, 'utf8'));
   let thumbnails = 0;
   while (fs.existsSync(`${base}-thumb-${thumbnails + 1}.png`)) thumbnails += 1;
   const report = fs.existsSync(`${base}.kit.json`) ? JSON.parse(fs.readFileSync(`${base}.kit.json`, 'utf8')) : {};

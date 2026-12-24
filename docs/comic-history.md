@@ -184,7 +184,7 @@ pheasant-island/v2/. Only the style is recreated in code; no Lemo asset is copie
 
 ### Look: kinetic
 
-`comic.look` picks the picture: `"paper"` (default: the paper map, cards and puppets, all of
+`comic.look` picks the picture: `"paper"` (what a story or long film gets with no look of its own: the paper map, cards and puppets, all of
 this page) or `"kinetic"`: big moving type and a live infographic on flat colour, for
 science, numbers and everyday facts with no map. Same brief, narration, captions, sound,
 kit (thumbnails in a heavy sans on an ink card) and QA (`--style kinetic`, brightness band
@@ -215,7 +215,7 @@ so no map and no puppets. Example: `examples/comic-history/paper-fold-moon.json`
   draws the objects; example `examples/comic-history/gps-einstein.json`.
 - Challenge pieces (genre `challenge`, see [challenge.md](challenge.md)): with `challenge` in the
   brief a HUD top left shows `DAY x/N` over the running count (`challenge.per` x day, in
-  `challenge.unit`), counting up to each beat's `day` and back to day 1 in the closing pull back;
+  `challenge.unit`), counting up to each beat's `day` and staying on the last day at the end;
   `calendar` crosses days off a grid of N up to its `day` (milestone days outlined in gold);
   `curve` draws a line chart point by point (`points` `[x, y, "label"]`, `xRange`, `yRange`,
   `ticks`, `xLabel`, `yLabel`, `bands`; `settled` carries it into the next beat without a pop);
@@ -329,8 +329,8 @@ What happens:
    `sheets.py --force` for a new one. Without a key it prints the missing sides and
    exits 0, and `prompts.json` can be pasted into any image app; save the result as
    `<side>.png` in `PUPPET_SHEETS`. Working rule for this repo
-   ([docs/rules/noi-dung.md](rules/noi-dung.md)): give the owner these prompts first, wait for the
-   sheets, then render.
+   ([docs/rules/noi-dung.md](rules/noi-dung.md)): keep `prompts.json` in the project folder for the
+   owner and render with an existing sheet or a character drawn in code; do not wait.
 2. `extract.py SHEET OUT_DIR` keys the green away, cuts the pieces, gives each a
    cream card edge and finds the pins. `debug.png` numbers every piece. If a sheet
    is laid out differently, put `<side>.roles.json` beside it:

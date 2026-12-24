@@ -62,7 +62,7 @@ function main(argv) {
   const issues = deliveryProblems(args[0], brief);
   if (!issues.length) {
     console.log(`[giao] đủ bộ giao: ${args[0]}`);
-    console.log('[giao] máy không chấm được đẹp/hay: còn chấm 10 mục và so với video trước (docs/quy-trinh.md, bước 9).');
+    console.log('[giao] máy không chấm được đẹp/hay: còn chấm 10 mục và so với video trước (docs/quy-trinh.md, bước 10).');
     for (const line of ownerReminders(brief)) console.log(`[giao] ${line}`);
     const slot = brief && rememberDelivery(JSON.parse(fs.readFileSync(brief, 'utf8')));
     if (slot) console.log(`[giao] đã ghi vào sổ channel-log/. Đăng sớm nhất ngày ${slot.publishAfter} (giãn đăng theo "originality.pace").`);
