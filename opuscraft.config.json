@@ -90,6 +90,14 @@
       ]
     }
   },
+  "world25": {
+    "res": [1080, 1920],
+    "fps": 24,
+    "samples": 20,
+    "jobs": 2,
+    "edge": 0.02,
+    "note": "owner 25/12 'đúng dạng này', 'config để sau này làm dạng như thế': flat 2D cast with a white border walking a real 3D world in Blender (tools/world25, docs/world25.md), the look for what-if films. edge: share of the width a character must keep clear of the frame's side."
+  },
   "originality": {
     "opener": {
       "videos": 3,

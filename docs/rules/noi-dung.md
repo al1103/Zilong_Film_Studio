@@ -56,6 +56,6 @@ Trượt thì sửa kịch bản hoặc cảnh. Brief trong `shotcraft/legacy-br
   chủ repo tự thu.
 - Luật theo `genre`: `history`, `story` ở [lich-su.md](lich-su.md); `explainer`, `challenge` ở
   [explainer-challenge.md](explainer-challenge.md); `habit` ở [habit.md](habit.md); phim dài ở [longform.md](longform.md); khối ở
-  [khoi.md](khoi.md).
+  [khoi.md](khoi.md); phim giả thuyết ở [gia-thuyet.md](gia-thuyet.md).
 - Bóc tách video mẫu: [reference-breakdown.md](../reference-breakdown.md). Bản phân tích gốc ở `docs/references/` và
   [hoc-tu-tinytroubledou.md](../hoc-tu-tinytroubledou.md) chỉ là tài liệu nền, không phải luật.
