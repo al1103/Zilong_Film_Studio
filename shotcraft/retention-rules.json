@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "doc": "docs/retention-rules.md",
   "hook": {
     "maxSeconds": 3,
@@ -98,7 +98,9 @@
     "When a beat really needs a map, draw it as a game board: one fixed colour per side for the whole film plus one neutral, thick arrows that grow along the attack, territory recolours when it changes hands, big numbers only at turning points, short labels kept off the arrow paths.",
     "One new visual state per beat and one main focal point per frame (a face, an arrow or a big number, never two at once); something always moves, and the twist changes the picture (or the map, when there is one).",
     "Limited animation only: slide, rotate, scale, face swap, a small looping shake, recolour or a growing arrow. The motion lands on the narration's key word.",
-    "Set each new scene in one frame before the narration explains it: where, when and which side, shown by the side colour or flag, the uniform and one setting prop on a flat colour background with a ground strip. Cut hard between beats; zoom-cut to a face or detail for the punchline."
+    "Set each new scene in one frame before the narration explains it: where, when and which side, shown by the side colour or flag, the uniform and one setting prop on a flat colour background with a ground strip. Cut hard between beats; zoom-cut to a face or detail for the punchline.",
+    "OPEN IN ONE OF FIVE WAYS, never two at once: a reversal (what the viewer believes, then the break), a number that seems wrong (exact and sourced), the stake before the subject, the middle of the action, or an admission. Aim for 8 words or fewer, spoken. No question a viewer can shrug off with a no. The opening makes a promise the last beat really pays.",
+    "The words and the picture never say the same thing: if the shot shows the door, the line says who locked it. Cut any sentence that only describes what is on screen."
   ],
   "story": {
     "doc": "docs/references/o-cai-lang-nay-kham-pha.md",
@@ -287,7 +289,9 @@
         "WHAT YOU PLANT, YOU PAY: every person or thing shown before the twist comes back with what happened to them. A girl at tea who is never mentioned again is the first thing a viewer asks about.",
         "No sentence opens on a date (\"In 390 BCE, ...\", \"On September 2, ...\"): the tag on the picture already shows the year. Name it inside an action or leave it to the picture.",
         "Two beats in a row never both open with \"So\" or \"But\"; say the next thing that happens and let \"link\" hold the cause.",
-        "Give a measure once, in a picture a viewer knows (\"two football pitches\", not \"a furlong, about 220 yards\"). No sentence that only comments, hedges or cites a source (\"Roman tradition says\"): that goes in the description."
+        "Give a measure once, in a picture a viewer knows (\"two football pitches\", not \"a furlong, about 220 yards\"). No sentence that only comments, hedges or cites a source (\"Roman tradition says\"): that goes in the description.",
+        "When the shape is \"mystery\" (an unsolved event, a disappearance, a true crime): open on one wrong detail stated flatly, with no name for the feeling. Each beat gives one clue that makes the clue before it worse or kills one explanation. Keep the voice cold: the fact is the fear, so no terrifying, chilling or eerie, and no \"what really happened\". Show what is around the horror (an empty room, a thing left half done), never the body or the act.",
+        "In a mystery, \"question\" is something the evidence can answer. If the cause is still open, say so once and plainly, and end on the last hard clue; never offer a theory as the answer. Real victims get no invented words, thoughts or speech bubbles; nobody who was not convicted is called guilty or named as a suspect; leave out cases with living people in them."
       ],
       "overrides": {}
     },
@@ -764,6 +768,12 @@
         "tradition says",
         "this is no (myth|legend|story)",
         "time bomb"
+      ],
+      "mystery": [
+        "\\b(terrifying|horrifying|chilling|eerie|creepy|spooky|bone-chilling|spine-tingling)\\b",
+        "what (really|actually) happened",
+        "\\b(some say|many believe|legend has it|rumou?r has it)\\b",
+        "(rùng rợn|kinh hoàng|lạnh sống lưng|rợn tóc gáy)"
       ],
       "town": [
         "(ba|vài) (thứ|điều|chuyện) (lạ|kỳ)",

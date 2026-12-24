@@ -662,6 +662,13 @@ export function checkHold(script, allRules = loadRetentionRules(), { units = sto
     const hit = stock.map((x) => u.text.match(new RegExp(x, 'iu'))).find(Boolean);
     if (hit) issues.push(`${u.name} dùng câu khuôn "${hit[0]}" mà nhiều video trước đã dùng: viết câu chỉ đúng với video này.`);
   }
+  // A mystery is told cold (docs/retention-rules.md, "Truyện bí ẩn, án thật"): the fact is the fear.
+  if (script?.shape === 'mystery' && genreOf(script) === 'history') {
+    for (const u of units) {
+      const hit = (hold.stock?.mystery || []).map((x) => u.text.match(new RegExp(x, 'iu'))).find(Boolean);
+      if (hit) issues.push(`${u.name} dùng "${hit[0]}": truyện bí ẩn kể lạnh, bỏ chữ hù doạ hay rào đón và nói thẳng chi tiết có nguồn.`);
+    }
+  }
   if (script?.shape && allRules.shapes && !allRules.shapes[script.shape]) issues.push(`shape "${script.shape}" không có; chọn: ${Object.keys(allRules.shapes).join(', ')}.`);
 
   if (script?.habit?.shots) { issues.push(...holdHabit(script, hold)); return issues; }

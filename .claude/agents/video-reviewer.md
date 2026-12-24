@@ -62,7 +62,8 @@ bằng PIL) trước khi kết luận.
 2. **Mạch truyện** (chủ repo 23/12: "cốt truyện phải hay mạch lạc"): kể lại phim trong một câu (ai muốn gì, gì cản, lật ra
    sao, cuối cùng đổi gì); đọc nối các nhịp bằng "vì thế"/"nhưng", chỗ nào chỉ nối được bằng "rồi" là dưới 8, ghi rõ chỗ
    nối yếu nhất; câu hỏi của hook phải được trả lời thật; `node tools/brief-gate.mjs BRIEF` đạt. Thêm: vật lộn ≥ 2 lần (challenge, habit), sau mỗi nhịp ghi được người xem đang chờ gì, câu cuối và khung cuối mang điều mới (đọc lại câu đầu hay quay về
-   cảnh đầu là dưới 8). Lúc khó phải là của riêng video này, không phải khuôn chung của loạt.
+   cảnh đầu là dưới 8). Lời chỉ tả lại hình là dưới 8.
+   `shape: "mystery"`: chấm thêm sáu ý ở `docs/retention-rules.md`, "Truyện bí ẩn, án thật". Lúc khó phải là của riêng video này, không phải khuôn chung của loạt.
 3. **Nhịp và giữ chân:** một ý mỗi shot, cắt 0,8–2 s (habit) hoặc 2–4 s (lịch sử), cảnh bên trong đi sau cảnh
    nhân vật, không quãng nào thiếu thứ mới.
 4. **Chất lượng hình ảnh** (chủ repo 18/12: "chấm cả chất lượng hình ảnh"). Chấm từng ý rồi lấy điểm thấp nhất
@@ -94,7 +95,7 @@ bằng PIL) trước khi kết luận.
 
 **Lỗi chặn (kết luận SỬA dù điểm cao):** lưới vỡ hoặc khung trống; số trên màn hình không có nguồn; lời hứa sức
 khoẻ vượt nguồn; hook lộ đáp án; chữ che mặt nhân vật ở cảnh cảm xúc chính; trùng tình huống lúc khó với video
-cùng loạt hoặc gần đây; vi phạm một dòng trong `AGENTS.md` hay file `docs/rules/` của thể loại.
+cùng loạt hoặc gần đây; án thật mà bịa lời nạn nhân hoặc nêu tên người chưa bị kết án là thủ phạm; vi phạm một dòng trong `AGENTS.md` hay file `docs/rules/` của thể loại.
 
 ## Báo cáo (Markdown)
 

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { checkBriefRetention, checkCoherence, coherenceProblems, isLegacy, isVietnamese, loadRetentionRules, storyFlow } from '../tools/retention-rules.mjs';
+import { checkBriefRetention, checkCoherence, coherenceProblems, isLegacy, isVietnamese, loadRetentionRules, storyFlow, promptRules } from '../tools/retention-rules.mjs';
 import { pictureProblems, pictureProfile, storyProblems, settingProblems } from '../tools/brief-gate.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -62,6 +62,21 @@ test('each hold check fires on the edit that breaks it', () => {
   const test100 = read('examples/story-drafts/stairs-one-sentence-100-days.json');
   test100.habit.shots.at(-2).test = false;
   assert.match(checkCoherence(test100).join('\n'), /đến quá sớm|phải là ngày 100/);
+});
+
+test('a mystery is told cold: words that announce the fear stop, in a mystery only (owner 24/12)', () => {
+  const told = (shape, line) => {
+    const b = read('examples/story-drafts/zanzibar-bluff.json');
+    b.shape = shape;
+    b.beats[2].narration += ` ${line}`;
+    return checkCoherence(b).join('\n');
+  };
+  for (const line of ['It is a chilling sight.', 'What really happened that night?', 'Some say he ran.']) {
+    assert.match(told('mystery', line), /truyện bí ẩn kể lạnh/, line);
+    assert.doesNotMatch(told('bluff', line), /truyện bí ẩn kể lạnh/, line);
+  }
+  assert.doesNotMatch(told('mystery', 'The lamp is still warm.'), /truyện bí ẩn kể lạnh/);
+  assert.match(promptRules(undefined, 'history').join('\n'), /shape is "mystery"/);
 });
 
 test('a new brief with no spine or links stops; the same brief from before the rule only warns', () => {
