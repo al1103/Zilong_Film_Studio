@@ -10,6 +10,7 @@ và nối vào `brief-gate`, `render-check`, `giao-check`. Chưa có những th�
 
 ```bash
 python3 tools/world25/run.py examples/world25/lang-mai-rom.json --stills   # một khung mỗi giây, ra sheet.png
+python3 tools/world25/run.py <cảnh.json> --beats    # một khung đủ nét mỗi cảnh, để duyệt trước khi dựng
 python3 tools/world25/run.py <cảnh.json> --draft    # cả phim, nửa độ phân giải; cần "brief" đã qua cổng truyện
 python3 tools/world25/run.py <cảnh.json>            # 1080x1920; như trên
 ```
@@ -30,8 +31,10 @@ khung; lúc máy còn chạy chỉ xét người được bám).
 | `camera.settle` | `x`, `time`: thôi bám và dừng ở x đó |
 | `actors[]` | `id`, `cast` (bỏ trống thì theo id), `height`, `at`, `to` + `walk: [giây, giây]`, `mood: [[giây, dáng], ...]`, `mayLeave` |
 
-- Hình có sẵn: `hero`, `reeve`, `mother`, `child`, `elder`. Dáng: `calm`, `blink`, `talk`, `shock` (tự nhảy giật mình), `worry`,
-  `happy`; riêng `hero` có `point` và `<dáng>-free` (không cầm điện thoại). Chỉ `hero` có dáng đi. Thêm người ở `cast.py`.
-- Trong bối cảnh `village`, đường làng chạy theo x quanh y = 0, nhà ở y dương, biển ở y âm.
+- Hình có sẵn: `hero`, `reeve`, `mother`, `child`, `elder`, `healer` (bà lang), `girl`, `girlcup` (cầm cốc), `cow` (`calm`, `look`,
+  `tail` nhấc đuôi). `face: "left"` lật mặt sang trái; mặc định nhìn phải. Dáng: `calm`, `blink`, `talk`, `shock` (tự nhảy giật mình), `worry`,
+  `happy`; người làng có `reach` (với tay); riêng `hero` có `point`, `rat`, `rat-talk` (cầm chuột chết) và `<dáng>-free` (không cầm điện thoại). Chỉ `hero` có dáng đi. Thêm người ở `cast.py`.
+- Trong bối cảnh `village`, đường làng chạy theo x quanh y = 0, nhà ở y dương, biển ở y âm. Chỗ có sẵn: nồi thuốc
+  (-4,4; 2,5), giếng (6,2; 2,8), song chuồng (-9,5; 4,9), suối quanh x = -15 chảy ra biển, bìa rừng từ x = 16.
 - Bối cảnh mới: file `sets/<tên>.py` có `build(k)` trả về hàm `ground(x, y)` là độ cao mặt đất. Khung chỉ được phụ thuộc file cảnh và số
   khung.

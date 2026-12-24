@@ -31,8 +31,9 @@ def spline(pts, n=10, closed=True):
 
 
 class Pen:
-    def __init__(self):
-        self.im = Image.new('RGBA', (W * K, H * K))
+    def __init__(self, w=W, h=H):
+        self.w, self.h = w, h
+        self.im = Image.new('RGBA', (w * K, h * K))
         self.d = ImageDraw.Draw(self.im)
 
     def dots(self, pts, w, c):
@@ -56,7 +57,7 @@ class Pen:
             ImageDraw.Draw(m).polygon([(x * K, y * K) for x, y in q], fill=255)
             edge, dark = shade
             cut = Image.new('L', self.im.size)
-            ImageDraw.Draw(cut).polygon([(0, 0), ((edge + 14) * K, 0), ((edge - 14) * K, H * K), (0, H * K)], fill=255)
+            ImageDraw.Draw(cut).polygon([(0, 0), ((edge + 14) * K, 0), ((edge - 14) * K, self.h * K), (0, self.h * K)], fill=255)
             self.im.paste(Image.new('RGBA', self.im.size, dark), (0, 0), Image.composite(m, Image.new('L', m.size), cut))
 
     def oval(self, x, y, rx, ry, c, o=8):
@@ -73,7 +74,7 @@ class Pen:
         b = Image.new('RGBA', self.im.size, (255, 253, 246, 255))
         b.putalpha(g)
         b.alpha_composite(self.im)
-        b = b.resize((W, H), Image.LANCZOS)
+        b = b.resize((self.w, self.h), Image.LANCZOS)
         (b.transpose(Image.FLIP_LEFT_RIGHT) if flip else b).save(path)
 
 
@@ -181,6 +182,18 @@ def hero(out):
             p.limb([(278, y(452)), (214, y(500)), (196, y(424))], 50, hood); p.oval(194, y(402), 24, 26, SKIN)
         elif arm == 'point':
             p.limb([(284, y(452)), (370, y(486)), (452, y(462))], 50, hood); p.limb([(478, y(458)), (512, y(450))], 18, SKIN, 7); p.oval(470, y(460), 25, 24, SKIN)
+        elif arm == 'rat':                                            # cầm đuôi con chuột chết nhấc lên
+            fur, tail = rgb((122, 104, 96)), rgb((226, 156, 150))
+            p.limb([(284, y(452)), (372, y(478)), (452, y(396))], 50, hood)
+            p.limb([(468, y(392)), (476, y(440)), (466, y(486))], 8, tail, 5)
+            p.blob([(466, y(478)), (500, y(520)), (502, y(580)), (478, y(622)), (462, y(640)), (446, y(622)), (424, y(580)), (430, y(520))], fur, shade=(446, rgb(fur, .76)))
+            for x, yy in ((432, 536), (500, 536), (430, 590), (502, 590)):
+                p.limb([(x, y(yy)), (x + (-16 if x < 460 else 16), y(yy + 12))], 9, tail, 5)
+            p.oval(438, y(604), 14, 13, tail, 6); p.oval(492, y(604), 14, 13, tail, 6)
+            for x in (452, 478):
+                p.line([(x - 6, y(600)), (x + 6, y(612))], 4); p.line([(x + 6, y(600)), (x - 6, y(612))], 4)
+            p.oval(464, y(646), 7, 6, tail, 4)
+            p.oval(458, y(384), 25, 25, SKIN)
         else:
             p.limb([(272, y(452)), (244, y(540)), (264, y(612))], 50, hood); p.oval(266, y(632), 24, 25, SKIN)
         p.save(f'{out}/hero-{name}.png')
@@ -191,14 +204,18 @@ def hero(out):
         draw(m, m, arm='up' if m == 'shock' else 'phone')
         draw(f'{m}-free', m, arm='down')
     draw('point', 'talk', arm='point')
+    draw('rat', 'worry', arm='rat')
+    draw('rat-talk', 'talk', arm='rat')
 
 
-def villager(out, name, tunic, hose, skin=SKIN, hair=None, beard=None, cover=None, dress=False, tool=None, small=1.0):
+def villager(out, name, tunic, hose, skin=SKIN, hair=None, beard=None, cover=None, dress=False, tool=None, apron=None, long_hair=False, cup=False):
     dark = rgb(tunic, .76)
 
-    def draw(mood):
+    def draw(mood, pose=None):
         p = Pen()
-        up = mood == 'shock'
+        up = mood == 'shock' and not pose
+        if long_hair:
+            p.blob([(CX - 104, 250), (CX - 124, 380), (CX - 96, 486), (CX - 30, 470), (CX + 40, 476), (CX + 100, 488), (CX + 124, 380), (CX + 104, 250)], rgb(hair, .8))
         if tool:
             tx, top = 476, 150 if up else 196
             p.limb([(tx, top + 60), (tx - 14, GROUND - 6)], 13, rgb((146, 100, 60)), 6)
@@ -209,15 +226,28 @@ def villager(out, name, tunic, hose, skin=SKIN, hair=None, beard=None, cover=Non
             p.limb([(CX + x, 660), (CX + x, 812)], 48, hose); p.limb([(CX + x - 6, 836), (CX + x + 34, 838)], 36, rgb((96, 66, 48)))
         b, w = (816, 124) if dress else (706, 104)
         p.blob([(CX - 62, 412), (CX, 402), (CX + 62, 412), (CX + 82, 560), (CX + w, b - 14), (CX + w * .5, b), (CX, b - 6), (CX - w * .5, b), (CX - w, b - 14), (CX - 82, 560)], tunic, shade=(CX - 42, dark))
+        if apron:
+            p.blob([(CX - 50, 590), (CX + 58, 590), (CX + 76, 770), (CX + 6, 782), (CX - 62, 770)], apron, 5, shade=(CX - 34, rgb(apron, .86)))
         p.limb([(CX - 78, 578), (CX, 588), (CX + 78, 578)], 17, rgb((104, 70, 46)), 6)
+        if apron:                                                     # túi thuốc và bó lá ở thắt lưng
+            p.blob([(CX + 34, 596), (CX + 78, 596), (CX + 84, 650), (CX + 56, 664), (CX + 30, 650)], rgb((150, 104, 64)), 6)
+            for a in (-12, 0, 12):
+                p.limb([(CX - 48, 592), (CX - 50 + a, 640)], 9, rgb((104, 148, 70)), 4)
         far, near = [(CX - 58, 452), (CX - 104, 528), (CX - 92, 612)], [(CX + 60, 452), (CX + 106, 528), (CX + 92, 612)]
         if up:
             far, near = [(CX - 58, 452), (CX - 128, 476), (CX - 144, 396)], [(CX + 60, 452), (CX + 130, 476), (CX + 146, 396)]
         if tool:
             near = [(CX + 60, 452), (CX + 122, 540), (464, 508 if not up else 470)]
+        if pose == 'reach':                                            # với tay về phía trước (vạch cổ, chỉ, dắt bò)
+            near = [(CX - 20, 452), (CX + 76, 486), (CX + 170, 420)]
+        if cup:
+            near = [(CX + 60, 452), (CX + 70, 540), (CX - 6, 560)]
         for pts, c in ((far, dark), (near, tunic)):
             p.limb(pts, 46, c); e = pts[-1]; dy = -20 if up and not (tool and pts is near) else 16
             p.oval(e[0] + (6 if tool and pts is near else 0), e[1] + dy, 23, 25, skin)
+        if cup:
+            p.blob([(CX - 62, 520), (CX - 4, 520), (CX - 12, 584), (CX - 54, 584)], rgb((168, 116, 70)), 6, smooth=False)
+            p.oval(CX - 33, 520, 28, 8, rgb((126, 200, 214)), 5)
         x, y = CX, 276
         if cover:
             p.blob([(x - 122, y + 92), (x - 136, y - 10), (x - 100, y - 104), (x, y - 150), (x + 100, y - 104), (x + 136, y - 10), (x + 122, y + 92), (x + 74, y + 142), (x, y + 156), (x - 74, y + 142)], cover, shade=(x - 84, rgb(cover, .82)))
@@ -227,10 +257,47 @@ def villager(out, name, tunic, hose, skin=SKIN, hair=None, beard=None, cover=Non
         if hair:
             p.blob([(x - 78, y - 6), (x - 98, y + 58), (x - 120, y + 20), (x - 122, y - 50), (x - 74, y - 120), (x + 6, y - 136), (x + 84, y - 112), (x + 120, y - 46), (x + 116, y + 14), (x + 92, y - 40), (x + 30, y - 58), (x - 30, y - 50)], hair, shade=(x - 70, rgb(hair, .78)))
         face(p, x + 4, y + 2, mood, skin, beard=bool(beard))
-        p.save(f'{out}/{name}-{mood}.png', flip=True)
+        p.save(f'{out}/{name}-{pose or mood}.png')
 
     for m in FACES:
         draw(m)
+    draw('worry', 'reach')
+
+
+def cow(out):
+    """Bò nhìn ngang, đầu bên trái: calm, tail (nhấc đuôi), look (quay nhìn)."""
+    w, h, g = 1000, 760, 726
+    hide, patch, pink = rgb((248, 238, 222)), rgb((150, 84, 52)), rgb((240, 170, 158))
+
+    def draw(pose):
+        p = Pen(w, h)
+        up = pose == 'tail'
+        tail = [(842, 262), (916, 190), (932, 96), (896, 60)] if up else [(842, 262), (892, 330), (888, 450), (896, 520)]
+        p.limb(tail, 16, hide, 7)
+        t = tail[-1]
+        p.blob([(t[0] - 20, t[1] - 22), (t[0] + 24, t[1] - 20), (t[0] + 22, t[1] + 34), (t[0] - 4, t[1] + 52), (t[0] - 26, t[1] + 26)], patch, 7)
+        for x, c in ((372, .84), (790, .84), (300, 1), (720, 1)):
+            p.limb([(x, 480), (x, g - 42)], 58, rgb(hide, c)); p.limb([(x - 8, g - 20), (x + 8, g - 20)], 36, rgb((92, 74, 66)))
+        p.blob([(700, 520), (776, 520), (770, 572), (736, 590), (704, 570)], pink)
+        p.blob([(236, 330), (288, 236), (450, 214), (640, 222), (800, 232), (862, 300), (856, 440), (790, 528), (560, 552), (340, 534), (246, 452)], hide)
+        for q in ([(480, 226), (610, 224), (640, 320), (560, 392), (470, 330)], [(720, 260), (812, 262), (830, 372), (762, 432), (704, 356)], [(330, 420), (430, 408), (452, 500), (380, 520), (316, 488)]):
+            p.blob(q, patch, 0)
+        p.dots([(330, 532), (560, 549), (782, 526)], 9, rgb(hide, .84))
+        dy = -26 if pose == 'look' else 0
+        p.blob([(330, 270), (300, 420), (220, 430), (150, 350 + dy), (220, 230 + dy)], hide)                       # cổ
+        p.limb([(150, 214 + dy), (128, 160 + dy)], 20, rgb((232, 214, 176)), 7); p.limb([(258, 210 + dy), (286, 160 + dy)], 20, rgb((232, 214, 176)), 7)
+        p.blob([(118, 238 + dy), (52, 222 + dy), (40, 258 + dy), (108, 278 + dy)], patch); p.blob([(286, 236 + dy), (352, 222 + dy), (362, 258 + dy), (296, 278 + dy)], patch)
+        p.blob([(122, 214 + dy), (204, 192 + dy), (284, 214 + dy), (290, 310 + dy), (262, 400 + dy), (204, 420 + dy), (146, 400 + dy), (116, 310 + dy)], hide)
+        p.blob([(122, 218 + dy), (196, 198 + dy), (190, 300 + dy), (150, 330 + dy), (122, 300 + dy)], patch, 0)
+        p.blob([(132, 368 + dy), (204, 348 + dy), (276, 368 + dy), (280, 424 + dy), (204, 452 + dy), (128, 424 + dy)], pink)
+        for x in (172, 236):
+            p.oval(x, 396 + dy, 9, 12, rgb((150, 74, 74)), 0)
+            p.oval(x, 288 + dy, 21, 25, WHITE, 4); p.oval(x + 3, 292 + dy, 11, 14, INK, 0); p.oval(x + 7, 286 + dy, 4, 5, WHITE, 0)
+        p.line([(180, 428 + dy), (204, 434 + dy), (228, 428 + dy)], 6)
+        p.save(f'{out}/cow-{pose}.png')
+
+    for q in ('calm', 'look', 'tail'):
+        draw(q)
 
 
 def main(argv):
@@ -244,6 +311,10 @@ def main(argv):
     villager(out, 'mother', rgb((94, 134, 104)), rgb((120, 98, 76)), cover=rgb((240, 230, 208)), dress=True)
     villager(out, 'child', rgb((206, 166, 78)), rgb((142, 116, 86)), hair=rgb((222, 176, 92)))
     villager(out, 'elder', rgb((104, 112, 156)), rgb((112, 100, 92)), beard=rgb((204, 200, 192)), cover=rgb((84, 92, 134)))
+    villager(out, 'healer', rgb((132, 62, 88)), rgb((120, 98, 76)), cover=rgb((246, 238, 220)), dress=True, apron=rgb((232, 214, 176)))
+    villager(out, 'girl', rgb((126, 172, 196)), rgb((130, 106, 84)), skin=rgb((252, 214, 190)), hair=rgb((186, 112, 58)), dress=True, long_hair=True)
+    villager(out, 'girlcup', rgb((126, 172, 196)), rgb((130, 106, 84)), skin=rgb((252, 214, 190)), hair=rgb((186, 112, 58)), dress=True, long_hair=True, cup=True)
+    cow(out)
     print(f'{len(os.listdir(out))} PNG -> {out}')
     return 0
 
