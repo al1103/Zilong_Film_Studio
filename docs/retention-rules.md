@@ -55,6 +55,20 @@ Thêm ngày 24/12, từ việc viết lại bốn truyện phim vẽ (hai ngư�
 14. **Một số đo nói một lần**, bằng thứ người xem hình dung được; không câu bình luận, rào đón hay dẫn nguồn trong lời kể
     ("Roman tradition says" để vào mô tả); không hook bằng ẩn dụ khuôn ("time bomb"), nói vật thật.
 
+**Năm kiểu câu mở** (chủ repo 24/12; học từ skill `hook-writing` của inReels). Chọn đúng một, nhắm ≤ 8 từ khi đọc (máy chặn trên 10):
+
+| Kiểu | Làm gì |
+|---|---|
+| đảo ngược | nói điều người xem đang tin, rồi bẻ gãy |
+| con số tưởng sai | số chính xác, có nguồn, nghe khó tin |
+| cái giá trước, chủ đề sau | nói thứ sắp mất rồi mới nói đang kể chuyện gì |
+| giữa hành động | vào thẳng khoảnh khắc, không dẫn |
+| lời thú nhận | một người thừa nhận điều bất lợi cho mình, có nguồn |
+
+- Không mở bằng câu hỏi mà người xem trả lời "không" là lướt được. Câu mở hứa gì thì đoạn kết trả đúng thứ đó.
+- **Lời không nói lại hình:** hình cho thấy cánh cửa thì lời nói ai đã khoá nó. Câu chỉ tả lại khung hình thì cắt.
+- Viết hai bản để chọn thì dùng hai kiểu mở khác nhau, không phải hai cách nói một câu.
+
 Đã thử và **không** đưa vào luật (đo ở [references/hoc-kenh-lon.md](references/hoc-kenh-lon.md)): câu dài như kênh lớn, bắt buộc một vật gài sớm.
 
 **Kiểu kể (`shape`)**, chọn một, hai video liền nhau không trùng: `trap` (người xem thấy nguy trước nhân vật), `impossible-job`,
@@ -170,6 +184,23 @@ bản đồ, ít hơn 3 nhịp ở cảnh vẽ, ít hơn 2 cận cảnh (`prop`,
 không có gì mới. `STAGE_CHECK=0` bỏ qua cho một lần chạy. Ví dụ mẫu: `examples/comic-history/diomede-tomorrow-island.json`
 (bản đồ ở hook, nhịp 2 và câu kết; phòng mua bán 1867, chia đôi Today | Tomorrow, đêm Ice Curtain, vượt biển 1987).
 Các brief lịch sử cũ chỉ có bản đồ sẽ không qua bước này; viết lại khi dựng lại.
+
+### Truyện bí ẩn, án thật (`shape: "mystery"`, chủ repo 24/12)
+
+Vẫn là `genre: "history"`, mọi luật ở trên giữ nguyên. Học cách kể từ skill `scary-story-video` của inReels, không dùng dịch vụ của họ.
+
+1. **Mở bằng một chi tiết sai, nói phẳng.** Không báo trước cảm giác, không giải thích. 2–8 giây sau là bối cảnh làm nó tệ hơn.
+2. **Mỗi nhịp một manh mối**, làm manh mối trước đáng ngại hơn hoặc loại một cách giải thích.
+3. **Kể lạnh:** sự việc tự nó đáng sợ. Không "terrifying", "chilling", "eerie", không "what really happened", không "some say" (máy chặn:
+   `hold.stock.mystery`). Câu ngắn, rồi một câu dài hơn.
+4. **Cho thấy quanh nó, không cho thấy nó:** phòng trống, đồ vật bỏ dở, thời tiết, bóng lưng. Không xác, máu, hành vi gây án, nhất là
+   trong 7 giây đầu và thumbnail ([youtube-policy.md](youtube-policy.md), mục 4).
+5. **Kết trung thực:** `spine.question` là câu mà bằng chứng trả lời được. Nguyên nhân còn bỏ ngỏ thì nói thẳng một lần rồi dừng ở
+   manh mối chắc chắn cuối cùng; không đưa giả thuyết ra làm đáp án, không bài học.
+6. **Người thật:** chỉ dùng điều đã công bố, có nguồn. Không bịa lời, ý nghĩ hay `bubble` cho nạn nhân; không gọi ai là thủ phạm hay nêu
+   tên nghi phạm khi chưa bị kết án; bỏ vụ có người liên quan còn sống. `.facts.md` có mục "Còn tranh cãi / chưa biết".
+
+Máy chỉ bắt được chữ ở mục 3; mục 4–6 do A0, A2 và người chấm giữ. Nhạc stem hợp là `mystery`.
 
 ## Thể loại story: kể theo phong cách truyện
 

@@ -31,6 +31,10 @@ Mọi look dựng bằng `bash make-comic.sh <brief.json> [out.mp4]`; look `coll
 
 - **`history`:** mở bằng một người đang gặp chuyện (cảnh vẽ, không phải bản đồ), chưa nói kết quả, 4–6 nhịp leo thang, twist ở
   45–85%, kết bằng chi tiết mới ≤14 từ, 43–65 giây (130–200 từ). Sự thật trước hết; cảm xúc chỉ sau khi sự thật đã rõ.
+- **Bí ẩn, án thật** (chủ repo 24/12; `history` với `"shape": "mystery"`): mở bằng một chi tiết sai nói phẳng, mỗi nhịp một manh mối, kể
+  lạnh không chữ hù doạ, cho thấy quanh nó chứ không cho thấy xác hay máu. Không bịa lời nạn nhân, không nêu tên người chưa bị
+  kết án, bỏ vụ có người liên quan còn sống. Chưa có lời giải thì nói thẳng, kết ở manh mối chắc chắn cuối. Chi tiết
+  [retention-rules.md](../retention-rules.md), "Truyện bí ẩn, án thật".
 - **`story`** (truyện hư cấu, phong cách "Ở cái làng này"): câu đầu nói tiền đề như sự thật, tới giây 5 có một người vướng vào nó; một
   tiền đề mỗi video (`premise`); ví dụ nhỏ trước (`"story": "proof"`), rồi một người chịu hậu quả (`"story": "human"`); hài trước
   cảm xúc sau; câu cuối ≤12 từ; 43 giây đến 3 phút. Không chép làng, nhân vật hay luật của kênh khác.

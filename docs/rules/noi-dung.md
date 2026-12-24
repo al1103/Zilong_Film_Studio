@@ -10,6 +10,8 @@ Số máy đọc: `shotcraft/retention-rules.json` (số ở đây khác số tr
   kết bằng chi tiết mới, không đọc lại câu đầu. Mục "Cốt truyện giữ người xem" thắng mọi luật khác, trừ sự thật.
 - **Viết hai bản rồi chọn:** 3 dàn ý, viết lời trọn hai bản từ hai góc kể, một người chỉ đọc lời chọn
   (`review-script.mjs --duel a.json b.json`). `title-to-brief` và `write-drawn` tự làm việc này.
+- **Câu mở** chọn đúng một trong năm kiểu (đảo ngược, con số tưởng sai, cái giá trước, giữa hành động, lời thú nhận); hai bản viết
+  thì hai kiểu mở khác nhau. **Lời không nói lại điều hình đã cho thấy** (chủ repo 24/12).
 - **Mạch lạc** (chủ repo 23/12: "cốt truyện phải hay mạch lạc"): brief có `shape`, `spine`, mỗi nhịp có `link` (vì thế / nhưng) và
   `ask`. Habit và Roblox chữ ngắn chỉ cần `spine`.
 - **Người lạ đọc kịch bản** (chủ repo 16/12): `node tools/review-script.mjs brief.json --fix out.json` đọc lạnh 12 giây đầu, chỉ
