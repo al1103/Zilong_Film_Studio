@@ -36,9 +36,9 @@ test('world25: mỗi người có đủ dáng mà file cảnh dùng', { skip: !h
   const names = py(`import run, cast, tempfile, os, io, contextlib
 d = tempfile.mkdtemp()
 with contextlib.redirect_stdout(io.StringIO()): cast.main(['cast.py', d])
-print(json.dumps([os.listdir(d), sorted(run.CAST), sorted(run.MOODS)]))`);
-  const [files, cast, moods] = names;
-  for (const who of cast) for (const m of moods) assert.ok(files.includes(`${who}-${m}.png`), `${who}-${m}`);
+print(json.dumps([os.listdir(d), {k: sorted(v) for k, v in run.POSES.items()}]))`);
+  const [files, poses] = names;
+  for (const [who, list] of Object.entries(poses)) for (const m of list) assert.ok(files.includes(`${who}-${m}.png`), `${who}-${m}`);
   for (const f of ['hero-point.png', 'hero-walk15.png', 'hero-calm-free.png']) assert.ok(files.includes(f), f);
 });
 

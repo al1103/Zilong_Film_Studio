@@ -65,6 +65,14 @@ class Kit:
         self.mats[key] = m
         return m
 
+    def glow(self, c, strength):
+        m = bpy.data.materials.new('glow')
+        m.use_nodes = True
+        b = m.node_tree.nodes['Principled BSDF']
+        b.inputs['Base Color'].default_value = self.lin(c)
+        b.inputs['Emission Color'].default_value, b.inputs['Emission Strength'].default_value = self.lin(c), strength
+        return m
+
     def obj(self, verts, faces, m, smooth=False, bevel=0, parent=None, colours=None):
         me = bpy.data.meshes.new('o')
         me.from_pydata(verts, [], faces)
@@ -126,7 +134,9 @@ class Actor:
         link(add.outputs[0], mx.inputs[2])
         link(mx.outputs[0], out.inputs[0])
         m.surface_render_method = 'DITHERED'
-        w, foot = self.h * 640 / 900, .045 * self.h
+        wide = 1000 / 760 if spec.get('cast', spec['id']) == 'cow' else 640 / 900
+        w, foot = self.h * wide, .045 * self.h
+        self.half, self.side = self.h * (.6 if wide > 1 else .21), -1 if spec.get('face') == 'left' else 1
         me = bpy.data.meshes.new('sprite')
         me.from_pydata([(-w / 2, 0, -foot), (w / 2, 0, -foot), (w / 2, 0, self.h - foot), (-w / 2, 0, self.h - foot)], [], [(0, 1, 2, 3)])
         for l, c in zip(me.uv_layers.new().data, ((0, 0), (1, 0), (1, 1), (0, 1))):
@@ -155,7 +165,7 @@ class Actor:
         for at, mood in self.s.get('mood', []):
             if t >= at:
                 name, since = mood, t - at
-        if name == 'calm' and (t * 1.0 + len(self.s['id']) * .7) % 3.1 < .12:
+        if name == 'calm' and self.s.get('cast', self.s['id']) != 'cow' and (t * 1.0 + len(self.s['id']) * .7) % 3.1 < .12:
             name = 'blink'
         return name, since
 
@@ -174,7 +184,7 @@ class Actor:
         d = eye - self.o.location
         self.o.rotation_euler = (-.35 * math.atan2(d.z - 1.4, math.hypot(d.x, d.y)), 0, math.atan2(d.y, d.x) + math.pi / 2)
         sq += .008 * math.sin(t * 3 + len(self.s['id']))
-        self.o.scale = (1 + (1 - sq) * .6, 1, sq)
+        self.o.scale = (self.side * (1 + (1 - sq) * .6), 1, sq)
 
 
 def camera_at(cam, t, dur, actors):
@@ -266,7 +276,7 @@ def main(argv):
         for a in actors:                              # run.py đọc dòng này để báo nhân vật bị cắt mép
             # máy còn chạy thì người bên đường được vào, ra khung; chỉ người được bám phải luôn đủ trong hình
             free = t - t0 < s['camera'].get('move', [0, 0])[1] and a.s['id'] != s['camera'].get('follow')
-            side = [world_to_camera_view(sc, co, a.o.matrix_world @ Vector((x * a.h * .21, 0, a.h * .5))).x for x in (-1, 1)]
+            side = [world_to_camera_view(sc, co, a.o.matrix_world @ Vector((x * a.half, 0, a.h * .5))).x for x in (-1, 1)]
             print(f"BOX {f} {n + 1} {a.s['id']} {min(side):.3f} {max(side):.3f} {int(free or bool(a.s.get('mayLeave')))}")
         sc.render.filepath = os.path.join(out, f'{f:05d}.png')
         bpy.ops.render.render(write_still=True)
