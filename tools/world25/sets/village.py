@@ -161,8 +161,14 @@ def build(k):
     fire = [k.glow(c, e) for c, e in (((226, 62, 8), .9), ((250, 128, 12), 1.1))]
     for i in range(14):
         a, r, hh = i * .45, .16 + .3 * (i % 2), random.uniform(.35, .62)
-        bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=.13, radius2=0, depth=hh, location=(x + r * math.cos(a), y + r * math.sin(a), gz + .08 + hh / 2))
-        bpy.context.object.data.materials.append(fire[i % 2])
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=.15, location=(x + r * math.cos(a), y + r * math.sin(a), gz + .2))
+        o = bpy.context.object
+        for v in o.data.vertices:                         # giọt lửa: đáy tròn, ngọn vuốt nhọn và lệch
+            up = max(0, v.co.z / .15)
+            v.co.x, v.co.y, v.co.z = v.co.x * max(0, 1 - up) ** .6 + .06 * up * math.sin(i), v.co.y * max(0, 1 - up) ** .6, v.co.z * (1 + 2.2 * up * hh / .5)
+        for p in o.data.polygons:
+            p.use_smooth = True
+        o.data.materials.append(fire[i % 2])
     for i in range(6):
         k.box((x, y, gz + .1), (1.5, .16, .16), wood, .05, rot=(0, .1, i * 1.05))
     for a in (.5, 2.6, 4.7):
