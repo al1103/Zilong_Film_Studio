@@ -5,6 +5,7 @@ const plan=await (await fetch('plan.json')).json();
 const drops=[];
 for(const s of plan.scenes){
   const g=set(0,0,s.z,s.from,s.to);
+  if(s.roll)g.rotation.z=s.roll*Math.PI/180;      // a tilted camera, made by tipping the set
   if(s.tear){
     wallWithHole(g,'#1b1817',0,0,-.06,26,18,0,0,s.tear.w*.96,s.tear.h*.97);
     const d={at:s.tear.at+1.95,mesh:null};drops.push(d);

@@ -76,3 +76,15 @@ test('new history Shorts take the collage look; drawn films, long films and own 
   assert.deepEqual(craftProblems(brief), []);
   assert.match(read('make-collage.sh'), /GATE_LOOK=collage[^]*brief-gate\.mjs/);
 });
+
+test('the camera changes angle from beat to beat, and stays level around a torn picture', () => {
+  const film = plan();
+  const tear = film.scenes.findIndex((s) => s.tear);
+  assert.deepEqual(film.scenes[tear].camera.slice(0, 2), ['level', 'level']);
+  assert.deepEqual(film.scenes[tear + 1].camera.slice(0, 2), ['level', 'level']);
+  assert.ok(new Set(film.scenes.map((s) => s.camera.slice(0, 2).join('>'))).size >= 3);
+  const angled = film.camera.filter((k) => Math.abs(k[1]) > 3 || Math.abs(k[2]) > 3);
+  assert.ok(angled.length >= 4, 'the camera really moves off the middle');
+  const own = python("b=json.load(open('examples/collage/mona-lisa-theft.json'))\nb['beats'][1].setdefault('collage',{})['angle']='high'\nprint(json.dumps(build.plan(b)['scenes'][1]['camera']))");
+  assert.deepEqual(own.slice(0, 2), ['high', 'high']);
+});

@@ -43,6 +43,13 @@ Chạy theo thứ tự, trượt là dừng, sửa rồi mới đi tiếp:
 Đoạn nào lâu không có gì mới, code tự chèn một cú cắt cận vào hình. Cổng máy không chấm được đẹp hay xấu: agent giao bài
 phải xem khung xem trước (`STILLS=...`) bằng mắt trước khi giao.
 
+## Góc máy (chủ repo 24/12: "góc cam các kiểu thì sao", "Làm tiếp")
+
+Cảnh cắt giấy là cảnh 3D, nên máy quay đổi góc thật, mỗi nhịp một kiểu, tự chọn: nhìn từ dưới lên (`low`), từ trên
+xuống (`high`), chếch trái, chếch phải (`left`, `right`, hai cái này lượn sang nhau), ngang tầm (`level`); đẩy vào sát
+hoặc lùi ra; cú cắt cận nhìn từ góc khác với cú đang chạy; nhịp `role: "twist"` nghiêng 3 độ. Nhịp xé hình và nhịp ngay
+sau cú xé giữ ngang tầm để máy bay thẳng qua lỗ. Muốn chỉ định thì ghi `collage.angle`: một tên, hoặc `["left", "level"]`.
+
 ## Viết brief (mọi model, cả DeepSeek)
 
 Brief lịch sử bình thường là đủ: model chỉ viết JSON, code tự dàn cảnh, không model nào phải viết code hay chấm hình.
