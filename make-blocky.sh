@@ -46,10 +46,20 @@ SHOTS=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[
 if node tools/render-cache.mjs ready "$WORK/prev" "$KEY" "$SHOTS"; then
   echo "[make-blocky] bản xem trước không đổi, dùng lại $SHOTS khung"
 else
-  node tools/render-cache.mjs begin "$WORK/prev" "$KEY"
+  node tools/render-cache.mjs begin "$WORK/prev" "$KEY" "$FMT" "$WORK/tl.json" "$RES" "$SAMPLES"
   rm -f "$OUT"/preview/shot-*.png
-  blender -b --factory-startup --python "$SCENE" -- --timeline "$WORK/tl.json" --faces "$WORK/faces" \
-    --out "$WORK/prev" --res $RES --samples "$SAMPLES" --preview > "$WORK/preview.log" 2>&1
+  # Only the shots with no picture of this version, dealt out to JOBS Blender processes (24/12).
+  IFS=, read -r -a todo <<< "$(node tools/render-cache.mjs missing "$WORK/prev" "$SHOTS")"
+  : > "$WORK/preview.log"
+  pids=()
+  for ((j = 0; j < JOBS && j < ${#todo[@]}; j++)); do
+    pick=()
+    for ((i = j; i < ${#todo[@]}; i += JOBS)); do pick+=("${todo[$i]}"); done
+    blender -b --factory-startup --python "$SCENE" -- --timeline "$WORK/tl.json" --faces "$WORK/faces" \
+      --out "$WORK/prev" --res $RES --samples "$SAMPLES" --preview --shots "$(IFS=,; echo "${pick[*]}")" >> "$WORK/preview.log" 2>&1 &
+    pids+=($!)
+  done
+  for p in ${pids[@]+"${pids[@]}"}; do wait "$p"; done
   # Blender exits 0 on a Python error: a look sheet with holes must not reach the reviewer
   node tools/render-cache.mjs ready "$WORK/prev" "$KEY" "$SHOTS" || { echo "[make-blocky] Blender dựng thiếu khung xem trước, xem $WORK/preview.log" >&2; exit 1; }
 fi
@@ -67,16 +77,18 @@ if [ "$APPROVED" != 1 ]; then
 fi
 
 FRAMES=$(node -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1]));console.log(Math.round(t.duration*t.fps))' "$WORK/tl.json")
-PER=$(( (FRAMES + JOBS - 1) / JOBS ))
-node tools/render-cache.mjs begin "$WORK/frames" "$KEY"
+node tools/render-cache.mjs begin "$WORK/frames" "$KEY" "$FMT" "$WORK/tl.json" "$RES" "$SAMPLES"
 pids=()
-for ((j = 0; j < JOBS; j++)); do
-  a=$(( j * PER )); b=$(( a + PER - 1 )); [ $b -ge "$FRAMES" ] && b=$(( FRAMES - 1 ))
+j=0
+# equal shares of the frames still missing, so a resumed or partly changed film keeps all JOBS busy
+for range in $(node tools/render-cache.mjs ranges "$WORK/frames" "$FRAMES" "$STEP" "$JOBS"); do
+  a=${range%-*}; b=${range#*-}
   blender -b --factory-startup --python "$SCENE" -- --timeline "$WORK/tl.json" --faces "$WORK/faces" \
     --out "$WORK/frames" --res $RES --samples "$SAMPLES" --step "$STEP" --frames "$a-$b" > "$WORK/render-$j.log" 2>&1 &
   pids+=($!)
+  j=$(( j + 1 ))
 done
-for p in "${pids[@]}"; do wait "$p"; done
+for p in ${pids[@]+"${pids[@]}"}; do wait "$p"; done
 HAVE=$(find "$WORK/frames" -maxdepth 1 -name '[0-9][0-9][0-9][0-9][0-9].png' | wc -l)
 if [ $(( HAVE + 1 )) -lt $(( (FRAMES + STEP - 1) / STEP )) ]; then
   echo "[make-blocky] mới có $HAVE khung trên $(( (FRAMES + STEP - 1) / STEP )), xem $WORK/render-*.log; chạy lại lệnh này để dựng tiếp phần thiếu" >&2

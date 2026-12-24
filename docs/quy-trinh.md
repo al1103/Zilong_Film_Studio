@@ -43,6 +43,9 @@ không dùng để giao.
   chính sách YouTube. Trượt thì sửa ngay ở bước đó. Cắt giấy (`make-collage.sh`) kiểm sớm chính sách.
 - Phim vẽ giữ khung đã vẽ nếu hình không đổi: chạy lại sau khi bị ngắt, hoặc chỉ sửa tiêu đề, mô tả, tags, thì không
   vẽ lại (`tools/frame-key.mjs`). Muốn vẽ lại hết: `FRESH_FRAMES=1`.
+- Truyện khối (`make-blocky.sh`): sửa một cảnh mà **không đổi độ dài câu** thì chỉ cảnh đó (và cảnh ngay sau, vì máy quay
+  nối tiếp) dựng lại, cả ở bản xem trước lẫn bản đầy đủ. Đổi lời làm câu dài ngắn đi thì mọi cảnh từ đó về sau dựng lại.
+  Gom hết góp ý rồi sửa một lượt, sửa hình trước khi sửa lời.
 - Lần đầu trên máy mới, so bản sao phải đo mọi video cũ (vài phút); kết quả được lưu cạnh thư viện video cho lần sau.
 
 ## Chỗ dễ nhầm

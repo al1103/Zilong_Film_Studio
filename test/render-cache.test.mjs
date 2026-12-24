@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { SOURCES, begin, ready, renderKey, wholePng } from '../tools/render-cache.mjs';
+import { SOURCES, begin, missing, ranges, ready, renderKey, shotKeys, wholePng } from '../tools/render-cache.mjs';
 import { planTimeline } from '../tools/town/episode.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -83,4 +83,42 @@ if '--preview' in a:
   assert.equal(run().status, 0);
   assert.deepEqual(calls(), ['preview', 'film', 'preview']);
   fs.rmSync(dir, { recursive: true });
+});
+
+test('a fix to one shot keeps the pictures of the shots it does not touch', () => {
+  const keys = shotKeys('town', timeline, quality);
+  assert.equal(keys.length, timeline.shots.length);
+  const edited = structuredClone(timeline);
+  edited.shots[3].cam = { ...edited.shots[3].cam, size: 'xclose' };
+  const after = shotKeys('town', edited, quality);
+  const changed = keys.flatMap((k, i) => (k.key === after[i].key ? [] : [i]));
+  assert.deepEqual(changed, [3, 4], 'the shot and the one whose camera starts from it');
+  assert.equal(shotKeys('blink', timeline, quality), null);
+
+  const dir = tmp();
+  begin(dir, 'a', keys);
+  const inShot = (i) => `${String(Math.ceil(keys[i].start * 30)).padStart(5, '0')}.png`;
+  for (const f of ['shot-01.png', 'shot-04.png', inShot(1), inShot(3)]) fs.writeFileSync(path.join(dir, f), png);
+  assert.deepEqual(begin(dir, 'b', after), { kept: 2, dropped: 2 });
+  assert.ok(fs.existsSync(path.join(dir, 'shot-01.png')) && fs.existsSync(path.join(dir, inShot(1))));
+  assert.deepEqual(missing(dir, 3), [2, 3]);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('the frames still to draw are shared evenly between the processes', () => {
+  const dir = tmp();
+  assert.deepEqual(ranges(dir, 8, 1, 4), [[0, 1], [2, 3], [4, 5], [6, 7]]);
+  for (let f = 0; f < 4; f += 1) fs.writeFileSync(path.join(dir, `0000${f}.png`), png);
+  assert.deepEqual(ranges(dir, 8, 1, 4), [[4, 4], [5, 5], [6, 6], [7, 7]], 'a resumed film keeps every process busy');
+  assert.deepEqual(ranges(dir, 8, 2, 2), [[4, 4], [6, 6]]);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('a scene script never carries the camera from one drawn frame to the next', () => {
+  for (const f of ['tools/town/town.py', 'tools/counter/house.py']) {
+    const code = fs.readFileSync(path.join(root, f), 'utf8');
+    const apply = code.slice(code.indexOf('\ndef apply('), code.indexOf('\ndef ', code.indexOf('\ndef apply(') + 5));
+    assert.doesNotMatch(apply, /shot\[['"]_(carry|prev)/, `${f}: a frame would depend on the process that draws it`);
+    assert.match(code, /link_shots\(/);
+  }
 });

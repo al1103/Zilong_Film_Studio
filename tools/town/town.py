@@ -594,6 +594,8 @@ def set_light(L, mood, W):
         e.position = p
         e.color = (*c, 1)
     sun, fill = L['sun'], L['fill']
+    # every mood sets everything it uses: a night shot must not inherit the fill angle of an earlier day shot
+    fill.rotation_euler = Euler((math.radians(-60), 0, math.radians(150)))
     if mood == 'dusk':
         sun.rotation_euler = Euler((math.radians(72), math.radians(10), math.radians(-120)))
         sun.data.energy, sun.data.color = 3.4, (1.0, 0.68, 0.42)
@@ -611,7 +613,6 @@ def set_light(L, mood, W):
         # side / shaded side on every wall and character, which is what makes the frame read as 3D
         sun.rotation_euler = Euler((math.radians(48), math.radians(16), math.radians(-62)))
         sun.data.energy, sun.data.color = 4.4, (1.0, 0.96, 0.88)
-        fill.rotation_euler = Euler((math.radians(-60), 0, math.radians(150)))
         fill.data.energy, fill.data.color = 0.45, (0.66, 0.78, 1.0)
         L['bg'].inputs['Strength'].default_value = 0.5
         lamp, bulbs = 0, 2
@@ -843,12 +844,6 @@ PLACE_Z = {'loa': 10.6, 'board': 3.4, 'stools': 1.4, 'banyan': 5.0, 'steps': 1.6
            'bus': 4.0, 'gate': 6.0, 'bench': 1.8, 'school': 3.5, 'pho': 2.5}
 
 
-def shot_subject(cam_spec):
-    """What the camera looks at: an actor id, a place name or a prop id."""
-    on = cam_spec.get('on', 'square')
-    return None if isinstance(on, list) else on
-
-
 def camera_for(cam_spec, u, t, actors_pos, actors_scale, carry=None):
     """Camera position for a shot.
 
@@ -937,34 +932,21 @@ def camera_for(cam_spec, u, t, actors_pos, actors_scale, carry=None):
 def end_state(cam_spec, carry=None):
     """Where this shot's camera move ends (az offset in degrees, distance factor). The next shot
     starts from there so the movement is continuous across the cut."""
-    on = cam_spec.get('on', 'square')
-    size = cam_spec.get('size', 'mid')
     move = cam_spec.get('move', 'still')
-    dist, h, aimz, lens = SIZES[size]
-    if on == 'loa' and size in ('close', 'xclose'):
-        dist *= 1.8
-    if size == 'sign':
-        dist = SIGN_DIST.get(on, dist)
     c_az, c_dist = (carry or (0.0, 1.0))
-    k = 1.0
     if move == 'push':
-        dist *= 0.9
-    elif move == 'pull':
-        dist *= 1.14
-    elif move == 'drift':
-        return (c_az + 5.0, c_dist)
-    elif move == 'orbit-l':
-        return (c_az + 14.0, c_dist)
-    elif move == 'orbit-r':
-        return (c_az - 14.0, c_dist)
-    elif move == 'crane-up':
-        return (c_az, c_dist)
-    elif move == 'crane-down':
-        return (c_az, c_dist)
-    else:
-        return (c_az + 1.5, c_dist)
-    base = dist / (SIZES[size][0] * (1.8 if (on == 'loa' and size in ('close', 'xclose')) else 1.0))
-    return (c_az, base)
+        return (c_az, 0.9)
+    if move == 'pull':
+        return (c_az, 1.14)
+    turn = {'drift': 5.0, 'orbit-l': 14.0, 'orbit-r': -14.0, 'crane-up': 0.0, 'crane-down': 0.0}.get(move, 1.5)
+    return (c_az + turn, c_dist)
+
+
+def link_shots(shots):
+    """Each shot's camera starts where the previous shot's move ended. Set once, from the timeline alone, so
+    every process (and a resumed render) draws the same picture for the same frame number."""
+    for prev, shot in zip(shots, shots[1:]):
+        shot['_carry'] = end_state(prev['cam'])
 
 
 # ---------------------------------------------------------------- one frame
@@ -988,20 +970,9 @@ def apply(S, W, L, G, cam, shot, t_abs, tint):
         pos = place_person(P, a, t, u, phase=actor_phase(a['id']), clock=t_abs)
         actors_pos[a['id']] = (pos[0], pos[1])
         actors_scale[a['id']] = P.scale
-    # match cut: when this shot looks at the same subject as the previous one, keep that camera
-    # axis (only the distance/height change), so the cut joins instead of jumping across the square
-    cam_spec = shot['cam']
-    prev_subj, prev_az = shot.get('_prev_subject'), shot.get('_prev_az')
-    subj = shot_subject(cam_spec)
-    if prev_subj is not None and subj == prev_subj and prev_az is not None:
-        # same subject: reuse the axis, but only if the new angle is not a deliberate large swing
-        if abs(((cam_spec.get('az', -90) - prev_az + 180) % 360) - 180) > 55:
-            cam_spec = dict(cam_spec, az=prev_az)
-    pos, aim, lens, cam_end = camera_for(cam_spec, u, t, actors_pos, actors_scale, carry=shot.get('_carry'))
+    # _carry comes from link_shots: a frame must not depend on which frames this process drew before it
+    pos, aim, lens, _ = camera_for(shot['cam'], u, t, actors_pos, actors_scale, carry=shot.get('_carry'))
     look_at(cam, pos, aim, lens)
-    shot['_carry'] = cam_end
-    shot['_prev_subject'] = subj
-    shot['_prev_az'] = cam_spec.get('az', -90)
     if 'crowd' in shot:
         stage_crowd(S, shot['crowd'], t, actors_pos, used_slots, pos, clock=t_abs)
     if props.get('bus_riders'):
@@ -1251,6 +1222,7 @@ def main():
     sc.camera = cam
     os.makedirs(args.out, exist_ok=True)
     shots = tl['shots']
+    link_shots(shots)
 
     if args.preview:
         pick = [int(x) for x in args.shots.split(',')] if args.shots else range(1, len(shots) + 1)

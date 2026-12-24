@@ -97,9 +97,11 @@ nhận. Bỏ qua tệp brief nào cũng không tắt được.
   bắt đầu lại từ tư thế camera trung tính nên ở điểm cắt camera **giật về điểm gốc**. Nay shot sau bắt đầu đúng từ trạng thái
   cuối của shot trước (lệch góc + hệ số khoảng cách) rồi **mờ dần trong 1/3 đầu shot** (`smooth(u/0.34)`), nên chuyển động
   camera đọc như một cày quét liên tục qua điểm cắt, không bị "reset".
-- **Khớp khung (match cut) trên cùng chủ thể:** hai shot liền nhau cùng nhìn một nhân vật/địa điểm sẽ **giữ nguyên trục
-  máy** (`az`), chỉ đổi khoảng cách và chiều cao — trừ khi góc mới lệch quá 55° (cố ý đổi hướng) thì mới cho phép đổi trục.
-  Cắt kiểu này là "khớp hình", không phải nhảy ngang qua quảng trường.
+- **Sửa 24/12:** trạng thái camera trước đây bị cộng dồn qua từng khung trong cùng một shot (không phải lấy từ shot
+  trước), nên 1/3 đầu shot `still`/`drift`/`orbit` bị quay lệch dần, và chỗ chia tiến trình bị giật. Nay `link_shots` tính
+  một lần từ timeline. Đoạn "match cut giữ trục máy" trước đây ghi ở đây chưa từng có tác dụng, đã bỏ khỏi code.
+- **Sửa 24/12:** cảnh đêm và hoàng hôn từng dùng lại góc đèn phụ của cảnh ngày dựng trước đó trong cùng tiến trình, nên
+  cùng một cảnh có thể ra hai độ sáng. Nay mọi cảnh dùng một góc đèn phụ (góc của cảnh ngày).
 - **Bước chân không trượt và không giật (`kit.act` + `actor_phase`):**
   - Nhân vật đi được lái bằng **quãng đường đã đi** (`walk_phase`), không phải thời gian → chân không trượt trên mặt đường;
     biên độ đi giảm dần về 0 ở hai đầu (`amp = 6x(1-x)/1.5`) nên khởi động và dừng mềm, không bật lại tư thế.

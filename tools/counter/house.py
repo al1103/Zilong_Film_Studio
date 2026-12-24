@@ -433,18 +433,27 @@ def camera_for(cam_spec, u, t, actors, H, carry=None):
     if move == 'shake':
         amp = (0.12 * math.exp(-u * 2.5) + 0.03) * max(0.15, dist / 8)
         pos += Vector((amp * math.sin(t * 61), amp * math.sin(t * 47 + 1), amp * math.sin(t * 53 + 2)))
-    # end state: az offset and distance factor, so the next shot can continue from here
+    return pos, aim, lens, end_state(cam_spec, carry)
+
+
+def end_state(cam_spec, carry=None):
+    """Az offset and distance factor at the end of this shot's move, so the next shot can continue from here."""
+    move = cam_spec.get('move', 'still')
+    if cam_spec.get('size') == 'prop' and cam_spec.get('on') == 'meter':
+        return (0.0, 0.92 if cam_spec.get('_n', 0) % 4 == 0 else 1.0)
+    c_az, c_dist = (carry or (0.0, 1.0))
     if move == 'push':
-        e_az, e_dist = c_az, 0.9
-    elif move == 'pull':
-        e_az, e_dist = c_az, 1.15
-    elif move == 'drift':
-        e_az, e_dist = c_az + 5.0, c_dist
-    elif move == 'still':
-        e_az, e_dist = c_az + 1.2, c_dist
-    else:
-        e_az, e_dist = c_az, c_dist
-    return pos, aim, lens, (e_az, e_dist)
+        return (c_az, 0.9)
+    if move == 'pull':
+        return (c_az, 1.15)
+    return (c_az + {'drift': 5.0, 'still': 1.2}.get(move, 0.0), c_dist)
+
+
+def link_shots(shots):
+    """Each shot's camera starts where the previous shot's move ended. Set once, from the timeline alone, so
+    every process (and a resumed render) draws the same picture for the same frame number."""
+    for prev, shot in zip(shots, shots[1:]):
+        shot['_carry'] = end_state(prev['cam'])
 
 
 def apply(S, W, I, G, cam, shot, t_abs, H):
@@ -558,17 +567,9 @@ def apply(S, W, I, G, cam, shot, t_abs, H):
     spec = dict(shot['cam'])
     if spec.get('on') == HERO:
         spec['_s0'] = hero.base * height_at(H, shot['start'] + 1e-3) / COUNTER['start']
-    # match cut: the same subject keeps the camera axis of the previous shot, so the cut joins
-    prev_subj, prev_az = shot.get('_prev_subject'), shot.get('_prev_az')
-    subj = spec.get('on')
-    if prev_subj is not None and subj == prev_subj and prev_az is not None:
-        if abs(((spec.get('az', -90) - prev_az + 180) % 360) - 180) > 55:
-            spec['az'] = prev_az
-    pos, aim, lens, cam_end = camera_for(spec, u, t, actors, H, carry=shot.get('_carry'))
+    # _carry comes from link_shots: a frame must not depend on which frames this process drew before it
+    pos, aim, lens, _ = camera_for(spec, u, t, actors, H, carry=shot.get('_carry'))
     look_at(cam, pos, aim, lens)
-    shot['_carry'] = cam_end
-    shot['_prev_subject'] = subj
-    shot['_prev_az'] = spec.get('az', -90)
 
 
 def main():
@@ -592,6 +593,7 @@ def main():
         if s['cam'].get('on') == 'meter':
             s['cam']['_n'] = n_meter
             n_meter += 1
+    link_shots(tl['shots'])
     H = tl['heights']
     fps = tl.get('fps', 30)
     bpy.ops.wm.read_factory_settings(use_empty=True)
