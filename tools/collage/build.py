@@ -9,6 +9,7 @@ Engine giấy 3D và bộ cắt ảnh là của skill paper-collage-film (@Aygra
 $COLLAGE_SKILL_DIR, ~/.claude/skills/paper-collage-film hoặc /mnt/project-files/opuscraft/skills/paper-collage-film.
 """
 import json
+import math
 import os
 import re
 import shutil
@@ -19,6 +20,13 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 W, H, FPS = 1080, 1920, 30
 WPM = 185                       # giọng chủ repo, cùng mức với retention-rules.json "stage"
 CAM_FAR, CAM_NEAR = 13.0, 11.7  # khoảng cách máy quay đầu và cuối một nhịp
+# Real camera angles (the collage is a 3D set): degrees to the side, degrees up. Owner 24/12 "góc cam các kiểu thì sao".
+ANGLES = {'level': (0, 0), 'low': (0, -22), 'high': (0, 24), 'left': (-24, 0), 'right': (24, 0)}
+# One per beat, in turn: (angle it starts at, angle it ends at, push in or pull out). Left to right circles the set.
+MOVES = [('left', 'right', 'push'), ('high', 'high', 'pull'), ('right', 'left', 'push'), ('low', 'low', 'push')]
+LOOK_Z = 0.6                    # an angled camera looks between the pictures and the words, so neither slides off frame
+ROLL = 3                        # degrees: the set tips on the turn of the story
+CAM_CLOSE = 11.2                # where a push ends (and a pull starts) on an angled shot
 DIVE = 14.0                     # cảnh sau cú xé nằm sau bức tường chừng này
 CAPTION_PX, CAPTION_Y = 66, 0.75
 # Quality limits checked before anything is drawn (owner 23/12: "lần sau render phải tốt luôn từ khâu đầu")
@@ -148,6 +156,27 @@ def place_letters(widths, height, most=3.3):
     return out, round(height * k, 3)
 
 
+def camera_move(beat, i, last, straight):
+    """(start angle, end angle, 'push'|'pull') of a beat. collage.angle: a name or [from, to] overrides. A torn
+    picture, and the set reached through it, stay level: the camera has to fly straight through the hole."""
+    if straight:
+        return 'level', 'level', 'push'
+    own = beat.get('collage', {}).get('angle')
+    a, b, move = ('low', 'low', 'push') if i == 0 else MOVES[(i - 1) % len(MOVES)]
+    if i and i == last:
+        a, b, move = 'high', 'level', 'pull'
+    if own:
+        a, b = (own, own) if isinstance(own, str) else own
+    return a, b, move
+
+
+def viewpoint(angle, dist, tx, ty, z):
+    """Camera keyframe values (position, point looked at, depth to it) seen from `angle` at `dist`."""
+    side, up = (math.radians(v) for v in angle)
+    depth = dist * math.cos(side) * math.cos(up)
+    return [round(v, 3) for v in (tx + dist * math.sin(side) * math.cos(up), ty + dist * math.sin(up), z + depth, tx, ty, depth)]
+
+
 def plan(brief, aspects=None):
     """Timing and layout of the whole film. aspects: image id -> width/height (1.0 when unknown)."""
     aspects = aspects or {}
@@ -233,12 +262,20 @@ def plan(brief, aspects=None):
         scenes.append(scene)
         drift = 0.22 * side
         hold = q(end - 0.9) if dive else end - 0.002
+        first, last, move = camera_move(beat, i, len(beats) - 1, bool(own.get('tear')) or after_dive)
+        scene['camera'] = [first, last, move]
+        if beat.get('role') == 'twist' and not own.get('tear') and not after_dive:
+            scene['roll'] = ROLL
+        # a push ends much closer than it starts, a pull the other way; level shots by a torn picture stay as they were
+        near, far = (CAM_FAR, CAM_NEAR) if first == 'level' == last else (CAM_FAR, CAM_CLOSE) if move == 'push' else (CAM_CLOSE, CAM_FAR)
 
-        def pose(at, z=z, start=start, hold=hold, drift=drift):
+        def pose(at, z=z, start=start, hold=hold, drift=drift, a=ANGLES[first], b=ANGLES[last], near=near, far=far):
             k = (at - start) / max(0.001, hold - start)
-            d = CAM_FAR + (CAM_NEAR - CAM_FAR) * k
-            x = drift + (-drift * 1.4) * k
-            return [round(at, 4), round(x, 3), round(-0.05 + 0.1 * k, 3), round(z + d, 3), round(x * 0, 3), 0, round(d, 3), 'lin']
+            angle = [a[n] + (b[n] - a[n]) * k for n in (0, 1)]
+            look = LOOK_Z if any(angle) else 0
+            x, y, depth_z, _, _, depth = viewpoint(angle, near + (far - near) * k - look, 0, 0, z + look)
+            x += drift + (-drift * 1.4) * k
+            return [round(at, 4), round(x, 3), round(y - 0.05 + 0.1 * k, 3), depth_z, 0, 0, depth, 'lin']
 
         busy = (tear_at - 0.3, tear_at + 2.6) if tear_at is not None else None
         events = sorted({start, hold} | {max(start, c['in']) for c in scene['items']} | {w['t0'] for w in scene['words']}
@@ -255,9 +292,11 @@ def plan(brief, aspects=None):
         for n, (at, until) in enumerate(cuts):
             x = 0.3 if (i + n) % 2 else -0.3
             half = 1 / (2 * FPS)                        # cut between two frames, or motion blur shows both
+            # a close cut is seen from somewhere else than the shot it interrupts
+            close = ANGLES['level' if after_dive or own.get('tear') else 'low' if first != 'low' else 'right' if x > 0 else 'left']
             camera.append(pose(at - half - 0.0005))
-            camera.append([round(at - half + 0.0005, 4), x, -0.1, round(z + CUT_D, 3), x, -0.1, CUT_D, 'lin'])
-            camera.append([round(until - half - 0.0005, 4), round(x * 0.8, 3), -0.1, round(z + CUT_D * 0.94, 3), round(x * 0.8, 3), -0.1, round(CUT_D * 0.94, 3), 'lin'])
+            camera.append([round(at - half + 0.0005, 4), *viewpoint(close, CUT_D, x, -0.1, z), 'lin'])
+            camera.append([round(until - half - 0.0005, 4), *viewpoint(close, CUT_D * 0.94, x * 0.8, -0.1, z), 'lin'])
             camera.append([round(until - half + 0.0005, 4)] + pose(until - half + 0.0005)[1:])
             sounds.append(['flick', at])
         camera.append(pose(hold))
