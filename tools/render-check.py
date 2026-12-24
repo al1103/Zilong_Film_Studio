@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from PIL import Image
@@ -27,7 +28,11 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RULES_PATH = os.path.join(ROOT, 'shotcraft', 'retention-rules.json')
-CACHE = os.environ.get('RENDER_CHECK_CACHE', os.path.join(ROOT, '.cache', 'render-check'))
+# Fingerprints of old videos are kept beside the shared library where there is one (a fresh clone would
+# otherwise measure every old video again), else in the repo.
+SHARED = '/mnt/project-files/opuscraft'
+CACHE = os.environ.get('RENDER_CHECK_CACHE',
+                       os.path.join(SHARED, '.render-check-cache') if os.path.isdir(SHARED) else os.path.join(ROOT, '.cache', 'render-check'))
 FPS = 2
 # not finished videos: previews, tests, parts of a build
 SKIP = re.compile(r'preview|[-_]test|test[-_]|\bbuild\b|ghep-thu|before-after|comic-history-test', re.I)
@@ -96,7 +101,9 @@ def cached_prints(path):
         return data['hashes'], data['flat']
     m = measure(path)
     os.makedirs(CACHE, exist_ok=True)
-    np.savez_compressed(saved, hashes=m['hashes'], flat=m['flat'])
+    part = f'{saved}.{os.getpid()}.part.npz'             # two runs may share the folder: never a half file
+    np.savez_compressed(part, hashes=m['hashes'], flat=m['flat'])
+    os.replace(part, saved)
     return m['hashes'], m['flat']
 
 
@@ -176,12 +183,19 @@ def check(video, brief=None, layout=None, dirs=(), rules=None, profile=None):
                 f'{again:.0%} khung chiếu lại hình đã hiện (tối đa {rule["repeatShare"]:.0%})'))
 
     worst, seen, broken = (0.0, ''), 0, []
-    for other in library(dirs, video):
+    def prints(path):
         try:
-            hashes, flat = cached_prints(other)
+            return path, cached_prints(path)
         except (RuntimeError, OSError, subprocess.CalledProcessError):
+            return path, None
+
+    with ThreadPoolExecutor(os.cpu_count() or 2) as pool:      # decoding is ffmpeg, one process each
+        measured = list(pool.map(prints, list(library(dirs, video))))
+    for other, found in measured:
+        if found is None:
             broken.append(os.path.basename(other))
             continue
+        hashes, flat = found
         seen += 1
         s = copied_share(m['hashes'], m['flat'], hashes, flat, rule['repeatBits'])
         if s > worst[0]:

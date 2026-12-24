@@ -17,6 +17,9 @@ The brief may carry "publish": {"title", "description", "tags": [...],
 out is made from the brief: the hook, the twist and the payoff beats give the
 frames, and the film's own cards (numbers, stamps) give the words.
 Prints JSON with the files and any problems. Needs Pillow and ffmpeg.
+
+--text-only writes the .srt, .kit.md and .kit.json before there is any video (no
+thumbnails; VIDEO is only used for the file names), for tools/preflight checks.
 """
 import json
 import os
@@ -236,6 +239,8 @@ def upload_section(brief, timeline, text):
 
 
 def main(argv):
+    text_only = '--text-only' in argv
+    argv = [a for a in argv if a != '--text-only']
     if len(argv) < 3:
         print(__doc__)
         return 1
@@ -268,10 +273,13 @@ def main(argv):
     thumbs = []
     with tempfile.TemporaryDirectory() as tmp:
         for n, p in enumerate(plans, start=1):
-            frame = p.get('frame') if p.get('frame') and os.path.isfile(p['frame']) else os.path.join(tmp, f'f{n}.png')
-            if frame.startswith(tmp):
-                frame_at(video, p['at'], frame)
-            info = thumbnail(frame, p['text'], f'{base}-thumb-{n}.png', timeline.get('look', 'paper'))
+            if not text_only:
+                frame = p.get('frame') if p.get('frame') and os.path.isfile(p['frame']) else os.path.join(tmp, f'f{n}.png')
+                if frame.startswith(tmp):
+                    frame_at(video, p['at'], frame)
+                info = thumbnail(frame, p['text'], f'{base}-thumb-{n}.png', timeline.get('look', 'paper'))
+            else:
+                info = {}
             info.update({k: v for k, v in p.items() if k != 'frame'})
             n_words = len(p['text'].split())
             if not 1 <= n_words <= 4:
