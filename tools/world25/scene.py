@@ -165,6 +165,8 @@ class Actor:
         for at, mood in self.s.get('mood', []):
             if t >= at:
                 name, since = mood, t - at
+        if 'talk' in name and int(t * 7) % 3 == 0:                            # mấp máy môi
+            name = {'talk': 'calm', 'talk-free': 'calm-free', 'rat-talk': 'rat'}[name]
         if name == 'calm' and self.s.get('cast', self.s['id']) != 'cow' and (t * 1.0 + len(self.s['id']) * .7) % 3.1 < .12:
             name = 'blink'
         return name, since
@@ -176,6 +178,9 @@ class Actor:
         if name == 'shock' and q < .54:                                       # giật mình: nhảy lên rồi nhún
             hop = .5 * math.sin(math.pi * min(1, q / .34)) if q < .34 else 0
             sq = 1 if q < .34 else 1 - .18 * math.sin(math.pi * (q - .34) / .2)
+        t0, t1 = self.s.get('walk', [0, 0])
+        if 'to' in self.s and t0 <= t < t1 and not name.startswith('walk'):   # người chưa có dáng đi: bước nhún kiểu rối giấy
+            hop = .09 * abs(math.sin(t * 7.5))
         file = f"{self.s.get('cast', self.s['id'])}-{name}.png"
         if file not in self.images:
             self.images[file] = bpy.data.images.load(os.path.join(self.dir, file))
