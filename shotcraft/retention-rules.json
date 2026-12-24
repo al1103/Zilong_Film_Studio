@@ -283,7 +283,11 @@
         "Big numbers go on the picture itself, very large: put the key number of a beat in its on-screen title (for example '300', '480 BC', '2 days').",
         "Short, plain spoken sentences for about 180 to 200 words per minute; a light joke between facts is welcome, never instead of a fact.",
         "Length: 43 to 65 seconds, which is 130 to 200 words of narration in all. Too long? Cut the beat nobody is waiting for; never rush.",
-        "The premise is the paradox the video explains, stated as plain fact. It guides you; the narration must not give it away before the twist."
+        "The premise is the paradox the video explains, stated as plain fact. It guides you; the narration must not give it away before the twist.",
+        "WHAT YOU PLANT, YOU PAY: every person or thing shown before the twist comes back with what happened to them. A girl at tea who is never mentioned again is the first thing a viewer asks about.",
+        "No sentence opens on a date (\"In 390 BCE, ...\", \"On September 2, ...\"): the tag on the picture already shows the year. Name it inside an action or leave it to the picture.",
+        "Two beats in a row never both open with \"So\" or \"But\"; say the next thing that happens and let \"link\" hold the cause.",
+        "Give a measure once, in a picture a viewer knows (\"two football pitches\", not \"a furlong, about 220 yards\"). No sentence that only comments, hedges or cites a source (\"Roman tradition says\"): that goes in the description."
       ],
       "overrides": {}
     },
@@ -734,6 +738,12 @@
       "joinStart": 0.5,
       "before": ["alesia-two-walls", "london-beer-flood-1814", "mona-lisa-theft"]
     },
+    "readers": {
+      "why": "Two blind readers, 24/12, on four films written three ways each (docs/references/hoc-kenh-lon.md): both named date lines, So or But on neighbouring beats and a person planted and never brought back as where they would leave.",
+      "dateOpener": true,
+      "joinRun": true,
+      "before": ["alesia-two-walls", "london-beer-flood-1814", "mona-lisa-theft", "zanzibar-bluff", "constantinople-chain", "dancing-plague-cure"]
+    },
     "stock": {
       "habit": [
         "WORTH IT",
@@ -750,7 +760,10 @@
         "here's the catch",
         "that's how long it took",
         "little did (he|she|they) know",
-        "changed (history|the world) forever"
+        "changed (history|the world) forever",
+        "tradition says",
+        "this is no (myth|legend|story)",
+        "time bomb"
       ],
       "town": [
         "(ba|vài) (thứ|điều|chuyện) (lạ|kỳ)",

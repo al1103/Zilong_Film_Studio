@@ -1,0 +1,270 @@
+{
+ "title": "Tea Beside a Million Pints",
+ "premise": "A tea table stands beside a wall with a million pints behind it.",
+ "shape": "trap",
+ "spine": {
+  "who": "Hannah, a little girl having tea",
+  "wants": "a quiet tea with her mother",
+  "against": "a slipped iron ring on a beer tank",
+  "stakes": "her home behind the brewery wall",
+  "turn": "the tank bursts and the beer smashes the wall",
+  "change": "a jury calls it an accident and nobody pays",
+  "question": "will the tank behind the girl hold?",
+  "answer": "the tank bursts and Hannah dies, and the brewery gets its tax back"
+ },
+ "year": 1814,
+ "place": "London",
+ "when": "1814",
+ "setting": "london-1814",
+ "cast": [
+  {
+   "id": "hannah",
+   "name": "Hannah",
+   "role": "the girl at tea",
+   "outfit": "woman-1814",
+   "look": "child"
+  },
+  {
+   "id": "crick",
+   "name": "George Crick",
+   "role": "clerk",
+   "outfit": "clerk-1814",
+   "look": "adult"
+  },
+  {
+   "id": "boss",
+   "name": "The boss",
+   "role": "boss",
+   "outfit": "clerk-1814",
+   "look": "old"
+  }
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "title": "TEA TIME",
+   "narration": "A girl is having tea beside a million pints.",
+   "place": "home",
+   "who": [
+    "hannah"
+   ],
+   "mood": "calm",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "TEA TIME"
+    }
+   ],
+   "ask": "What is holding them back?"
+  },
+  {
+   "role": "reveal",
+   "title": "RING SLIPS",
+   "narration": "They sit in a tank behind her wall, and a clerk has just seen one of its iron rings slip.",
+   "place": "brewery",
+   "who": [
+    "crick"
+   ],
+   "mood": "worry",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "RING SLIPS"
+    },
+    {
+     "kind": "number",
+     "value": 1000000,
+     "sub": "pints, about"
+    }
+   ],
+   "ask": "Who will he warn?",
+   "link": {
+    "how": "so",
+    "why": "the million pints need a ring to hold the tank"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "NO HARM",
+   "narration": "George Crick tells his boss. But the boss says rings slip two or three times a year. No harm done, he says. Make a note of it.",
+   "place": "office",
+   "who": [
+    "crick",
+    "boss"
+   ],
+   "mood": "calm",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "says",
+     "who": "boss",
+     "text": "No harm."
+    },
+    {
+     "kind": "letter",
+     "text": "Fix the ring"
+    }
+   ],
+   "ask": "Will a note be enough?",
+   "link": {
+    "how": "but",
+    "why": "the clerk saw the ring slip and the boss shrugs"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "AT TEA",
+   "narration": "So Crick writes the note, while four year old Hannah sits at tea with her mother.",
+   "place": "home",
+   "who": [
+    "hannah"
+   ],
+   "mood": "calm",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "FOUR YEARS OLD"
+    },
+    {
+     "kind": "clock",
+     "text": "5:00"
+    }
+   ],
+   "ask": "How long does the tank hold?",
+   "link": {
+    "how": "so",
+    "why": "the boss asked for a note about the ring"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "IT BURSTS",
+   "narration": "An hour passes. The note is still in his hand when the tank bursts.",
+   "place": "brewery",
+   "who": [
+    "crick"
+   ],
+   "mood": "shock",
+   "effect": "burst",
+   "show": [
+    {
+     "kind": "clock",
+     "text": "5:30"
+    },
+    {
+     "kind": "stamp",
+     "text": "TOO LATE"
+    }
+   ],
+   "ask": "Where does the beer go?",
+   "link": {
+    "how": "but",
+    "why": "a note cannot hold the slipped ring"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "THE WAVE",
+   "narration": "The beer smashes through the brick wall, and a fifteen foot wave rushes straight at that tea table.",
+   "place": "street",
+   "who": [],
+   "mood": "shock",
+   "effect": "water",
+   "show": [
+    {
+     "kind": "number",
+     "value": 15,
+     "sub": "foot wave"
+    },
+    {
+     "kind": "stamp",
+     "text": "THE WAVE"
+    },
+    {
+     "kind": "stamp",
+     "text": "NEW STREET"
+    }
+   ],
+   "ask": "Does the girl get away?",
+   "link": {
+    "how": "so",
+    "why": "the burst tank sends the beer at the wall"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "EIGHT DIE",
+   "narration": "Hannah does not survive. Eight women and children die, and every brewery worker lives.",
+   "place": "street",
+   "who": [],
+   "mood": "sad",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "number",
+     "value": 8,
+     "sub": "women and children"
+    }
+   ],
+   "ask": "Who pays for this?",
+   "link": {
+    "how": "but",
+    "why": "the wave hits the girl and not the brewery workers"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "TAX BACK",
+   "narration": "The jury's word is accident, so no family gets a penny. The brewery? It gets its beer tax back.",
+   "place": "hall",
+   "who": [
+    "boss"
+   ],
+   "mood": "sad",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "NO PAYMENT"
+    },
+    {
+     "kind": "letter",
+     "text": "Beer tax: repaid"
+    }
+   ],
+   "link": {
+    "how": "but",
+    "why": "eight died and the brewery is the one repaid"
+   }
+  }
+ ],
+ "publish": {
+  "title": "Tea Beside a Million Pints",
+  "description": "A clerk saw an iron ring slip and was told to write a note. An hour later the tank burst behind a London street.",
+  "tags": [
+   "london beer flood",
+   "1814",
+   "history",
+   "disaster",
+   "london"
+  ],
+  "thumbnails": [
+   {
+    "text": "TEA AND A TANK"
+   },
+   {
+    "text": "JUST WRITE A NOTE"
+   },
+   {
+    "text": "BEER TAX BACK"
+   }
+  ]
+ },
+ "name": "london-beer-flood-tea",
+ "sources": [
+  "Wikipedia \"London Beer Flood\"; HISTORY \"London Beer Flood\"; Barclay Perkins \"1814 beer flood\""
+ ]
+}

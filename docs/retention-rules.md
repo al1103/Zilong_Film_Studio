@@ -44,6 +44,16 @@ quả rồi dừng lại giải thích năm và nơi trên bản đồ. Bản ch
 9. **Không nói giảm để giữ bí mật:** đã nhắc thì gọi đúng tên ("rat poison", không phải "a medicine"); cú sốc đặt ở giữa truyện.
 10. **Không khuôn:** tối đa một nửa số nhịp mở bằng "So"/"But" (máy chặn), không dòng "He is <tên>", không nhồi ngày, nơi, họ tên vào một câu.
 
+Thêm ngày 24/12, từ việc viết lại bốn truyện phim vẽ (hai người đọc mù cùng chỉ ra):
+
+11. **Gài gì thì trả đó:** người hay vật đã cho thấy trước cú lật phải quay lại cùng kết cục của nó (bé gái uống trà mà không ai
+    nhắc lại là chỗ bị chê đầu tiên). Người viết và người chấm tự giữ.
+12. **Không mở câu bằng ngày tháng** ("In 390 BCE, ...", "So on this Monday in 1814, ..."): thẻ trên hình đã ghi năm (máy chặn,
+    `checkReaders`).
+13. **Hai nhịp liền nhau không cùng mở bằng "So"/"But"** (máy chặn).
+14. **Một số đo nói một lần**, bằng thứ người xem hình dung được; không câu bình luận, rào đón hay dẫn nguồn trong lời kể
+    ("Roman tradition says" để vào mô tả); không hook bằng ẩn dụ khuôn ("time bomb"), nói vật thật.
+
 Đã thử và **không** đưa vào luật (đo ở [references/hoc-kenh-lon.md](references/hoc-kenh-lon.md)): câu dài như kênh lớn, bắt buộc một vật gài sớm.
 
 **Kiểu kể (`shape`)**, chọn một, hai video liền nhau không trùng: `trap` (người xem thấy nguy trước nhân vật), `impossible-job`,
