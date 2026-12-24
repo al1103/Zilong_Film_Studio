@@ -20,6 +20,8 @@ import os
 import re
 import subprocess
 import sys
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -325,19 +327,37 @@ def main():
                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                            '-movflags', '+faststart', base + '-no-voice.mp4'], stdin=subprocess.PIPE)
+    wanted = [max(f for f in have if f <= i) if have[0] <= i else have[0] for i in range(total)]
+
+    def load(k):
+        im = Image.open(os.path.join(a.frames, f'{k:05d}.png')).convert('RGB')
+        if im.size != (W, H):
+            im = im.resize((W, H), Image.LANCZOS)
+        return finish(im, k)
+
+    # The finish look is the slow part and each frame's is independent (grain is seeded by the frame number),
+    # so it runs ahead on several threads; a short queue keeps memory flat while ffmpeg drains it in order.
+    workers = int(os.environ.get('COMPOSE_JOBS') or os.cpu_count() or 1)
+    pool = ThreadPoolExecutor(workers)
+    todo, ready = iter(dict.fromkeys(wanted)), deque()
+
+    def refill():
+        while len(ready) < workers * 2:
+            k = next(todo, None)
+            if k is None:
+                return
+            ready.append((k, pool.submit(load, k)))
+
     cache = (None, None)
     hi_idx = 0
     caps = tl['captions']
     si, shots = 0, tl['shots']
     for i in range(total):
         t = (i + 0.5) / fps
-        k = max(f for f in have if f <= i) if have[0] <= i else have[0]
-        if cache[0] != k:
-            im = Image.open(os.path.join(a.frames, f'{k:05d}.png')).convert('RGB')
-            if im.size != (W, H):
-                im = im.resize((W, H), Image.LANCZOS)
-            im = finish(im, k)
-            cache = (k, im)
+        if cache[0] != wanted[i]:
+            refill()
+            k, job = ready.popleft()
+            cache = (k, job.result())
         im = cache[1].copy()
         d = ImageDraw.Draw(im)
         if fmt == 'counter':
@@ -354,6 +374,7 @@ def main():
         if cap['start'] <= t < cap['end']:
             caption(d, W, H, cap, t, fmt, colors, top=over_sign and not (hook and t < hook_end))
         ff.stdin.write(im.tobytes())
+    pool.shutdown()
     ff.stdin.close()
     if ff.wait():
         sys.exit('[compose] ffmpeg lỗi')

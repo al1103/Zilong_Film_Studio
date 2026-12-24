@@ -24,6 +24,12 @@
   đó sẽ hỏng.
 - Không dùng hình người thật, cờ hay biểu tượng chính trị trong phim.
 - `npm test` phải xanh trước khi push.
+- **Dựng khối nhanh hơn (24/12, chủ repo "tối ưu quy trình tại làm lâu thế"):** một khung chỉ được phụ thuộc vào timeline
+  và số khung, không vào khung dựng trước đó trong cùng tiến trình (nhờ vậy mới chia tiến trình và dùng lại được). Xem
+  trước chạy `blocky.jobs` tiến trình; chỉ cảnh đổi mới dựng lại; `compose.py` chạy nhiều luồng (`COMPOSE_JOBS`).
+  Đo trên máy cloud 4 nhân, tập 79 s: xem trước 36 cảnh 463 s xuống 261 s, sửa một cảnh 463 s xuống 25 s, ghép 240 khung
+  88 s xuống 48 s. Dựng đầy đủ không nhanh hơn: 4 tiến trình (7,8 s/khung) đã là tốt nhất (1 tiến trình 13,8, 2 là 10,5).
+  Giảm `blocky.samples` 8 xuống 4 còn 5,9 s/khung, chưa đổi, chờ chủ repo.
 - **Khung dựng khối theo mã (23/12):** `tools/render-cache.mjs` gắn khung Blender với brief, code cảnh và chất lượng. Bản xem
   trước không đổi thì không dựng lại sau khi duyệt; sửa shot, bối cảnh hay look thì khung cũ bị bỏ; dựng dở thì chạy lại lệnh cũ
   để đi tiếp. Đổi tiêu đề, phụ đề, kit không phải dựng lại khung.
