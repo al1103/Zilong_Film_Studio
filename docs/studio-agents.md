@@ -104,6 +104,7 @@ khớp chúng vào khuôn dựng có sẵn và thêm các thể loại riêng c�
 | `town` | riêng repo ("Ở thị trấn này...") | story + `format: town` | 3D / 3D | `make-blocky.sh` | khi có sự thật thật |
 | `counter` | riêng repo (truyện có bộ đếm) | story + `format: counter` | 3D / 3D | `make-blocky.sh` | khi có sự thật thật |
 | `blink` | 4.1 (kênh Blink) | story (`--profile blink`) | 3D / 3D | `make-blink.sh` | khi có sự thật thật |
+| `whatif` | riêng repo (phim giả thuyết) | story + `look: world25` | 3D / 3D | mới có `tools/world25/run.py` | bắt buộc |
 | `product-ad` | 4.6 quảng cáo | chưa có | 2D / 2D, 3D | chưa có | khi có sự thật thật |
 
 Chi tiết từng hồ sơ (khung, độ dài, nhịp, giọng, cấu trúc, đóng gói) ở `shotcraft/studio-profiles.json`; số đo

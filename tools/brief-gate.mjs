@@ -19,7 +19,34 @@ import { templateProblems } from './sameness.mjs';
 export function storyProblems(brief, rules = loadRetentionRules()) {
   // A habit Short's struggle, turn and loop (checkArc) used to be scored only on the finished mp4.
   return [...checkCoherence(brief, rules), ...(brief.habit?.shots ? checkArc(brief) : []), ...settingProblems(brief),
-    ...templateProblems(brief, rules), ...sourceProblems(brief), ...loopProblems(brief), ...craftProblems(brief, rules)];
+    ...templateProblems(brief, rules), ...sourceProblems(brief), ...loopProblems(brief), ...craftProblems(brief, rules), ...whatifProblems(brief)];
+}
+
+// What-if films (look "world25", owner 25/12: "quan trọng là cốt truyện mỗi 1 video"): the world and the hero stay the
+// same from film to film, so the story has to be new each time and is written down before anything is drawn.
+const WHATIF = {
+  knows: 'điều nhân vật biết mà người ở đó không biết', needs: 'việc phải làm ngay', backfires: 'kiến thức đó gây rắc rối thế nào',
+  pays: 'cuối cùng mất gì', duel: 'bản kia kể ra sao và vì sao người đọc mù chọn bản này',
+};
+function whatifFilms(dirs = ['examples/world25', 'channel-log']) {
+  return dirs.flatMap((dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => {
+    try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return {}; }
+  }) : [])).map((x) => (x.brief?.whatif ? x.brief : x)).filter((x) => x.whatif);
+}
+export function whatifProblems(brief, films = undefined) {
+  if (brief.look !== 'world25') return [];
+  const plan = brief.whatif || {};
+  const words = (s) => new Set(String(s ?? '').toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) || []);
+  const issues = Object.entries(WHATIF).filter(([k]) => words(plan[k]).size < 2).map(([k, what]) => `Phim giả thuyết thiếu whatif.${k}: ${what}.`);
+  if (!/sources?:/i.test(brief.publish?.description || '')) issues.push('Phim giả thuyết: nhân vật bịa nhưng thế giới phải thật, mô tả cần dòng "Sources: ...".');
+  for (const old of (films ?? whatifFilms()).filter((x) => x.name !== brief.name)) {
+    const same = ['knows', 'needs', 'backfires', 'pays'].filter((k) => {
+      const [a, b] = [words(plan[k]), words(old.whatif[k])];
+      return a.size && [...a].filter((w) => b.has(w)).length / a.size >= 0.6;
+    });
+    if (same.length >= 2) issues.push(`Truyện trùng khung với "${old.name}" (${same.join(', ')}): đổi điều nhân vật cần hoặc cái giá phải trả, không chỉ đổi thời đại.`);
+  }
+  return issues;
 }
 
 // Picture craft, asked of every new drawn film (owner 23/12: "chất lượng phim thế nào phải tốt hơn hiện tại chứ",
@@ -79,7 +106,7 @@ export function sourceProblems(brief) {
 
 // Rule 5 (AGENTS.md): every number and event of a factual film has its source in <brief>.facts.md beside the brief.
 export function factsProblems(brief, briefPath) {
-  const factual = brief.habit?.shots || ['history', 'longform', 'explainer'].includes(brief.genre || (brief.comic?.panels ? 'history' : ''));
+  const factual = brief.habit?.shots || brief.look === 'world25' || ['history', 'longform', 'explainer'].includes(brief.genre || (brief.comic?.panels ? 'history' : ''));
   if (!factual || fs.existsSync(briefPath.replace(/\.json$/, '.facts.md'))) return [];
   return [`Thiếu ${path.basename(briefPath).replace(/\.json$/, '.facts.md')} cạnh brief: tra cứu và ghi nguồn cho mọi số, tên, sự kiện trước khi dựng.`];
 }

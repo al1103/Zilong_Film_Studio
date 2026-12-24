@@ -158,6 +158,27 @@
       "a0": "if-real-facts",
       "checks": { "A8": ["node tools/qa-video.mjs --genre story --style roblox"] }
     },
+    "whatif": {
+      "label": "Phim giả thuyết: một người hiện đại rơi vào thế giới khác, 2D trên map 3D",
+      "promptProfile": "repo",
+      "genre": "story",
+      "match": { "look": "world25" },
+      "dimension": { "default": "3d", "allowed": ["3d"], "note": "chủ repo 25/12 'đúng dạng này': nhân vật 2D viền trắng trong cảnh Blender (tools/world25)" },
+      "frame": [1080, 1920],
+      "length": "43–90 s",
+      "rhythm": "mở từ trên cao bay xuống nhân vật, mỗi 2–4 s có thứ mới",
+      "voice": "bản không lời + .srt tiếng Anh, chủ repo tự thu giọng",
+      "structure": "truyện mới mỗi tập (brief ghi whatif); một người, một việc phải làm ngay; kiến thức hiện đại gây rắc rối; lật 45–85%; câu cuối ≤ 12 từ là chi tiết mới",
+      "packaging": "mô tả ghi là giả thuyết, có nguồn; not medical advice khi có chuyện chữa bệnh",
+      "pipeline": null,
+      "rules": ["docs/rules/gia-thuyet.md"],
+      "docs": ["docs/world25.md", "docs/retention-rules.md"],
+      "a0": "required",
+      "checks": {
+        "A2": ["checkBriefRetention", "checkStory"],
+        "A5": ["python3 tools/world25/run.py <cảnh.json> --stills: không ai bị cắt mép, nửa dưới khung không trống"]
+      }
+    },
     "product-ad": {
       "label": "Video quảng cáo sản phẩm",
       "promptProfile": "4.6",

@@ -42,6 +42,7 @@ Không nói "xong" khi `node tools/giao-check.mjs` chưa đạt.
 | history, story, chọn look (`make-comic.sh`) | `docs/rules/lich-su.md`, `docs/rules/noi-dung.md` |
 | lịch sử kiểu cắt giấy, mặc định (`make-collage.sh`) | `docs/collage.md` |
 | cảnh 3D có bóng thật, nhân vật tờ rối (kiểu TOI, chủ repo 24/12) | `docs/scene3d.md` |
+| phim giả thuyết, nhân vật 2D trên map 3D (chủ repo 25/12) | `docs/rules/gia-thuyet.md`, `docs/world25.md` |
 | 100 ngày (`make-habit.sh`) | `docs/rules/habit.md`, `docs/rules/noi-dung.md` |
 | explainer, challenge | `docs/rules/explainer-challenge.md`, `docs/rules/noi-dung.md` |
 | phim dài 16:9 | `docs/rules/longform.md`, `docs/rules/lich-su.md` |
