@@ -25,6 +25,12 @@
   âm thanh cho mỗi thứ mới. `checkStage` chặn brief quá 40% bản đồ trước khi dựng. Chi tiết docs/retention-rules.md
   (Sân khấu lịch sử) và docs/comic-history.md.
 - **Look `collage` (cắt giấy dán 3D) là mặc định cho video lịch sử dọc** (chủ repo 23/12: "Thêm vào studio", "tôi muốn config chuyển qua full"; `comic.historyLook` trong opuscraft.config.json). `make-comic.sh` tự chuyển sang `make-collage.sh`. **Cần ảnh cho mỗi nhịp:** thiếu thì in prompt và dừng, đưa prompt cho chủ repo, không thay bằng hình vẽ code. Chi tiết [docs/collage.md](../collage.md). Muốn kiểu cũ thì ghi `"comic": {"look": "page"}`.
+- **Góc máy và cỡ cảnh của phim vẽ (chủ repo 24/12: "góc cam các kiểu thì sao"):** `tools/stage-brief.mjs` tự cắt
+  mỗi nhịp thành các cú máy (`camera.shots`, chọn trong `tools/shot-list.mjs`): toàn, trung, cận mặt, đặc tả, lia sang
+  người kia, lia từ chân lên mặt, nghiêng máy ở cú ngoặt; cận mặt ngay sau thẻ mở đầu, không lặp một khung hai lần liền.
+  `tools/comic-history/shots.py` tính khung để thẻ chữ và mặt người nói không bị cắt. Brief viết tay muốn có thì ghi
+  `camera.shots`; không ghi thì giữ một khung như cũ. Phim vẽ là 2D nên không có góc từ trên xuống hay dưới lên: cần thì
+  dựng cảnh 3D (docs/scene3d.md). Khuôn cắt giấy chưa đổi. Xem khung xem trước trước khi dựng đủ.
 - Look `page` (mặc định từ 18/12 tới 23/12). Brief dùng look này nên có 2 nhân vật cãi nhau bằng `bubble` (1–3 từ, mỗi lúc một bong bóng) và cao trào `stack` khi đất đổi chủ nhiều lần. Muốn look cũ thì ghi `"look": "paper"`.
 - Look `page` (18/12, chủ repo: "thử sử dụng lemo comic-history cho video lịch sử"): giống phim mẫu Lemo, nhân vật to 1,3×, cãi nhau bằng bong bóng thoại (`bubble`), cao trào đất chồng lớp (`stack`). Mẫu: `examples/comic-history/pheasant-island-page.json` (QA 12/12).
 - Hình chọn bằng `comic.look`: `paper` (mặc định, bản đồ giấy) hoặc `kinetic` (chữ động + đồ hoạ thông tin trên nền màu phẳng, cho chủ đề khoa học/con số không cần bản đồ; `tools/comic-history/kinetic.py`, nhạc hợp là `pulse`). Chủ repo muốn thử style khác ngoài lịch sử (16/12); video đầu: `examples/comic-history/paper-fold-moon.json`.

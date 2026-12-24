@@ -59,6 +59,7 @@ import flatcast  # noqa: E402
 import histprops  # noqa: E402
 import motion  # noqa: E402
 import scenery  # noqa: E402
+import shots  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES_PATH = os.path.join(HERE, '..', '..', 'shotcraft', 'retention-rules.json')
@@ -1159,6 +1160,98 @@ class Film:
             prev_end, prev_panel = end_v, pid
         self.plan = plan
 
+    def cut_shots(self):
+        """camera.shots of a beat (shots.py): several shot sizes and moves inside its panel."""
+        for i, (beat, step) in enumerate(zip(self.brief['beats'], self.plan)):
+            if i:
+                step['from'] = self.plan[i - 1]['end']
+            listed = (beat.get('camera') or {}).get('shots')
+            pid = step['panel']
+            if not listed or (self.panels[self.panels[pid].get('copyOf') or pid].get('kind') != 'scene'):
+                continue
+            listed = sorted(listed, key=lambda s: float(s.get('at', 0)))
+            starts = [step['t0']] + [max(step['t0'], min(step['t1'] - 0.3, self.B[i] + float(s.get('at', 0)))) for s in listed[1:]]
+            out = []
+            for spec, t0, t1 in zip(listed, starts, starts[1:] + [step['t1']]):
+                start, end, roll = self.frame_shot(spec, pid, t0, t1)
+                x0, y0 = self.P[pid]
+                out.append({'t0': t0, 't1': t1, 'roll': roll, 'start': (x0 + start[0], y0 + start[1], start[2]),
+                            'end': (x0 + end[0], y0 + end[1], end[2])})
+            step['shots'] = out
+            for e in self.events:                   # the year tag is the viewer's, not the panel's: cuts never crop it
+                if e['do'] == 'tag' and e['panel'] == pid and 'sprite' in e:
+                    e['screen'] = (e['xy'][0] * W / PW, e['xy'][1] * H / PH)
+            for s in out[1:]:                       # a cut clears the cards that were leaving: none flies across the new frame
+                for e in self.events:
+                    if e['panel'] == pid and 'sprite' in e and e.get('t_end') is not None and e['t_end'] <= s['t0'] + 0.05 < e['t_end'] + 0.6:
+                        e['leave_by'] = min(e.get('leave_by', 1e9), s['t0'] - 1 / 12)
+            step['start'], step['end'] = out[0]['start'], out[-1]['end']
+
+    def frame_shot(self, spec, pid, t0, t1):
+        """Panel-pixel views for one shot: who it is on, and which cards are up while it runs."""
+        size = spec.get('size', 'wide')
+        people = [e for e in self.events if e['do'] == 'puppet' and e['panel'] == pid and 'puppet' in e
+                  and e['t'] < t1 and e.get('t_end', self.end) > t0]
+
+        def where(e, t):
+            here = e['xy']
+            for m0, dur, a, b in e['moves']:
+                if t >= m0:
+                    u = min(1.0, (t - m0) / dur)
+                    here = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+            return here
+
+        def boxes(e, part):                       # everywhere the puppet is while the shot runs
+            h = e['puppet'].height
+            seen = [where(e, t0 + (t1 - t0) * u) for u in (0.15, 0.5, 0.9)]
+            seen = [p for p in seen if 0 <= p[0] <= PW] or seen[-1:]
+            return shots.union([shots.body(x, y, h, part) for x, y in seen])
+
+        cards = []
+        for e in self.events:
+            if e['do'] in ('number', 'stamp', 'title', 'prop', 'counter', 'bubble', 'slip') and e['panel'] == pid and 'sprite' in e \
+                    and e['t'] < t1 - 0.1 and e.get('t_end', self.end) > t0 + 0.2:
+                if 'body' in e:
+                    x, y, w, h = e['body']
+                else:
+                    (x, y), w, h = e['xy'], e['sprite'].width, e['sprite'].height
+                cards.append((x, y, x + w, y + h))
+        named = {e.get('who'): e for e in people}
+        one = named.get(spec.get('on'))
+        part = 'close' if size in ('close', 'detail') else size
+        extra = [e for e in self.events if e['panel'] == pid and e['do'] == {'geese': 'geese', 'fire': 'blaze'}.get(spec.get('on'))]
+        if extra:
+            fx, fy = self.proj[pid](extra[0]['where'])
+            half = 0.3 if spec['on'] == 'geese' else 0.14
+            subject, heads = (fx - PW * half, fy - PH * 0.1, fx + PW * half, fy + PH * 0.03), []
+        elif one:
+            subject, heads = boxes(one, part), [boxes(one, 'head')]
+        elif people:
+            subject = shots.union([boxes(e, 'medium' if size != 'wide' else 'wide') for e in people])
+            heads = [boxes(e, 'head') for e in people]
+        else:
+            subject, heads = (0, 0, PW, PH), []
+        other = None
+        if spec.get('move') == 'tilt' and one:
+            other = (boxes(one, 'legs'), [])
+        elif spec.get('move') == 'pan' and named.get(spec.get('to')):
+            to = named[spec['to']]
+            other = (boxes(to, part), [boxes(to, 'head')])
+        top = 0.3 if self.hook and t0 < self.hook['until'] else shots.SAFE[1]    # the hook card owns the top
+        others = [boxes(e, 'head') for e in people if e is not one] if one else []
+        return shots.views(spec, subject, heads, cards, PW, PH, W / H, top, other, others)
+
+    def shot_at(self, step, t):
+        return next((s for s in reversed(step['shots']) if t >= s['t0']), step['shots'][0])
+
+    def roll(self, t):
+        if self.pull and t >= self.pull[0]:
+            return 0.0
+        step = next(p for p in reversed(self.plan) if t >= p['t0'] or p is self.plan[0])
+        if 'shots' not in step:
+            return 0.0
+        return self.shot_at(step, t)['roll']
+
     def camera(self, t):
         if self.pull and t >= self.pull[0]:
             last = self.plan[-1]
@@ -1182,6 +1275,10 @@ class Film:
         elif dur and k < dur and step['from'] is not None:
             u = (k / dur) if step['enter'] == 'whip' else ease(k / dur)
             return self.lerp(step['from'], step['start'], u)
+        if 'shots' in step:                        # hard cuts between shots, each one moving
+            shot = self.shot_at(step, t)
+            begin = max(shot['t0'], step['t0'] + dur)
+            return self.lerp(shot['start'], shot['end'], ease((t - begin) / max(0.001, shot['t1'] - begin)))
         inner = max(0.001, step['t1'] - step['t0'] - dur)
         return self.lerp(step['start'], step['end'], ease((k - dur) / inner))
 
@@ -1319,6 +1416,7 @@ class Film:
         self.scissors = {k: scissors_sprite(k) for k in (4, 22)}
         self.clear_heads()
         self.keep_safe()
+        self.cut_shots()                          # after the cards have their places: frames are built round them
         for e in self.events:                         # counters keep their centre while the number widens
             if e['do'] == 'counter':
                 e['centre'] = (e['xy'][0] + e['sprite'].width / 2, e['xy'][1] + e['sprite'].height / 2)
@@ -1689,7 +1787,8 @@ class Film:
                     puppets.append(e)
                 continue
             if kind in CARD_KINDS:
-                cards.append((e, landed))
+                if 'screen' not in e:            # a screen tag is drawn over the finished frame instead
+                    cards.append((e, landed))
                 continue
             if kind == 'route':
                 u = 1.0 if landed else ease((tp - e['t']) / max(0.1, e.get('t_end', e['t'] + 1.5) - e['t']))
@@ -1747,7 +1846,7 @@ class Film:
             if end is not None and tp >= end:
                 # 'until': the card is lifted off the way it came, then gone
                 taken = any(o is not e and o['do'] in ('stamp', 'number', 'counter', 'title') and end - 0.05 <= o['t'] <= tp for o, _ in cards)
-                if tp < end + 0.6 and not landed and kind != 'bubble' and not taken:      # a bubble just goes; so does a card whose place is taken
+                if tp < end + 0.6 and not landed and kind != 'bubble' and not taken and tp < e.get('leave_by', 1e9):      # a bubble just goes; so does a card whose place is taken
                     carried(img, e['sprite'], e['xy'], t, e['t'] - (tp - end), e['t'], 650, DIRS['up'], False)
                 continue
             if kind == 'bubble':
@@ -1835,7 +1934,9 @@ class Film:
                 cx += amp * S * k * math.sin(91 * (t - at))
                 cy += amp * S * k * math.cos(67 * (t - at))
         w = h * W / H
-        box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+        roll = self.roll(t)
+        k = shots.roll_scale(roll, W, H) if roll else 1.0
+        box = (cx - w * k / 2, cy - h * k / 2, cx + w * k / 2, cy + h * k / 2)
         ib = (int(math.floor(box[0])) - 2, int(math.floor(box[1])) - 2, int(math.ceil(box[2])) + 2, int(math.ceil(box[3])) + 2)
         frame = self.world.crop(ib)
         for pid in self.order:
@@ -1845,7 +1946,10 @@ class Film:
             img = self.panel(pid, t, tp)
             if img is not None:
                 frame.paste(img, (x0 - ib[0], y0 - ib[1]))
-        out = frame.resize((W, H), Image.LANCZOS, box=(box[0] - ib[0], box[1] - ib[1], box[2] - ib[0], box[3] - ib[1]))
+        out = frame.resize((round(W * k), round(H * k)), Image.LANCZOS, box=(box[0] - ib[0], box[1] - ib[1], box[2] - ib[0], box[3] - ib[1]))
+        if roll:                                  # a tilted camera: turn the wider crop, keep the middle
+            left, upper = (out.width - W) // 2, (out.height - H) // 2
+            out = out.rotate(roll, Image.BICUBIC).crop((left, upper, left + W, upper + H))
         amount, _ = self.whip_amount(t)
         if amount > 0.05:                         # speed lines across a gutter
             d = ImageDraw.Draw(out)
@@ -1854,6 +1958,7 @@ class Film:
                 y = rng.uniform(0, H)
                 x = rng.uniform(-200, W)
                 d.line([(x, y), (x + rng.uniform(200, 600) * amount, y)], fill=INK, width=int(rng.uniform(2, 5)))
+        self.screen_tags(out, t)
         self.legend(out, t)
         self.hook_card(out, t)
         self.caption(out, t)
@@ -1862,6 +1967,13 @@ class Film:
         out.save(path + '.part', format='PNG', compress_level=1)
         os.replace(path + '.part', path)
         return i
+
+    def screen_tags(self, out, t):
+        for e in self.events:
+            if 'screen' in e and e['t'] <= t < e.get('t_end', e['t'] + 3.3):
+                k = W / PW
+                sprite = e['sprite'].resize((round(e['sprite'].width * k), round(e['sprite'].height * k)), Image.LANCZOS)
+                out.paste(sprite, (round(e['screen'][0]), round(e['screen'][1])), sprite)
 
     _caps = {}
 
@@ -2026,6 +2138,9 @@ class Film:
         issues, smallest = [], None
 
         def screen_box(e, ts):
+            if 'screen' in e:
+                (sx, sy), k = e['screen'], W / PW
+                return (sx, sy, sx + e['sprite'].width * k, sy + e['sprite'].height * k), k
             cx, cy, h = self.camera(ts)
             w = h * W / H
             x0, y0 = self.P[e['panel']]
