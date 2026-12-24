@@ -1,0 +1,143 @@
+{
+ "name": "flannan-coat",
+ "title": "What Three Lighthouse Keepers Left Behind",
+ "genre": "history",
+ "draft": "Kịch bản chữ, chưa có hình. Sự thật: flannan-coat.facts.md",
+ "premise": "A keeper comes back to his lighthouse, finds it empty, and has to work out from their clothes where three men went.",
+ "shape": "mystery",
+ "series": {
+  "kind": "curiosity",
+  "era": "modern",
+  "subject": "Flannan Isles",
+  "lang": "en"
+ },
+ "spine": {
+  "who": "Joseph Moore, a keeper coming back to his lighthouse",
+  "wants": "to find the three men he works with",
+  "against": "an empty house and nobody who saw them go",
+  "stakes": "three men he left there nineteen days ago",
+  "turn": "McArthur's coat is still in the house",
+  "change": "an empty house becomes a trail that stops at one coat",
+  "question": "What did the three keepers leave behind?",
+  "answer": "McArthur left his only coat, so Moore believed he went out in his shirt sleeves"
+ },
+ "hookCard": "NOBODY CAME OUT",
+ "beats": [
+  {
+   "role": "hook",
+   "title": "Nobody came out",
+   "narration": "Joseph Moore walks up to the lighthouse alone. His ship blew its whistle and fired a rocket. None of the three keepers came out.",
+   "ask": "Where are the three keepers?",
+   "visualContext": {
+    "composition": "Moore from behind on the path, the white tower above him, the ship small on the water below",
+    "action": "he climbs; the door of the house stays shut"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Empty beds",
+   "narration": "He works here too. He left them nineteen days ago, in December 1900. Now the beds are empty and the fire has been out for days.",
+   "link": {
+    "how": "so",
+    "why": "none of the keepers came out, so he goes in"
+   },
+   "ask": "Did something go wrong in here?",
+   "visualContext": {
+    "composition": "a small kitchen with a cold fireplace, Moore in the doorway",
+    "action": "he looks from the fireplace to the empty beds"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "The work is done",
+   "narration": "But there's no mess. The pots are washed, and up in the tower the lamp is clean and full of oil.",
+   "link": {
+    "how": "but",
+    "why": "empty beds and a dead fire look like trouble, yet the house is in order"
+   },
+   "ask": "When did they stop working?",
+   "visualContext": {
+    "composition": "clean pots on a shelf, then the great lamp",
+    "action": "the view climbs from the kitchen to the lamp"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Nine in the morning",
+   "narration": "Their last note, on a slate, is eleven days old. It was written at nine in the morning. That midnight, a passing steamer saw no light.",
+   "link": {
+    "how": "so",
+    "why": "the lamp was ready but it was never lit again"
+   },
+   "ask": "Where did they go that day?",
+   "visualContext": {
+    "composition": "the slate close up, then a dark sea with a steamer passing",
+    "action": "daylight fades on the slate; the steamer crosses under a dark tower"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Two sets of clothes",
+   "narration": "Moore knows what they wear. Two men's sea boots and waterproofs are gone. Those were only for going down to the boat landings.",
+   "link": {
+    "how": "so",
+    "why": "he needs to know where the men went after the last note on the slate"
+   },
+   "ask": "And the third man?",
+   "visualContext": {
+    "composition": "a bare stretch of wall and floor where clothes and boots should be",
+    "action": "Moore looks at one empty place, then the next"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "One coat",
+   "narration": "But the third man, Donald McArthur, left his coat behind. It's the only coat Moore has ever known him to wear.",
+   "link": {
+    "how": "but",
+    "why": "the other two were dressed for the landings"
+   },
+   "ask": "Did anyone find them?",
+   "visualContext": {
+    "composition": "a dark everyday coat lying in the plain room, wind on the window behind it",
+    "action": "Moore stops and picks up a sleeve"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "Two days",
+   "narration": "A two-day search found no one. The official report said a big wave most likely took all three. Why McArthur went outside, no one has ever found out.",
+   "link": {
+    "how": "so",
+    "why": "three men were missing and one had gone out without his coat"
+   },
+   "ask": "What does the coat tell us?",
+   "visualContext": {
+    "composition": "small figures spread along a cliff top, heavy sea below",
+    "action": "they walk the edge; a wave breaks white under them"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "Shirt sleeves",
+   "narration": "It was December, and his coat was still in the house. Moore wrote that he went out in his shirt sleeves.",
+   "link": {
+    "how": "so",
+    "why": "the search found no one, only what was in the house"
+   },
+   "visualContext": {
+    "composition": "the coat alone in the quiet room",
+    "action": "the light moves off it; hold, then stop"
+   }
+  }
+ ],
+ "publish": {
+  "description": "December 1900: Joseph Moore comes back to the Flannan Isles lighthouse and finds three keepers gone. The cause was never proven. Sources: Northern Lighthouse Board, \"Flannan Isles\" (telegram of 26 December 1900, Joseph Moore's letter, Muirhead's report of 8 January 1901); National Records of Scotland; Mike Dash, \"The Vanishing Lighthousemen of Eilean Mór\" (1998).",
+  "title": "What Three Lighthouse Keepers Left Behind",
+  "thumbnails": [
+   "NOBODY CAME OUT",
+   "3 KEEPERS GONE",
+   "ONE COAT LEFT"
+  ]
+ }
+}
