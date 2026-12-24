@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { storyProblems } from './brief-gate.mjs';
 import { checkBriefRetention, checkStage, wordCount } from './retention-rules.mjs';
+import { shotList } from './shot-list.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const readJson = (name) => JSON.parse(fs.readFileSync(path.join(HERE, 'comic-history', name), 'utf8'));
@@ -249,6 +250,7 @@ export function stageBrief(story) {
 
   let lastPlace = '';
   let lastPeople = [];
+  let lastShot = null;
   // The first stamp is the opening card itself, so it is not printed twice.
   const opening = beats[0].show.find((s) => s.kind === 'stamp');
   const hookText = opening?.text || beats[0].title;
@@ -374,6 +376,8 @@ export function stageBrief(story) {
 
     const hard = first || twist || beat.effect !== 'none';
     const zoom = i % 2 ? [1.04, 1.14] : [1.0, 1.1];
+    const shots = shotList({ i, total: beats.length, role: beat.role, effect: beat.effect, seconds, events, previous: lastShot });
+    lastShot = shots.at(-1);
     lastPlace = beat.place;
     lastPeople = who;
     return {
@@ -382,7 +386,7 @@ export function stageBrief(story) {
       narration: beat.narration,
       ...(beat.ask ? { ask: beat.ask } : {}),
       ...(i && beat.link ? { link: beat.link } : {}),
-      camera: { panel, enter: hard ? 'punch' : payoff ? 'slide' : 'cut', zoom, focus: [[0.5, 0.53], [0.5, i % 2 ? 0.57 : 0.55]] },
+      camera: { panel, enter: hard ? 'punch' : payoff ? 'slide' : 'cut', zoom, focus: [[0.5, 0.53], [0.5, i % 2 ? 0.57 : 0.55]], shots },
       events,
     };
   });
