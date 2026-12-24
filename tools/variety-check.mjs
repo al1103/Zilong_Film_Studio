@@ -40,8 +40,10 @@ import { checkFormat, loadFormats, pickNext, soundName, formatName } from './hab
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SUBJECTS_PATH = path.join(ROOT, 'shotcraft', 'body-subjects.json');
 export const loadSubjects = (file = SUBJECTS_PATH) => JSON.parse(fs.readFileSync(file, 'utf8'));
-export const defaultLog = () => process.env.VARIETY_LOG
-  || path.join(process.env.POLICY_RECENT || '/mnt/project-files/opuscraft/daily', 'variety-log.jsonl');
+// The shared daily folder only exists in the cloud project; on the owner's computer the log sits in channel-log/.
+const SHARED_DAILY = '/mnt/project-files/opuscraft/daily';
+export const defaultLog = () => process.env.VARIETY_LOG || path.join(process.env.POLICY_RECENT
+  || (fs.existsSync(SHARED_DAILY) ? SHARED_DAILY : path.join(ROOT, 'channel-log')), 'variety-log.jsonl');
 
 // Same rule as body3d.py habit_kind(): habit.kind, else the first kind in the
 // table whose match words are in habit.daily or the brief name.

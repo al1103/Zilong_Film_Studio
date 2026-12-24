@@ -80,6 +80,16 @@ Chủ repo 24/12: "viết config sau không bị lặp và không bị đánh gi
 | `stockPhrases` | có câu video nào cũng nói được ("you won't believe", "bạn có biết"...) |
 | `ownerTake` | `remind`: `giao-check` nhắc thêm ý kiến của chủ kênh; `require`: thiếu `publish.take` thì không dựng |
 
+**Làm nhiều video** (chủ repo 24/12: "config để sau này tạo video nhiều không bị"):
+
+- `giao-check` đạt thì brief tự vào `channel-log/`; video sau so với cả sổ này, không chỉ `examples/`. Commit sổ cùng
+  nguồn (bước 12). Bỏ một video thì xoá file của nó trong sổ.
+- `rotate`: không dùng lại `shape` của 2 video giao gần nhất, không dùng lại bối cảnh vẽ của video ngay trước.
+- `pace`: `giao-check` in ngày đăng sớm nhất (mặc định 1 video/ngày, theo chủ repo 23/12). Đây là mức thận trọng của
+  repo, YouTube không công bố con số. Dựng bao nhiêu cũng được, đăng thì giãn ra.
+- Chỗ cổng chưa giải được: phim vẽ chỉ có 8 cảnh nền, làm nhiều sẽ nhìn giống nhau. Lịch sử nên để cắt giấy (mặc định,
+  mỗi nhịp một ảnh riêng).
+
 Các cổng này làm video khác nhau thật hơn. Chúng **không che việc dùng AI**: câu trả lời AI use vẫn khai đúng (mục 2),
 và không ai hứa được YouTube sẽ chấm đạt.
 

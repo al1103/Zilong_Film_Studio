@@ -16,6 +16,12 @@
 //   6. câu sáo:                          cụm ai cũng nói, đúng với mọi video;
 //   7. góc riêng của chủ kênh:           publish.take (chỉ chặn khi ownerTake là "require").
 //
+// Làm nhiều video (chủ repo 24/12: "config để sau này tạo video nhiều không bị"): video đã giao tự vào sổ channel-log/
+// (giao-check.mjs ghi) và cũng nằm trong kho so sánh;
+//
+//   8. trùng tiêu đề:                    tiêu đề đã dùng cho video khác;
+//   9. xoay vòng:                        kiểu truyện ("shape") hoặc bối cảnh vẽ giống video vừa giao.
+//
 // Số đổi thành "#" nên "DAY 30 ALMOST QUIT" và "DAY 40 ALMOST QUIT" là một câu. Mức và câu chào được phép nằm ở
 // shotcraft/retention-rules.json "sameness". brief-gate.mjs tự gọi; chạy tay: node tools/sameness.mjs BRIEF.json
 import fs from 'node:fs';
@@ -81,6 +87,17 @@ export function originalityProblems(brief, rules = loadRetentionRules(), corpus 
   const stock = (config.stockPhrases || []).filter((p) => said.includes(p));
   if (stock.length) issues.push(`Câu sáo, video nào cũng nói được: ${stock.map((p) => `"${p}"`).join(', ')}. Thay bằng chi tiết chỉ có trong chuyện này.`);
 
+  const title = titleOf(brief);
+  const twin = title && others.find((c) => titleOf(c.brief) === title);
+  if (twin) issues.push(`Trùng tiêu đề với video "${twin.name}". Đặt tiêu đề chỉ đúng với video này.`);
+
+  // Rotation is about what comes next: a re-render of a delivered film is not next.
+  if (!corpus.some((c) => c.delivered && c.name === brief.name)) {
+    const used = recentlyUsed(others, config);
+    if (brief.shape && used.shape.includes(brief.shape)) issues.push(`Kiểu truyện "${brief.shape}" vừa dùng ở ${config.rotate.shape} video giao gần nhất: chọn shape khác (${used.shape.join(', ')} đang nghỉ).`);
+    if (used.setting.includes(settingOf(brief))) issues.push(`Bối cảnh "${settingOf(brief)}" vừa dùng ở video giao gần nhất: xen một thời và nơi khác.`);
+  }
+
   if (config.ownerTake === 'require' && !String(brief.publish?.take || '').trim()) {
     issues.push('Thiếu góc riêng của chủ kênh: chủ kênh tự viết một câu ý kiến hoặc trải nghiệm vào "publish.take" (model không viết hộ).');
   }
@@ -123,6 +140,44 @@ function phrases(lines, size, signature) {
   return out;
 }
 
+export const logDir = (root = ROOT) => process.env.OPUSCRAFT_LOG_DIR || path.join(root, 'channel-log');
+
+// Every film already delivered, oldest first.
+export function deliveredFilms(dir = logDir()) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((file) => {
+    try {
+      const brief = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+      return brief.delivered ? [{ name: brief.name || file.replace(/\.json$/, ''), brief, delivered: brief.delivered }] : [];
+    } catch { return []; }
+  }).sort((a, b) => String(a.delivered.at).localeCompare(String(b.delivered.at)));
+}
+
+// The first date from today with room under `perDay` uploads.
+export function uploadDate(taken, perDay, today) {
+  const day = new Date(`${today}T00:00:00Z`);
+  for (;;) {
+    const date = day.toISOString().slice(0, 10);
+    if (taken.filter((d) => d === date).length < perDay) return date;
+    day.setUTCDate(day.getUTCDate() + 1);
+  }
+}
+
+const localDay = (now) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+// Called once a film passes giao-check. A render of the same name keeps its first date and upload slot.
+export function rememberDelivery(brief, { dir = logDir(), config = loadOriginality(), now = new Date() } = {}) {
+  const films = deliveredFilms(dir);
+  const name = String(brief.name || '').replace(/[^\p{L}\p{N}._-]+/gu, '-');
+  if (!name) return null;
+  const before = films.find((f) => f.name === brief.name)?.delivered;
+  const perDay = Math.max(1, Number(config.pace?.videosPerDay) || 1);
+  const delivered = before || { at: now.toISOString(), publishAfter: uploadDate(films.map((f) => f.delivered.publishAfter), perDay, localDay(now)) };
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${name}.json`), `${JSON.stringify({ ...brief, delivered }, null, 1)}\n`);
+  return delivered;
+}
+
 export function loadCorpus(root = ROOT) {
   const out = [];
   for (const folder of FOLDERS) {
@@ -135,7 +190,22 @@ export function loadCorpus(root = ROOT) {
       } catch { /* not a brief */ }
     }
   }
-  return out;
+  // A delivered film that was also copied into examples/ counts once.
+  const delivered = deliveredFilms(logDir(root));
+  const logged = new Set(delivered.map((f) => f.name));
+  return [...out.filter((c) => !logged.has(c.name)), ...delivered];
+}
+
+const titleOf = (brief) => normalize(brief?.publish?.title || brief?.title || '');
+const settingOf = (brief) => {
+  const style = brief?.comic?.setting?.style ?? (typeof brief?.setting === 'string' ? brief.setting : '');
+  return style === 'plain' ? '' : style || '';
+};
+// What the last delivered films used, so the next one takes something else.
+export function recentlyUsed(corpus = loadCorpus(), config = loadOriginality()) {
+  const films = corpus.filter((c) => c.delivered);
+  const last = (of, n) => (n ? [...new Set(films.map((f) => of(f.brief)).filter(Boolean).slice(-n))] : []);
+  return { shape: last((b) => b.shape, config.rotate?.shape), setting: last(settingOf, config.rotate?.setting) };
 }
 
 export function templateProblems(brief, rules = loadRetentionRules(), corpus = loadCorpus(), config = loadOriginality()) {
