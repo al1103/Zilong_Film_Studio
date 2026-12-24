@@ -15,6 +15,7 @@ import { CLAUDE_MODEL, makeClient } from './llm.mjs';
 import { EFFECTS, MOODS, OUTFIT_YEARS, PLACES, SETTING_YEARS, SHOWS, missingSet, stageBrief, stagedProblems, tidyStory } from './stage-brief.mjs';
 import { BEAT_ROLES, LINKS, SPINE, loadRetentionRules, promptRules } from './retention-rules.mjs';
 import { slugify } from '../src/briefVideoUtils.js';
+import { loadOriginality, wornOpeners } from './sameness.mjs';
 
 const text = { type: 'string' };
 const obj = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
@@ -49,6 +50,16 @@ export function storySchema(rules = loadRetentionRules()) {
   });
 }
 
+// Said up front so the first draft passes: openings the channel has worn out, and lines that fit any video.
+function freshRules(rules) {
+  const config = loadOriginality();
+  const worn = wornOpeners(undefined, rules, config);
+  return [
+    ...(worn.length ? [`- The first sentence must not start with: ${worn.map((w) => `"${w}"`).join(', ')} (too many earlier films do).`] : []),
+    ...(config.stockPhrases?.length ? [`- Never use a line that fits any video, such as: ${config.stockPhrases.filter((p) => !/[^\x20-\x7e]/.test(p)).join('; ')}.`] : []),
+  ];
+}
+
 export function storyPrompt(title, source, rules = loadRetentionRules()) {
   return [
     // Everything that is the same for every film comes first: DeepSeek bills a repeated opening at a fraction.
@@ -57,6 +68,7 @@ export function storyPrompt(title, source, rules = loadRetentionRules()) {
     '',
     'Follow these rules:',
     ...promptRules(rules, 'history'),
+    ...freshRules(rules),
     '',
     '- year: the year the story happens; when: how the source dates it ("1814", "about 390 BC", "11th century"), shown on screen.',
     '- A number of 1,000 or more needs an everyday comparison with no digits in the same line ("enough to fill a stadium"), or leave the number out.',

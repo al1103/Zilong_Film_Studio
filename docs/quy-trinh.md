@@ -26,7 +26,7 @@ không dùng để giao.
 | 1 | Mở sổ studio, chia việc A0–A10 | `node tools/studio.mjs intake <thư mục> --genre G`, rồi `next` | có `studio.json`; mỗi cổng ghi bằng `gate` | BẠN |
 | 2 | Tra cứu trên mạng, ghi nguồn | viết `<tên>.facts.md` cạnh brief | mọi số, tên, sự kiện có nguồn | MÁY chỉ kiểm có file; đúng sai là BẠN, kể cả file do `write-drawn` tự ghi |
 | 3 | Viết brief | viết tay, `node tools/title-to-brief.mjs "<tiêu đề>"`, hoặc `node tools/write-drawn.mjs` (`docs/deepseek.md`) | có `shape`, `spine`, `link`, `ask`; `publish.description` có "Sources:". Viết tay thì viết **hai bản từ hai góc kể**, rồi `node tools/review-script.mjs --duel a.json b.json` chọn (không có key thì nhờ một agent khác chỉ đọc lời) | MÁY (bước 4); chọn bản: hai tool tự làm, viết tay là BẠN |
-| 4 | Cổng cốt truyện | `node tools/brief-gate.mjs <brief>` (100 ngày thêm `node tools/variety-check.mjs <brief>`) | thoát 0 | MÁY |
+| 4 | Cổng cốt truyện và chống lặp | `node tools/brief-gate.mjs <brief>` (100 ngày thêm `node tools/variety-check.mjs <brief>`) | thoát 0 | MÁY |
 | 5 | Người lạ đọc 12 giây đầu | `node tools/review-script.mjs <brief> --fix <out>` | thoát 0 | BẠN: `make-comic.sh` chạy hộ nhưng vẫn dựng khi còn góp ý hoặc thiếu key |
 | 6 | Đủ ảnh và nhân vật | cắt giấy: `python3 tools/collage/build.py assets <brief>`; phim vẽ: `write-drawn` tự kiểm kho hình | cắt giấy thiếu ảnh thì đưa prompt cho chủ repo và chờ; phim vẽ thiếu hình thì vẽ thêm hoặc đổi đề tài | MÁY dừng khi thiếu ảnh, nguồn trang phục hoặc hình |
 | 7 | Dựng xem trước | `PREVIEW_ONLY=1 bash make-comic.sh <brief>` (hoặc `make-habit.sh`) | cổng hình đạt; phim vẽ: dòng `preflight ... PASS` và policy đạt (kiểm sớm những gì không cần video) | MÁY |
@@ -35,7 +35,7 @@ không dùng để giao.
 | 10 | Chấm bản cuối, so với video trước | `docs/output-rubric.md`; ghép khung hai video | mỗi mục ≥ 8, hơn video trước; không chấm được thì ghi rõ | BẠN |
 | 11 | Giao | mp4 không lời + `.srt` + kit + 3 thumbnail, dưới 100 MB | `node tools/giao-check.mjs <mp4> --brief <brief>` thoát 0 | MÁY (bước 9 đã gọi) |
 | 12 | Gợi ý nâng cấp, lưu nguồn và luật mới | `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md`; chép brief hoặc `.story.json` kèm `.facts.md` vào `examples/` | phim đã giao có nguồn trong repo; `npm test` xanh, push và merge; không đưa video lên git | BẠN |
-| 13 | Tải lên YouTube | | chỉ chủ repo làm | chủ repo |
+| 13 | Tải lên YouTube | | chủ repo tự thu giọng, thêm ý kiến hoặc trải nghiệm riêng (`publish.take`, model không viết hộ), rồi đăng | chủ repo |
 
 ## Đỡ mất công khi phải chạy lại
 
