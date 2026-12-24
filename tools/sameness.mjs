@@ -8,16 +8,84 @@
 //   2. câu cửa miệng của kênh:           một câu đã nằm trong `lineVideos` video trở lên;
 //   3. cụm từ rập (văn xuôi):            `phraseWords` từ liền nhau đã nằm trong `phraseVideos` video trở lên.
 //
+// Chủ repo 24/12 ("viết config sau không bị lặp và không bị đánh giá là nội dung ai"), mức ở opuscraft.config.json
+// "originality":
+//
+//   4. mở đầu cùng khuôn:                từ đầu tiên đã mở quá nhiều video ("This ...");
+//   5. bố cục lặp (phim vẽ):             thứ tự nơi chốn từng nhịp gần y hệt một video đã có;
+//   6. câu sáo:                          cụm ai cũng nói, đúng với mọi video;
+//   7. góc riêng của chủ kênh:           publish.take (chỉ chặn khi ownerTake là "require").
+//
 // Số đổi thành "#" nên "DAY 30 ALMOST QUIT" và "DAY 40 ALMOST QUIT" là một câu. Mức và câu chào được phép nằm ở
 // shotcraft/retention-rules.json "sameness". brief-gate.mjs tự gọi; chạy tay: node tools/sameness.mjs BRIEF.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRetentionRules, storyUnits } from './retention-rules.mjs';
+import { similarity } from './variety-check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // story-drafts are rewrites that were never published: not part of what the channel has shown.
-const FOLDERS = ['blink', 'body3d', 'comic-history', 'counter', 'longform', 'roblox', 'town'];
+const FOLDERS = ['blink', 'body3d', 'collage', 'comic-history', 'counter', 'drawn-stories', 'longform', 'roblox', 'town'];
+
+export function loadOriginality(root = ROOT) {
+  return JSON.parse(fs.readFileSync(path.join(root, 'opuscraft.config.json'), 'utf8')).originality || {};
+}
+
+// The first line a viewer hears, unless it is a series greeting. Shot lists (habit) have their own format rules.
+function openingLine(brief, signature) {
+  if (brief?.habit) return '';
+  const line = normalize(storyUnits(brief)[0]?.text.split(/(?<=[.!?…])\s+/)[0] || '');
+  return signature.some((s) => line.startsWith(s)) ? '' : line;
+}
+
+// First words that already open too many films. The same film rendered twice (same opening line) counts once.
+export function wornOpeners(corpus = loadCorpus(), rules = loadRetentionRules(), config = loadOriginality()) {
+  if (!config.opener) return [];
+  const signature = (rules.sameness?.signature || []).map(normalize);
+  const lines = [...new Set(corpus.map((c) => openingLine(c.brief, signature)).filter(Boolean))];
+  const count = new Map();
+  for (const line of lines) count.set(line.split(' ')[0], (count.get(line.split(' ')[0]) || 0) + 1);
+  return [...count].filter(([, n]) => n >= config.opener.videos && n / lines.length >= config.opener.share).map(([word]) => word);
+}
+
+// Where each beat is drawn, as staged (camera.panel "walls-3") or as written in a story (place "walls").
+const layoutOf = (brief) => {
+  const places = (brief?.beats || []).map((b) => String(b.camera?.panel || b.place || '').replace(/-\d+$/, ''));
+  return places.every(Boolean) ? places : [];
+};
+
+export function originalityProblems(brief, rules = loadRetentionRules(), corpus = loadCorpus(), config = loadOriginality()) {
+  const issues = [];
+  const others = corpus.filter((c) => c.name !== brief.name);
+  const signature = (rules.sameness?.signature || []).map(normalize);
+
+  const first = openingLine(brief, signature).split(' ')[0];
+  if (first && !config.opener?.before?.includes(brief.name) && wornOpeners(others, rules, config).includes(first)) {
+    issues.push(`Mở đầu cùng khuôn: nhiều video đã mở bằng "${first}...". Mở câu đầu theo cách khác (một hành động, một con số, một người).`);
+  }
+
+  const mine = layoutOf(brief);
+  if (config.layout && mine.length >= config.layout.minBeats) {
+    for (const other of others) {
+      const theirs = layoutOf(other.brief);
+      const alike = theirs.length >= config.layout.minBeats ? similarity(mine, theirs) : 0;
+      if (alike >= config.layout.max) {
+        issues.push(`Bố cục lặp: ${Math.round(alike * 100)}% thứ tự nơi chốn giống video "${other.name}" (${mine.join(', ')}). Đổi nơi hoặc thứ tự cảnh.`);
+        break;
+      }
+    }
+  }
+
+  const said = storyUnits(brief).map((u) => u.text).join(' ').toLowerCase().replace(/’/g, "'");
+  const stock = (config.stockPhrases || []).filter((p) => said.includes(p));
+  if (stock.length) issues.push(`Câu sáo, video nào cũng nói được: ${stock.map((p) => `"${p}"`).join(', ')}. Thay bằng chi tiết chỉ có trong chuyện này.`);
+
+  if (config.ownerTake === 'require' && !String(brief.publish?.take || '').trim()) {
+    issues.push('Thiếu góc riêng của chủ kênh: chủ kênh tự viết một câu ý kiến hoặc trải nghiệm vào "publish.take" (model không viết hộ).');
+  }
+  return issues;
+}
 
 export function normalize(text) {
   return String(text).toLowerCase().replace(/\*/g, '').replace(/\d[\d.,:]*%?/g, '#')
@@ -70,12 +138,12 @@ export function loadCorpus(root = ROOT) {
   return out;
 }
 
-export function templateProblems(brief, rules = loadRetentionRules(), corpus = loadCorpus()) {
+export function templateProblems(brief, rules = loadRetentionRules(), corpus = loadCorpus(), config = loadOriginality()) {
   const rule = rules.sameness || {};
   const mine = linesOf(brief, rule);
   if (!mine.length) return [];
   const others = corpus.filter((c) => c.name !== brief.name).map((c) => ({ name: c.name, lines: new Set(linesOf(c.brief, rule)) }));
-  const issues = [];
+  const issues = originalityProblems(brief, rules, corpus, config);
   const quote = (list) => list.slice(0, 5).map((l) => `"${l}"`).join(', ') + (list.length > 5 ? `, +${list.length - 5}` : '');
 
   let closest = { shared: [] };

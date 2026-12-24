@@ -67,6 +67,22 @@ trùng nguyên văn; `variety-check` cũ không bắt được vì so cả cơ q
 - `brief-gate.mjs`: video về sự kiện thật hoặc sức khoẻ phải có "Sources:" trong mô tả.
 - Số đếm chạy trên hình tới đích trong dưới 1 giây (trước đó hiện số sai như "$3.0 million" khá lâu).
 
+### Thêm 24/12: chống lặp giữa các video
+
+Chủ repo 24/12: "viết config sau không bị lặp và không bị đánh giá là nội dung ai". Mức ở `opuscraft.config.json`
+"originality", chạy trong `brief-gate.mjs` trước khi dựng:
+
+| Mục | Trượt khi |
+| --- | --- |
+| kho so sánh | nay gồm cả `examples/drawn-stories` và `examples/collage` (trước 24/12 chép lại đổi tên vẫn qua) |
+| `opener` | từ đầu câu mở đã mở từ 3 video và từ 10% số video (24/12: "This") |
+| `layout` | phim vẽ: thứ tự nơi chốn từng nhịp giống một video đã có từ 80% |
+| `stockPhrases` | có câu video nào cũng nói được ("you won't believe", "bạn có biết"...) |
+| `ownerTake` | `remind`: `giao-check` nhắc thêm ý kiến của chủ kênh; `require`: thiếu `publish.take` thì không dựng |
+
+Các cổng này làm video khác nhau thật hơn. Chúng **không che việc dùng AI**: câu trả lời AI use vẫn khai đúng (mục 2),
+và không ai hứa được YouTube sẽ chấm đạt.
+
 Cổng không thay được phần chỉ chủ repo làm: thu giọng của mình, thêm ý kiến hoặc trải nghiệm riêng, và không đăng hai video
 trông như một.
 

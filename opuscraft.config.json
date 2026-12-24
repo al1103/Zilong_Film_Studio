@@ -90,6 +90,22 @@
       ]
     }
   },
+  "originality": {
+    "opener": {
+      "videos": 3,
+      "share": 0.1,
+      "before": ["alesia-two-walls", "london-beer-flood-1814", "mona-lisa-theft"]
+    },
+    "layout": { "max": 0.8, "minBeats": 5 },
+    "stockPhrases": [
+      "you won't believe", "what happened next", "but that's not all", "but here's the thing", "here's the thing",
+      "in a world where", "have you ever wondered", "let that sink in", "the rest is history", "fast forward to",
+      "you'd never guess", "stay tuned", "like and subscribe",
+      "bạn có biết", "không ai ngờ", "hãy cùng tìm hiểu", "chuyện gì xảy ra tiếp theo", "và cái kết"
+    ],
+    "ownerTake": "remind",
+    "note": "owner 24/12 'viết config sau không bị lặp và không bị đánh giá là nội dung ai': checked before render by tools/sameness.mjs (inside brief-gate). opener: the first word of a new film may not be one that already opens videos>= films and share>= of them. layout: drawn films may not repeat another film's places beat by beat. ownerTake: remind | require, the owner's own sentence in publish.take; a model never writes it. This does not hide AI use: the YouTube AI-use answer stays truthful (docs/youtube-policy.md)."
+  },
   "town": {
     "syllablesPerSecond": 4.4,
     "duration": [
