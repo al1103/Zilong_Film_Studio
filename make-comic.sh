@@ -19,6 +19,10 @@
 # voice you record yourself to the .srt. The score is kept apart as
 # $WORK/music-stem.wav (delivery.musicStem). On by default (narration.noVoiceCut);
 # NO_VOICE=0 skips it for one run, DELIVER_MUSIC=1 puts the music back in it.
+# Before the full render, "preflight" runs every end-of-run check that needs no video (QA on story, speech rate,
+# length, layout and kit words; the YouTube policy check), so those fail in the first minute or two.
+# Drawn frames are kept between runs while nothing on screen changes (tools/frame-key.mjs): a rerun after a
+# stop, or after changing only title / description / tags, draws none again. FRESH_FRAMES=1 draws all.
 # Needs python3 with numpy, scipy and Pillow, and ffmpeg.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -134,6 +138,17 @@ look_gate() {   # the renderer and its arguments, output folder left as "$WORK/l
   "$@" --every 75
   node tools/brief-gate.mjs "$BRIEF" --frames "$WORK/look/frames"
 }
+# Everything the end-of-run checks can already tell from the brief and the timeline (story, speech rate, length,
+# phone layout, kit words, YouTube policy) is checked here, before minutes of rendering and encoding.
+preflight() {   # timeline.json of the look frames
+  local base
+  base="$WORK/preflight/$(basename "${OUT%.mp4}")"
+  rm -rf "$WORK/preflight" && mkdir -p "$WORK/preflight"
+  python3 tools/comic-history/kit.py --text-only "$NARRATED" "$1" "$base.mp4" > /dev/null
+  node tools/qa-video.mjs --preflight --script "$NARRATED" --style "$GRADE_STYLE" --layout "$1" --kit "$base"
+  local facts="${BRIEF_IN%.json}.facts.md"; [ -f "$facts" ] || facts=""
+  node tools/policy-check.mjs ${facts:+--facts "$facts"} "$base"
+}
 if [ "$LOOK" = kinetic ]; then
   look_gate python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK/look"
   python3 tools/comic-history/kinetic.py "$NARRATED" "$WORK/chunks.json" "$WORK"
@@ -209,9 +224,17 @@ if [ "$CHARACTERS" = "flat" ]; then
   fi
 fi
 look_gate python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK/look" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
+preflight "$WORK/look/timeline.json"
 # A draft to look at before paying for the full render: a frame every 2.5 s, then stop.
 if [ "${PREVIEW_ONLY:-0}" = 1 ]; then echo "[comic] preview: $WORK/look/frames"; exit 0; fi
-python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK" ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
+# Frames from an earlier run of the same film are kept (tools/frame-key.mjs); anything that changes the
+# picture changes the key and draws them all again.
+KEY=$(node tools/frame-key.mjs "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK/puppets")
+if [ "${FRESH_FRAMES:-0}" = 1 ] || [ "$(cat "$WORK/frames.key" 2>/dev/null)" != "$KEY" ]; then
+  rm -rf "$WORK/frames" && mkdir -p "$WORK/frames"
+  echo "$KEY" > "$WORK/frames.key"
+fi
+python3 tools/comic-history/render.py "$NARRATED" "$WORK/chunks.json" "$WORK/region.json" "$WORK" --missing ${PUPPET_ARGS[@]+"${PUPPET_ARGS[@]}"}
 fi
 python3 tools/comic-history/audio.py "$WORK/timeline.json" "$TRACK" "$WORK/mix-raw.wav"
 bash tools/comic-history/loudness.sh "$WORK/mix-raw.wav" "$WORK/mix.wav" -14

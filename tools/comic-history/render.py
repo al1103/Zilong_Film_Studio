@@ -1857,7 +1857,10 @@ class Film:
         self.legend(out, t)
         self.hook_card(out, t)
         self.caption(out, t)
-        out.save(os.path.join(frames_dir, f'frame-{i + 1:05d}.png'), compress_level=1)
+        # written under another name first: a stopped run leaves no half frame for --missing to keep
+        path = os.path.join(frames_dir, f'frame-{i + 1:05d}.png')
+        out.save(path + '.part', format='PNG', compress_level=1)
+        os.replace(path + '.part', path)
         return i
 
     _caps = {}

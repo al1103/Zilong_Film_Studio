@@ -25,6 +25,9 @@ too: the bed is only ambience (a quiet paper-room tone), foley and hard SFX.
 
 Usage: python3 tools/comic-history/audio.py [--no-voice] [--no-music] [--music-stem=PATH] TIMELINE.json NARRATION.wav OUT.wav
 Needs numpy.
+
+Speed (measured 24/12 on a 50 s film, 4 cores): envelopes stop once they are silent, running averages are
+sums instead of long convolutions, and the noise bands are filtered at an FFT-friendly length.
 """
 import json
 import sys
@@ -41,6 +44,26 @@ SCORES = {
 }
 
 
+def fast_length(n):
+    """The next length with no prime factor above 5: an FFT of an awkward length is several times slower."""
+    while True:
+        m = n
+        for p in (2, 3, 5):
+            while m % p == 0:
+                m //= p
+        if m == 1:
+            return n
+        n += 1
+
+
+def boxsum(x, width):
+    """np.convolve(x, np.ones(width), 'same') for len(x) >= width, without the len(x) * width work."""
+    n = len(x)
+    total = np.concatenate(([0.0], np.cumsum(x, dtype=np.float64)))
+    end = np.arange(n) + (width - 1) // 2 + 1
+    return total[np.minimum(end, n)] - total[np.clip(end - width, 0, n)]
+
+
 def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, music_stem=None):
     TL = json.load(open(timeline_path))
     B, END = TL['beats'], TL['end']
@@ -54,22 +77,30 @@ def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, 
     def env(start, attack, decay):
         e = np.zeros(N)
         i0 = max(0, min(N, int(start * SR)))
-        u = t[i0:] - start
-        e[i0:] = np.minimum(1, u / attack) * np.exp(-u / decay)
+        i1 = min(N, i0 + int((attack + 40 * decay) * SR))     # past 40 decays it is below 1e-17
+        u = t[i0:i1] - start
+        e[i0:i1] = np.minimum(1, u / attack) * np.exp(-u / decay)
         return e
 
     def window(a, b, fade=0.05):
         return np.clip(np.minimum((t - a) / fade, (b - t) / fade), 0, 1)
 
     noise = {}
+    M = fast_length(N)
+    waves = {}
+
+    def hum(f0):                                 # the fixed low sines under every slap and stamp
+        if f0 not in waves:
+            waves[f0] = np.sin(2 * np.pi * f0 * t)
+        return waves[f0]
 
     def bandnoise(lo, hi):
         if (lo, hi) not in noise:
             n = rng.standard_normal(N)
-            f = np.fft.rfft(n)
-            fr = np.fft.rfftfreq(N, 1 / SR)
+            f = np.fft.rfft(n, M)
+            fr = np.fft.rfftfreq(M, 1 / SR)
             f[(fr < lo) | (fr > hi)] = 0
-            n = np.fft.irfft(f, N)
+            n = np.fft.irfft(f, M)[:N]
             noise[(lo, hi)] = n / (np.abs(n).max() + 1e-9)
         return noise[(lo, hi)]
 
@@ -216,10 +247,10 @@ def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, 
 
     def slap(at, g=1.0):
         return g * (0.5 * bandnoise(2500, 7000) * env(at, 0.001, 0.012) + 0.6 * bandnoise(300, 1500) * env(at, 0.002, 0.05)
-                    + 0.5 * np.sin(2 * np.pi * 95 * t) * env(at, 0.002, 0.08))
+                    + 0.5 * hum(95) * env(at, 0.002, 0.08))
 
     def stamp(at, g=1.0):
-        return g * (0.9 * np.sin(2 * np.pi * 70 * t) * env(at, 0.001, 0.12) + 0.5 * bandnoise(150, 900) * env(at, 0.001, 0.05)
+        return g * (0.9 * hum(70) * env(at, 0.001, 0.12) + 0.5 * bandnoise(150, 900) * env(at, 0.001, 0.05)
                     + 0.2 * bandnoise(2000, 6000) * env(at, 0.001, 0.01))
 
     def slide(a, b, g=0.12):
@@ -349,12 +380,12 @@ def main(timeline_path, voice_path, out_path, with_voice=True, with_music=True, 
         v = np.interp(np.arange(int(len(v) * SR / rate)) * rate / SR, np.arange(len(v)), v)
     voice = np.zeros(N)
     voice[:min(N, len(v))] = v[:N]
-    level = np.sqrt(np.convolve(voice ** 2, np.ones(960) / 960, 'same'))
-    speaking = (np.convolve(level > 0.01, np.ones(SR // 10), 'same') > 0).astype(float)
+    level = np.sqrt(np.maximum(boxsum(voice ** 2, 960), 0) / 960)
+    speaking = (boxsum(level > 0.01, SR // 10) > 0).astype(float)
     lvl = level + 1e-6
     voice = voice * np.minimum(1, (0.12 / lvl) ** 0.5)
     voice /= np.abs(voice).max() + 1e-9
-    duck = np.convolve(speaking, np.ones(SR // 5) / (SR // 5), 'same')
+    duck = boxsum(speaking, SR // 5) / (SR // 5)
     music *= 1 - 0.5 * duck
     fx *= 1 - 0.3 * duck
     stings *= 1 - 0.3 * duck

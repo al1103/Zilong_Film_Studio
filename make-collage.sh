@@ -20,6 +20,12 @@ if [ -z "${COLLAGE_ASSETS:-}" ] && [ -d "$BESIDE" ]; then export COLLAGE_ASSETS=
 export GATE_LOOK=collage                                  # luật tay nghề cho phim vẽ con rối không áp ở đây
 GATE_BRIEF_IN=$BRIEF_IN node tools/brief-gate.mjs "$BRIEF"  # cổng cốt truyện và .facts.md
 python3 tools/collage/build.py prepare "$BRIEF" "$WORK"  # thiếu ảnh: in prompt rồi dừng
+# Kiểm chính sách YouTube trước khi dựng (chữ, nguồn số liệu, AI, nhạc đã biết từ brief): trượt thì không mất giờ dựng.
+PRE="$WORK/preflight/$(basename "${OUT%.mp4}")"
+rm -rf "$WORK/preflight" && mkdir -p "$WORK/preflight"
+python3 tools/comic-history/kit.py --text-only "$BRIEF" "$WORK/timeline.json" "$PRE.mp4" > /dev/null
+PREFACTS="${BRIEF_IN%.json}.facts.md"; [ -f "$PREFACTS" ] || PREFACTS=""
+node tools/policy-check.mjs ${PREFACTS:+--facts "$PREFACTS"} "$PRE"
 
 RENDERER=${COLLAGE_RENDERER:-}
 if [ -z "$RENDERER" ]; then

@@ -29,13 +29,21 @@ không dùng để giao.
 | 4 | Cổng cốt truyện | `node tools/brief-gate.mjs <brief>` (100 ngày thêm `node tools/variety-check.mjs <brief>`) | thoát 0 | MÁY |
 | 5 | Người lạ đọc 12 giây đầu | `node tools/review-script.mjs <brief> --fix <out>` | thoát 0 | BẠN: `make-comic.sh` chạy hộ nhưng vẫn dựng khi còn góp ý hoặc thiếu key |
 | 6 | Đủ ảnh và nhân vật | cắt giấy: `python3 tools/collage/build.py assets <brief>`; phim vẽ: `write-drawn` tự kiểm kho hình | cắt giấy thiếu ảnh thì đưa prompt cho chủ repo và chờ; phim vẽ thiếu hình thì vẽ thêm hoặc đổi đề tài | MÁY dừng khi thiếu ảnh, nguồn trang phục hoặc hình |
-| 7 | Dựng xem trước | `PREVIEW_ONLY=1 bash make-comic.sh <brief>` (hoặc `make-habit.sh`) | cổng hình đạt | MÁY |
+| 7 | Dựng xem trước | `PREVIEW_ONLY=1 bash make-comic.sh <brief>` (hoặc `make-habit.sh`) | cổng hình đạt; phim vẽ: dòng `preflight ... PASS` và policy đạt (kiểm sớm những gì không cần video) | MÁY |
 | 8 | **Nhìn** khung xem trước | agent `video-reviewer` rồi `video-approver`; model không đọc ảnh: `node tools/look-at.mjs <ảnh...>` | mỗi câu có hình khớp; `approval.md` DUYỆT | 100 ngày, khối, Blink: MÁY. Phim vẽ, cắt giấy: BẠN |
 | 9 | Dựng đầy đủ | lệnh ở bảng trên | `qa-video`, `policy-check`, `render-check`, `giao-check` đạt | MÁY (cắt giấy không chạy `qa-video`) |
 | 10 | Chấm bản cuối, so với video trước | `docs/output-rubric.md`; ghép khung hai video | mỗi mục ≥ 8, hơn video trước; không chấm được thì ghi rõ | BẠN |
 | 11 | Giao | mp4 không lời + `.srt` + kit + 3 thumbnail, dưới 100 MB | `node tools/giao-check.mjs <mp4> --brief <brief>` thoát 0 | MÁY (bước 9 đã gọi) |
 | 12 | Gợi ý nâng cấp, lưu luật mới | `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md` | `npm test` xanh, push và merge; không đưa video lên git | BẠN |
 | 13 | Tải lên YouTube | | chỉ chủ repo làm | chủ repo |
+
+## Đỡ mất công khi phải chạy lại
+
+- Phim vẽ (`make-comic.sh`) kiểm sớm trước khi dựng đủ: cốt truyện, tốc độ đọc, độ dài, bố cục, chữ trong kit và
+  chính sách YouTube. Trượt thì sửa ngay ở bước đó. Cắt giấy (`make-collage.sh`) kiểm sớm chính sách.
+- Phim vẽ giữ khung đã vẽ nếu hình không đổi: chạy lại sau khi bị ngắt, hoặc chỉ sửa tiêu đề, mô tả, tags, thì không
+  vẽ lại (`tools/frame-key.mjs`). Muốn vẽ lại hết: `FRESH_FRAMES=1`.
+- Lần đầu trên máy mới, so bản sao phải đo mọi video cũ (vài phút); kết quả được lưu cạnh thư viện video cho lần sau.
 
 ## Chỗ dễ nhầm
 

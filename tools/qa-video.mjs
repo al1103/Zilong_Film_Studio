@@ -182,12 +182,26 @@ export function scoreMeasurements(m, script, options = {}) {
   }
   if (options.kit) {
     const kit = options.kit;
-    const want = RULES.kit?.thumbnails ?? 3;
+    const want = options.preflight ? 0 : RULES.kit?.thumbnails ?? 3;
     const missing = [!kit.srt && 'captions (.srt)', !kit.text && 'title/description/tags (.kit.md)',
       kit.thumbnails < want && `${want - kit.thumbnails} thumbnail(s)`].filter(Boolean);
     const problems = kit.problems || [];
     scores.kit = clampScore(10 - missing.length * 3 - problems.length * 1.5);
     notes.kit = [missing.length ? `missing ${missing.join(', ')}` : `srt, kit and ${kit.thumbnails} thumbnails present`, ...problems].join('; ');
+  }
+
+  // Before the full render (--preflight) there is no video yet: keep only what the brief and the renderer's
+  // timeline already decide, so the same failure shows now instead of after the encode.
+  if (options.preflight) {
+    for (const key of ['audio', 'brightness', 'pacing', 'hook']) { delete scores[key]; delete notes[key]; }
+    if (notes.opening?.startsWith('frame 0 bright')) notes.opening = 'brief và timeline đạt; khung hình đo sau khi dựng';
+    // tools/render-check.py fails a finished file on this too
+    const size = options.layout?.smallestTextPx;
+    const least = ALL_RULES.render?.minTextPx;
+    if (size != null && least && Math.round(size) < least) {
+      scores.text = 0;
+      notes.text = `smallest card text ${Math.round(size)}px (render-check needs ${least}px)`;
+    }
   }
 
   const failing = Object.entries(scores).filter(([, score]) => score < TARGET_SCORE).map(([key]) => key);
@@ -291,6 +305,9 @@ export function measureCached(file, { dir = process.env.QA_CACHE_DIR || path.joi
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
+  const preflightAt = args.indexOf('--preflight');
+  const preflight = preflightAt !== -1;
+  if (preflight) args.splice(preflightAt, 1);
   const fresh = args.includes('--fresh');
   if (fresh) args.splice(args.indexOf('--fresh'), 1);
   const scriptAt = args.indexOf('--script');
@@ -303,6 +320,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const genre = genreAt === -1 ? undefined : args.splice(genreAt, 2)[1];
   const kitAt = args.indexOf('--kit');
   const kitBase = kitAt === -1 ? undefined : args.splice(kitAt, 2)[1];
+  if (preflight) {
+    const timelineFile = process.argv[process.argv.indexOf('--layout') + 1];
+    if (!script || !layout) { console.error('--preflight needs --script and --layout timeline.json'); process.exit(1); }
+    const timeline = JSON.parse(fs.readFileSync(timelineFile, 'utf8'));
+    const [width, height] = timeline.format === 'long' ? [1920, 1080] : [1080, 1920];
+    const kit = kitBase === undefined || kitBase === 'auto' ? undefined : readKit(kitBase);
+    const result = scoreMeasurements({ duration: timeline.end, width, height, hasAudio: false }, script, { style, genre, layout, kit, preflight });
+    console.log(`\npreflight (trước khi dựng đủ): ${result.pass ? 'PASS' : `FAIL (${result.failing.join(', ')})`}`);
+    for (const [key, score] of Object.entries(result.scores)) {
+      console.log(`  ${score >= TARGET_SCORE ? '✓' : '✗'} ${key.padEnd(10)} ${score.toFixed(1)}/10  ${result.notes[key]}`);
+    }
+    process.exit(result.pass ? 0 : 1);
+  }
   const files = args;
   if (!files.length) {
     console.error('Usage: node tools/qa-video.mjs [--script brief.json] [--genre history|story|longform|explainer|challenge|habit] [--style name] [--layout timeline.json] [--kit OUT_BASE] [--fresh] <video.mp4> [...more.mp4]');
