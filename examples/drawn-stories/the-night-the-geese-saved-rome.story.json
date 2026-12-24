@@ -1,0 +1,266 @@
+{
+ "title": "Dinner Saved Rome",
+ "premise": "Starving Romans keep their geese, and the geese keep them alive.",
+ "shape": "trap",
+ "spine": {
+  "who": "Manlius, a hungry Roman asleep on the last free hill",
+  "wants": "to hold the hill",
+  "against": "Gauls climbing the cliff at night",
+  "stakes": "the last free hill in Rome",
+  "turn": "the geese nobody dared to eat wake Manlius",
+  "change": "Rome turns on the man who saved it",
+  "question": "who will wake the sleeping Roman in time?",
+  "answer": "the geese wake Manlius, and later Rome throws him off the cliff he saved"
+ },
+ "year": -390,
+ "place": "Rome",
+ "when": "390 BC",
+ "setting": "rome",
+ "cast": [
+  {
+   "id": "manlius",
+   "name": "Manlius",
+   "role": "defender",
+   "outfit": "roman",
+   "look": "adult"
+  },
+  {
+   "id": "gaul",
+   "name": "The climber",
+   "role": "Gaul",
+   "outfit": "gaul-warrior",
+   "look": "adult"
+  },
+  {
+   "id": "judge",
+   "name": "Rome",
+   "role": "citizen",
+   "outfit": "roman-civilian",
+   "look": "old"
+  }
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "title": "WAKE UP",
+   "narration": "Armed men are climbing toward this sleeping Roman.",
+   "place": "walls",
+   "who": [
+    "manlius"
+   ],
+   "mood": "worry",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "WAKE UP"
+    }
+   ],
+   "ask": "Who will wake him?"
+  },
+  {
+   "role": "reveal",
+   "title": "LAST HILL",
+   "narration": "Manlius is hungry, like everyone on the last free hill in Rome. Yet a flock of fat geese walks around untouched.",
+   "place": "walls",
+   "who": [
+    "manlius"
+   ],
+   "mood": "calm",
+   "effect": "geese",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "LAST FREE HILL"
+    },
+    {
+     "kind": "says",
+     "who": "manlius",
+     "text": "So hungry."
+    }
+   ],
+   "ask": "Why not eat them?",
+   "link": {
+    "how": "but",
+    "why": "the sleeping Roman is hungry beside food"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "SACRED",
+   "narration": "They are sacred to the goddess Juno, so nobody dares to eat them. Down below, the Gauls who took Rome have waited for months.",
+   "place": "walls",
+   "who": [
+    "gaul"
+   ],
+   "mood": "angry",
+   "effect": "geese",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "SACRED"
+    },
+    {
+     "kind": "letter",
+     "text": "Juno's geese"
+    }
+   ],
+   "ask": "Will the Gauls wait forever?",
+   "link": {
+    "how": "so",
+    "why": "the geese are sacred so the hungry men leave them"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "NIGHT CLIMB",
+   "narration": "Then, one night, they find a path up the cliff. The guards see nothing. Even the dogs stay quiet.",
+   "place": "walls",
+   "who": [
+    "gaul"
+   ],
+   "mood": "worry",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "NIGHT CLIMB"
+    }
+   ],
+   "ask": "Will anyone hear them?",
+   "link": {
+    "how": "but",
+    "why": "the waiting Gauls stop waiting and climb"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "THE GEESE",
+   "narration": "The geese don't. The dinner nobody touched screams Manlius awake.",
+   "place": "walls",
+   "who": [
+    "manlius"
+   ],
+   "mood": "shock",
+   "effect": "geese",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "HONK"
+    }
+   ],
+   "ask": "Can one man stop them?",
+   "link": {
+    "how": "but",
+    "why": "the guards and dogs are quiet but the geese are not"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "SHIELD",
+   "narration": "So he runs to the edge and drives his shield into the first Gaul, who falls and knocks others down.",
+   "place": "walls",
+   "who": [
+    "manlius",
+    "gaul"
+   ],
+   "mood": "angry",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "SHIELD FIRST"
+    },
+    {
+     "kind": "says",
+     "who": "manlius",
+     "text": "Not tonight!"
+    }
+   ],
+   "ask": "What is his reward?",
+   "link": {
+    "how": "so",
+    "why": "the geese woke Manlius at the edge of the cliff"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "A HERO",
+   "narration": "At dawn, each starving soldier gives him a little of his own food. But years later, he pays poor men's debts, and Rome says he wants to be king.",
+   "place": "camp",
+   "who": [
+    "manlius",
+    "judge"
+   ],
+   "mood": "calm",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "HERO"
+    },
+    {
+     "kind": "says",
+     "who": "judge",
+     "text": "He wants a crown"
+    },
+    {
+     "kind": "letter",
+     "text": "Debts paid"
+    }
+   ],
+   "ask": "What will Rome do to him?",
+   "link": {
+    "how": "so",
+    "why": "the shield saved the hill and made him famous"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "THE CLIFF",
+   "narration": "And they throw him off the very cliff he saved.",
+   "place": "walls",
+   "who": [
+    "judge"
+   ],
+   "mood": "sad",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "SAME CLIFF"
+    }
+   ],
+   "link": {
+    "how": "but",
+    "why": "Rome says its hero wants to be king"
+   }
+  }
+ ],
+ "publish": {
+  "title": "Dinner Saved Rome",
+  "description": "Starving defenders would not eat the sacred geese. One night the geese paid them back, as Roman tradition tells it.",
+  "tags": [
+   "rome",
+   "history",
+   "geese",
+   "manlius",
+   "ancient rome"
+  ],
+  "thumbnails": [
+   {
+    "text": "EAT THE GEESE?"
+   },
+   {
+    "text": "WAKE UP"
+   },
+   {
+    "text": "SAME CLIFF"
+   }
+  ]
+ },
+ "name": "the-night-the-geese-saved-rome",
+ "sources": [
+  "Livy, Ab urbe condita 5.47 and 6.20; Wikipedia \"Marcus Manlius Capitolinus\". The story is Roman tradition"
+ ]
+}

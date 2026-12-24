@@ -701,6 +701,7 @@ export function checkHold(script, allRules = loadRetentionRules(), { units = sto
   if (closing.length >= 2 && share(closing, ideas(units[0].text)) >= (hold.endingEcho ?? 0.75)) issues.push(`Câu cuối chỉ đọc lại câu mở ("${lastSentence(units[last].text)}"): kết bằng một chi tiết mới, có thật.`);
 
   issues.push(...checkTalk(script, hold.talk, { units, vi, film, genre: genreOf(script) }));
+  issues.push(...checkReaders(script, hold.readers, { units, vi, film, genre: genreOf(script) }));
 
   // 5. A new comic history Short opens on people in a place, not on a map.
   const comic = script.comic;
@@ -726,6 +727,28 @@ export function checkTalk(script, talk, { units = storyUnits(script), vi = false
 }
 
 // A 100-day Short has 20 seconds and four words a shot: its story is one test that keeps coming back.
+// What two blind readers kept naming as the place they would leave (24/12): a sentence that opens on a date, and
+// neighbouring beats that both open on So or But. Plain-word rules a machine can hold; the planted person who never
+// comes back is left to the writer's rules and the reviewer.
+const DATE_OPENER = /^["'“‘]?(?:(?:so|but|and|then)\s+)?(?:in|on|by|around|it['’]s|it is)\s+[^.!?]{0,30}?(?:\b1\d{3}\b|\b20\d\d\b|\b\d{1,4}\s?(?:BCE?\b|a\.m\.|p\.m\.))/i;
+
+export function checkReaders(script, readers, { units = storyUnits(script), vi = false, film = false, genre = genreOf(script) } = {}) {
+  if (!readers || vi || film || !['history', 'story'].includes(genre) || !script?.beats?.length || (readers.before || []).includes(script.name)) return [];
+  const issues = [];
+  if (readers.dateOpener) {
+    for (const u of units) {
+      const dated = plainText(u.text).split(/(?<=[.!?…])\s+(?=[A-Z"'“‘])/).find((x) => DATE_OPENER.test(x));
+      if (dated) issues.push(`${u.name} mở câu bằng ngày tháng ("${dated}"): thẻ trên hình đã ghi năm; mở bằng việc đang xảy ra.`);
+    }
+  }
+  if (readers.joinRun) {
+    const joins = units.map((u) => /^["'“‘]?(so|but|and so)\b/i.test(plainText(u.text)));
+    const at = joins.findIndex((x, i) => x && joins[i - 1]);
+    if (at > 0) issues.push(`${units[at - 1].name} và ${units[at].name} liền nhau cùng mở bằng "So"/"But": nghe như khuôn, đổi câu mở một nhịp.`);
+  }
+  return issues;
+}
+
 function holdHabit(script, hold) {
   const issues = [];
   const { shots, daily = '', days } = script.habit;

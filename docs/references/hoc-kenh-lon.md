@@ -73,6 +73,12 @@ mở ở lúc nào. Thử bước chọn mù (hỏi hai lần, đổi thứ tự
 **Chưa chứng minh:** chưa có video nào làm theo cách này đăng lên, chưa chạy với DeepSeek thật. Số giữ chân của kênh mới là câu trả lời
 ([so-lieu-youtube.md](../so-lieu-youtube.md)).
 
+## Đem áp vào bốn truyện phim vẽ (24/12)
+
+Lụt bia, ngỗng Rome, thầy tu bay, cháy London: mỗi truyện ba bản (bản đang có và hai bản viết lại), hai người đọc mù (AI), thứ tự
+xáo khác nhau. **Bản cũ không được chọn lần nào (0/8).** Bản giao trong `examples/drawn-stories/` là bản được chọn, sửa tiếp theo
+câu bị chê; bản sửa cuối chưa cho đọc lại. Đây là so chữ, không phải số giữ chân.
+
 ## Để dành, chưa làm
 
 - Đọc chậm hơn: Zack khoảng 155 từ/phút, mình đặt 180–200. Đây là mức chủ repo đã chọn, cần chủ repo đồng ý.

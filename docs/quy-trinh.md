@@ -34,7 +34,7 @@ không dùng để giao.
 | 9 | Dựng đầy đủ | lệnh ở bảng trên | `qa-video`, `policy-check`, `render-check`, `giao-check` đạt | MÁY (cắt giấy không chạy `qa-video`) |
 | 10 | Chấm bản cuối, so với video trước | `docs/output-rubric.md`; ghép khung hai video | mỗi mục ≥ 8, hơn video trước; không chấm được thì ghi rõ | BẠN |
 | 11 | Giao | mp4 không lời + `.srt` + kit + 3 thumbnail, dưới 100 MB | `node tools/giao-check.mjs <mp4> --brief <brief>` thoát 0 | MÁY (bước 9 đã gọi) |
-| 12 | Gợi ý nâng cấp, lưu luật mới | `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md` | `npm test` xanh, push và merge; không đưa video lên git | BẠN |
+| 12 | Gợi ý nâng cấp, lưu nguồn và luật mới | `node tools/suggest-upgrades.mjs <brief> --write <brief>.review.md`; chép brief hoặc `.story.json` kèm `.facts.md` vào `examples/` | phim đã giao có nguồn trong repo; `npm test` xanh, push và merge; không đưa video lên git | BẠN |
 | 13 | Tải lên YouTube | | chỉ chủ repo làm | chủ repo |
 
 ## Đỡ mất công khi phải chạy lại

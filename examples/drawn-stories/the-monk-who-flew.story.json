@@ -1,0 +1,245 @@
+{
+ "title": "The Monk Who Forgot One Part",
+ "premise": "A monk built wings and missed one part.",
+ "shape": "mystery",
+ "spine": {
+  "who": "Eilmer, a young monk with wings",
+  "wants": "to fly like Daedalus",
+  "against": "the wind and a missing part",
+  "stakes": "his legs and his life",
+  "turn": "he does not drop, he flies",
+  "change": "he is lame for life and names what was missing",
+  "question": "which part did the monk forget?",
+  "answer": "he forgot to make a tail"
+ },
+ "year": 1005,
+ "place": "Malmesbury",
+ "when": "11th century",
+ "setting": "england-1066",
+ "cast": [
+  {
+   "id": "eilmer",
+   "name": "Eilmer",
+   "role": "young monk",
+   "outfit": "monk-benedictine",
+   "look": "adult"
+  }
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "title": "ONE PART",
+   "narration": "This monk built wings and forgot one part.",
+   "place": "walls",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "calm",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "ONE PART"
+    }
+   ],
+   "ask": "Which part is missing?"
+  },
+  {
+   "role": "reveal",
+   "title": "DAEDALUS",
+   "narration": "Eilmer, a young English monk, believes an old Greek story about Daedalus, a man who flew. So he ties wings to his hands and feet.",
+   "place": "hall",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "calm",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "A GREEK STORY"
+    },
+    {
+     "kind": "letter",
+     "text": "Daedalus flew"
+    }
+   ],
+   "ask": "Will he really try them?",
+   "link": {
+    "how": "so",
+    "why": "the monk built wings because of a flying story"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "THE TOWER",
+   "narration": "Then he climbs a tower at Malmesbury Abbey. If the wings fail, nothing will catch him.",
+   "place": "walls",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "worry",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "NO NET"
+    },
+    {
+     "kind": "stamp",
+     "text": "1000 YEARS AGO"
+    }
+   ],
+   "ask": "Will the wings hold him?",
+   "link": {
+    "how": "but",
+    "why": "wings on hands and feet must work from a real tower"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "HE FLIES",
+   "narration": "But he jumps, and he doesn't drop.",
+   "place": "walls",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "happy",
+   "effect": "fly",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "NO DROP"
+    }
+   ],
+   "ask": "How far can he get?",
+   "link": {
+    "how": "but",
+    "why": "nothing should catch him below the tower"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "FLYING",
+   "narration": "He flies about the length of two football pitches. Only the wings he made are holding him up.",
+   "place": "field",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "happy",
+   "effect": "fly",
+   "show": [
+    {
+     "kind": "number",
+     "value": 200,
+     "sub": "metres, about"
+    },
+    {
+     "kind": "stamp",
+     "text": "STILL UP"
+    }
+   ],
+   "ask": "Can he land it?",
+   "link": {
+    "how": "so",
+    "why": "the jump became flight on his own wings"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "THE FALL",
+   "narration": "But the wind swirls, fear takes over, and he falls. Both of his legs break.",
+   "place": "field",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "shock",
+   "effect": "fall",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "TOO MUCH WIND"
+    },
+    {
+     "kind": "says",
+     "who": "eilmer",
+     "text": "No!"
+    }
+   ],
+   "ask": "What does he say went wrong?",
+   "link": {
+    "how": "but",
+    "why": "the wings that held him up cannot fight the wind"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "LAME",
+   "narration": "He will never walk properly again. Still, he says he knows what went wrong.",
+   "place": "hall",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "sad",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "LAME FOR LIFE"
+    }
+   ],
+   "ask": "What was it?",
+   "link": {
+    "how": "so",
+    "why": "the fall broke both legs"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "A TAIL",
+   "narration": "He forgot to make a tail.",
+   "place": "hall",
+   "who": [
+    "eilmer"
+   ],
+   "mood": "happy",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "A TAIL"
+    }
+   ],
+   "link": {
+    "how": "but",
+    "why": "he says he knows which part the wings lacked"
+   }
+  }
+ ],
+ "publish": {
+  "title": "The Monk Who Forgot One Part",
+  "description": "A monk of Malmesbury jumped from a tower wearing home made wings. He flew, fell, and blamed one missing part.",
+  "tags": [
+   "eilmer",
+   "medieval",
+   "history",
+   "flight",
+   "monk"
+  ],
+  "thumbnails": [
+   {
+    "text": "ONE PART MISSING"
+   },
+   {
+    "text": "HE JUMPED"
+   },
+   {
+    "text": "NO TAIL"
+   }
+  ]
+ },
+ "name": "the-monk-who-flew",
+ "sources": [
+  "William of Malmesbury, Gesta regum Anglorum, via Wikipedia \"Eilmer of Malmesbury\""
+ ]
+}

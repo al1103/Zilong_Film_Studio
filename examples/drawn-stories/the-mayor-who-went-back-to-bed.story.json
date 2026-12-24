@@ -1,0 +1,271 @@
+{
+ "title": "The Mayor Went Back To Bed",
+ "premise": "One man could act on a small fire, and he left.",
+ "shape": "backfire",
+ "spine": {
+  "who": "the Lord Mayor of London",
+  "wants": "to get back to bed",
+  "against": "an east wind and wooden houses",
+  "stakes": "the whole old city",
+  "turn": "a Frenchman says he started it and is hanged",
+  "change": "the baker signs the charge against a man who was not there",
+  "question": "who pays when the mayor leaves the fire burning?",
+  "answer": "a Frenchman is hanged, on a charge the baker signed"
+ },
+ "year": 1666,
+ "place": "London",
+ "when": "1666",
+ "setting": "london-1666",
+ "cast": [
+  {
+   "id": "mayor",
+   "name": "The Lord Mayor",
+   "role": "mayor",
+   "outfit": "townsman-1666",
+   "look": "old"
+  },
+  {
+   "id": "baker",
+   "name": "Thomas Farriner",
+   "role": "baker",
+   "outfit": "townsman-1666",
+   "look": "adult"
+  },
+  {
+   "id": "maid",
+   "name": "The maid",
+   "role": "servant",
+   "outfit": "townswoman-1666",
+   "look": "adult"
+  },
+  {
+   "id": "hubert",
+   "name": "Robert Hubert",
+   "role": "Frenchman",
+   "outfit": "townsman-1666",
+   "look": "adult"
+  }
+ ],
+ "beats": [
+  {
+   "role": "hook",
+   "title": "HE LEAVES",
+   "narration": "One man can stop this fire, and he's leaving.",
+   "place": "street",
+   "who": [
+    "mayor"
+   ],
+   "mood": "calm",
+   "effect": "fire",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "HE IS LEAVING"
+    }
+   ],
+   "ask": "Where did it start?"
+  },
+  {
+   "role": "reveal",
+   "title": "PUDDING LANE",
+   "narration": "It started in a bakery. The baker and his daughter escaped through a window, but their maid died there.",
+   "place": "street",
+   "who": [
+    "baker",
+    "maid"
+   ],
+   "mood": "shock",
+   "effect": "fire",
+   "show": [
+    {
+     "kind": "clock",
+     "text": "1:00"
+    },
+    {
+     "kind": "stamp",
+     "text": "THE BAKERY"
+    }
+   ],
+   "ask": "Why would he walk away?",
+   "link": {
+    "how": "but",
+    "why": "the fire in the bakery had already killed"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "GOES TO BED",
+   "narration": "London's Lord Mayor takes one look, says it's nothing, and goes back to bed.",
+   "place": "street",
+   "who": [
+    "mayor"
+   ],
+   "mood": "calm",
+   "effect": "fire",
+   "show": [
+    {
+     "kind": "says",
+     "who": "mayor",
+     "text": "It's nothing."
+    },
+    {
+     "kind": "stamp",
+     "text": "BACK TO BED"
+    }
+   ],
+   "ask": "Was he right?",
+   "link": {
+    "how": "but",
+    "why": "the man who can stop the fire calls it nothing"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "EAST WIND",
+   "narration": "But the houses are wood, and an east wind is blowing. The flames run from roof to roof and jump every gap men make.",
+   "place": "street",
+   "who": [],
+   "mood": "worry",
+   "effect": "fire",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "EAST WIND"
+    },
+    {
+     "kind": "calendar",
+     "text": "September 2"
+    }
+   ],
+   "ask": "What can still stop it?",
+   "link": {
+    "how": "but",
+    "why": "the mayor left the fire to the wind"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "GUNPOWDER",
+   "narration": "Soldiers start blowing up whole buildings with gunpowder. Then the wind drops, and the fire stops, with most of the old city in ash.",
+   "place": "walls",
+   "who": [],
+   "mood": "shock",
+   "effect": "collapse",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "GUNPOWDER"
+    },
+    {
+     "kind": "calendar",
+     "text": "September 5"
+    }
+   ],
+   "ask": "Who gets the blame?",
+   "link": {
+    "how": "so",
+    "why": "the flames jump every gap so the gaps must be bigger"
+   }
+  },
+  {
+   "role": "twist",
+   "title": "HE CONFESSES",
+   "narration": "Then a Frenchman, Robert Hubert, says he started it. He is hanged.",
+   "place": "hall",
+   "who": [
+    "hubert"
+   ],
+   "mood": "sad",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "says",
+     "who": "hubert",
+     "text": "I did it."
+    },
+    {
+     "kind": "stamp",
+     "text": "HANGED"
+    }
+   ],
+   "ask": "Did he really do it?",
+   "link": {
+    "how": "so",
+    "why": "the city in ash wants someone to blame"
+   }
+  },
+  {
+   "role": "reveal",
+   "title": "TOO LATE",
+   "narration": "But his ship reached London two days after the fire began.",
+   "place": "harbour",
+   "who": [
+    "hubert"
+   ],
+   "mood": "shock",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "stamp",
+     "text": "2 DAYS LATE"
+    },
+    {
+     "kind": "letter",
+     "text": "Ship log"
+    }
+   ],
+   "ask": "Who said he was guilty?",
+   "link": {
+    "how": "but",
+    "why": "he says he started a fire he never saw start"
+   }
+  },
+  {
+   "role": "payoff",
+   "title": "THE BAKER",
+   "narration": "Who signed the charge against him? The baker.",
+   "place": "hall",
+   "who": [
+    "baker"
+   ],
+   "mood": "sad",
+   "effect": "none",
+   "show": [
+    {
+     "kind": "letter",
+     "text": "Signed: Farriner"
+    }
+   ],
+   "link": {
+    "how": "but",
+    "why": "his ship shows he was not at the bakery"
+   }
+  }
+ ],
+ "publish": {
+  "title": "The Mayor Went Back To Bed",
+  "description": "London burned in 1666 after its Lord Mayor called the first flames nothing. A man who was not there was hanged for them.",
+  "tags": [
+   "great fire of london",
+   "1666",
+   "history",
+   "london",
+   "fire"
+  ],
+  "thumbnails": [
+   {
+    "text": "HE WENT TO BED"
+   },
+   {
+    "text": "WRONG MAN"
+   },
+   {
+    "text": "THE BAKER SIGNED"
+   }
+  ]
+ },
+ "name": "the-mayor-who-went-back-to-bed",
+ "sources": [
+  "Wikipedia \"Great Fire of London\", \"Thomas Farriner\", \"Robert Hubert\"; British Library, \"Robert Hubert and the Great Fire of London\""
+ ]
+}
