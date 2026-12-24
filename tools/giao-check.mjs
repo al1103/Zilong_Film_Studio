@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { factsProblems } from './brief-gate.mjs';
 import { isLegacy } from './retention-rules.mjs';
-import { loadOriginality } from './sameness.mjs';
+import { loadOriginality, rememberDelivery } from './sameness.mjs';
 
 export const MAX_BYTES = 100 * 1000 * 1000;
 
@@ -64,6 +64,8 @@ function main(argv) {
     console.log(`[giao] đủ bộ giao: ${args[0]}`);
     console.log('[giao] máy không chấm được đẹp/hay: còn chấm 10 mục và so với video trước (docs/quy-trinh.md, bước 9).');
     for (const line of ownerReminders(brief)) console.log(`[giao] ${line}`);
+    const slot = brief && rememberDelivery(JSON.parse(fs.readFileSync(brief, 'utf8')));
+    if (slot) console.log(`[giao] đã ghi vào sổ channel-log/. Đăng sớm nhất ngày ${slot.publishAfter} (giãn đăng theo "originality.pace").`);
     return 0;
   }
   console.error(`[giao] CHƯA GIAO ĐƯỢC: ${args[0]}`);

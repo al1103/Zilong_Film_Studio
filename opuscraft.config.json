@@ -104,7 +104,9 @@
       "bạn có biết", "không ai ngờ", "hãy cùng tìm hiểu", "chuyện gì xảy ra tiếp theo", "và cái kết"
     ],
     "ownerTake": "remind",
-    "note": "owner 24/12 'viết config sau không bị lặp và không bị đánh giá là nội dung ai': checked before render by tools/sameness.mjs (inside brief-gate). opener: the first word of a new film may not be one that already opens videos>= films and share>= of them. layout: drawn films may not repeat another film's places beat by beat. ownerTake: remind | require, the owner's own sentence in publish.take; a model never writes it. This does not hide AI use: the YouTube AI-use answer stays truthful (docs/youtube-policy.md)."
+    "rotate": { "shape": 2, "setting": 1 },
+    "pace": { "videosPerDay": 1 },
+    "note": "owner 24/12 'viết config sau không bị lặp và không bị đánh giá là nội dung ai': checked before render by tools/sameness.mjs (inside brief-gate). opener: the first word of a new film may not be one that already opens videos>= films and share>= of them. layout: drawn films may not repeat another film's places beat by beat. ownerTake: remind | require, the owner's own sentence in publish.take; a model never writes it. For many videos (owner 24/12 'config để sau này tạo video nhiều không bị'): every delivered brief is kept in channel-log/ and joins the comparison; rotate: a new film may not reuse the story shape of the last N delivered, or their drawn setting; pace: giao-check gives the earliest upload date, a cautious spacing of our own, not a YouTube number. This does not hide AI use: the YouTube AI-use answer stays truthful (docs/youtube-policy.md)."
   },
   "town": {
     "syllablesPerSecond": 4.4,

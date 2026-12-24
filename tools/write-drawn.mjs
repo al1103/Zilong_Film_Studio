@@ -15,7 +15,7 @@ import { CLAUDE_MODEL, makeClient } from './llm.mjs';
 import { EFFECTS, MOODS, OUTFIT_YEARS, PLACES, SETTING_YEARS, SHOWS, missingSet, stageBrief, stagedProblems, tidyStory } from './stage-brief.mjs';
 import { BEAT_ROLES, LINKS, SPINE, loadRetentionRules, promptRules } from './retention-rules.mjs';
 import { slugify } from '../src/briefVideoUtils.js';
-import { loadOriginality, wornOpeners } from './sameness.mjs';
+import { loadOriginality, recentlyUsed, wornOpeners } from './sameness.mjs';
 
 const text = { type: 'string' };
 const obj = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
@@ -54,7 +54,10 @@ export function storySchema(rules = loadRetentionRules()) {
 function freshRules(rules) {
   const config = loadOriginality();
   const worn = wornOpeners(undefined, rules, config);
+  const used = recentlyUsed(undefined, config);
   return [
+    ...(used.shape.length ? [`- Do not use shape ${used.shape.join(' or ')}: the last films did.`] : []),
+    ...(used.setting.length ? [`- Do not use setting ${used.setting.join(' or ')}: the last film did.`] : []),
     ...(worn.length ? [`- The first sentence must not start with: ${worn.map((w) => `"${w}"`).join(', ')} (too many earlier films do).`] : []),
     ...(config.stockPhrases?.length ? [`- Never use a line that fits any video, such as: ${config.stockPhrases.filter((p) => !/[^\x20-\x7e]/.test(p)).join('; ')}.`] : []),
   ];

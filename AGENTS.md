@@ -18,7 +18,7 @@ này. Đây là phần luôn áp dụng; phần còn lại nằm trong `docs/rul
    100 MB. Chủ repo tự thu giọng.
 7. **Không bao giờ đưa video lên git, không dựng lại video cũ khi chưa được bảo.** Đổi cấu hình là đổi cấu hình.
 8. **Mọi video mới phải qua hai cổng trước khi dựng** (`tools/brief-gate.mjs`, chủ repo 23/12): cốt truyện giữ người xem
-   (5 giây đầu có người và chuyện sắp hỏng, không lộ kết quả, `spine` + `link` + `ask` trong brief) và hình đủ chi tiết. Không lặp khuôn: không dùng lại câu, từ mở đầu đã mòn, thứ tự cảnh hay nơi chốn của video cũ, không câu sáo, có "Sources:" (`tools/sameness.mjs`, mức ở `opuscraft.config.json` "originality"; chủ repo 24/12). Làm kỹ từ bản đầu (chủ repo 23/12 "xiết chặt luôn"): mỗi nhịp có chuyển động, mặt đủ lớn, chữ đủ to, so với video trước khi giao. Trượt thì sửa, không hạ mức, không thêm vào danh sách brief cũ.
+   (5 giây đầu có người và chuyện sắp hỏng, không lộ kết quả, `spine` + `link` + `ask` trong brief) và hình đủ chi tiết. Không lặp khuôn: không dùng lại câu, từ mở đầu đã mòn, thứ tự cảnh hay nơi chốn của video cũ, không câu sáo, có "Sources:" (`tools/sameness.mjs`, mức ở `opuscraft.config.json` "originality"; chủ repo 24/12). Làm nhiều: video đã giao vào `channel-log/` (commit cùng nguồn), xoay `shape`, đăng theo ngày `giao-check` in. Làm kỹ từ bản đầu (chủ repo 23/12 "xiết chặt luôn"): mỗi nhịp có chuyển động, mặt đủ lớn, chữ đủ to, so với video trước khi giao. Trượt thì sửa, không hạ mức, không thêm vào danh sách brief cũ.
 9. **File đã dựng phải qua `tools/render-check.py`** (mọi `make-*.sh` tự gọi): đứng yên, trống, lặp hình, trùng video cũ,
    chữ nhỏ. Trượt thì không giao.
 10. **Luật, cài đặt, quyết định mới thì lưu git ngay trong lượt:** luật chung một dòng ở đây, luật thể loại ở `docs/rules/`,

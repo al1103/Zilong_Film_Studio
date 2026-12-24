@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { loadCorpus, loadOriginality, originalityProblems, templateProblems, wornOpeners } from '../tools/sameness.mjs';
+import { deliveredFilms, loadCorpus, loadOriginality, originalityProblems, recentlyUsed, rememberDelivery, templateProblems, uploadDate, wornOpeners } from '../tools/sameness.mjs';
 import { ownerReminders } from '../tools/giao-check.mjs';
 import { storyPrompt } from '../tools/write-drawn.mjs';
 import { loadRetentionRules } from '../tools/retention-rules.mjs';
@@ -61,4 +61,43 @@ test('người viết được dặn trước, và khi giao thì nhắc việc c
   fs.writeFileSync(file, JSON.stringify({ publish: { take: 'Tôi từng nuôi ngỗng.' } }));
   assert.match(ownerReminders(file).join(' '), /nuôi ngỗng/);
   assert.match(ownerReminders(undefined).join(' '), /ý kiến hoặc trải nghiệm/);
+});
+
+test('video đã giao vào sổ: chạy lại giữ ngày cũ, ngày đăng giãn theo pace', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'log-'));
+  const now = new Date(2026, 11, 24, 12);
+  const give = (name, more = {}) => rememberDelivery({ name, ...more }, { dir, config, now });
+  assert.equal(give('a').publishAfter, '2026-12-24');
+  assert.equal(give('b').publishAfter, '2026-12-25');
+  assert.equal(give('a').publishAfter, '2026-12-24');
+  assert.deepEqual(deliveredFilms(dir).map((f) => f.name).sort(), ['a', 'b']);
+  assert.equal(uploadDate(['2026-12-31'], 1, '2026-12-31'), '2027-01-01');
+  assert.equal(uploadDate(['2026-12-24'], 2, '2026-12-24'), '2026-12-24');
+});
+
+test('làm hàng loạt: trùng tiêu đề, kiểu truyện và bối cảnh vừa dùng thì chặn; dựng lại phim đã giao thì không', () => {
+  const done = (name, shape, setting, at) => ({ name, delivered: { at }, brief: { name, shape, comic: { setting: { style: setting } }, publish: { title: `Title ${name}` }, beats: [] } });
+  const log = [done('one', 'trap', 'rome', '1'), done('two', 'mystery', 'london-1814', '2'), done('three', 'clock', 'london-1666', '3')];
+  assert.deepEqual(recentlyUsed(log, config), { shape: ['mystery', 'clock'], setting: ['london-1666'] });
+  const check = (more) => originalityProblems({ name: 'new', beats: beats(lines('A goose screams.')), ...more }, rules, log, config).join(' ');
+  assert.match(check({ shape: 'clock' }), /Kiểu truyện "clock"/);
+  assert.equal(check({ shape: 'trap', setting: 'rome' }), '');
+  assert.match(check({ comic: { setting: { style: 'london-1666' } } }), /Bối cảnh "london-1666"/);
+  assert.match(check({ publish: { title: 'title ONE' } }), /Trùng tiêu đề/);
+  assert.equal(originalityProblems({ name: 'two', shape: 'clock', beats: [] }, rules, log, config).join(' '), '');
+});
+
+test('kho so sánh đọc sổ và không đếm một phim hai lần', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'log-'));
+  process.env.OPUSCRAFT_LOG_DIR = dir;
+  try {
+    rememberDelivery({ name: 'the-monk-who-flew', shape: 'mystery', beats: [] }, { dir, config });
+    rememberDelivery({ name: 'only-in-log', shape: 'bluff', beats: [] }, { dir, config });
+    const names = loadCorpus().map((c) => c.name);
+    assert.equal(names.filter((n) => n === 'the-monk-who-flew').length, 1);
+    assert.ok(names.includes('only-in-log'));
+    assert.match(storyPrompt('T', 'S'), /Do not use shape/);
+  } finally {
+    delete process.env.OPUSCRAFT_LOG_DIR;
+  }
 });
