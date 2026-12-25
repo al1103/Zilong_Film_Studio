@@ -105,6 +105,15 @@
     "jobs": 0,
     "note": "owner 25/12 'Thêm style này vào repo': cel-shaded 3D anime action scenes (tools/anime3d, docs/anime3d.md), drawn on the CPU, no Blender. ssaa: frames are drawn this many times larger, then shrunk. jobs 0: one process per CPU core."
   },
+  "ink3d": {
+    "res": [1080, 1920],
+    "draftRes": [360, 640],
+    "background": 0.75,
+    "bake": { "res": 1280, "samples": 28 },
+    "draftBake": { "res": 512, "samples": 8 },
+    "jobs": 0,
+    "note": "owner 25/12 'Thêm kiểu này vào repo': 2D ink characters redrawn every frame in a real 3D place (tools/ink3d, docs/ink3d.md). background: the 3D place is drawn this much smaller, then enlarged; people are always drawn at full size. bake: light baked by Blender once per place, kept in out/cache/ink3d. jobs 0: one process per CPU core."
+  },
   "originality": {
     "opener": {
       "videos": 3,

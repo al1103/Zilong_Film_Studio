@@ -166,6 +166,7 @@ export function resolvePick(value, topic, { dir, looks = styleLooks() } = {}) {
     return pick.id;
   }
   if (want === 'anime3d') throw new Error('anime3d draws its own scenes, not this title film. Run: node tools/write-anime3d.mjs "<tả cảnh>" (docs/anime3d.md).');
+  if (want === 'ink3d') throw new Error('ink3d draws its own scenes, not this title film. Run: node tools/write-anime3d.mjs --style ink3d "<tả cảnh>" (docs/ink3d.md).');
   if (!looks.some((l) => l.ids.some((s) => s.id === want))) throw new Error(`Style "${want}" cannot be drawn by this repo. See: npm run style:list`);
   return want;
 }
@@ -180,7 +181,7 @@ export function report({ topic, genre, picks }) {
     if (p.same.length) lines.push(`   Cùng một hình: ${p.same.join(', ')}`);
   });
   lines.push('', 'Dựng với style bạn chọn (đổi số 1 thành số khác, hoặc ghi thẳng id):', `  bash make-title.sh ${quote(topic)} --style 1`);
-  if (genre === 'story') lines.push('', 'Cảnh hành động, đấu võ kiểu anime 3D viền đen (anime3d) dựng riêng: docs/anime3d.md, node tools/write-anime3d.mjs "<tả cảnh>".');
+  if (genre === 'story') lines.push('', 'Cảnh hành động, đấu võ dựng riêng bằng node tools/write-anime3d.mjs "<tả cảnh>": anime 3D viền đen (docs/anime3d.md), hoặc thêm --style ink3d cho người vẽ mực 2D trên nền 3D (docs/ink3d.md).');
   if (genre === 'history') lines.push('', 'Phim lịch sử nhân vật giấy dùng đường riêng, không qua các style này: docs/rules/lich-su.md, bash make-comic.sh.');
   return lines.join('\n');
 }

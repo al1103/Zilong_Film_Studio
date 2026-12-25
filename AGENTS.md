@@ -43,6 +43,7 @@ Không nói "xong" khi `node tools/giao-check.mjs` chưa đạt.
 | lịch sử kiểu cắt giấy, mặc định (`make-collage.sh`) | `docs/collage.md` |
 | cảnh 3D có bóng thật, nhân vật tờ rối (kiểu TOI, chủ repo 24/12) | `docs/scene3d.md` |
 | cảnh hành động, đấu võ kiểu anime 3D viền đen (chủ repo 25/12) | `docs/anime3d.md` |
+| cảnh hành động, người vẽ mực 2D từng khung trên nền 3D (chủ repo 25/12) | `docs/ink3d.md` |
 | phim giả thuyết, nhân vật 2D trên map 3D (chủ repo 25/12) | `docs/rules/gia-thuyet.md`, `docs/world25.md` |
 | 100 ngày (`make-habit.sh`) | `docs/rules/habit.md`, `docs/rules/noi-dung.md` |
 | explainer, challenge | `docs/rules/explainer-challenge.md`, `docs/rules/noi-dung.md` |
