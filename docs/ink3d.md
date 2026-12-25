@@ -43,8 +43,8 @@ Ra `out/work/ink3d/<tên>/`. Mức mặc định ở `opuscraft.config.json` →
 Luôn đi theo thứ tự `--check`, `--beats`, `--draft`, rồi mới dựng đủ. Bản nháp vẽ nền răng cưa và nướng thưa: đừng chấm nét ở đó.
 
 Đo trên máy cloud 4 nhân CPU, không card đồ hoạ, 1920x1080: cảnh mẫu 16 giây (389 khung) vẽ hết 3 phút 14 giây, chưa tính nén; "Giữ lửa"
-60 giây vẽ hết 15 phút bằng bản code trước khi gom vào repo. Nướng sáng một nơi ở mức đủ khoảng 4 phút, chỉ lần đầu. Bản nháp cảnh mẫu
-chưa tới 2 phút.
+60 giây vẽ hết 15 phút bằng bản code trước khi gom vào repo. Nướng sáng ở mức đủ, chỉ lần đầu: `bamboo-grove`
+khoảng 4 phút; `temple` của "Giữ lửa" lâu hơn nhiều vì tám đèn nướng riêng để tắt được từng cái. Bản nháp cảnh mẫu chưa tới 2 phút.
 
 ## Để DeepSeek viết cảnh
 
@@ -114,6 +114,8 @@ tay, `fight.py` phim JSON, `glview.py` và `shaders.py` nền 3D, `bake.py` nư�
 ## Chưa làm được
 
 - Hai dáng người: người thường và khổng lồ. Mọi người thường chung khuôn mặt, khác nhau ở tóc, nón, màu áo, vũ khí.
+- **Đã dựng đủ nét mới có hai phim:** "Giữ lửa" (đền) và cảnh mẫu 16 giây (rừng tre, ba người). `lamp-court`, `snuffer`, `sweeper` trong file
+  JSON, `dusk` mới xem ở khung nháp: dùng lần đầu thì soi kỹ.
 - Hai nơi, đều ngoài trời; không mưa, không đám đông, không thú. Không nói, không nhép miệng, không vật nhau (viết tay thì được một phần).
 - Nơi mới hay kiểu dáng mới phải viết code và duyệt bằng mắt; model rẻ không nên tự làm việc này.
 - Trăng luôn đứng sau người được quay ở mọi góc máy: chủ ý cho đẹp, không đúng hướng thật.
