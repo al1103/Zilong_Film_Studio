@@ -1,0 +1,86 @@
+{
+  "name": "canh-tre-luc-rang-dong",
+  "title": "Hai kiếm khách chặn đường trong rừng tre lúc rạng đông",
+  "format": "16:9",
+  "set": "bamboo-grove",
+  "light": "dawn",
+  "actors": [
+    { "id": "linh", "cast": "wanderer", "at": "front", "face": "do", "pose": "stand" },
+    { "id": "do", "cast": "red-guard", "at": "back-left", "face": "linh", "pose": "stand" },
+    { "id": "cham", "cast": "swordsman", "at": "back-right", "face": "linh", "pose": "stand" }
+  ],
+  "shots": [
+    {
+      "dur": 2.0,
+      "see": "Cô gái nón lá đi vào khoảng đất giữa rừng tre, hai kiếm khách đứng chặn phía trước",
+      "camera": { "type": "wide", "on": ["linh", "do", "cham"], "side": "front", "move": "push" },
+      "acts": [{ "who": "linh", "do": "walk", "to": "center", "at": 0 }]
+    },
+    {
+      "dur": 1.2,
+      "see": "Lính áo đỏ chĩa kiếm về phía cô gái",
+      "camera": { "type": "medium", "on": ["do"], "side": "front", "move": "push" },
+      "acts": [{ "who": "do", "do": "challenge", "target": "linh", "at": 0.1 }]
+    },
+    {
+      "dur": 0.9,
+      "see": "Cận mặt cô gái dưới vành nón, mắt nhìn thẳng",
+      "camera": { "type": "close", "on": ["linh"], "side": "front", "move": "push" },
+      "acts": [{ "who": "linh", "do": "guard", "at": 0.3 }]
+    },
+    {
+      "dur": 1.9,
+      "see": "Lính áo đỏ lao tới chém, cô gái giơ gậy đỡ, tia sáng bắn ra",
+      "camera": { "type": "profile", "on": ["linh", "do"], "side": "left" },
+      "acts": [
+        { "who": "do", "do": "run", "to": "linh", "at": 0 },
+        { "who": "do", "do": "strike", "target": "linh", "result": "block", "at": 0.8 }
+      ]
+    },
+    {
+      "dur": 1.7,
+      "speed": 0.6,
+      "see": "Lính áo đỏ quét kiếm ngang, cô gái lách ra sau, lưỡi kiếm vụt qua trước nón",
+      "camera": { "type": "over", "on": ["do", "linh"], "side": "right" },
+      "acts": [
+        { "who": "do", "do": "sweep", "target": "linh", "result": "miss", "at": 0.1 },
+        { "who": "linh", "do": "dodge", "side": "back", "at": 0.2 }
+      ]
+    },
+    {
+      "dur": 1.6,
+      "see": "Cô gái bước vào quét gậy, lính áo đỏ ngã văng xuống đất",
+      "camera": { "type": "low", "on": ["linh", "do"], "side": "right" },
+      "acts": [
+        { "who": "linh", "do": "sweep", "target": "do", "result": "down", "at": 0.3 }
+      ]
+    },
+    {
+      "dur": 2.0,
+      "see": "Kiếm khách áo chàm lao tới chém xuống, cô gái đỡ ngang gậy",
+      "camera": { "type": "profile", "on": ["linh", "cham"], "side": "front", "move": "push" },
+      "acts": [
+        { "who": "cham", "do": "run", "to": "linh", "at": 0 },
+        { "who": "cham", "do": "strike", "target": "linh", "result": "block", "at": 0.9 }
+      ]
+    },
+    {
+      "dur": 1.0,
+      "see": "Cô gái bật lùi ra sau lấy đà",
+      "camera": { "type": "low", "on": ["linh", "cham"], "side": "right" },
+      "acts": [{ "who": "linh", "do": "dodge", "side": "back", "at": 0.1 }]
+    },
+    {
+      "dur": 2.0,
+      "see": "Cô gái nhảy lên cao bổ gậy xuống, kiếm khách áo chàm ngã ngửa",
+      "camera": { "type": "low", "on": ["linh", "cham"], "side": "right" },
+      "acts": [{ "who": "linh", "do": "leap-strike", "target": "cham", "result": "down", "heavy": true, "at": 0.1 }]
+    },
+    {
+      "dur": 1.9,
+      "see": "Cô gái kéo vành nón, lá tre rơi quanh người",
+      "camera": { "type": "medium", "on": ["linh"], "side": "back", "move": "pull" },
+      "acts": [{ "who": "linh", "do": "tip-hat", "at": 0 }]
+    }
+  ]
+}

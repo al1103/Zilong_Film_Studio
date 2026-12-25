@@ -76,7 +76,8 @@ rồi in `story.json`, brief và facts trong log; repo công khai nên ai cũng 
 ## Cảnh hành động anime 3D từ một câu tả (`write-anime3d`)
 
 Cùng cách làm: model chỉ chọn người, động tác, lúc, góc máy trong danh sách có sẵn; code dàn cảnh và kiểm trước khi vẽ. `--look` cho
-`deepseek-flash` đọc khung nháp rồi sửa. Cách dùng: [anime3d.md](anime3d.md). Chưa chạy với key DeepSeek thật.
+`deepseek-flash` đọc khung nháp rồi sửa. Thêm `--style ink3d` thì ra cảnh
+người vẽ mực 2D trên nền 3D. Cách dùng: [anime3d.md](anime3d.md), [ink3d.md](ink3d.md). Chưa chạy với key DeepSeek thật.
 
 ## Chọn model nào
 

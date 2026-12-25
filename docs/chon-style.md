@@ -35,10 +35,12 @@ Các kiểu này tự vẽ nhân vật và bối cảnh, không đi qua `make-ti
 | Kiểu | Hợp với | Xem |
 |---|---|---|
 | `anime3d`: 3D viền đen kiểu anime | đấu võ, rượt đuổi, người đá khổng lồ | [anime3d.md](anime3d.md) |
+| `ink3d`: người vẽ mực 2D từng khung trên nền 3D | đấu võ, đuổi bắt nhiều nét vẽ tay, phim không lời | [ink3d.md](ink3d.md) |
 | `world25`: nhân vật 2D trên map 3D | phim giả thuyết | [world25.md](world25.md) |
 | `scene3d`: tờ rối trong cảnh có nắng và bóng | truyện kiểu TOI | [scene3d.md](scene3d.md) |
 
-Chủ đề là truyện thì `style:suggest` nhắc thêm `anime3d` ở cuối.
+Chủ đề là truyện thì `style:suggest` nhắc thêm `anime3d` và `ink3d` ở cuối. Hai kiểu này chung một khuôn file cảnh: `anime3d` cài nhẹ hơn
+(không cần Blender); `ink3d` cho nét vẽ tay và nền có ánh sáng thật, cần Blender một lần cho mỗi bối cảnh.
 
 ## Chi phí
 

@@ -43,10 +43,10 @@ _spec.loader.exec_module(FQ)
 
 
 def identity(path):
-    """The video a file is a cut of: "x-no-voice.mp4", "x-comic-history.mp4" and v2/x.mp4 are all "x"."""
+    """The video a file is a cut of: "x-no-voice.mp4", "x-draft.mp4" and v2/x.mp4 are all "x"."""
     name = os.path.splitext(os.path.basename(path))[0].lower()
     name = re.sub(r'-(lemo|shotcraft)-.*$|-part-?\d+$|^\d+-', '', name)
-    return re.sub(r'(-(no-voice|narrated-reference|reference-voice|comic-history|short|part-?\d+))+$', '', name)
+    return re.sub(r'(-(no-voice|narrated-reference|reference-voice|comic-history|short|draft|part-?\d+))+$', '', name)
 
 
 def frames(path):

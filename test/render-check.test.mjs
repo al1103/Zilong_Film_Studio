@@ -45,6 +45,9 @@ test('a film that keeps moving passes; a held picture, a loop and a second copy 
   // another cut of the same film is not a copy of it
   fs.renameSync(path.join(lib, 'older-video.mp4'), path.join(lib, 'fresh-no-voice.mp4'));
   assert.equal(check(fresh, lib).status, 0);
+  // nor is its own small draft
+  fs.renameSync(path.join(lib, 'fresh-no-voice.mp4'), path.join(lib, 'fresh-draft.mp4'));
+  assert.equal(check(fresh, lib).status, 0);
 });
 
 test('every build script checks the file it made', () => {

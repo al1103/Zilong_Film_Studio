@@ -1,0 +1,43 @@
+{
+  "about": "Phần riêng của kiểu ink3d: nơi, màu trời và nhân vật. Động tác, máy quay, kết quả đòn, chỗ đứng và giới hạn dùng chung tools/anime3d/catalog.json; fight.py ghép hai file. Mô tả tiếng Anh vì được chép vào đề bài cho model. \"look\" là dữ liệu vẽ của nhân vật (docs/ink3d.md), model không thấy.",
+  "sets": {
+    "lamp-court": "round flooded stone court of an island temple: red columns, paper lanterns, an altar with a fire at the back, limestone peaks over a lake",
+    "bamboo-grove": "earth clearing ringed by flat stones inside a bamboo forest, four stone lanterns, mossy boulders"
+  },
+  "lights": {
+    "night": "blue night, huge pale moon",
+    "dusk": "orange and purple sunset, huge low sun",
+    "dawn": "pale green-gold misty morning"
+  },
+  "cast": {
+    "sweeper": {
+      "kind": "human", "weapon": "staff", "looks": "young temple sweeper, topknot like a flame, yellow tunic, navy trousers, red sash, patch on the cheek, fights with a straw broom",
+      "look": { "weapon": "broom", "hair": "flame", "mark": true }
+    },
+    "wanderer": {
+      "kind": "human", "weapon": "staff", "looks": "young traveller, conical leaf hat, white tunic, teal trousers, long red sash, bamboo staff",
+      "look": {
+        "weapon": "staff", "hair": "tail", "hat": "leaf",
+        "colors": { "robe": [232, 226, 210], "trim": [196, 52, 44], "trousers": [40, 92, 98], "sash": [200, 48, 40], "wrap": [208, 190, 158], "hair": [44, 32, 40] }
+      }
+    },
+    "swordsman": {
+      "kind": "human", "weapon": "sword", "looks": "swordsman, long ponytail, dark indigo robe with pale trim, grey sash, straight sword",
+      "look": {
+        "weapon": "sword", "hair": "tail",
+        "colors": { "robe": [62, 66, 122], "trim": [214, 208, 192], "trousers": [40, 40, 58], "sash": [150, 156, 172], "wrap": [84, 76, 92], "hair": [30, 28, 40], "skin": [226, 170, 128] }
+      }
+    },
+    "red-guard": {
+      "kind": "human", "weapon": "sword", "looks": "temple guard, topknot, dark red robe with gold trim, black sash, straight sword",
+      "look": {
+        "weapon": "sword", "hair": "flame",
+        "colors": { "robe": [150, 40, 44], "trim": [226, 178, 82], "trousers": [52, 40, 50], "sash": [38, 34, 44], "wrap": [190, 170, 140], "hair": [36, 28, 32], "skin": [236, 184, 140] }
+      }
+    },
+    "snuffer": {
+      "kind": "giant", "weapon": "fists", "looks": "4 m giant in a ragged purple straw cape, wax mask, wooden clogs, chained forearms; shatters into cloth, wax and smoke",
+      "look": {}
+    }
+  }
+}

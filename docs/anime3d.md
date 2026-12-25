@@ -20,6 +20,8 @@ python3 -m pip install numpy numba scipy scikit-image opencv-python-headless
 Windows: nếu lệnh Python là `python` thì gõ `python` thay `python3`, và đặt biến `PYTHON=python` cho `write-anime3d`. numba thường ra
 bản cho Python mới chậm vài tháng; `pip` báo không có bản hợp thì dùng Python cũ hơn một số.
 
+Muốn người vẽ mực 2D trên nền 3D thay cho người 3D: cùng khuôn file cảnh, xem [ink3d.md](ink3d.md).
+
 ## Chạy
 
 ```bash
