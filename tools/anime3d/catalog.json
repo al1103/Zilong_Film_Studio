@@ -1,0 +1,66 @@
+{
+  "about": "Bộ từ vựng của file cảnh anime3d: check.py, director.py và tools/write-anime3d.mjs cùng đọc file này. Mô tả tiếng Anh vì được chép vào đề bài cho model.",
+  "limits": { "seconds": [2, 20], "shots": [1, 12], "shotSeconds": [0.6, 6], "actors": [1, 3], "giants": 1, "acts": 40, "speed": [0.25, 1], "heavyPerSecond": 2 },
+  "sets": {
+    "temple-yard": "stone-tiled temple courtyard, tall gates, stone lanterns, bamboo at the sides",
+    "bamboo-grove": "round clearing inside a dense bamboo forest, two stone lanterns far off"
+  },
+  "lights": {
+    "night": "blue night, huge pale-gold moon",
+    "dusk": "orange and purple sunset, huge low sun"
+  },
+  "marks": {
+    "center": [0, 0], "left": [-1.7, 0], "right": [1.7, 0],
+    "front": [0, -2.6], "front-left": [-1.7, -2.2], "front-right": [1.7, -2.2],
+    "back": [0, 3.0], "back-left": [-1.7, 2.6], "back-right": [1.7, 2.6]
+  },
+  "cast": {
+    "wanderer": { "kind": "human", "weapon": "staff", "looks": "young traveller, conical leaf hat, long red scarf, white tunic, bamboo staff" },
+    "swordsman": { "kind": "human", "weapon": "sword", "looks": "swordsman, tied-up hair, dark indigo robe with pale trim, grey sash, straight sword" },
+    "stone-giant": { "kind": "giant", "weapon": "fists", "looks": "4 m giant of chiselled stones held by glowing embers" }
+  },
+  "moves": {
+    "human": {
+      "stand": { "dur": 0.5, "does": "relaxed, weapon upright at the side; stays so" },
+      "guard": { "dur": 0.4, "does": "fighting stance; stays so" },
+      "challenge": { "dur": 0.9, "target": true, "does": "points the weapon at the target" },
+      "walk": { "speed": 1.4, "to": true, "does": "walks to a mark, or up to someone and stops in striking distance" },
+      "run": { "speed": 4.6, "to": true, "does": "sprints to a mark, or up to someone and stops in striking distance" },
+      "leap": { "dur": 0.95, "to": true, "does": "jumps to a mark, or up to someone" },
+      "dodge": { "dur": 0.55, "side": true, "does": "quick low hop left, right or back (1.1 m)" },
+      "strike": { "dur": 0.8, "hit": 0.36, "target": true, "does": "overhead blow, both hands" },
+      "sweep": { "dur": 0.85, "hit": 0.4, "target": true, "does": "wide sideways swing" },
+      "thrust": { "dur": 0.7, "hit": 0.3, "target": true, "does": "fast lunging stab" },
+      "leap-strike": { "dur": 1.15, "hit": 0.56, "target": true, "giant": { "dur": 1.65, "hit": 0.8 }, "does": "jumps high and hits from above; reaches a giant's head; needs 1.6 to 4.4 m of distance" },
+      "block": { "dur": 0.6, "does": "holds the weapon across the body" },
+      "kneel": { "dur": 0.6, "does": "drops to one knee, hand on the ground; stays so" },
+      "tip-hat": { "dur": 0.9, "only": ["wanderer"], "does": "pulls down the brim of the hat; stays so; a good last beat" }
+    },
+    "giant": {
+      "guard": { "dur": 0.6, "does": "stands swaying, fists half closed; stays so" },
+      "walk": { "speed": 1.1, "to": true, "does": "heavy steps to a mark, or up to someone and stops in punching distance" },
+      "roar": { "dur": 1.3, "does": "throws its arms open and roars" },
+      "smash": { "dur": 1.5, "hit": 0.85, "target": true, "does": "raises one fist and slams it down; always cracks the ground; cannot be blocked" },
+      "swipe": { "dur": 1.45, "hit": 0.8, "target": true, "does": "sweeps one arm sideways, low" }
+    }
+  },
+  "results": {
+    "hit": "the target is knocked back half a metre and recovers in 0.55 s (a giant: 0.9 s)",
+    "block": "the target blocks it, weapons spark (human targets only)",
+    "miss": "nothing is touched; the target must dodge, leap or run away before the blow lands",
+    "down": "a human target is thrown on the back and stays down for the rest of the scene",
+    "shatter": "a giant target cracks, then bursts into stones; it is gone for the rest of the scene"
+  },
+  "sides": ["left", "right", "back"],
+  "cameras": {
+    "wide": "everyone in \"on\" head to toe, still camera",
+    "low": "from the ground looking up, makes the subject look powerful",
+    "profile": "from the side, best for two people exchanging blows",
+    "over": "over the shoulder of the first in \"on\" towards the second",
+    "medium": "waist up, follows the subject",
+    "close": "the face, follows the subject",
+    "high": "from above, shows distances"
+  },
+  "cameraSides": ["front", "left", "right", "back"],
+  "cameraMoves": { "still": "no move", "push": "slowly closer", "pull": "slowly away", "orbit": "slides around the subject" }
+}

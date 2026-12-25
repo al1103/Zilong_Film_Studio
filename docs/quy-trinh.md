@@ -14,6 +14,7 @@ thêm vào `shotcraft/legacy-briefs.json`, không dùng `STAGE_CHECK=0` hay `LOO
 | phim vẽ, truyện, explainer, challenge, phim dài | `bash make-comic.sh <brief>` | `docs/rules/` theo thể loại |
 | 100 ngày | `bash make-habit.sh <brief>` | `docs/rules/habit.md` |
 | cảnh 3D, bóng thật, nhân vật tờ rối (mới có công cụ dựng cảnh, chưa đủ bộ giao) | `python3 tools/scene3d/run.py <thư mục phim> --sheet <png>` | `docs/scene3d.md` |
+| cảnh hành động anime 3D viền đen (mới có công cụ dựng cảnh, chưa đủ bộ giao) | `python3 tools/anime3d/run.py <cảnh.json>` | `docs/anime3d.md` |
 | phim giả thuyết, 2D trên map 3D (mới có công cụ dựng hình, chưa đủ bộ giao) | `python3 tools/world25/run.py <cảnh.json>` | `docs/rules/gia-thuyet.md`, `docs/world25.md` |
 | truyện khối, Blink, Roblox | `make-blocky.sh`, `make-blink.sh`, `make-roblox.sh` | `docs/rules/khoi.md` |
 

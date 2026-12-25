@@ -28,6 +28,18 @@ Chỉ những style repo dựng được với nội dung của chủ đề, 100
 Một style ở đây quyết định nền, khung, kiểu chữ và màu quanh ảnh tư liệu và tiêu đề. Nó **không** vẽ chất liệu gốc trong
 `STYLE.md` (phấn, rối, cảnh quay...), nên dòng "Trên hình" do code ghi, không phải AI hứa.
 
+## Kiểu dựng riêng, ngoài danh sách trên
+
+Các kiểu này tự vẽ nhân vật và bối cảnh, không đi qua `make-title.sh --style`:
+
+| Kiểu | Hợp với | Xem |
+|---|---|---|
+| `anime3d`: 3D viền đen kiểu anime | đấu võ, rượt đuổi, người đá khổng lồ | [anime3d.md](anime3d.md) |
+| `world25`: nhân vật 2D trên map 3D | phim giả thuyết | [world25.md](world25.md) |
+| `scene3d`: tờ rối trong cảnh có nắng và bóng | truyện kiểu TOI | [scene3d.md](scene3d.md) |
+
+Chủ đề là truyện thì `style:suggest` nhắc thêm `anime3d` ở cuối.
+
 ## Chi phí
 
 Một lần hỏi gửi khoảng 3.070 token (đếm bằng o200k). Phần danh mục đứng trước và không đổi theo chủ đề, nên từ chủ đề thứ hai
