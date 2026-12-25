@@ -73,6 +73,11 @@ Chưa chạy với key DeepSeek thật.
 `DEPLOY_API_KEY` (Settings → Secrets and variables → Actions), không dán key vào chat hay file. Workflow viết một truyện
 rồi in `story.json`, brief và facts trong log; repo công khai nên ai cũng đọc được log.
 
+## Cảnh hành động anime 3D từ một câu tả (`write-anime3d`)
+
+Cùng cách làm: model chỉ chọn người, động tác, lúc, góc máy trong danh sách có sẵn; code dàn cảnh và kiểm trước khi vẽ. `--look` cho
+`deepseek-flash` đọc khung nháp rồi sửa. Cách dùng: [anime3d.md](anime3d.md). Chưa chạy với key DeepSeek thật.
+
 ## Chọn model nào
 
 Mặc định mọi vai là **`deepseek-flash`**: đọc được ảnh, 1M token ngữ cảnh, và DeepSeek khuyên dùng cho việc mới.

@@ -1,0 +1,55 @@
+{
+  "name": "dau-kiem-rung-tre",
+  "title": "Đấu kiếm trong rừng tre lúc hoàng hôn",
+  "set": "bamboo-grove",
+  "light": "dusk",
+  "actors": [
+    { "id": "linh", "cast": "wanderer", "at": "left", "face": "kiem", "pose": "stand" },
+    { "id": "kiem", "cast": "swordsman", "at": "right", "face": "linh" }
+  ],
+  "shots": [
+    {
+      "dur": 1.6,
+      "see": "Hai người đứng đối mặt giữa rừng tre chiều đỏ; kiếm khách chĩa kiếm vào cô gái nón lá",
+      "camera": { "type": "wide", "on": ["linh", "kiem"], "side": "front", "move": "push" },
+      "acts": [{ "who": "kiem", "do": "challenge", "target": "linh", "at": 0.3 }]
+    },
+    {
+      "dur": 1.0,
+      "see": "Cận mặt cô gái dưới vành nón, khăn đỏ bay",
+      "camera": { "type": "close", "on": ["linh"], "move": "push" },
+      "acts": [{ "who": "linh", "do": "guard", "at": 0.3 }]
+    },
+    {
+      "dur": 2.2,
+      "see": "Kiếm khách lao tới chém, cô gái giơ ngang gậy đỡ, tia lửa bắn ra",
+      "camera": { "type": "profile", "on": ["linh", "kiem"], "side": "front" },
+      "acts": [
+        { "who": "kiem", "do": "run", "to": "linh", "at": 0 },
+        { "who": "kiem", "do": "strike", "target": "linh", "result": "block", "at": 1.0 }
+      ]
+    },
+    {
+      "dur": 1.6,
+      "speed": 0.6,
+      "see": "Kiếm khách quét kiếm ngang, cô gái lách thấp ra sau, lưỡi kiếm vụt qua",
+      "camera": { "type": "over", "on": ["kiem", "linh"], "side": "right" },
+      "acts": [
+        { "who": "kiem", "do": "sweep", "target": "linh", "result": "miss", "at": 0.1 },
+        { "who": "linh", "do": "dodge", "side": "back", "at": 0.2 }
+      ]
+    },
+    {
+      "dur": 1.8,
+      "see": "Cô gái nhảy lên cao bổ gậy xuống, kiếm khách văng ngửa ra đất",
+      "camera": { "type": "low", "on": ["linh", "kiem"], "side": "front" },
+      "acts": [{ "who": "linh", "do": "leap-strike", "target": "kiem", "result": "down", "heavy": true, "at": 0.15 }]
+    },
+    {
+      "dur": 1.8,
+      "see": "Cô gái kéo vành nón, khăn đỏ bay sau lưng",
+      "camera": { "type": "medium", "on": ["linh"], "move": "push" },
+      "acts": [{ "who": "linh", "do": "tip-hat", "at": 0.2 }]
+    }
+  ]
+}

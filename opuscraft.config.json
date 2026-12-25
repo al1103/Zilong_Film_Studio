@@ -98,6 +98,13 @@
     "edge": 0.02,
     "note": "owner 25/12 'đúng dạng này', 'config để sau này làm dạng như thế': flat 2D cast with a white border walking a real 3D world in Blender (tools/world25, docs/world25.md), the look for what-if films. edge: share of the width a character must keep clear of the frame's side."
   },
+  "anime3d": {
+    "res": [1080, 1920],
+    "draftRes": [270, 480],
+    "ssaa": 2,
+    "jobs": 0,
+    "note": "owner 25/12 'Thêm style này vào repo': cel-shaded 3D anime action scenes (tools/anime3d, docs/anime3d.md), drawn on the CPU, no Blender. ssaa: frames are drawn this many times larger, then shrunk. jobs 0: one process per CPU core."
+  },
   "originality": {
     "opener": {
       "videos": 3,

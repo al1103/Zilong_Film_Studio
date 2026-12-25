@@ -1,0 +1,58 @@
+{
+  "name": "nguoi-da-tinh-day",
+  "title": "Người đá tỉnh dậy giữa sân đình",
+  "set": "temple-yard",
+  "light": "night",
+  "actors": [
+    { "id": "kiem", "cast": "swordsman", "at": "front", "face": "da" },
+    { "id": "da", "cast": "stone-giant", "at": "back", "face": "kiem" }
+  ],
+  "shots": [
+    {
+      "dur": 1.8,
+      "see": "Qua vai kiếm khách, người đá khổng lồ dang tay gầm lên dưới trăng",
+      "camera": { "type": "over", "on": ["kiem", "da"], "side": "left", "move": "push" },
+      "acts": [{ "who": "da", "do": "roar", "at": 0.2 }]
+    },
+    {
+      "dur": 3.6,
+      "see": "Người đá bước tới, đấm sập xuống sân; kiếm khách lách sang bên, gạch vỡ tung",
+      "camera": { "type": "low", "on": ["da", "kiem"], "side": "left" },
+      "acts": [
+        { "who": "da", "do": "walk", "to": "kiem", "at": 0 },
+        { "who": "da", "do": "smash", "target": "kiem", "result": "miss", "at": 2.3 },
+        { "who": "kiem", "do": "dodge", "side": "right", "at": 2.75 }
+      ]
+    },
+    {
+      "dur": 2.0,
+      "see": "Kiếm khách lao vào chém chân người đá, mảnh đá văng",
+      "camera": { "type": "profile", "on": ["kiem", "da"], "side": "right" },
+      "acts": [
+        { "who": "kiem", "do": "run", "to": "da", "at": 0.2 },
+        { "who": "kiem", "do": "sweep", "target": "da", "result": "hit", "at": 1.0 }
+      ]
+    },
+    {
+      "dur": 1.6,
+      "see": "Người đá quét tay, kiếm khách bật lùi ra sau",
+      "camera": { "type": "high", "on": ["kiem", "da"], "side": "front" },
+      "acts": [
+        { "who": "da", "do": "swipe", "target": "kiem", "result": "miss", "at": 0.4 },
+        { "who": "kiem", "do": "dodge", "side": "back", "at": 0.65 }
+      ]
+    },
+    {
+      "dur": 3.0,
+      "see": "Kiếm khách bật cao, chém xuống trán người đá, người đá nứt sáng rồi nổ tung",
+      "camera": { "type": "low", "on": ["da", "kiem"], "side": "front" },
+      "acts": [{ "who": "kiem", "do": "leap-strike", "target": "da", "result": "shatter", "heavy": true, "at": 0.5 }]
+    },
+    {
+      "dur": 1.6,
+      "see": "Kiếm khách quỳ một gối, sau lưng là đống đá vỡ và tàn lửa",
+      "camera": { "type": "medium", "on": ["kiem"], "move": "pull" },
+      "acts": [{ "who": "kiem", "do": "kneel", "at": 0.1 }]
+    }
+  ]
+}
