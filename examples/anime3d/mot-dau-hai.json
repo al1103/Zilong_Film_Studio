@@ -1,0 +1,238 @@
+{
+  "name": "mot-dau-hai",
+  "title": "Một mình đấu hai kiếm khách dưới trăng",
+  "set": "temple-yard",
+  "light": "night",
+  "seed": 7,
+  "actors": [
+    {
+      "id": "linh",
+      "cast": "wanderer",
+      "at": [
+        0,
+        0
+      ],
+      "face": "cham",
+      "pose": "guard"
+    },
+    {
+      "id": "cham",
+      "cast": "swordsman",
+      "at": [
+        2.7,
+        0
+      ],
+      "face": "linh"
+    },
+    {
+      "id": "do",
+      "cast": "swordsman-red",
+      "at": [
+        -2.7,
+        0
+      ],
+      "face": "linh"
+    }
+  ],
+  "shots": [
+    {
+      "dur": 1.2,
+      "see": "Cô gái nón lá bị hai kiếm khách kẹp giữa sân đình dưới trăng lớn",
+      "camera": {
+        "type": "low",
+        "on": [
+          "linh",
+          "cham",
+          "do"
+        ],
+        "side": "right",
+        "move": "push"
+      },
+      "acts": [
+        {
+          "who": "do",
+          "do": "challenge",
+          "target": "linh",
+          "at": 0.1
+        },
+        {
+          "who": "cham",
+          "do": "run",
+          "to": "linh",
+          "at": 0.85
+        }
+      ]
+    },
+    {
+      "dur": 1.05,
+      "see": "Kiếm khách áo chàm bổ kiếm, cô gái giơ gậy đỡ, tia lửa bắn ra",
+      "camera": {
+        "type": "profile",
+        "on": [
+          "linh",
+          "cham"
+        ],
+        "side": "back"
+      },
+      "acts": [
+        {
+          "who": "cham",
+          "do": "strike",
+          "target": "linh",
+          "result": "block",
+          "at": 0.1
+        }
+      ]
+    },
+    {
+      "dur": 1.7,
+      "see": "Cô gái nhảy thoát ra, kiếm khách áo đỏ lao tới chém nhầm vào đồng bọn, hai kiếm toé lửa",
+      "camera": {
+        "type": "profile",
+        "on": [
+          "do",
+          "cham"
+        ],
+        "side": "front"
+      },
+      "acts": [
+        {
+          "who": "linh",
+          "do": "leap",
+          "to": [
+            0,
+            2.8
+          ],
+          "at": 0
+        },
+        {
+          "who": "do",
+          "do": "run",
+          "to": "cham",
+          "at": 0.25
+        },
+        {
+          "who": "do",
+          "do": "strike",
+          "target": "cham",
+          "result": "block",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "dur": 1.5,
+      "see": "Cô gái lao vào quét gậy ngang, kiếm khách áo đỏ văng ngã",
+      "camera": {
+        "type": "profile",
+        "on": [
+          "linh",
+          "do"
+        ],
+        "side": "right"
+      },
+      "acts": [
+        {
+          "who": "linh",
+          "do": "run",
+          "to": "do",
+          "at": 0
+        },
+        {
+          "who": "linh",
+          "do": "sweep",
+          "target": "do",
+          "result": "down",
+          "at": 0.45
+        }
+      ]
+    },
+    {
+      "dur": 1.2,
+      "see": "Kiếm khách áo chàm quét kiếm trả đòn, cô gái bật lùi, lưỡi kiếm vụt qua",
+      "camera": {
+        "type": "medium",
+        "on": [
+          "linh",
+          "cham"
+        ],
+        "side": "front"
+      },
+      "acts": [
+        {
+          "who": "cham",
+          "do": "run",
+          "to": "linh",
+          "at": 0
+        },
+        {
+          "who": "cham",
+          "do": "sweep",
+          "target": "linh",
+          "result": "miss",
+          "at": 0.3
+        },
+        {
+          "who": "linh",
+          "do": "dodge",
+          "side": "back",
+          "at": 0.25
+        }
+      ]
+    },
+    {
+      "dur": 1.0,
+      "speed": 0.5,
+      "see": "Quay chậm, cô gái bay lên trước mặt trăng, gậy giơ cao",
+      "camera": {
+        "type": "low",
+        "on": [
+          "linh"
+        ],
+        "side": "left"
+      },
+      "acts": [
+        {
+          "who": "linh",
+          "do": "leap-strike",
+          "target": "cham",
+          "result": "down",
+          "heavy": true,
+          "at": 0.04
+        }
+      ]
+    },
+    {
+      "dur": 1.3,
+      "see": "Gậy bổ trúng, kiếm khách áo chàm văng ngửa ra sân",
+      "camera": {
+        "type": "profile",
+        "on": [
+          "linh",
+          "cham"
+        ],
+        "side": "front"
+      },
+      "acts": []
+    },
+    {
+      "dur": 1.5,
+      "see": "Cô gái kéo vành nón, khăn đỏ bay",
+      "camera": {
+        "type": "close",
+        "on": [
+          "linh"
+        ],
+        "side": "front",
+        "move": "push"
+      },
+      "acts": [
+        {
+          "who": "linh",
+          "do": "tip-hat",
+          "at": 0.05
+        }
+      ]
+    }
+  ]
+}

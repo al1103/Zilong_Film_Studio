@@ -17,6 +17,7 @@
   "cast": {
     "wanderer": { "kind": "human", "weapon": "staff", "looks": "young traveller, conical leaf hat, long red scarf, white tunic, bamboo staff" },
     "swordsman": { "kind": "human", "weapon": "sword", "looks": "swordsman, tied-up hair, dark indigo robe with pale trim, grey sash, straight sword" },
+    "swordsman-red": { "kind": "human", "weapon": "sword", "looks": "swordsman, tied-up hair, dark red robe with gold sash, straight sword" },
     "stone-giant": { "kind": "giant", "weapon": "fists", "looks": "4 m giant of chiselled stones held by glowing embers" }
   },
   "moves": {
