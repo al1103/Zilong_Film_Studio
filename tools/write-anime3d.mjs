@@ -171,7 +171,7 @@ export async function writeScene(idea, { client, model = CLAUDE_MODEL, name, sec
       problems = ['Câu trả lời không phải JSON.'];
     }
     log(`[anime3d] lần ${attempt} chưa đạt:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
-    content = `${prompt}\n\nThe checker rejected your last scene. "cảnh" is a shot, "việc" an act, "giây" a second:\n${problems.map((p) => `- ${p}`).join('\n')}\n\nIt was:\n${reply.slice(0, 20000)}\n\nWrite the whole corrected scene.`;
+    content = `${prompt}\n\nThe checker rejected your last scene. "cảnh" is a shot, "việc" an act, "giây" a second. Fix the first problem first: the later ones may only follow from it.\n${problems.map((p) => `- ${p}`).join('\n')}\n\nIt was:\n${reply.slice(0, 20000)}\n\nWrite the whole corrected scene.`;
   }
   throw new Error(`Không có file cảnh nào qua kiểm sau ${tries} lần:\n${problems.join('\n')}`);
 }

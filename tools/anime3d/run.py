@@ -180,7 +180,7 @@ def main(argv=None):
     mixer.save(wav)
     out = os.path.join(work, f'{name}{"-draft" if a.draft else ""}.mp4')
     cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', os.path.join(folder, '%04d.png'), '-i', wav]
-    cmd += ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k']
+    cmd += ['-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k']
     subprocess.run([*cmd, '-shortest', '-movflags', '+faststart', out], check=True)
     print(f'[anime3d] xong {out}')
     if not a.draft:

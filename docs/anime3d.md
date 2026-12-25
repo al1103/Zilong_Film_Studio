@@ -33,7 +33,9 @@ python3 tools/anime3d/run.py examples/anime3d/danh-nhau-5s                     #
 Ra `out/work/anime3d/<tên>/`. Cỡ khung, số tiến trình ở `opuscraft.config.json` → `anime3d`. Mặc định không nhạc, theo
 [luật giao file](rules/giao-file.md).
 
-@@TIMES@@
+Đo trên máy cloud 4 nhân CPU 2,1 GHz, không card đồ hoạ: phim mẫu 5 giây vẽ nháp 31 giây, bản đầy đủ 3 phút (gần 4 phút tính cả nén và
+`render-check`); cảnh `dau-kiem-rung-tre` 10 giây nháp khoảng 40 giây, đầy đủ gần 5 phút (6 phút cả nén và kiểm). Mỗi tiến trình ở cỡ đầy
+đủ ăn khoảng 0,8 GB RAM: máy ít RAM thì `--jobs 2`. Chưa đo trên Windows hay macOS.
 
 ## Để DeepSeek viết cảnh
 
